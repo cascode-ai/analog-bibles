@@ -1122,11 +1122,11 @@ function cardBody(q, reviewing = false) {
           </div>
           ${!reviewing && q.reviewStatus === "APPROVED" ? `<button type="button" class="btn feedback-open" aria-haspopup="dialog" aria-controls="feedback-dialog" disabled>${t("feedback")}</button>` : ""}
         </div>
-        <div class="solution-content" role="tabpanel" id="${q.id}-panel-answer" aria-labelledby="${q.id}-tab-answer" tabindex="-1" data-solution-content="answer">
+        <div class="solution-content" role="tabpanel" id="${q.id}-panel-answer" aria-labelledby="${q.id}-tab-answer" tabindex="-1" data-solution-content="answer" data-print-label="${esc(t("answer"))}">
         <div class="md q-answer"><p class="empty">${t("loading")}</p></div>
         <div class="pics">${q.refs.map((f) => picture(q, f, t("refFig"))).join("")}</div>
         </div>
-        ${q.sol ? `<div class="solution-content steps-sol" role="tabpanel" id="${q.id}-panel-detailed" aria-labelledby="${q.id}-tab-detailed" tabindex="-1" data-solution-content="detailed" hidden>
+        ${q.sol ? `<div class="solution-content steps-sol" role="tabpanel" id="${q.id}-panel-detailed" aria-labelledby="${q.id}-tab-detailed" tabindex="-1" data-solution-content="detailed" data-print-label="${esc(t("detailed"))}" hidden>
           <div class="solution-tools" hidden>
             <span class="step-position"></span>
             <span class="step-actions">
@@ -1142,7 +1142,7 @@ function cardBody(q, reviewing = false) {
           </div>
           <div class="md q-steps"><p class="empty">${t("loading")}</p></div>
         </div>` : ""}
-        <div class="solution-content grading" role="tabpanel" id="${q.id}-panel-grading" aria-labelledby="${q.id}-tab-grading" tabindex="-1" data-solution-content="grading" hidden><div class="md"></div></div>
+        <div class="solution-content grading" role="tabpanel" id="${q.id}-panel-grading" aria-labelledby="${q.id}-tab-grading" tabindex="-1" data-solution-content="grading" data-print-label="${esc(t("grading"))}" hidden><div class="md"></div></div>
         ${reviewing ? `<details class="others" id="others"><summary>${t("othersLoading")}</summary></details>` : ""}
       </section>
     </div>`;
@@ -1209,6 +1209,7 @@ async function fillCard(el, q) {
   gradingTab.hidden = !gradingText.trim();
   gradingTab.querySelector(".tab-label").textContent =
     zh && !hasChineseGrading && !gradingTab.hidden ? "评分说明（英文）" : t("grading");
+  el.querySelector('[data-solution-content="grading"]').dataset.printLabel = gradingTab.querySelector(".tab-label").textContent;
   const gradingBox = el.querySelector(".grading .md");
   gradingBox.lang = hasChineseGrading ? "zh" : "en";
   gradingBox.innerHTML = renderMarkdown(gradingText);
@@ -2199,6 +2200,27 @@ function downloadImage(url) {
   }
 }
 
+function printQuestion(card) {
+  const printable = [];
+  for (const content of card.querySelectorAll(".solution-content")) {
+    const markdown = content.querySelector(".md");
+    if (!markdown?.textContent.trim()) continue;
+    printable.push({ content, hidden: content.hidden });
+    content.hidden = false;
+  }
+  const folds = [...card.querySelectorAll(".q-steps details.step")].map((fold) => ({ fold, open: fold.open }));
+  folds.forEach(({ fold }) => { fold.open = true; });
+  const restore = () => {
+    printable.forEach(({ content, hidden }) => { content.hidden = hidden; });
+    folds.forEach(({ fold, open }) => { fold.open = open; });
+    window.removeEventListener("afterprint", restore);
+  };
+  window.addEventListener("afterprint", restore);
+  window.print();
+  // Some embedded browsers do not dispatch afterprint for a cancelled dialog.
+  setTimeout(restore, 1000);
+}
+
 function message(text, err = false) {
   const m = $("message");
   if (!m) return;
@@ -2405,7 +2427,7 @@ document.addEventListener("click", async (event) => {
     selectSolutionTab(target);
   } else if (target.dataset.export === "print") {
     target.closest(".export-menu")?.removeAttribute("open");
-    window.print();
+    printQuestion(target.closest("[data-qid]"));
   } else if (target.dataset.export === "markdown") {
     target.closest(".export-menu")?.removeAttribute("open");
     await copyQuestionMarkdown(target.closest("[data-qid]").exportContent);
