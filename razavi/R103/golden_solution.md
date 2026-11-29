@@ -10,6 +10,9 @@ $I_X = V_X/R_S - I_{D1}$: negative at $V_X = 0$ (equal to $-I_{D1}$), rising as 
 - $I_X$ crosses zero where $I_{D1} = V_X/R_S$; for $V_X \ge V_{X,off}$: $I_X = V_X/R_S$.
 - Transition points: possible triode/saturation boundary, $V_{X,off}$, end value $3/R_S$.
 
+
+![Answer plot](/q/R103/solution-01.svg)
+
 ## Grading notes
 
 +2: KCL $I_X = V_X/R_S - I_{D1}$, negative start ($-I_{D1}(0)$), $M_1$ current decreasing as $V_X$ (its source) rises, cutoff at $V_X \approx V_b - V_{TH}$ (body effect noted), then the line $V_X/R_S$. +1: correct shape with the triode possibility or body effect omitted. 0: only the resistor or only the transistor current. -2 (asserted as fact): $I_{D1}$ increasing with $V_X$, $V_X$ treated as the drain voltage, or $I_X$ decreasing overall.

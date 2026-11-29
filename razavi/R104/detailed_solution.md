@@ -1,6 +1,6 @@
 # Detailed solution - R104
 
-**Approach.** Node $X$ is the *source* of $M_1$ (drain at $V_{DD}$, gate at $V_{b1}$) and the *drain* of $M_2$ (gate at $V_{b2}$, source grounded). KCL at $X$ gives $I_X = I_{D2} - I_{D1}$. $M_1$'s current falls as its source rises (with body effect) until it cuts off; $M_2$'s current follows its ordinary triode-then-saturation output characteristic.
+Approach: Node $X$ is the *source* of $M_1$ (drain at $V_{DD}$, gate at $V_{b1}$) and the *drain* of $M_2$ (gate at $V_{b2}$, source grounded). KCL at $X$ gives $I_X = I_{D2} - I_{D1}$. $M_1$'s current falls as its source rises (with body effect) until it cuts off; $M_2$'s current follows its ordinary triode-then-saturation output characteristic.
 
 ### Step 1 — KCL at node $X$
 
@@ -14,31 +14,35 @@ $V_{GS1} = V_{b1} - V_X$, $V_{DS1} = 3 - V_X$, $V_{SB1} = V_X$, and
 
 $$V_{TH1}(V_X) = 0.7 + 0.45\left(\sqrt{0.9 + V_X} - \sqrt{0.9}\right)\ \mathrm{V}.$$
 
-Saturation needs $3 - V_X \ge V_{b1} - V_X - V_{TH1}$, i.e. $V_{b1} \le 3 + V_{TH1}$, which holds for any $V_{b1}$ up to about 3.7 V (a larger $V_{b1}$ would start $M_1$ in triode at low $V_X$). So, while on,
+The saturation criterion is $V_{DS1} \ge V_{GS1} - V_{TH1}$. Substituting $V_{DS1}=3-V_X$ and $V_{GS1}=V_{b1}-V_X$ gives
+
+$$3 - V_X \ge V_{b1} - V_X - V_{TH1} \quad\Longrightarrow\quad V_{b1} \le 3 + V_{TH1}(V_X).$$
+
+At $V_X=0$, $V_{TH1}=0.7$ V, so the most restrictive bound is $V_{b1}\le 3.7$ V. Because body effect makes $V_{TH1}$ increase with $V_X$, this condition remains satisfied for all larger $V_X$ when $V_{b1}\le 3.7$ V. A larger $V_{b1}$ would start $M_1$ in triode at low $V_X$. So, while on,
 
 $$I_{D1} = \frac12\beta_1\left(V_{b1} - V_X - V_{TH1}(V_X)\right)^2 ,$$
 
-which **decreases** as $V_X$ rises ($V_{GS1}$ shrinks, $V_{TH1}$ grows). It reaches zero at $V_{X,off}$, where $V_{b1} - V_{X,off} = V_{TH1}(V_{X,off})$; with $u = \sqrt{0.9 + V_{X,off}}$ this is $u^2 + 0.45u - (V_{b1} + 0.6269) = 0$ and $V_{X,off} = u^2 - 0.9$, slightly below $V_{b1} - 0.7$ V because of the body effect. At $V_X = 0$, $I_{D1}(0) = \frac12\beta_1(V_{b1} - 0.7)^2$.
+which decreases as $V_X$ rises ($V_{GS1}$ shrinks, $V_{TH1}$ grows). It reaches zero at $V_{X,off}$, where $V_{b1} - V_{X,off} = V_{TH1}(V_{X,off})$; with $u = \sqrt{0.9 + V_{X,off}}$ this is $u^2 + 0.45u - (V_{b1} + 0.6269) = 0$ and $V_{X,off} = u^2 - 0.9$, slightly below $V_{b1} - 0.7$ V because of the body effect. At $V_X = 0$, $I_{D1}(0) = \frac12\beta_1(V_{b1} - 0.7)^2$.
 
 ### Step 3 — Current of $M_2$ (its output characteristic)
 
 With $V_{GS2} = V_{b2}$ fixed and $V_{DS2} = V_X$:
 
-- **Triode, $V_X < V_{b2} - 0.7$ V:** $I_{D2} = \beta_2\left[(V_{b2} - 0.7)V_X - \tfrac12V_X^2\right]$, rising from 0 with a decreasing slope.
-- **Saturation, $V_X \ge V_{b2} - 0.7$ V:** $I_{D2} = I_2 = \frac12\beta_2(V_{b2} - 0.7)^2$, constant.
+- Triode, $V_X < V_{b2} - 0.7$ V: $I_{D2} = \beta_2\left[(V_{b2} - 0.7)V_X - \tfrac12V_X^2\right]$, rising from 0 with a decreasing slope.
+- Saturation, $V_X \ge V_{b2} - 0.7$ V: $I_{D2} = I_2 = \frac12\beta_2(V_{b2} - 0.7)^2$, constant.
 
 (If $V_{b2} > 3.7$ V, $M_2$ stays in triode over the whole sweep.)
 
 ### Step 4 — Combine: $I_X = I_{D2} - I_{D1}$
 
-- **Start ($V_X = 0$):** $I_{D2} = 0$, so
+- Start ($V_X = 0$): $I_{D2} = 0$, so
 $$I_X(0) = -\frac12\beta_1(V_{b1} - 0.7)^2 ,$$
 negative: $M_1$ pushes current into the source $V_X$.
-- **Rising part:** $I_{D2}$ grows and $I_{D1}$ shrinks, so $I_X$ rises, with slope
+- Rising part: $I_{D2}$ grows and $I_{D1}$ shrinks, so $I_X$ rises, with slope
 $$\frac{dI_X}{dV_X} = \frac{dI_{D2}}{dV_X} - \frac{dI_{D1}}{dV_X} = g_{ds2} + (g_{m1} + g_{mb1}),$$
 where $g_{ds2} = \beta_2(V_{b2} - 0.7 - V_X)$ is $M_2$'s triode channel conductance (zero once it saturates) and $g_{m1} + g_{mb1}$ is the conductance looking into the source of $M_1$. $I_X$ crosses zero where $I_{D2} = I_{D1}$, the voltage $X$ would take on its own.
-- **Kinks:** at $V_X = V_{b2} - 0.7$ V, $M_2$ saturates and its contribution to the slope disappears; at $V_X = V_{X,off}$, $M_1$ turns off, its current and slope both going to zero.
-- **Plateau:** for $V_X$ above both $V_{b2} - 0.7$ V and $V_{X,off}$,
+- Kinks: at $V_X = V_{b2} - 0.7$ V, $M_2$ saturates and its contribution to the slope disappears; at $V_X = V_{X,off}$, $M_1$ turns off, its current and slope both going to zero.
+- Plateau: for $V_X$ above both $V_{b2} - 0.7$ V and $V_{X,off}$,
 $$I_X = I_2 = \frac12\beta_2(V_{b2} - 0.7)^2 ,$$
 flat up to $V_X = 3$ V (slope $\lambda I_2$ with channel-length modulation).
 
@@ -71,13 +75,17 @@ $$I_X = I_{D2} - I_{D1}$$
 
 (KCL at $X$). $I_X$ is negative at $V_X = 0$, rises as $M_2$'s current grows and $M_1$'s current shrinks, and is flat at $I_2 = \tfrac12\beta_2(V_{b2} - 0.7)^2$ once $M_1$ is off and $M_2$ saturated.
 
-- **$M_1$** (drain at $V_{DD}$, source at $X$) is a follower-type device, saturated while on provided $V_{b1} \le V_{DD} + 0.7$ V: $I_{D1} = \tfrac12\beta_1(V_{b1} - V_X - V_{TH1})^2$ with $V_{TH1} = 0.7 + 0.45(\sqrt{0.9 + V_X} - \sqrt{0.9})$ (body effect, $V_{SB} = V_X$), decreasing to zero at $V_X = V_{b1} - V_{TH1}(V_X)$, slightly below $V_{b1} - 0.7$ V.
-- **$M_2$:** triode for $V_X < V_{b2} - 0.7$ V, with $I_{D2} = \beta_2[(V_{b2} - 0.7)V_X - V_X^2/2]$ rising from 0; saturated beyond, $I_{D2} = I_2$.
-- **So:** $I_X(0) = -\tfrac12\beta_1(V_{b1} - 0.7)^2$; $I_X$ rises through zero; for $V_X$ above both $V_{b2} - 0.7$ V and $M_1$'s cutoff, $I_X = I_2$ (flat).
-- **Transition points:** $V_X = V_{b2} - 0.7$ V ($M_2$ saturates), $V_X = V_{b1} - V_{TH1}$ ($M_1$ off).
+- $M_1$ (drain at $V_{DD}$, source at $X$) is a follower-type device, saturated while on provided $V_{b1} \le V_{DD} + 0.7$ V: $I_{D1} = \tfrac12\beta_1(V_{b1} - V_X - V_{TH1})^2$ with $V_{TH1} = 0.7 + 0.45(\sqrt{0.9 + V_X} - \sqrt{0.9})$ (body effect, $V_{SB} = V_X$), decreasing to zero at $V_X = V_{b1} - V_{TH1}(V_X)$, slightly below $V_{b1} - 0.7$ V.
+- $M_2$: triode for $V_X < V_{b2} - 0.7$ V, with $I_{D2} = \beta_2[(V_{b2} - 0.7)V_X - V_X^2/2]$ rising from 0; saturated beyond, $I_{D2} = I_2$.
+- So: $I_X(0) = -\tfrac12\beta_1(V_{b1} - 0.7)^2$; $I_X$ rises through zero; for $V_X$ above both $V_{b2} - 0.7$ V and $M_1$'s cutoff, $I_X = I_2$ (flat).
+- Transition points: $V_X = V_{b2} - 0.7$ V ($M_2$ saturates), $V_X = V_{b1} - V_{TH1}$ ($M_1$ off).
 
-**Common mistake.** Treating $X$ as the drain of $M_1$ and making $M_1$'s current grow with $V_X$. $X$ is its *source*, so raising $V_X$ reduces $V_{GS1}$ and $M_1$'s current falls.
 
-**Common mistake.** Ignoring the body effect in $M_1$'s cutoff. With $V_{SB1} = V_X$, $M_1$ turns off before $V_X$ reaches $V_{b1} - 0.7$ V (0.664 V instead of 0.8 V in the example).
+![Answer plot](/q/R104/solution-01.svg)
 
-**Common mistake.** Getting the sign of $I_X$ wrong (e.g. $I_X = I_{D1} - I_{D2}$), which gives a curve that decreases overall. $M_1$ feeds current *into* $X$ and $M_2$ draws it *out*, so the source supplies $I_{D2} - I_{D1}$.
+Common mistake: Treating $X$ as the drain of $M_1$ and making $M_1$'s current grow with $V_X$. $X$ is its *source*, so raising $V_X$ reduces $V_{GS1}$ and $M_1$'s current falls.
+
+Common mistake: Ignoring the body effect in $M_1$'s cutoff. With $V_{SB1} = V_X$, $M_1$ turns off before $V_X$ reaches $V_{b1} - 0.7$ V (0.664 V instead of 0.8 V in the example).
+
+Common mistake: Getting the sign of $I_X$ wrong (e.g. $I_X = I_{D1} - I_{D2}$), which gives a curve that decreases overall. $M_1$ feeds current *into* $X$ and $M_2$ draws it *out*, so the source supplies $I_{D2} - I_{D1}$.
+

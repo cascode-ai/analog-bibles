@@ -9,6 +9,9 @@ $I_X$ decreases monotonically to zero at $V_X = V_{DD}$: a quadratic-plus-linear
 - $V_{X1} \le V_X \le 3$ V: $M_2$ off, $I_X = (3 - V_X)/(R_1+R_2)$, a straight line to zero at $V_X = 3$ V. The transistor current joins tangentially (square law).
 - If $3R_1/(R_1+R_2) < 0.8$ V, $M_2$ never turns on and $I_X$ is the resistor line throughout.
 
+
+![Answer plot](/q/R102/solution-01.svg)
+
 ## Grading notes
 
 +2: correct $V_{SG2}$ (fraction $R_1/(R_1+R_2)$ of $V_{DD} - V_X$), $M_2$ saturated when on, cutoff at $V_X = V_{DD} - |V_{THP}|(R_1+R_2)/R_1$, the resistor current $(V_{DD} - V_X)/(R_1+R_2)$ included, decreasing to zero at $V_{DD}$. +1: the cutoff expression slipped, otherwise correct. 0: the resistor current $(V_{DD} - V_X)/(R_1+R_2)$ omitted from $I_X$ (a branch of the circuit missed, so that $I_X$ is claimed to be zero after $M_2$ turns off) with the divider ratio, saturation and cutoff point right; or shape right but regions or cutoff wrong. -2 (asserted as fact): $I_X$ increasing with $V_X$, divider ratio inverted so as to change the cutoff, $M_2$ claimed in triode, or body effect attributed to $M_2$.
