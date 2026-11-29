@@ -36,22 +36,25 @@ test("review label in Browse, Review and focused reading, both languages and nar
   assert.deepEqual(b.errors, []);
 });
 
-test("approved questions prefill a GitHub Issue from the selected card and answer", { timeout: 120000 }, async t => {
+test("categorized feedback pre-fills a GitHub Issue for approved and unreviewed questions", { timeout: 120000 }, async t => {
   const b = await startBrowser();
   t.after(() => b.close());
   await b.viewport(390, 844);
-  await b.open("/browse?scope=razavi&id=R002&view=focus&lang=zh");
+  await b.open("/browse?scope=razavi&id=R001&view=list&lang=zh");
   const card = 'document.querySelector("[data-qid=R002]")';
   await b.waitFor(`${card}?.querySelector('.feedback-open:enabled')`);
-  assert.equal(await b.evaluate(`${card}.querySelector('.solution-tabs > .feedback-open').textContent`), "反馈此题");
-  assert.equal(await b.evaluate(`${card}.querySelector('.feedback-open').closest('[role="tablist"]') === null`), true);
   await b.evaluate(`${card}.querySelector('[data-solution-tab="grading"]').click(); ${card}.querySelector('.feedback-open').click()`);
   assert.equal(await b.evaluate('document.activeElement.id'), "feedback-note");
   assert.equal(await b.evaluate('$("feedback-continue").disabled'), true);
   assert.match(await b.evaluate('$("feedback-context").textContent'), /R002.*zh$/);
+  assert.equal(await b.evaluate('document.querySelectorAll("input[name=feedback-category]").length'), 6);
+  assert.equal(await b.evaluate('document.querySelector("input[name=feedback-category]:checked")'), null);
+  assert.equal(await b.evaluate('$("feedback-form").checkValidity()'), false);
   const note = "第二行的 A&B + C？\n#2";
-  await b.evaluate(`feedbackNote.value = ${JSON.stringify(note)}; feedbackNote.dispatchEvent(new Event("input")); $("feedback-close").click(); ${card}.querySelector('.feedback-open').click();`);
+  await b.evaluate(`document.querySelector('input[name="feedback-category"][value="math"]').click(); feedbackNote.value = ${JSON.stringify(note)}; feedbackNote.dispatchEvent(new Event("input")); $("feedback-close").click(); ${card}.querySelector('.feedback-open').click();`);
   assert.equal(await b.evaluate("feedbackNote.value"), note);
+  assert.equal(await b.evaluate('document.querySelector("input[name=feedback-category]:checked").value'), "math");
+  assert.equal(await b.evaluate('$("feedback-area").value'), "grading");
   assert.equal(await b.evaluate('$("feedback-form").action'), "https://github.com/cascode-ai/analog-bibles/issues/new");
   assert.equal(await b.evaluate('$("feedback-form").target'), "_blank");
   // Exercise native GET encoding against a local frame, without contacting GitHub.
@@ -75,13 +78,13 @@ test("approved questions prefill a GitHub Issue from the selected card and answe
   assert.ok(fields.body.includes(q.ex));
   assert.ok(fields.body.includes(q.v));
   assert.ok(fields.body.includes("scope=razavi&id=R002&lang=zh"));
-  assert.ok(fields.body.replaceAll("\r\n", "\n").endsWith(note));
+  assert.ok(fields.body.includes("category=math"));
+  assert.ok(fields.body.includes("公式、计算或单位错误"));
+  assert.ok(fields.body.replaceAll("\r\n", "\n").includes(note));
   await b.viewport(1440, 960);
-  await b.open("/browse?id=R377&lang=en");
-  assert.equal(await b.evaluate('document.querySelector("[data-qid=R377] .feedback-open")'), null);
+  await b.open("/browse?id=R050&lang=en");
+  assert.ok(await b.evaluate('document.querySelector("[data-qid=R050] .feedback-open")'));
   await b.open("/browse?id=R001&lang=en");
-  assert.equal(await b.evaluate('document.querySelector(".solution-tabs > .feedback-open").textContent'), "Report a problem");
-  await b.open("/review?id=R001&lang=en");
-  assert.equal(await b.evaluate('document.querySelector(".feedback-open")'), null);
+  assert.equal(await b.evaluate('document.querySelector(".feedback-open").textContent'), "Report a problem");
   assert.deepEqual(b.errors, []);
 });

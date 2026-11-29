@@ -135,6 +135,13 @@
   </div>
   <form id="feedback-form" action="https://github.com/cascode-ai/analog-bibles/issues/new" method="get" target="_blank" rel="noopener noreferrer">
     <p id="feedback-context"></p>
+    <label for="feedback-area" data-i18n="feedbackArea">Where is the problem?</label>
+    <select id="feedback-area" name="feedback-area"></select>
+    <fieldset class="feedback-types">
+      <legend data-i18n="feedbackType">What kind of problem is it?</legend>
+      <p class="feedback-hint" data-i18n="feedbackTypeHint">Choose the closest match. You can explain the details below.</p>
+      <div id="feedback-types"></div>
+    </fieldset>
     <label for="feedback-note" data-i18n="feedbackPrompt">Which part needs attention?</label>
     <textarea id="feedback-note" rows="5" maxlength="500" required aria-describedby="feedback-notice"></textarea>
     <p id="feedback-notice" data-i18n="feedbackNotice">Write up to 500 characters here. On GitHub you can add details and publish publicly under your account.</p>
