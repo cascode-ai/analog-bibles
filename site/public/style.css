@@ -532,13 +532,13 @@ figure.diagram figcaption { margin-top: 4px; color: var(--muted); font-size: 12p
 
 /* Quiet textbook typography, shared by all three solution views. */
 .solution-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 22px; background: var(--surface); }
-.solution-tabs button { flex: 0 1 auto; min-width: 0; padding: 12px 10px 10px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted); font-size: 13px; cursor: pointer; }
-.solution-tabs button:hover { color: var(--text); background: var(--surface-muted); }
-.solution-tabs button[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
-.solution-tabs button[hidden], .solution-content[hidden] { display: none; }
+.solution-tablist button { flex: 0 1 auto; min-width: 0; padding: 12px 10px 10px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted); font-size: 13px; cursor: pointer; }
+.solution-tablist button:hover { color: var(--text); background: var(--surface-muted); }
+.solution-tablist button[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+.solution-tablist button[hidden], .solution-content[hidden] { display: none; }
 .solution-tabs .tab-steps { display: block; color: var(--muted); font-size: 11px; font-weight: 400; }
 .solution-tabs .tab-steps:empty { display: none; }
-.solution-tabs button:focus-visible, .solution-content:focus-visible, .solution-content summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 3px; }
+.solution-tablist button:focus-visible, .solution-content:focus-visible, .solution-content summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 3px; }
 .solution-content { min-width: 0; padding-bottom: 12px; font-size: 16px; line-height: 1.75; }
 /* Bound the reading material, not the resizable pane or its tabs. Language is
    attached to the actual Markdown, so English originals and grading stay English. */
@@ -581,7 +581,7 @@ figure.diagram figcaption { margin-top: 4px; color: var(--muted); font-size: 12p
 }
 @media (max-width: 600px) {
   .solution-tabs { gap: 0; margin-bottom: 18px; }
-  .solution-tabs button { padding: 10px 6px; font-size: 12px; }
+  .solution-tablist button { padding: 10px 6px; font-size: 12px; }
 }
 
 /* At narrow widths or short window heights, use normal page scrolling so
@@ -761,7 +761,84 @@ figure.diagram figcaption { margin-top: 4px; color: var(--muted); font-size: 12p
 .navigation-quick-actions { display: none; padding: 0 16px 12px; }
 .navigation-quick-actions .btn { min-height: 44px; }
 .shortcuts-dialog { width: min(32rem, calc(100% - 24px)); border-radius: 12px; }
-.feedback-open { margin-block: .75rem; }
+.solution-tablist { display: flex; flex: 0 1 auto; gap: inherit; min-width: 0; }
+.solution-tabs { flex-wrap: wrap; }
+.solution-tabs .feedback-open {
+  align-self: center;
+  justify-content: center;
+  margin: 3px 2px 3px auto;
+  min-height: 36px;
+  padding-inline: 10px;
+  border-color: var(--border-strong);
+  border-radius: 999px;
+  color: var(--accent);
+  background: var(--surface-raised);
+  font-size: 12px;
+  font-weight: 600;
+}
+.solution-tabs .feedback-open:hover:enabled { border-color: var(--accent); background: var(--accent-soft); }
+.solution-tabs .feedback-open:focus-visible { outline-offset: 0; }
+.chapter-picker {
+  margin-top: 14px;
+  padding: 11px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-inset);
+  box-shadow: inset 0 1px 0 var(--surface-raised);
+}
+.chapter-picker > label, .chapter-picker > div > label {
+  display: block;
+  margin: 0 0 6px;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+.chapter-picker > div {
+  margin-top: 11px;
+  padding-top: 11px;
+  border-top: 1px solid var(--border);
+}
+.chapter-picker select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 38px;
+  padding: 0 30px 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  color: var(--text);
+  background: var(--surface-raised);
+  font: inherit;
+  font-size: 13px;
+  box-shadow: 0 1px 2px rgb(20 30 42 / 5%);
+  cursor: pointer;
+}
+.chapter-picker select:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+.chapter-picker select:focus-visible {
+  outline: 2px solid var(--oxide);
+  outline-offset: 2px;
+  border-color: var(--accent);
+}
+.chapter-picker select:disabled {
+  color: var(--muted);
+  background: var(--surface-muted);
+  cursor: not-allowed;
+  opacity: .8;
+}
+.navigation-dialog .chapter-picker {
+  margin-top: 16px;
+  padding: 12px;
+}
+.navigation-dialog .chapter-picker select {
+  min-height: 44px;
+  font-size: 16px;
+}
+@media (max-width: 600px) {
+  .chapter-picker { padding: 10px; }
+  .solution-tabs .feedback-open { min-height: 44px; }
+}
 .feedback-dialog { width: min(30rem, calc(100% - 24px)); border-radius: 12px; overflow-y: auto; }
 #feedback-form { padding: 0 16px 16px; }
 #feedback-form p { font-size: .875rem; color: var(--muted); }
@@ -876,9 +953,9 @@ body[data-mode="browse"] #mode-browse, body[data-mode="review"] #mode-review {
   isolation: isolate;
   box-shadow: 0 1px 0 var(--surface-answer);
 }
-.solution-tabs button { color: var(--muted); }
-.solution-tabs button:hover { background: var(--surface-inset); color: var(--text); }
-.solution-tabs button[aria-selected="true"] { color: var(--oxide); border-bottom-color: var(--oxide); }
+.solution-tablist button { color: var(--muted); }
+.solution-tablist button:hover { background: var(--surface-inset); color: var(--text); }
+.solution-tablist button[aria-selected="true"] { color: var(--oxide); border-bottom-color: var(--oxide); }
 .solution-tools { background: var(--surface-answer); border-bottom-color: var(--border); background-clip: padding-box; isolation: isolate; box-shadow: 0 1px 0 var(--surface-answer); }
 .solution-tools button { background: var(--surface-raised); }
 
@@ -921,7 +998,7 @@ body[data-mode="browse"] #mode-browse, body[data-mode="review"] #mode-review {
   .single-reading .reader .question-panel { padding-bottom: 18px; border-bottom: 1px solid var(--border-strong); }
   .single-reading .reader .solution-panel { padding-top: 14px; }
   .solution-tabs { margin-bottom: 14px; }
-  .solution-tabs button { padding-inline: 8px; }
+  .solution-tablist button { padding-inline: 8px; }
   .solution-content .md .katex-display, .question-panel .md .katex-display { margin-inline: 0; padding-inline: .7em; }
 }
 
@@ -982,12 +1059,12 @@ body[data-mode="browse"] #mode-browse, body[data-mode="review"] #mode-review {
   border-bottom-color: var(--border-strong);
   border-radius: 10px 10px 0 0;
 }
-.solution-tabs button {
+.solution-tablist button {
   padding-inline: 12px;
   border-radius: 7px 7px 0 0;
   transition: color .18s ease, background-color .18s ease, border-color .18s ease;
 }
-.solution-tabs button[aria-selected="true"] {
+.solution-tablist button[aria-selected="true"] {
   background: var(--surface-raised);
   box-shadow: 0 -2px 0 var(--oxide) inset;
 }
@@ -1038,13 +1115,13 @@ body[data-mode="browse"] #mode-browse, body[data-mode="review"] #mode-review {
 
 @media (max-width: 600px) {
   .single-reading .solution-tabs { padding-inline: 3px; }
-  .solution-tabs button { padding-inline: 8px; }
+  .solution-tablist button { padding-inline: 8px; }
   .solution-tools { border-radius: 8px; }
   .reader-context { inset-inline: 8px; width: auto; margin: 0; padding-inline-start: 11px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .solution-tabs button, .solution-tools button, .reader-context .btn { transition: none; }
+  .solution-tablist button, .solution-tools button, .reader-context .btn { transition: none; }
 }
 
 /* Reader refinement: a quieter chrome and a stronger question identity. */
@@ -1084,7 +1161,7 @@ body[data-mode="browse"] #mode-browse, body[data-mode="review"] #mode-review {
 .toolbar-main > .btn { border-color: transparent; background: transparent; }
 .toolbar-main > .btn:hover { border-color: var(--border); background: var(--surface-inset); }
 .toolbar .steps #prev, .toolbar .steps #next { background: var(--surface-raised); border-color: var(--border); font-size: 18px; }
-.solution-tabs button[aria-selected="true"] { background: var(--oxide-soft); }
+.solution-tablist button[aria-selected="true"] { background: var(--oxide-soft); }
 
 .single-reading .reader > .head { padding-block: 18px 16px; }
 .single-reading .reader .head .problem-title { font-size: clamp(16px, 2vw, 20px); letter-spacing: -.02em; }

@@ -31,6 +31,9 @@ const STRINGS = {
     visits: (uv, pv) => `${uv} visitors · ${pv} views`,
     sideWidthTitle: "Drag to resize; double-click to reset",
     book: "Book",
+    chapterPicker: "Chapter",
+    allChapters: "All chapters",
+    chapterQuestion: "Question in chapter",
     difficulty: "Difficulty",
     status: "Status",
     name: "Name",
@@ -199,6 +202,9 @@ const STRINGS = {
     visits: (uv, pv) => `${uv} 位访客 · ${pv} 次浏览`,
     sideWidthTitle: "拖动调整宽度，双击恢复默认",
     book: "教材",
+    chapterPicker: "章节",
+    allChapters: "全部章节",
+    chapterQuestion: "本章题目",
     difficulty: "难度",
     status: "状态",
     name: "署名",
@@ -333,7 +339,7 @@ const STRINGS = {
     downloadImage: "下载原图",
     downloadFailed: "图片下载失败。",
     unreviewed: "未审核",
-    feedback: "反馈这道题",
+    feedback: "反馈此题",
     feedbackPrompt: "哪一步有疑问？",
     feedbackNotice: "这里可写 500 字。前往 GitHub 后可继续补充，并以你的账号公开发布。",
     feedbackContinue: "前往 GitHub 提交",
@@ -403,6 +409,7 @@ const state = {
   summary: {},
   mine: {},
   scope: BOOKS.some((b) => b.key === params.get("scope")) ? params.get("scope") : "all",
+  chapter: params.get("chapter") || "",
   level: LEVELS.includes(params.get("level")) ? params.get("level") : "all",
   status: mode === "review" && STATUSES.some((s) => s.key === params.get("status")) ? params.get("status") : "all",
   search: "",
@@ -783,8 +790,11 @@ function shuffle(list) {
   return out;
 }
 
-function matches(q, { scope = state.scope, level = state.level, status = state.status } = {}) {
+const chapterOf = (q) => `${q.book}:${q.ch}`;
+
+function matches(q, { scope = state.scope, level = state.level, status = state.status, chapter = state.chapter } = {}) {
   if (scope !== "random" && scope !== "all" && q.book !== scope) return false;
+  if (chapter && chapterOf(q) !== chapter) return false;
   if (level !== "all" && q.level !== level) return false;
   const s = state.summary[q.id];
   if (status === "unseen" && state.mine[q.id]) return false;
@@ -917,17 +927,51 @@ function updateSearchCurrent() {
   results.querySelector(`[data-search-id="${currentId}"]`)?.setAttribute("aria-current", "true");
 }
 
+function chapterChoices() {
+  const chapters = new Map();
+  if (state.scope === "random") return chapters;
+  for (const q of state.all) {
+    if (state.scope !== "all" && q.book !== state.scope) continue;
+    const key = chapterOf(q);
+    if (!chapters.has(key)) chapters.set(key, { book: q.book, chapter: q.ch, count: 0 });
+    if (matches(q, { chapter: "" })) chapters.get(key).count++;
+  }
+  return chapters;
+}
+
+function renderChapterPicker() {
+  const select = $("chapter-select");
+  const choices = chapterChoices();
+  select.replaceChildren(new Option(t("allChapters"), ""));
+  for (const [key, { book, chapter, count }] of choices) {
+    const name = t("chapter", chapter);
+    const label = state.scope === "all" ? `${bookName(book)} · ${name}` : name;
+    const option = new Option(`${label} (${num(count)})`, key);
+    option.disabled = !count && key !== state.chapter;
+    select.add(option);
+  }
+  select.value = state.chapter;
+  select.disabled = !choices.size;
+
+  const questions = $("chapter-question");
+  $("chapter-questions").hidden = !state.chapter;
+  questions.replaceChildren(...(state.chapter ? state.cards.map(q =>
+    new Option(`${t("exercise", q.ex)} · ${q.id}`, q.id)) : []));
+  questions.disabled = !state.chapter || !state.cards.length;
+}
+
 function renderSide() {
   const row = (key, label, on, count, kind) =>
     `<button type="button" class="row${on ? " on" : ""}" data-kind="${kind}" data-key="${key}">` +
     `<span>${esc(label)}</span><span class="n">${num(count)}</span></button>`;
   $("scopes").innerHTML = BOOKS.map((b) =>
     row(b.key, b.label ? t(b.label) : bookName(b.key), b.key === state.scope,
-      state.all.filter((q) => matches(q, { scope: b.key })).length, "scope")).join("");
+      state.all.filter((q) => matches(q, { scope: b.key, chapter: b.key === state.scope ? state.chapter : "" })).length, "scope")).join("");
   $("levels").innerHTML = LEVELS.map((l) =>
     row(l, t(l), l === state.level, state.all.filter((q) => matches(q, { level: l })).length, "level")).join("");
   $("statuses").innerHTML = STATUSES.map((s) =>
     row(s.key, t(s.label), s.key === state.status, state.all.filter((q) => matches(q, { status: s.key })).length, "status")).join("");
+  renderChapterPicker();
   renderSearchResults();
 }
 
@@ -949,7 +993,9 @@ function renderProgress() {
 function syncUrl() {
   const q = state.cards[state.index];
   updateSearchCurrent();
+  if (state.chapter) $("chapter-question").value = q?.id || "";
   const parts = [`scope=${state.scope}`];
+  if (state.chapter) parts.push(`chapter=${encodeURIComponent(state.chapter)}`);
   if (state.level !== "all") parts.push(`level=${state.level}`);
   if (state.status !== "all") parts.push(`status=${state.status}`);
   if (q) parts.push(`id=${encodeURIComponent(q.id)}`);
@@ -1070,8 +1116,11 @@ function cardBody(q, reviewing = false) {
       </section>
       <div class="pane-resizer" role="separator" tabindex="0" aria-label="${esc(t("solution"))}" aria-orientation="vertical" aria-valuemin="25" aria-valuemax="70" aria-valuenow="40"></div>
       <section class="panel solution-panel" tabindex="-1" role="region" aria-label="${esc(t("solution"))}">
-        <div class="solution-tabs" role="tablist" aria-label="${esc(t("solution"))}">
-          ${["answer", "detailed", "grading"].map((key) => `<button type="button" role="tab" id="${q.id}-tab-${key}" aria-controls="${q.id}-panel-${key}" aria-selected="${key === "answer"}" tabindex="${key === "answer" ? 0 : -1}" data-solution-tab="${key}"${key !== "answer" ? " hidden" : ""}><span class="tab-label">${t(key)}</span>${key === "detailed" ? '<span class="tab-steps"></span>' : ""}</button>`).join("")}
+        <div class="solution-tabs">
+          <div class="solution-tablist" role="tablist" aria-label="${esc(t("solution"))}">
+            ${["answer", "detailed", "grading"].map((key) => `<button type="button" role="tab" id="${q.id}-tab-${key}" aria-controls="${q.id}-panel-${key}" aria-selected="${key === "answer"}" tabindex="${key === "answer" ? 0 : -1}" data-solution-tab="${key}"${key !== "answer" ? " hidden" : ""}><span class="tab-label">${t(key)}</span>${key === "detailed" ? '<span class="tab-steps"></span>' : ""}</button>`).join("")}
+          </div>
+          ${!reviewing && q.reviewStatus === "APPROVED" ? `<button type="button" class="btn feedback-open" aria-haspopup="dialog" aria-controls="feedback-dialog" disabled>${t("feedback")}</button>` : ""}
         </div>
         <div class="solution-content" role="tabpanel" id="${q.id}-panel-answer" aria-labelledby="${q.id}-tab-answer" tabindex="-1" data-solution-content="answer">
         <div class="md q-answer"><p class="empty">${t("loading")}</p></div>
@@ -1095,7 +1144,6 @@ function cardBody(q, reviewing = false) {
         </div>` : ""}
         <div class="solution-content grading" role="tabpanel" id="${q.id}-panel-grading" aria-labelledby="${q.id}-tab-grading" tabindex="-1" data-solution-content="grading" hidden><div class="md"></div></div>
         ${reviewing ? `<details class="others" id="others"><summary>${t("othersLoading")}</summary></details>` : ""}
-        ${!reviewing && q.reviewStatus === "APPROVED" ? `<button type="button" class="btn feedback-open" aria-haspopup="dialog" aria-controls="feedback-dialog" disabled>${t("feedback")}</button>` : ""}
       </section>
     </div>`;
 }
@@ -2230,6 +2278,15 @@ function toggleFlag(key) {
 
 // ---------- position and chapters ----------
 
+function adjacentChapter(dir) {
+  const select = $("chapter-select");
+  for (let index = select.selectedIndex + dir; index > 0 && index < select.options.length; index += dir) {
+    const option = select.options[index];
+    if (!option.disabled) return option.value;
+  }
+  return "";
+}
+
 // The toolbar's "n / total": a box to type a number into, the total, and the
 // current question's chapter. Chapters step only within one book, in order.
 function updatePosition() {
@@ -2244,7 +2301,7 @@ function updatePosition() {
   const byChapter = state.scope !== "random";
   $("chapter").textContent = q && byChapter ? (state.scope === "all" ? `${bookName(q.book)} · ` : "") + t("chapter", q.ch) : "";
   for (const id of ["prev-ch", "next-ch"]) {
-    $(id).disabled = !byChapter || !total;
+    $(id).disabled = !byChapter || (state.chapter ? !adjacentChapter(id === "prev-ch" ? -1 : 1) : !total);
     $(id).title = byChapter ? t(id === "prev-ch" ? "prevCh" : "nextCh") : t("chapterNeedsBook");
   }
 }
@@ -2252,9 +2309,14 @@ function updatePosition() {
 // To the first question of the next chapter (dir 1), or of this chapter's
 // start and then the previous chapter's (dir -1), as a book's « » do.
 function jumpChapter(dir) {
-  if (state.scope === "random" || !state.cards.length) return;
+  if (state.scope === "random") return;
+  if (state.chapter) {
+    const next = adjacentChapter(dir);
+    if (next) selectChapter(next);
+    return;
+  }
+  if (!state.cards.length) return;
   const cards = state.cards;
-  const chapterOf = (q) => `${q.book}:${q.ch}`;
   const here = chapterOf(cards[state.index]);
   let at = state.index;
   if (dir > 0) {
@@ -2366,6 +2428,7 @@ document.addEventListener("click", async (event) => {
     downloadImage(target.dataset.downloadImage);
   } else if (target.classList.contains("row")) {
     const keep = state.cards[state.index]?.id;
+    if (target.dataset.kind === "scope" && target.dataset.key !== state.scope) state.chapter = "";
     state[target.dataset.kind] = target.dataset.key;
     refilter(keep);
     // A new filter starts the list from its top.
@@ -2530,6 +2593,22 @@ $("search").addEventListener("input", (event) => {
   if (!event.isComposing) searchTimer = setTimeout(() => setSearch(event.target.value), 150);
 });
 $("search").addEventListener("compositionend", (event) => setSearch(event.target.value));
+function selectChapter(chapter) {
+  const current = state.cards[state.index]?.id;
+  state.chapter = chapter;
+  refilter(current);
+  render(state.index);
+}
+
+$("chapter-select").addEventListener("change", (event) => selectChapter(event.target.value));
+$("chapter-question").addEventListener("change", (event) => {
+  const id = event.target.value;
+  const at = state.cards.findIndex((q) => q.id === id);
+  if (at < 0) return;
+  if (navigationDialog.open) closeNavigation();
+  if (mode === "browse" && !state.focus) render(at);
+  else go(at);
+});
 $("search-matches").addEventListener("click", (event) => {
   const id = event.target.closest("[data-search-id]")?.dataset.searchId;
   const at = state.cards.findIndex((q) => q.id === id);
@@ -2757,6 +2836,7 @@ $("feedback-form").addEventListener("formdata", event => {
     return;
   }
   state.shuffled = shuffle(state.all);
+  if (state.chapter && !chapterChoices().has(state.chapter)) state.chapter = "";
   if (mode === "review") {
     if (!reviewKey) return askForKey(false);
     try {
@@ -2775,6 +2855,7 @@ $("feedback-form").addEventListener("formdata", event => {
     // The linked question is outside the filters in the link: show it among all.
     state.level = "all";
     state.status = "all";
+    if (!state.all.some(q => q.id === wanted && chapterOf(q) === state.chapter)) state.chapter = "";
     refilter(wanted);
   }
   state.ready = true;
