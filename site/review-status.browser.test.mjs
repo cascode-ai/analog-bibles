@@ -43,6 +43,8 @@ test("approved questions prefill a GitHub Issue from the selected card and answe
   await b.open("/browse?scope=razavi&id=R002&view=focus&lang=zh");
   const card = 'document.querySelector("[data-qid=R002]")';
   await b.waitFor(`${card}?.querySelector('.feedback-open:enabled')`);
+  assert.equal(await b.evaluate(`${card}.querySelector('.solution-tabs > .feedback-open').textContent`), "反馈此题");
+  assert.equal(await b.evaluate(`${card}.querySelector('.feedback-open').closest('[role="tablist"]') === null`), true);
   await b.evaluate(`${card}.querySelector('[data-solution-tab="grading"]').click(); ${card}.querySelector('.feedback-open').click()`);
   assert.equal(await b.evaluate('document.activeElement.id'), "feedback-note");
   assert.equal(await b.evaluate('$("feedback-continue").disabled'), true);
@@ -78,6 +80,8 @@ test("approved questions prefill a GitHub Issue from the selected card and answe
   await b.open("/browse?id=R377&lang=en");
   assert.equal(await b.evaluate('document.querySelector("[data-qid=R377] .feedback-open")'), null);
   await b.open("/browse?id=R001&lang=en");
-  assert.equal(await b.evaluate('document.querySelector(".feedback-open").textContent'), "Report a problem");
+  assert.equal(await b.evaluate('document.querySelector(".solution-tabs > .feedback-open").textContent'), "Report a problem");
+  await b.open("/review?id=R001&lang=en");
+  assert.equal(await b.evaluate('document.querySelector(".feedback-open")'), null);
   assert.deepEqual(b.errors, []);
 });

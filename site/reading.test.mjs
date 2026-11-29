@@ -4,6 +4,46 @@ import path from "node:path";
 import { test } from "node:test";
 import { startBrowser } from "./test-browser.mjs";
 
+test("chapter picker filters a textbook and opens a specific exercise", { timeout: 120000 }, async (t) => {
+  const b = await startBrowser();
+  t.after(() => b.close());
+  await b.viewport(1440, 960);
+  await b.open("/browse?lang=zh");
+  await b.evaluate(`document.querySelector('#scopes [data-key="razavi"]').click()`);
+  const chooseChapter = (key) => b.evaluate(`(() => {
+    const select = $("chapter-select");
+    select.value = ${JSON.stringify(key)};
+    select.dispatchEvent(new Event("change"));
+  })()`);
+  await chooseChapter("razavi:2");
+  const choices = await b.evaluate(`Array.from($("chapter-question").options, option => option.value)`);
+  assert.ok(choices.length > 1);
+  assert.deepEqual(choices, await b.evaluate(`state.all.filter(q => q.book === "razavi" && q.ch === 2).map(q => q.id)`));
+  await b.evaluate(`$("chapter-question").value = ${JSON.stringify(choices[1])};
+    $("chapter-question").dispatchEvent(new Event("change"))`);
+  await b.waitFor(`$("item").dataset.qid === ${JSON.stringify(choices[1])}`);
+  const path = await b.evaluate("location.pathname + location.search");
+  const params = new URLSearchParams(path.split("?")[1]);
+  assert.equal(params.get("chapter"), "razavi:2");
+  assert.equal(params.get("id"), choices[1]);
+
+  await b.viewport(390, 844);
+  await b.open(path);
+  await b.waitFor(`$("chapter-question").value === ${JSON.stringify(choices[1])}`);
+  await b.evaluate(`$("navigation-trigger").click()`);
+  await b.waitFor(`$("navigation-dialog").open && $("navigation-dialog").contains($("chapter-select"))`);
+  await chooseChapter("razavi:3");
+  await b.evaluate(`$("chapter-question").selectedIndex = 1;
+    $("chapter-question").dispatchEvent(new Event("change"))`);
+  assert.equal(await b.evaluate(`$("navigation-dialog").open`), false);
+  assert.equal(await b.evaluate(`$("item").dataset.qid === $("chapter-question").value`), true);
+  await b.evaluate(`$("next-ch").click()`);
+  assert.equal(await b.evaluate(`$("chapter-select").value`), "razavi:4");
+  await b.open("/browse?scope=gray&chapter=razavi%3A2&lang=en");
+  assert.equal(await b.evaluate(`new URLSearchParams(location.search).has("chapter")`), false);
+  assert.deepEqual(b.errors, []);
+});
+
 test("reading layout and existing browser behavior", { timeout: 180000 }, async (t) => {
   const b = await startBrowser();
   t.after(() => b.close());
@@ -171,6 +211,8 @@ test("reading layout and existing browser behavior", { timeout: 180000 }, async 
     await b.open("/browse?scope=razavi&id=R050&view=focus");
     await click('[data-solution-tab="detailed"]');
     await b.evaluate('document.querySelector("[data-solution-tab=detailed]").focus()');
+    await b.cdp("Input.dispatchKeyEvent", {type:"keyDown",key:"Tab",code:"Tab"});
+    assert.equal(await b.evaluate('document.activeElement.matches(".feedback-open")'), true);
     await b.cdp("Input.dispatchKeyEvent", {type:"keyDown",key:"Tab",code:"Tab"});
     assert.equal(await b.evaluate('document.activeElement.matches("[data-current-step-toggle]")'), true);
   });
