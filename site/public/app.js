@@ -169,8 +169,21 @@ const STRINGS = {
     downloadFailed: "Could not download this image.",
     unreviewed: "Unreviewed",
     feedback: "Report a problem",
-    feedbackPrompt: "Which part needs attention?",
-    feedbackNotice: "Write up to 500 characters here. On GitHub you can add details and publish publicly under your account.",
+    feedbackPrompt: "Describe the problem",
+    feedbackArea: "Where is the problem?",
+    feedbackType: "What kind of problem is it?",
+    feedbackTypeHint: "Choose the closest match. You can explain the details below.",
+    feedbackConceptual: "Answer or conceptual error",
+    feedbackMath: "Formula, calculation, or unit error",
+    feedbackFigure: "Circuit diagram, plot, or image error",
+    feedbackTranslation: "English and Chinese do not match",
+    feedbackFormatting: "Formatting, formula display, or link problem",
+    feedbackOther: "Other",
+    feedbackQuestion: "Question or question figure",
+    feedbackAnswer: "Reference answer",
+    feedbackDetailed: "Detailed solution",
+    feedbackGrading: "Grading notes",
+    feedbackNotice: "This opens a public GitHub Issue. Your report is reviewed by maintainers and does not change the answer’s review status automatically.",
     feedbackContinue: "Continue to GitHub",
     reviewThisTitle: "Review this question: pass it, report an issue or comment (maintainers)",
     bookName: { razavi: "Razavi", gray: "Gray", allen: "Allen" },
@@ -340,8 +353,21 @@ const STRINGS = {
     downloadFailed: "图片下载失败。",
     unreviewed: "未审核",
     feedback: "反馈此题",
-    feedbackPrompt: "哪一步有疑问？",
-    feedbackNotice: "这里可写 500 字。前往 GitHub 后可继续补充，并以你的账号公开发布。",
+    feedbackPrompt: "请描述你发现的问题",
+    feedbackArea: "问题在哪个部分？",
+    feedbackType: "问题大致属于哪一类？",
+    feedbackTypeHint: "选择最接近的一项，具体情况可以在下面说明。",
+    feedbackConceptual: "答案或概念错误",
+    feedbackMath: "公式、计算或单位错误",
+    feedbackFigure: "电路图、曲线或图片错误",
+    feedbackTranslation: "中英文内容不一致",
+    feedbackFormatting: "排版、公式显示或链接问题",
+    feedbackOther: "其他问题",
+    feedbackQuestion: "题目或题图",
+    feedbackAnswer: "参考答案",
+    feedbackDetailed: "详细步骤",
+    feedbackGrading: "评分说明",
+    feedbackNotice: "这会打开一个公开的 GitHub Issue。反馈由维护者核对，不会自动改变答案的审核状态。",
     feedbackContinue: "前往 GitHub 提交",
     reviewThisTitle: "进入这道题的审阅：通过、报错、评论（维护者）",
     bookName: { razavi: "Razavi", gray: "Gray", allen: "Allen" },
@@ -371,6 +397,20 @@ const FLAGS = [
   { key: "render", label: "fRender", hotkey: "4" },
   { key: "level", label: "fLevel", hotkey: "5" },
   { key: "other", label: "fOther", hotkey: "6" },
+];
+const FEEDBACK_CATEGORIES = [
+  { key: "conceptual", label: "feedbackConceptual" },
+  { key: "math", label: "feedbackMath" },
+  { key: "figure", label: "feedbackFigure" },
+  { key: "translation", label: "feedbackTranslation" },
+  { key: "formatting", label: "feedbackFormatting" },
+  { key: "other", label: "feedbackOther" },
+];
+const FEEDBACK_AREAS = [
+  { key: "question", label: "feedbackQuestion" },
+  { key: "answer", label: "feedbackAnswer" },
+  { key: "detailed", label: "feedbackDetailed" },
+  { key: "grading", label: "feedbackGrading" },
 ];
 
 const store = {
@@ -535,7 +575,7 @@ const shortcutsDialog = $("shortcuts-dialog");
 const settingsMenu = $("settings-menu");
 
 function updateOverlayState() {
-  document.body.classList.toggle("overlay-open", Boolean(navigationDialog.open || shortcutsDialog.open));
+  document.body.classList.toggle("overlay-open", Boolean(document.querySelector("dialog[open]")));
 }
 
 function restoreNavigation() {
@@ -1120,7 +1160,7 @@ function cardBody(q, reviewing = false) {
           <div class="solution-tablist" role="tablist" aria-label="${esc(t("solution"))}">
             ${["answer", "detailed", "grading"].map((key) => `<button type="button" role="tab" id="${q.id}-tab-${key}" aria-controls="${q.id}-panel-${key}" aria-selected="${key === "answer"}" tabindex="${key === "answer" ? 0 : -1}" data-solution-tab="${key}"${key !== "answer" ? " hidden" : ""}><span class="tab-label">${t(key)}</span>${key === "detailed" ? '<span class="tab-steps"></span>' : ""}</button>`).join("")}
           </div>
-          ${!reviewing && q.reviewStatus === "APPROVED" ? `<button type="button" class="btn feedback-open" aria-haspopup="dialog" aria-controls="feedback-dialog" disabled>${t("feedback")}</button>` : ""}
+        ${!reviewing ? `<button type="button" class="btn feedback-open" aria-haspopup="dialog" aria-controls="feedback-dialog" disabled>${t("feedback")}</button>` : ""}
         </div>
         <div class="solution-content" role="tabpanel" id="${q.id}-panel-answer" aria-labelledby="${q.id}-tab-answer" tabindex="-1" data-solution-content="answer" data-print-label="${esc(t("answer"))}">
         <div class="md q-answer"><p class="empty">${t("loading")}</p></div>
@@ -2815,6 +2855,27 @@ const feedbackNote = $("feedback-note");
 const feedbackDrafts = new Map();
 let feedbackContext;
 
+function feedbackDraftKey() {
+  return feedbackContext ? feedbackContext.key : "";
+}
+
+function selectedFeedbackCategory() {
+  return document.querySelector('input[name="feedback-category"]:checked')?.value || "";
+}
+
+function updateFeedbackSubmit() {
+  $("feedback-continue").disabled = !selectedFeedbackCategory() || !feedbackNote.value.trim();
+}
+
+function renderFeedbackChoices() {
+  $("feedback-area").innerHTML = FEEDBACK_AREAS.map((area) => `<option value="${area.key}">${esc(t(area.label))}</option>`).join("");
+  $("feedback-types").innerHTML = FEEDBACK_CATEGORIES.map((category, index) => `
+    <label class="feedback-choice">
+      <input type="radio" name="feedback-category" value="${category.key}"${index === 0 ? " required" : ""}>
+      <span>${esc(t(category.label))}</span>
+    </label>`).join("");
+}
+
 $("item").addEventListener("click", event => {
   const button = event.target.closest(".feedback-open");
   if (!button) return;
@@ -2830,22 +2891,55 @@ $("item").addEventListener("click", event => {
     key: [q.id, q.v, tab, contentLang].join("/"),
     title: `[${q.id}] ${bookName(q.book)} ${q.ex} · ${t("feedback")}`,
     header: `[${label}](${link.href}) · ${q.v}`,
+    qid: q.id,
+    lang: contentLang,
+    version: q.v,
+    reviewStatus: q.reviewStatus || "UNREVIEWED",
   };
   $("feedback-context").textContent = label;
-  feedbackNote.value = feedbackDrafts.get(feedbackContext.key) || "";
-  $("feedback-continue").disabled = !feedbackNote.value.trim();
+  renderFeedbackChoices();
+  const draft = feedbackDrafts.get(feedbackDraftKey()) || {};
+  $("feedback-area").value = draft.area || tab;
+  const category = [...document.querySelectorAll('input[name="feedback-category"]')].find((input) => input.value === draft.category);
+  if (category) category.checked = true;
+  feedbackNote.value = draft.note || "";
+  updateFeedbackSubmit();
   feedbackDialog.showModal();
   feedbackNote.focus();
 });
 $("feedback-close").onclick = () => feedbackDialog.close();
 feedbackNote.addEventListener("input", () => {
-  $("feedback-continue").disabled = !feedbackNote.value.trim();
-  if (feedbackNote.value) feedbackDrafts.set(feedbackContext.key, feedbackNote.value);
-  else feedbackDrafts.delete(feedbackContext.key);
+  updateFeedbackSubmit();
+  if (feedbackContext) feedbackDrafts.set(feedbackDraftKey(), { area: $("feedback-area").value, category: selectedFeedbackCategory(), note: feedbackNote.value });
+});
+$("feedback-area").addEventListener("change", () => {
+  if (feedbackContext) feedbackDrafts.set(feedbackDraftKey(), { area: $("feedback-area").value, category: selectedFeedbackCategory(), note: feedbackNote.value });
+});
+$("feedback-types").addEventListener("change", () => {
+  updateFeedbackSubmit();
+  if (feedbackContext) feedbackDrafts.set(feedbackDraftKey(), { area: $("feedback-area").value, category: selectedFeedbackCategory(), note: feedbackNote.value });
 });
 $("feedback-form").addEventListener("formdata", event => {
+  const category = selectedFeedbackCategory();
+  const area = $("feedback-area").value;
+  const categoryLabel = FEEDBACK_CATEGORIES.find((item) => item.key === category) || FEEDBACK_CATEGORIES.at(-1);
+  const areaLabel = FEEDBACK_AREAS.find((item) => item.key === area) || FEEDBACK_AREAS[0];
+  const metadata = [
+    "qid=" + feedbackContext.qid,
+    "section=" + area,
+    "lang=" + feedbackContext.lang,
+    "version=" + feedbackContext.version,
+    "category=" + category,
+    "reviewStatus=" + feedbackContext.reviewStatus,
+  ];
+  const details = [
+    `**${t("feedbackArea")}:** ${t(areaLabel.label)}`,
+    `**${t("feedbackType")}:** ${t(categoryLabel.label)}`,
+    `**${t("feedbackPrompt")}:**`,
+    feedbackNote.value.trim(),
+  ].join("\n\n");
   event.formData.set("title", feedbackContext.title);
-  event.formData.set("body", feedbackContext.header + "\n\n" + feedbackNote.value.trim());
+  event.formData.set("body", `${feedbackContext.header}\n\n${details}\n\n<!-- analog-bibles-feedback\n${metadata.join("\n")}\n-->`);
 });
 
 (async () => {

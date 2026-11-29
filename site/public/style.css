@@ -846,6 +846,14 @@ figure.diagram figcaption { margin-top: 4px; color: var(--muted); font-size: 12p
 .feedback-dialog { width: min(30rem, calc(100% - 24px)); border-radius: 12px; overflow-y: auto; }
 #feedback-form { padding: 0 16px 16px; }
 #feedback-form p { font-size: .875rem; color: var(--muted); }
+#feedback-form > label, #feedback-form legend { display: block; margin-top: 14px; color: var(--text); font-size: .875rem; font-weight: 650; }
+#feedback-area { display: block; box-sizing: border-box; width: 100%; min-height: 40px; margin-top: 6px; padding: .55rem .65rem; color: var(--text); background: var(--surface); border: 1px solid var(--border-strong); border-radius: 6px; font: inherit; }
+.feedback-types { margin: 0; padding: 0; border: 0; }
+.feedback-hint { margin: 4px 0 8px; }
+#feedback-types { display: grid; gap: 2px; }
+.feedback-choice { display: flex; align-items: flex-start; gap: 9px; padding: 8px 6px; border-radius: 6px; color: var(--text); cursor: pointer; }
+.feedback-choice:hover { background: var(--surface-muted); }
+.feedback-choice input { flex: none; margin: 3px 0 0; accent-color: var(--accent); }
 #feedback-note { display: block; box-sizing: border-box; width: 100%; margin-top: .5rem; padding: .6rem; resize: vertical; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border-strong); border-radius: 6px; }
 #feedback-continue { min-height: 40px; color: var(--accent); }
 #feedback-continue:disabled { color: var(--muted); opacity: .65; }
