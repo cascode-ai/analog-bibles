@@ -1,5 +1,28 @@
-$M_2$ 构成共源级（common-source stage），以二极管连接（diode-connected）的 $M_3$ 为负载，并以二极管连接的 $M_1$ 作为源极负反馈（source degeneration）：
-$A_v = -\dfrac{g_{m2}r_{O2}R_D}{R_D + r_{O2} + R_S + g_{m2}r_{O2}R_S}$，其中 $R_D = \dfrac{1}{g_{m3}} \| r_{O3}$，$R_S = \dfrac{1}{g_{m1}} \| r_{O1}$。
-当 $r_O$ 很大时：$A_v \approx -\dfrac{g_{m2}/g_{m3}}{1 + g_{m2}/g_{m1}} = -\dfrac{g_{m1}g_{m2}}{g_{m3}(g_{m1} + g_{m2})}$。
+# 参考答案 - R116
 
-- 完全展开形式：$A_v = -g_{m2}r_{O2}r_{O3}(1 + g_{m1}r_{O1})/D$，$D = r_{O1} + r_{O2} + r_{O3} + g_{m1}r_{O1}r_{O2} + g_{m1}r_{O1}r_{O3} + g_{m2}r_{O1}r_{O2} + g_{m3}r_{O1}r_{O3} + g_{m3}r_{O2}r_{O3} + (g_{m1} + g_{m2})g_{m3}r_{O1}r_{O2}r_{O3}$。
+## 参考答案
+
+$M_2$ 共源级的精确小信号增益为
+
+$$
+A_v=\frac{v_{out}}{v_{in}}=-\frac{g_{m2}r_{O2}R_D}{R_D+r_{O2}+R_S+g_{m2}r_{O2}R_S}.
+$$
+
+二极管连接的负载 $M_3$ 与引入源极负反馈的 $M_1$ 分别给出
+
+$$
+R_D=\frac{1}{g_{m3}}\parallel r_{O3},\qquad R_S=\frac{1}{g_{m1}}\parallel r_{O1}.
+$$
+
+若 $R_D+R_S\ll r_{O2}(1+g_{m2}R_S)$、$g_{m1}r_{O1}\gg1$ 且 $g_{m3}r_{O3}\gg1$，则
+
+$$
+A_v\approx -\frac{g_{m1}g_{m2}}{g_{m3}(g_{m1}+g_{m2})}.
+$$
+
+## 评分说明
+
+- +2 分。给出带源极负反馈的精确共源增益，使用 $R_D=(1/g_{m3})\parallel r_{O3}$ 和 $R_S=(1/g_{m1})\parallel r_{O1}$，或给出等价形式。
+- +1 分。明确将大 $r_O$ 增益作为近似给出，或有一处代数笔误。
+- 0 分。方法正确，但因代数错误得到错误的最终表达式。
+- −2 分。明确忽略 $M_1$ 的源极负反馈并给出 $-g_{m2}/g_{m3}$ 型增益、把输出取在 $M_2$ 源极、断言增益为正，或把二极管连接器件只用 $r_O$ 代替。

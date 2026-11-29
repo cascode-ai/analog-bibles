@@ -1,6 +1,6 @@
 # Detailed solution - R119
 
-**Approach.** The output is the **source** of $M_2$, so $M_2$ is a source follower loaded by the NMOS current source $M_1$, with its drain fed by the PMOS current source $M_3$ (so the drain is *not* at ac ground). Reduce both current sources to their output resistances, find the single current through the stack, and multiply it by the source resistance.
+Approach. The output is the source of $M_2$, so $M_2$ is a source follower loaded by the NMOS current source $M_1$, with its drain fed by the PMOS current source $M_3$ (so the drain is *not* at ac ground). Reduce both current sources to their output resistances, find the single current through the stack, and multiply it by the source resistance.
 
 ### Step 1 — Small-signal model and the stack current
 
@@ -44,9 +44,9 @@ Each small term is of order $1/(g_mr_O) \ll 1$, so
 
 $$A_v \approx 1 - \frac{1}{g_{m2}r_{O2}} - \frac{1}{g_{m2}r_{O1}} - \frac{r_{O3}}{g_{m2}r_{O1}r_{O2}}:$$
 
-**slightly below 1**. For example, with $r_{O1} = r_{O2} = r_{O3}$ and $g_{m2}r_{O2} = 50$, $A_v = 50/(3 + 50) \approx 0.94$.
+slightly below 1. For example, with $r_{O1} = r_{O2} = r_{O3}$ and $g_{m2}r_{O2} = 50$, $A_v = 50/(3 + 50) \approx 0.94$.
 
-**Comparison with a grounded drain.** With $r_{O3} \to 0$, dividing numerator and denominator by $r_{O1} + r_{O2}$,
+Comparison with a grounded drain. With $r_{O3} \to 0$, dividing numerator and denominator by $r_{O1} + r_{O2}$,
 
 $$\frac{g_{m2}r_{O1}r_{O2}}{r_{O1} + r_{O2} + g_{m2}r_{O1}r_{O2}} = \frac{g_{m2}(r_{O1}\parallel r_{O2})}{1 + g_{m2}(r_{O1}\parallel r_{O2})},$$
 
@@ -58,8 +58,8 @@ $$A_v = \frac{g_{m2}r_{O1}r_{O2}}{r_{O1} + r_{O2} + r_{O3} + g_{m2}r_{O1}r_{O2}}
 
 a positive gain slightly below 1 (the shortfall is of order $1/(g_mr_O)$).
 
-**Common mistake.** Reading the output at the drain of $M_2$, or giving an inverting gain. The output is the source of $M_2$ (and the drain of $M_1$), so $v_{out}$ moves with $v_{in}$.
+Common mistake. Reading the output at the drain of $M_2$, or giving an inverting gain. The output is the source of $M_2$ (and the drain of $M_1$), so $v_{out}$ moves with $v_{in}$.
 
-**Common mistake.** Treating the drain of $M_2$ as ac ground without saying so, which drops $r_{O3}$ and gives $g_{m2}r_{O1}r_{O2}/(r_{O1} + r_{O2} + g_{m2}r_{O1}r_{O2})$. That is a reasonable *approximation*, but the drain node moves and $r_{O3}$ belongs in the exact denominator.
+Common mistake. Treating the drain of $M_2$ as ac ground without saying so, which drops $r_{O3}$ and gives $g_{m2}r_{O1}r_{O2}/(r_{O1} + r_{O2} + g_{m2}r_{O1}r_{O2})$. That is a reasonable *approximation*, but the drain node moves and $r_{O3}$ belongs in the exact denominator.
 
-**Common mistake.** A gain of exactly 1 or larger. With finite $r_O$'s, part of $v_{in}$ always appears across $v_{gs2}$, so $A_v < 1$.
+Common mistake. A gain of exactly 1 or larger. With finite $r_O$'s, part of $v_{in}$ always appears across $v_{gs2}$, so $A_v < 1$.

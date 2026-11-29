@@ -1,4 +1,16 @@
-$A_v = \dfrac{(1 + g_{m1}r_{O1})R_L}{r_{O1} + R_L}$，其中 $R_L = r_{O2} + r_{O3} + g_{m2}r_{O2}r_{O3}$ 为 PMOS 共源共栅（cascode）负载的电阻；由于 $R_L \gg r_{O1}$，$A_v \approx 1 + g_{m1}r_{O1}$（同相）。
+# 参考答案 - R115
+
+## 参考答案
+
+$A_v = \dfrac{(1 + g_{m1}r_{O1})R_L}{r_{O1} + R_L}$，其中 $R_L = r_{O2} + r_{O3} + g_{m2}r_{O2}r_{O3}$ 为 PMOS 共源共栅（cascode）负载的电阻；当 $R_L \gg r_{O1}$ 时，$A_v \approx 1 + g_{m1}r_{O1}$（同相）。
 
 - $M_1$ 是一个 NMOS 共栅级（common-gate stage）：栅极接 $V_{b1}$，源极由 $v_{in}$ 驱动，漏极接输出端；$M_2$–$M_3$ 构成 PMOS 共源共栅电流源（current source），其输出电阻（output resistance）为 $R_L$。
 - 信号源内阻为零，在输出端列基尔霍夫电流定律（KCL）方程：$(v_{out} - v_{in})/r_{O1} - g_{m1}v_{in} + v_{out}/R_L = 0$ → $v_{out}(1/R_L + 1/r_{O1}) = v_{in}(g_{m1} + 1/r_{O1})$。
+
+
+## 评分说明
+
+- +2 分。给出上述增益表达式或等价形式，并使用精确的共源共栅负载电阻。若说明 $g_{m2}r_{O2}r_{O3}\gg r_{O2}+r_{O3}$，也可在该增益式中使用 $R_L\approx g_{m2}r_{O2}r_{O3}$。
+- +1 分。在 $R_L\gg r_{O1}$ 时给出 $A_v\approx 1+g_{m1}r_{O1}$，或额外满足 $g_{m1}r_{O1}\gg1$ 时给出 $A_v\approx g_{m1}r_{O1}$。其余部分正确而有一处代数笔误，也给 +1 分。
+- 0 分。方法正确，但最终表达式错误。
+- −2 分。明确断言负载只有 $r_{O3}$ 或 $r_{O2}$、增益反相、$M_1$ 是 PMOS 或构成共源级，或使用 $g_{m1}R_L$ 并忽略 $r_{O1}$ 的限制。

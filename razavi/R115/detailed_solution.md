@@ -1,10 +1,12 @@
 # Detailed solution - R115
 
-**Approach.** $M_1$ is a common-gate (CG) stage (gate at a dc bias, input at its source, output at its drain) loaded by the PMOS cascode $M_2$–$M_3$. Reduce the cascode to a single resistance $R_L$, then write KCL at the output and solve for $v_{out}/v_{in}$.
+**Approach:** $M_1$ is a common-gate (CG) stage (gate at a dc bias, input at its source, output at its drain) loaded by the PMOS cascode $M_2$–$M_3$. Reduce the cascode to a single resistance $R_L$, then write KCL at the output and solve for $v_{out}/v_{in}$.
 
 ### Step 1 — Resistance of the cascode load, $R_L$
 
 Call the node between $M_3$ and $M_2$ node $P$. The bias voltages and $V_{DD}$ are ac grounds, and $\gamma = 0$. Apply a test voltage $v_x$ at the output (with $M_1$ removed) and find the current $i_x$ flowing up into the drain of $M_2$ and through $M_3$ to $V_{DD}$.
+
+The source of PMOS $M_3$ is at $V_{DD}$ and its drain is at $P$. The source of PMOS $M_2$ is at $P$ and its drain is at the output. Both gates are at AC ground through their DC bias connections.
 
 <!-- diagram: diagram-01.cir -->
 
@@ -16,9 +18,9 @@ Substituting $v_P = i_xr_{O3}$ and multiplying by $r_{O2}$:
 
 $$i_xr_{O2} = -g_{m2}r_{O2}r_{O3}\,i_x + v_x - i_xr_{O3},$$
 
-$$R_L = \frac{v_x}{i_x} = r_{O2} + r_{O3} + g_{m2}r_{O2}r_{O3} \approx g_{m2}r_{O2}r_{O3}\quad(g_{m2}r_{O2} \gg 1).$$
+$$R_L=\frac{v_x}{i_x}=r_{O2}+r_{O3}+g_{m2}r_{O2}r_{O3}.$$
 
-The cascode multiplies $r_{O3}$ by roughly the intrinsic gain $g_{m2}r_{O2}$.
+When $g_{m2}r_{O2}r_{O3}\gg r_{O2}+r_{O3}$, the cascode resistance is approximately $g_{m2}r_{O2}r_{O3}$.
 
 ### Step 2 — Small-signal model of the CG stage
 
@@ -50,20 +52,18 @@ Substituting $R_L$ from Step 1:
 
 $$A_v = \frac{(1 + g_{m1}r_{O1})\,(r_{O2} + r_{O3} + g_{m2}r_{O2}r_{O3})}{r_{O1} + r_{O2} + r_{O3} + g_{m2}r_{O2}r_{O3}}.$$
 
-$R_L \approx g_{m2}r_{O2}r_{O3}$ exceeds $r_{O1}$ by roughly $g_{m2}r_{O2} \gg 1$, so $R_L/(r_{O1} + R_L) \approx 1$ and
+When $R_L\gg r_{O1}$, the factor $R_L/(r_{O1}+R_L)$ approaches 1, so $A_v\approx 1+g_{m1}r_{O1}$. If $g_{m1}r_{O1}\gg 1$ as well, $A_v\approx g_{m1}r_{O1}$.
 
-$$A_v \approx 1 + g_{m1}r_{O1} \approx g_{m1}r_{O1}.$$
-
-**Intuition.** With a nearly ideal current-source load, $M_1$'s current can hardly change. If $v_{in}$ rises by $\Delta v$, $v_{gs1}$ falls by $\Delta v$; to keep the current constant, $v_{ds1}$ must rise by $g_{m1}r_{O1}\Delta v$, so the drain moves by $(1 + g_{m1}r_{O1})\Delta v$ in the same direction as the input. The stage is **non-inverting**, with a gain close to the intrinsic gain of $M_1$.
+Intuition: When $R_L\gg r_{O1}$, $M_1$'s current can hardly change. If $v_{in}$ rises by $\Delta v$, $v_{gs1}$ falls by $\Delta v$; to keep the current constant, $v_{ds1}$ must rise by $g_{m1}r_{O1}\Delta v$, so the drain moves by $(1 + g_{m1}r_{O1})\Delta v$ in the same direction as the input. The stage is non-inverting. Its gain approaches the intrinsic gain of $M_1$ when $g_{m1}r_{O1}\gg 1$ also holds.
 
 ### Result
 
 $$A_v = \frac{(1 + g_{m1}r_{O1})\,R_L}{r_{O1} + R_L},\qquad R_L = r_{O2} + r_{O3} + g_{m2}r_{O2}r_{O3},$$
 
-a positive (non-inverting) gain. Because $R_L \gg r_{O1}$, $A_v \approx 1 + g_{m1}r_{O1}$.
+a positive (non-inverting) gain. When $R_L \gg r_{O1}$, $A_v \approx 1 + g_{m1}r_{O1}$.
 
-**Common mistake.** Taking the load as $r_{O3}$ (or $r_{O2}$) alone, ignoring the cascode. That gives only about $(1 + g_{m1}r_{O1})r_{O3}/(r_{O1} + r_{O3})$, roughly half the correct value for similar $r_O$'s.
+**Common mistake:** Taking the load as $r_{O3}$ (or $r_{O2}$) alone, ignoring the cascode. That gives only about $(1 + g_{m1}r_{O1})r_{O3}/(r_{O1} + r_{O3})$, roughly half the correct value for similar $r_O$'s.
 
-**Common mistake.** A negative gain, or reading $M_1$ as a common-source device. The input drives the *source* of $M_1$: raising it lowers $v_{gs1}$ and the current drawn from the output, so the output rises.
+**Common mistake:** A negative gain, or reading $M_1$ as a common-source device. The input drives the *source* of $M_1$: raising it lowers $v_{gs1}$ and the current drawn from the output, so the output rises.
 
-**Common mistake.** Writing $A_v = g_{m1}R_L$ (the CG gain for $r_{O1} = \infty$). With a load as large as $R_L \approx g_{m2}r_{O2}r_{O3}$, $r_{O1}$ limits the gain to about $1 + g_{m1}r_{O1}$, far below $g_{m1}R_L$.
+**Common mistake:** Writing $A_v = g_{m1}R_L$ (the CG gain for $r_{O1} = \infty$). With a load as large as $R_L \approx g_{m2}r_{O2}r_{O3}$, $r_{O1}$ limits the gain to about $1 + g_{m1}r_{O1}$, far below $g_{m1}R_L$.
