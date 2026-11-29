@@ -2908,6 +2908,12 @@ $("item").addEventListener("click", event => {
   feedbackNote.focus();
 });
 $("feedback-close").onclick = () => feedbackDialog.close();
+$("feedback-continue").addEventListener("click", () => {
+  if (!$("feedback-continue").disabled) {
+    feedbackDialog.close();
+    updateOverlayState();
+  }
+});
 feedbackNote.addEventListener("input", () => {
   updateFeedbackSubmit();
   if (feedbackContext) feedbackDrafts.set(feedbackDraftKey(), { area: $("feedback-area").value, category: selectedFeedbackCategory(), note: feedbackNote.value });
@@ -2919,7 +2925,15 @@ $("feedback-types").addEventListener("change", () => {
   updateFeedbackSubmit();
   if (feedbackContext) feedbackDrafts.set(feedbackDraftKey(), { area: $("feedback-area").value, category: selectedFeedbackCategory(), note: feedbackNote.value });
 });
+$("feedback-form").addEventListener("submit", () => {
+  if (feedbackContext) feedbackDrafts.delete(feedbackDraftKey());
+  feedbackDialog.close();
+  updateOverlayState();
+});
 $("feedback-form").addEventListener("formdata", event => {
+  if (feedbackContext) feedbackDrafts.delete(feedbackDraftKey());
+  feedbackDialog.close();
+  updateOverlayState();
   const category = selectedFeedbackCategory();
   const area = $("feedback-area").value;
   const categoryLabel = FEEDBACK_CATEGORIES.find((item) => item.key === category) || FEEDBACK_CATEGORIES.at(-1);
