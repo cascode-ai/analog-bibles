@@ -10,4 +10,5 @@ $A_v = \dfrac{g_{m1}r_{O1}r_{O2}(g_{m2}R_D - 1)}{R_D + r_{O1} + r_{O2} + g_{m2}r
 
 ## Grading notes
 
-+2: the exact expression or an equivalent form, or the large-$r_O$ result $g_{m1}(R_D - 1/g_{m2})$ clearly stated as an approximation. +1: right structure with one algebra slip. 0: correct node equations but unsolved or wrongly simplified. -2 (asserted as fact): $M_2$ treated as a diode-connected load at the output ($-g_{m1}/g_{m2}$ type), gain $-g_{m1}(R_D + 1/g_{m2})$ with wrong sign structure, or the gate of $M_2$ read as connected to the output.
++2: the exact expression or an equivalent form with $r_{O1}$ and $r_{O2}$. +1: the large-$r_O$ result $g_{m1}(R_D - 1/g_{m2})$ clearly stated as an approximation under $g_{m2}r_{O1},g_{m2}r_{O2}\gg1$ and $R_D\ll g_{m2}r_{O1}r_{O2}$, or one algebra slip. 0: correct node equations but unsolved or wrongly simplified. -2 (asserted as fact): $M_2$ treated as a diode-connected load at the output ($-g_{m1}/g_{m2}$ type), gain $-g_{m1}(R_D + 1/g_{m2})$ with wrong sign structure, or the gate of $M_2$ read as connected to the output.
+

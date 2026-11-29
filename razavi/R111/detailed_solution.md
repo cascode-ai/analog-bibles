@@ -1,6 +1,6 @@
 # Detailed solution - R111
 
-**Approach.** $M_1$ has its gate at the DC bias $V_b$ (an ac ground) and its source driven by the ideal input, so it is a common-gate (CG) stage. $R_1$ sits directly across $M_1$'s drain and source, in parallel with $r_{O1}$, and $R_2$ is the load to $V_{DD}$. Apply KCL at the output of the small-signal model and solve for $v_{out}/v_{in}$.
+Approach. $M_1$ has its gate at the DC bias $V_b$ (an ac ground) and its source driven by the ideal input, so it is a common-gate (CG) stage. $R_1$ sits directly across $M_1$'s drain and source, in parallel with $r_{O1}$, and $R_2$ is the load to $V_{DD}$. Apply KCL at the output of the small-signal model and solve for $v_{out}/v_{in}$.
 
 ### Step 1 — Small-signal model
 
@@ -22,7 +22,7 @@ The left bracket is the total output conductance, $1/(R_1\|R_2\|r_{O1})$, so
 
 $$A_v = \frac{v_{out}}{v_{in}} = \left(g_{m1} + \frac{1}{r_{O1}} + \frac{1}{R_1}\right)\left(R_1\|R_2\|r_{O1}\right).$$
 
-**Expanded form.** Over common denominators,
+Expanded form. Over common denominators,
 
 $$
 \begin{aligned}
@@ -35,15 +35,15 @@ and multiplying, $R_1r_{O1}$ cancels:
 
 $$A_v = \frac{R_2\left(g_{m1}R_1r_{O1} + R_1 + r_{O1}\right)}{R_1R_2 + R_1r_{O1} + R_2r_{O1}} .$$
 
-The gain is **positive**: raising the source voltage reduces $V_{GS}$, so less current is drawn through $R_2$ and the output rises.
+The gain is positive: raising the source voltage reduces $V_{GS}$, so less current is drawn through $R_2$ and the output rises.
 
 ### Step 4 — Cross-check by superposition
 
-**(a) Transistor current alone.** With $v_{gs} = -v_{in}$ the controlled source drives $g_{m1}v_{in}$ *into* the output; with the input node grounded in the resistive paths, $R_1$, $r_{O1}$ and $R_2$ all go from $out$ to ground:
+(a) Transistor current alone. With $v_{gs} = -v_{in}$ the controlled source drives $g_{m1}v_{in}$ *into* the output; with the input node grounded in the resistive paths, $R_1$, $r_{O1}$ and $R_2$ all go from $out$ to ground:
 
 $$v_{out,a} = g_{m1}v_{in}\,(R_1\|R_2\|r_{O1}) .$$
 
-**(b) Resistive path alone** (transistor current zero): $R_1\|r_{O1}$ and $R_2$ form a divider,
+(b) Resistive path alone (transistor current zero): $R_1\|r_{O1}$ and $R_2$ form a divider,
 
 $$v_{out,b} = v_{in}\,\frac{R_2}{R_2 + R_1\|r_{O1}} = v_{in}\,\frac{R_1\|R_2\|r_{O1}}{R_1\|r_{O1}} = v_{in}\left(\frac{1}{R_1} + \frac{1}{r_{O1}}\right)(R_1\|R_2\|r_{O1}) ,$$
 
@@ -55,12 +55,12 @@ matches Step 3.
 
 ### Step 5 — Interpretation and checks
 
-- **The $+1/r_{O1}$ and $+1/R_1$ terms.** Both $r_{O1}$ and $R_1$ connect the output to the input source, so raising $v_{in}$ pushes current through them into the output, in the same direction as the transistor's $-g_{m1}v_{gs} = g_{m1}v_{in}$. With the input at ac ground they also load the output, hence $R_1\|R_2\|r_{O1}$.
-- **$R_1 \to \infty$:** $A_v \to (g_{m1} + 1/r_{O1})(R_2\|r_{O1}) = (1 + g_{m1}r_{O1})R_2/(R_2 + r_{O1})$, the standard CG gain with finite $r_O$. ✓
-- **$r_{O1} \to \infty$:** $A_v \to (g_{m1} + 1/R_1)(R_1\|R_2)$.
-- **$R_1 \to 0$:** the output is shorted to the input, and the expanded formula gives $A_v \to R_2r_{O1}/(R_2r_{O1}) = 1$. ✓
+- The $+1/r_{O1}$ and $+1/R_1$ terms. Both $r_{O1}$ and $R_1$ connect the output to the input source, so raising $v_{in}$ pushes current through them into the output, in the same direction as the transistor's $-g_{m1}v_{gs} = g_{m1}v_{in}$. With the input at ac ground they also load the output, hence $R_1\|R_2\|r_{O1}$.
+- $R_1 \to \infty$: $A_v \to (g_{m1} + 1/r_{O1})(R_2\|r_{O1}) = (1 + g_{m1}r_{O1})R_2/(R_2 + r_{O1})$, the standard CG gain with finite $r_O$. ✓
+- $r_{O1} \to \infty$: $A_v \to (g_{m1} + 1/R_1)(R_1\|R_2)$.
+- $R_1 \to 0$: the output is shorted to the input, and the expanded formula gives $A_v \to R_2r_{O1}/(R_2r_{O1}) = 1$. ✓
 
-**Numerical check** (illustrative values): $g_{m1} = 2$ mS, $r_{O1} = 20\ \mathrm{k}\Omega$, $R_1 = 10\ \mathrm{k}\Omega$, $R_2 = 5\ \mathrm{k}\Omega$.
+Numerical check (illustrative values): $g_{m1} = 2$ mS, $r_{O1} = 20\ \mathrm{k}\Omega$, $R_1 = 10\ \mathrm{k}\Omega$, $R_2 = 5\ \mathrm{k}\Omega$.
 
 $$
 \begin{aligned}
@@ -78,8 +78,9 @@ $$A_v = \left(g_{m1} + \frac{1}{r_{O1}} + \frac{1}{R_1}\right)\left(R_1\|R_2\|r_
 
 (non-inverting, common gate). For $r_{O1} \to \infty$ it reduces to $(g_{m1} + 1/R_1)(R_1\|R_2)$.
 
-**Common mistake.** Treating $R_1$ as a load from the output to ground. Its lower end is the *input* node, so it also injects the input signal into the output, adding $1/R_1$ to the transconductance, not just to the output conductance.
+Common mistake. Treating $R_1$ as a load from the output to ground. Its lower end is the *input* node, so it also injects the input signal into the output, adding $1/R_1$ to the transconductance, not just to the output conductance.
 
-**Common mistake.** Analysing $M_1$ as a common-source stage driven at the gate, which gives an inverting gain. The gate is at ac ground and the signal enters at the source, so $v_{gs} = -v_{in}$ and the gain is positive.
+Common mistake. Analysing $M_1$ as a common-source stage driven at the gate, which gives an inverting gain. The gate is at ac ground and the signal enters at the source, so $v_{gs} = -v_{in}$ and the gain is positive.
 
-**Common mistake.** Connecting $r_{O1}$ from the output to ground. It is between drain and source, i.e. from $out$ to $in$, which is why $1/r_{O1}$ also appears in the numerator.
+Common mistake. Connecting $r_{O1}$ from the output to ground. It is between drain and source, i.e. from $out$ to $in$, which is why $1/r_{O1}$ also appears in the numerator.
+
