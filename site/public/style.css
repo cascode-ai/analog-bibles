@@ -368,6 +368,10 @@ body[data-mode="browse"] .steps { margin-left: auto; }
   .panel + .panel { margin-top: 24px; padding-top: 18px; border-top: 1px solid #bbb; }
   .panel > h4 { color: #333; }
   .solution-content[hidden] { display: none !important; }
+  .solution-content[data-print-label]::before {
+    content: attr(data-print-label); display: block; margin: 0 0 10px;
+    color: #333; font-size: 15pt; font-weight: 650; line-height: 1.4;
+  }
   .solution-content .md, .question-panel .md { max-width: none; color: #111; }
   .pic { break-inside: avoid; }
   .md img { max-height: none; }
