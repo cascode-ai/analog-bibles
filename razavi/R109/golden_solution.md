@@ -6,8 +6,10 @@ $I_X = I_{D1} - |I_{D2}|$ with $M_2$ diode-connected: $I_X$ starts at $-\tfrac12
 
 - $M_2$: $V_{SG} = V_{SD} = 3 - V_X$, saturated when on: $|I_{D2}| = \tfrac12\beta_p(2.2 - V_X)^2$ for $V_X < 2.2$ V, zero above.
 - $M_1$: triode for $V_X < V_b - 0.7$ V ($\beta_n[(V_b - 0.7)V_X - V_X^2/2]$), saturated at $I_1$ above.
-- $I_X$ is monotonically increasing; zero crossing where $I_{D1} = |I_{D2}|$; final value $I_1$ (slope $\lambda I_1$ with channel-length modulation).
+- $I_X$ is monotonically increasing; zero crossing where $I_{D1} = |I_{D2}|$; final value $I_1$.
 - Transition points: $V_X = V_b - 0.7$ V ($M_1$ saturates), $V_X = 2.2$ V ($M_2$ turns off).
+
+![Illustrative I_X versus V_X curve for $V_b=1.0$ V, $\beta_n=4$ mA/V$^2$, and $\beta_p=1$ mA/V$^2$](/q/R109/solution-01.svg)
 
 ## Grading notes
 

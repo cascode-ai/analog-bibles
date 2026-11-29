@@ -10,6 +10,9 @@ $I_X = I_{D1} - (V_{DD} - V_X)/R_D$: it starts at $-V_{DD}/R_D$, rises (steeply 
 - $V_X \ge V_b - 0.7$ V: saturation, $I_{D1} = I_1$; $I_X = I_1 - (3 - V_X)/R_D$ (slope $1/R_D$, plus $\lambda I_1$ if channel-length modulation is included).
 - Zero crossing where $I_{D1} = (3 - V_X)/R_D$. If $V_b \le 0.7$ V, $M_1$ is off and $I_X = (V_X - 3)/R_D$.
 
+
+![Answer plot](/q/R101/solution-01.svg)
+
 ## Grading notes
 
 +2: correct KCL ($I_X = I_{D1} - (V_{DD} - V_X)/R_D$), $I_X(0) = -V_{DD}/R_D$, triode region up to $V_X = V_b - V_{TH}$ with decreasing slope, then a line of slope $1/R_D$ ending at $I_1$ at $V_X = V_{DD}$. +1: correct shape with one feature missing (e.g., the initial value or the slope after saturation). 0: only the transistor current or only the resistor current considered. -2 (asserted as fact): $I_X$ decreasing with $V_X$, sign convention reversed without statement so that the curve is mirrored, or $M_1$ claimed saturated at $V_X = 0$ with nonzero current.

@@ -10,6 +10,9 @@ $I_X = I_{D2} - I_{D1}$: negative at $V_X = 0$, rising as $M_2$'s current grows 
 - So $I_X(0) = -\tfrac12\beta_1(V_{b1} - 0.7)^2$; $I_X$ rises through zero; for $V_X$ above both $V_{b2} - 0.7$ V and $M_1$'s cutoff, $I_X = I_2$ (flat; slope $\lambda I_2$ if λ is included).
 - Transition points: $V_X = V_{b2} - 0.7$ V ($M_2$ saturates), $V_X = V_{b1} - V_{TH1}$ ($M_1$ off).
 
+
+![Answer plot](/q/R104/solution-01.svg)
+
 ## Grading notes
 
 +2: $I_X = I_{D2} - I_{D1}$, negative start $-\tfrac12\beta_1(V_{b1}-V_{TH})^2$, $M_2$ triode up to $V_{b2} - V_{TH}$ then constant, $M_1$ decreasing quadratically to cutoff at $V_X \approx V_{b1} - V_{TH}$ (body effect noted), final plateau $I_2$. +1: correct shape with one transition point missing or body effect ignored. 0: only one of the two device currents handled correctly. -2 (asserted as fact): $M_1$'s current increasing with $V_X$, $X$ treated as $M_1$'s drain, or $I_X$ decreasing overall.

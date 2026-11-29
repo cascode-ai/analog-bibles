@@ -1,6 +1,6 @@
 # Detailed solution - R109
 
-**Approach.** $M_2$ is a diode-connected PMOS (gate tied to the drain node $X$), and $M_1$ is an NMOS current source with its gate at $V_b$. KCL at $X$ gives $I_X = I_{D1} - |I_{D2}|$. $M_2$'s current is a square law in $3 - V_X$ that vanishes at $V_X = V_{DD} - |V_{THP}| = 2.2$ V, and $M_1$'s current follows its triode-then-saturation output characteristic.
+**Approach:** $M_2$ is a diode-connected PMOS (gate tied to the drain node $X$), and $M_1$ is an NMOS current source with its gate at $V_b$. KCL at $X$ gives $I_X = I_{D1} - |I_{D2}|$. $M_2$'s current is a square law in $3 - V_X$ that vanishes at $V_X = V_{DD} - |V_{THP}| = 2.2$ V, and $M_1$'s current follows its triode-then-saturation output characteristic.
 
 ### Step 1 — KCL at $X$
 
@@ -12,34 +12,38 @@ $$I_X = I_{D1} - |I_{D2}| .$$
 
 $$V_{SG2} = V_{SD2} = 3 - V_X ,$$
 
-so **$M_2$ is saturated whenever it is on**, which is while $V_{SG2} > 0.8$ V, i.e. $V_X < 2.2$ V:
+so $M_2$ is saturated whenever it is on, which is while $V_{SG2} > 0.8$ V, i.e. $V_X < 2.2$ V:
 
 $$|I_{D2}| = \frac12\beta_p(3 - V_X - 0.8)^2 = \frac12\beta_p(2.2 - V_X)^2 \quad (V_X < 2.2\ \mathrm{V}), \qquad |I_{D2}| = 0 \quad (V_X \ge 2.2\ \mathrm{V}).$$
 
-This current is largest at $V_X = 0$, $\frac12\beta_p(2.2)^2 = 2.42\,\beta_p$ (in V²), and **decreases quadratically to zero at $V_X = V_{DD} - |V_{THP}| = 2.2$ V**, joining zero with zero slope.
+This current is largest at $V_X = 0$, $\frac12\beta_p(2.2)^2 = 2.42\,\beta_p$, and decreases quadratically to zero at $V_X = V_{DD} - |V_{THP}| = 2.2$ V, joining zero with zero slope.
 
 ### Step 3 — The current source $M_1$
 
 With $V_{GS1} = V_b$ ($> 0.7$ V) and $V_{DS1} = V_X$:
 
-- **Triode, $V_X < V_b - 0.7$ V:** $I_{D1} = \beta_n\left[(V_b - 0.7)V_X - \tfrac12V_X^2\right]$, rising from 0;
-- **Saturation, $V_X \ge V_b - 0.7$ V:** $I_{D1} = I_1 = \frac12\beta_n(V_b - 0.7)^2$.
+- Triode, $V_X < V_b - 0.7$ V: $I_{D1} = \beta_n\left[(V_b - 0.7)V_X - \tfrac12V_X^2\right]$, rising from 0;
+- Saturation, $V_X \ge V_b - 0.7$ V: $I_{D1} = I_1 = \frac12\beta_n(V_b - 0.7)^2$.
 
 ### Step 4 — Combine: $I_X = I_{D1} - |I_{D2}|$
 
-- **Start:** at $V_X = 0$, $I_{D1} = 0$, so
-$$I_X(0) = -\tfrac12\beta_p(2.2\ \mathrm{V})^2 = -2.42\,\beta_p\ (\mathrm{V^2}) .$$
-- **Rise:** $I_{D1}$ grows (or is constant) and $|I_{D2}|$ shrinks as $V_X$ increases, with slope
+Assume $0.7<V_b\le3$ V so that the $M_1$ saturation boundary $V_b-0.7$ lies within the $0$–$3$ V sweep. If $V_b>3.7$ V, that boundary is outside the sweep and $M_1$ remains in triode throughout.
+
+- Start: at $V_X = 0$, $I_{D1} = 0$, so
+$$I_X(0) = -\tfrac12\beta_p(2.2\ \mathrm{V})^2 = -2.42\,\beta_p .$$
+- Rise: $I_{D1}$ grows (or is constant) and $|I_{D2}|$ shrinks as $V_X$ increases, with slope
 $$\frac{dI_X}{dV_X} = g_{ds1} + g_{m2}, \qquad g_{ds1} = \beta_n(V_b - 0.7 - V_X)\ \text{(triode only)}, \quad g_{m2} = \beta_p(2.2 - V_X)\ (V_X < 2.2\ \mathrm{V}),$$
-where $1/g_{m2}$ is the small-signal resistance of the diode-connected $M_2$. So **$I_X$ is monotonically increasing**.
-- **Zero crossing** where $I_{D1} = |I_{D2}|$ (the node voltage with the source removed). If $M_1$ is already saturated there, $I_1 = \tfrac12\beta_p(2.2 - V_X)^2$ gives
+where $1/g_{m2}$ is the small-signal resistance of the diode-connected $M_2$. So $I_X$ is monotonically increasing.
+- Zero crossing where $I_{D1} = |I_{D2}|$ (the node voltage with the source removed). If $M_1$ is already saturated there, $I_1 = \tfrac12\beta_p(2.2 - V_X)^2$ gives
 $$V_{X0} = 2.2\ \mathrm{V} - (V_b - 0.7)\sqrt{\frac{\beta_n}{\beta_p}},$$
 valid when this lies above $V_b - 0.7$ V; otherwise the crossing falls in $M_1$'s triode region and follows from $\beta_n[(V_b - 0.7)V_X - V_X^2/2] = \tfrac12\beta_p(2.2 - V_X)^2$.
-- **Final plateau:** for $V_X$ above **both** $V_b - 0.7$ V and 2.2 V, $M_2$ is off and $M_1$ saturated:
+- Final plateau: for $V_X$ above both $V_b - 0.7$ V and 2.2 V, $M_2$ is off and $M_1$ saturated:
 $$I_X = I_1 = \tfrac12\beta_n(V_b - 0.7)^2 ,$$
-flat up to 3 V (slope $\lambda I_1$ with channel-length modulation).
+flat up to 3 V because channel-length modulation is neglected.
 
-**Transition points:** $V_X = V_b - 0.7$ V ($M_1$ saturates; the slope loses the $g_{ds1}$ term) and $V_X = 2.2$ V ($M_2$ turns off). Their order depends on $V_b$; for $V_b$ below 2.9 V, $M_1$ saturates first.
+Transition points: $V_X = V_b - 0.7$ V ($M_1$ saturates; the slope loses the $g_{ds1}$ term) and $V_X = 2.2$ V ($M_2$ turns off). Their order depends on $V_b$; for $V_b$ below 2.9 V, $M_1$ saturates first.
+
+![Illustrative I_X versus V_X curve for the numerical example](/q/R109/solution-01.svg)
 
 ### Step 5 — A numerical example
 
@@ -47,7 +51,7 @@ For illustration take $V_b = 1.0$ V, $\beta_n = 4\ \mathrm{mA/V^2}$, $\beta_p = 
 
 $$I_1 = \tfrac12(4\ \mathrm{mA/V^2})(0.3\ \mathrm{V})^2 = 0.18\ \mathrm{mA}\quad(M_1\ \text{saturates at}\ V_X = 0.3\ \mathrm{V}),\qquad I_X(0) = -2.42\ \mathrm{mA}.$$
 
-**Zero crossing** (with $M_1$ saturated): $0.18 = \frac12(1)(2.2 - V_X)^2$ (in mA), so $2.2 - V_X = 0.6$ and $V_X = 1.6$ V.
+Zero crossing (with $M_1$ saturated): $0.18 = \frac12(1)(2.2 - V_X)^2$ (in mA), so $2.2 - V_X = 0.6$ and $V_X = 1.6$ V.
 
 | $V_X$ (V) | $I_{D1}$ (mA) | $\lvert I_{D2}\rvert$ (mA) | $I_X$ (mA) |
 |---|---|---|---|
@@ -66,13 +70,15 @@ $$I_X = I_{D1} - |I_{D2}|$$
 
 with $M_2$ diode-connected. $I_X$ starts at $-\tfrac12\beta_p(2.2\ \mathrm{V})^2 = -2.42\beta_p$, rises (both currents push it up), and is flat at $I_1 = \tfrac12\beta_n(V_b - 0.7)^2$ for $V_X$ above both $V_b - 0.7$ V and 2.2 V.
 
-- **$M_2$:** $V_{SG} = V_{SD} = 3 - V_X$, saturated when on: $|I_{D2}| = \tfrac12\beta_p(2.2 - V_X)^2$ for $V_X < 2.2$ V, zero above.
-- **$M_1$:** triode for $V_X < V_b - 0.7$ V ($\beta_n[(V_b - 0.7)V_X - V_X^2/2]$), saturated at $I_1$ above.
-- $I_X$ is monotonically increasing, with a zero crossing where $I_{D1} = |I_{D2}|$ and a final value $I_1$ (slope $\lambda I_1$ with channel-length modulation).
-- **Transition points:** $V_X = V_b - 0.7$ V ($M_1$ saturates), $V_X = 2.2$ V ($M_2$ turns off).
+- $M_2$: $V_{SG} = V_{SD} = 3 - V_X$, saturated when on: $|I_{D2}| = \tfrac12\beta_p(2.2 - V_X)^2$ for $V_X < 2.2$ V, zero above.
+- $M_1$: triode for $V_X < V_b - 0.7$ V ($\beta_n[(V_b - 0.7)V_X - V_X^2/2]$), saturated at $I_1$ above.
+- $I_X$ is monotonically increasing, with a zero crossing where $I_{D1} = |I_{D2}|$ and a final value $I_1$.
+- Transition points: $V_X = V_b - 0.7$ V ($M_1$ saturates), $V_X = 2.2$ V ($M_2$ turns off).
 
-**Common mistake.** Treating $M_2$ as a current source with a fixed gate voltage, which gives a flat $-I_2$ segment. Its gate is tied to $X$, so its current falls quadratically as $V_X$ rises.
+Common mistake: Treating $M_2$ as a current source with a fixed gate voltage, which gives a flat $-I_2$ segment. Its gate is tied to $X$, so its current falls quadratically as $V_X$ rises.
 
-**Common mistake.** Turning $M_2$ off at $V_X = 0.8$ V. With its source at 3 V, it turns off when the gate (here $V_X$) rises to $3 - 0.8 = 2.2$ V.
+Common mistake: Turning $M_2$ off at $V_X = 0.8$ V. With its source at 3 V, it turns off when the gate (here $V_X$) rises to $3 - 0.8 = 2.2$ V.
 
-**Common mistake.** Drawing $I_X$ decreasing. Raising $V_X$ reduces the current $M_2$ pushes into the source and increases (or keeps) the current $M_1$ draws, so $I_X$ can only rise.
+Common mistake: Drawing $I_X$ decreasing. Raising $V_X$ reduces the current $M_2$ pushes into the source and increases (or keeps) the current $M_1$ draws, so $I_X$ can only rise.
+
+

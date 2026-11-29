@@ -1,6 +1,6 @@
 # Detailed solution - R106
 
-**Approach.** This is a folded-cascode branch: $I_1$ feeds a node $P$, $M_1$ (gate $V_{b2}$) sinks current from $P$, and $M_2$ (gate $V_{b1}$) connects $P$ to the test source. KCL at $P$ gives $I_X = I_{D1} - I_1$, so $I_X$ is controlled by $M_1$'s current, which depends on $V_P$; $M_2$ only sets how $V_P$ follows $V_X$. Follow $V_X$ from high values (cascode saturated) down to 0 V (where $M_2$ conducts in reverse).
+**Approach:** This is a folded-cascode branch: $I_1$ feeds a node $P$, $M_1$ (gate $V_{b2}$) sinks current from $P$, and $M_2$ (gate $V_{b1}$) connects $P$ to the test source. KCL at $P$ gives $I_X = I_{D1} - I_1$, so $I_X$ is controlled by $M_1$'s current, which depends on $V_P$; $M_2$ only sets how $V_P$ follows $V_X$. Follow $V_X$ from high values (cascode saturated) down to 0 V (where $M_2$ conducts in reverse).
 
 ### Step 1 — KCL at node $P$
 
@@ -34,26 +34,72 @@ This is consistent if $V_P \ge V_{b2} - 0.7$ V ($M_1$ saturated), and $M_2$ is s
 
 $$V_X \ge V_{b1} - V_{TH2}(V_P) .$$
 
-**If $V_{b1}$ is too low** for $V_P$ to reach $V_{b2} - 0.7$ V, i.e. if $\tfrac12\beta_2[V_{b1} - (V_{b2} - 0.7) - V_{TH2}(V_{b2} - 0.7)]^2 < I_B - I_1$, then $M_2$ saturates while $M_1$ is still in triode, and the plateau is lower than $I_B - I_1$, set by $\tfrac12\beta_2[V_{b1} - V_P - V_{TH2}(V_P)]^2 + I_1 = \beta_1[(V_{b2} - 0.7)V_P - V_P^2/2]$.
+If the gate has less headroom, check the forward-saturation equation with $M_1$ in triode instead.
 
-### Step 3 — Decreasing $V_X$: $M_2$, then $M_1$, leave saturation
+$$
+I_{D1}(V_P)-I_1
+=\tfrac12\beta_2[V_{b1}-V_P-V_{TH2}(V_P)]^2.
+$$
 
-- **$M_2$ enters triode** when $V_X < V_{b1} - V_{TH2}(V_P)$ and acts like a small resistor between $X$ and $P$, so **$V_P$ follows $V_X$ down**. While $V_P > V_{b2} - 0.7$ V, $M_1$ stays saturated and $I_X$ stays at $I_B - I_1$: **no visible kink** in $I_X$.
-- **$M_1$ enters triode** when $V_P < V_{b2} - 0.7$ V (at a slightly higher $V_X$, because of the small drop across $M_2$). From then on $I_{D1}$ falls with $V_P$, and so does $I_X = I_{D1}(V_P) - I_1$.
+A root with $V_P<V_{b2}-0.7\,\mathrm V$ and positive $M_2$ overdrive gives a lower plateau once $V_X\ge V_{b1}-V_{TH2}(V_P)$. If the overdrive is nonpositive, use cutoff as described in Step 4.
 
-### Step 4 — The zero crossing and negative $I_X$
+### Step 3 — Forward triode operation and the onset of the plateau
 
-$I_X = 0$ when $M_1$ in triode carries exactly $I_1$:
+As $V_X$ decreases below $V_{b1}-V_{TH2}(V_P)$, $M_2$ enters triode. While $M_1$ stays saturated, KCL still gives $I_X=I_B-I_1$, so the $M_2$ transition leaves the curve flat.
 
-$$\beta_1\left[(V_{b2} - 0.7)V_{P0} - \tfrac12V_{P0}^2\right] = I_1 .$$
+$M_1$ enters triode when $V_P<V_P^*=V_{b2}-0.7\,\mathrm V$. While $M_2$ still conducts forward, its source is $P$. Let $d=V_X-V_P$ and $U=V_{b1}-V_P-V_{TH2}(V_P)$. Forward triode operation requires $0<d<U$. Substituting both triode currents into the KCL from Step 1 gives the equation for $V_P(V_X)$.
 
-$M_2$ then carries no current, so $V_{DS2} = 0$ and $V_X = V_{P0}$.
+$$
+\beta_1\left[(V_{b2}-0.7)V_P-\tfrac12V_P^2\right]
+=I_1+\beta_2\left(Ud-\tfrac12d^2\right).
+$$
 
-**Below $V_{P0}$ ($I_X < 0$)**, $M_1$ can no longer sink all of $I_1$, and the excess leaves through $M_2$, which conducts **in reverse**: $X$ is below $P$, so $X$ is $M_2$'s source and current flows from $P$ into the voltage source. At $V_X = 0$, $M_1$ and $M_2$ are both in triode with their sources at 0 V, sharing $I_1$:
+At $V_P=V_P^*$, write $V_{OV2}=V_{b1}-V_P^*-V_{TH2}(V_P^*)$. The current required from $M_2$ is $I_B-I_1$, so $\beta_2(V_{OV2}d-d^2/2)=I_B-I_1$. The root with $0<d\le V_{OV2}$ gives
 
-$$I_1 = \beta_1\left[(V_{b2} - 0.7)V_P - \tfrac12V_P^2\right] + \beta_2\left[(V_{b1} - 0.7)V_P - \tfrac12V_P^2\right], \qquad I_X(0) = -(I_1 - I_{D1}(V_P)) .$$
+$$
+V_{X,\mathrm{sat1}}=V_P^*+V_{OV2}
+-\sqrt{V_{OV2}^2-2(I_B-I_1)/\beta_2}.
+$$
 
-**If instead $I_B < I_1$** (not the case here), the excess $I_1 - I_B$ could only leave through $M_2$, so $I_X = -(I_1 - I_B)$ at low $V_X$; for $V_X$ above about $V_{b1} - V_{TH}$ no path would remain, and $P$ would be pushed to the compliance limit of the current source.
+This boundary applies when $V_{OV2}\ge\sqrt{2(I_B-I_1)/\beta_2}$ and the resulting $V_X$ lies in the sweep. Equality means the two devices reach saturation together.
+
+To check the join, let $g_1=dI_{D1}/dV_P=\beta_1(V_P^*-V_P)$ in triode. Differentiating the coupled equation gives
+
+$$
+\frac{dV_P}{dV_X}
+=\frac{\beta_2(U-d)}
+{g_1+\beta_2[U+dV_{TH2}'(V_P)]}.
+$$
+
+The denominator stays positive at the boundary because $U>0$ and the body-effect threshold increases with $V_P$. Thus $dV_P/dV_X$ stays finite and $dI_X/dV_X=g_1\,dV_P/dV_X\to0$ as $V_P\to V_P^*$ from below. The rising curve meets the flat plateau with a horizontal tangent.
+
+### Step 4 — Zero crossing and reverse triode operation
+
+Define $V_{P0}$ as the triode voltage of $M_1$ at which $I_{D1}=I_1$. From Step 1,
+
+$$
+\beta_1\left[(V_{b2}-0.7)V_{P0}-\tfrac12V_{P0}^2\right]=I_1,
+\qquad
+V_{P0}=V_P^*-\sqrt{(V_P^*)^2-2I_1/\beta_1}.
+$$
+
+For $0<I_1<I_B$, this root lies between zero and $V_P^*$. If $V_{b1}>V_{P0}+V_{TH2}(V_{P0})$, $M_2$ is on at zero current, which requires $V_X=V_P=V_{P0}$. The forward double-triode interval of Step 3 is then $V_{P0}<V_X<V_{X,\mathrm{sat1}}$ when $M_1$ reaches saturation first.
+
+For $0\le V_X<V_{P0}$ under the same gate-bias condition, $M_2$ conducts from $P$ to $X$. This gives $V_X<V_P$ and $I_X<0$. By KCL and the increasing triode current of $M_1$, $V_P<V_{P0}$. The increasing body-effect threshold then gives
+
+$$
+V_P<V_{P0}<V_{b1}-V_{TH2}(V_{P0})<V_{b1}-V_{TH2}(V_X).
+$$
+
+Hence $V_P-V_X<V_{b1}-V_X-V_{TH2}(V_X)$, which verifies reverse triode throughout this interval. Since $X$ is now the source, use $V_{SB2}=V_X$. The two devices share $I_1$ according to
+
+$$
+I_1=I_{D1}(V_P)+\beta_2\left[
+(V_{b1}-V_X-V_{TH2}(V_X))(V_P-V_X)-\tfrac12(V_P-V_X)^2
+\right].
+$$
+
+Solve for $V_P$ in $(V_X,V_{P0})$ and use $I_X=I_{D1}(V_P)-I_1$. At $V_X=0$, both sources are at ground and the threshold in the reverse term reduces to $0.7$ V. For a lower gate bias, check cutoff explicitly. Where $V_{b1}\le s+V_{TH2}(s)$ with $s=\min(V_X,V_{P0})$, $M_2$ is off and $V_P=V_{P0}$ gives $I_X=0$.
 
 ### Step 5 — A numerical example
 
@@ -67,11 +113,18 @@ V_{TH2} &= 0.838\ \mathrm{V};\quad M_2\ \text{saturated for } V_X \ge 1.8 - 0.83
 \end{aligned}
 $$
 
-$V_P = 0.679$ V $> V_{b2} - 0.7 = 0.3$ V, so $M_1$ is saturated on the plateau.
+The plateau solution from Step 2 has $V_P=0.679$ V, above the $M_1$ saturation boundary $V_P^*=0.300$ V. At that boundary $V_{TH2}(V_P^*)=0.766$ V, so $V_{OV2}=1.8-0.300-0.766=0.734$ V. Using the Step 3 root gives
 
-**Zero crossing:** $4(0.3V_{P0} - 0.5V_{P0}^2) = 0.1$ (in mA), i.e. $V_{P0}^2 - 0.6V_{P0} + 0.05 = 0$, so $V_{P0} = (0.6 - \sqrt{0.16})/2 = 0.1$ V.
+$$V_{X,\mathrm{sat1}}\approx
+0.300\,\mathrm V+0.734\,\mathrm V-
+\sqrt{(0.734\,\mathrm V)^2-\frac{2(0.080\,\mathrm{mA})}{2\,\mathrm{mA/V^2}}}
+=0.357\,\mathrm V.$$
 
-**At $V_X = 0$:** $0.1 = 4(0.3V_P - 0.5V_P^2) + 2(1.1V_P - 0.5V_P^2)$, i.e. $3V_P^2 - 3.4V_P + 0.1 = 0$, so $V_P = 0.030$ V. Then $I_{D1} = 4(0.3\times0.030 - 0.5\times0.030^2) = 0.034$ mA and $I_X = 0.034 - 0.1 = -0.066$ mA.
+From Step 4, $V_{P0}=0.300\,\mathrm V-\sqrt{(0.300\,\mathrm V)^2-2(0.100\,\mathrm{mA})/(4\,\mathrm{mA/V^2})}=0.100$ V. Since $V_{P0}+V_{TH2}(V_{P0})=0.823$ V is below $V_{b1}=1.8$ V, this is the zero crossing on the $V_X$ axis.
+
+At $V_X=0$, the reverse-triode equation gives $3V_P^2-3.4V_P+0.1=0$ with $V_P$ in volts and currents in mA. The root within $0<V_P<0.100$ V is $V_P=0.03022$ V. Step 1 then gives $I_{D1}=0.03443$ mA and $I_X=-0.06557$ mA.
+
+At $V_X=0.200$ V, the forward-triode equation gives $V_P=0.17277$ V and $d=0.02723$ V. This is consistent with $V_P<0.300$ V and $0<d<U\approx0.888$ V. Substituting $V_P$ into the Step 1 current gives $I_{D1}=0.14762$ mA and $I_X=0.04762$ mA.
 
 | $V_X$ (V) | $V_P$ (V) | $M_1$ | $M_2$ | $I_{D1}$ (mA) | $I_X$ (mA) |
 |---|---|---|---|---|---|
@@ -84,20 +137,17 @@ $V_P = 0.679$ V $> V_{b2} - 0.7 = 0.3$ V, so $M_1$ is saturated on the plateau.
 | 0.962 | 0.679 | sat | → sat | 0.180 | 0.080 |
 | 3.0 | 0.679 | sat | sat | 0.180 | 0.080 |
 
+![Illustrative I_X versus V_X curve](/q/R106/solution-r106.svg)
+
 ### Result
 
 $$I_X = I_{D1} - I_1$$
 
-(KCL at node $P$, which joins $I_1$, the drain of $M_1$ and the source of $M_2$). $I_X$ is negative at $V_X = 0$, rises through zero, and saturates at $I_B - I_1$ once $M_1$ saturates ($V_P = V_{b2} - 0.7$ V). $M_2$ may still be in triode then; it saturates later, at $V_X = V_{b1} - V_{TH2}(V_P)$, without a visible kink in $I_X$.
+For the illustrated bias, $I_X$ rises from a negative value through $V_X=V_{P0}$ and meets $I_B-I_1$ tangentially at $V_{X,\mathrm{sat1}}$. The later transition of $M_2$ into saturation leaves the plateau flat. If $M_2$ saturates first with $M_1$ in triode, use the lower plateau from Step 2.
 
-- **Large $V_X$** ($V_X \ge V_{b1} - V_{TH2}(V_P)$): $M_2$ is a saturated cascode with $V_P = V_{b1} - V_{TH2}(V_P) - \sqrt{2(I_B - I_1)/\beta_2}$. If this is above $V_{b2} - 0.7$ V, $M_1$ is saturated and $I_X = I_B - I_1$, constant. If $V_{b1}$ is too low for this, $M_2$ saturates first while $M_1$ is still in triode, and the plateau is lower, set by $\tfrac12\beta_2[V_{b1} - V_P - V_{TH2}(V_P)]^2 + I_1 = \beta_1[(V_{b2} - 0.7)V_P - V_P^2/2]$.
-- **Lower $V_X$:** $M_2$ in triode, $V_P$ follows $V_X$ down; once $V_P < V_{b2} - 0.7$ V, $M_1$ is in triode and its current falls, so $I_X = I_{D1}(V_P) - I_1$ decreases.
-- **$I_X = 0$** at $V_X = V_{P0}$, where $M_1$ in triode carries exactly $I_1$: $\beta_1[(V_{b2} - 0.7)V_{P0} - V_{P0}^2/2] = I_1$ (then $M_2$ has $V_{DS} = 0$).
-- **$V_X < V_{P0}$:** $I_X < 0$. The part of $I_1$ that $M_1$ cannot sink flows out through $M_2$ (now conducting with $V_X$ as its source) into the voltage source. At $V_X = 0$, $I_X = -(I_1 - I_{D1}(V_P))$, with $V_P$ set by $M_1$ and $M_2$ both in triode sharing $I_1$.
-- **Transition points:** $V_X = V_{P0}$ (zero crossing), $V_P = V_{b2} - 0.7$ V ($M_1$ saturates), $V_X = V_{b1} - V_{TH2}(V_P)$ ($M_2$ saturates; no kink in $I_X$ if $M_1$ is already saturated), plateau $I_B - I_1$.
+**Common mistake:** Writing $I_X = I_{D1} + I_1$, or taking the plateau as $I_B$ or $I_1$. The current source *feeds* $P$, so $M_1$ takes $I_1$ from it and only the remainder, $I_B - I_1$, from the test source.
 
-**Common mistake.** Writing $I_X = I_{D1} + I_1$, or taking the plateau as $I_B$ or $I_1$. The current source *feeds* $P$, so $M_1$ takes $I_1$ from it and only the remainder, $I_B - I_1$, from the test source.
+**Common mistake:** Placing a kink where $M_2$ saturates. While $M_1$ is saturated its current is $I_B$ regardless of $V_P$, so $I_X$ is already flat.
 
-**Common mistake.** Placing a kink where $M_2$ saturates. While $M_1$ is saturated its current is $I_B$ regardless of $V_P$, so $I_X$ is already flat.
+**Common mistake:** Stopping the curve at $I_X = 0$, or assuming $M_2$ cannot conduct for low $V_X$. When $V_X < V_P$, the $X$ terminal becomes $M_2$'s source, and the part of $I_1$ that $M_1$ cannot sink flows out through $M_2$, giving negative $I_X$.
 
-**Common mistake.** Stopping the curve at $I_X = 0$, or assuming $M_2$ cannot conduct for low $V_X$. When $V_X < V_P$, the $X$ terminal becomes $M_2$'s source, and the part of $I_1$ that $M_1$ cannot sink flows out through $M_2$, giving negative $I_X$.
