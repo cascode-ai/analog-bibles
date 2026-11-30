@@ -25,7 +25,7 @@ const STRINGS = {
     analyticsTitle: "Open visitor analytics",
     privacy: "Privacy",
     themeLabel: "Theme",
-    themeSystem: "System",
+    themeToggle: "Toggle light and dark theme",
     themeDark: "Dark",
     themeLight: "Light",
     visits: (uv, pv) => `${uv} visitors · ${pv} views`,
@@ -125,6 +125,9 @@ const STRINGS = {
     reviewThis: "Review ↗",
     focus: "Single question",
     listView: "Scrolling list",
+    singleQuestion: "Single question",
+    multipleQuestions: "Multiple questions",
+    readingViewTitle: (focus) => focus ? "Switch to multiple-question browsing" : "Switch to single-question reading",
     solution: "Solution",
     expandSteps: "Expand all steps",
     collapseStep: "Collapse step",
@@ -196,7 +199,7 @@ const STRINGS = {
     analyticsTitle: "打开访问统计",
     privacy: "隐私",
     themeLabel: "主题",
-    themeSystem: "跟随系统",
+    themeToggle: "切换深浅色主题",
     themeDark: "深色",
     themeLight: "浅色",
     visits: (uv, pv) => `${uv} 位访客 · ${pv} 次浏览`,
@@ -296,6 +299,9 @@ const STRINGS = {
     reviewThis: "审阅这题 ↗",
     focus: "单题阅读",
     listView: "连续浏览",
+    singleQuestion: "单题",
+    multipleQuestions: "多题",
+    readingViewTitle: (focus) => focus ? "切换到多题浏览" : "切换到单题阅读",
     solution: "解答",
     expandSteps: "全部展开",
     collapseStep: "收起这一步",
@@ -434,29 +440,25 @@ function systemTheme() {
 
 function applyTheme() {
   const root = document.documentElement;
-  const saved = ["system", "light", "dark"].includes(store.get("ab.theme")) ? store.get("ab.theme") : "system";
+  const saved = ["light", "dark"].includes(store.get("ab.theme")) ? store.get("ab.theme") : systemTheme();
   if (root.dataset) {
-    if (saved === "light" || saved === "dark") root.dataset.theme = saved;
-    else delete root.dataset.theme;
+    root.dataset.theme = saved;
   }
-  const select = $("theme-select");
-  select.value = saved;
-  select.setAttribute("aria-label", t("themeLabel"));
+  const toggle = $("theme-toggle");
+  toggle.dataset.theme = saved;
+  toggle.setAttribute("aria-label", t("themeToggle"));
+  toggle.title = t("themeToggle");
   const mark = document.querySelector(".brand-mark[data-light-src]");
   if (mark) {
-    const dark = saved === "dark" || (saved === "system" && systemTheme() === "dark");
+    const dark = saved === "dark";
     mark.src = mark.dataset[dark ? "darkSrc" : "lightSrc"];
   }
 }
 
-$("theme-select").addEventListener("change", (event) => {
-  store.set("ab.theme", event.target.value);
+$("theme-toggle").addEventListener("click", () => {
+  store.set("ab.theme", document.documentElement.dataset.theme === "dark" ? "light" : "dark");
   applyTheme();
 });
-if (typeof matchMedia === "function") {
-  const media = matchMedia("(prefers-color-scheme: dark)");
-  media.addEventListener?.("change", () => { if (!["light", "dark"].includes(store.get("ab.theme"))) applyTheme(); });
-}
 
 function applyLanguage() {
   document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
@@ -532,7 +534,6 @@ $("side-resizer").addEventListener("keydown", (event) => {
 const compactNavigation = window.matchMedia?.("(max-width: 1199px)");
 const navigationDialog = $("navigation-dialog");
 const shortcutsDialog = $("shortcuts-dialog");
-const settingsMenu = $("settings-menu");
 
 function updateOverlayState() {
   document.body.classList.toggle("overlay-open", Boolean(navigationDialog.open || shortcutsDialog.open));
@@ -591,11 +592,6 @@ navigationDialog.addEventListener("close", restoreNavigation);
 $("keyboard-help").addEventListener("click", openShortcuts);
 $("shortcuts-close").addEventListener("click", () => shortcutsDialog.close());
 shortcutsDialog.addEventListener("close", updateOverlayState);
-document.addEventListener("click", (event) => {
-  if (settingsMenu.open && !settingsMenu.contains(event.target) && !shortcutsDialog.contains(event.target)) {
-    settingsMenu.open = false;
-  }
-});
 for (const dialog of [navigationDialog, shortcutsDialog]) {
   dialog.addEventListener("click", (event) => {
     const rect = dialog.getBoundingClientRect();
@@ -952,6 +948,16 @@ function renderChapterPicker() {
   }
   select.value = state.chapter;
   select.disabled = !choices.size;
+  const trigger = $("chapter-select-trigger");
+  const menu = $("chapter-select-menu");
+  const selected = [...select.options].find((option) => option.value === select.value) || select.options[0];
+  trigger.disabled = select.disabled;
+  trigger.querySelector(".custom-select-value").textContent = selected?.textContent || t("allChapters");
+  trigger.setAttribute("aria-label", selected?.textContent || t("allChapters"));
+  trigger.setAttribute("aria-expanded", String(!menu.hidden));
+  menu.innerHTML = [...select.options].map((option) =>
+    `<button type="button" role="option" class="custom-select-option${option.value === select.value ? " is-selected" : ""}" data-chapter-value="${esc(option.value)}" aria-selected="${option.value === select.value}">${esc(option.textContent)}</button>`
+  ).join("");
 
   const questions = $("chapter-question");
   $("chapter-questions").hidden = !state.chapter;
@@ -1002,7 +1008,10 @@ function syncUrl() {
   if (lang === "zh") parts.push("lang=zh");
   const focusPart = mode === "browse" && !state.focus ? "&view=list" : "";
   history.replaceState(null, "", `/${mode}?${parts.join("&")}${focusPart}`);
-  $("reading-view").textContent = t(state.focus ? "listView" : "focus");
+  const readingView = $("reading-view");
+  readingView.textContent = t(state.focus ? "multipleQuestions" : "singleQuestion");
+  readingView.title = t("readingViewTitle", state.focus);
+  readingView.setAttribute("aria-label", readingView.title);
   updateReaderFocus();
   // The mode switch keeps the question, filters and language (status is review's own).
   $("mode-browse").href = `/browse?${parts.filter((p) => !p.startsWith("status=")).join("&")}${mode === "review" ? "" : focusPart}`;
@@ -1535,9 +1544,7 @@ function feedCard(at) {
   el.dataset.qid = q.id;
   el.dataset.at = String(at);
   el.id = `card-${q.id}`;
-  const params = [`scope=${state.scope}`, `id=${encodeURIComponent(q.id)}`];
-  if (lang === "zh") params.push("lang=zh");
-  el.innerHTML = cardHead(q, `<button type="button" class="btn focus-this" data-focus-id="${esc(q.id)}">${t("focus")}</button><a class="btn review-this" href="/review?${params.join("&")}" title="${esc(t("reviewThisTitle"))}">${t("reviewThis")}</a>`) + cardBody(q);
+  el.innerHTML = cardHead(q) + cardBody(q);
   // Its text arrives later and makes it taller: look again for the list's end.
   fillCard(el, q).then(onFeedScroll);
   cardSizes.observe(el);
@@ -1699,7 +1706,7 @@ function prepareImageViews(root) {
     }
     if (imageViews.has(frame)) continue;
     img.draggable = false;
-    frame.title = lang === "zh" ? "滚轮或双指捏合缩放 · Shift + 拖动框选 · 双击恢复适配" : "Scroll or pinch to zoom · Shift + drag to select · Double-click to fit";
+    frame.title = lang === "zh" ? "Ctrl + 滚轮或双指捏合缩放 · Shift + 拖动框选 · 双击恢复适配" : "Ctrl + scroll or pinch to zoom · Shift + drag to select · Double-click to fit";
     const view = { frame, img, scale: 1, x: 0, y: 0, suppressUntil: 0 };
     imageViews.set(frame, view);
     fitImage(view);
@@ -1793,7 +1800,12 @@ function beginImageTouch(view, touches) {
       center: imagePoint(view, { clientX: (a.clientX + b.clientX) / 2, clientY: (a.clientY + b.clientY) / 2 }),
     };
   } else {
-    imageTouchGesture = { view, mode: view.scale > 1 ? "pan" : "scroll", hadMultiple, rect, id: touches[0].identifier,
+    // A fresh one-finger gesture on a zoomed image starts undecided. A
+    // vertical drag should continue reading the page, while a horizontal
+    // drag can pan the enlarged image. A finger released from a pinch keeps
+    // the existing pan behavior so the pinch-to-pan handoff stays direct.
+    const mode = view.scale > 1 ? (hadMultiple ? "pan" : "decide") : "scroll";
+    imageTouchGesture = { view, mode, hadMultiple, rect, id: touches[0].identifier,
       start: imagePoint(view, touches[0]), x: view.x, y: view.y, moved: hadMultiple,
       clientY: touches[0].clientY, lastTime: performance.now(), velocity: 0, scrollTarget: imageScrollTarget(view) };
   }
@@ -1863,26 +1875,32 @@ document.addEventListener("touchmove", (event) => {
     zoomImage(view, view.scale * Math.max(4, distance) / gesture.distance, gesture.center, center);
     gesture.distance = Math.max(4, distance);
     gesture.center = center;
-  } else if (gesture.mode === "pan") {
+  } else {
     const touch = touches.find((touch) => touch.identifier === gesture.id);
     if (!touch) return;
-    const point = { x: touch.clientX - gesture.rect.left, y: touch.clientY - gesture.rect.top };
-    view.x = gesture.x + point.x - gesture.start.x;
-    view.y = gesture.y + point.y - gesture.start.y;
-    constrainImage(view);
-    paintImage(view);
-    view.frame.classList.add("is-panning");
-  } else if (gesture.mode === "scroll") {
-    const touch = touches.find((touch) => touch.identifier === gesture.id);
-    if (!touch) return;
-    const now = performance.now();
-    const delta = gesture.clientY - touch.clientY;
-    gesture.moved ||= Math.abs(touch.clientY - gesture.rect.top - gesture.start.y) > 5;
-    if (gesture.moved) {
-      gesture.scrollTarget.scrollTop += delta;
-      gesture.velocity = .25 * gesture.velocity + .75 * delta / Math.max(8, now - gesture.lastTime);
-      gesture.clientY = touch.clientY;
-      gesture.lastTime = now;
+    if (gesture.mode === "decide") {
+      const dx = touch.clientX - gesture.rect.left - gesture.start.x;
+      const dy = touch.clientY - gesture.rect.top - gesture.start.y;
+      if (Math.hypot(dx, dy) <= 5) return;
+      gesture.mode = Math.abs(dy) > Math.abs(dx) ? "scroll" : "pan";
+    }
+    if (gesture.mode === "pan") {
+      const point = { x: touch.clientX - gesture.rect.left, y: touch.clientY - gesture.rect.top };
+      view.x = gesture.x + point.x - gesture.start.x;
+      view.y = gesture.y + point.y - gesture.start.y;
+      constrainImage(view);
+      paintImage(view);
+      view.frame.classList.add("is-panning");
+    } else if (gesture.mode === "scroll") {
+      const now = performance.now();
+      const delta = gesture.clientY - touch.clientY;
+      gesture.moved ||= Math.abs(touch.clientY - gesture.rect.top - gesture.start.y) > 5;
+      if (gesture.moved) {
+        gesture.scrollTarget.scrollTop += delta;
+        gesture.velocity = .25 * gesture.velocity + .75 * delta / Math.max(8, now - gesture.lastTime);
+        gesture.clientY = touch.clientY;
+        gesture.lastTime = now;
+      }
     }
   }
   view.suppressUntil = performance.now() + 500;
@@ -1912,18 +1930,11 @@ document.addEventListener("load", (event) => {
 }, true);
 
 function imageWheelKind(view, event) {
-  // Chromium reports trackpad pinches as Ctrl+wheel. Plain precision wheel
-  // streams are scrolling, rather than zooming. WheelEvent has no device ID;
-  // recognize common mouse detents and keep a precision stream classified
-  // consistently even when its later accelerated deltas become large.
+  // Chromium reports trackpad pinches as Ctrl+wheel. Every unmodified wheel
+  // gesture belongs to the reader, so scrolling over a centered image cannot
+  // accidentally zoom it. Horizontal wheel input may still pan a zoomed image.
   if (event.ctrlKey) return "pinch";
-  const now = performance.now();
-  const amount = Math.abs(event.deltaY);
-  const detent = event.deltaMode !== 0 || (!event.deltaX && Number.isInteger(amount) && amount >= 40 && (amount % 40 === 0 || amount % 100 === 0));
-  const kind = !detent || (event.deltaMode === 0 && view.wheelKind === "scroll" && now - view.wheelAt < 350) ? "scroll" : "mouse";
-  view.wheelKind = kind;
-  view.wheelAt = now;
-  return kind;
+  return "scroll";
 }
 
 document.addEventListener("wheel", (event) => {
@@ -1932,15 +1943,15 @@ document.addEventListener("wheel", (event) => {
   if (!view || !view.base.width || !view.base.height || (!event.deltaY && !event.deltaX)) return;
   const kind = imageWheelKind(view, event);
   if (kind === "scroll") {
-    // Two fingers moving together scroll normally at Fit and pan the image
-    // at higher magnification; they never change its scale.
-    if (view.scale === 1) return;
-    event.preventDefault();
-    if (imageGesture || imageTouchGesture) return;
-    view.x -= event.deltaX;
-    view.y -= event.deltaY;
-    constrainImage(view);
-    paintImage(view);
+    // Let vertical wheel input reach the reader. A zoomed image can still be
+    // moved with horizontal wheel input when that axis is clearly dominant.
+    if (view.scale > 1 && Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
+      event.preventDefault();
+      if (imageGesture || imageTouchGesture) return;
+      view.x -= event.deltaX;
+      constrainImage(view);
+      paintImage(view);
+    }
     return;
   }
   // A pinch is always local, including at 100%; letting Ctrl+wheel through
@@ -2523,13 +2534,6 @@ document.addEventListener("keydown", (event) => {
     openShortcuts();
     return;
   }
-  if (settingsMenu.open && event.key === "Escape") {
-    event.preventDefault();
-    settingsMenu.open = false;
-    $("settings-toggle").focus();
-    return;
-  }
-  if (settingsMenu.contains(event.target)) return;
   if (event.target.matches(".pane-resizer") && ["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) {
     event.preventDefault();
     resizePanes(event.target, event.key === "Home" ? 25 : event.key === "End" ? 70 : Number(event.target.getAttribute("aria-valuenow")) + (event.key === "ArrowRight" ? 2 : -2));
@@ -2623,6 +2627,29 @@ function selectChapter(chapter) {
 }
 
 $("chapter-select").addEventListener("change", (event) => selectChapter(event.target.value));
+$("chapter-select-trigger").addEventListener("click", () => {
+  const menu = $("chapter-select-menu");
+  if ($("chapter-select-trigger").disabled) return;
+  menu.hidden = !menu.hidden;
+  $("chapter-select-trigger").setAttribute("aria-expanded", String(!menu.hidden));
+  if (!menu.hidden) menu.querySelector(".is-selected")?.scrollIntoView({ block: "nearest" });
+});
+$("chapter-select-menu").addEventListener("click", (event) => {
+  const option = event.target.closest("[data-chapter-value]");
+  if (!option) return;
+  const select = $("chapter-select");
+  select.value = option.dataset.chapterValue;
+  select.dispatchEvent(new Event("change", { bubbles: true }));
+  $("chapter-select-menu").hidden = true;
+  $("chapter-select-trigger").setAttribute("aria-expanded", "false");
+});
+document.addEventListener("click", (event) => {
+  const control = $("chapter-select-control");
+  if (!control.contains(event.target)) {
+    $("chapter-select-menu").hidden = true;
+    $("chapter-select-trigger").setAttribute("aria-expanded", "false");
+  }
+});
 $("chapter-question").addEventListener("change", (event) => {
   const id = event.target.value;
   const at = state.cards.findIndex((q) => q.id === id);

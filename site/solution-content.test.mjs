@@ -137,10 +137,10 @@ test('R001–R005 actual bilingual answers and plots', { timeout: 300000 }, asyn
             await b.waitFor(`document.querySelector('${detailImage}').getBoundingClientRect().width > 0`);
             assert.ok(await b.evaluate(`(() => {const r=document.querySelector('${detailImage}').getBoundingClientRect(); const p=document.querySelector('${card} .solution-panel').getBoundingClientRect(); return r.width<=p.width+1;})()`));
             assert.ok(await b.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'));
-            // Exercise the actual SVG through the existing pointer zoom handler.
+            // Exercise the actual SVG through the explicit image zoom gesture.
             if (width === 1440 && mode === 'focus') {
               const point = await b.evaluate(`(() => {const r=document.querySelector('${detailImage}').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()`);
-              await b.cdp('Input.dispatchMouseEvent', { type:'mouseWheel', ...point, deltaX:0, deltaY:-120 });
+              await b.cdp('Input.dispatchMouseEvent', { type:'mouseWheel', ...point, deltaX:0, deltaY:-120, modifiers:2 });
               await b.waitFor(`Number(document.querySelector('${detailImage}').closest('.image-viewport').dataset.scale)>1`);
               await click(prefix + '.q-steps [data-image-fit]');
               assert.equal(await b.evaluate(`Number(document.querySelector('${detailImage}').closest('.image-viewport').dataset.scale)`), 1);
