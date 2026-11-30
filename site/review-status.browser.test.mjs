@@ -73,6 +73,7 @@ test("categorized feedback pre-fills a GitHub Issue for approved and unreviewed 
     form.action = "/privacy.html";
     $("feedback-continue").click();
   })`);
+  assert.equal(await b.evaluate('$("feedback-dialog").open'), false);
   assert.match(fields.title, /R002/);
   const q = await b.evaluate('state.all.find(q => q.id === "R002")');
   assert.ok(fields.body.includes(q.ex));
