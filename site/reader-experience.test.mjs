@@ -139,18 +139,16 @@ test('responsive reading context, navigation and bookmarks', { timeout: 120000 }
     await click('#navigation-trigger');
     assert.equal(await b.evaluate('document.getElementById("navigation-dialog").open'), true);
     await click('#navigation-done');
-    await b.evaluate('document.getElementById("goto").focus()');
-    await b.cdp('Input.dispatchKeyEvent', {type:'keyDown',key:'f',code:'KeyF'});
-    assert.equal(await b.evaluate('state.distractionFree'), true, 'typing must not toggle focus');
     await b.evaluate('document.activeElement.blur()');
     await b.cdp('Input.dispatchKeyEvent', {type:'keyDown',key:'f',code:'KeyF'});
     assert.equal(await b.evaluate('state.distractionFree'), false);
     assert.equal(await b.evaluate('document.querySelector("[aria-selected=true]").dataset.solutionTab'), 'detailed');
     await b.viewport(320, 740);
-    await click('#reader-focus');
+    await b.evaluate('state.distractionFree = true; updateReaderFocus()');
     assert.equal(await b.evaluate('document.documentElement.scrollWidth>innerWidth'), false);
-    assert.ok(await b.evaluate('document.getElementById("reader-focus").getBoundingClientRect().bottom>0'));
-    await click('#reader-focus');
+    assert.equal(await b.evaluate('getComputedStyle(document.querySelector(".toolbar-main")).display'), 'none');
+    assert.equal(await b.evaluate('getComputedStyle(document.getElementById("prev")).display'), 'flex');
+    assert.equal(await b.evaluate('getComputedStyle(document.getElementById("next")).display'), 'flex');
   });
   await t.test('image arrival settles and honors reduced motion', async () => {
     await b.viewport(1440, 900);

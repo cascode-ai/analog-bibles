@@ -83,18 +83,18 @@ test("reading layout and existing browser behavior", { timeout: 180000 }, async 
     })()`);
     assert.equal(before.font, before.answerFont);
     assert.equal(before.line, before.answerLine);
-    await b.evaluate('const select=document.getElementById("theme-select");select.value="dark";select.dispatchEvent(new Event("change",{bubbles:true}))');
+    await b.evaluate('document.getElementById("theme-toggle").click()');
     const after = await b.evaluate(`({theme:document.documentElement.dataset.theme, scheme:getComputedStyle(document.documentElement).colorScheme,
-      stored:localStorage.getItem('ab.theme'), value:document.getElementById('theme-select').value})`);
+      stored:localStorage.getItem('ab.theme'), value:document.getElementById('theme-toggle').dataset.theme})`);
     assert.equal(after.theme, "dark");
     assert.equal(after.stored, "dark");
     assert.equal(after.value, "dark");
     assert.equal(after.scheme, "dark");
     await b.open("/browse?scope=razavi&id=R002&view=focus&lang=en");
     assert.equal(await b.evaluate("document.documentElement.dataset.theme"), "dark");
-    await b.evaluate('const select=document.getElementById("theme-select");select.value="system";select.dispatchEvent(new Event("change",{bubbles:true}))');
-    assert.equal(await b.evaluate("localStorage.getItem('ab.theme')"), "system");
-    assert.equal(await b.evaluate("document.documentElement.hasAttribute('data-theme')"), false);
+    await b.evaluate('document.getElementById("theme-toggle").click()');
+    assert.equal(await b.evaluate("localStorage.getItem('ab.theme')"), "light");
+    assert.equal(await b.evaluate("document.documentElement.dataset.theme"), "light");
     await b.evaluate('localStorage.removeItem("ab.theme")');
   });
 
@@ -389,7 +389,7 @@ test("reading layout and existing browser behavior", { timeout: 180000 }, async 
   await t.test("Browse focus isolates one card, preserves filters and returns to its list", async () => {
     await b.open("/browse?scope=razavi&id=R050&lang=en&view=list");
     const apiBefore = b.requests.filter((r) => r.path.startsWith("/api/")).length;
-    await click('[data-focus-id="R050"]');
+    await click("#reading-view");
     await b.waitFor('state.focus && document.getElementById("item").dataset.qid === "R050"');
     await split();
     assert.equal(await b.evaluate('document.querySelectorAll(".cols").length'), 1);
@@ -408,7 +408,7 @@ test("reading layout and existing browser behavior", { timeout: 180000 }, async 
   await t.test("shareable focus links preserve language, search and lazy loading", async () => {
     const before = b.requests.length;
     await b.open("/browse?scope=razavi&id=R050&view=focus&lang=zh");
-    assert.equal(await b.evaluate('document.getElementById("reading-view").textContent'), "连续浏览");
+    assert.equal(await b.evaluate('document.getElementById("reading-view").textContent'), "多题");
     assert.equal(await b.evaluate('state.all.some(q => "t" in q)'), false);
     assert.ok(!b.requests.slice(before).some((r) => /\/assets\/search\./.test(r.path)));
     await click('[data-kind="level"][data-key="hard"]');
@@ -898,10 +898,7 @@ test("reading layout and existing browser behavior", { timeout: 180000 }, async 
       await b.viewport(width,800);
       await b.open('/'+mode+'?scope=razavi&id=R005&lang='+language);
       if (mode === "review") await b.evaluate('document.getElementById("note").value="keep help draft"');
-      await b.evaluate('document.getElementById("settings-toggle").focus()');
-      await pressEnter();
-      await b.waitFor('document.getElementById("settings-menu").open');
-      assert.ok(await b.evaluate('document.getElementById("theme-select").getClientRects().length > 0 && document.getElementById("lang-switch").getClientRects().length > 0'));
+      assert.ok(await b.evaluate('document.getElementById("theme-toggle").getClientRects().length > 0 && document.getElementById("lang-switch").getClientRects().length > 0'));
       await b.evaluate('document.getElementById("keyboard-help").focus()');
       await pressEnter();
       await b.waitFor('document.getElementById("shortcuts-dialog").open');
@@ -922,8 +919,6 @@ test("reading layout and existing browser behavior", { timeout: 180000 }, async 
       await b.waitFor('!document.getElementById("shortcuts-dialog").open && document.activeElement.id === "keyboard-help"');
       assert.equal(await b.evaluate('document.activeElement.id'),"keyboard-help");
       await b.cdp("Input.dispatchKeyEvent",{type:"keyDown",key:"Escape",code:"Escape"});
-      assert.equal(await b.evaluate('document.getElementById("settings-menu").open'),false);
-      assert.equal(await b.evaluate('document.activeElement.id'),"settings-toggle");
       if (mode === "review") assert.equal(await b.evaluate('document.getElementById("note").value'),"keep help draft");
       await b.evaluate('document.activeElement.blur()');
       await b.cdp("Input.dispatchKeyEvent",{type:"keyDown",key:"?",code:"Slash",modifiers:8});

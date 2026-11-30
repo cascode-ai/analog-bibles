@@ -24,9 +24,9 @@ test("inline image viewer in a real browser", { timeout: 180000 }, async (t) => 
   async function point(selector = frame, x = .5, y = .5) {
     return b.evaluate(`(() => {const r=document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect();return {x:r.x+r.width*${x},y:r.y+r.height*${y}};})()`);
   }
-  async function wheel(deltaY, selector = frame, at) {
+  async function wheel(deltaY, selector = frame, at, modifiers = 0) {
     const p = at || await point(selector);
-    await b.cdp("Input.dispatchMouseEvent", {type:"mouseWheel",...p,deltaX:0,deltaY});
+    await b.cdp("Input.dispatchMouseEvent", {type:"mouseWheel",...p,deltaX:0,deltaY,modifiers});
     await settle();
   }
   async function drag(start, end, modifiers = 0, during) {
@@ -45,15 +45,19 @@ test("inline image viewer in a real browser", { timeout: 180000 }, async (t) => 
     await open();
     const p = await point(frame, .48, .43);
     const mark = () => b.evaluate(`(() => {const r=document.querySelector('${frame} img').getBoundingClientRect();return {u:(${p.x}-r.left)/r.width,v:(${p.y}-r.top)/r.height,w:r.width,h:r.height,scroll:document.querySelector('.question-panel').scrollTop};})()`);
-    const before = await mark();
     await snapshot("images-before.png");
-    await wheel(-80, frame, p);
+    const beforeScroll = await b.evaluate('document.querySelector(".question-panel").scrollTop');
+    await wheel(80, frame, p);
+    await b.waitFor(`document.querySelector('.question-panel').scrollTop > ${beforeScroll}`);
+    assert.equal(await scale(), 1);
+    const before = await mark();
+    await wheel(-80, frame, p, 2);
     const after = await mark();
     assert.ok(await scale() > 1);
     assert.ok(Math.abs(before.u - after.u) < .002);
     assert.ok(Math.abs(before.v - after.v) < .002);
     assert.equal(after.scroll, before.scroll);
-    for (let i = 0; i < 12; i++) await wheel(-160, frame, p);
+    for (let i = 0; i < 12; i++) await wheel(-160, frame, p, 2);
     assert.equal(await scale(), 12);
     const max = await mark();
     assert.ok(Math.abs(max.w / before.w - 12) < .01);
@@ -81,7 +85,7 @@ test("inline image viewer in a real browser", { timeout: 180000 }, async (t) => 
     assert.equal(await scale(), 1);
     assert.equal(await b.evaluate(`document.querySelector('${frame} img').style.transform`), "");
     assert.equal(await b.evaluate('document.querySelector(".image-controls").hidden'), true);
-    await wheel(-160);
+    await wheel(-160, frame, undefined, 2);
     const p = await point();
     for (const clickCount of [1,2]) {
       await b.cdp("Input.dispatchMouseEvent", {type:"mousePressed",...p,button:"left",clickCount});
@@ -175,7 +179,7 @@ test("inline image viewer in a real browser", { timeout: 180000 }, async (t) => 
   });
 
   await t.test("resize, navigation and language changes dispose old views and reset state", async () => {
-    await wheel(-160);
+    await wheel(-160, frame, undefined, 2);
     await b.viewport(1280,800);
     await b.waitFor(`document.querySelector('${frame}').dataset.scale === '1'`);
     for (let i=0; i<4; i++) {
@@ -227,6 +231,14 @@ test("inline image viewer in a real browser", { timeout: 180000 }, async (t) => 
     await b.cdp("Input.dispatchTouchEvent", {type:"touchEnd",touchPoints:[]});
     assert.equal(await b.evaluate('imageTouchGesture'), null);
     assert.equal(await b.evaluate('document.getElementById("zoom").hidden'), true);
+    const zoomedScale = await scale();
+    const beforePage = await b.evaluate('scrollY');
+    const vertical = await point();
+    await b.cdp("Input.dispatchTouchEvent", {type:"touchStart",touchPoints:[{...vertical,id:2}]});
+    await b.cdp("Input.dispatchTouchEvent", {type:"touchMove",touchPoints:[{...vertical,y:vertical.y-80,id:2}]});
+    assert.equal(await scale(), zoomedScale);
+    assert.ok(await b.evaluate(`scrollY > ${beforePage}`));
+    await b.cdp("Input.dispatchTouchEvent", {type:"touchEnd",touchPoints:[]});
     await fit();
   });
 
@@ -293,7 +305,7 @@ test("inline image viewer in a real browser", { timeout: 180000 }, async (t) => 
 
   await t.test("Browse, reference images, SVG steps and Markdown images share the viewer", async () => {
     await open("/browse?scope=razavi&id=R013&view=focus&lang=zh");
-    for (let i=0;i<3;i++) await wheel(-120);
+    for (let i=0;i<3;i++) await wheel(-120, frame, undefined, 2);
     await snapshot("images-circuit-zoom.png");
     await fit();
     await b.evaluate('document.querySelector("[data-solution-tab=detailed]").click()');
@@ -301,7 +313,7 @@ test("inline image viewer in a real browser", { timeout: 180000 }, async (t) => 
     await b.waitFor(`document.querySelector('${diagram} img')`);
     await b.evaluate(`document.querySelector('${diagram}').scrollIntoView({block:'center'})`);
     await b.waitFor(`document.querySelector('${diagram} img')?.naturalWidth > 0`);
-    await wheel(-120, diagram);
+    await wheel(-120, diagram, undefined, 2);
     assert.ok(await scale(diagram) > 1);
     await fit(diagram);
     await b.evaluate(`(() => {
@@ -315,20 +327,20 @@ test("inline image viewer in a real browser", { timeout: 180000 }, async (t) => 
     const answer = ".q-answer .image-viewport";
     await b.waitFor(`document.querySelector('${answer} img')?.naturalWidth > 0`);
     await b.evaluate(`document.querySelector('${answer}').scrollIntoView({block:'center'})`);
-    await wheel(-100, answer);
+    await wheel(-100, answer, undefined, 2);
     assert.ok(await scale(answer) > 1);
     await fit(answer);
     const reference = '[data-solution-content="answer"] .pics .image-viewport';
     await b.waitFor(`document.querySelector('${reference} img')?.naturalWidth > 0`);
     await b.evaluate(`document.querySelector('${reference}').scrollIntoView({block:'center'})`);
-    await wheel(-100, reference);
+    await wheel(-100, reference, undefined, 2);
     assert.ok(await scale(reference) > 1);
     await open("/browse?scope=razavi&id=R050&lang=en&view=list", "#card-R050 .image-viewport");
     // The feed may prepend earlier cards as we scroll. Target this card,
     // rather than whichever image happens to be first in the document.
     const feedFrame = "#card-R050 .image-viewport";
     await b.evaluate(`document.querySelector('${feedFrame}').scrollIntoView({block:'center'})`);
-    await wheel(-100, feedFrame);
+    await wheel(-100, feedFrame, undefined, 2);
     assert.ok(await scale(feedFrame) > 1);
     await fit(feedFrame);
     await b.viewport(390,844);
