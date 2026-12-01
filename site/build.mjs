@@ -111,9 +111,12 @@ fs.writeFileSync(path.join(dist, files.index.slice(1)), light);
 fs.writeFileSync(path.join(dist, files.search.slice(1)), search);
 fs.writeFileSync(path.join(dist, files.searchZh.slice(1)), searchZh);
 
-// The script and stylesheet under content-hashed names, and the page pointing
-// at them. The page starts fetching the index before its scripts have run.
-let html = fs.readFileSync(path.join(dist, "index.html"), "utf8");
+// The library & review SPA script and stylesheet under content-hashed names,
+// written to dist/browse.html so /browse and /review load the SPA while / and
+// /zh/ serve the Wafer Floorplan homepages. Supports either site/public/browse.html
+// (if renamed) or the existing site/public/index.html template.
+const spaTemplate = fs.existsSync(path.join(dist, "browse.html")) ? "browse.html" : "index.html";
+let html = fs.readFileSync(path.join(dist, spaTemplate), "utf8");
 for (const name of ["app.js", "style.css"]) {
   const data = fs.readFileSync(path.join(dist, name));
   const [base, ext] = name.split(".");
@@ -124,7 +127,45 @@ for (const name of ["app.js", "style.css"]) {
 const boot = `<script>window.AB=${JSON.stringify(files)};` +
   `AB.indexP=fetch(AB.index).then((r)=>{if(!r.ok)throw new Error(r.status);return r.json()});AB.indexP.catch(()=>{});</script>`;
 html = html.replace("<meta charset=\"utf-8\">", `<meta charset="utf-8">\n${boot}\n<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>`);
-fs.writeFileSync(path.join(dist, "index.html"), html);
+fs.writeFileSync(path.join(dist, "browse.html"), html);
+
+// Wafer Floorplan homepages (/ -> dist/index.html, /zh/ -> dist/zh/index.html),
+// with content-hashed CSS/JS under /assets/ and DATA synced from difficulty.json.
+const homeDir = path.join(root, "site/home");
+const waferData = [];
+for (const book of books) {
+  const entries = [];
+  for (const [level, ids] of Object.entries(difficulty[book])) {
+    for (const id of ids) entries.push([book, id, level]);
+  }
+  entries.sort((a, b) => {
+    const [ka, va] = seq({ id: a[1] });
+    const [kb, vb] = seq({ id: b[1] });
+    if (ka !== kb) return ka - kb;
+    return va < vb ? -1 : va > vb ? 1 : 0;
+  });
+  waferData.push(...entries);
+}
+const homeCss = fs.readFileSync(path.join(homeDir, "wafer-home.css"));
+const homeCssHashed = `/assets/wafer-home.${hash(homeCss)}.css`;
+fs.writeFileSync(path.join(dist, homeCssHashed.slice(1)), homeCss);
+
+const homeJs = Buffer.from(
+  fs.readFileSync(path.join(homeDir, "wafer-home.js"), "utf8")
+    .replace(/^const DATA=\[\[.*?\]\];$/m, `const DATA=${JSON.stringify(waferData)};`),
+  "utf8",
+);
+const homeJsHashed = `/assets/wafer-home.${hash(homeJs)}.js`;
+fs.writeFileSync(path.join(dist, homeJsHashed.slice(1)), homeJs);
+
+for (const rel of ["index.html", "zh/index.html"]) {
+  const homeHtml = fs.readFileSync(path.join(homeDir, rel), "utf8")
+    .replace(/(href=")(?:\.\.?\/)?wafer-home\.css(")/, `$1${homeCssHashed}$2`)
+    .replace(/(src=")(?:\.\.?\/)?wafer-home\.js(")/, `$1${homeJsHashed}$2`);
+  const out = path.join(dist, rel);
+  fs.mkdirSync(path.dirname(out), { recursive: true });
+  fs.writeFileSync(out, homeHtml);
+}
 
 // Hashed files never change under their name; the page itself is always
 // checked. /q/ files are asked for with ?v=<hash>, but may be linked bare.
