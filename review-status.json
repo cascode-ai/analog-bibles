@@ -2598,6 +2598,574 @@
         "solution-curves.svg": "8258ecf9e35c7f8d5adb0bae64bab901126ca594fbf6c25d4501738ccf03ebcb",
         "solution-curves.zh.svg": "606fe109e96874c9159d6f7437e65d38057cd0cb2be15e48c64a154cba825b94"
       }
+    },
+    "R121": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Token Zhang (tokenzhang)",
+        "approvedAt": "2026-12-01T23:29:12.723Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "66300ee68812c2f24f0972b13374e4ff4289f789b39f485f27ca201617805fcf",
+        "detailed_solution.zh.md": "7554ab104870bb7b1cc86baf3cba0024aaba5a4fec8a4db3a767a11ae99efa20",
+        "diagram-01.cir": "46ec02a3279ccfd4397f3f930f26f30d615fce472ad589e409e1f66bb72f2247",
+        "diagram-01.svg": "0745d97b52cc0a6319cced6c69399f214c5aa7dc4d885d5e47e7c090e4e6888b",
+        "figure-01.png": "23801f10caf3bf7eb8f6d7bfacfe91c65ac3e8d400b07f28d92b49ed8707869a",
+        "golden_solution.md": "36b59d39b07b019b35599e7e9b971f4451b9c76d6a0495b6cb666cc622ee8d93",
+        "golden_solution.zh.md": "67d9741ccfa5684338694b2cf04410e47f0ecb8af1291f35daab78ad62c9af22",
+        "instruction.md": "3154b06e4ef5ddaefbb1d159f801452c895ad1b9347dd915971bd9af36433093",
+        "instruction.zh.md": "47c4a78d35e0f8412b5d6f44c923a911ff00c7e34b9d17894bc6181e89384fc8"
+      }
+    },
+    "R122": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Token Zhang (tokenzhang)",
+        "approvedAt": "2026-12-01T23:29:12.723Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "10839a23d823ae6598359b856eb6cd82fcde8bdf6c299036d2621dd1127a313c",
+        "detailed_solution.zh.md": "a21c8ac0f94817fe64570bbf2e5327f705b276c09dfc4b1edf73710949463b23",
+        "diagram-01.cir": "d1d96cdb094597e7c30e023e90183cda27bcec2013f3cf74308ac8c7a53e4a58",
+        "diagram-01.svg": "43c809b585b0b8568f9352492ee3347d0975c47599965d4f000f536735cdb764",
+        "figure-01.png": "b71bdb8869638b844cae097b0d05bfd85c423783c4fa91dd475d8ea9f0152378",
+        "golden_solution.md": "f58449aa978c5963f8b7c98d87cff8b84ed3d0d5cbfb113beb36c64429e33fdd",
+        "golden_solution.zh.md": "ea8db4ab36324f36227ee95275957c4931a4628cbc0c93593b783ee742d7a219",
+        "instruction.md": "9b331969d4293d8e46d83f93cc97b7c7ebd2523fce55c618acf6e794453f0293",
+        "instruction.zh.md": "9510746fabc1da85b4c32ca743320c304b919535380a3a0092a2e0a9d70a9c45"
+      }
+    },
+    "R123": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Token Zhang (tokenzhang)",
+        "approvedAt": "2026-12-01T23:29:12.723Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "c39fd1e42dac50c020d5f66eb915a154cf67140fb928986095f6b06761a16905",
+        "detailed_solution.zh.md": "faec47b1e9fc2045de491dce684cc4fd82bb433df77302c590b69bd0fa08e08d",
+        "figure-01.png": "19c82f01a500a53d09cf8cc8025b6240b1eb6e891c729bcb725c09ececef99b4",
+        "golden_solution.md": "ec0ce6e393acfa7ce58fafd2c2be68893cb2843d5d53acd7f0a7f2ee7d02e6de",
+        "golden_solution.zh.md": "6c3d882f621f2b5c53c488c9fe7a4fb8f197380c7a5194a4a40ea4cd995ce18f",
+        "instruction.md": "09ba1e876dd0e58cc7836e16d78e8a71b9ee0111931713cfe78bf2e7fef331ad",
+        "instruction.zh.md": "2b8f56656b102e501ac6279cd8eabda9b41dd74ce4b1dcca8fd5f0d2dd6f25c4",
+        "solution-waveforms.svg": "9f158d99226de19df0afebe7e8bdcac767d2d04822b72a39f1f236e4369d8511",
+        "solution-waveforms.zh.svg": "fb8e33d88909c930d9971a65b41a37e9eebfc3179601b2d88eaa9a1f08396a7f"
+      }
+    },
+    "R124": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Token Zhang (tokenzhang)",
+        "approvedAt": "2026-12-01T23:29:12.723Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "e518b806e43005782ee3c664aceacc37d74324745dee72f0d06cfa1c6d81e20a",
+        "detailed_solution.zh.md": "b4dfcde6aba38ea8c15661347c97753d889b8a21976609e6722f8dc8ae70e73b",
+        "figure-01.png": "6cd268ca7a3faabc94c9dbbb05e60cbd8643df6ae7fbc8ba2fc8017e9915a575",
+        "golden_solution.md": "4bd794861345f57841f87e6a35943172ffec932a497a4697e4cb736b8e7a2941",
+        "golden_solution.zh.md": "3b793da3f0dcb860e149fc4e8a50b2a927d00394a10a44883829f871929be724",
+        "instruction.md": "f6dd4cd5972a0ca11f163e7f7974ba9a458478a9ad72d88b96e534f9f076a930",
+        "instruction.zh.md": "09f328327add2bbf4842e81cf077520a3d5d06b626edb3efed460c98f262e62c",
+        "solution-waveforms.svg": "a0f00c1e8d17a058d5a5282629d8d74c1f7bac9489d7ff78911a9b0e1cbe326e",
+        "solution-waveforms.zh.svg": "9ee42d82e9be1202f72c7ae9d3cedd57c47bdc5d0658cd30ef51c866dba2b6f0"
+      }
+    },
+    "R125": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Token Zhang (tokenzhang)",
+        "approvedAt": "2026-12-01T23:29:12.723Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "b3223020c0205ed5e6da8b332d2a3e9d9f258eaf22ceac97e81d375acc0296fc",
+        "detailed_solution.zh.md": "c731c4b96cad385ad2d2176a40de7b7e92c1fe9b0c734d0be8891ffe89935593",
+        "figure-01.png": "80aa91d8ffeab6f97b526e2fda3d0a83a84e18b4e2914104678117d149130a27",
+        "golden_solution.md": "6101a59b79d6e3494257190f74739da50c04b44fa2aa7dadc1e52222d3dfaad1",
+        "golden_solution.zh.md": "ab1c286268a8efd723e77726bc24ec6d5b0ebfce9c2098a81ebb56ef39d87c40",
+        "instruction.md": "7f3293ac40d335f0cccb623a48b6a51bcd71cd682ed72aa8d2e7ca58ec547686",
+        "instruction.zh.md": "40452adcdd8e3a3313712ffab9d975c56f1c37605bc7fc57945b465adbb4e9da",
+        "solution-waveforms.svg": "d64117bd7bd5e88116a1b1de79f604b76c8236dc5bf8ce6a081cb1a43a76db4c",
+        "solution-waveforms.zh.svg": "357ab2a5c97ccf58fe09bf8d0825264f3b99dbade66156490b6142c65eb2c4fb"
+      }
+    },
+    "R126": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Token Zhang (tokenzhang)",
+        "approvedAt": "2026-12-01T23:29:12.723Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "cc1c5d3670763dc6a17b6f4aec8edbacf1d1c8fca3c5a6ca28d6ee354176fc37",
+        "detailed_solution.zh.md": "ad55bc788d4fcd676397233e2338299c575eb66fc14fb581227a0e59dbab50aa",
+        "figure-01.png": "9fa118543c5b159fa9174213f8ffb6a51e6604fd8b7144f34dc0d4a76dc84656",
+        "golden_solution.md": "5c7fdea895f0cbba177ed638163d00725ce683431a1e54c04287416e509220c6",
+        "golden_solution.zh.md": "031e33c2b6dece672606f0a117313f7b42a948f4a05c1a917ee99cc3e78e6536",
+        "instruction.md": "1076e8c53eb0bda77bff071f27e6de0620d889fec8dcde0d347b5d383aec1357",
+        "instruction.zh.md": "9662947cb3306cbb20005e7d6cc622f1ff1317ba51953da3d4f3e9ac350dd288"
+      }
+    },
+    "R127": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Token Zhang (tokenzhang)",
+        "approvedAt": "2026-12-01T23:29:12.723Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "99f537ff6f68103e20d578375a5e1f5921f511e17155d729ef1fb1697ae3f902",
+        "detailed_solution.zh.md": "e52001b6bb06bd90eee85521b811d564c891b7879da0b036dc2b258f8674205a",
+        "diagram-01.cir": "b1dfe6de7d43b84c487647f0efbb73392509d2e1f3fac370e527818985402be3",
+        "diagram-01.svg": "f26d8bfe2a14b0dcc6cceb3c40066ce637f0ad0517a08848122a02762138d98f",
+        "figure-01.png": "24ebff9762919b5b0b7a32ed8992ddd6ec982382dffd4c9d64c92393cce8486a",
+        "golden_solution.md": "17b5f58db6d8eb53200779e4de4c3eff2b6878cb954a1ff50ddd0e74b5148e05",
+        "golden_solution.zh.md": "036262fc4155512dda5937f3f448608a5d78498f6c4d3a9a3bf9c12b78d4558b",
+        "instruction.md": "4a8938da2e641ed0a7055e81389b0d031021ffe8bcf580590970961ecd78b065",
+        "instruction.zh.md": "e2b0c08a26c7979a190d782819be7d2ab05f8aca6061ecf2afdedac610614024"
+      }
+    },
+    "R128": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Token Zhang (tokenzhang)",
+        "approvedAt": "2026-12-01T23:29:12.723Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "64dd4a1efeddb93ba4226f8fb94bfd570af88bfaa5941d20c52d4c9cae3e4215",
+        "detailed_solution.zh.md": "64ef9cb31e6f4d8ac3b69146e3d1367edc6f8f0bf8333e2993aeb5a0ae0da39c",
+        "figure-01.png": "9fa118543c5b159fa9174213f8ffb6a51e6604fd8b7144f34dc0d4a76dc84656",
+        "golden_solution.md": "acce2381fde4a5c798046c547b77d7a7f808c97fe304e4473aa152599c1b7b58",
+        "golden_solution.zh.md": "d9b4b8b097d8204a92ae13c0e97e8dbd8214fb36c40d9e61c2736bab439b21f8",
+        "instruction.md": "840713c55292dd35fd8d94b339b6502b50251b6bc0603d11d419a2412fa2a416",
+        "instruction.zh.md": "059609739a1f81b66e9aff301ebaa7ec3ff4891464eae3a87377deb146c6e238"
+      }
+    },
+    "R129": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Token Zhang (tokenzhang)",
+        "approvedAt": "2026-12-01T23:29:12.723Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "2f85495bb9d457e294921a745e6421a522ac9ce7d69b1309afd87ac1d2428949",
+        "detailed_solution.zh.md": "26beff8fa4797be236973efa23b94df183bb83fcf1340fc375842dc61744f501",
+        "figure-01.png": "9fa118543c5b159fa9174213f8ffb6a51e6604fd8b7144f34dc0d4a76dc84656",
+        "golden_solution.md": "2e7bfd0b692f1042041a204d8560ef3b5c160971900e091729d1f1d764cbe500",
+        "golden_solution.zh.md": "0a2014cf1957d5844ddbaacc4e18d86161075617cb3fc7ccf74769eb85c908a9",
+        "instruction.md": "8a359917fb2d204d3261d1cd8747f59c8e5a8f0e6cca3c27d19e6b44ff780e52",
+        "instruction.zh.md": "326c837a3c8d0894cb242d2094a840d40ee6fb862bdd82f4596707c814eefa08"
+      }
+    },
+    "R130": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Token Zhang (tokenzhang)",
+        "approvedAt": "2026-12-01T23:29:12.723Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "66f0caabefc57e020af5396f9fb480b01a01ec27e16bb0dc5f8767791f20cf87",
+        "detailed_solution.zh.md": "aa5c0b3b8598076711e128c92c8ad72a8a97216f21a2b8160907e796fb7e449c",
+        "diagram-01.cir": "ac0c2b92220ed2653502fe6551509a653ff49e57f0d1e3a8c043ab651892bd27",
+        "diagram-01.svg": "9fc0aef44dec2a9128a284aef24f37fa3fb730268d0325776731c58ab3f2e833",
+        "figure-01.png": "38ea386e8b32c201466398dab23b7eec630bd3765cbecec6b2b0abf1f711e5bc",
+        "golden_solution.md": "acb4cd72911babbc972f7ace4ea16af9a6955d502d09e8a6f28e71d6a2407300",
+        "golden_solution.zh.md": "6f096949beb338fc75c806f3279b56640bcf49e4e5555742650a56e37c540f1a",
+        "instruction.md": "e6d7c0da37dc8bb748b53a0ef445eb363aec34fa5b7d318a3fdd0bca6214fd78",
+        "instruction.zh.md": "d03ba7fe1cbb7a1a82fd6c8bc451a73f1324fb55b63a4bae14ae2f3abd44f038"
+      }
+    },
+    "R131": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Token Zhang (tokenzhang)",
+        "approvedAt": "2026-12-01T23:29:12.723Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "de69cd9dfb5df8d33d554857bef0e71138035e6291280e5e5b3cb1b109aed85f",
+        "detailed_solution.zh.md": "ebd11789e9e63a2069b419db2c91f4960dd380c6c828b19367b1d1eb0a757604",
+        "figure-01.png": "38ea386e8b32c201466398dab23b7eec630bd3765cbecec6b2b0abf1f711e5bc",
+        "golden_solution.md": "e4e5b762ca7f80fe999a07369e5fc0acce93ed3d9d64ddcd1822fc95adeb7243",
+        "golden_solution.zh.md": "59b08dc4e71a2132f23fb4ffdea46a8991c7e3ead480287ebb817bc4018cd050",
+        "instruction.md": "60e4e83dfa0f497f9eec7991cd9e5f3f4a3e3b6cd99d2f49afe96d9ab9e6b070",
+        "instruction.zh.md": "8e35f8cac4968f7cab9b37497d49791b807ea5266922f60a786e5845bc2dbc27"
+      }
+    },
+    "R132": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Token Zhang (tokenzhang)",
+        "approvedAt": "2026-12-01T23:29:12.723Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "c6bc5afd51c545ca3f9eb17d79dc47e32739c4f7122e9a7982d857bc3d6242af",
+        "detailed_solution.zh.md": "31533066c65bfb872b8729445ae4b2c78bd61123cdcaeb993b88dc15d356739f",
+        "figure-01.png": "14955b61e48158032b707185c65a5675878b4f62bf107bd856cfa9faa0eab66b",
+        "golden_solution.md": "bcce612d571d82cb10fd23ad9f03eb245cfb46c3ee0dbddba7f0992445391307",
+        "golden_solution.zh.md": "bdcd9e767309f262885fe2c286976b1b88dd2da9a31a8c20894547cc2fe58660",
+        "instruction.md": "adf9bd9b42be696659dd269aa7a96c26821232ad466c748bc57a3409f8953748",
+        "instruction.zh.md": "3e218f24d40ac6f5c568a5c57ded8975384cc090b75b81e9b253bec53e7ba966"
+      }
+    },
+    "R133": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Token Zhang (tokenzhang)",
+        "approvedAt": "2026-12-01T23:29:12.723Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "04a6dbabc7af036e2738d77c3ff91274cb78ecb77ac45b0aa3d30a42f5b67236",
+        "detailed_solution.zh.md": "7ee89001f9fb97d5a8d1d4de9cc2a66beed18ef6864e40477b4fcbd9b6411248",
+        "figure-01.png": "14955b61e48158032b707185c65a5675878b4f62bf107bd856cfa9faa0eab66b",
+        "golden_solution.md": "810e9d53d77561bcb4936ce93f1d100ce9ebfb0c759293362e14fca0cf8fb49a",
+        "golden_solution.zh.md": "44b1e5fba67fed269e02d0310a072cdf0eaa592dcd783de6f8eaa47ec555e906",
+        "instruction.md": "6f28580fac633a314489f696ae2daeaa9aaf74c1afd6cd59a38f397e70b3aa87",
+        "instruction.zh.md": "267e78b6948cd74fa4b080defc1e222150d65d2dbf5804998f5fa87ff9ac5a5f"
+      }
+    },
+    "R134": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Token Zhang (tokenzhang)",
+        "approvedAt": "2026-12-01T23:29:12.723Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "f28e5fab921c408f30a03647f3788051a6ccf2f28393dfcf43dceeee481655a5",
+        "detailed_solution.zh.md": "aaa2097afc89dcf21351b6ccb23aba434249ccaa2e2792b1f645fc4fb6ef8677",
+        "figure-01.png": "14955b61e48158032b707185c65a5675878b4f62bf107bd856cfa9faa0eab66b",
+        "golden_solution.md": "92426feb6659bffc3a8d9833ca4daf5a07a9d65112bc440614dfbc4290a31278",
+        "golden_solution.zh.md": "c2e2111e25f69584b5d7861d89b5854ce57e617c2da687366afaa6fb2eea438c",
+        "instruction.md": "5c4d664d6b48fe09abb5000b050a1e3ced3725292670af121a792f6550d88c4b",
+        "instruction.zh.md": "51ae19735ebbb50877ac0fb34982f49611cebaf090ac74efa6a97cd0284b74f5"
+      }
+    },
+    "R135": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Token Zhang (tokenzhang)",
+        "approvedAt": "2026-12-01T23:29:12.723Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "5d19c1a307aa218744e4cc3ca16126ce7fd859f84079421e0e93ae1eb28ab1e2",
+        "detailed_solution.zh.md": "3161ef873bd95a5c987e8bbead7017830610018f535543c86d05fb9b2b40de77",
+        "figure-01.png": "14955b61e48158032b707185c65a5675878b4f62bf107bd856cfa9faa0eab66b",
+        "golden_solution.md": "d0c02b2081f8709246398b02ae5c4ffc7164de2c7661da5b9f95a89d68be462f",
+        "golden_solution.zh.md": "2faa511b751bb2444d292e8198358831f67ce9ffd10ea397b751102a57e04053",
+        "instruction.md": "0571b1efde11720d4fe9d19f51e3254fcd3c2ccce8658313e80eacb70f5f4b68",
+        "instruction.zh.md": "ea18b07156cfb588aac6c9162b4f9b096fcd9e1c23a12a95504a9bb52cbe81d5",
+        "solution-gain.svg": "1113b40df83e905cd3a9fa30bf15d67bad41ebc725aafd613343ea26fda76587",
+        "solution-gain.zh.svg": "be844300dd5be38919322c87d95dddb580ef2262df72b3e94a1abd804c159102"
+      }
+    },
+    "R136": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Token Zhang (tokenzhang)",
+        "approvedAt": "2026-12-01T23:29:12.723Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "16fa3615dd814e72992448cc6fb08d61db01ab0bbcaee488e1d469d55a94bb78",
+        "detailed_solution.zh.md": "1c2a610c0e913c9c7a2570ec21d8148a4f157f0472441ea6892b23398d43a531",
+        "figure-01.png": "14955b61e48158032b707185c65a5675878b4f62bf107bd856cfa9faa0eab66b",
+        "golden_solution.md": "1a92bd7c8fbb1c33aea7919132f61ec1cd45d6bb7ea5aadd9c6d4f56af54c186",
+        "golden_solution.zh.md": "57010698621433e935ab8b1991faaf5250a30f5dd86faea68ef69857e62f3390",
+        "instruction.md": "e3356463be66f9ab0c7d47ddae06b9649dae59fa485446e188ead14db9695476",
+        "instruction.zh.md": "83269ee3c7c1dca0736e205e6efff7767e6a7d474005284bcc21f3f7dab4e486",
+        "solution-gain.svg": "b10b809929cde6940dea1e64188ba2941824dc26b3d4c25dfe3605215d1a1be8",
+        "solution-gain.zh.svg": "c0cc620118bcf1cb7b21d27222a571f56137fa11d3b78155131e39a4a6a99dfd"
+      }
+    },
+    "R137": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Token Zhang (tokenzhang)",
+        "approvedAt": "2026-12-01T23:29:12.723Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "c7c58580e4d3ab27e7077935be1e7e4ff2836fbfa610d538a1e0d7a04db3a3ae",
+        "detailed_solution.zh.md": "25869fb0c23124efce593a78a3857ba23924cc5b031e38e7dbe71716cd5fabe0",
+        "figure-01.png": "c2cb8db7771bb454a15378a09777284d7ce82ac40b0f6f651e0c18b3dc26b213",
+        "golden_solution.md": "b070fdc4e4c71b5bf1fe21d370afaab219168dd25d8f4ecdaddcf75634cf891b",
+        "golden_solution.zh.md": "eb36ef9861be0c6657e465fe0586a0dd45ee50a549306102f91138e474baf934",
+        "instruction.md": "f6b6a6ce8bda199828b0add2b306786ab956a2a668e973d7fb85f6c07c4b3103",
+        "instruction.zh.md": "80bca2bee6aad052880cca424bfc116f01f1eb6f9974cc50ed6f184f58dfaa05"
+      }
+    },
+    "R138": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Token Zhang (tokenzhang)",
+        "approvedAt": "2026-12-01T23:29:12.723Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "b3762f46d97b9d778eb90a66c15ce891340ae248c26ec9f4095cca3727b4383a",
+        "detailed_solution.zh.md": "f155cb461c99c5be71118b178c9c2708aea8359fbd9eb31b0d12f7a5a68698a5",
+        "figure-01.png": "c2cb8db7771bb454a15378a09777284d7ce82ac40b0f6f651e0c18b3dc26b213",
+        "golden_solution.md": "f126509b80cf6f341759bc20592f03b607365ac2f19556c3cff3ee5bd125b01e",
+        "golden_solution.zh.md": "8621c274c8c3ea9d4802c743d8925950b934e09d99446fc403c335136986d15c",
+        "instruction.md": "2c338a5166a9d831fc279169bbf8b9d60c4c13824fb4b3b55ea5983a899793c7",
+        "instruction.zh.md": "7bde33673b7bc934a480aa42225d3ff2fbe2aa6dd0358023343cc60b17055a3c"
+      }
+    },
+    "R139": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Token Zhang (tokenzhang)",
+        "approvedAt": "2026-12-01T23:29:12.723Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "b6427f4b357f8c195cbe2c4f2cad2971eb3f7eb0daf60fa5c1a18e002894c984",
+        "detailed_solution.zh.md": "dffdfe3c8f6b1781c317b39780c7e66a7014b9fdcf066799a36c8aa880957361",
+        "diagram-01.cir": "3ff9bf122483fa40af8c433f3e330688e9538d4b15dedef72aceeacecd482700",
+        "diagram-01.svg": "c883050124e1ae1f9a4f2581eb22335000274bd3ce4006bb6872cb1aa83556c8",
+        "figure-01.png": "9fa118543c5b159fa9174213f8ffb6a51e6604fd8b7144f34dc0d4a76dc84656",
+        "golden_solution.md": "a7ea28934b7799196280b3a7ac5062c1e8484191577689e08ae8659f6e1405d5",
+        "golden_solution.zh.md": "b64c63ab42c8c37139adb514d5d7ed372978ff4538f8a37bc4bd85bc42e9d8c0",
+        "instruction.md": "16c54e44377e79c643068a8bb40b6130e9f278690b2bb79f65af4fc66c8fabdf",
+        "instruction.zh.md": "b2376ecf40349c1c17326cac52f4ba666086e51015908541fc2b92c11914570b",
+        "solution-01.svg": "6f3d980964547bff7c703b2e39be9812fe9227a95a1cd1d43ccfd0d38aca0b0e",
+        "solution-01.zh.svg": "fa7c2ee3e756cd460ee6bc22bf9aa9851a455c6ca1245d806c037ebd0135ace5"
+      }
+    },
+    "R140": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Token Zhang (tokenzhang)",
+        "approvedAt": "2026-12-01T23:29:12.723Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "8bffcef0f23825b055013dd1102d2033b2b0a36a54cad9140914e20c6d0bd694",
+        "detailed_solution.zh.md": "0b22197a1799be3f094e99710f47d747903bfa7b3e7697296da4827f547c0e80",
+        "figure-01.png": "194c6370ee46bf6475596fb0e517769dbd5f360498f8ba9c33fb0fe39ed62560",
+        "golden_solution.md": "a9e5ed09c38374311175fc0c6d03d374fc02c9827acac3f04e69f520b2a57abc",
+        "golden_solution.zh.md": "a81d9f5af5928d6e37c83f00cd844f9a33cc5413d6ad256041466bf49dd2fb42",
+        "instruction.md": "80bb090cbab2e34c8cf633cc654bd408d4e40974a5185b85d46b4d9b0e2c8dc5",
+        "instruction.zh.md": "42fe03cfe4002295d0420b4a9f7b3a469ef913bed3c3bf28272018ccec0f06e8"
+      }
+    },
+    "R141": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Token Zhang (tokenzhang)",
+        "approvedAt": "2026-12-01T23:29:12.723Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "375ba020a04039c21150c0988a83217b82885a2eeda134bb39f2230c46d4ec4d",
+        "detailed_solution.zh.md": "9e4e66060ab1aa89e6af94b0faf1bd56cf720fbe5b6fa2d57a3a93995b7cc80a",
+        "figure-01.png": "38ea386e8b32c201466398dab23b7eec630bd3765cbecec6b2b0abf1f711e5bc",
+        "golden_solution.md": "65de449aa67f8a5d36ef990d9c9782129056b96c5c02613c86493934e3dd86da",
+        "golden_solution.zh.md": "b58698043004435a047f3d2c6a3eb6517d07949093f7a3b4fb20aac29a522366",
+        "instruction.md": "e8663f104bdf349e893461944cd170b263855324483bbe2d8124278e1f15c3f2",
+        "instruction.zh.md": "598a68dd918bcf69fac44add8088108944b10ec2ae0fb9e73ab8e728d9bfea6d"
+      }
+    },
+    "R142": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Token Zhang (tokenzhang)",
+        "approvedAt": "2026-12-01T23:29:12.723Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "12c44f6e205cd631f75237086207b21cbc05d8c970434670f0385c21e7baaa4e",
+        "detailed_solution.zh.md": "90512eb356121b12089516121ec1ad543b2c17babacf045166e6508d7f3f9bb7",
+        "diagram-01.cir": "dfd0d3d926b6c5c63a0a0afef6ca4e1a8c66379ea2aa3eab8a6f220353b38cfb",
+        "diagram-01.svg": "99912ca38f791bca6587dc026f03fe30d4cb0ff7a9e8864379a92ec903f5d206",
+        "figure-01.png": "146c0632964cfb9db44df64ef42aed1f011f8ff0ab73dbe5ba12b7b8cb9bfab5",
+        "golden_solution.md": "5b67d0abc805c19d157b89ae33debe25a17cad0deddc484ff32e7325e512e1aa",
+        "golden_solution.zh.md": "8a6b0a866b39e4b723c416e0de68c1304336daea76fae1ec8a7bee81f44d156c",
+        "instruction.md": "27fc3d7ec6645ed6a7d001fa948b09bc49f99e89bd50d493a9197ea59f2db05d",
+        "instruction.zh.md": "fe1f1b746b43c9809847d6b74d0d9d3bf72d25b510881d1a6cbc2b2663bced03"
+      }
+    },
+    "R143": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Token Zhang (tokenzhang)",
+        "approvedAt": "2026-12-01T23:29:12.723Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "1a24ac3d364b29c1dfdc7e27afa4aa1367971bd6cd3d88d2a05a60a4298aa146",
+        "detailed_solution.zh.md": "ff927e086887c1d5f930105b378cecfd0561bdee1c7855aa855bddf9dafb0856",
+        "figure-01.png": "7b0aa38f2660d9499990ccb5745eed19cb16773bce09ec7edcbd6051ffef02b3",
+        "golden_solution.md": "c0e9f993e729bb2b1cfa9ebf40ccce5fe1f81787302cc2d90ed5ef0f012010ce",
+        "golden_solution.zh.md": "622a88ac4d5f55753f52a5db965fa70773a7518f5a824fa4a519a1a7f5f1b18b",
+        "instruction.md": "d9039b78481cd931627fc46f285da72df0d33723b3952872cd8f0e32e4c24b43",
+        "instruction.zh.md": "d2aed40271d17b82ab7b625f5a2cf543ea2572f126c37627c245cfb68e419098"
+      }
+    },
+    "R144": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Token Zhang (tokenzhang)",
+        "approvedAt": "2026-12-01T23:29:12.723Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "4ae68b9efb9a2708fa45208426756fb4f6651fce1f9719f710b7e34644d7427c",
+        "detailed_solution.zh.md": "26398829fab5be764137027c6fcab94a6990398fef3a1aa2ef3843d8249a335e",
+        "diagram-01.cir": "88a99632b840722efcbef707dcae3a2f3995d207d71a557975fa46f94d9cc2cf",
+        "diagram-01.svg": "89c70ed68b7653a6dba7301938bcb89c074b5d2d93eac9251a19db32a9292446",
+        "figure-01.png": "cdde6f78fac5e3e1ba037c56c71455e2292cf566fd0fccf0d23c27def7375f55",
+        "golden_solution.md": "0fe63df1900ae0c8371e8f4f0e14a39426a3acb5732a32b4aa423939ff5263d8",
+        "golden_solution.zh.md": "f341c83b633fcfe6ecbdfc195276989ccfa7c916653887389d89e9a336bbbfb1",
+        "instruction.md": "a618644b5da381d8c8a84987f1f0b8732adb00b082fda8a37c0522768a9df4f1",
+        "instruction.zh.md": "82cacb6f6dea96d0094cceeb8ccb231a725e31c8bb7508561aee48e37e38bc16"
+      }
+    },
+    "R145": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Token Zhang (tokenzhang)",
+        "approvedAt": "2026-12-01T23:29:12.723Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "d7fa33cdc8866b4fef0735809ea8a19c775f9acc360281a65adff64d519f266b",
+        "detailed_solution.zh.md": "898c417cf6657d14593d0a26ba87c9d40107b1ca7fc2ceb020197845de6515d4",
+        "diagram-01.cir": "9eeb16c61e855c6f4eb65c8b0766a81af877139cf42369fc3e8eee497b4d9bdf",
+        "diagram-01.svg": "5db2d9a561dda8a519f79f0c904dbbb31603cd1ca59dce106584d6c27f487069",
+        "diagram-02.cir": "c8bdcca4c7b234b9e44835ae33ed12f5cc04d64284b13dd5c1745d1915a48bb2",
+        "diagram-02.svg": "deac43cd6ea0caa38b2ad89eed21af514fe6250294de9be3154ae9afc624b9f6",
+        "golden_solution.md": "2e1c6ec8684aaee72b9c2b1d27874cfa2c3ae383c558ad29681e575d7ab09e7f",
+        "golden_solution.zh.md": "80b19cc4a0445d37f6ff31c03cc23f349c0bad79793c0184035faa40ac74450f",
+        "instruction.md": "87e5f99c1d3fcd8239fab5eb6b2c2c67159bdd0cfeebbab386c47753ad01fedc",
+        "instruction.zh.md": "4fb069256f0e01ad99ea0f8dac4cb1bb50bb87bf280a890b25c2dddc3f31c27b"
+      }
+    },
+    "R146": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Token Zhang (tokenzhang)",
+        "approvedAt": "2026-12-01T23:29:12.723Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "e4a68ad8e084d475843cbbe45a013625d02f456b6b86f031dc5e47495758a015",
+        "detailed_solution.zh.md": "e03862ec214df35daeb801f4e499fb9da3ba61d35d03a374c788d8242b65c1e6",
+        "diagram-01.cir": "9a840ef835363cf46d7e29ef6f6453adfeb167f53cf38c32671be7502c04b670",
+        "diagram-01.svg": "413b3c1d5e026fc1b16a33ba4865690a715bf84320557adb24a0d4419056eaff",
+        "diagram-02.cir": "1997f9e91a42f76409ad3eff5bf1d9e83b20707d4c6fb6f58a3edb2eb4bea94b",
+        "diagram-02.svg": "7d64cdf672bad1c7b8548a95515df45c5db5aae3b690df085517c57ae7413aef",
+        "golden_solution.md": "3a86593051a5f9c7ef0635624be30790657a7e9a54c2c51abbccb2f9f746b981",
+        "golden_solution.zh.md": "930089736345eed24b8cafbd974c8550b45d6b0fb051d7d32656fe7e9eea3073",
+        "instruction.md": "b0b0fec584a35cb59695551bb4082e440f559ee390d90d87325a544f35901a7c",
+        "instruction.zh.md": "bc0df9cc1bcbe683e9ad724f9da9b4abeca33638ab78105453887c79168e6e20"
+      }
+    },
+    "R147": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Token Zhang (tokenzhang)",
+        "approvedAt": "2026-12-01T23:29:12.723Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "9811eddc8aa33312a6f9aa197940afa75869dbf5cbcbdcf493294d3542ff102e",
+        "detailed_solution.zh.md": "e6def6dbadbd80bdc7eed3ec84c34fb71be0d2958e13e67146e87692b6db20ba",
+        "diagram-01.cir": "6419a9fc1f772c13eb4fc7f706d9ba8550776bbdd236a9daa6929eac6762b1cf",
+        "diagram-01.svg": "049ceb7ff320422bb255078804ff7a1102d775036604dad4fcdd30de86b1cc94",
+        "figure-01.png": "e94d7e0e5e6da151f3591736999b43969dc7fc3ac4e5f5b41985817ec15be5e2",
+        "golden_solution.md": "614ca98473b88bb785ce9b8087e46fe295564a45d235628a2868201bb312d098",
+        "golden_solution.zh.md": "b780fcb8968b0ad268aec454bdfc043d7b62a25b8913110ad12a5afe2d404943",
+        "instruction.md": "38912b2b677611c0bb529f3d211fc7b53a94cc092e406da6e63a05383e9826bd",
+        "instruction.zh.md": "37b0d1234a077f05d7f364907b5bb56663a0358b15c99c900340db5fbc3441ef"
+      }
+    },
+    "R148": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Token Zhang (tokenzhang)",
+        "approvedAt": "2026-12-01T23:29:12.723Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "b7662e9b889cfabfc6cd035b1495e36b16b4f75ea39eb666367191f560eb22e4",
+        "detailed_solution.zh.md": "f0f7e3fdb9e9e52dcf2faa4f069bf9b5fa320bb0838c1b32a183fc87063f7bab",
+        "diagram-01.cir": "b54db81289c7b10695b118b1649887e75cf11e3c81be91b6d2560cf298f0939b",
+        "diagram-01.svg": "51f2dc3e7afb66cb58969ce825babee171fae31c9850996acda7818b0a3e1c5b",
+        "figure-01.png": "d3b962e638e95d1053d198847364f2ede7cca0a966d8d8c1bc997f690a33b2b5",
+        "golden_solution.md": "3e7f78213be10129bfc177e75c5476d0851a953a22125601fa6d254153a72f9b",
+        "golden_solution.zh.md": "a4bb59843c00028d2851bc4c28993f923fdfc44e84f3a79f199ddf1b55d9dec5",
+        "instruction.md": "656ae07e4001b9f6e43a901f58f9bb610bd7083e93a64dca475018304bf58709",
+        "instruction.zh.md": "e17f73c330a6a6aa304d60bd4a648b2e565f3f5267291c70df47ba1a9734e2f5"
+      }
     }
   }
 }
