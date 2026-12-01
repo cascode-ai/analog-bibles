@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An open bilingual collection of 1,824 analog IC textbook problems, worked derivations, and grading rubrics across Razavi, Gray &amp; Meyer, and Allen &amp; Holberg.">
+<meta name="theme-color" content="#0b151e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Analog Bibles">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:title" content="Analog Bibles — Open Bilingual Analog IC Problem &amp; Solution Library">
+<meta property="og:description" content="1,824 bilingual problems, worked derivations, and grading rubrics for Razavi, Gray &amp; Meyer, and Allen &amp; Holberg.">
+<meta property="og:url" content="https://analog-bibles.tokenzhang.com/">
+<meta property="og:image" content="https://analog-bibles.tokenzhang.com/brand/share-card.png">
+<meta property="og:image:alt" content="Analog Bibles — 1,824 bilingual problems and worked solutions across Razavi, Gray &amp; Meyer, and Allen &amp; Holberg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Analog Bibles — Open Bilingual Analog IC Library">
+<meta name="twitter:description" content="1,824 problems and bilingual worked solutions across Razavi, Gray &amp; Meyer, and Allen &amp; Holberg.">
+<meta name="twitter:image" content="https://analog-bibles.tokenzhang.com/brand/share-card.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://analog-bibles.tokenzhang.com/">
+<link rel="alternate" hreflang="en" href="https://analog-bibles.tokenzhang.com/">
+<link rel="alternate" hreflang="zh-CN" href="https://analog-bibles.tokenzhang.com/zh/">
+<link rel="alternate" hreflang="x-default" href="https://analog-bibles.tokenzhang.com/">
+<title>Analog Bibles — Open Bilingual Analog IC Problem &amp; Solution Library</title>
+<script>
+(function(){
+  var zhTarget=location.protocol==='file:'?'./zh/index.html':'./zh/';
+  var explicit=false;
+  try{
+    var u=new URL(location.href);
+    if(location.protocol!=='file:'&&(u.searchParams.has('id')||u.searchParams.has('scope'))){
+      location.replace('/browse'+u.search+u.hash);
+      return;
+    }
+    var q=u.searchParams.get('lang');
+    if(q&&/^(en|zh)($|[-_])/i.test(q)){
+      if(/^zh/i.test(q)){location.replace(zhTarget);return}
+      try{localStorage.setItem('analog-bibles-lang','en')}catch(e){}
+      explicit=true;
+    }
+  }catch(e){}
+  if(!explicit){
+    try{
+      var ret=sessionStorage.getItem('analog-hub-return');
+      if(ret){
+        var st=JSON.parse(ret);
+        if(st&&st.lang==='zh'){location.replace(zhTarget);return}
+        if(st&&st.lang==='en')explicit=true;
+      }
+    }catch(e){}
+  }
+  if(!explicit){
+    try{
+      var saved=localStorage.getItem('analog-bibles-lang');
+      if(saved==='zh'){location.replace(zhTarget);return}
+      if(saved==='en')explicit=true;
+    }catch(e){}
+  }
+  if(!explicit){
+    var nav=(navigator.languages&&navigator.languages[0])||navigator.language||'';
+    if(/^zh($|[-_])/i.test(nav))location.replace(zhTarget);
+  }
+})();
+</script>
+<link rel="stylesheet" href="./wafer-home.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" id="brandHome" href="#overview" aria-label="Analog Bibles home">
+    <svg aria-hidden="true" viewBox="0 0 64 64">
+      <path d="M4 13.1Q4 12.5 4.6 12.3C11.8 8.9 22.6 9.1 31.1 14.8L31.1 23.25L32.9 24.29L32.9 14.8C41.4 9.1 52.2 8.9 59.4 12.3Q60 12.5 60 13.1L60 48.3Q60 49 59.3 48.7C52 45.5 41.4 45.4 32.9 51L32.9 37.31L31.1 38.35L31.1 51C22.6 45.4 12 45.5 4.7 48.7Q4 49 4 48.3Z" fill="var(--brand-book)"></path>
+      <path d="M4.9 50.8C12.2 47.4 22.8 47.3 32 53C41.2 47.3 51.8 47.4 59.1 50.8A1.17 1.17 0 0 1 58.2 52.95C51.2 49.9 41 49.8 32 55.6C23 49.8 12.8 49.9 5.8 52.95A1.17 1.17 0 0 1 4.9 50.8Z" fill="var(--brand-oxide)"></path>
+      <path d="M22.6 17.2L44.46 29.8L48.43 29.8A2.57 2.57 0 1 1 48.43 31.8L44.46 31.8L22.6 44.4L22.6 37L17 37A1 1 0 0 1 17 35L22.6 35L22.6 26.6L17 26.6A1 1 0 0 1 17 24.6L22.6 24.6ZM24.6 20.66L42.2 30.8L24.6 40.94ZM49.65 30.8A1.15 1.15 0 1 0 51.95 30.8A1.15 1.15 0 1 0 49.65 30.8Z" fill="#F8FAFC" fill-rule="evenodd"></path>
+    </svg>
+    <span>Analog Bibles</span>
+  </a>
+  <nav class="nav" id="mainNav" aria-label="Main navigation">
+    <button type="button" id="aboutBtn">About</button>
+    <a class="github" href="https://github.com/cascode-ai/analog-bibles">GitHub ↗</a>
+    <a class="lang-switch" id="language" href="./zh/" lang="zh-CN" aria-label="中文 — Switch to Chinese" title="Switch to Chinese">中文</a>
+    <a class="primary" id="libraryLink" href="https://analog-bibles.tokenzhang.com/browse?lang=en">Open library ↗</a>
+  </nav>
+</header>
+
+<main class="hub" id="overview">
+  <section class="intro" id="introSection" aria-label="Project introduction">
+    <div class="kicker mono">OPEN SOURCE / ANALOG IC</div>
+    <h1>Analog <br><i>Bibles.</i></h1>
+    <h2>Three classics. One open library.</h2>
+    <p class="desc">Bilingual problems, reference answers, worked derivations, and grading rubrics for Razavi, Gray &amp; Meyer, and Allen &amp; Holberg.</p>
+    <div class="metrics">
+      <strong id="total">1,824</strong>
+      <span>problems · 3 classic textbooks</span>
+    </div>
+    <div class="search" id="searchBox">
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input id="searchInput" type="search" autocomplete="off" spellcheck="false" placeholder="Find a problem by ID (e.g. G025, R249)" aria-label="Find a problem by ID">
+      <button type="button" id="searchGo" aria-label="Open matched problem"><span aria-hidden="true">↵</span></button>
+      <div class="results" id="searchResults" role="listbox" hidden></div>
+    </div>
+    <div class="picks" id="featuredPicks" aria-label="Start with an example">
+      <span class="picks-label mono">START WITH AN EXAMPLE</span>
+      <div class="picks-list" id="picksList"></div>
+    </div>
+  </section>
+
+  <section class="wafer-space" id="stage" aria-label="Interactive wafer problem map">
+    <div class="canvas-box" id="canvasBox">
+      <canvas id="wafer" tabindex="0" aria-label="Interactive wafer: Arrow keys select a problem, Enter opens it, scroll wheel zooms."></canvas>
+      <div class="reticle" id="reticle" hidden></div>
+      <div class="wafer-tip" id="waferTip" hidden></div>
+    </div>
+    <div class="wafer-caption">
+      <div class="mono"><span>1 DIE = 1 PROBLEM</span><span id="waferCount" hidden></span></div>
+      <p id="waferHint">
+        <span class="hint-desktop">Click any die to open its full solution · Scroll to zoom across the wafer</span>
+        <span class="hint-mobile">Tap any die to preview · Tap again to open its full solution</span>
+      </p>
+      <p id="keyboardSelection" hidden aria-live="polite"></p>
+    </div>
+  </section>
+
+  <aside class="side" id="filterBar" aria-label="Filter wafer by textbook and difficulty">
+    <div class="filters" id="filters"></div>
+    <label class="difficulty">
+      <span class="lv-text">Difficulty</span>
+      <span id="lvGlyph" aria-hidden="true"></span>
+      <select id="difficulty" aria-label="Select problem difficulty"></select>
+    </label>
+  </aside>
+  <div class="opening" id="opening" hidden></div>
+</main>
+
+<dialog class="dialog about" id="aboutDialog" aria-labelledby="aboutTitle">
+  <div class="dialog-head">
+    <span class="mono">ANALOG BIBLES</span>
+    <button type="button" class="close" id="closeAbout">Close</button>
+  </div>
+  <div class="about-body">
+    <h2 id="aboutTitle">An open bilingual analog IC library</h2>
+    <p>Covers 1,824 problems and bilingual worked solutions across three classic analog IC textbooks. On this silicon wafer map, each die (individual chip) represents one real problem ID in sequential order, etched with book-specific GDSII layout geometry and difficulty metallization — click any die to open its full derivation and grading rubric in the online reader.</p>
+    <div class="books" id="aboutBooks"></div>
+    <p>
+      <a href="https://github.com/cascode-ai/analog-bibles">GitHub ↗</a> ·
+      <a href="https://github.com/cascode-ai/analog-bibles/issues">Feedback &amp; contributions ↗</a>
+    </p>
+  </div>
+</dialog>
+
+<script src="./wafer-home.js"></script>
+</body>
+</html>

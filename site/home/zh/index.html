@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="收录 Razavi、Gray &amp; Meyer、Allen &amp; Holberg 三部模拟集成电路经典教材的 1,824 道中英双语习题、参考答案、详细推导与评分说明。">
+<meta name="theme-color" content="#0b151e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Analog Bibles">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Analog Bibles — 模拟集成电路经典教材开源双语题解库">
+<meta property="og:description" content="收录 Razavi、Gray &amp; Meyer、Allen &amp; Holberg 三部经典教材的 1,824 道中英双语习题、详细推导与评分标准。">
+<meta property="og:url" content="https://analog-bibles.tokenzhang.com/zh/">
+<meta property="og:image" content="https://analog-bibles.tokenzhang.com/brand/share-card.png">
+<meta property="og:image:alt" content="Analog Bibles — 1,824 道模拟集成电路经典教材中英双语习题与详细推导">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Analog Bibles — 模拟集成电路经典教材开源双语题解库">
+<meta name="twitter:description" content="1,824 道模拟 IC 经典教材中英双语习题、详细推导与评分标准（Razavi · Gray &amp; Meyer · Allen &amp; Holberg）。">
+<meta name="twitter:image" content="https://analog-bibles.tokenzhang.com/brand/share-card.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://analog-bibles.tokenzhang.com/zh/">
+<link rel="alternate" hreflang="en" href="https://analog-bibles.tokenzhang.com/">
+<link rel="alternate" hreflang="zh-CN" href="https://analog-bibles.tokenzhang.com/zh/">
+<link rel="alternate" hreflang="x-default" href="https://analog-bibles.tokenzhang.com/">
+<title>Analog Bibles — 模拟集成电路经典教材开源双语题解库</title>
+<script>
+(function(){
+  try{
+    if(location.protocol!=='file:'&&/\/zh$/i.test(location.pathname)){
+      history.replaceState(null,'',location.pathname+'/'+location.search+location.hash);
+    }
+    var q=new URL(location.href).searchParams.get('lang');
+    if(q&&/^en($|[-_])/i.test(q)){
+      try{localStorage.setItem('analog-bibles-lang','en')}catch(e){}
+      location.replace(location.protocol==='file:'?'../index.html':'../');
+    }
+  }catch(e){}
+})();
+</script>
+<link rel="stylesheet" href="../wafer-home.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" id="brandHome" href="#overview" aria-label="Analog Bibles 首页">
+    <svg aria-hidden="true" viewBox="0 0 64 64">
+      <path d="M4 13.1Q4 12.5 4.6 12.3C11.8 8.9 22.6 9.1 31.1 14.8L31.1 23.25L32.9 24.29L32.9 14.8C41.4 9.1 52.2 8.9 59.4 12.3Q60 12.5 60 13.1L60 48.3Q60 49 59.3 48.7C52 45.5 41.4 45.4 32.9 51L32.9 37.31L31.1 38.35L31.1 51C22.6 45.4 12 45.5 4.7 48.7Q4 49 4 48.3Z" fill="var(--brand-book)"></path>
+      <path d="M4.9 50.8C12.2 47.4 22.8 47.3 32 53C41.2 47.3 51.8 47.4 59.1 50.8A1.17 1.17 0 0 1 58.2 52.95C51.2 49.9 41 49.8 32 55.6C23 49.8 12.8 49.9 5.8 52.95A1.17 1.17 0 0 1 4.9 50.8Z" fill="var(--brand-oxide)"></path>
+      <path d="M22.6 17.2L44.46 29.8L48.43 29.8A2.57 2.57 0 1 1 48.43 31.8L44.46 31.8L22.6 44.4L22.6 37L17 37A1 1 0 0 1 17 35L22.6 35L22.6 26.6L17 26.6A1 1 0 0 1 17 24.6L22.6 24.6ZM24.6 20.66L42.2 30.8L24.6 40.94ZM49.65 30.8A1.15 1.15 0 1 0 51.95 30.8A1.15 1.15 0 1 0 49.65 30.8Z" fill="#F8FAFC" fill-rule="evenodd"></path>
+    </svg>
+    <span>Analog Bibles</span>
+  </a>
+  <nav class="nav" id="mainNav" aria-label="主导航">
+    <button type="button" id="aboutBtn">关于项目</button>
+    <a class="github" href="https://github.com/cascode-ai/analog-bibles">GitHub ↗</a>
+    <a class="lang-switch" id="language" href="../" lang="en" aria-label="English — 切换为英文" title="切换为英文">English</a>
+    <a class="primary" id="libraryLink" href="https://analog-bibles.tokenzhang.com/browse?lang=zh">进入题库 ↗</a>
+  </nav>
+</header>
+
+<main class="hub" id="overview">
+  <section class="intro" id="introSection" aria-label="项目简介">
+    <div class="kicker mono">OPEN SOURCE / ANALOG IC</div>
+    <h1>Analog <br><i>Bibles.</i></h1>
+    <h2>三部经典，一座开放题解库。</h2>
+    <p class="desc">收录 Razavi、Gray &amp; Meyer、Allen &amp; Holberg 模拟 IC 经典教材的中英双语习题、参考答案、详细推导与评分标准。</p>
+    <div class="metrics">
+      <strong id="total">1,824</strong>
+      <span>道习题 · 3 部经典教材</span>
+    </div>
+    <div class="search" id="searchBox">
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input id="searchInput" type="search" autocomplete="off" spellcheck="false" placeholder="输入题号直达（如 G025 / R249）" aria-label="按题号搜索习题">
+      <button type="button" id="searchGo" aria-label="打开匹配习题"><span aria-hidden="true">↵</span></button>
+      <div class="results" id="searchResults" role="listbox" hidden></div>
+    </div>
+    <div class="picks" id="featuredPicks" aria-label="先看一道示例">
+      <span class="picks-label mono">先看一道示例</span>
+      <div class="picks-list" id="picksList"></div>
+    </div>
+  </section>
+
+  <section class="wafer-space" id="stage" aria-label="交互式晶圆题库地图">
+    <div class="canvas-box" id="canvasBox">
+      <canvas id="wafer" tabindex="0" aria-label="交互式晶圆：方向键选择习题，回车打开，桌面滚轮缩放视角。"></canvas>
+      <div class="reticle" id="reticle" hidden></div>
+      <div class="wafer-tip" id="waferTip" hidden></div>
+    </div>
+    <div class="wafer-caption">
+      <div class="mono"><span>1 晶格 = 1 道习题</span><span id="waferCount" hidden></span></div>
+      <p id="waferHint">
+        <span class="hint-desktop">点击任意晶格直达真题题解 · 滚轮无级缩放全片版图</span>
+        <span class="hint-mobile">轻触晶格预览题卡 · 再次轻触打开完整题解</span>
+      </p>
+      <p id="keyboardSelection" hidden aria-live="polite"></p>
+    </div>
+  </section>
+
+  <aside class="side" id="filterBar" aria-label="按教材与难度筛选晶圆">
+    <div class="filters" id="filters"></div>
+    <label class="difficulty">
+      <span class="lv-text">难度</span>
+      <span id="lvGlyph" aria-hidden="true"></span>
+      <select id="difficulty" aria-label="选择题目难度"></select>
+    </label>
+  </aside>
+  <div class="opening" id="opening" hidden></div>
+</main>
+
+<dialog class="dialog about" id="aboutDialog" aria-labelledby="aboutTitle">
+  <div class="dialog-head">
+    <span class="mono">ANALOG BIBLES</span>
+    <button type="button" class="close" id="closeAbout">关闭</button>
+  </div>
+  <div class="about-body">
+    <h2 id="aboutTitle">开放的模拟 IC 双语题解库</h2>
+    <p>收录三部经典模拟集成电路教材共 1,824 道习题与中英双语题解。在这张硅晶圆地图上，每一枚晶格（Die，即单颗裸芯片）按真实题号序列落位，并以专属 GDSII 版图轮廓与金属层结构区分教材及题型难度——点击任意晶格即可直达在线阅读器查看完整推导与评分标准。</p>
+    <div class="books" id="aboutBooks"></div>
+    <p>
+      <a href="https://github.com/cascode-ai/analog-bibles">GitHub ↗</a> ·
+      <a href="https://github.com/cascode-ai/analog-bibles/issues">反馈与贡献 ↗</a>
+    </p>
+  </div>
+</dialog>
+
+<script src="../wafer-home.js"></script>
+</body>
+</html>

@@ -6,7 +6,7 @@ import { test } from "node:test";
 
 const source = fs.readFileSync(new URL("public/app.js", import.meta.url), "utf8");
 const distFile = (name) => fs.readFileSync(new URL(`../dist/${name.replace(/^\//, "")}`, import.meta.url), "utf8");
-const html = distFile("index.html");
+const html = distFile("browse.html");
 const boot = JSON.parse(html.match(/window\.AB=(\{[^;]+\});/)[1]);
 const index = JSON.parse(distFile(boot.index));
 const texts = JSON.parse(distFile(boot.search));

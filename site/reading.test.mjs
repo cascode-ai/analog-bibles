@@ -388,6 +388,7 @@ test("reading layout and existing browser behavior", { timeout: 180000 }, async 
 
   await t.test("Browse focus isolates one card, preserves filters and returns to its list", async () => {
     await b.open("/browse?scope=razavi&id=R050&lang=en&view=list");
+    await b.waitFor('!state.focus && state.cards[state.index]?.id === "R050" && document.querySelector("#card-R050 .q-question p")');
     const apiBefore = b.requests.filter((r) => r.path.startsWith("/api/")).length;
     await click("#reading-view");
     await b.waitFor('state.focus && document.getElementById("item").dataset.qid === "R050"');

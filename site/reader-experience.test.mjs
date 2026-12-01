@@ -50,11 +50,11 @@ test('responsive reading context, navigation and bookmarks', { timeout: 120000 }
     await b.waitFor('activeReader?.ready&&activeReader.card.dataset.qid==="R006"');
     await click('#prev');
     await b.waitFor('activeReader?.ready&&activeReader.card.dataset.qid==="R005"');
-    assert.equal(await b.evaluate('document.querySelector("[aria-selected=true]").dataset.solutionTab'), 'detailed');
+    assert.equal(await b.evaluate('document.querySelector("#item [data-solution-tab][aria-selected=true]").dataset.solutionTab'), 'detailed');
     assert.ok(await b.evaluate('Math.abs(scrollY-savedPosition)<2'));
     await b.cdp('Page.reload');
     await b.waitFor('activeReader?.ready');
-    assert.equal(await b.evaluate('document.querySelector("[aria-selected=true]").dataset.solutionTab'), 'detailed');
+    assert.equal(await b.evaluate('document.querySelector("#item [data-solution-tab][aria-selected=true]").dataset.solutionTab'), 'detailed');
     assert.ok(await b.evaluate('scrollY>500'));
   });
   await t.test('wide formulas accept keyboard scrolling without changing the question', async () => {
@@ -142,7 +142,7 @@ test('responsive reading context, navigation and bookmarks', { timeout: 120000 }
     await b.evaluate('document.activeElement.blur()');
     await b.cdp('Input.dispatchKeyEvent', {type:'keyDown',key:'f',code:'KeyF'});
     assert.equal(await b.evaluate('state.distractionFree'), false);
-    assert.equal(await b.evaluate('document.querySelector("[aria-selected=true]").dataset.solutionTab'), 'detailed');
+    assert.equal(await b.evaluate('document.querySelector("#item [data-solution-tab][aria-selected=true]").dataset.solutionTab'), 'detailed');
     await b.viewport(320, 740);
     await b.evaluate('state.distractionFree = true; updateReaderFocus()');
     assert.equal(await b.evaluate('document.documentElement.scrollWidth>innerWidth'), false);

@@ -50,13 +50,16 @@ export async function startBrowser() {
         }
         content = fs.readFileSync(cache);
       } else {
-        const name = ["/", "/browse", "/review"].includes(url.pathname) ? "index.html" : decodeURIComponent(url.pathname.slice(1));
+        const reader = ["/browse", "/review"].includes(url.pathname);
+        const file = decodeURIComponent(url.pathname.slice(1));
+        const name = reader ? "browse.html" : file + (url.pathname.endsWith("/") ? "index.html" : "");
         const target = path.resolve(root, name);
         if (!target.startsWith(path.resolve(root) + path.sep)) { res.writeHead(403).end(); return; }
         content = fs.readFileSync(target);
-        if (name === "index.html") content = Buffer.from(content.toString().replaceAll("https://cdnjs.cloudflare.com/", "/__cdn/"));
+        if (reader) content = Buffer.from(content.toString().replaceAll("https://cdnjs.cloudflare.com/", "/__cdn/"));
       }
-      res.setHeader("content-type", mime[ext] || (["/", "/browse", "/review"].includes(url.pathname) ? "text/html" : "text/plain"));
+      const htmlRoute = ["/browse", "/review"].includes(url.pathname) || url.pathname.endsWith("/");
+      res.setHeader("content-type", mime[ext] || (htmlRoute ? "text/html" : "text/plain"));
       if (/^\/(assets|b)\//.test(url.pathname)) res.setHeader("cache-control", "public, max-age=31536000, immutable");
       res.end(content);
     } catch (error) {
