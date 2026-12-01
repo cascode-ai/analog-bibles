@@ -1304,13 +1304,20 @@ function withDiagrams(q, text) {
   });
 }
 
-// Keep the existing per-section folds, while distinguishing numbered steps
+// Keep the existing per-section folds, while distinguishing solution steps
 // from explicitly labelled conclusions. Source Markdown is never rewritten.
 function foldSteps(box) {
-  for (const heading of [...box.querySelectorAll(":scope > h3")]) {
+  const stepPrefix = /^(?:Step\s+(\d+)\b|第\s*(\d+)\s*步|(\d+)[.．](?=\s))\s*[—–:：.-]?\s*/i;
+  const sections = [...box.querySelectorAll(":scope > h3")].map((heading) => {
     const text = readingText(heading);
-    const number = text.match(/^(?:Step\s+(\d+)\b|第\s*(\d+)\s*步)/i);
+    return { heading, text, number: text.match(stepPrefix) };
+  });
+  // Use section order when the author supplied no step numbers.
+  const useSectionOrder = !sections.some(({ number }) => number);
+  let nextStepNumber = 1;
+  for (const { heading, text, number } of sections) {
     const result = /^(?:Results?|Final (?:answer|result)|Conclusion|Summary|结论|结果|最终(?:结果|答案)|小结)\s*[:：]?$/i.test(text);
+    const figures = /^(?:Answer figures?|答案图)\s*[:：]?$/i.test(text);
     const fold = document.createElement("details");
     fold.className = "step";
     fold.classList.toggle("result-section", result);
@@ -1319,8 +1326,8 @@ function foldSteps(box) {
     const title = document.createElement("span");
     title.className = "step-title";
     title.innerHTML = heading.innerHTML;
-    if (number) {
-      fold.dataset.stepNumber = number[1] || number[2];
+    if (number || (useSectionOrder && !result && !figures)) {
+      fold.dataset.stepNumber = number ? (number[1] || number[2] || number[3]) : String(nextStepNumber++);
       const badge = document.createElement("span");
       badge.className = "step-number";
       badge.textContent = fold.dataset.stepNumber;
@@ -1329,8 +1336,8 @@ function foldSteps(box) {
       // Preserve the accessible heading, including its original step number.
       // Only remove the redundant plain-text prefix from the visual title.
       summary.setAttribute("aria-label", text);
-      if (title.firstChild?.nodeType === 3) {
-        title.firstChild.textContent = title.firstChild.textContent.replace(/^(?:Step\s+\d+\b|第\s*\d+\s*步)\s*[—–:：.-]?\s*/i, "");
+      if (number && title.firstChild?.nodeType === 3) {
+        title.firstChild.textContent = title.firstChild.textContent.replace(stepPrefix, "");
       }
     }
     summary.append(title);

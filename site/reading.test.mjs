@@ -713,11 +713,12 @@ test("reading layout and existing browser behavior", { timeout: 180000 }, async 
     await b.evaluate(String.raw`(async () => {
       const q=state.cards[state.index],files=await bundle(q),original=bundle;
       const figure=state.all.find(q=>q.id === 'R050');
-      bundle=async()=>({...files,'golden_solution.md':'# Answer\n## Reference answer\n![Circuit]('+asset(figure,figure.figs[0])+')','detailed_solution.md':'### Method\nA solution with no numbered steps.'});
+      bundle=async()=>({...files,'golden_solution.md':'# Answer\n## Reference answer\n![Circuit]('+asset(figure,figure.figs[0])+')','detailed_solution.md':'### Method\nAn unnumbered derivation.\n### Result\nThe result.\n### Answer figures\nThe figure.'});
       try {await fillCard(document.getElementById('item'),q);} finally {bundle=original;}
     })()`);
-    assert.equal(await b.evaluate('document.querySelector(".solution-tools").hidden'),true);
-    assert.equal(await b.evaluate('solutionNavigation.size'),0);
+    assert.equal(await b.evaluate('document.querySelector(".solution-tools").hidden'),false);
+    assert.equal(await b.evaluate('solutionNavigation.size'),1);
+    assert.equal(await b.evaluate('document.querySelector(".tab-steps").textContent'),"1 step");
     assert.equal(await b.evaluate('document.querySelectorAll(".tab-meta").length'),0);
     await b.open('/browse?scope=razavi&id=R005&lang=zh');
     await b.waitFor('solutionNavigation.size === 1');
