@@ -23,6 +23,7 @@ const STRINGS = {
     sideWidth: "Sidebar width",
     analytics: "Analytics",
     analyticsTitle: "Open visitor analytics",
+    homepage: "Homepage ↗",
     privacy: "Privacy",
     themeLabel: "Theme",
     themeToggle: "Toggle light and dark theme",
@@ -210,6 +211,7 @@ const STRINGS = {
     sideWidth: "侧边栏宽度",
     analytics: "访问统计",
     analyticsTitle: "打开访问统计",
+    homepage: "个人主页 ↗",
     privacy: "隐私",
     themeLabel: "主题",
     themeToggle: "切换深浅色主题",
@@ -511,6 +513,8 @@ function applyLanguage() {
   const button = $("lang-switch");
   button.title = t("switchLang");
   button.setAttribute("aria-label", t("switchLang"));
+  const home = $("homepage-link");
+  if (home) home.href = lang === "zh" ? "https://www.tokenzhang.com/zh/" : "https://www.tokenzhang.com/";
   applyTheme();
   applySidebar();
   showVisitStats();

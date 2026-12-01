@@ -691,6 +691,12 @@ figure.diagram figcaption { margin-top: 4px; color: var(--muted); font-size: 12p
 .foot-links { grid-column: 2; display: flex; gap: 14px; }
 .foot-links a + a::before { content: "·"; margin-right: 14px; color: var(--border-strong, var(--border)); }
 .site-foot #visit-stats { grid-column: 3; justify-self: end; white-space: nowrap; }
+@media (max-width: 900px) {
+  .site-foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; padding: 8px 16px; }
+  .foot-links { flex-wrap: wrap; justify-content: center; gap: 4px 10px; }
+  .foot-links a + a::before { margin-right: 10px; }
+  .site-foot #visit-stats { justify-self: auto; }
+}
 
 /* Generated circuit SVGs use black ink on a white canvas. Re-tone those
    textbook diagrams in dark mode while leaving plots and photographs intact. */
