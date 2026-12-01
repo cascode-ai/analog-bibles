@@ -80,12 +80,6 @@ $$A_v \to \frac{(g_m + g_{mb})R_D}{1 + (g_m + g_{mb})R_S},$$
 
 $$G_m = -\frac{1 + (g_m + g_{mb})r_O}{r_O + [1 + (g_m + g_{mb})r_O]R_S},\qquad R_{out} = R_D\,\Big\|\,\{r_O + [1 + (g_m + g_{mb})r_O]R_S\},$$
 
-$$A_v = -G_mR_{out} = \frac{\left[1 + (g_m + g_{mb})r_O\right]R_D}{r_O + \left[1 + (g_m + g_{mb})r_O\right]R_S + R_D}\quad(\text{non-inverting}),$$
+$$A_v = -G_mR_{out} = \frac{\left[1 + (g_m + g_{mb})r_O\right]R_D}{r_O + \left[1 + (g_m + g_{mb})r_O\right]R_S + R_D}\quad(\text{同相}),$$
 
 当 $r_O \to \infty$ 时，它趋于 $(g_m + g_{mb})R_D/[1 + (g_m + g_{mb})R_S]$。
-
-**常见错误。** 由 $G_m = +(g_m + g_{mb})$ 得出反相增益。抬高**源极**电压会减小 $V_{GS}$ 和漏极电流，因此按照该引理的约定 $G_m$ 为负，增益为正。
-
-**常见错误。** 断言 $G_m = g_m + g_{mb}$（忽略 $R_S$ 和 $r_O$）以及 $R_{out} = R_D$ 是精确结果。只有一部分 $v_{in}$ 到达 $X$，而且 $r_O$ 增加了一条电流通路；这些简单形式只在 $R_S = 0$ 且 $r_O \to \infty$ 时成立。
-
-**常见错误。** 在源极接地的条件下计算 $R_{out}$（得到 $R_D\parallel r_O$）。输入置零时，源极仍然接有 $R_S$，它把漏极电阻提高到 $r_O + [1 + (g_m + g_{mb})r_O]R_S$。

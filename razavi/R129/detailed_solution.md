@@ -46,15 +46,15 @@ $$
 u^2 - 0.9 + 0.7 + 0.45u - 0.4269 &= 1.705\\
 u^2 + 0.45u - 2.3319 &= 0\\
 u &= \frac{-0.45 + \sqrt{0.2025 + 9.3276}}{2} = \frac{-0.45 + 3.0871}{2} = 1.3185\\
-V_X &= u^2 - 0.9 = 1.7385 - 0.9 = 0.8385\ \mathrm{V}.
+V_X &= u^2 - 0.9 = 1.7386 - 0.9 = 0.8386\ \mathrm{V}.
 \end{aligned}
 $$
 
-Check: $V_{TH2} = 0.7 + 0.45(1.3185 - 0.9487) = 0.7 + 0.1664 = 0.8664$ V, and $0.8385 + 0.8664 = 1.705$ V ✓. The body effect raises the threshold to 0.87 V here, since $X$ is 0.84 V above the bulk.
+Check: $V_{TH2} = 0.7 + 0.45(1.3185 - 0.9487) = 0.7 + 0.1664 = 0.8664$ V, and $0.8386 + 0.8664 = 1.705$ V ✓. The body effect raises the threshold to 0.87 V here, since $X$ is 0.84 V above the bulk (neglecting body effect at fixed $V_b = 1.705$ V would give $V_X = 1.005$ V; re-designing $V_b$ without body effect gives 0.29–0.93 V).
 
 ### Step 5 — The swing at node $X$
 
-$$\Delta V_X = V_{X,max} - V_{X,min} = 0.8385 - 0.2907 \approx 0.55\ \mathrm{V}.$$
+$$\Delta V_X = V_{X,max} - V_{X,min} = 0.8386 - 0.2907 \approx 0.55\ \mathrm{V}.$$
 
 Points along the way (same equations):
 
@@ -81,9 +81,3 @@ to
 $$V_{X,max} \approx 0.84\ \mathrm{V}\ (\text{at } V_{out} \to 3\ \mathrm{V},\ I_D \to 0),$$
 
 a swing of **≈ 0.55 V**, about as large as the output swing itself.
-
-**Common mistake.** Assuming $V_X$ stays at its bias value because "the cascode shields $X$". $V_X = V_b - V_{GS2}$, and $V_{GS2}$ changes with the current.
-
-**Common mistake.** Ignoring the body effect of $M_2$: with $V_{TH2}$ fixed at 0.7 V and $V_b = 1.705$ V, the upper end would come out as $V_X = 1.705 - 0.7 = 1.005$ V instead of 0.84 V (and with $V_b$ re-designed without body effect, 1.634 V, one would get 0.29–0.93 V, still off at the top). At $V_X \approx 0.84$ V the body effect raises $V_{TH2}$ by about 0.17 V.
-
-**Common mistake.** Defining the swing by $M_2$ entering triode ($V_{out} \approx 0.94$ V). With the resistive load, $M_1$ leaves saturation first, at $V_{out} \approx 2.43$ V, which sets the lower end of the $X$ swing.

@@ -79,7 +79,7 @@ The cascode delivers essentially all of $M_1$'s signal current to the output ($G
 
 $$|A_v| \approx g_{m1}R_{out} = (5.21\ \mathrm{mS})(246\ \mathrm{k\Omega}) \approx 1.28\times10^3 .$$
 
-Keeping the small terms ($R_{down} = 2.13$ MΩ, $R_{up} = 299$ kΩ, $R_{out} = 262$ kΩ, $G_m = 0.99g_{m1}$) gives about $1.35\times10^3$. Either way,
+Keeping the small terms ($R_{down} = 2.13$ MΩ, $R_{up} = 299$ kΩ, $R_{out} = 262$ kΩ) and the exact short-circuit transconductance $G_m = g_{m1}\frac{(g_{m2}r_{O2} + 1)r_{O1}}{r_{O1} + r_{O2} + g_{m2}r_{O1}r_{O2}} = 0.991\,g_{m1}$ gives $|A_v| = G_m R_{out} \approx 1.35\times10^3$. Either way,
 
 $$A_v \approx -1.3\times10^3 .$$
 
@@ -87,12 +87,6 @@ The PMOS side (279 kΩ) limits $R_{out}$: its $r_O$ is half the NMOS value and i
 
 ### Result
 
-- $V_{ov,n} = 0.192$ V, $|V_{ov,p}| = 0.358$ V, so $W/L \approx 203$ for all four devices (e.g. $W \approx 101$ μm with $L = 0.5$ μm).
+- $V_{ov,n} = 0.192$ V, $|V_{ov,p}| = 0.358$ V, so $W/L \approx 203$ for all four devices (e.g., $W \approx 101$ μm with $L = 0.5$ μm).
 - $V_{b1} \approx 1.08$ V (gate of $M_2$), $V_{b2} \approx 1.48$ V (gate of $M_3$), $V_{b3} \approx 1.84$ V (gate of $M_4$). The output range is 0.38–2.28 V.
 - Voltage gain: $|A_v| \approx g_{m1}[(g_{m2}r_{O2}r_{O1})\parallel(g_{m3}r_{O3}r_{O4})] \approx 1.3\times10^3$ (inverting).
-
-**Common mistake.** Assuming equal NMOS and PMOS overdrives (0.275 V each). With equal $W/L$ and current, the PMOS overdrive must be $\sqrt{\mu_n/\mu_p} = 1.87$ times larger.
-
-**Common mistake.** Putting the thresholds into the swing budget, e.g. $V_{out,min} = V_{GS1} + V_{GS2}$. Saturation needs $V_{DS} \ge V_{GS} - V_{TH}$; the thresholds enter only the gate bias voltages.
-
-**Common mistake.** Forgetting the overdrive of the device underneath (or above) in $V_{b1}$ or $V_{b2}$. $V_{b1} = V_{ov1} + V_{GS2}$ and $V_{b2} = V_{DD} - |V_{ov4}| - |V_{GS3}|$; using only $V_{GS2}$ or $V_{DD} - |V_{GS3}|$ leaves $M_1$ or $M_4$ in triode.

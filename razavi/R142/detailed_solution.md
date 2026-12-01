@@ -54,9 +54,3 @@ the supply drives $(g_{m2} + 1/r_{O2})v_{dd}$ into the output, across the total 
 With $V_B$ at ac ground, $M_1$ acts as $r_{O1}$ to ground and $M_2$ sees $v_{sg2} = v_{dd}$, injecting $g_{m2}v_{dd} + (v_{dd} - v_{out})/r_{O2}$ into the output. KCL at the output gives
 
 $$\frac{V_{out}}{V_{DD}} = \frac{g_{m2}r_{O2} + 1}{r_{O2} + r_{O1}}\,r_{O1} = \left(g_{m2} + \frac{1}{r_{O2}}\right)(r_{O1}\parallel r_{O2}) \approx g_{m2}(r_{O1}\parallel r_{O2}).$$
-
-**Common mistake.** Letting the gate of $M_2$ move with $V_{DD}$, which gives $v_{sg2} = 0$ and only the divider $r_{O1}/(r_{O1} + r_{O2})$. $V_B$ is fixed with respect to ground, so the whole supply change appears in $M_2$'s source–gate voltage.
-
-**Common mistake.** Giving $M_1$ a controlled current driven by the supply. Its gate and source are both fixed, so it is just $r_{O1}$.
-
-**Common mistake.** Writing $M_2$'s current into the output as $-g_{m2}v_{dd}$. Raising the source of a PMOS with its gate fixed increases its current into the output.

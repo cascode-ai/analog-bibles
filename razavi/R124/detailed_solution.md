@@ -60,7 +60,16 @@ For $t > t_1$, $M_1$ is in triode:
 
 $$\frac{dV_Y}{dt} = -\frac{\beta_1}{C_1}\left(V_{ov1}V_Y - \tfrac12V_Y^2\right).$$
 
-This logistic-type equation, with $V_Y(t_1) = V_{ov1}$, has the solution
+Separating variables and using partial fractions with $V_Y(t_1) = V_{ov1}$:
+
+$$
+\begin{aligned}
+\frac{dV_Y}{V_Y(2V_{ov1} - V_Y)} = \frac{1}{2V_{ov1}}\left(\frac{1}{V_Y} + \frac{1}{2V_{ov1} - V_Y}\right)dV_Y &= -\frac{\beta_1}{2C_1}\,dt,\\
+\ln\frac{V_Y}{2V_{ov1} - V_Y}\Bigg|_{V_{ov1}}^{V_Y} &= -\frac{\beta_1V_{ov1}}{C_1}(t - t_1) = -\frac{t - t_1}{\tau},
+\end{aligned}
+$$
+
+which gives
 
 $$V_Y(t) = \frac{2V_{ov1}}{1 + e^{(t - t_1)/\tau}},\qquad \tau = \frac{C_1}{\beta_1V_{ov1}}.$$
 
@@ -80,7 +89,7 @@ Take $V_{b1} = 2$ V, so $V_{ov1} = 1.3$ V, and measure time in units of $T_0 = C
 
 $$
 \begin{aligned}
-\text{ramp slope} &= \tfrac12(1.3)^2 = 0.845\ \mathrm{V}/T_0,\\
+\text{ramp slope} &= -\tfrac12(1.3)^2 = -0.845\ \mathrm{V}/T_0,\\
 t_1 &= \frac{3 - 1.3}{0.845}\,T_0 = 2.01\,T_0,\\
 \tau &= \frac{1}{1.3}\,T_0 = 0.77\,T_0 .
 \end{aligned}
@@ -99,8 +108,4 @@ $V_Y$ is a straight line from 3 V down to $V_{b1} - 0.7$ V, then bends smoothly 
 - **$V_Y$** starts at $V_{DD} = 3$ V and falls **linearly**, with slope $-\beta_1(V_{b1} - 0.7)^2/(2C_1)$, while $M_1$ is saturated. At $V_Y = V_{b1} - 0.7$ V, $M_1$ enters triode and $V_Y$ decays smoothly **to 0**, ending as an exponential with time constant $C_1/[\beta_1(V_{b1} - 0.7)]$.
 - Final state: $V_X = V_Y = 0$; $C_1$ is fully discharged.
 
-**Common mistake.** Assuming $C_1$ discharges through $M_2$ to ground, so that $V_X$ moves during the transient. The current leaving the "+" plate through $M_1$ returns to the "−" plate; none of it flows in $M_2$.
-
-**Common mistake.** Letting $V_Y$ stop at a nonzero value such as $V_{b1} - V_{TH}$, as for a source follower. Here the falling node is the *drain* of $M_1$ and its source is held at 0 V, so the channel keeps conducting until $V_{DS1} = 0$.
-
-**Common mistake.** Drawing a single exponential from the start. While $V_{DS1} > V_{b1} - 0.7$ V, $M_1$ is saturated and its current is constant, so the discharge begins as a straight line.
+![Transient waveforms of VX(t) and VY(t) showing linear saturation ramp followed by smooth triode decay to 0 V](/q/R124/solution-waveforms.svg)

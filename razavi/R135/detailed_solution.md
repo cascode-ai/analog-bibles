@@ -95,15 +95,17 @@ $$A_v = 0\quad\text{for } 2.2\ \mathrm{V} \le V_b \le 3\ \mathrm{V}.$$
 
 Take $V_{in} = 2.2$ V ($A = 1.5$ V), $\beta_2/\beta_1 = 0.76$ and $\lambda = 0$, solving the current equation at each $V_b$:
 
-| $V_b$ (V) | 0 | 0.2 | 0.3 | 0.4 | 0.44 | 0.461 | 0.48 | 0.494 | 0.52 | 0.6 | 0.8 | 1.0 | 1.4 | 1.8 | ≥ 2.2 |
+| $V_b$ (V) | 0 | 0.2 | 0.3 | 0.4 | 0.44 | 0.463 | 0.48 | 0.496 | 0.52 | 0.6 | 0.8 | 1.0 | 1.4 | 1.8 | ≥ 2.2 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | $V_{out}$ (V) | 2.17 | 2.02 | 1.91 | 1.73 | 1.61 | 1.50 | 1.39 | 1.30 | 1.18 | 0.95 | 0.63 | 0.43 | 0.17 | 0.04 | 0 |
 | $\lvert A_v\rvert$ | 1.4 | 1.9 | 2.4 | 3.7 | 5.3 | **8.3** (peak) | 7.2 | 6.3 | 3.6 | 1.7 | 0.72 | 0.40 | 0.13 | 0.03 | 0 |
 | regions | I | I | I | I | I | $M_1$ edge | II | $M_2$ edge | III | III | III | III | III | III | IV |
 
-The peak condition holds, $r(3 - A)^2 = 0.76\times2.25 = 1.71 < 3A(2 - A) = 2.25$ ✓, so the peak is at $M_1$'s triode entry ($V_b \approx 0.46$ V). (For a larger input, e.g. $V_{in} = 2.7$ V with $\beta_2/\beta_1 = 1.74$, the gain is 1.77 at $M_1$'s triode entry, $V_b = 0.55$ V, and keeps rising to 3.2 at $M_2$'s saturation, $V_b = 0.73$ V, before falling.)
+The peak condition holds, $r(3 - A)^2 = 0.76\times2.25 = 1.71 < 3A(2 - A) = 2.25$ ✓, so the peak is at $M_1$'s triode entry ($V_b \approx 0.463$ V). (For a larger input, e.g. $V_{in} = 2.7$ V with $\beta_2/\beta_1 = 1.74$, the gain is 1.77 at $M_1$'s triode entry, $V_b = 0.55$ V, and keeps rising to 3.23 at $M_2$'s saturation, $V_b = 0.73$ V, before falling.)
 
 ### Result
+
+![Small-signal gain |Av| versus Vb when M1 enters triode before M2 saturates](/q/R135/solution-gain.svg)
 
 Sketch of $|A_v|$ versus $V_b$ (case: $M_1$ enters triode before $M_2$ saturates):
 
@@ -111,9 +113,3 @@ Sketch of $|A_v|$ versus $V_b$ (case: $M_1$ enters triode before $M_2$ saturates
 2. **Finite maximum** between the point where $M_1$ enters triode ($V_{out} = V_{in} - 0.7$ V) and the point where $M_2$ saturates ($V_{out} = V_b + 0.8$ V). Typically it sits at $M_1$'s triode entry; its exact location depends on $V_{in}$ and the size ratio. The two devices are never saturated together, so there is **no $g_{m1}(r_{O1}\parallel r_{O2})$ peak**.
 3. **Falling part** ($M_1$ in triode): the gain decreases as $V_{out}$ falls (after $M_2$ saturates, $|A_v| = V_{out}/(V_{in} - 0.7 - V_{out})$) and reaches **zero at $V_b = V_{DD} - |V_{THP}| = 2.2$ V**.
 4. **$V_b \ge 2.2$ V**: $M_2$ is off, $V_{out} = 0$, and $A_v = 0$.
-
-**Common mistake.** Drawing a tall peak equal to $g_{m1}(r_{O1}\parallel r_{O2})$. That needs both transistors saturated at once, which never happens in this case.
-
-**Common mistake.** Drawing the gain as decreasing with $V_b$ from the start. Raising $V_b$ *weakens* the PMOS load and raises its incremental resistance, so the gain first *increases*.
-
-**Common mistake.** Leaving a nonzero gain for $V_b > 2.2$ V. $M_2$ is then off, and $M_1$ pulls the output to 0 V, where its transconductance $\beta_1V_{DS1}$ is zero.

@@ -59,7 +59,7 @@ Hence **$V_X$ rises whenever $I$ falls**, and as $I \to 0$, $V_X \to f(V_{b1})$.
 
 For a fixed $V_X$, raising $V_Y$ lowers $V_{GS2}$ and $V_{DS2}$ (and raises $V_{TH2}$), so $M_2$'s current drops, while $M_1$'s current depends only on $V_X$ and falls as $V_X$ rises. So when $V_Y$ goes up, the balance moves to a **higher $V_X$ and a smaller $I$**:
 
-- $dV_Y/dt = I/C_1 > 0$ but keeps decreasing: $V_Y$ rises **fast at first and then ever more slowly** (a concave curve).
+- $dV_Y/dt = I/C_1 > 0$ but keeps decreasing ($d^2V_Y/dt^2 < 0$): $V_Y$ rises **fast at first and then ever more slowly** (a concave-downward curve).
 - $V_X$ rises monotonically as well.
 - The system is first-order ($V_Y$ is the only state variable), so there is no overshoot or oscillation.
 
@@ -105,7 +105,7 @@ The approach is **hyperbolic, not exponential**: the remaining error falls only 
 | $V_Y$ (V) | 0 | 0.24 | 0.40 | 0.61 | 0.73 | 0.85 | 0.93 | 0.98 | 1.02 | 1.07 | 1.09 |
 | $V_X$ (V) | 0.59 | 0.76 | 0.89 | 1.05 | 1.16 | 1.28 | 1.36 | 1.41 | 1.46 | 1.50 | 1.53 |
 
-$M_2$ is in triode until $t \approx 2.5\,T_0$ and saturated afterwards. The initial slope is $dV_Y/dt = I(0)/C_1 \approx 0.59\ \mathrm{V}/T_0$. (With a much wider $M_1$, e.g. $\beta_1 = 50\beta_2$, $M_2$ is saturated from the start, $V_X$ starts near 1.37 V and creeps up to 1.53 V, and $V_Y$ rises a little faster at first, with initial slope $\tfrac12\beta_2(V_{b2} - 0.7)^2/C_1 = 0.845\ \mathrm{V}/T_0$, but has the same tail.)
+$M_2$ is in triode until $t \approx 3.0\,T_0$ (exact transition at $2.97\,T_0$) and saturated afterwards. The initial slope is $dV_Y/dt = I(0)/C_1 \approx 0.59\ \mathrm{V}/T_0$. (With a much wider $M_1$, e.g. $\beta_1 = 50\beta_2$, $M_2$ is saturated from the start, $V_X$ starts near 1.37 V and creeps up to 1.53 V, and $V_Y$ rises a little faster at first, with initial slope $\tfrac12\beta_2(V_{b2} - 0.7)^2/C_1 = 0.845\ \mathrm{V}/T_0$, but has the same tail.)
 
 ### Step 7 — Case B: $V_{b1} < V_{b2}$ ($M_1$ limits)
 
@@ -134,8 +134,4 @@ with each threshold raised by the body effect at its own source voltage. The dev
 - **$V_X$** jumps at $t = 0$ to the value that balances the two drain currents and then **rises monotonically toward $V_{b1} - V_{TH1}$** (e.g. 1.53 V for $V_{b1} = 2.5$ V). If $V_{b2} < V_{b1}$, $V_X$ ends above $V_Y$ and $M_2$ cuts off. If $V_{b1} < V_{b2}$, $M_2$ stays in triode, $V_X$ stays just above $V_Y$, and both settle at $V_{b1} - V_{TH1}$.
 - $C_1$ discharges only partially, to $V_{DD} - V_Y(\infty)$ (e.g. $3 - 1.09 = 1.91$ V).
 
-**Common mistake.** Starting $V_Y$ at $V_{DD}$, or making it fall. The "+" plate of $C_1$ is tied to $V_{DD}$ and the capacitor holds $V_{DD}$, so $Y$ starts at ground, and the chain current pushes it up.
-
-**Common mistake.** Letting $C_1$ discharge completely ($V_Y \to V_{DD}$). Each source follower turns off once its source is within one threshold of its gate, so $V_Y$ stops at $\min(V_{b1}, V_{b2}) - V_{TH}$, well below $V_{DD}$.
-
-**Common mistake.** Ignoring the body effect. With the sources rising by about 1 V, the threshold rises from 0.7 V to about 0.9–1.0 V, so the final voltages are noticeably lower (1.09 V instead of 1.3 V for a 2-V gate).
+![Transient waveforms of VX(t) and VY(t) for Case A (Vb2 < Vb1) and Case B (Vb1 < Vb2) with body effect](/q/R123/solution-waveforms.svg)

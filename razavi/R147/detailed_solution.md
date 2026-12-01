@@ -58,7 +58,7 @@ A_v = \frac{v_{out}}{v_{in}} = \frac{-iR_D}{v_{in}} &= -\frac{g_{m2}R_D}{1 + (g_
 \end{aligned}
 $$
 
-If $G_1$ is instead held at a moderate fixed voltage, $M_1$ is saturated and $R_S = r_{O1}$; the gain then collapses to about $R_D/r_{O1} \ll 1$ unless $X$ is bypassed by a capacitor. *Variant (self-cascode):* tie $G_1$ to $G_2$ as the input. $M_1$ is then forced into triode, and the pair acts like one transistor of length $L_1 + L_2$ with a higher output resistance.
+If $G_1$ is instead held at a moderate fixed voltage, $M_1$ is saturated and $R_S = r_{O1}$; the gain magnitude then collapses to about $R_D/r_{O1} \ll 1$ unless $X$ is bypassed by a capacitor. *Variant (self-cascode):* tie $G_1$ to $G_2$ as the input. $M_1$ is then forced into triode, and the pair acts like one transistor of length $L_1 + L_2$ with a higher output resistance.
 
 ### Step 4 — Series stack (case A): source followers
 
@@ -168,9 +168,3 @@ There is no unique number. With the convention above there are **about 12 topolo
 | 12 | Summing CS ($M_2$ swapped) | $G_1$, $G_2$ | $X$ | CS device | CS device |
 
 The most important gains are $-g_{m1}/(g_{m2} + g_{mb2})$ for (1), $\approx -g_{m1}R_D$ for the cascode, $g_{m2}/(g_{m2} + g_{mb2})$ for the follower and $(g_m + g_{mb})R_D$ for the common gate.
-
-**Common mistake.** Calling the top NMOS in (1) a "current-source load". Its source is the output node, so it behaves like a diode: the load is $1/(g_{m2} + g_{mb2})$, not $r_{O2}$.
-
-**Common mistake.** Listing arrangements that cannot be biased, such as two NMOS devices that both sink current from the output node with no pull-up, or an output taken at a gate or bulk.
-
-**Common mistake.** Feeding a source follower's drain from an ideal current source and taking the output across a resistor at its source: the output current is then fixed, so the "follower" has zero gain. The follower's drain must see a low impedance (a supply or a common-gate device).

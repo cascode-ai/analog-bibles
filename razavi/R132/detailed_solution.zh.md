@@ -78,9 +78,3 @@ $$\left(\frac{W}{L}\right)_2 = \frac{1}{(38.4\ \mu\mathrm{A/V^2})(2.16\ \mathrm{
 $$\left(\frac{W}{L}\right)_2 \approx 8.8,$$
 
 此时 $M_2$ 处于线性区，$V_{SD2} \approx 0.83$ V（$V_{out} \approx 2.17$ V），$\beta_2 = 0.338\ \mathrm{mA/V^2}$，小信号电阻 $r_2 = 2.16$ kΩ $= 5/g_{m1}$（$g_{m1} = 2.315$ mS）。
-
-**常见错误。** 把 $M_2$ 当作饱和的电流源（current source）。过驱动电压为 2.2 V 且 $\lambda = 0$ 时，这会给出无穷大的增益；只有线性区才能提供 5 倍增益所需的有限负载电阻。
-
-**常见错误。** 把大信号比值 $V_{SD}/I_D$ 当作负载电阻，即取 $V_{SD2} = (0.5\ \mathrm{mA})(2.16\ \mathrm{k\Omega}) = 1.08$ V，从而得到 $(W/L)_2 \approx 7.3$。增益取决于**增量**电阻，而在线性区它大于 $V_{SD}/I_D$。
-
-**常见错误。** 不加验证就使用深线性区公式（5.48）：在该尺寸下 $V_{SD} \approx 1.9$ V，增益约为 37。另外，PMOS 应使用 $\mu_pC_{ox}$，而不是 $\mu_nC_{ox}$。

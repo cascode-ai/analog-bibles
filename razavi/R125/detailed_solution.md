@@ -80,13 +80,15 @@ $V_Y$ does not appear, so again **$I$ and $V_X$ are constant** and $V_Y$ ramps d
 
 ### Step 7 — Numerical examples
 
-Time is in units of $T_0 = C_1/(\beta\cdot 1\ \mathrm{V})$, with $\beta_1 = \beta_2 = \beta$ (e.g. $T_0 = 1$ ns for $C_1 = 1$ pF and $\beta = 1$ mA/V²); the values come from solving the equations above numerically.
+Time is in units of $T_0 = C_1/(\beta\cdot 1\ \mathrm{V})$, with $\beta_1 = \beta_2 = \beta$ (e.g. $T_0 = 1$ ns for $C_1 = 1$ pF and $\beta = 1$ mA/V²); the values and curves below come from solving the equations above numerically.
+
+![Waveforms of V_Y and V_X versus normalized time for both initial cases](/q/R125/solution-waveforms.svg)
 
 **Example 1** (Steps 3–5: $V_{b1} = 2$ V, $V_{b2} = 1.2$ V).
 
 $$
 \begin{aligned}
-I_{2,sat} &= \tfrac12\beta(1.2 - 0.7)^2 = 0.125\,\beta\ \mathrm{V^2},\qquad \text{slope} = -0.125\ \mathrm{V}/T_0,\\
+I_{2,sat} &= \tfrac12\beta(1.2 - 0.7)^2 = (0.125\ \mathrm{V^2})\beta,\qquad \text{slope} = -0.125\ \mathrm{V}/T_0,\\
 V_{X1} + V_{TH1}(V_{X1}) &= 2 - 0.5 = 1.5\ \mathrm{V}\ \Rightarrow\ V_{X1} = 0.664\ \mathrm{V},\ V_{TH1} = 0.836\ \mathrm{V}\ \ (V_{X1} \ge 0.5\ \mathrm{V},\ \text{so } M_2 \text{ is saturated}),\\
 \text{Phase 1 ends at } V_Y &= 2 - 0.836 = 1.164\ \mathrm{V},\ \ t = (5 - 1.164)/0.125 = 30.7\,T_0,\\
 \text{Phase 2 ends at } V_X &= 0.5\ \mathrm{V}\ (V_Y = 0.71\ \mathrm{V}),\ \ t = 34.3\,T_0,\\
@@ -99,11 +101,11 @@ $$
 | $V_Y$ (V) | 5.00 | 3.75 | 2.50 | 1.16 | 1.00 | 0.71 | 0.51 | 0.30 | 0.17 | 0.03 | 0.005 |
 | $V_X$ (V) | 0.66 | 0.66 | 0.66 | 0.66 | 0.64 | 0.50 | 0.36 | 0.22 | 0.12 | 0.02 | 0.004 |
 
-**Example 2** (Step 6: $V_{b1} = V_{b2} = 2$ V). $M_2$ starts in triode, $V_X = 0.344$ V, $I = 0.388\,\beta\ \mathrm{V^2}$ (slope $-0.388$ V/$T_0$), and $M_1$ enters triode at $V_Y = 2 - 0.775 = 1.225$ V ($t = 9.7\,T_0$):
+**Example 2** (Step 6: $V_{b1} = V_{b2} = 2$ V). $M_2$ starts in triode, $V_X = 0.344$ V, $I = (0.388\ \mathrm{V^2})\beta$ (slope $-0.388$ V/$T_0$), and $M_1$ enters triode at $V_Y = 2 - 0.775 = 1.225$ V ($t = 9.73\,T_0$):
 
-| $t/T_0$ | 0 | 4 | 8 | 9.7 | 11 | 12 | 14 | 16 | 20 |
+| $t/T_0$ | 0 | 4 | 8 | 9.73 | 11 | 12 | 14 | 16 | 20 |
 |---|---|---|---|---|---|---|---|---|---|
-| $V_Y$ (V) | 5.00 | 3.45 | 1.90 | 1.22 | 0.76 | 0.47 | 0.15 | 0.04 | 0.003 |
+| $V_Y$ (V) | 5.00 | 3.45 | 1.90 | 1.23 | 0.76 | 0.47 | 0.15 | 0.04 | 0.003 |
 | $V_X$ (V) | 0.34 | 0.34 | 0.34 | 0.34 | 0.29 | 0.20 | 0.07 | 0.02 | 0.002 |
 
 ### Result

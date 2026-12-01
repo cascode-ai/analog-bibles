@@ -14,9 +14,9 @@ $V_{b1}$ 和 $V_{DD}$ 为交流地，且 $\gamma = 0$。把 $M_2$ 和 $M_3$ 的�
 
 支路电流：
 
-$$i_2 \equiv \text{current from } D \text{ through } M_2 \text{ into } X = -g_{m2}v_X + \frac{v_D - v_X}{r_{O2}},$$
+$$i_2 \equiv \text{从 } D \text{ 经 } M_2 \text{ 流入 } X \text{ 的电流} = -g_{m2}v_X + \frac{v_D - v_X}{r_{O2}},$$
 
-$$i_3 \equiv \text{current from } V_{DD} \text{ through } M_3 \text{ into } D = -g_{m3}v_X - \frac{v_D}{r_{O3}}.$$
+$$i_3 \equiv \text{从 } V_{DD} \text{ 经 } M_3 \text{ 流入 } D \text{ 的电流} = -g_{m3}v_X - \frac{v_D}{r_{O3}}.$$
 
 $M_2$–$M_3$ 网络中不含独立源，因此从 $X$ 看去，它是一个接到交流地的电阻 $R_{up}$，在 $X$ 点列 KCL 得
 
@@ -84,9 +84,3 @@ $$A_v = -\frac{g_{m1}r_{O1}(r_{O2} + r_{O3})}{r_{O1} + r_{O2} + r_{O3} + g_{m2}r
 $$A_v \approx -\frac{g_{m1}(r_{O2} + r_{O3})}{g_{m2}r_{O2} + g_{m3}r_{O3}},$$
 
 这是一个量级为 $g_{m1}/g_m$ 的低增益。
-
-**常见错误。** 把 $M_3$ 当作栅极接交流地的理想电流源（current source）。它的栅极接在 $X$ 上，这使 $R_{up}$ 的分母中多出 $g_{m3}r_{O3}$ 项，从而降低了 $X$ 点的电阻。
-
-**常见错误。** 从 $M_2$ 的漏极（节点 $D$）取输出，并声称增益很高，量级为 $g_mr_O$。输出端是节点 $X$，它是一个低阻抗节点。
-
-**常见错误。** 取 $R_{up} \approx 1/g_{m2}$，仿佛 $M_2$ 的漏极接交流地。实际上它的漏极看到的是 $r_{O3}$ 以及 $M_3$ 的作用，结果为 $(r_{O2} + r_{O3})/(1 + g_{m2}r_{O2} + g_{m3}r_{O3})$。

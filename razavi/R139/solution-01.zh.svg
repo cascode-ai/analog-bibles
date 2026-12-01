@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 370" role="img" aria-labelledby="title desc">
+  <title id="title">共源共栅级小信号电压增益 Av = Vout/Vin 随 Vb 变化曲线</title>
+  <desc id="desc">λ = γ = 0 时 Av = Vout/Vin 随 Vb 从 0 到 VDD = 3 V 的变化曲线：Vb ≤ VTH = 0.7 V 时 Av = 0；M1 线性区时增益平滑下降至 -gm1*RD；在 Vb = Vin + sqrt(2*I1/beta2) 后保持平坦平台直到 VDD。</desc>
+  <style>
+    .bg { fill: #ffffff; }
+    .axis { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+    .grid { stroke: #cbd5e1; stroke-width: 1; stroke-dasharray: 4 4; fill: none; }
+    .curve { stroke: #1d4ed8; stroke-width: 2.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .band1 { fill: #f1f5f9; }
+    .band2 { fill: #eff6ff; }
+    .band3 { fill: #f0fdf4; }
+    .band4 { fill: #fefce8; }
+    .pt { fill: #1d4ed8; stroke: #ffffff; stroke-width: 1.5; }
+    .lbl { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif; font-size: 12.5px; fill: #1f2937; }
+    .lbl-sm { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif; font-size: 11px; fill: #334155; }
+    .lbl-axis { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif; font-size: 13.5px; font-weight: 600; fill: #111827; }
+    .lbl-note { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif; font-size: 11.5px; fill: #1e40af; }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="660" height="370" rx="4"/>
+
+  <!-- Operating region bands -->
+  <rect class="band1" x="88.0" y="72.0" width="123.2" height="196.0"/>
+  <rect class="band2" x="211.2" y="72.0" width="176.0" height="196.0"/>
+  <rect class="band3" x="387.2" y="72.0" width="176.0" height="196.0"/>
+  <rect class="band4" x="563.2" y="72.0" width="52.8" height="196.0"/>
+
+  <!-- Dashed guides -->
+  <line class="grid" x1="211.2" y1="72.0" x2="211.2" y2="282.0"/>
+  <line class="grid" x1="387.2" y1="72.0" x2="387.2" y2="282.0"/>
+  <line class="grid" x1="563.2" y1="72.0" x2="563.2" y2="282.0"/>
+  <line class="grid" x1="616.0" y1="72.0" x2="616.0" y2="300.0"/>
+  <line class="grid" x1="88.0" y1="268.0" x2="387.2" y2="268.0"/>
+
+  <!-- Axes -->
+  <line class="axis" x1="88.0" y1="294.0" x2="88.0" y2="42.0"/>
+  <polygon points="88.0,38.0 84.0,48.0 92.0,48.0" fill="#1f2937"/>
+  <line class="axis" x1="88.0" y1="72.0" x2="634.0" y2="72.0"/>
+  <polygon points="638.0,72.0 628.0,68.0 628.0,76.0" fill="#1f2937"/>
+
+  <!-- Axis titles -->
+  <text class="lbl-axis" x="96.0" y="36.0">Av = Vout / Vin</text>
+  <text class="lbl-axis" x="602.0" y="62.0">Vb (V)</text>
+
+  <!-- Y tick labels -->
+  <text class="lbl" x="78.0" y="76.0" text-anchor="end">0</text>
+  <line class="axis" x1="84.0" y1="268.0" x2="92.0" y2="268.0"/>
+  <text class="lbl" x="78.0" y="272.0" text-anchor="end">-gm1 RD</text>
+
+  <!-- Gain curve -->
+  <path class="curve" d="M 88.00,72.00 L 211.20,72.00 L 212.96,72.00 L 214.72,72.01 L 216.48,72.02 L 218.24,72.04 L 220.00,72.08 L 221.76,72.13 L 223.52,72.20 L 225.28,72.29 L 227.04,72.39 L 228.80,72.52 L 230.56,72.67 L 232.32,72.84 L 234.08,73.04 L 235.84,73.26 L 237.60,73.50 L 239.36,73.77 L 241.12,74.07 L 242.88,74.39 L 244.64,74.73 L 246.40,75.11 L 248.16,75.51 L 249.92,75.94 L 251.68,76.40 L 253.44,76.88 L 255.20,77.40 L 256.96,77.94 L 258.72,78.52 L 260.48,79.12 L 262.24,79.75 L 264.00,80.41 L 265.76,81.11 L 267.52,81.83 L 269.28,82.59 L 271.04,83.38 L 272.80,84.20 L 274.56,85.05 L 276.32,85.94 L 278.08,86.86 L 279.84,87.81 L 281.60,88.80 L 283.36,89.82 L 285.12,90.88 L 286.88,91.98 L 288.64,93.11 L 290.40,94.28 L 292.16,95.48 L 293.92,96.73 L 295.68,98.01 L 297.44,99.34 L 299.20,100.70 L 300.96,102.11 L 302.72,103.56 L 304.48,105.05 L 306.24,106.59 L 308.00,108.17 L 309.76,109.80 L 311.52,111.48 L 313.28,113.20 L 315.04,114.97 L 316.80,116.80 L 318.56,118.68 L 320.32,120.61 L 322.08,122.60 L 323.84,124.64 L 325.60,126.74 L 327.36,128.91 L 329.12,131.14 L 330.88,133.43 L 332.64,135.78 L 334.40,138.21 L 336.16,140.71 L 337.92,143.28 L 339.68,145.93 L 341.44,148.67 L 343.20,151.48 L 344.96,154.38 L 346.72,157.37 L 348.48,160.46 L 350.24,163.65 L 352.00,166.94 L 353.76,170.34 L 355.52,173.85 L 357.28,177.49 L 359.04,181.25 L 360.80,185.15 L 362.56,189.19 L 364.32,193.39 L 366.08,197.74 L 367.84,202.27 L 369.60,206.98 L 371.36,211.88 L 373.12,217.00 L 374.88,222.34 L 376.64,227.93 L 378.40,233.78 L 380.16,239.93 L 381.92,246.39 L 383.68,253.20 L 385.44,260.39 L 387.20,268.00 L 616.00,268.00"/>
+
+  <!-- Key points -->
+  <circle class="pt" cx="211.2" cy="72.0" r="4.2"/>
+  <circle class="pt" cx="387.2" cy="268.0" r="4.2"/>
+  <circle class="pt" cx="563.2" cy="268.0" r="3.6"/>
+  <circle class="pt" cx="616.0" cy="268.0" r="3.6"/>
+
+  <!-- X key point labels below plot -->
+  <text class="lbl" x="211.2" y="298.0" text-anchor="middle">VTH = 0.7 V</text>
+  <text class="lbl" x="387.2" y="298.0" text-anchor="middle">Vin + √(2I1/β2)</text>
+  <text class="lbl" x="551.2" y="298.0" text-anchor="middle">VDD - I1RD + VTH</text>
+  <text class="lbl" x="616.0" y="316.0" text-anchor="middle">VDD = 3 V</text>
+
+  <!-- Region labels inside bands -->
+  <text class="lbl-sm" x="149.6" y="160.0" text-anchor="middle">M2 截止</text>
+  <text class="lbl-sm" x="149.6" y="176.0" text-anchor="middle">Av = 0</text>
+
+  <text class="lbl-sm" x="299.2" y="102.0" text-anchor="middle">M1 线性，M2 饱和</text>
+  <text class="lbl-sm" x="299.2" y="118.0" text-anchor="middle">|Av| 从 0 上升</text>
+
+  <text class="lbl-sm" x="475.2" y="160.0" text-anchor="middle">M1 饱和，M2 饱和</text>
+
+  <text class="lbl-sm" x="589.6" y="154.0" text-anchor="middle">M1 饱和</text>
+  <text class="lbl-sm" x="589.6" y="170.0" text-anchor="middle">M2 线性</text>
+
+  <!-- Bottom note -->
+  <text class="lbl-note" x="88.0" y="356.0">平台 Av = -gm1 RD（|Av| = √(2β1I1) RD），M2 进入线性区后仍保持不变（λ = 0）</text>
+</svg>

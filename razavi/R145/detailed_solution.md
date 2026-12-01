@@ -67,9 +67,3 @@ $$G_m = -g_m,\qquad R_{out} = \frac{1}{g_m}\,\Big\|\,\frac{1}{g_{mb}}\,\Big\|\,r
 $$A_v = -G_mR_{out} = \frac{g_m}{g_m + g_{mb} + 1/r_O + 1/R_L},$$
 
 positive and less than 1 (tending to $g_m/(g_m + g_{mb})$ for $R_L, r_O \to \infty$).
-
-**Common mistake.** Including $g_{mb}$ in $G_m$. With the output shorted, the source and bulk are both at ac ground, so $v_{bs} = 0$; the body effect enters only through $R_{out}$.
-
-**Common mistake.** Taking $R_{out} = R_L$, or $1/g_m$ alone, as exact. Looking into the source one sees $1/g_m$, $1/g_{mb}$ and $r_O$ in parallel, and $R_L$ in parallel with all of them.
-
-**Common mistake.** A negative gain from quoting $G_m = +g_m$ in $A_v = -G_mR_{out}$: a follower pushes current *into* the shorted output, so $G_m = -g_m$ in the lemma's convention. Also, $g_{mb}/g_m$ is $\eta = \gamma/(2\sqrt{2|\phi_F| + V_{SB}})$, not $\gamma$.

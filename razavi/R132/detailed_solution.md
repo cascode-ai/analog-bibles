@@ -78,9 +78,3 @@ But this smaller device needs $V_{SD2} \approx 1.90$ V (from (1)) to carry 0.5 m
 $$\left(\frac{W}{L}\right)_2 \approx 8.8,$$
 
 with $M_2$ in the triode region at $V_{SD2} \approx 0.83$ V ($V_{out} \approx 2.17$ V), $\beta_2 = 0.338\ \mathrm{mA/V^2}$, and small-signal resistance $r_2 = 2.16$ kΩ $= 5/g_{m1}$ ($g_{m1} = 2.315$ mS).
-
-**Common mistake.** Treating $M_2$ as a saturated current source. With an overdrive of 2.2 V and $\lambda = 0$, that gives an infinite gain; only the triode region provides the finite load resistance a gain of 5 needs.
-
-**Common mistake.** Using the large-signal ratio $V_{SD}/I_D$ as the load resistance, i.e. $V_{SD2} = (0.5\ \mathrm{mA})(2.16\ \mathrm{k\Omega}) = 1.08$ V, which gives $(W/L)_2 \approx 7.3$. The gain depends on the *incremental* resistance, which is larger than $V_{SD}/I_D$ in triode.
-
-**Common mistake.** Using the deep-triode formula (5.48) without checking it: at that size $V_{SD} \approx 1.9$ V and the gain would be about 37. Also use $\mu_pC_{ox}$, not $\mu_nC_{ox}$, for the PMOS.

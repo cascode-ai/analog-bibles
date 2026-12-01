@@ -56,17 +56,17 @@ $$A_v = -\frac{g_{m1}r_{O1}\left[1 + (g_{m2} + g_{mb2})r_{O2}\right]R_D}{R_D + r
 $$
 \begin{aligned}
 (g_{m2} + g_{mb2})r_{O2} &= (1.970\ \mathrm{mS})(20\ \mathrm{k\Omega}) = 39.40,\\
-r_{O1}\left[1 + (g_{m2} + g_{mb2})r_{O2}\right] &= (20\ \mathrm{k\Omega})(40.40) = 808.1\ \mathrm{k\Omega},\\
-R_{out,c} \equiv r_{O1} + r_{O2} + (g_{m2} + g_{mb2})r_{O1}r_{O2} &= 20 + 20 + 39.40\times20\ \mathrm{k\Omega} = 828.1\ \mathrm{k\Omega},\\
-\text{denominator} &= R_D + R_{out,c} = 1 + 828.1 = 829.1\ \mathrm{k\Omega},
+r_{O1}\left[1 + (g_{m2} + g_{mb2})r_{O2}\right] &= (20\ \mathrm{k\Omega})(40.40) = 808.0\ \mathrm{k\Omega},\\
+R_{out,c} \equiv r_{O1} + r_{O2} + (g_{m2} + g_{mb2})r_{O1}r_{O2} &= 20 + 20 + 39.40\times20\ \mathrm{k\Omega} = 828.0\ \mathrm{k\Omega},\\
+\text{分母} &= R_D + R_{out,c} = 1 + 828.0 = 829.0\ \mathrm{k\Omega},
 \end{aligned}
 $$
 
-$$A_v = -(3.66\ \mathrm{mS})(1\ \mathrm{k\Omega})\times\frac{808.1\ \mathrm{k\Omega}}{829.1\ \mathrm{k\Omega}} = -3.66\times0.9747 \approx -3.57 .$$
+$$A_v = -(3.66\ \mathrm{mS})(1\ \mathrm{k\Omega})\times\frac{808.0\ \mathrm{k\Omega}}{829.0\ \mathrm{k\Omega}} = -3.66\times0.9747 \approx -3.57 .$$
 
 ### 第 4 步 — 解释：$A_v \approx -g_{m1}R_D$
 
-增益为 $A_v = -G_m\,(R_D\parallel R_{out,c})$，其中 $R_{out,c} = 828$ kΩ 是向下看进共源共栅结构的电阻，$G_m = g_{m1}r_{O1}[1 + (g_{m2} + g_{mb2})r_{O2}]/R_{out,c} = 3.66\ \mathrm{mS}\times808.1/828.1 = 3.57$ mS 是它的短路跨导（short-circuit transconductance），略低于 $g_{m1}$，因为 $M_1$ 的信号电流有一小部分损失在 $r_{O1}$ 中。$R_D = 1$ kΩ 比 $R_{out,c}$ 小约 800 倍，因此
+增益为 $A_v = -G_m\,(R_D\parallel R_{out,c})$，其中 $R_{out,c} = 828$ kΩ 是向下看进共源共栅结构的电阻，$G_m = g_{m1}r_{O1}[1 + (g_{m2} + g_{mb2})r_{O2}]/R_{out,c} = 3.66\ \mathrm{mS}\times808.0/828.0 = 3.57$ mS 是它的短路跨导（short-circuit transconductance），略低于 $g_{m1}$，因为 $M_1$ 的信号电流有一小部分损失在 $r_{O1}$ 中。$R_D = 1$ kΩ 比 $R_{out,c}$ 小约 800 倍，因此
 
 $$A_v \approx -G_mR_D \approx -g_{m1}R_D = -3.66 .$$
 

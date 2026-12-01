@@ -83,9 +83,3 @@ $$G_m = -\frac{1 + (g_m + g_{mb})r_O}{r_O + [1 + (g_m + g_{mb})r_O]R_S},\qquad R
 $$A_v = -G_mR_{out} = \frac{\left[1 + (g_m + g_{mb})r_O\right]R_D}{r_O + \left[1 + (g_m + g_{mb})r_O\right]R_S + R_D}\quad(\text{non-inverting}),$$
 
 which tends to $(g_m + g_{mb})R_D/[1 + (g_m + g_{mb})R_S]$ for $r_O \to \infty$.
-
-**Common mistake.** An inverting gain from $G_m = +(g_m + g_{mb})$. Raising the *source* reduces $V_{GS}$ and the drain current, so $G_m$ is negative in the lemma's convention and the gain is positive.
-
-**Common mistake.** Asserting $G_m = g_m + g_{mb}$ (ignoring $R_S$ and $r_O$) with $R_{out} = R_D$ as exact. Only a fraction of $v_{in}$ reaches $X$, and $r_O$ adds a current path; the simple forms hold only for $R_S = 0$ and $r_O \to \infty$.
-
-**Common mistake.** Computing $R_{out}$ with the source grounded ($R_D\parallel r_O$). With the input at zero, the source still sees $R_S$, which boosts the drain resistance to $r_O + [1 + (g_m + g_{mb})r_O]R_S$.

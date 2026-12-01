@@ -2,6 +2,8 @@
 
 ## Reference answer
 
+![Waveforms of V_Y and V_X versus normalized time for both initial cases](/q/R125/solution-waveforms.svg)
+
 $V_Y$ starts at $V_{b1} + V_{DD}$ and ramps down linearly (constant current from $M_2$, or from $M_1$ if $M_2$ starts in triode), then slows and decays to 0; $V_X$ stays constant at first, then follows $V_Y$ down to 0. Finally $V_X = V_Y = 0$ and $C_1$ holds $-V_{b1}$.
 
 - $C_1$ is connected between $Y$ (+) and the fixed bias node $V_{b1}$ (−), so $V_Y(0) = V_{b1} + V_{DD}$. Current flows $Y \to M_1 \to X \to M_2 \to$ ground: $C_1\,dV_Y/dt = -I$.

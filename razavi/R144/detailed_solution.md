@@ -68,16 +68,10 @@ $$\frac{v_{out}}{v_{in}} = \frac{1 + (g_m + g_{mb})r_O}{2\left(1 + \dfrac{r_O}{R
 
 With matching, $R_S$ and $R_{in}$ form an equal divider, so **half of $v_{in}$ appears at $X$**, $v_X = v_{in}/2$, and $i = v_{in}/(2R_S)$ emerges entirely from the drain into $R_D$: $v_{out} = R_Dv_{in}/(2R_S)$.
 
-The first form shows the price of matching: $R_D$ also enters $R_{in}$ through $r_O$, so a larger $R_D$ needs a larger $(g_m + g_{mb})r_O$ to keep $R_{in} = R_S$. The matched gain can never exceed half the intrinsic gain, $[1 + (g_m + g_{mb})r_O]/2$, a limit approached when $R_D \gg r_O$.
+The first form shows the price of matching: $R_D$ also enters $R_{in}$ through $r_O$, so a larger $R_D$ needs a larger $(g_m + g_{mb})r_O$ to keep $R_{in} = R_S$. The matched gain can never exceed $[1 + (g_m + g_{mb})r_O]/2$ (essentially half the effective intrinsic gain), a limit approached when $R_D \gg r_O$.
 
 ### Result
 
 With $R_{in} = (R_D + r_O)/[1 + (g_m + g_{mb})r_O]$ and the gain $v_{out}/v_{in} = R_D/(R_S + R_{in})$, the matching condition $R_{in} = R_S$ gives
 
 $$\frac{V_{out}}{V_{in}} = \frac{1 + (g_m + g_{mb})r_O}{2\left(1 + \dfrac{r_O}{R_D}\right)} = \frac{R_D}{2R_S}.$$
-
-**Common mistake.** Taking $R_{in} = 1/(g_m + g_{mb})$ while keeping $r_O$ elsewhere. With finite $r_O$ the input resistance depends on the drain load, and the simplified value cannot produce the exact first expression.
-
-**Common mistake.** Treating the stage as inverting. The current entering the source exits the drain and flows *up* through $R_D$, so $v_{out} = +iR_D$.
-
-**Common mistake.** Forgetting the body effect. The bulk is at ground while the source moves with $v_X$, so $g_{mb}$ adds to $g_m$ everywhere.

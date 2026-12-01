@@ -4,7 +4,7 @@
 
 ### Step 1 — Solve for $\Delta V_{GS}$
 
-Changing the given relation ($R_S$ constant) and using $\Delta I_D = g_m\Delta V_{GS}$, with $g_m = \mu_nC_{ox}(W/L)(V_{GS} - V_{TH})$ ($\lambda = \gamma = 0$):
+Assuming $M_1$ operates in saturation with $\lambda = \gamma = 0$, taking the increment of the given relation ($R_S$ constant) and using $\Delta I_D = g_m\Delta V_{GS}$, where $g_m = \mu_nC_{ox}(W/L)(V_{GS} - V_{TH})$:
 
 $$\Delta V_{GS} = \Delta V_{in} - R_S\,\Delta I_D = \Delta V_{in} - g_mR_S\,\Delta V_{GS},$$
 
@@ -38,7 +38,7 @@ a square-root term plus a linear term. The larger $R_S$, the more $I_DR_S$ domin
 $$\frac{dG_m}{G_m} = \frac{1}{1 + g_mR_S}\cdot\frac{dg_m}{g_m},$$
 so a fractional change of $g_m$ produces a $(1 + g_mR_S)$ times smaller fractional change of $G_m$, and of the gain $A_v = -G_mR_D$.
 
-This is local negative feedback: $R_S$ senses the current and subtracts $I_DR_S$ from the drive, trading gain (reduced by the loop gain $1 + g_mR_S$) for linearity.
+This is local negative feedback: $R_S$ senses the current and subtracts $I_DR_S$ from the drive, trading gain (reduced by the factor $1 + g_mR_S$, where $g_mR_S$ is the loop gain) for linearity.
 
 ### Step 4 — Numerical illustration
 
@@ -50,16 +50,10 @@ Take $\mu_nC_{ox}(W/L) = 13.4\ \mathrm{mA/V^2}$ (e.g. $W/L = 50/0.5$), a current
 | 0.50 mA | 3.66 mS | 3.66 | 0.785 mS |
 | 1.00 mA | 5.18 mS | 5.18 | 0.838 mS |
 
-Without degeneration the incremental gain would change by **100 %** over this range (2.59 → 5.18 mS); with $R_S = 1$ kΩ it changes by only **16 %** (0.721 → 0.838 mS), already close to $1/R_S = 1$ mS. A larger $R_S$ would flatten it further, at the cost of a lower gain.
+Without degeneration the incremental gain would change by **100%** over this range (2.59 → 5.18 mS); with $R_S = 1$ kΩ it changes by only **16.2%** (0.721 → 0.838 mS), already close to $1/R_S = 1$ mS. A larger $R_S$ would flatten it further, at the cost of a lower gain.
 
 ### Result
 
 $$\Delta V_{GS} = \frac{\Delta V_{in}}{1 + g_mR_S},$$
 
 which falls as $g_mR_S$ grows: the larger the degeneration, the smaller the fraction of the input that appears across the gate–source of the nonlinear transistor. Most of $\Delta V_{in}$ appears across the linear resistor, so $\Delta I_D = g_m\Delta V_{in}/(1 + g_mR_S) \to \Delta V_{in}/R_S$ and $A_v \to -R_D/R_S$. The current, and hence $V_{out} = V_{DD} - I_DR_D$, is set by resistors rather than by the square law, so the stage becomes more linear. (With body effect included, $\Delta V_{GS} = \Delta V_{in}(1 + g_{mb}R_S)/[1 + (g_m + g_{mb})R_S]$, with the same trend.)
-
-**Common mistake.** Writing $\Delta V_{GS} = \Delta V_{in}(1 + g_mR_S)$, i.e. getting the sign of the feedback wrong. A rise in $V_{in}$ raises $I_D$ and the source voltage, which *opposes* the increase of $V_{GS}$.
-
-**Common mistake.** Concluding that degeneration worsens linearity because it lowers the gain. The remaining characteristic is governed by the linear $R_S$ and $R_D$; the transistor handles only a fraction $1/(1 + g_mR_S)$ of the signal.
-
-**Common mistake.** Confusing $g_m$ with $G_m$. The device $g_m$ still varies with the current; it is $G_m = g_m/(1 + g_mR_S)$, which sets the gain, that becomes nearly constant.

@@ -67,9 +67,3 @@ $$A_v \approx -\frac{g_{m1}}{g_{m3}}.$$
 ### Result
 
 $$A_v = -\frac{g_{m1}}{g_{m3} + \left(\dfrac{1}{r_{O1}} + \dfrac{1}{r_{O3}}\right)\left(1 + \dfrac{1}{g_{m2}r_{O2}}\right)} = -\frac{g_{m1}g_{m2}r_{O1}r_{O2}r_{O3}}{g_{m2}g_{m3}r_{O1}r_{O2}r_{O3} + g_{m2}r_{O1}r_{O2} + g_{m2}r_{O2}r_{O3} + r_{O1} + r_{O3}} \approx -\frac{g_{m1}}{g_{m3}}.$$
-
-**Common mistake.** Ignoring the feedback through $M_3$ (gate at a fixed bias) and writing $A_v \approx -g_{m1}(r_{O1}\parallel r_{O3})$. The gate of $M_3$ follows $A$ through the output, so $M_3$ is effectively a diode-connected load of about $1/g_{m3}$.
-
-**Common mistake.** Giving $I_1$ a finite small-signal resistance. Because $I_1$ is ideal and the gate of $M_3$ draws no current, $M_2$'s small-signal current is exactly zero, which gives $v_{out} = v_A\,g_{m2}r_{O2}/(1 + g_{m2}r_{O2})$.
-
-**Common mistake.** Stating $-g_{m1}/g_{m3}$ as the exact answer. It is the $g_mr_O \gg 1$ limit; the exact result keeps the $(1/r_{O1} + 1/r_{O3})(1 + 1/(g_{m2}r_{O2}))$ term, which lowers the gain slightly.

@@ -24,7 +24,7 @@ $$I_2 = 0 .$$
 
 $M_2$ 的 $V_{GS2} = V_{b2}$，高于其阈值电压（$V_{TH2} = V_{TH0} = 0.7$ V，源极和衬底都接地）。沟道导通的 NMOS 只有在 $V_{DS} = 0$ 时电流才为零（线性区电流 $\beta[(V_{GS} - V_{TH})V_{DS} - V_{DS}^2/2]$ 只在该处为零）。因此
 
-$$V_X(t) = 0\quad\text{for all } t .$$
+$$V_X(t) = 0\quad(\text{对所有 } t \text{ 成立}).$$
 
 任何其他的 $V_X$ 都会使 $M_2$ 在 $X$ 点吸入或送出电流，而这是 KCL 所不允许的：$M_2$ 相当于一个闭合的开关，把 $X$ 接到地。
 
@@ -40,7 +40,7 @@ $$V_{ov1} = V_{GS1} - V_{TH1} = V_{b1} - 0.7\ \mathrm{V}.$$
 
 在 $Y$ 点列 KCL，代入 $V_C = V_Y$，并记 $\beta_1 = \mu_nC_{ox}(W/L)_1$：
 
-$$C_1\frac{dV_Y}{dt} = -I_1(V_Y),\qquad I_1 = \begin{cases}\tfrac12\beta_1V_{ov1}^2, & V_Y \ge V_{ov1}\ \ (\text{saturation}),\\[4pt] \beta_1\left(V_{ov1}V_Y - \tfrac12V_Y^2\right), & V_Y < V_{ov1}\ \ (\text{triode}),\end{cases}$$
+$$C_1\frac{dV_Y}{dt} = -I_1(V_Y),\qquad I_1 = \begin{cases}\tfrac12\beta_1V_{ov1}^2, & V_Y \ge V_{ov1}\ \ (\text{饱和区}),\\[4pt] \beta_1\left(V_{ov1}V_Y - \tfrac12V_Y^2\right), & V_Y < V_{ov1}\ \ (\text{线性区}),\end{cases}$$
 
 这是因为 $V_{DS1} = V_Y$。
 
@@ -60,7 +60,16 @@ $$t_1 = \frac{V_{DD} - V_{ov1}}{\beta_1V_{ov1}^2/(2C_1)} = \frac{2C_1(V_{DD} - V
 
 $$\frac{dV_Y}{dt} = -\frac{\beta_1}{C_1}\left(V_{ov1}V_Y - \tfrac12V_Y^2\right).$$
 
-这是一个逻辑斯谛型方程，在 $V_Y(t_1) = V_{ov1}$ 的条件下，其解为
+分离变量并作部分分式分解，代入 $V_Y(t_1) = V_{ov1}$：
+
+$$
+\begin{aligned}
+\frac{dV_Y}{V_Y(2V_{ov1} - V_Y)} = \frac{1}{2V_{ov1}}\left(\frac{1}{V_Y} + \frac{1}{2V_{ov1} - V_Y}\right)dV_Y &= -\frac{\beta_1}{2C_1}\,dt,\\
+\ln\frac{V_Y}{2V_{ov1} - V_Y}\Bigg|_{V_{ov1}}^{V_Y} &= -\frac{\beta_1V_{ov1}}{C_1}(t - t_1) = -\frac{t - t_1}{\tau},
+\end{aligned}
+$$
+
+解得
 
 $$V_Y(t) = \frac{2V_{ov1}}{1 + e^{(t - t_1)/\tau}},\qquad \tau = \frac{C_1}{\beta_1V_{ov1}}.$$
 
@@ -80,7 +89,7 @@ $$V_Y \approx 2V_{ov1}\,e^{-(t - t_1)/\tau},$$
 
 $$
 \begin{aligned}
-\text{ramp slope} &= \tfrac12(1.3)^2 = 0.845\ \mathrm{V}/T_0,\\
+\text{斜坡斜率} &= -\tfrac12(1.3)^2 = -0.845\ \mathrm{V}/T_0,\\
 t_1 &= \frac{3 - 1.3}{0.845}\,T_0 = 2.01\,T_0,\\
 \tau &= \frac{1}{1.3}\,T_0 = 0.77\,T_0 .
 \end{aligned}
@@ -99,8 +108,4 @@ $V_Y$ 先是一条从 3 V 下降到 $V_{b1} - 0.7$ V 的直线，然后平滑地
 - **$V_Y$** 从 $V_{DD} = 3$ V 开始，在 $M_1$ 饱和期间以斜率 $-\beta_1(V_{b1} - 0.7)^2/(2C_1)$ **线性**下降。当 $V_Y = V_{b1} - 0.7$ V 时，$M_1$ 进入线性区，$V_Y$ 平滑地衰减**到 0**，最后呈时间常数为 $C_1/[\beta_1(V_{b1} - 0.7)]$ 的指数衰减。
 - 最终状态：$V_X = V_Y = 0$；$C_1$ 完全放电。
 
-**常见错误。** 认为 $C_1$ 经 $M_2$ 向地放电，从而 $V_X$ 在暂态过程中发生变化。经 $M_1$ 离开“+”极板的电流回到“−”极板，其中没有任何电流流过 $M_2$。
-
-**常见错误。** 像源极跟随器（source follower）那样，让 $V_Y$ 停在某个非零值，例如 $V_{b1} - V_{TH}$。这里下降的节点是 $M_1$ 的**漏极**，而其源极保持在 0 V，因此沟道一直导通，直到 $V_{DS1} = 0$。
-
-**常见错误。** 从一开始就画成单一的指数曲线。当 $V_{DS1} > V_{b1} - 0.7$ V 时，$M_1$ 处于饱和区，电流恒定，因此放电过程以一段直线开始。
+![VX(t) 与 VY(t) 的暂态波形：M1 饱和区线性斜坡下降，随后在线性区平滑衰减至 0 V](/q/R124/solution-waveforms.zh.svg)

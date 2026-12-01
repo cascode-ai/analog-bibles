@@ -21,11 +21,11 @@ $$
 
 由 $I_D = \tfrac12\mu_nC_{ox}(W/L)V_{ov}^2$ 得 $W/L = 2I_D/(\mu_nC_{ox}V_{ov}^2)$：
 
-$$\left(\frac{W}{L}\right)_1 = \frac{2(0.5\ \mathrm{mA})}{(134\ \mu\mathrm{A/V^2})(0.3\ \mathrm{V})^2} = \frac{1\ \mathrm{mA}}{(134\ \mu\mathrm{A/V^2})(0.09\ \mathrm{V^2})} = \frac{1000\ \mu\mathrm{A}}{12.06\ \mu\mathrm{A}} = 82.9 ,$$
+$$\left(\frac{W}{L}\right)_1 = \frac{2(0.5\ \mathrm{mA})}{(134\ \mu\mathrm{A/V^2})(0.3\ \mathrm{V})^2} = \frac{1\ \mathrm{mA}}{(134\ \mu\mathrm{A/V^2})(0.09\ \mathrm{V^2})} = \frac{1000\ \mu\mathrm{A}}{12.06\ \mu\mathrm{A}} \approx 82.9,$$
 
 例如 $W/L = 41.5\ \mu\mathrm{m}/0.5\ \mu\mathrm{m}$；以及
 
-$$\left(\frac{W}{L}\right)_2 = \frac{2(0.5\ \mathrm{mA})}{(134\ \mu\mathrm{A/V^2})(0.8\ \mathrm{V})^2} = \frac{1\ \mathrm{mA}}{(134\ \mu\mathrm{A/V^2})(0.64\ \mathrm{V^2})} = \frac{1000\ \mu\mathrm{A}}{85.76\ \mu\mathrm{A}} = 11.7 ,$$
+$$\left(\frac{W}{L}\right)_2 = \frac{2(0.5\ \mathrm{mA})}{(134\ \mu\mathrm{A/V^2})(0.8\ \mathrm{V})^2} = \frac{1\ \mathrm{mA}}{(134\ \mu\mathrm{A/V^2})(0.64\ \mathrm{V^2})} = \frac{1000\ \mu\mathrm{A}}{85.76\ \mu\mathrm{A}} \approx 11.7,$$
 
 例如 $W/L = 5.83\ \mu\mathrm{m}/0.5\ \mu\mathrm{m}$。只有宽长比是确定的；沟道长度（此处取 0.5 μm）可以自由选择。
 
@@ -47,25 +47,19 @@ $$V_{in} = V_{out} + 1\ \mathrm{V} \ge 1.8\ \mathrm{V}.$$
 
 $$
 \begin{aligned}
-I_{D1} &= \tfrac12(134\ \mu\mathrm{A/V^2})(82.9)(0.3\ \mathrm{V})^2 = \tfrac12(134)(82.9)(0.09)\ \mu\mathrm{A} = 0.500\ \mathrm{mA},\\
+I_{D1} &= \tfrac12(134\ \mu\mathrm{A/V^2})(82.92)(0.3\ \mathrm{V})^2 = \tfrac12(134)(82.92)(0.09)\ \mu\mathrm{A} = 0.500\ \mathrm{mA},\\
 I_{D2} &= \tfrac12(134\ \mu\mathrm{A/V^2})(11.66)(0.8\ \mathrm{V})^2 = \tfrac12(134)(11.66)(0.64)\ \mu\mathrm{A} = 0.500\ \mathrm{mA}\ \checkmark
 \end{aligned}
 $$
 
 由于 $M_2$ 是理想电流源，跟随器的小信号增益恰好为 1，其输出电阻（output resistance）为 $1/g_{m1}$，其中
 
-$$g_{m1} = \frac{2I_D}{V_{ov1}} = \frac{2(0.5\ \mathrm{mA})}{0.3\ \mathrm{V}} = 3.33\ \mathrm{mS},\qquad \frac{1}{g_{m1}} = 300\ \Omega ,$$
+$$g_{m1} = \frac{2I_D}{V_{ov1}} = \frac{2(0.5\ \mathrm{mA})}{0.3\ \mathrm{V}} = 3.33\ \mathrm{mS},\qquad \frac{1}{g_{m1}} = 300\ \Omega,$$
 
 因此，较宽的 $M_1$ 还使电平移位器具有较低的输出电阻。
 
 ### 结果
 
-$$\left(\frac{W}{L}\right)_1 = \frac{2I_D}{\mu_nC_{ox}(V_{GS1} - V_{TH})^2} \approx 82.9\ \ (\text{e.g. } 41.5/0.5),\qquad \left(\frac{W}{L}\right)_2 = \frac{2I_D}{\mu_nC_{ox}(V_{GS2} - V_{TH})^2} \approx 11.7\ \ (\text{e.g. } 5.8/0.5),$$
+$$\left(\frac{W}{L}\right)_1 = \frac{2I_D}{\mu_nC_{ox}(V_{GS1} - V_{TH})^2} \approx 82.9\ \ (\text{例如 } 41.5/0.5),\qquad \left(\frac{W}{L}\right)_2 = \frac{2I_D}{\mu_nC_{ox}(V_{GS2} - V_{TH})^2} \approx 11.7\ \ (\text{例如 } 5.8/0.5),$$
 
 其中 $V_{GS1} = 1$ V，$V_{GS2} = V_b = 1.5$ V。当 $V_{in} \ge 1.8$ V 时，$M_2$ 保持饱和。
-
-**常见错误。** 把条件理解为 $V_{GS2} = 0.5$ V，这低于阈值电压（threshold voltage）；或者理解为 $V_{GS1} - V_{GS2} = 0.5$ V。由 $V_{GS1} = 1$ V 和 $V_{GS2} - V_{GS1} = 0.5$ V 得 $V_{GS2} = 1.5$ V。
-
-**常见错误。** 在平方律中用 $V_{GS}$ 代替过驱动电压，例如 $(W/L)_1 = 2I_D/(\mu_nC_{ox}\cdot1^2) = 7.5$。$M_1$ 的过驱动电压为 0.3 V，而不是 1 V。
-
-**常见错误。** 在平方律中丢掉因子 $\tfrac12$，这会使两个宽长比都减半（41.5 和 5.8）；或者重复使用它，这会使宽长比加倍。

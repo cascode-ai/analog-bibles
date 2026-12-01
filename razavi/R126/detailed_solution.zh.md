@@ -61,7 +61,7 @@ $$V_{DS2} = V_{out} - V_X = 2.5 - 0.323 = 2.18\ \mathrm{V} > V_{ov2} = 0.611\ \m
 
 ### 结果
 
-$$V_b = V_{ov1} + 50\ \mathrm{mV} + V_{TH2} + V_{ov2} = 0.323 + 0.771 + 0.611\ \mathrm{V} \approx 1.70\ \mathrm{V}$$
+$$V_b = V_{ov1} + 50\ \mathrm{mV} + V_{TH2} + V_{ov2} = 0.323 + 0.771 + 0.611\ \mathrm{V} = 1.705\ \mathrm{V} \approx 1.70\ \mathrm{V}$$
 
 （若忽略 $M_2$ 的体效应，约为 1.63 V）。中间结果为 $V_{ov1} = 0.273$ V，$V_X = 0.323$ V，$V_{ov2} = 0.611$ V，$V_{TH2} = 0.771$ V。
 

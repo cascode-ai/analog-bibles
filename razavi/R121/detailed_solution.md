@@ -84,9 +84,3 @@ and for $g_mr_O \gg 1$:
 $$A_v \approx -\frac{g_{m1}(r_{O2} + r_{O3})}{g_{m2}r_{O2} + g_{m3}r_{O3}},$$
 
 a low gain of order $g_{m1}/g_m$.
-
-**Common mistake.** Treating $M_3$ as an ideal current source (gate at ac ground). Its gate is tied to $X$, which adds the $g_{m3}r_{O3}$ term to the denominator of $R_{up}$ and lowers the resistance at $X$.
-
-**Common mistake.** Reading the output at the drain of $M_2$ (node $D$) and claiming a high gain of order $g_mr_O$. The output is node $X$, a low-impedance node.
-
-**Common mistake.** Using $R_{up} \approx 1/g_{m2}$, as if the drain of $M_2$ were at ac ground. It sees $r_{O3}$ and the action of $M_3$, giving $(r_{O2} + r_{O3})/(1 + g_{m2}r_{O2} + g_{m3}r_{O3})$.

@@ -11,7 +11,7 @@
 
 阈值电压（threshold voltage）不出现在这里，因为饱和只要求 $V_{DS} \ge V_{ov}$。两个 NMOS 的过驱动电压相同，记为 $V_{ov,n}$，两个 PMOS 的过驱动电压也相同，记为 $|V_{ov,p}|$（$W/L$ 相同、电流相同、$\gamma = 0$）：
 
-$$\text{swing} = V_{DD} - 2V_{ov,n} - 2|V_{ov,p}| = 1.9\ \mathrm{V},$$
+$$\text{摆幅} = V_{DD} - 2V_{ov,n} - 2|V_{ov,p}| = 1.9\ \mathrm{V},$$
 
 $$2(V_{ov,n} + |V_{ov,p}|) = 3 - 1.9 = 1.1\ \mathrm{V}\quad\Longrightarrow\quad V_{ov,n} + |V_{ov,p}| = 0.55\ \mathrm{V}.$$
 
@@ -57,7 +57,7 @@ $$
 \begin{aligned}
 V_{out,min} &= 2(0.1918) = 0.384\ \mathrm{V},\\
 V_{out,max} &= V_Y - |V_{ov3}| = 2.642 - 0.358 = 2.284\ \mathrm{V},\\
-\text{swing} &= 2.284 - 0.384 = 1.900\ \mathrm{V}\ \checkmark
+\text{摆幅} &= 2.284 - 0.384 = 1.900\ \mathrm{V}\ \checkmark
 \end{aligned}
 $$
 
@@ -79,7 +79,7 @@ $$R_{out} = R_{down}\parallel R_{up} \approx \frac{(2.09)(0.279)}{2.09 + 0.279}\
 
 $$|A_v| \approx g_{m1}R_{out} = (5.21\ \mathrm{mS})(246\ \mathrm{k\Omega}) \approx 1.28\times10^3 .$$
 
-保留各小项（$R_{down} = 2.13$ MΩ，$R_{up} = 299$ kΩ，$R_{out} = 262$ kΩ，$G_m = 0.99g_{m1}$）则得到约 $1.35\times10^3$。无论哪种算法，
+保留各小项（$R_{down} = 2.13$ MΩ，$R_{up} = 299$ kΩ，$R_{out} = 262$ kΩ）以及精确的短路跨导 $G_m = g_{m1}\frac{(g_{m2}r_{O2} + 1)r_{O1}}{r_{O1} + r_{O2} + g_{m2}r_{O1}r_{O2}} = 0.991\,g_{m1}$，则得到 $|A_v| = G_m R_{out} \approx 1.35\times10^3$。无论哪种算法，
 
 $$A_v \approx -1.3\times10^3 .$$
 
@@ -90,9 +90,3 @@ PMOS 一侧（279 kΩ）限制了 $R_{out}$：它的 $r_O$ 只有 NMOS 的一半
 - $V_{ov,n} = 0.192$ V，$|V_{ov,p}| = 0.358$ V，因此四个器件的 $W/L \approx 203$（例如 $L = 0.5$ μm 时 $W \approx 101$ μm）。
 - $V_{b1} \approx 1.08$ V（$M_2$ 的栅极），$V_{b2} \approx 1.48$ V（$M_3$ 的栅极），$V_{b3} \approx 1.84$ V（$M_4$ 的栅极）。输出范围为 0.38–2.28 V。
 - 电压增益：$|A_v| \approx g_{m1}[(g_{m2}r_{O2}r_{O1})\parallel(g_{m3}r_{O3}r_{O4})] \approx 1.3\times10^3$（反相）。
-
-**常见错误。** 假设 NMOS 和 PMOS 的过驱动电压相等（各为 0.275 V）。在 $W/L$ 和电流都相同时，PMOS 的过驱动电压必须是 NMOS 的 $\sqrt{\mu_n/\mu_p} = 1.87$ 倍。
-
-**常见错误。** 把阈值电压计入摆幅预算，例如 $V_{out,min} = V_{GS1} + V_{GS2}$。饱和只要求 $V_{DS} \ge V_{GS} - V_{TH}$；阈值电压只出现在栅极偏置电压中。
-
-**常见错误。** 在 $V_{b1}$ 或 $V_{b2}$ 中漏掉下方（或上方）器件的过驱动电压。$V_{b1} = V_{ov1} + V_{GS2}$，$V_{b2} = V_{DD} - |V_{ov4}| - |V_{GS3}|$；若只用 $V_{GS2}$ 或 $V_{DD} - |V_{GS3}|$，就会使 $M_1$ 或 $M_4$ 处于线性区。

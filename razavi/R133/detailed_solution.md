@@ -74,7 +74,7 @@ From the square-law equations ($\lambda = 0$):
 
 | $V_{in}$ (V) | 0.7 | 0.9 | 1.0 | 1.132 | 1.2 | 1.25 | 1.252 | 1.30 | 1.5 |
 |---|---|---|---|---|---|---|---|---|---|
-| $V_{out}$ (V) | 3.00 | 2.85 | 2.65 | 2.17 | 1.74 | 1.01 | 0.80 → 0.55 | 0.37 | 0.22 |
+| $V_{out}$ (V) | 3.00 | 2.85 | 2.65 | 2.17 | 1.74 | 1.00 | 0.80 → 0.55 | 0.37 | 0.22 |
 | $M_1$ | edge of cut-off | sat | sat | sat | sat | sat | sat → edge | triode | triode |
 | $M_2$ | triode | triode | triode | triode | triode | triode | edge → sat | sat | sat |
 
@@ -91,9 +91,3 @@ $M_2$ is already saturated there, since it saturated when $V_{out}$ fell to 0.8 
 $$A_v = -g_{m1}(r_{O1}\parallel r_{O2}) = -(2.96\ \mathrm{mS})(4.08\ \mathrm{k\Omega}) \approx -12,$$
 
 much larger than the design value of 5, and unbounded if $\lambda = 0$.
-
-**Common mistake.** Forcing $M_2$ to stay in triode and solving the triode equation with $V_{SD2} > 2.2$ V. Below $V_{out} = 0.8$ V, $M_2$ is saturated and its current is pinned at 0.818 mA.
-
-**Common mistake.** Computing the gain with $M_2$ as a triode resistor (or keeping the design gain of 5). Here $M_2$ is saturated, with $r_{O2} = 6.1$ kΩ instead of the 2.16-kΩ triode value, and the gain rises to about −12.
-
-**Common mistake.** Concluding that $M_1$ enters triode before $M_2$ saturates. At $V_{out} = 0.8$ V, $M_1$'s overdrive is only 0.55 V; $M_2$ saturates first, and $M_1$ reaches its edge at essentially the same input.

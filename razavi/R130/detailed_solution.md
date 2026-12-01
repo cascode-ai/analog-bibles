@@ -79,7 +79,7 @@ $$A_v = -\frac{146.4\ \mathrm{k\Omega}}{40.14\ \mathrm{k\Omega}} \approx -3.65 .
 | both (this problem) | Step 3 | $-3.65$ |
 
 - **Body effect.** A rising $v_S$ also raises the threshold, so the degeneration factor becomes $1 + (g_m + g_{mb})R_S$ instead of $1 + g_mR_S$.
-- **Channel-length modulation.** $r_O$ connects drain and source, so the output swing feeds back to the source; with $R_D/r_O = 0.1$ it costs about 6 %.
+- **Channel-length modulation.** $r_O$ connects drain and source rather than drain and ground, so the output swing feeds back to the source; with $R_D/r_O = 0.1$ it costs about 6 % (placing $r_O$ in parallel with $R_D$ instead gives $-3.51$).
 - Together they reduce the gain by about 14 % from $-4.23$. The ideal "$-R_D/R_S$" limit ($-10$) is far off, because $g_mR_S = 0.73$ is not much larger than 1.
 
 ### Result
@@ -87,9 +87,3 @@ $$A_v = -\frac{146.4\ \mathrm{k\Omega}}{40.14\ \mathrm{k\Omega}} \approx -3.65 .
 $$A_v = -\frac{g_mr_OR_D}{R_D + r_O + R_S + (g_m + g_{mb})R_Sr_O} \approx -3.65,$$
 
 with $g_m = 3.66$ mS, $r_O = 20$ kΩ, $V_{SB} = 0.1$ V, $\eta = 0.225$ and $g_{mb} = 0.824$ mS.
-
-**Common mistake.** Ignoring the degeneration, $A_v = -g_mR_D = -7.3$, or using the large-degeneration limit $-R_D/R_S = -10$, which needs $g_mR_S \gg 1$ while here $g_mR_S = 0.73$.
-
-**Common mistake.** Computing $g_{mb}$ with $V_{SB} = 0$ ($\eta = 0.237$). The source sits $I_DR_S = 0.1$ V above the grounded bulk, so $\eta = 0.45/(2\sqrt{1.0}) = 0.225$ (the gain changes only slightly here).
-
-**Common mistake.** Putting $r_O$ in parallel with $R_D$: $-g_m(R_D\parallel r_O)/[1 + (g_m + g_{mb})R_S] = -3.51$. In a degenerated stage $r_O$ connects drain and source, not drain and ground; the exact expression gives $-3.65$.

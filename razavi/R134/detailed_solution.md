@@ -69,9 +69,3 @@ with $M_1$ saturated ($V_{DS1} = 0.8$ V $> V_{ov1} = 0.55$ V). The small-signal 
 $$A_v = -g_{m1}(r_{O1}\parallel r_{O2}) = -(2.96\ \mathrm{mS})(4.08\ \mathrm{k\Omega}) \approx -12,$$
 
 far above the design value of 5 (and unbounded for $\lambda = 0$).
-
-**Common mistake.** Writing the PMOS edge condition as $V_{out} = V_b - |V_{THP}|$ or $V_{SD2} = V_{SG2}$. The edge is $V_{SD} = V_{SG} - |V_{THP}|$, which places the drain one $|V_{THP}|$ *above* the gate: $V_{out} = 0 + 0.8$ V.
-
-**Common mistake.** Claiming that $M_1$ is in triode here. At 0.818 mA its overdrive is 0.552 V, below its $V_{DS} = 0.8$ V.
-
-**Common mistake.** Keeping the gain at about 5, or computing it with a triode resistance for $M_2$. At the edge its triode conductance is zero, so its small-signal resistance is $r_{O2} = 6.1$ kΩ and the gain is about −12.

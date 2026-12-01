@@ -45,7 +45,7 @@ For $V_b$ slightly above 0.7 V the current is small, $V_{out} \approx V_{DD}$ an
 
 ### Step 5 — $M_1$ saturates: the gain reaches its maximum
 
-$M_1$ saturates at $V_X = A = V_{in} - 0.7$ V, where the current is $I_1$ and $V_{GS2} = 0.7 + \sqrt{2I_1/\beta_2}$:
+$M_1$ saturates at $V_X = A = V_{in} - 0.7$ V, where the current is $I_1$. Assuming $M_2$ is still saturated at this point ($V_{DD} - I_1R_D \ge V_{in} - 0.7 + \sqrt{2I_1/\beta_2}$), we have $V_{GS2} = 0.7 + \sqrt{2I_1/\beta_2}$ and
 
 $$V_b = V_X + V_{GS2} = (V_{in} - 0.7) + 0.7 + \sqrt{\frac{2I_1}{\beta_2}} = V_{in} + \sqrt{\frac{2I_1}{\beta_2}} .$$
 
@@ -82,20 +82,16 @@ Solving the square-law equations at each $V_b$:
 | $V_b$ (V) | ≤ 0.7 | 0.8 | 0.9 | 1.0 | 1.2 | 1.4 | 1.5 | 1.6 | 1.65 | 1.7 | 2.0 | 2.5 | 2.8 | 3.0 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | $V_X$ (V) | 0 | 0.008 | 0.03 | 0.06 | 0.15 | 0.26 | 0.33 | 0.41 | 0.45 | 0.50 | 0.80 | 1.30 | 1.59 | 1.72 |
-| $\lvert A_v\rvert$ | 0 | 0.01 | 0.06 | 0.17 | 0.59 | 1.35 | 1.94 | 2.76 | 3.30 | **4.0** | 4.0 | 4.0 | 4.0 | 4.0 |
+| $\lvert A_v\rvert$ | 0 | 0.01 | 0.06 | 0.17 | 0.59 | 1.35 | 1.94 | 2.75 | 3.30 | **4.0** | 4.0 | 4.0 | 4.0 | 4.0 |
 | $M_1$ / $M_2$ | – / off | tri / sat | tri / sat | tri / sat | tri / sat | tri / sat | tri / sat | tri / sat | tri / sat | edge / sat | sat / sat | sat / sat | sat / tri | sat / tri |
 
 ### Result
 
-Sketch of $|A_v| = |V_{out}/V_{in}|$ versus $V_b$:
+![Small-signal voltage gain Av = Vout/Vin versus Vb for the cascode stage](/q/R139/solution-01.svg)
+
+Sketch of $A_v = V_{out}/V_{in}$ versus $V_b$:
 
 - **$0 \le V_b \le V_{TH} = 0.7$ V:** $M_2$ off, no current, $A_v = 0$.
-- **$0.7\ \mathrm{V} < V_b < V_{in} + \sqrt{2I_1/\beta_2}$:** $M_1$ in triode. The gain rises smoothly from 0 as $X$ rises, following $|A_v| = g_{m1}R_D\,g_{m2}/(g_{m2} + g_{ds1})$ with $g_{m1} = \beta_1V_X$ and $g_{ds1} = \beta_1(V_{in} - 0.7 - V_X)$.
-- **$V_b = V_{in} + \sqrt{2I_1/\beta_2}$** (i.e. $V_{in} - V_{TH} + V_{GS2}$): $M_1$ saturates and the gain reaches $|A_v| = g_{m1}R_D = \sqrt{2\beta_1I_1}\,R_D$.
+- **$0.7\ \mathrm{V} < V_b < V_{in} + \sqrt{2I_1/\beta_2}$:** $M_1$ in triode. The gain magnitude rises smoothly from 0 as $X$ rises, following $A_v = -g_{m1}R_D\,g_{m2}/(g_{m2} + g_{ds1})$ with $g_{m1} = \beta_1V_X$ and $g_{ds1} = \beta_1(V_{in} - 0.7 - V_X)$.
+- **$V_b = V_{in} + \sqrt{2I_1/\beta_2}$** (i.e., $V_{in} - V_{TH} + V_{GS2}$): $M_1$ saturates and the gain reaches $|A_v| = g_{m1}R_D = \sqrt{2\beta_1I_1}\,R_D$.
 - **Above that, up to $V_b = V_{DD}$:** a flat plateau $A_v = -g_{m1}R_D$ (inverting), unchanged even after $M_2$ enters triode (for $V_b > V_{DD} - I_1R_D + 0.7$ V), because with $\lambda = 0$ all of $M_1$'s signal current must flow into $R_D$.
-
-**Common mistake.** Drawing the gain as maximal at small $V_b$ and decreasing. At small $V_b$, $X$ is near ground and $M_1$ is in deep triode with almost no transconductance, so the gain is near zero.
-
-**Common mistake.** Claiming that the gain drops when $M_2$ enters triode. With $\lambda = 0$, $M_1$'s signal current has no path other than through $M_2$ to $R_D$, so the plateau stays at $g_{m1}R_D$.
-
-**Common mistake.** A plateau of the intrinsic cascode type ($g_{m1}g_{m2}r_{O1}r_{O2}$), or a nonzero gain with $M_2$ off. The load is the resistor $R_D$, and below $V_b = 0.7$ V there is no current path.

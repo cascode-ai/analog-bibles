@@ -2,7 +2,7 @@
 
 ## Reference answer
 
-Proof: the gate draws no current, so the small-signal current $i_d$ flowing down through $R_D$ into the drain is exactly the current leaving the source and flowing down through $R_S$ — whatever the transistor model ($g_m$, $g_{mb}$, $r_O$ only change how large $i_d$ is). Then $v_{out1} = -i_dR_D$ (with $V_{DD}$ at ac ground) and $v_{out2} = i_dR_S$, so $v_{out1}/v_{out2} = -R_D/R_S$, independent of λ and γ.
+Proof: the gate draws no current, so the small-signal current $i_d$ flowing down through $R_D$ into the drain is exactly the current leaving the source and flowing down through $R_S$ — whatever the transistor model ($g_m$, $g_{mb}$, $r_O$ only change how large $i_d$ is). Then $v_{out1} = -i_dR_D$ (with $V_{DD}$ at ac ground) and $v_{out2} = i_dR_S$, so $v_{out1}/v_{out2} = -R_D/R_S$, independent of $\lambda$ and $\gamma$.
 (Check with explicit gains: $v_{out1}/v_{in} = -g_mr_OR_D/[R_D + r_O + R_S + (g_m+g_{mb})R_Sr_O]$ and $v_{out2}/v_{in} = g_mr_OR_S/[\ldots]$ with the same denominator.)
 
 ## Grading notes

@@ -2,7 +2,7 @@
 
 ## Reference answer
 
-$\Delta V_{GS} = \dfrac{\Delta V_{in}}{1 + g_mR_S}$, which shrinks as $g_mR_S$ grows; most of $\Delta V_{in}$ appears across $R_S$ instead of across the gate–source of the nonlinear device.
+With $M_1$ in saturation ($\lambda = \gamma = 0$), $\Delta V_{GS} = \dfrac{\Delta V_{in}}{1 + g_mR_S}$, which shrinks as $g_mR_S$ grows; most of $\Delta V_{in}$ appears across $R_S$ instead of across the gate–source of the nonlinear device.
 
 - $\Delta I_D = g_m\Delta V_{GS}$ and $\Delta V_{GS} = \Delta V_{in} - R_S\Delta I_D$ → $\Delta V_{GS}(1 + g_mR_S) = \Delta V_{in}$.
 - Linearity: the square-law nonlinearity of $I_D(V_{GS})$ is exercised only by the reduced swing $\Delta V_{in}/(1 + g_mR_S)$, while $\Delta I_D = g_m\Delta V_{in}/(1 + g_mR_S) \to \Delta V_{in}/R_S$ for $g_mR_S \gg 1$: the current, and hence $V_{out} = V_{DD} - I_DR_D$, is set by the linear resistor. Equivalently $G_m = g_m/(1 + g_mR_S)$ varies far less with signal level than $g_m$, and the gain approaches $-R_D/R_S$.

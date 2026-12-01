@@ -154,9 +154,3 @@ There is no unique number. With the convention above there are **about 13 topolo
 | 13 | Bulk-driven versions | $B_1$ or $B_2$ | as above | as above | as above |
 
 Key gains: $-g_{m1}(r_{O1}\parallel r_{O2})$ for the CS stage with a current-source load, $-g_{m1}/g_{m2}$ with a diode load, $-(g_{m1} + g_{m2})(r_{O1}\parallel r_{O2})$ for the inverter, $(g_m + g_{mb})(r_{O1}\parallel r_{O2})$ for a common gate with a current-source load, $g_{m1}/(g_{m1} + g_{m2})$ for the follower with a follower-type load, and $-g_mR_D$ for the folded cascodes.
-
-**Common mistake.** Treating the device below a source follower in case A′ (for example the PMOS in (6), gate at a bias) as a constant current sink. Its $V_{SG}$ follows the output, so it presents only about $1/g_{m2}$, and the follower gain is about $g_{m1}/(g_{m1} + g_{m2})$, roughly 1/2, not 1.
-
-**Common mistake.** Drawing a folded cascode with only the two transistors and supply connections. With one device turned around, both drain currents enter (or leave) $X$, so a separate bias current source (or resistor) at $X$ and a load at the output are indispensable.
-
-**Common mistake.** Using a PMOS "upside down" (source at the lowest potential) as a conducting load, or taking the output at a gate or bulk.

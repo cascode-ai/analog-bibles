@@ -61,7 +61,7 @@ so $M_2$ is saturated with about 1.57 V of margin ✓ ($V_{out}$ could fall to $
 
 ### Result
 
-$$V_b = V_{ov1} + 50\ \mathrm{mV} + V_{TH2} + V_{ov2} = 0.323 + 0.771 + 0.611\ \mathrm{V} \approx 1.70\ \mathrm{V}$$
+$$V_b = V_{ov1} + 50\ \mathrm{mV} + V_{TH2} + V_{ov2} = 0.323 + 0.771 + 0.611\ \mathrm{V} = 1.705\ \mathrm{V} \approx 1.70\ \mathrm{V}$$
 
 (about 1.63 V if the body effect of $M_2$ were neglected). The intermediate values are $V_{ov1} = 0.273$ V, $V_X = 0.323$ V, $V_{ov2} = 0.611$ V and $V_{TH2} = 0.771$ V.
 

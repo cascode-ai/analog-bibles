@@ -47,9 +47,3 @@ Because the gate draws no current, the same small-signal current $i_d$ flows thr
 $$\frac{V_{out1}}{V_{out2}} = -\frac{R_D}{R_S},$$
 
 independent of $\lambda$ and $\gamma$.
-
-**Common mistake.** Concluding that the ratio depends on $g_m$, $g_{mb}$ or $r_O$, e.g. by computing $v_{out2}$ with a follower formula whose denominator differs from the one used for $v_{out1}$. Both outputs come from the *same* current.
-
-**Common mistake.** Proving the result only for $\lambda = \gamma = 0$ (e.g. with $-g_mR_D/(1 + g_mR_S)$ and $g_mR_S/(1 + g_mR_S)$). The current-continuity argument covers $\lambda, \gamma > 0$ directly, because $r_O$ and $g_{mb}v_{bs}$ also connect drain and source.
-
-**Common mistake.** Answering $-1$ because both resistors carry the label $R_D$ in the drawing. The lower one is $R_S$; the result reduces to $-1$ only if the two are equal.

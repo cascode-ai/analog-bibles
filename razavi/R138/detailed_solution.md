@@ -65,12 +65,6 @@ $M_1$ stays saturated throughout: $V_{DS1} = 3 - V_{out} \ge 1.5$ V $\gg V_{ov1}
 
 ### Result
 
-- $(W/L)_1 = \dfrac{2I_D}{\mu_nC_{ox}(V_{GS1} - V_{TH1})^2} \approx 8.4\times10^3$ (e.g. $W \approx 4.2$ mm for $L = 0.5$ μm), because $V_{TH1} = 0.970$ V at $V_{SB} = 1.5$ V leaves only 30 mV of overdrive.
+- $(W/L)_1 = \dfrac{2I_D}{\mu_nC_{ox}(V_{GS1} - V_{TH1})^2} \approx 8.4\times10^3$ (e.g., $W \approx 4.2$ mm for $L = 0.5$ μm), because $V_{TH1} = 0.970$ V at $V_{SB} = 1.5$ V leaves only 30 mV of overdrive.
 - $(W/L)_2 \approx 11.7$ (unchanged; $V_b = 1.5$ V, no body effect).
 - Minimum input for $M_2$ to stay saturated: $V_{out} = 0.8$ V, $V_{TH1} = 0.860$ V, $V_{GS1} = 0.890$ V, so **$V_{in,min} \approx 1.69$ V**.
-
-**Common mistake.** Leaving $(W/L)_1$ at the value without body effect (≈ 83). The threshold rises to 0.97 V, so a 1-V $V_{GS}$ gives 30 mV of overdrive instead of 300 mV, and the device must be about 100 times larger.
-
-**Common mistake.** Applying the body effect to $M_2$. Its source is at its bulk potential, so $V_{TH2} = 0.7$ V.
-
-**Common mistake.** Computing the minimum input with $V_{TH1}$ frozen at its 1.5-V value, which gives 1.80 V; at $V_{out} = 0.8$ V, $V_{TH1}$ drops to 0.86 V, giving 1.69 V. The limit is set by $M_2$ leaving saturation, not by $M_1$, whose drain is at $V_{DD}$.

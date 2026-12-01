@@ -4,8 +4,9 @@ Notable changes to Analog Bibles, newest first, by commit date.
 
 ## 2026-12-02
 
-1. Made `1,824 problems · 3 textbooks` on the homepage a direct link into `/browse` (preserving the selected textbook filter and language), and updated mobile wafer touch handling (`touch-action: pan-y`) so vertical scrolling never gets stuck.
-2. Refreshed `share-card.png` to the new dark silicon wafer homepage visual, documented related sites in `README.md`, and added this daily changelog linked from every page's footer.
+1. Audited and refined the remaining 28 Razavi Chapter 3 problems (`R121`–`R148`) with Python/SymPy/SciPy verification: fixed transition-time, slope-sign, rounding, and loop-gain terminology errors (`R123`, `R124`, `R125`, `R127`, `R128`, `R129`, `R131`, `R133`, `R135`, `R136`, `R138`, `R139`, `R140`, `R141`), added 6 pairs of bilingual static SVG plots (`R123`, `R124`, `R125`, `R135`, `R136`, `R139`), localized untranslated Chinese math labels, and removed repetitive boilerplate per `SOLUTION_STYLE.md`.
+2. Made `1,824 problems · 3 textbooks` on the homepage a direct link into `/browse` (preserving the selected textbook filter and language), and updated mobile wafer touch handling (`touch-action: pan-y`) so vertical scrolling never gets stuck.
+3. Refreshed `share-card.png` to the new dark silicon wafer homepage visual, documented related sites in `README.md`, unified the `/browse` GitHub icon, improved footer contrast over the wafer edge, and added this daily changelog linked from every page's footer.
 
 ## 2026-12-01
 
