@@ -43,7 +43,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 const canvas=$('wafer');
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), mix=(a,b,t)=>a+(b-a)*t, smooth=(a,b,v)=>{let x=clamp((v-a)/(b-a));return x*x*(3-2*x)}, cosine=t=>(1-Math.cos(Math.PI*clamp(t)))/2;
-let selected=index.G025, filter='all', difficulty='all', progress=0, pointer={x:0,y:0}, mouse={x:0,y:0}, orbit={x:0,y:0,z:0}, vel={x:0,y:0}, drag=null, intro=reduced?1:.32, hover=null, scene, mobile=innerWidth<=800;
+let selected=index.G025, filter='all', difficulty='all', progress=0, pointer={x:0,y:0}, mouse={x:0,y:0}, orbit={x:0,y:0,z:0}, vel={x:0,y:0}, drag=null, intro=reduced?1:0, hover=null, scene, mobile=innerWidth<=800;
 
 // Floorplan-inspired orthogonal macro regions: authentic sequential ID placement
 const points=[];
@@ -62,10 +62,16 @@ for(const book of ['razavi','gray','allen']){
   block.forEach((p,i)=>p.d=recordsByBook[book][i]);
 }
 const pointByID=Object.fromEntries(points.map(p=>[p.d[1],p]));
+const GRID=.0377;
+
+// Where each textbook sits on the wafer, so a filter can bring its sector to the middle.
+const sector=Object.fromEntries(Object.entries(blocks).map(([book,b])=>[book,{x:b.reduce((n,p)=>n+p.x,0)/b.length*GRID,y:-b.reduce((n,p)=>n+p.y,0)/b.length*GRID}]));
+const bookTint={razavi:'#2d6088',gray:'#267264',allen:'#8e5840'};
+let focus={x:0,y:0,k:0}, shownCount=0;
+const focusGoal=()=>filter==='all'?{x:0,y:0,k:0}:{...sector[filter],k:1};
 
 const match=d=>(filter==='all'||d[0]===filter)&&(difficulty==='all'||d[2]===difficulty);
 const allowed=()=>DATA.filter(match);
-const GRID=.0377;
 const texture=document.createElement('canvas');
 texture.width=texture.height=2048;
 const tc=texture.getContext('2d');
@@ -275,7 +281,7 @@ float goldMask=smoothstep(.68,.88,t.r)*smoothstep(.58,.80,t.g)*smoothstep(.10,.2
 float goldGlint=goldMask*(.32*wide+.62*ribbon+.92*pow(max(dot(n,halfV),0.),46.));
 vec3 col=t.rgb*(.52+.58*lambert+.84*wide+.28*secondary)+spectrum*(.055*wide+.23*ribbon+.055*secondary+.085*highlight)+interference*.065*wide+vec3(1.,.88,.55)*goldGlint;
 float rim=smoothstep(.954,.986,r)*(1.-smoothstep(.999,1.012,r));col+=rim*spectrum*(.23+.23*wide+.24*fres);
-col*=.93+.07*exp(-r*r*2.);float reveal=smoothstep(r-.2,r+.1,exposure*1.4);col=mix(t.rgb*.18,col,reveal);gl_FragColor=vec4(col,t.a);}`;
+col*=.93+.07*exp(-r*r*2.);float front=1.12-exposure*2.4;float reveal=smoothstep(front-.015,front+.09,p.y);float beam=exp(-pow((p.y-front)*46.,2.))*(1.-smoothstep(.9,1.,exposure));col=mix(t.rgb*.13,col,reveal)+vec3(.62,.86,1.)*beam*.85+vec3(.9,.8,.6)*exp(-pow((p.y-front-.05)*14.,2.))*.12*(1.-smoothstep(.9,1.,exposure));gl_FragColor=vec4(col,t.a);}`;
 
 function initGL(){
   try{
@@ -328,16 +334,17 @@ function shot(p){
   let c=$('wafer'), w=c.clientWidth, h=c.clientHeight, A=w/h, F=2.1*Math.min(1,A/.97);
   let approach=smooth(.12,.57,p), turn=smooth(.18,.67,p), close=smooth(.35,.78,p);
   let macroD=innerWidth<1100?1.85:1.57;
-  let baseD=mobile?2.32:mix(macroD,2.48,viewBlend);
+  let baseD=(mobile?1.5:mix(macroD,2.48,viewBlend))*mix(1,mobile?.86:.8,focus.k);
   let dist=baseD*Math.exp(Math.log(.105/baseD)*close);
   let rx=(mix(mix(.30,.17,viewBlend),0,turn)+orbit.x+mouse.y*.22)*(1-turn);
   let ry=(mix(-.22,0,turn)+orbit.y+mouse.x*.26)*(1-turn);
   let rz=(mix(-.32,0,turn)+orbit.z)*(1-turn);
   let [ex,ey]=rot(rx,ry,rz);
   let q=pointByID[selected[1]], vx=q.x*GRID, vy=-q.y*GRID;
-  let centerX=mobile?0:mix(.44,.34,viewBlend)*A*baseD/F*(1-approach), centerY=mobile?0:mix(.055,0,viewBlend)*(1-approach);
-  let center=[centerX-(ex[0]*vx+ey[0]*vy)*approach,centerY-(ex[1]*vx+ey[1]*vy)*approach,-(ex[2]*vx+ey[2]*vy)*approach];
-  dist*=mix(1.07,1,intro);
+  let centerX=mobile?0:mix(.44,.34,viewBlend)*A*baseD/F*(1-approach), centerY=(mobile?-.5*mix(1,.35,focus.k)*baseD/F:mix(.055,0,viewBlend))*(1-approach);
+  let fx=focus.x*(1-approach), fy=focus.y*(1-approach);
+  let center=[centerX-(ex[0]*vx+ey[0]*vy)*approach-(ex[0]*fx+ey[0]*fy),centerY-(ex[1]*vx+ey[1]*vy)*approach-(ex[1]*fx+ey[1]*fy),-(ex[2]*vx+ey[2]*vy)*approach-(ex[2]*fx+ey[2]*fy)];
+  dist*=mix(1.05,1,smooth(0,1,intro));
   return {ex,ey,center,dist,w,h,A,F,close};
 }
 
@@ -398,7 +405,7 @@ function draw(t){
   }
 }
 
-const hub=$('overview'), box=$('canvasBox'), opening=$('opening');
+const hub=$('overview'), box=$('canvasBox'), opening=$('opening'), flood=$('flood');
 let run=null, lastFrame=0, raf=0, idleTimer=0, lastActive=performance.now(), keyboard=false, navigating=false;
 let problemMeta=null;
 
@@ -489,6 +496,8 @@ function refreshFilters(){
   $('filters').querySelectorAll('button').forEach(b=>b.onclick=()=>{filter=b.dataset.book;updateFilter()});
   const ml=$('metricsLink');
   if(ml)ml.href=filter==='all'?`${base}?lang=${lang}`:url(filter);
+  const note=$('metricsNote');
+  if(note)note.textContent=filter==='all'?tr('道习题 · 3 部教材','problems · 3 textbooks'):tr('道习题 · ','problems · ')+bookNames[filter];
 }
 
 function updateFilter(){
@@ -498,6 +507,7 @@ function updateFilter(){
     if(hasFilter&&viewTarget<.85){viewTarget=1;autoOverview=true}
     else if(!hasFilter&&autoOverview){viewTarget=0;autoOverview=false}
   }
+  vel.x=vel.y=0;
   let a=allowed();
   if(!a.length)selected=index.G025;
   else if(!match(selected))selected=a[0];
@@ -609,7 +619,7 @@ function showReticle(){
 
 function resetOptics(){
   run=null;navigating=false;progress=0;hover=null;drag=null;vel.x=vel.y=0;
-  hub.classList.remove('zooming');opening.hidden=true;opening.innerHTML='';pointer.x=pointer.y=0;lastFrame=0;markActive();
+  hub.classList.remove('zooming');flood.style.opacity=0;opening.hidden=true;opening.innerHTML='';pointer.x=pointer.y=0;lastFrame=0;markActive();
 }
 
 function completeDie(d){
@@ -626,7 +636,8 @@ function openDie(d){
   if(!match(d)){filter='all';difficulty='all';dirty=true;refreshFilters()}
   if(reduced){completeDie(d);return}
   hub.classList.add('zooming');
-  run={d,start:performance.now(),duration:680};
+  flood.style.background=bookTint[d[0]];
+  run={d,start:performance.now(),duration:760};
   markActive();
 }
 
@@ -641,7 +652,7 @@ function loop(t){
   lastFrame=t;
   if(navigating)return;
   let u=0;
-  if(run){u=clamp((t-run.start)/run.duration);progress=cosine(u)*.74}else progress=0;
+  if(run){u=clamp((t-run.start)/run.duration);progress=cosine(u)*.74;flood.style.opacity=smooth(.62,1,u)}else progress=0;
   let k=1-Math.exp(-dt*7);
   viewBlend=reduced?viewTarget:mix(viewBlend,viewTarget,1-Math.exp(-dt*9));
   if(Math.abs(viewBlend-viewTarget)<.001)viewBlend=viewTarget;
@@ -656,12 +667,21 @@ function loop(t){
   }
   mouse.x=mix(mouse.x,pointer.x,k);
   mouse.y=mix(mouse.y,pointer.y,k);
-  intro=reduced?1:Math.min(1,intro+dt*1.9);
+  intro=reduced?1:Math.min(1,intro+dt/1.5);
+  const fg=focusGoal(), fk=reduced?1:1-Math.exp(-dt*5.5);
+  focus.x=mix(focus.x,fg.x,fk);focus.y=mix(focus.y,fg.y,fk);focus.k=mix(focus.k,fg.k,fk);
+  const focusMoving=Math.abs(focus.k-fg.k)+Math.abs(focus.x-fg.x)+Math.abs(focus.y-fg.y)>.0015;
+  if(!focusMoving)focus=fg;
+  const countGoal=allowed().length*smooth(.05,.95,intro);
+  shownCount=reduced?countGoal:mix(shownCount,countGoal,1-Math.exp(-dt*(intro<1?30:9)));
+  const counting=Math.abs(shownCount-countGoal)>.5;
+  if(!counting)shownCount=countGoal;
+  $('total').textContent=format(Math.round(shownCount));
   draw(reduced?0:t);
   showReticle();
   if(run&&u>=1){const d=run.d;completeDie(d);return}
   const hasInertia=Math.abs(vel.x)>.0003||Math.abs(vel.y)>.0003;
-  const activeMotion=!!run||!!drag||hasInertia||dirty||intro<1||viewBlend!==viewTarget||Math.hypot(mouse.x-pointer.x,mouse.y-pointer.y)>.002;
+  const activeMotion=!!run||!!drag||hasInertia||dirty||intro<1||focusMoving||counting||viewBlend!==viewTarget||Math.hypot(mouse.x-pointer.x,mouse.y-pointer.y)>.002;
   if(reduced){if(activeMotion)wake();return}
   if(activeMotion||(t-lastActive)<3200)wake();
   else idleTimer=setTimeout(wake,55);
@@ -692,6 +712,7 @@ try{
       selected=index[state.id];
       filter=state.filter||'all';
       difficulty=state.difficulty||'all';
+      intro=1;focus=focusGoal();shownCount=allowed().length;
       if(typeof state.view==='number'){viewTarget=clamp(state.view,0,1);viewBlend=viewTarget}
       else if(!mobile&&(filter!=='all'||difficulty!=='all')){viewTarget=1;viewBlend=1;autoOverview=true}
     }
@@ -767,7 +788,7 @@ bindCanvas($('wafer'));
 fit();
 refreshFilters();
 renderSelection();
-$('total').textContent=format(DATA.length);
+$('total').textContent=format(Math.round(shownCount));
 draw(0);
 wake();
 loadProblemMeta();

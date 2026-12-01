@@ -267,7 +267,6 @@
     const { summary, error } = view;
     const status = !summary && !error ? "loading" : error ? "error" : null;
     const light = document.documentElement.classList.contains("light");
-    const themeLabel = light ? "Switch to dark theme" : "Switch to light theme";
     const rangeDays = view.from && view.to ? dayCount(view.from < view.to ? view.from : view.to, view.from < view.to ? view.to : view.from) : 90;
     const minDate = summary?.days[0]?.date ?? "";
     const maxDate = summary?.days[summary.days.length - 1]?.date ?? "";
@@ -283,9 +282,9 @@
             <img src="/brand/${light ? "mark.svg" : "mark-dark.svg"}" width="30" height="30" alt="" aria-hidden="true">
             <span>Analog Bibles</span>
           </a>
-          <button type="button" class="analytics-theme-switch" id="analytics-theme" aria-label="${themeLabel}" title="${themeLabel}">${light ? MOON : SUN}</button>
         </div>
         <div class="analytics-top-bar-right">
+          <a class="analytics-bug-report" href="/privacy">Privacy</a>
           <a class="analytics-bug-report" href="https://github.com/cascode-ai/analog-bibles/issues/new" target="_blank" rel="noopener">Report a bug</a>
           <a class="analytics-home" href="${esc(view.back.href)}">← ${esc(view.back.label)}</a>
         </div>
@@ -348,12 +347,7 @@
   document.addEventListener("click", (event) => {
     const target = event.target.closest("button");
     if (!target) return;
-    if (target.id === "analytics-theme") {
-      const next = document.documentElement.classList.contains("light") ? "dark" : "light";
-      document.documentElement.classList.toggle("light", next === "light");
-      try { localStorage.setItem("ab.analyticsTheme", next); localStorage.setItem("ab.theme", next); } catch {}
-      render();
-    } else if (target.id === "analytics-reset") {
+    if (target.id === "analytics-reset") {
       defaultRange();
       render();
     } else if (target.dataset.toggle) {

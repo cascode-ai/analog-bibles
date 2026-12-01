@@ -88,8 +88,11 @@
     <p class="desc">Bilingual problems and worked solutions for analog IC design.</p>
     <a class="metrics" id="metricsLink" href="/browse?lang=en" title="Browse all problems">
       <strong id="total">1,824</strong>
-      <span>problems · 3 textbooks</span>
+      <span id="metricsNote">problems · 3 textbooks</span>
     </a>
+    <aside class="side" id="filterBar" aria-label="Filter wafer by textbook">
+      <div class="filters" id="filters"></div>
+    </aside>
   </section>
 
   <section class="wafer-space" id="stage" aria-label="Interactive wafer problem map">
@@ -101,20 +104,17 @@
     <p id="keyboardSelection" class="sr-only" aria-live="polite"></p>
   </section>
 
-  <aside class="side" id="filterBar" aria-label="Filter wafer by textbook">
-    <div class="filters" id="filters"></div>
-  </aside>
   <footer class="site-foot" id="site-foot">
     <nav class="foot-links" aria-label="Related sites">
       <a href="https://github.com/cascode-ai/analog-bibles/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog ↗</a>
       <a href="https://razavi-bench.tokenzhang.com/" target="_blank" rel="noopener">Razavi-Bench ↗</a>
       <a href="https://analog-design-bench.tokenzhang.com/" target="_blank" rel="noopener">Analog Design Bench ↗</a>
       <a href="https://www.tokenzhang.com/" target="_blank" rel="noopener">Homepage ↗</a>
-      <a href="/privacy">Privacy</a>
     </nav>
     <a id="visit-stats" href="/analytics" title="Open visitor analytics" hidden></a>
   </footer>
   <div class="opening" id="opening" hidden></div>
+  <div class="flood" id="flood" aria-hidden="true"></div>
 </main>
 
 <script src="./wafer-home.js"></script>

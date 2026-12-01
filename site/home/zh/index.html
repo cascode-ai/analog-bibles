@@ -62,8 +62,11 @@
     <p class="desc">开源的模拟集成电路中英双语习题与题解库。</p>
     <a class="metrics" id="metricsLink" href="/browse?lang=zh" title="浏览全部习题">
       <strong id="total">1,824</strong>
-      <span>道习题 · 3 部教材</span>
+      <span id="metricsNote">道习题 · 3 部教材</span>
     </a>
+    <aside class="side" id="filterBar" aria-label="按教材筛选晶圆">
+      <div class="filters" id="filters"></div>
+    </aside>
   </section>
 
   <section class="wafer-space" id="stage" aria-label="交互式晶圆题库地图">
@@ -75,20 +78,17 @@
     <p id="keyboardSelection" class="sr-only" aria-live="polite"></p>
   </section>
 
-  <aside class="side" id="filterBar" aria-label="按教材筛选晶圆">
-    <div class="filters" id="filters"></div>
-  </aside>
   <footer class="site-foot" id="site-foot">
     <nav class="foot-links" aria-label="相关网站">
       <a href="https://github.com/cascode-ai/analog-bibles/blob/main/CHANGELOG.md" target="_blank" rel="noopener">更新日志 ↗</a>
       <a href="https://razavi-bench.tokenzhang.com/" target="_blank" rel="noopener">Razavi-Bench ↗</a>
       <a href="https://analog-design-bench.tokenzhang.com/" target="_blank" rel="noopener">Analog Design Bench ↗</a>
       <a href="https://www.tokenzhang.com/zh/" target="_blank" rel="noopener">个人主页 ↗</a>
-      <a href="/privacy">隐私说明</a>
     </nav>
     <a id="visit-stats" href="/analytics" title="查看访客统计" hidden></a>
   </footer>
   <div class="opening" id="opening" hidden></div>
+  <div class="flood" id="flood" aria-hidden="true"></div>
 </main>
 
 <script src="../wafer-home.js"></script>

@@ -39,53 +39,6 @@
   --control-border-hover: var(--accent);
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #11171c;
-    --surface: #1a2228;
-    --surface-raised: #202a31;
-    --surface-inset: #131c22;
-    --surface-answer: #18242b;
-    --surface-formula: #202d34;
-    --surface-muted: #26323a;
-    --text: #e1e8eb;
-    --muted: #a1afb7;
-    --border: #34434c;
-    --border-strong: #53636d;
-    --accent: #91b5c7;
-    --accent-soft: #243943;
-    --accent-ink: #142027;
-    --oxide: #d88969;
-    --oxide-soft: #422b27;
-    --pass: #4cc185;
-    --issue: #f0675f;
-    --issue-soft: #3a2324;
-    --shadow-sm: 0 1px 2px rgb(0 0 0 / .3);
-    --shadow-md: 0 6px 20px rgb(0 0 0 / .45);
-    --shadow-chrome: 0 1px 2px rgb(0 0 0 / .32);
-    --shadow-reader: 0 10px 30px rgb(0 0 0 / .28);
-    --overlay: rgb(0 0 0 / .82);
-    --dialog-backdrop: rgb(0 0 0 / .64);
-    --image-surface: #1d272e;
-    --code-surface: #26323a;
-    --diagram-filter: invert(.9) hue-rotate(180deg);
-    --control-border: var(--border-strong);
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #11171c; --surface: #1a2228; --surface-raised: #202a31; --surface-inset: #131c22;
-  --surface-answer: #18242b; --surface-formula: #202d34; --surface-muted: #26323a;
-  --text: #e1e8eb; --muted: #a1afb7; --border: #34434c; --border-strong: #53636d;
-  --accent: #91b5c7; --accent-soft: #243943; --accent-ink: #142027;
-  --oxide: #d88969; --oxide-soft: #422b27; --pass: #66c39e; --issue: #d88969; --issue-soft: #422b27;
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / .3); --shadow-md: 0 6px 20px rgb(0 0 0 / .45);
-  --shadow-chrome: 0 1px 2px rgb(0 0 0 / .32); --shadow-reader: 0 10px 30px rgb(0 0 0 / .28);
-  --overlay: rgb(0 0 0 / .82); --dialog-backdrop: rgb(0 0 0 / .64); --image-surface: #1d272e; --code-surface: #26323a;
-  --diagram-filter: invert(.9) hue-rotate(180deg);
-  --control-border: var(--border-strong);
-  color-scheme: dark;
-}
 * { box-sizing: border-box; }
 body {
   margin: 0;
@@ -1526,3 +1479,78 @@ body:not(.distraction-free) .toolbar :is(#prev, #next):enabled:hover {
 @media (max-width: 600px) {
   .export-menu > summary, .image-download { min-height: 36px; }
 }
+
+/* ---------------------------------------------------------------------------
+   Wafer skin. The reader shares the homepage's look: its serif for titles,
+   the cream of its type as paper, and one accent, the colour the open textbook
+   has on the wafer. Surfaces lose their frames; one divider separates question and
+   answer.
+   --------------------------------------------------------------------------- */
+:root {
+  --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Baskerville, Georgia, "Songti SC", "Noto Serif SC", serif;
+  --book: #2f6f9f;
+  --bg: #f6f5f0; --surface: #f6f5f0; --surface-raised: #fcfbf8; --surface-inset: #efeee8;
+  --surface-answer: #f6f5f0; --surface-formula: #eeede6; --surface-muted: #e9e8e0;
+  --text: #1c2329; --border: #dddbd1; --border-strong: #bdbbb0;
+  --image-surface: #fcfbf8; --code-surface: #e9e8e0;
+  --accent: var(--book);
+  --accent-soft: color-mix(in srgb, var(--book) 13%, var(--surface));
+  --oxide: var(--book);
+  --oxide-soft: color-mix(in srgb, var(--book) 13%, var(--surface));
+  --control-border: var(--border);
+  --shadow-chrome: none;
+  --shadow-reader: none;
+}
+:root[data-book="gray"] { --book: #1f7f6c; }
+:root[data-book="allen"] { --book: #a85a3a; }
+/* Review state keeps its own warning colour. */
+.review-status { --oxide: #b65d45; --oxide-soft: #f1e2dc; }
+
+@view-transition { navigation: auto; }
+.book-bar { position: fixed; inset: 0 0 auto 0; z-index: 50; height: 3px; background: var(--book); view-transition-name: die-flood; transition: background-color .3s ease; }
+::view-transition-group(die-flood) { animation-duration: .42s; animation-timing-function: cubic-bezier(.3, .7, .1, 1); }
+
+.top { background: var(--bg); border-bottom-color: var(--border); box-shadow: none; padding-top: 12px; }
+
+/* One quiet strip of controls instead of a row of boxes. */
+:root { --button-shadow: none; }
+.toolbar { border: 0; background: none; box-shadow: none; padding-inline: 0; --button-fill: transparent; --button-border: transparent; }
+#sidebar-toggle { --button-fill: transparent; }
+.toolbar .btn, .toolbar .toolbar-main .btn, .toolbar .steps button { color: var(--muted); }
+.toolbar .steps :is(#prev, #next) { border-color: transparent; background: transparent; }
+.toolbar #reading-view { color: var(--muted); }
+.toolbar #reading-view:hover { color: var(--text); }
+.toolbar .btn:hover, .toolbar .steps button:hover { border-color: transparent; background: var(--surface-muted); color: var(--text); }
+.toolbar .btn[aria-pressed="true"] { color: var(--book); }
+.toolbar .steps #goto { border-color: var(--border-strong); background: transparent; }
+.search, .custom-select-trigger, .native-chapter-select, #sidebar-toggle { box-shadow: none; background: transparent; }
+.search:focus-visible { border-color: var(--book); }
+.row.on { background: var(--accent-soft); color: var(--text); }
+.row.on .n { color: var(--book); }
+
+/* The reader sits on the page; the head rule and the pane divider are its only lines. */
+.single-reading .reader { border-color: transparent; background: transparent; box-shadow: none; }
+.single-reading .reader > .head { background: transparent; padding-top: 6px; padding-bottom: 18px; }
+.single-reading .reader .head .problem-title {
+  font: 400 clamp(26px, 2.3vw, 34px)/1.1 var(--font-display); letter-spacing: -.02em;
+}
+.head .id { color: var(--book); }
+.single-reading .reader .cols { background: transparent; border-top: 0; }
+.single-reading .reader .question-panel { background: transparent; border-right: 0; }
+.single-reading .reader .solution-panel { background: transparent; }
+.single-reading .reader .panel > h4:first-child { background: transparent; border-bottom: 0; color: var(--book); }
+.pane-resizer::before { width: 1px; inset-inline-start: 3px; opacity: .55; }
+.solution-tabs, .solution-tools { background: var(--bg); box-shadow: none; }
+.solution-tabs { border-bottom-color: var(--border); }
+.solution-tablist button { border-bottom-color: transparent; background: transparent; box-shadow: none; }
+.solution-tablist button:hover { background: transparent; color: var(--text); }
+.solution-tablist button[aria-selected="true"] { background: transparent; box-shadow: none; color: var(--text); border-bottom-color: var(--book); }
+.solution-tabs .btn, .solution-tools button, .reader-context .btn { box-shadow: none; }
+.reader-context { box-shadow: none; }
+.solution-content .md .katex-display,
+.question-panel .md .katex-display { border: 0; border-radius: 8px; }
+.pic, .image-download, .export-menu > summary { box-shadow: none; }
+.export-menu > summary, .image-download, .formula-copy-button { background: transparent; }
+.site-foot { border-top-color: var(--border); }
+@media print { .book-bar { display: none; } }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }

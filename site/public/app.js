@@ -478,31 +478,11 @@ const state = {
 
 // ---------- language ----------
 
-function systemTheme() {
-  return typeof matchMedia === "function" && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-}
-
+// The reader has one look: light paper. A choice saved by an older version is ignored.
 function applyTheme() {
   const root = document.documentElement;
-  const saved = ["light", "dark"].includes(store.get("ab.theme")) ? store.get("ab.theme") : systemTheme();
-  if (root.dataset) {
-    root.dataset.theme = saved;
-  }
-  const toggle = $("theme-toggle");
-  toggle.dataset.theme = saved;
-  toggle.setAttribute("aria-label", t("themeToggle"));
-  toggle.title = t("themeToggle");
-  const mark = document.querySelector(".brand-mark[data-light-src]");
-  if (mark) {
-    const dark = saved === "dark";
-    mark.src = mark.dataset[dark ? "darkSrc" : "lightSrc"];
-  }
+  if (root.dataset) root.dataset.theme = "light";
 }
-
-$("theme-toggle").addEventListener("click", () => {
-  store.set("ab.theme", document.documentElement.dataset.theme === "dark" ? "light" : "dark");
-  applyTheme();
-});
 
 function applyLanguage() {
   document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
@@ -1116,6 +1096,7 @@ async function renderItem(keepFlags = false) {
   const q = state.cards[state.index];
   const item = $("item");
   item.className = "item reader";
+  if (q && document.documentElement.dataset) document.documentElement.dataset.book = q.book;
   if (!q) {
     shownId = null;
     delete item.dataset.qid;

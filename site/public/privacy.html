@@ -8,10 +8,7 @@
 <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <script>
-  try {
-    const theme = localStorage.getItem("ab.theme");
-    if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
-  } catch {}
+  document.documentElement.dataset.theme = "light";
 </script>
 <style>
   :root { --bg: #fff; --text: #1d2330; --muted: #5b6577; --border: #d9dee7; --accent: #2457c5; }
@@ -40,7 +37,7 @@
 </head>
 <body>
 <main>
-  <div class="page-tools"><a class="privacy-brand" href="/" aria-label="Analog Bibles"><img id="privacy-brand-mark" src="/brand/mark.svg" data-light-src="/brand/mark.svg" data-dark-src="/brand/mark-dark.svg" width="28" height="28" alt="" aria-hidden="true"><span>Analog Bibles</span></a><button type="button" class="theme-toggle" id="theme-toggle" aria-label="切换深浅色主题" title="切换深浅色主题">◐</button></div>
+  <div class="page-tools"><a class="privacy-brand" href="/" aria-label="Analog Bibles"><img id="privacy-brand-mark" src="/brand/mark.svg" data-light-src="/brand/mark.svg" data-dark-src="/brand/mark-dark.svg" width="28" height="28" alt="" aria-hidden="true"><span>Analog Bibles</span></a></div>
   <h1>隐私说明 · Privacy</h1>
   <p class="muted">本站只做第一方的访问统计，规则与 Analog Canvas 相同。</p>
 
@@ -65,23 +62,6 @@
 <script>
   const state = document.getElementById("state");
   const toggle = document.getElementById("toggle");
-  const theme = document.getElementById("theme-toggle");
-  const getTheme = () => { try { return localStorage.getItem("ab.theme"); } catch { return null; } };
-  const setTheme = (value) => { try { localStorage.setItem("ab.theme", value); } catch {} };
-  const applyTheme = () => {
-    const saved = getTheme();
-    const mode = ["light", "dark"].includes(saved) ? saved : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    document.documentElement.dataset.theme = mode;
-    theme.dataset.theme = mode;
-    const mark = document.getElementById("privacy-brand-mark");
-    if (mark) {
-      const dark = mode === "dark" || (mode === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
-      mark.src = mark.dataset[dark ? "darkSrc" : "lightSrc"];
-    }
-  };
-  applyTheme();
-  theme.addEventListener("click", () => { setTheme(theme.dataset.theme === "dark" ? "light" : "dark"); applyTheme(); });
-  matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => { if (!["light", "dark"].includes(getTheme())) applyTheme(); });
   const show = (optedOut) => {
     state.textContent = optedOut ? "本浏览器目前不被统计。 · This browser is not counted." : "本浏览器目前会被统计。 · This browser is counted.";
     toggle.textContent = optedOut ? "恢复统计 · Count me again" : "不要统计我 · Stop counting me";

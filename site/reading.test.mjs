@@ -70,31 +70,28 @@ test("reading layout and existing browser behavior", { timeout: 180000 }, async 
   }
   await b.viewport(1440, 960);
 
-  await t.test("theme choice persists and keeps question and answer typography aligned", async () => {
+  await t.test("the reader is light only and keeps question and answer typography aligned", async () => {
+    // A dark choice saved by an older version, and a dark system, must both be ignored.
     await b.open("/browse?scope=razavi&id=R002&view=focus&lang=en");
-    await b.evaluate('localStorage.removeItem("ab.theme")');
+    await b.evaluate('localStorage.setItem("ab.theme", "dark")');
+    await b.cdp("Emulation.setEmulatedMedia",{features:[{name:"prefers-color-scheme",value:"dark"}]});
     await b.open("/browse?scope=razavi&id=R002&view=focus&lang=en");
     await b.waitFor('document.querySelector(".question-panel .md") && document.querySelector(".solution-panel .md")');
-    const before = await b.evaluate(`(() => {
+    const look = await b.evaluate(`(() => {
       const q = getComputedStyle(document.querySelector('.question-panel .md'));
       const a = getComputedStyle(document.querySelector('.solution-panel .md'));
+      const [r, g, bl] = getComputedStyle(document.body).backgroundColor.match(/\\d+/g).map(Number);
       return { font: q.fontSize, line: q.lineHeight, answerFont: a.fontSize, answerLine: a.lineHeight,
-        active: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light' };
+        theme: document.documentElement.dataset.theme, scheme: getComputedStyle(document.documentElement).colorScheme,
+        toggle: !!document.getElementById('theme-toggle'), paper: Math.min(r, g, bl) };
     })()`);
-    assert.equal(before.font, before.answerFont);
-    assert.equal(before.line, before.answerLine);
-    await b.evaluate('document.getElementById("theme-toggle").click()');
-    const after = await b.evaluate(`({theme:document.documentElement.dataset.theme, scheme:getComputedStyle(document.documentElement).colorScheme,
-      stored:localStorage.getItem('ab.theme'), value:document.getElementById('theme-toggle').dataset.theme})`);
-    assert.equal(after.theme, "dark");
-    assert.equal(after.stored, "dark");
-    assert.equal(after.value, "dark");
-    assert.equal(after.scheme, "dark");
-    await b.open("/browse?scope=razavi&id=R002&view=focus&lang=en");
-    assert.equal(await b.evaluate("document.documentElement.dataset.theme"), "dark");
-    await b.evaluate('document.getElementById("theme-toggle").click()');
-    assert.equal(await b.evaluate("localStorage.getItem('ab.theme')"), "light");
-    assert.equal(await b.evaluate("document.documentElement.dataset.theme"), "light");
+    assert.equal(look.font, look.answerFont);
+    assert.equal(look.line, look.answerLine);
+    assert.equal(look.theme, "light");
+    assert.equal(look.scheme, "light");
+    assert.equal(look.toggle, false);
+    assert.ok(look.paper > 220, "the page background must stay light");
+    await b.cdp("Emulation.setEmulatedMedia",{features:[]});
     await b.evaluate('localStorage.removeItem("ab.theme")');
   });
 
@@ -900,7 +897,7 @@ test("reading layout and existing browser behavior", { timeout: 180000 }, async 
       await b.viewport(width,800);
       await b.open('/'+mode+'?scope=razavi&id=R005&lang='+language);
       if (mode === "review") await b.evaluate('document.getElementById("note").value="keep help draft"');
-      assert.ok(await b.evaluate('document.getElementById("theme-toggle").getClientRects().length > 0 && document.getElementById("lang-switch").getClientRects().length > 0'));
+      assert.ok(await b.evaluate('document.getElementById("keyboard-help").getClientRects().length > 0 && document.getElementById("lang-switch").getClientRects().length > 0'));
       await b.evaluate('document.getElementById("keyboard-help").focus()');
       await pressEnter();
       await b.waitFor('document.getElementById("shortcuts-dialog").open');

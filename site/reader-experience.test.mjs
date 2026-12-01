@@ -67,11 +67,10 @@ test('responsive reading context, navigation and bookmarks', { timeout: 120000 }
     await b.waitFor('document.querySelector("[data-reader-overflow]").scrollLeft>0');
     assert.equal(await b.evaluate('state.cards[state.index].id'), 'R001');
   });
-  await t.test('sticky answer navigation masks scrolling content in both themes', async () => {
-    for (const theme of ['light', 'dark']) for (const width of [390, 1440]) {
+  await t.test('sticky answer navigation masks scrolling content', async () => {
+    for (const theme of ['light']) for (const width of [390, 1440]) {
       await b.viewport(width, 900);
       await b.open('/browse?id=R001&lang=zh');
-      await b.evaluate(`localStorage.setItem('ab.theme', '${theme}');applyTheme()`);
       await click('[data-solution-tab=detailed]');
       await b.evaluate(`(() => {
         const panel = document.querySelector('.solution-panel');
@@ -95,7 +94,6 @@ test('responsive reading context, navigation and bookmarks', { timeout: 120000 }
       assert.ok(chrome.toolsTop >= chrome.tabsBottom - 1, `${width}/${theme}: sticky controls overlap`);
       assert.equal(chrome.overflow, false);
     }
-    await b.evaluate('localStorage.removeItem("ab.theme");applyTheme()');
   });
   await t.test('pane preference survives navigation and dark mobile surfaces remain bounded', async () => {
     await b.viewport(1440,960);
