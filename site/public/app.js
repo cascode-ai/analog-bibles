@@ -2796,16 +2796,23 @@ function prepareReaderExperience(card, q) {
     document.body.classList.add('overlay-open');
     dialog.querySelector('button').focus({ preventScroll: true });
   };
-  dialog.querySelector('button').onclick = () => dialog.close();
-  dialog.addEventListener('close', () => {
+  // Put the question back the moment the peek closes. The dialog's own "close"
+  // event arrives a task later, and until then the reader would have no question
+  // panel: close() restores at once, the event covers a close the browser makes.
+  const restoreQuestion = () => {
+    if (!marker.isConnected) return;
     $("zoom").hidden = true;
     document.body.append($("zoom"));
-    if (marker.isConnected) marker.replaceWith(question);
+    marker.replaceWith(question);
     updateOverlayState();
     window.scrollTo(0, peekTop);
     context.querySelector('button').focus({ preventScroll: true });
     refreshReaderExperience();
-  });
+  };
+  const closeDialog = dialog.close.bind(dialog);
+  dialog.close = (value) => { closeDialog(value); restoreQuestion(); };
+  dialog.querySelector('button').onclick = () => dialog.close();
+  dialog.addEventListener('close', restoreQuestion);
   const navigation = solutionNavigation.get(panel);
   if (navigation) {
     const menu = navigation.tools.querySelector('.step-menu-items');
