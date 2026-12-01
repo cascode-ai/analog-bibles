@@ -131,8 +131,52 @@ fs.writeFileSync(path.join(dist, "browse.html"), html);
 
 // Wafer Floorplan homepages (/ -> dist/index.html, /zh/ -> dist/zh/index.html),
 // with content-hashed CSS/JS under /assets/ and DATA synced from difficulty.json.
+const cleanSnippet = (md, maxLen) => {
+  const firstPara = String(md || "").trim().split(/\n\s*\n/)[0] || "";
+  let s = firstPara
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/\[Fig\.\s*(\d+)\]/gi, "Fig. $1")
+    .replace(/\[图\s*(\d+)\]/g, "图 $1")
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/\\mu\b/g, "µ").replace(/\\Omega\b/g, "Ω").replace(/\\omega\b/g, "ω")
+    .replace(/\\pi\b/g, "π").replace(/\\lambda\b/g, "λ").replace(/\\beta\b/g, "β")
+    .replace(/\\alpha\b/g, "α").replace(/\\gamma\b/g, "γ").replace(/\\Delta\b/g, "Δ")
+    .replace(/\\phi\b/g, "φ").replace(/\\theta\b/g, "θ").replace(/\\tau\b/g, "τ")
+    .replace(/\\pm\b/g, "±").replace(/\\times\b/g, "×").replace(/\\cdot\b/g, "·")
+    .replace(/\\(?:cdots|ldots|dots)\b/g, "…")
+    .replace(/\\approx\b/g, "≈").replace(/\\le\b/g, "≤").replace(/\\ge\b/g, "≥")
+    .replace(/\\neq\b/g, "≠").replace(/\\infty\b/g, "∞").replace(/\\circ\b/g, "°")
+    .replace(/\\(?:mathrm|text|mathbf|mathit|operatorname)\{([^}]*)\}/g, "$1")
+    .replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, "$1/$2")
+    .replace(/\\sqrt\{([^}]*)\}/g, "√($1)")
+    .replace(/\\(?:left|right|quad|qquad|,|;|!)\b/g, "")
+    .replace(/\\[a-zA-Z]+/g, "")
+    .replace(/\\ /g, " ")
+    .replace(/[$`]/g, "")
+    .replace(/\{,\}/g, ",")
+    .replace(/[{}]/g, "")
+    .replace(/_([A-Za-z0-9]+)/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (s.length > maxLen) s = s.slice(0, maxLen).replace(/[\s,.;:，。；：、]+$/, "") + "…";
+  return s;
+};
 const homeDir = path.join(root, "site/home");
 const waferData = [];
+const homeMetaEn = {};
+const homeMetaZh = {};
+for (const q of index) {
+  homeMetaEn[q.id] = [q.ex, q.ch, cleanSnippet(q.t, 150)];
+  homeMetaZh[q.id] = [q.ex, q.ch, cleanSnippet(chineseQuestionTexts[q.id] || q.t, 76)];
+}
+const homeMetaEnJson = JSON.stringify(homeMetaEn);
+const homeMetaZhJson = JSON.stringify(homeMetaZh);
+const homeMetaEnHashed = `/assets/home-meta.en.${hash(homeMetaEnJson)}.json`;
+const homeMetaZhHashed = `/assets/home-meta.zh.${hash(homeMetaZhJson)}.json`;
+fs.writeFileSync(path.join(dist, homeMetaEnHashed.slice(1)), homeMetaEnJson);
+fs.writeFileSync(path.join(dist, homeMetaZhHashed.slice(1)), homeMetaZhJson);
+
 for (const book of books) {
   const entries = [];
   for (const [level, ids] of Object.entries(difficulty[book])) {
@@ -159,9 +203,11 @@ const homeJsHashed = `/assets/wafer-home.${hash(homeJs)}.js`;
 fs.writeFileSync(path.join(dist, homeJsHashed.slice(1)), homeJs);
 
 for (const rel of ["index.html", "zh/index.html"]) {
+  const metaHref = rel.startsWith("zh/") ? homeMetaZhHashed : homeMetaEnHashed;
   const homeHtml = fs.readFileSync(path.join(homeDir, rel), "utf8")
     .replace(/(href=")(?:\.\.?\/)?wafer-home\.css(")/, `$1${homeCssHashed}$2`)
-    .replace(/(src=")(?:\.\.?\/)?wafer-home\.js(")/, `$1${homeJsHashed}$2`);
+    .replace(/(src=")(?:\.\.?\/)?wafer-home\.js(")/, `$1${homeJsHashed}$2`)
+    .replace(/<html /, `<html data-meta="${metaHref}" `);
   const out = path.join(dist, rel);
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, homeHtml);

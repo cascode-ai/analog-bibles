@@ -96,17 +96,13 @@
     <div class="canvas-box" id="canvasBox">
       <canvas id="wafer" tabindex="0" aria-label="Interactive wafer: Drag to rotate in 3D, click any die to open its solution, scroll wheel zooms."></canvas>
       <div class="reticle" id="reticle" hidden></div>
+      <div class="wafer-tip" id="waferTip" hidden></div>
     </div>
     <p id="keyboardSelection" class="sr-only" aria-live="polite"></p>
   </section>
 
-  <aside class="side" id="filterBar" aria-label="Filter wafer by textbook and difficulty">
+  <aside class="side" id="filterBar" aria-label="Filter wafer by textbook">
     <div class="filters" id="filters"></div>
-    <label class="difficulty">
-      <span class="lv-text">Difficulty</span>
-      <span id="lvGlyph" aria-hidden="true"></span>
-      <select id="difficulty" aria-label="Select problem difficulty"></select>
-    </label>
   </aside>
   <footer class="site-foot" id="site-foot">
     <nav class="foot-links" aria-label="Related sites">

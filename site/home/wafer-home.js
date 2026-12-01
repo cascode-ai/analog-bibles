@@ -398,23 +398,100 @@ function draw(t){
   }
 }
 
-const hub=$('overview'), opening=$('opening');
+const hub=$('overview'), box=$('canvasBox'), opening=$('opening');
 let run=null, lastFrame=0, raf=0, idleTimer=0, lastActive=performance.now(), keyboard=false, navigating=false;
+let problemMeta=null;
+
+const chapterTitles={
+  razavi:{
+    2:['MOS 器件物理基础','Basic MOS Device Physics'],
+    3:['单级放大器','Single-Stage Amplifiers'],
+    4:['差动放大器','Differential Amplifiers'],
+    5:['电流镜与偏置技术','Current Mirrors & Biasing'],
+    6:['放大器的频率特性','Frequency Response of Amplifiers'],
+    7:['噪声','Noise'],
+    8:['反馈','Feedback'],
+    9:['运算放大器','Operational Amplifiers'],
+    10:['稳定性与频率补偿','Stability & Frequency Compensation'],
+    11:['纳米工艺设计研究','Nanometer Design Studies'],
+    12:['带隙基准','Bandgap References'],
+    13:['开关电容电路','Switched-Capacitor Circuits'],
+    14:['非线性与失配','Nonlinearity & Mismatch'],
+    15:['振荡器','Oscillators'],
+    16:['锁相环','Phase-Locked Loops'],
+    17:['短沟道效应与器件模型','Short-Channel Effects & Device Models'],
+    18:['CMOS 工艺技术','CMOS Processing Technology'],
+    19:['版图与封装','Layout & Packaging']
+  },
+  gray:{
+    1:['集成电路有源器件模型','Models for IC Active Devices'],
+    2:['双极、MOS 与 BiCMOS 工艺','Bipolar, MOS & BiCMOS Technology'],
+    3:['单管与多管放大器','Single- & Multi-Transistor Amplifiers'],
+    4:['电流镜、有源负载与基准源','Current Mirrors, Active Loads & References'],
+    5:['输出级','Output Stages'],
+    6:['运算放大器','Operational Amplifiers'],
+    7:['集成电路频率响应','Frequency Response of ICs'],
+    8:['反馈','Feedback'],
+    9:['反馈放大器稳定性','Stability of Feedback Amplifiers'],
+    10:['非线性模拟电路','Nonlinear Analog Circuits'],
+    11:['集成电路噪声','Noise in Integrated Circuits'],
+    12:['全差分运算放大器','Fully Differential Op Amps']
+  },
+  allen:{
+    1:['绪论与基础','Introduction & Background'],
+    2:['CMOS 工艺技术','CMOS Technology'],
+    3:['CMOS 器件建模','CMOS Device Modeling'],
+    4:['模拟 CMOS 子电路','Analog CMOS Subcircuits'],
+    5:['CMOS 放大器','CMOS Amplifiers'],
+    6:['CMOS 运算放大器','CMOS Operational Amplifiers'],
+    7:['高性能 CMOS 运放','High-Performance CMOS Op Amps'],
+    8:['比较器','Comparators'],
+    9:['数模与模数转换器','DACs & ADCs']
+  }
+};
+
+function hideTip(){const tip=$('waferTip');if(tip)tip.hidden=true}
+function showTip(d,e){
+  const tip=$('waferTip');
+  if(!tip||!d||drag?.moved>=5){hideTip();return}
+  const m=problemMeta?.[d[1]];
+  const exRaw=m?String(m[0]).replace(/\s*\([^)]{10,}\)/g,'').trim():d[1];
+  const ch=m?m[1]:null;
+  const chPair=ch?chapterTitles[d[0]]?.[ch]:null;
+  const chLine=ch?(tr(`第 ${ch} 章`,`Ch. ${ch}`)+(chPair?' · '+tr(...chPair):'')):'';
+  const desc=m?.[2]||'';
+  tip.innerHTML=`<div class="tip-head">${bookIcons[d[0]]}<span>${esc(bookShort[d[0]])} · ${esc(exRaw)}</span></div>`
+    +(chLine?`<div class="tip-ch">${esc(chLine)}</div>`:'')
+    +(desc?`<p class="tip-desc">${esc(desc)}</p>`:'');
+  tip.hidden=false;
+  const r=box.getBoundingClientRect(), w=tip.offsetWidth, h=tip.offsetHeight, off=16;
+  const cx=e.clientX-r.left, cy=e.clientY-r.top;
+  let left=cx+off;
+  if(left+w>r.width-12)left=cx-w-off;
+  let top=cy-h-off;
+  if(top<12)top=cy+off+4;
+  tip.style.left=clamp(left,10,Math.max(10,r.width-w-10))+'px';
+  tip.style.top=clamp(top,10,Math.max(10,r.height-h-10))+'px';
+}
+
+function loadProblemMeta(){
+  const metaUrl=root.dataset.meta;
+  if(!metaUrl||typeof fetch!=='function'||location.protocol==='file:')return;
+  fetch(metaUrl).then(r=>r.ok?r.json():null).then(v=>{if(v)problemMeta=v}).catch(()=>{});
+}
 
 function markActive(){lastActive=performance.now();wake()}
 function format(n){return n.toLocaleString('en-US')}
 
 function refreshFilters(){
   const options=[['all',tr('全部','All')],['razavi','Razavi'],['gray','Gray'],['allen','Allen']];
-  $('filters').innerHTML=options.map(([b,label])=>`<button type="button" class="filter ${b===filter?'active':''}" data-book="${b}" aria-pressed="${b===filter}"><span class="label">${b==='all'?'':bookIcons[b]}${label}</span><span class="n">${format(DATA.filter(d=>(b==='all'||d[0]===b)&&(difficulty==='all'||d[2]===difficulty)).length)}</span></button>`).join('');
+  $('filters').innerHTML=options.map(([b,label])=>`<button type="button" class="filter ${b===filter?'active':''}" data-book="${b}" aria-pressed="${b===filter}"><span class="label">${b==='all'?'':bookIcons[b]}${label}</span><span class="n">${format(DATA.filter(d=>b==='all'||d[0]===b).length)}</span></button>`).join('');
   $('filters').querySelectorAll('button').forEach(b=>b.onclick=()=>{filter=b.dataset.book;updateFilter()});
-  $('difficulty').innerHTML=[['all',tr('全部难度','All levels')],...Object.entries(lvNames).map(([l,v])=>[l,tr(...v)])].map(([v,n])=>`<option value="${v}" ${v===difficulty?'selected':''}>${n}</option>`).join('');
-  $('lvGlyph').innerHTML=lvIcons[difficulty]||lvIcons.all;
 }
 
 function updateFilter(){
   if(run||navigating)return;
-  const hasFilter=filter!=='all'||difficulty!=='all';
+  const hasFilter=filter!=='all';
   if(!mobile){
     if(hasFilter&&viewTarget<.85){viewTarget=1;autoOverview=true}
     else if(!hasFilter&&autoOverview){viewTarget=0;autoOverview=false}
@@ -422,15 +499,14 @@ function updateFilter(){
   let a=allowed();
   if(!a.length)selected=index.G025;
   else if(!match(selected))selected=a[0];
-  hover=null;dirty=true;
+  hover=null;hideTip();dirty=true;
   refreshFilters();renderSelection();markActive();
 }
-$('difficulty').onchange=e=>{difficulty=e.target.value;updateFilter()};
 
 function renderSelection(){
   let h=$('keyboardSelection');
   if(!h)return;
-  h.textContent=keyboard&&match(selected)?selected[1]+' · '+bookNames[selected[0]]+' · '+level(selected[2]):'';
+  h.textContent=keyboard&&match(selected)?selected[1]+' · '+bookNames[selected[0]]:'';
 }
 
 function bindCanvas(c){
@@ -450,7 +526,7 @@ function bindCanvas(c){
       drag.lx=e.clientX;drag.ly=e.clientY;
       if(drag.moved>=5){
         c.classList.add('dragging');
-        hover=null;
+        hover=null;hideTip();
         orbit.y=clamp(orbit.y+dx*.0065,-1.08,1.08);
         orbit.x=clamp(orbit.x+dy*.0065,-1.08,1.08);
         orbit.z=clamp(orbit.z-dx*.0012,-.8,.8);
@@ -467,6 +543,7 @@ function bindCanvas(c){
     pointer.y=clamp((e.clientY-r.top)/r.height*2-1,-1,1);
     hover=pick(e);
     c.style.cursor=hover?'pointer':'grab';
+    if(hover)showTip(hover,e);else hideTip();
     wake();
   };
   const endDrag=(e,allowOpen)=>{
@@ -486,7 +563,7 @@ function bindCanvas(c){
   c.onpointercancel=e=>endDrag(e,false);
   c.onpointerleave=()=>{
     pointer.x=pointer.y=0;
-    if(!drag){hover=null;c.style.cursor='grab'}
+    if(!drag){hover=null;hideTip();c.style.cursor='grab'}
     wake();
   };
   c.ondblclick=()=>{
@@ -543,7 +620,7 @@ function completeDie(d){
 
 function openDie(d){
   if(!d||run||navigating)return;
-  selected=d;hover=null;drag=null;vel.x=vel.y=0;pointer.x=pointer.y=0;keyboard=false;renderSelection();
+  selected=d;hover=null;hideTip();drag=null;vel.x=vel.y=0;pointer.x=pointer.y=0;keyboard=false;renderSelection();
   if(!match(d)){filter='all';difficulty='all';dirty=true;refreshFilters()}
   if(reduced){completeDie(d);return}
   hub.classList.add('zooming');
@@ -691,6 +768,7 @@ renderSelection();
 $('total').textContent=format(DATA.length);
 draw(0);
 wake();
+loadProblemMeta();
 trackVisit();
 
 window.__waferDebug=()=>({

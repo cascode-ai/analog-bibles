@@ -70,17 +70,13 @@
     <div class="canvas-box" id="canvasBox">
       <canvas id="wafer" tabindex="0" aria-label="交互式晶圆：拖动可 3D 旋转，点击晶格打开题解，桌面滚轮缩放视角。"></canvas>
       <div class="reticle" id="reticle" hidden></div>
+      <div class="wafer-tip" id="waferTip" hidden></div>
     </div>
     <p id="keyboardSelection" class="sr-only" aria-live="polite"></p>
   </section>
 
-  <aside class="side" id="filterBar" aria-label="按教材与难度筛选晶圆">
+  <aside class="side" id="filterBar" aria-label="按教材筛选晶圆">
     <div class="filters" id="filters"></div>
-    <label class="difficulty">
-      <span class="lv-text">难度</span>
-      <span id="lvGlyph" aria-hidden="true"></span>
-      <select id="difficulty" aria-label="选择题目难度"></select>
-    </label>
   </aside>
   <footer class="site-foot" id="site-foot">
     <nav class="foot-links" aria-label="相关网站">
