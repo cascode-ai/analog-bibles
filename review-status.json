@@ -2557,6 +2557,26 @@
         "instruction.md": "714e049294aaafd3fe761f0542d7fe8010e089f9c1a92a8aca8d8ab80716dd90",
         "instruction.zh.md": "dacd17f87ee4e7f6cb598222194d5da654ede38083eac7251784b529984deb78"
       }
+    },
+    "G025": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "local-admin@example.invalid (local-developer)",
+        "approvedAt": "2026-12-01T13:00:36.751Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "a919c674d06ef497856e0aef22bec81cd3c0439196f3c1e2798697a132959011",
+        "detailed_solution.zh.md": "2dacbe71bc64461566067e360ab73345c0a76b95b47d488af1977957ace96418",
+        "golden_solution.md": "ff77c1de4be21188d1e8f19ea49077800ecaeceeb203b957f928bfdbbb00890e",
+        "golden_solution.zh.md": "f9f338acb050beba8227e25ab1414d62ddc4a78aa5da88c6cdca267de7bbe044",
+        "instruction.md": "f44352bc99b53aa977bec47f469c949cd061c36503153a0c3dffc9efecbeb855",
+        "instruction.zh.md": "71138ed34a4408854cee13d239d3f0a2c3a6c9e4e6b3f9956ee00a9fb4dbb081",
+        "solution-curves.svg": "8258ecf9e35c7f8d5adb0bae64bab901126ca594fbf6c25d4501738ccf03ebcb",
+        "solution-curves.zh.svg": "606fe109e96874c9159d6f7437e65d38057cd0cb2be15e48c64a154cba825b94"
+      }
     }
   }
 }

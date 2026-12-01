@@ -138,3 +138,6 @@ razavi/R117/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at
 razavi/R118/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 razavi/R119/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 razavi/R120/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Workbench release: preserve exact approved bytes.
+gray/G025/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
