@@ -2,23 +2,28 @@
 
 ## Reference answer
 
-The output is a staircase (zero-order hold): at each sample time $t = nT$ the output jumps to the value of the sinusoid at that instant and holds it, unquantized, until the next sample at $(n+1)T$. Held values (amplitude units, read from the curve, ±0.1):
+Let $x(t)$ be the input and $y(t)$ the ideal sample-and-hold output. Each sample sets the analog output level until the next sample.
 
-- $0 \le t/T < 1$: 8.0
-- $1 \le t/T < 2$: 11.5
-- $2 \le t/T < 3$: 13.9
-- $3 \le t/T < 4$: 14.4
-- $4 \le t/T < 5$: 12.9
-- $5 \le t/T < 6$: 9.8
-- $6 \le t/T < 7$: 6.2
-- $7 \le t/T < 8$: 3.1
-- $8 \le t/T < 9$: 1.6
-- $9 \le t/T < 10$: 2.1
-- $10 \le t/T < 11$: 4.5
-- $t/T = 11$: 8.0 (held from there on)
+$$
+y(t)=x(nT)\quad \text{for } n\le t/T<n+1,\quad n=0,\ldots,10.
+$$
 
-The curve is $x(t) \approx 8 + 6.5\sin(2\pi t/11T)$: dc level 8, peak 14.5 at $t \approx 2.75T$, minimum 1.5 at $t \approx 8.25T$, period $11T$, so the samples are $8 + 6.5\sin(2\pi n/11)$. The staircase follows the sinusoid with an average delay of about half a sample period ($T/2$); its highest step (14.4) and lowest step (1.6) fall just short of the true extremes, which occur between sample times. The output changes only at the sample instants and is constant in between; the amplitudes remain analog (not quantized).
+From Fig. 1, $x(nT)\approx 8+6.5\sin(2\pi n/11)$. The table gives the approximate held levels and the output at the right endpoint, $y(11T)=x(11T)\approx 8.0$.
+
+| Interval in $t/T$ | Held value (amplitude units) | Interval in $t/T$ | Held value (amplitude units) |
+| ---: | ---: | ---: | ---: |
+| $[0,1)$ | 8.0 | $[6,7)$ | 6.2 |
+| $[1,2)$ | 11.5 | $[7,8)$ | 3.1 |
+| $[2,3)$ | 13.9 | $[8,9)$ | 1.6 |
+| $[3,4)$ | 14.4 | $[9,10)$ | 2.1 |
+| $[4,5)$ | 12.9 | $[10,11)$ | 4.5 |
+| $[5,6)$ | 9.8 | $t/T=11$ | 8.0 |
+
+![Sample-and-hold output over the fitted input sinusoid from t/T = 0 to 11](/q/A002/solution-waveforms.svg)
 
 ## Grading notes
 
-+2: a staircase that changes only at the integer sample times and holds each sampled value for one period $T$ (from $nT$ to $(n+1)T$), with the 12 held values within ±0.4 of 8.0, 11.5, 13.9, 14.4, 12.9, 9.8, 6.2, 3.1, 1.6, 2.1, 4.5, 8.0. +1: correct staircase with one or two values off by more than the tolerance, or the held values rounded to whole numbers while still described as the analog held values. 0: the hold concept right but most values missing or misread, or the steps placed before the sample instants (held value applied over $((n-1)T, nT]$). −2 (asserted as fact): output tracking the continuous sinusoid between samples, only isolated sample points with no hold, the output quantized to digital codes and presented as what a sample-and-hold does, or values from a misread curve (wrong period, phase or amplitude).
+- +2 for a staircase that changes only at the integer sample times, holds each sampled value over $[nT,(n+1)T)$ within the plotted range, and gives all 12 sampled values within $\pm0.4$ amplitude units of the table. Values may be read directly from Fig. 1 or estimated with a sinusoidal fit.
+- +1 for a correctly timed staircase with one or two values outside the tolerance, or for rounding the values to whole numbers while describing them as analog held values.
+- 0 if the hold concept is correct but most values are missing or misread, or if the steps are placed before the corresponding sample instants, over $((n-1)T,nT]$.
+- −2 for asserting that the output tracks the continuous sinusoid between samples, consists only of isolated sample points, or is quantized into digital codes, or for giving values based on a misread period, phase, or amplitude.
