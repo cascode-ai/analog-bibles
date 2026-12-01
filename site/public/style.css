@@ -143,13 +143,16 @@ body[data-mode="browse"] .steps { margin-left: auto; }
 .gh { margin-left: 12px; color: var(--muted); font-size: 13px; text-decoration: none; }
 .gh:hover { color: var(--text); }
 .top-actions { display: inline-flex; align-items: center; gap: 6px; margin-inline-start: auto; }
+.top-actions .gh,
 .top-actions .lang-switch,
 .top-actions .keyboard-help,
 .top-actions .theme-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
   width: 32px; height: 32px; margin: 0; padding: 0;
   border: 1px solid transparent; border-radius: 7px;
   background: transparent; color: var(--muted); cursor: pointer;
 }
+.top-actions .gh:hover,
 .top-actions .lang-switch:hover,
 .top-actions .keyboard-help:hover,
 .top-actions .theme-toggle:hover {
