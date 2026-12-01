@@ -30,3 +30,11 @@ Solutions are written, checked and reviewed according to the [solution style gui
 - `npm run deploy`: builds and deploys. Pushing to main also deploys automatically through GitHub Actions (needs the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`).
 - Review mode and every `/api/*` route need the maintainer password (Worker secret `REVIEW_KEY`; change it with `npx wrangler secret put REVIEW_KEY`).
 - `GET /api/export?key=<password>`: exports all review records as JSON, for handling reported errors in one place.
+
+## Related Projects
+
+- [Razavi-Bench](https://razavi-bench.tokenzhang.com/) — Analog IC textbook reasoning benchmark
+- [Analog Design Bench](https://analog-design-bench.tokenzhang.com/) — End-to-end analog IC design benchmark
+- [Analog Canvas](https://analog-canvas.tokenzhang.com/) — Browser-based analog schematic editor
+- [Homepage](https://www.tokenzhang.com/) — Token Zhang (张托肯)
+- Feedback & corrections: [GitHub Issues](https://github.com/cascode-ai/analog-bibles/issues)

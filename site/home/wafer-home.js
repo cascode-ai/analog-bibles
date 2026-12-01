@@ -487,6 +487,8 @@ function refreshFilters(){
   const options=[['all',tr('全部','All')],['razavi','Razavi'],['gray','Gray'],['allen','Allen']];
   $('filters').innerHTML=options.map(([b,label])=>`<button type="button" class="filter ${b===filter?'active':''}" data-book="${b}" aria-pressed="${b===filter}"><span class="label">${b==='all'?'':bookIcons[b]}${label}</span><span class="n">${format(DATA.filter(d=>b==='all'||d[0]===b).length)}</span></button>`).join('');
   $('filters').querySelectorAll('button').forEach(b=>b.onclick=()=>{filter=b.dataset.book;updateFilter()});
+  const ml=$('metricsLink');
+  if(ml)ml.href=filter==='all'?`${base}?lang=${lang}`:url(filter);
 }
 
 function updateFilter(){

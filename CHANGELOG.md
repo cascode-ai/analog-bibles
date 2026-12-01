@@ -1,0 +1,80 @@
+# Changelog
+
+Notable changes to Analog Bibles, newest first, by commit date.
+
+## 2026-12-02
+
+1. Made `1,824 problems · 3 textbooks` on the homepage a direct link into `/browse` (preserving the selected textbook filter and language), and updated mobile wafer touch handling (`touch-action: pan-y`) so vertical scrolling never gets stuck.
+2. Refreshed `share-card.png` to the new dark silicon wafer homepage visual, documented related sites in `README.md`, and added this daily changelog linked from every page's footer.
+
+## 2026-12-01
+
+1. Launched the bilingual interactive 3D silicon wafer homepage (`/` and `/zh/`), mapping all 1,824 problems to individual dies across Razavi, Gray & Meyer, and Allen & Holberg.
+2. Simplified the wafer homepage UI: replaced the top-right controls with GitHub and A/文 language icons, removed the About modal, Open library button, ID search box, example chips, difficulty dropdown, and bottom-right caption; made hero text selectable and moved textbook filters to the bottom-left (top-right on half-screen windows).
+3. Added 3D pointer-drag rotation with smooth inertia damping, dynamic thin-film specular lighting, and a lazy-loaded bilingual hover preview card showing each die's textbook exercise number, chapter title, and two-line problem snippet.
+4. Wired the wafer homepage into the first-party visitor analytics system (`/api/stats`, `/api/track`, `/api/track/load`) and aligned the site footer with Razavi-Bench (`Changelog ↗`, `Razavi-Bench ↗`, `Analog Design Bench ↗`, `Homepage ↗`, `Privacy`, and live visitor counts).
+5. Published audited solutions for `G025` and `A002`, showed step counts on detailed solutions, and centered multi-question browse feeds.
+
+## 2026-11-30
+
+1. Unified reader controls and inline image pan/zoom/pinch gestures.
+2. Categorized reader feedback forms and closed the feedback dialog automatically after submission.
+
+## 2026-11-29
+
+1. Published audited Razavi solutions `R101`–`R120`.
+2. Added the sidebar chapter picker, relocated reader feedback triggers, and included all solution sections in printed/exported output.
+
+## 2026-11-28
+
+1. Published audited Razavi solutions `R071`–`R100`.
+2. Added reader export and one-click LaTeX formula copy tools.
+
+## 2026-11-27
+
+1. Published audited Razavi solutions `R051`–`R070`.
+2. Localized Chinese grading notes and completed remaining Razavi translations.
+
+## 2026-11-26
+
+1. Published audited Razavi solutions `R031`–`R050`.
+2. Added per-question feedback with prefilled GitHub issue links and clarified the reader toolbar hierarchy.
+
+## 2026-11-25
+
+1. Published audited Razavi solutions `R006`–`R030`.
+2. Improved textbook problem-number navigation and on-demand Chinese full-text search.
+
+## 2026-11-24
+
+1. Translated `README.md` and per-book READMEs to English and documented worked-solution conventions.
+
+## 2026-11-23
+
+1. Introduced the Analog Bibles op-amp + open-book brand mark, favicons, and dark/light brand assets.
+2. Polished reader surfaces and made 10 solutions self-contained without cross-problem references.
+
+## 2026-11-22
+
+1. Completed bilingual worked solutions (`detailed_solution.md` / `detailed_solution.zh.md`), plots, and step circuit diagrams across Gray & Meyer (`G001`–`grsim-12-23`) and Allen & Holberg (`A001`–`alsim`).
+2. Corrected 27 Gray & Meyer and Allen & Holberg reference answers found wrong while writing worked derivations.
+3. Improved responsive reading context, scroll-position restoration, and reader navigation surfaces.
+
+## 2026-11-21
+
+1. Separated Chinese grading notes cleanly from reference answers.
+
+## 2026-11-20
+
+1. Applied audited Razavi solutions `R001`–`R010`.
+2. Upgraded the reader design system and light/dark theme controls.
+
+## 2026-11-19
+
+1. Upgraded `R001`–`R005` solutions with static plots and refined reading typography.
+
+## 2026-11-18
+
+1. Completed Chinese translations across all 1,824 problems (Razavi, Gray & Meyer, and Allen & Holberg).
+2. Added first-party visitor analytics (`AnalyticsDO`, `/api/track`, `/api/stats`, `/analytics`, `/privacy`) matching Analog Canvas, with live counts in the bottom bar.
+3. Added resizable sidebar width, textbook-order sequential navigation (keeping Random as an option), and verified circuit/ngspice fixes for `R010`, `R685`, Gray, and Allen.
