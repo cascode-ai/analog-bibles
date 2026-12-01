@@ -53,7 +53,7 @@
   <nav class="nav" id="mainNav" aria-label="主导航">
     <button type="button" id="aboutBtn">关于项目</button>
     <a class="github" href="https://github.com/cascode-ai/analog-bibles">GitHub ↗</a>
-    <a class="lang-switch" id="language" href="../" lang="en" aria-label="English — 切换为英文" title="切换为英文">English</a>
+    <a class="lang-switch" id="language" href="../" lang="en" aria-label="Switch to English" title="Switch to English"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></a>
     <a class="primary" id="libraryLink" href="https://analog-bibles.tokenzhang.com/browse?lang=zh">进入题库 ↗</a>
   </nav>
 </header>
@@ -104,6 +104,13 @@
       <select id="difficulty" aria-label="选择题目难度"></select>
     </label>
   </aside>
+  <footer class="site-foot" id="site-foot">
+    <nav class="foot-links" aria-label="访客统计与隐私说明">
+      <a id="analytics-link" href="/analytics">访客统计</a>
+      <a href="/privacy">隐私说明</a>
+    </nav>
+    <a id="visit-stats" href="/analytics" title="查看访客统计" hidden></a>
+  </footer>
   <div class="opening" id="opening" hidden></div>
 </main>
 

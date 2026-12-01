@@ -729,6 +729,70 @@ try{
   }
 }catch{}
 
+// First-party visitor analytics (shared with /browse and Analog Canvas).
+function showVisitStats(value){
+  const link=$('visit-stats');
+  if(!link||!value||!Number.isFinite(value.pv)||!Number.isFinite(value.uv))return;
+  link.textContent=tr(`${format(value.uv)} 位访客 · ${format(value.pv)} 次浏览`,`${format(value.uv)} visitors · ${format(value.pv)} views`);
+  link.hidden=false;
+}
+
+function reportPageLoad(){
+  if(document.visibilityState==='hidden')return;
+  let largestPaint=0, observer=null;
+  try{
+    observer=new PerformanceObserver(list=>{
+      for(const entry of list.getEntries())largestPaint=entry.startTime;
+    });
+    observer.observe({type:'largest-contentful-paint',buffered:true});
+  }catch{observer=null}
+  const send=()=>{
+    observer?.disconnect();
+    const navigation=performance.getEntriesByType('navigation')[0];
+    if(!navigation)return;
+    const shown=largestPaint||navigation.loadEventEnd;
+    if(!(navigation.responseStart>0)||!(shown>0))return;
+    fetch('/api/track/load',{
+      method:'POST',
+      headers:{'content-type':'application/json'},
+      credentials:'same-origin',
+      keepalive:true,
+      cache:'no-store',
+      body:JSON.stringify({t:Math.round(navigation.responseStart),l:Math.round(shown)})
+    }).catch(()=>{});
+  };
+  const afterLoad=()=>setTimeout(send,3000);
+  if(document.readyState==='complete')afterLoad();
+  else addEventListener('load',afterLoad,{once:true});
+}
+
+function trackVisit(){
+  if(typeof fetch!=='function'||location.protocol==='file:')return;
+  fetch('/api/stats',{cache:'no-store'})
+    .then(r=>r.ok?r.json():null)
+    .then(showVisitStats)
+    .catch(()=>{});
+  const host=String(location.hostname||'');
+  const counted=host==='analog-bibles.tokenzhang.com'||host.endsWith('.workers.dev');
+  if(!counted)return;
+  if(navigator.doNotTrack==='1'||navigator.globalPrivacyControl===true)return;
+  let referrer='';
+  try{
+    const from=new URL(document.referrer);
+    if(/^https?:$/.test(from.protocol))referrer=from.origin;
+  }catch{}
+  const source=(new URLSearchParams(location.search).get('utm_source')??'').trim().toLowerCase().slice(0,40);
+  fetch('/api/track',{
+    method:'POST',
+    headers:{'content-type':'application/json'},
+    credentials:'same-origin',
+    keepalive:true,
+    cache:'no-store',
+    body:JSON.stringify({p:location.pathname,r:referrer,s:source})
+  }).then(r=>r.ok&&r.status===200?r.json():null).then(showVisitStats).catch(()=>{});
+  reportPageLoad();
+}
+
 const saveReturnState=()=>{try{sessionStorage.setItem('analog-hub-return',JSON.stringify({id:selected[1],filter,difficulty,lang,view:viewTarget}))}catch{}};
 $('libraryLink').href=base+'?lang='+lang;
 $('libraryLink').addEventListener('click',saveReturnState);
@@ -743,6 +807,7 @@ renderAbout();
 $('total').textContent=format(DATA.length);
 draw(0);
 wake();
+trackVisit();
 
 window.__waferDebug=()=>({
   count:DATA.length,
