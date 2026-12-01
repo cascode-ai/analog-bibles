@@ -20,14 +20,6 @@ const lvNames={
 };
 const level=l=>tr(...lvNames[l]);
 
-// Equal-proportioned example chips: G025 led first, followed by R004 & A002 (hover displays full topic on wafer card)
-const pickIDs=['G025','R004','A002'];
-const pickTopics={
-  G025:['短沟道速度饱和','Velocity saturation'],
-  R004:['MOS 转移特性','MOS transfer characteristics'],
-  A002:['采样保持波形','Sample-and-hold']
-};
-
 // Inline SVG micro-icons matching wafer GDSII silhouettes & difficulty metallization
 const bookIcons={
   razavi:`<svg class="gds-ico" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1.5h3.8v1.8h4.4V1.5H13v11H9.2v-1.8H4.8v1.8H1Z" fill="#2d628a" stroke="#7dc4ff" stroke-width="1.1"/><line x1="7" y1="3.4" x2="7" y2="10.6" stroke="#d9f0ff" stroke-width="1.2"/></svg>`,
@@ -51,7 +43,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 const canvas=$('wafer');
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), mix=(a,b,t)=>a+(b-a)*t, smooth=(a,b,v)=>{let x=clamp((v-a)/(b-a));return x*x*(3-2*x)}, cosine=t=>(1-Math.cos(Math.PI*clamp(t)))/2;
-let selected=index.G025, filter='all', difficulty='all', progress=0, pointer={x:0,y:0}, mouse={x:0,y:0}, intro=reduced?1:.32, hover=null, pinnedDie=null, scene, mobile=innerWidth<=800;
+let selected=index.G025, filter='all', difficulty='all', progress=0, pointer={x:0,y:0}, mouse={x:0,y:0}, orbit={x:0,y:0,z:0}, vel={x:0,y:0}, drag=null, intro=reduced?1:.32, hover=null, scene, mobile=innerWidth<=800;
 
 // Floorplan-inspired orthogonal macro regions: authentic sequential ID placement
 const points=[];
@@ -338,7 +330,10 @@ function shot(p){
   let macroD=innerWidth<1100?1.85:1.57;
   let baseD=mobile?2.32:mix(macroD,2.48,viewBlend);
   let dist=baseD*Math.exp(Math.log(.105/baseD)*close);
-  let [ex,ey]=rot(mix(mix(.30,.17,viewBlend),0,turn)+mouse.y*.075*(1-turn),mix(-.22,0,turn)+mouse.x*.09*(1-turn),mix(-.32,0,turn));
+  let rx=(mix(mix(.30,.17,viewBlend),0,turn)+orbit.x+mouse.y*.22)*(1-turn);
+  let ry=(mix(-.22,0,turn)+orbit.y+mouse.x*.26)*(1-turn);
+  let rz=(mix(-.32,0,turn)+orbit.z)*(1-turn);
+  let [ex,ey]=rot(rx,ry,rz);
   let q=pointByID[selected[1]], vx=q.x*GRID, vy=-q.y*GRID;
   let centerX=mobile?0:mix(.44,.34,viewBlend)*A*baseD/F*(1-approach), centerY=mobile?0:mix(.055,0,viewBlend)*(1-approach);
   let center=[centerX-(ex[0]*vx+ey[0]*vy)*approach,centerY-(ex[1]*vx+ey[1]*vy)*approach,-(ex[2]*vx+ey[2]*vy)*approach];
@@ -380,7 +375,7 @@ function draw(t){
   if(gl){
     gl.clear(gl.COLOR_BUFFER_BIT);
     for(let [k,v] of Object.entries({ex,ey,center,normal:cross(ex,ey)}))gl.uniform3fv(loc[k],v);
-    for(let [k,v] of Object.entries({distance:dist,aspect:A,focal:F,time:t/1000,exposure:intro,zoom:s.close,lightx:mouse.x,lighty:mouse.y}))if(loc[k]!==null)gl.uniform1f(loc[k],v);
+    for(let [k,v] of Object.entries({distance:dist,aspect:A,focal:F,time:t/1000,exposure:intro,zoom:s.close,lightx:mouse.x+orbit.y*.9,lighty:mouse.y-orbit.x*.9}))if(loc[k]!==null)gl.uniform1f(loc[k],v);
     gl.drawArrays(gl.TRIANGLES,0,6);
   }else if(fallback){
     let c=$('wafer'), w=c.width, h=c.height;
@@ -403,9 +398,8 @@ function draw(t){
   }
 }
 
-const hub=$('overview'), box=$('canvasBox'), opening=$('opening'), aboutDialog=$('aboutDialog');
-let run=null, lastFrame=0, raf=0, idleTimer=0, lastActive=performance.now(), focusBefore=null, keyboard=false, navigating=false;
-let lastPtr='mouse', touchArmed=null;
+const hub=$('overview'), opening=$('opening');
+let run=null, lastFrame=0, raf=0, idleTimer=0, lastActive=performance.now(), keyboard=false, navigating=false;
 
 function markActive(){lastActive=performance.now();wake()}
 function format(n){return n.toLocaleString('en-US')}
@@ -416,9 +410,6 @@ function refreshFilters(){
   $('filters').querySelectorAll('button').forEach(b=>b.onclick=()=>{filter=b.dataset.book;updateFilter()});
   $('difficulty').innerHTML=[['all',tr('全部难度','All levels')],...Object.entries(lvNames).map(([l,v])=>[l,tr(...v)])].map(([v,n])=>`<option value="${v}" ${v===difficulty?'selected':''}>${n}</option>`).join('');
   $('lvGlyph').innerHTML=lvIcons[difficulty]||lvIcons.all;
-  const filtered=filter!=='all'||difficulty!=='all', wc=$('waferCount');
-  wc.hidden=!filtered;
-  wc.textContent=filtered?' · '+format(allowed().length)+' / '+format(DATA.length):'';
 }
 
 function updateFilter(){
@@ -431,114 +422,80 @@ function updateFilter(){
   let a=allowed();
   if(!a.length)selected=index.G025;
   else if(!match(selected))selected=a[0];
-  hover=null;pinnedDie=null;touchArmed=null;$('waferTip').hidden=true;dirty=true;
+  hover=null;dirty=true;
   refreshFilters();renderSelection();markActive();
 }
 $('difficulty').onchange=e=>{difficulty=e.target.value;updateFilter()};
 
 function renderSelection(){
   let h=$('keyboardSelection');
-  h.hidden=!keyboard||!match(selected);
-  h.textContent=selected[1]+' · '+bookNames[selected[0]]+' · '+level(selected[2]);
-  $('waferHint').hidden=keyboard&&match(selected);
-}
-
-function renderTipContent(d,touchMode=false){
-  const tip=$('waferTip');
-  const topic=pickTopics[d[1]]?`<span class="tip-topic">${esc(tr(...pickTopics[d[1]]))}</span>`:'';
-  const actionLabel=touchMode?tr('再次轻触打开题解 ↗','Tap again to open ↗'):tr('打开完整题解 ↗','Open full solution ↗');
-  tip.classList.toggle('interactive',touchMode);
-  tip.innerHTML=`<strong>${bookIcons[d[0]]} ${esc(d[1])}</strong>${topic}${esc(bookNames[d[0]])} · ${esc(level(d[2]))}<br><span class="tip-cta">${esc(actionLabel)}</span>`;
-  tip.hidden=false;
-}
-
-function placeTip(cx,cy,offset=13){
-  const tip=$('waferTip'), r=box.getBoundingClientRect(), w=tip.offsetWidth, h=tip.offsetHeight;
-  let left=cx+offset;
-  if(left+w>r.width-8)left=cx-w-offset;
-  let top=cy-h-offset;
-  if(top<8||(!mobile&&top<64&&left+w>r.width-440))top=cy+offset+4;
-  const maxTop=(!mobile&&left+w>r.width-460)?r.height-h-72:r.height-h-6;
-  tip.style.left=clamp(left,6,Math.max(6,r.width-w-6))+'px';
-  tip.style.top=clamp(top,6,Math.max(6,maxTop))+'px';
-}
-
-function tooltip(d,e,touchMode=false){
-  renderTipContent(d,touchMode);
-  const r=box.getBoundingClientRect();
-  const cx=e?e.clientX-r.left:r.width/2, cy=e?e.clientY-r.top:r.height/2;
-  placeTip(cx,cy,13);
-}
-$('waferTip').onclick=()=>{if(touchArmed){const d=touchArmed;touchArmed=null;$('waferTip').hidden=true;openDie(d)}};
-
-function ensureDieVisible(d){
-  if(mobile||!scene||viewTarget>.85)return;
-  const p=pointByID[d[1]], [sx,sy]=project(p.x*GRID,-p.y*GRID);
-  if(sx<scene.w*.36||sx>scene.w-44||sy<74||sy>scene.h-74)viewTarget=1;
-}
-
-function previewDie(d){
-  if(!d||run||navigating)return;
-  pinnedDie=d;
-  hover=d;
-  selected=d;
-  renderTipContent(d,false);
-  ensureDieVisible(d);
-  markActive();
-}
-
-function clearPreviewDie(){
-  if(!pinnedDie)return;
-  pinnedDie=null;
-  hover=null;
-  if(!touchArmed)$('waferTip').hidden=true;
-  wake();
-}
-
-function renderPicks(){
-  $('picksList').innerHTML=pickIDs.map(id=>{
-    const d=index[id], topic=tr(...pickTopics[id]);
-    const a11y=tr(`${id} — ${topic}（查看示例题解）`,`${id} — ${topic} (Open example solution)`);
-    return `<button type="button" class="pick-chip" data-pick="${id}" title="${esc(bookNames[d[0]]+' · '+topic)}" aria-label="${esc(a11y)}">${bookIcons[d[0]]}<span>${esc(id)}</span><i aria-hidden="true">↗</i></button>`;
-  }).join('');
-  $('picksList').querySelectorAll('button').forEach(btn=>{
-    const d=index[btn.dataset.pick];
-    btn.onpointerenter=()=>previewDie(d);
-    btn.onfocus=()=>previewDie(d);
-    btn.onpointerleave=()=>clearPreviewDie();
-    btn.onblur=()=>clearPreviewDie();
-    btn.onclick=()=>openDie(d);
-  });
+  if(!h)return;
+  h.textContent=keyboard&&match(selected)?selected[1]+' · '+bookNames[selected[0]]+' · '+level(selected[2]):'';
 }
 
 function bindCanvas(c){
-  c.onpointerdown=e=>{lastPtr=e.pointerType||'mouse';markActive()};
+  c.onpointerdown=e=>{
+    if(run||navigating||e.button>0)return;
+    drag={id:e.pointerId,sx:e.clientX,sy:e.clientY,lx:e.clientX,ly:e.clientY,moved:0};
+    vel.x=0;vel.y=0;
+    try{c.setPointerCapture(e.pointerId)}catch{}
+    markActive();
+  };
   c.onpointermove=e=>{
     if(run||navigating)return;
     lastActive=performance.now();
+    if(drag&&drag.id===e.pointerId){
+      const dx=e.clientX-drag.lx, dy=e.clientY-drag.ly;
+      drag.moved=Math.max(drag.moved,Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy));
+      drag.lx=e.clientX;drag.ly=e.clientY;
+      if(drag.moved>=5){
+        c.classList.add('dragging');
+        hover=null;
+        orbit.y=clamp(orbit.y+dx*.0065,-1.08,1.08);
+        orbit.x=clamp(orbit.x+dy*.0065,-1.08,1.08);
+        orbit.z=clamp(orbit.z-dx*.0012,-.8,.8);
+        vel.y=clamp(dx*.0065,-.14,.14);
+        vel.x=clamp(dy*.0065,-.14,.14);
+        markActive();
+      }
+      return;
+    }
     if(e.pointerType==='touch')return;
-    pinnedDie=null;keyboard=false;renderSelection();
+    keyboard=false;renderSelection();
     let r=c.getBoundingClientRect();
     pointer.x=clamp((e.clientX-r.left)/r.width*2-1,-1,1);
     pointer.y=clamp((e.clientY-r.top)/r.height*2-1,-1,1);
     hover=pick(e);
-    c.style.cursor=hover?'pointer':'crosshair';
-    if(hover&&e.pointerType==='mouse')tooltip(hover,e,false);
-    else if(!touchArmed)$('waferTip').hidden=true;
+    c.style.cursor=hover?'pointer':'grab';
     wake();
   };
-  c.onpointerleave=()=>{pointer.x=pointer.y=0;if(!touchArmed&&!pinnedDie){hover=null;$('waferTip').hidden=true}wake()};
-  c.onclick=e=>{
-    if(run||navigating)return;
-    let d=pick(e);
-    if(!d){touchArmed=null;hover=null;$('waferTip').hidden=true;wake();return}
-    if(lastPtr==='touch'&&(!touchArmed||touchArmed[1]!==d[1])){
-      touchArmed=d;selected=d;hover=d;tooltip(d,e,true);markActive();return;
+  const endDrag=(e,allowOpen)=>{
+    if(!drag||drag.id!==e.pointerId)return;
+    const wasDrag=drag.moved>=5;
+    drag=null;
+    c.classList.remove('dragging');
+    try{c.releasePointerCapture(e.pointerId)}catch{}
+    if(!wasDrag&&allowOpen&&!run&&!navigating){
+      let d=pick(e);
+      if(d)openDie(d);
+    }else if(wasDrag){
+      markActive();
     }
-    touchArmed=null;openDie(d);
+  };
+  c.onpointerup=e=>endDrag(e,true);
+  c.onpointercancel=e=>endDrag(e,false);
+  c.onpointerleave=()=>{
+    pointer.x=pointer.y=0;
+    if(!drag){hover=null;c.style.cursor='grab'}
+    wake();
+  };
+  c.ondblclick=()=>{
+    if(run||navigating)return;
+    orbit.x=0;orbit.y=0;orbit.z=0;vel.x=0;vel.y=0;
+    markActive();
   };
   c.addEventListener('wheel',e=>{
-    if(mobile||run||navigating||aboutDialog.open)return;
+    if(mobile||run||navigating)return;
     e.preventDefault();
     autoOverview=false;
     viewTarget=clamp(viewTarget+e.deltaY*.0011,0,1);
@@ -549,7 +506,7 @@ function bindCanvas(c){
     let a=allowed();if(!a.length)return;
     if(e.key==='Enter'){e.preventDefault();openDie(match(selected)?selected:a[0]);return}
     if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){
-      e.preventDefault();keyboard=true;pinnedDie=null;
+      e.preventDefault();keyboard=true;
       let i=a.indexOf(selected);
       selected=a[(i+(['ArrowLeft','ArrowUp'].includes(e.key)?-1:1)+a.length)%a.length];
       renderSelection();markActive();
@@ -559,68 +516,8 @@ function bindCanvas(c){
   c.onblur=()=>{keyboard=false;renderSelection();wake()};
 }
 
-// Quick-jump ID search (with graceful library fallback for topic keywords)
-let searchMatches=[], searchIdx=-1;
-function findProblems(raw){
-  const q=raw.trim().toLowerCase();
-  if(!q)return [];
-  const exact=[], prefix=[], rest=[];
-  const numOnly=/^\d{1,3}$/.test(q)?q.padStart(3,'0'):null;
-  for(const d of DATA){
-    const idL=d[1].toLowerCase();
-    const sTopic=pickTopics[d[1]]?(pickTopics[d[1]][0]+' '+pickTopics[d[1]][1]).toLowerCase():'';
-    const bName=(d[0]+' '+bookNames[d[0]]).toLowerCase();
-    const lvStr=(d[2]+' '+lvNames[d[2]][0]+' '+lvNames[d[2]][1]).toLowerCase();
-    if(idL===q||(numOnly&&idL.slice(1)===numOnly))exact.push(d);
-    else if(idL.startsWith(q))prefix.push(d);
-    else if(idL.includes(q)||sTopic.includes(q)||bName.includes(q)||lvStr.includes(q))rest.push(d);
-    if(exact.length+prefix.length>=12)break;
-  }
-  return [...exact,...prefix,...rest].slice(0,7);
-}
-
-function renderSearch(){
-  const boxEl=$('searchResults'), q=$('searchInput').value;
-  if(!q.trim()){boxEl.hidden=true;searchMatches=[];searchIdx=-1;clearPreviewDie();return}
-  searchMatches=findProblems(q);
-  if(!searchMatches.length){
-    boxEl.innerHTML=`<a class="r-fallback" href="${base+'?lang='+lang}"><span>${esc(tr('未找到该题号 · 前往题库按章节与主题检索','No matching ID · Browse topics in the library'))}</span><span aria-hidden="true">↗</span></a>`;
-    boxEl.hidden=false;searchIdx=-1;clearPreviewDie();return;
-  }
-  if(searchIdx>=searchMatches.length)searchIdx=0;
-  boxEl.innerHTML=searchMatches.map((d,i)=>{
-    const topic=pickTopics[d[1]]?' · '+tr(...pickTopics[d[1]]):'';
-    return `<button type="button" role="option" class="${i===searchIdx?'active':''}" data-idx="${i}"><span class="r-id">${bookIcons[d[0]]}${esc(d[1])}</span><span class="r-meta">${esc(bookShort[d[0]]+' · '+level(d[2])+topic)}</span></button>`;
-  }).join('');
-  boxEl.hidden=false;
-  boxEl.querySelectorAll('button').forEach(btn=>{
-    const d=searchMatches[Number(btn.dataset.idx)];
-    btn.onpointerenter=()=>previewDie(d);
-    btn.onclick=()=>{$('searchResults').hidden=true;openDie(d)};
-  });
-}
-$('searchResults').onpointerleave=()=>clearPreviewDie();
-$('searchInput').oninput=()=>{searchIdx=0;renderSearch();if(searchMatches[0])previewDie(searchMatches[0])};
-$('searchInput').onkeydown=e=>{
-  if(e.key==='ArrowDown'&&searchMatches.length){e.preventDefault();searchIdx=(searchIdx+1)%searchMatches.length;renderSearch();previewDie(searchMatches[searchIdx])}
-  else if(e.key==='ArrowUp'&&searchMatches.length){e.preventDefault();searchIdx=(searchIdx-1+searchMatches.length)%searchMatches.length;renderSearch();previewDie(searchMatches[searchIdx])}
-  else if(e.key==='Enter'){
-    e.preventDefault();
-    const target=searchMatches[searchIdx>=0?searchIdx:0]||findProblems($('searchInput').value)[0];
-    if(target){$('searchResults').hidden=true;openDie(target)}
-    else if($('searchInput').value.trim())location.assign(base+'?lang='+lang);
-  }else if(e.key==='Escape'){$('searchResults').hidden=true;clearPreviewDie();$('searchInput').blur()}
-};
-$('searchGo').onclick=()=>{
-  const target=searchMatches[searchIdx>=0?searchIdx:0]||findProblems($('searchInput').value)[0];
-  if(target){$('searchResults').hidden=true;openDie(target)}
-  else if($('searchInput').value.trim())location.assign(base+'?lang='+lang);
-  else $('searchInput').focus();
-};
-document.addEventListener('pointerdown',e=>{if(!$('searchBox').contains(e.target)&&!$('searchResults').hidden){$('searchResults').hidden=true;clearPreviewDie()}});
-
 function showReticle(){
-  let el=$('reticle'), d=pinnedDie||hover||(keyboard&&match(selected)?selected:null);
+  let el=$('reticle'), d=drag?.moved>=5?null:(hover||(keyboard&&match(selected)?selected:null));
   if(run)d=selected;
   if(!d||!scene||progress>.67){el.hidden=true;return}
   let p=pointByID[d[1]], pos=project(p.x*GRID,-p.y*GRID), z=project(p.x*GRID+GRID/2,-p.y*GRID), sz=Math.max(10,2*Math.hypot(z[0]-pos[0],z[1]-pos[1]));
@@ -629,12 +526,11 @@ function showReticle(){
   el.hidden=false;
   el.style.left=pos[0]+'px';el.style.top=pos[1]+'px';
   el.style.width=el.style.height=sz+'px';
-  if(pinnedDie&&!run&&!navigating)placeTip(pos[0],pos[1],Math.max(12,sz/2+8));
 }
 
 function resetOptics(){
-  run=null;navigating=false;progress=0;hover=null;pinnedDie=null;touchArmed=null;
-  hub.classList.remove('zooming');opening.hidden=true;opening.innerHTML='';$('waferTip').hidden=true;pointer.x=pointer.y=0;lastFrame=0;markActive();
+  run=null;navigating=false;progress=0;hover=null;drag=null;vel.x=vel.y=0;
+  hub.classList.remove('zooming');opening.hidden=true;opening.innerHTML='';pointer.x=pointer.y=0;lastFrame=0;markActive();
 }
 
 function completeDie(d){
@@ -646,9 +542,8 @@ function completeDie(d){
 }
 
 function openDie(d){
-  if(!d||run||navigating||aboutDialog.open)return;
-  focusBefore=document.activeElement;
-  selected=d;hover=null;pinnedDie=null;touchArmed=null;pointer.x=pointer.y=0;$('waferTip').hidden=true;keyboard=false;renderSelection();
+  if(!d||run||navigating)return;
+  selected=d;hover=null;drag=null;vel.x=vel.y=0;pointer.x=pointer.y=0;keyboard=false;renderSelection();
   if(!match(d)){filter='all';difficulty='all';dirty=true;refreshFilters()}
   if(reduced){completeDie(d);return}
   hub.classList.add('zooming');
@@ -665,26 +560,32 @@ function loop(t){
   raf=0;
   let dt=lastFrame?Math.min(.05,(t-lastFrame)/1000):1/60;
   lastFrame=t;
-  if(aboutDialog.open||navigating)return;
+  if(navigating)return;
   let u=0;
   if(run){u=clamp((t-run.start)/run.duration);progress=cosine(u)*.74}else progress=0;
   let k=1-Math.exp(-dt*7);
   viewBlend=reduced?viewTarget:mix(viewBlend,viewTarget,1-Math.exp(-dt*9));
   if(Math.abs(viewBlend-viewTarget)<.001)viewBlend=viewTarget;
+  if(!drag&&(Math.abs(vel.x)>.0003||Math.abs(vel.y)>.0003)){
+    orbit.x=clamp(orbit.x+vel.x,-1.08,1.08);
+    orbit.y=clamp(orbit.y+vel.y,-1.08,1.08);
+    orbit.z=clamp(orbit.z-vel.y*.18,-.8,.8);
+    const damp=Math.exp(-dt*5.2);
+    vel.x*=damp;vel.y*=damp;
+    if(Math.abs(vel.x)<=.0003)vel.x=0;
+    if(Math.abs(vel.y)<=.0003)vel.y=0;
+  }
   mouse.x=mix(mouse.x,pointer.x,k);
   mouse.y=mix(mouse.y,pointer.y,k);
   intro=reduced?1:Math.min(1,intro+dt*1.9);
   draw(reduced?0:t);
   showReticle();
   if(run&&u>=1){const d=run.d;completeDie(d);return}
-  const activeMotion=!!run||dirty||intro<1||viewBlend!==viewTarget||Math.hypot(mouse.x-pointer.x,mouse.y-pointer.y)>.002;
+  const hasInertia=Math.abs(vel.x)>.0003||Math.abs(vel.y)>.0003;
+  const activeMotion=!!run||!!drag||hasInertia||dirty||intro<1||viewBlend!==viewTarget||Math.hypot(mouse.x-pointer.x,mouse.y-pointer.y)>.002;
   if(reduced){if(activeMotion)wake();return}
   if(activeMotion||(t-lastActive)<3200)wake();
   else idleTimer=setTimeout(wake,55);
-}
-
-function renderAbout(){
-  $('aboutBooks').innerHTML=Object.entries(names).map(([b,n])=>`<div><a href="${url(b)}"><span class="b-title">${bookIcons[b]}<span>${esc(bookNames[b])}</span></span><small>${esc(n)}</small></a><strong>${format(DATA.filter(d=>d[0]===b).length)}</strong></div>`).join('');
 }
 
 // Language station navigation: persist user choice & current wafer filter/view state
@@ -698,19 +599,8 @@ $('language').addEventListener('click',e=>{
   }
 });
 
-$('aboutBtn').onclick=()=>{if(run||navigating)return;focusBefore=document.activeElement;renderAbout();aboutDialog.showModal()};
-$('closeAbout').onclick=()=>aboutDialog.close();
-
-aboutDialog.addEventListener('click',e=>{
-  if(e.target===aboutDialog){
-    let r=aboutDialog.getBoundingClientRect();
-    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)aboutDialog.close();
-  }
-});
-aboutDialog.addEventListener('close',()=>{resetOptics();if(focusBefore?.isConnected)focusBefore.focus({preventScroll:true})});
-
 addEventListener('keydown',e=>{if(e.key==='Escape'&&run)resetOptics()});
-addEventListener('resize',()=>{fit();if(!aboutDialog.open&&!navigating){draw(performance.now());showReticle();wake()}});
+addEventListener('resize',()=>{fit();if(!navigating){draw(performance.now());showReticle();wake()}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){lastFrame=0;markActive()}});
 addEventListener('pageshow',()=>{if(navigating)resetOptics()});
 
@@ -793,17 +683,11 @@ function trackVisit(){
   reportPageLoad();
 }
 
-const saveReturnState=()=>{try{sessionStorage.setItem('analog-hub-return',JSON.stringify({id:selected[1],filter,difficulty,lang,view:viewTarget}))}catch{}};
-$('libraryLink').href=base+'?lang='+lang;
-$('libraryLink').addEventListener('click',saveReturnState);
-$('aboutBooks').addEventListener('click',e=>{if(e.target.closest('a'))saveReturnState()});
 initGL();
 bindCanvas($('wafer'));
 fit();
 refreshFilters();
-renderPicks();
 renderSelection();
-renderAbout();
 $('total').textContent=format(DATA.length);
 draw(0);
 wake();
@@ -816,7 +700,7 @@ window.__waferDebug=()=>({
   difficulty,
   visible:allowed().length,
   selected:selected[1],
-  picks:pickIDs,
+  orbit:{...orbit},
   progress,
   run:!!run,
   viewBlend,
