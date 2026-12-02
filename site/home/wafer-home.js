@@ -620,7 +620,7 @@ function loop(t){
   }
   mouse.x=mix(mouse.x,pointer.x,k);
   mouse.y=mix(mouse.y,pointer.y,k);
-  intro=reduced?1:Math.min(1,intro+dt/1.5);
+  intro=reduced?1:Math.min(1,intro+dt/.8);
   const fg=focusGoal(), fk=reduced?1:1-Math.exp(-dt*5.5);
   focus.x=mix(focus.x,fg.x,fk);focus.y=mix(focus.y,fg.y,fk);focus.k=mix(focus.k,fg.k,fk);
   const focusMoving=Math.abs(focus.k-fg.k)+Math.abs(focus.x-fg.x)+Math.abs(focus.y-fg.y)>.0015;
