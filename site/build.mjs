@@ -8,6 +8,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { scanReviews } from "./review-status.mjs";
+import { chapterTitles } from "./chapter-titles.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
@@ -124,7 +125,8 @@ for (const name of ["app.js", "style.css"]) {
   fs.writeFileSync(path.join(dist, hashed.slice(1)), data);
   html = html.replace(`"/${name}"`, `"${hashed}"`);
 }
-const boot = `<script>window.AB=${JSON.stringify(files)};` +
+const chapterTitlesJson = JSON.stringify(chapterTitles).replaceAll("<", "\\u003c");
+const boot = `<script>window.AB=${JSON.stringify(files)};AB.chapterTitles=${chapterTitlesJson};` +
   `AB.indexP=fetch(AB.index).then((r)=>{if(!r.ok)throw new Error(r.status);return r.json()});AB.indexP.catch(()=>{});</script>`;
 html = html.replace("<meta charset=\"utf-8\">", `<meta charset="utf-8">\n${boot}\n<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>`);
 fs.writeFileSync(path.join(dist, "browse.html"), html);
@@ -196,7 +198,8 @@ fs.writeFileSync(path.join(dist, homeCssHashed.slice(1)), homeCss);
 
 const homeJs = Buffer.from(
   fs.readFileSync(path.join(homeDir, "wafer-home.js"), "utf8")
-    .replace(/^const DATA=\[\[.*?\]\];$/m, `const DATA=${JSON.stringify(waferData)};`),
+    .replace(/^const DATA=\[\[.*?\]\];$/m, `const DATA=${JSON.stringify(waferData)};`)
+    .replace("const chapterTitles={};", () => `const chapterTitles=${chapterTitlesJson};`),
   "utf8",
 );
 const homeJsHashed = `/assets/wafer-home.${hash(homeJs)}.js`;

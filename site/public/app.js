@@ -966,7 +966,9 @@ function renderChapterPicker() {
   const choices = chapterChoices();
   select.replaceChildren(new Option(t("allChapters"), ""));
   for (const [key, { book, chapter, count }] of choices) {
-    const name = t("chapter", chapter);
+    const titles = window.AB?.chapterTitles?.[book]?.[chapter];
+    const title = titles?.[lang === "zh" ? 0 : 1];
+    const name = t("chapter", chapter) + (title ? ` · ${title}` : "");
     const label = state.scope === "all" ? `${bookName(book)} · ${name}` : name;
     const option = new Option(`${label} (${num(count)})`, key);
     option.disabled = !count && key !== state.chapter;

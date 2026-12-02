@@ -2,19 +2,40 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
+import { chapterTitles } from "./chapter-titles.mjs";
 import { startBrowser } from "./test-browser.mjs";
+
+test("all indexed textbook chapters have both titles", () => {
+  const questions = JSON.parse(fs.readFileSync(new URL("../dist/index.json", import.meta.url), "utf8"));
+  const indexed = new Set(questions.map(({ book, ch }) => `${book}:${ch}`));
+  const titled = new Set();
+  for (const [book, chapters] of Object.entries(chapterTitles)) {
+    for (const [chapter, titles] of Object.entries(chapters)) {
+      const key = `${book}:${chapter}`;
+      assert.equal(titles.length, 2, key);
+      assert.ok(titles.every(title => typeof title === "string" && title.trim()), key);
+      titled.add(key);
+    }
+  }
+  assert.deepEqual(titled, indexed);
+});
 
 test("chapter picker filters a textbook and opens a specific exercise", { timeout: 120000 }, async (t) => {
   const b = await startBrowser();
   t.after(() => b.close());
   await b.viewport(1440, 960);
-  await b.open("/browse?lang=zh");
+  await b.open("/browse?lang=en");
+  const chapterLabel = (key) => b.evaluate(`Array.from($("chapter-select").options)
+    .find(option => option.value === ${JSON.stringify(key)}).textContent`);
+  const selectedLabel = () => b.evaluate(`$("chapter-select-trigger").querySelector(".custom-select-value").textContent`);
+  assert.equal(await chapterLabel("razavi:3"), "Razavi · Ch. 3 · Single-Stage Amplifiers (85)");
   await b.evaluate(`document.querySelector('#scopes [data-key="razavi"]').click()`);
-  const chooseChapter = (key) => b.evaluate(`(() => {
-    const select = $("chapter-select");
-    select.value = ${JSON.stringify(key)};
-    select.dispatchEvent(new Event("change"));
-  })()`);
+  const chooseChapter = (key) => b.evaluate(`$("chapter-select-trigger").click();
+    document.querySelector(${JSON.stringify(`[data-chapter-value="${key}"]`)}).click()`);
+  await chooseChapter("razavi:3");
+  assert.equal(await selectedLabel(), "Ch. 3 · Single-Stage Amplifiers (85)");
+  await b.evaluate(`$("lang-switch").click()`);
+  assert.equal(await selectedLabel(), "第 3 章 · 单级放大器 (85)");
   await chooseChapter("razavi:2");
   const choices = await b.evaluate(`Array.from($("chapter-question").options, option => option.value)`);
   assert.ok(choices.length > 1);
@@ -33,6 +54,7 @@ test("chapter picker filters a textbook and opens a specific exercise", { timeou
   await b.evaluate(`$("navigation-trigger").click()`);
   await b.waitFor(`$("navigation-dialog").open && $("navigation-dialog").contains($("chapter-select"))`);
   await chooseChapter("razavi:3");
+  assert.equal(await selectedLabel(), "第 3 章 · 单级放大器 (85)");
   await b.evaluate(`$("chapter-question").selectedIndex = 1;
     $("chapter-question").dispatchEvent(new Event("change"))`);
   assert.equal(await b.evaluate(`$("navigation-dialog").open`), false);
@@ -41,6 +63,19 @@ test("chapter picker filters a textbook and opens a specific exercise", { timeou
   assert.equal(await b.evaluate(`$("chapter-select").value`), "razavi:4");
   await b.open("/browse?scope=gray&chapter=razavi%3A2&lang=en");
   assert.equal(await b.evaluate(`new URLSearchParams(location.search).has("chapter")`), false);
+
+  await b.viewport(320, 720);
+  await b.open("/browse?scope=gray&chapter=gray%3A4&lang=en");
+  await b.evaluate(`$("navigation-trigger").click(); $("chapter-select-trigger").click()`);
+  const longLabel = "Ch. 4 · Current Mirrors, Active Loads & References (42)";
+  assert.equal(await selectedLabel(), longLabel);
+  assert.equal(await b.evaluate(`$("chapter-select-menu").querySelector(".is-selected").textContent`), longLabel);
+  assert.ok(await b.evaluate(`(() => {
+    const value = $("chapter-select-trigger").querySelector(".custom-select-value");
+    const option = $("chapter-select-menu").querySelector(".is-selected");
+    return value.offsetHeight > parseFloat(getComputedStyle(value).lineHeight) &&
+      [value, option, $("navigation-content")].every(el => el.scrollWidth <= el.clientWidth + 1);
+  })()`));
   assert.deepEqual(b.errors, []);
 });
 
