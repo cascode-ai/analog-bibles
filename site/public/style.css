@@ -812,7 +812,7 @@ figure.diagram figcaption { margin-top: 4px; color: var(--muted); font-size: 12p
   justify-content: space-between;
   width: 100%;
   min-height: 38px;
-  padding: 0 10px;
+  padding: 4px 10px;
   border: 1px solid var(--control-border);
   border-radius: var(--control-radius);
   background: var(--control-fill);
@@ -831,6 +831,11 @@ figure.diagram figcaption { margin-top: 4px; color: var(--muted); font-size: 12p
   background: var(--surface-muted);
   color: var(--muted);
   cursor: not-allowed;
+}
+.custom-select-value { min-width: 0; }
+.custom-select-value, .custom-select-option {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .custom-select-chevron {
   width: 7px;
