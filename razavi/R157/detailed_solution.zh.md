@@ -1,10 +1,10 @@
 # 详细步骤 - R157
 
-**思路。** 对平方律差分对的大信号（large-signal）特性 $I_{D1} - I_{D2} = f(V_{in1} - V_{in2})$ 求导得到 $G_m$，并在 50 mV 处求值。用两个器件跨导的串联关系可以验证这个数值。
+**思路：** 对平方律差分对的大信号（large-signal）特性 $I_{D1} - I_{D2} = f(V_{in1} - V_{in2})$ 求导得到 $G_m$，并在 50 mV 处求值。再用同一偏置点的两支跨导交叉验证。
 
 ### 第 1 步 — 差分对的大信号特性
 
-两个器件都处于饱和区（saturation region），$\lambda = 0$。令 $\beta = \mu_nC_{ox}W/L$，$\Delta V \equiv V_{in1} - V_{in2}$。由 $I_{D1} + I_{D2} = I_{SS}$、$\Delta V = V_{GS1} - V_{GS2}$ 和 $V_{GS} = V_{TH} + \sqrt{2I_D/\beta}$（两个器件的 $V_{TH}$ 相同），得 $\Delta V = \sqrt{2I_{D1}/\beta} - \sqrt{2I_{D2}/\beta}$。两边平方，利用电流之和，分离出交叉项后再平方一次：
+假设导通器件有足够的漏极电压裕量以保持饱和，取 $\lambda=0$。令 $I_{SS}$ 为尾电流，$\beta=\mu_nC_{ox}(W/L)$，$\Delta V=V_{in1}-V_{in2}$。由 $I_{D1} + I_{D2} = I_{SS}$、$\Delta V = V_{GS1} - V_{GS2}$ 和 $V_{GS} = V_{TH} + \sqrt{2I_D/\beta}$（两个器件的 $V_{TH}$ 相同），得 $\Delta V = \sqrt{2I_{D1}/\beta} - \sqrt{2I_{D2}/\beta}$。两边平方，利用电流之和，分离出交叉项后再平方一次：
 
 $$
 \begin{aligned}
@@ -19,7 +19,7 @@ $$
 
 $$\Delta I \equiv I_{D1} - I_{D2} = \frac{\beta}{2}\,\Delta V\sqrt{K - \Delta V^2}, \qquad K \equiv \frac{4I_{SS}}{\beta},$$
 
-该式在两个器件都导通时成立，即 $|\Delta V| \le \sqrt{2I_{SS}/\beta}$。
+平方前的交叉项 $2\sqrt{I_{D1}I_{D2}}=I_{SS}-\frac{\beta}{2}\Delta V^2$ 必须非负，因此 $|\Delta V|\le\sqrt{2I_{SS}/\beta}$，等号对应一只器件刚好截止。
 
 ### 第 2 步 — 求导得到 $G_m$
 
@@ -37,6 +37,8 @@ $$
 
 ### 第 3 步 — 在 $\Delta V = 50$ mV 处的数值计算
 
+如下式所示，本题 $\beta=13.4\ \mathrm{mA/V^2}$。完全转向阈值 $\sqrt{2I_{SS}/\beta}\approx386\ \mathrm{mV}$ 大于 50 mV，因此在该偏置点两只器件均导通。
+
 $$
 \begin{aligned}
 \beta &= (134\ \mu\mathrm{A/V^2})\left(\frac{50}{0.5}\right) = 13.4\ \mathrm{mA/V^2}, \qquad \frac{\beta}{2} = 6.7\ \mathrm{mA/V^2},\\
@@ -51,7 +53,7 @@ $$
 
 $$G_{m0} = \sqrt{\beta I_{SS}} = \sqrt{(13.4\ \mathrm{mA/V^2})(1\ \mathrm{mA})} = 3.66\ \mathrm{mS},$$
 
-所以 $G_m/G_{m0} = 3.614/3.661 = 0.987$：下降约 1.3 %。
+所以 $G_m/G_{m0} = 3.614/3.661 = 0.987$：下降约 1.3%。
 
 ### 第 4 步 — 归一化形式
 
@@ -65,9 +67,9 @@ $$\frac{G_m}{G_{m0}} = \frac{2 - 0.0335}{\sqrt{4 - 0.0335}} = \frac{1.9665}{1.99
 
 与第 3 步一致。
 
-### 第 5 步 — 交叉验证：两个跨导的串联
+### 第 5 步 — 用两支跨导交叉验证
 
-在 50 mV 时，电流为 $I_{D1} = 0.591$ mA 和 $I_{D2} = 0.409$ mA（由 $\Delta I = 0.182$ mA 和 $I_{D1} + I_{D2} = 1$ mA 得到），因此
+在第 1 步的表达式中代入 50 mV，得 $\Delta I\approx0.1823\ \mathrm{mA}$。因此 $I_{D1}=(I_{SS}+\Delta I)/2\approx0.591\ \mathrm{mA}$，$I_{D2}=(I_{SS}-\Delta I)/2\approx0.409\ \mathrm{mA}$。对每只器件的饱和区平方律求导得
 
 $$g_{m1} = \sqrt{2\beta I_{D1}} = \sqrt{2(13.4)(0.591)}\ \mathrm{mS} = 3.98\ \mathrm{mS}, \qquad g_{m2} = \sqrt{2\beta I_{D2}} = 3.31\ \mathrm{mS}.$$
 
@@ -80,14 +82,14 @@ G_m &= \frac{2g_{m1}g_{m2}}{g_{m1} + g_{m2}} = \frac{2(3.98)(3.31)}{3.98 + 3.31}
 \end{aligned}
 $$
 
-这也说明了 $G_m$ 下降的**原因**：$g_{m1}$ 与 $g_{m2}$ 的调和平均值受失去电流的器件拖累而下降的量，大于因获得电流的器件而上升的量。
+此式为两支跨导的调和平均值。$g_m$ 较小的支路在分母中对应较大的倒数项。
 
 ### 结果
 
 $$G_m = \frac{\beta}{2}\,\frac{4I_{SS}/\beta - 2\Delta V^2}{\sqrt{4I_{SS}/\beta - \Delta V^2}} \approx 3.61\ \mathrm{mS}\quad\text{at } \Delta V = 50\ \mathrm{mV},$$
 
-比平衡值 $\sqrt{\mu_nC_{ox}(W/L)I_{SS}} = 3.66$ mS 低约 1.3 %。
+比平衡值 $\sqrt{\mu_nC_{ox}(W/L)I_{SS}} = 3.66$ mS 低约 1.3%。
 
-**常见错误。** 使用单个器件承载全部尾电流时的 $g_m$，即 $\sqrt{2\beta I_{SS}} = 5.18$ mS。在平衡点附近，每个器件约承载 $I_{SS}/2$，差分对的 $G_m$ 为 $\sqrt{\beta I_{SS}}$。
+**常见错误：** 使用单个器件承载全部尾电流时的 $g_m$，即 $\sqrt{2\beta I_{SS}} = 5.18$ mS。在平衡点附近，每个器件约承载 $I_{SS}/2$，差分对的 $G_m$ 为 $\sqrt{\beta I_{SS}}$。
 
-**常见错误。** 认为由于 $M_1$ 现在电流更大，$G_m$ 会随不平衡而**增大**，或者预测它会大幅下降。作为调和平均值，$G_m$ 是减小的；而且对于远小于 0.386 V 完全导向电压的输入，减小量很小（1.3 %）。
+**常见错误：** 认为由于 $M_1$ 现在电流更大，$G_m$ 会随不平衡而增大，或者预测它会大幅下降。作为调和平均值，$G_m$ 是减小的；而且对于远小于 0.386 V 完全导向电压的输入，减小量很小（1.3%）。

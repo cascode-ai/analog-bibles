@@ -1,14 +1,14 @@
 # Detailed solution - R156
 
-**Approach.** Combine KVL around the input loop, the square law for each $V_{GS}$ and $I_{D1} + I_{D2} = I_{SS}$ into the large-signal characteristic of the pair, which gives $I_{D1} - I_{D2}$; with the sum known, each current follows.
+**Approach:** Use the common source voltage and the square law to find the current difference. The fixed tail current gives the sum, so the two branch currents follow.
 
 ### Step 1 — The three equations of the pair
 
-Both devices are saturated, $\lambda = 0$, and $\beta = \mu_nC_{ox}W/L$:
+Start with both devices conducting in saturation, which requires each $V_{DS}\ge V_{GS}-V_{TH}$. The drain voltages are unspecified, so assume sufficient drain headroom. Let $I_{SS}$ denote the tail current and $\beta=\mu_nC_{ox}(W/L)$. KCL, the common source voltage, and the saturation law with $\lambda=0$ give
 
 $$I_{D1} + I_{D2} = I_{SS}, \qquad \Delta V_{in} \equiv V_{in1} - V_{in2} = V_{GS1} - V_{GS2}, \qquad V_{GS} = V_{TH} + \sqrt{\frac{2I_D}{\beta}} .$$
 
-Both sources are at $P$, so the two devices have the same $V_{TH}$, which cancels:
+The matched devices share a source node and have the same threshold voltage. The threshold terms cancel, giving
 
 $$\Delta V_{in} = \sqrt{\frac{2I_{D1}}{\beta}} - \sqrt{\frac{2I_{D2}}{\beta}} .$$
 
@@ -18,7 +18,7 @@ Square both sides and use $I_{D1} + I_{D2} = I_{SS}$:
 
 $$\Delta V_{in}^2 = \frac{2}{\beta}\left(I_{D1} + I_{D2} - 2\sqrt{I_{D1}I_{D2}}\right) = \frac{2}{\beta}\left(I_{SS} - 2\sqrt{I_{D1}I_{D2}}\right).$$
 
-Solve for the square-root term and square again:
+Before squaring again, isolate $2\sqrt{I_{D1}I_{D2}}=I_{SS}-\frac{\beta}{2}\Delta V_{in}^2$. Its nonnegative value requires $|\Delta V_{in}|\le\sqrt{2I_{SS}/\beta}$. Equality is the onset of full steering, where one current is zero. Squaring gives
 
 $$4I_{D1}I_{D2} = \left(I_{SS} - \frac{\beta}{2}\Delta V_{in}^2\right)^2 .$$
 
@@ -36,7 +36,7 @@ Taking the root with the sign of $\Delta V_{in}$ (the side with the higher gate 
 
 $$I_{D1} - I_{D2} = \frac12\,\beta\,\Delta V_{in}\sqrt{\frac{4I_{SS}}{\beta} - \Delta V_{in}^2}.$$
 
-This holds while both transistors conduct, $|\Delta V_{in}| \le \sqrt{2I_{SS}/\beta}$; beyond that, one device carries all of $I_{SS}$.
+For inputs beyond this threshold in the square-law model, the higher-gate-voltage device carries all of $I_{SS}$.
 
 ### Step 3 — Numerical values
 
@@ -65,7 +65,7 @@ I_{D2} &= \frac{I_{SS} - (I_{D1} - I_{D2})}{2} = \frac{1 - 0.1823}{2}\ \mathrm{m
 \end{aligned}
 $$
 
-**Check.** The overdrives are
+The branch currents give the following overdrives. Their difference can be checked against the input.
 
 $$
 \begin{aligned}
@@ -82,7 +82,7 @@ With $G_m = \sqrt{\beta I_{SS}} = \sqrt{(13.4\ \mathrm{mA/V^2})(1\ \mathrm{mA})}
 
 $$I_{D1} - I_{D2} \approx G_m\Delta V_{in} = (3.66\ \mathrm{mS})(50\ \mathrm{mV}) = 0.183\ \mathrm{mA},$$
 
-only 0.4 % above the exact 0.1823 mA: 50 mV is small compared with the full-steering input of 0.386 V.
+The linear estimate is about 0.4% above the exact 0.1823 mA. The 50 mV input is small compared with the 386 mV full-steering threshold.
 
 ### Result
 
@@ -90,6 +90,6 @@ $$I_{D1} \approx 0.591\ \mathrm{mA}, \qquad I_{D2} \approx 0.409\ \mathrm{mA}\qq
 
 from $I_{D1} - I_{D2} = \tfrac12\beta\Delta V_{in}\sqrt{4I_{SS}/\beta - \Delta V_{in}^2}$ with $\beta = 13.4\ \mathrm{mA/V^2}$. The side with the higher gate voltage ($M_1$) carries the larger current.
 
-**Common mistake.** Assuming that 50 mV "switches" the pair and sends the whole 1 mA to $M_1$. Complete steering requires $|\Delta V_{in}| \ge \sqrt{2I_{SS}/\beta} = 0.386$ V; at 50 mV the imbalance is only about 18 % of $I_{SS}$.
+**Common mistake:** Assuming that 50 mV "switches" the pair and sends the whole 1 mA to $M_1$. Complete steering requires $|\Delta V_{in}| \ge \sqrt{2I_{SS}/\beta} = 0.386$ V; at 50 mV the imbalance is only about 18% of $I_{SS}$.
 
-**Common mistake.** Using a wrong relation such as $\Delta I = \beta\Delta V_{in}^2$ (which gives 0.034 mA), or forgetting that the two currents must still add up to $I_{SS} = 1$ mA.
+**Common mistake:** Using a wrong relation such as $\Delta I = \beta\Delta V_{in}^2$ (which gives 0.034 mA), or forgetting that the two currents must still add up to $I_{SS} = 1$ mA.

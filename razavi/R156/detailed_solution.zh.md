@@ -1,14 +1,14 @@
 # 详细步骤 - R156
 
-**思路。** 把输入回路的 KVL、各 $V_{GS}$ 的平方律以及 $I_{D1} + I_{D2} = I_{SS}$ 结合起来，得到差分对的大信号特性，从而求出 $I_{D1} - I_{D2}$；已知两者之和，即可求出各自的电流。
+**思路：** 利用公共源极电压和平方律求电流差。尾电流固定，给出了电流之和，由此求得各支电流。
 
 ### 第 1 步 — 差分对的三个方程
 
-两个器件都处于饱和区（saturation region），$\lambda = 0$，$\beta = \mu_nC_{ox}W/L$：
+先假设两只器件均导通且工作在饱和区，各自满足 $V_{DS}\ge V_{GS}-V_{TH}$。题目未给漏极电压，因此假设漏极电压裕量充足。令 $I_{SS}$ 为尾电流，$\beta=\mu_nC_{ox}(W/L)$。由 KCL、公共源极电压和 $\lambda=0$ 时的饱和区平方律得
 
 $$I_{D1} + I_{D2} = I_{SS}, \qquad \Delta V_{in} \equiv V_{in1} - V_{in2} = V_{GS1} - V_{GS2}, \qquad V_{GS} = V_{TH} + \sqrt{\frac{2I_D}{\beta}} .$$
 
-两个源极都接在 $P$，因此两个器件的 $V_{TH}$ 相同，可以消去：
+两只匹配器件共用源极节点，阈值电压相同，两项相消后得到
 
 $$\Delta V_{in} = \sqrt{\frac{2I_{D1}}{\beta}} - \sqrt{\frac{2I_{D2}}{\beta}} .$$
 
@@ -18,7 +18,7 @@ $$\Delta V_{in} = \sqrt{\frac{2I_{D1}}{\beta}} - \sqrt{\frac{2I_{D2}}{\beta}} .$
 
 $$\Delta V_{in}^2 = \frac{2}{\beta}\left(I_{D1} + I_{D2} - 2\sqrt{I_{D1}I_{D2}}\right) = \frac{2}{\beta}\left(I_{SS} - 2\sqrt{I_{D1}I_{D2}}\right).$$
 
-解出平方根项，再平方一次：
+再次平方前，先移项得到 $2\sqrt{I_{D1}I_{D2}}=I_{SS}-\frac{\beta}{2}\Delta V_{in}^2$。该式非负，要求 $|\Delta V_{in}|\le\sqrt{2I_{SS}/\beta}$。等号对应一支电流刚好为零，尾电流开始完全转向另一支。再次平方得到
 
 $$4I_{D1}I_{D2} = \left(I_{SS} - \frac{\beta}{2}\Delta V_{in}^2\right)^2 .$$
 
@@ -36,7 +36,7 @@ $$
 
 $$I_{D1} - I_{D2} = \frac12\,\beta\,\Delta V_{in}\sqrt{\frac{4I_{SS}}{\beta} - \Delta V_{in}^2}.$$
 
-该式在两个晶体管都导通时成立，即 $|\Delta V_{in}| \le \sqrt{2I_{SS}/\beta}$；超出此范围时，一个器件承载全部 $I_{SS}$。
+在平方律模型中，输入超过这一阈值时，栅极电压较高的器件承载全部 $I_{SS}$。
 
 ### 第 3 步 — 数值
 
@@ -65,7 +65,7 @@ I_{D2} &= \frac{I_{SS} - (I_{D1} - I_{D2})}{2} = \frac{1 - 0.1823}{2}\ \mathrm{m
 \end{aligned}
 $$
 
-**验证。** 两个过驱动电压（overdrive voltage）分别为
+由两支电流可得下列过驱动电压。再用两者之差核对输入。
 
 $$
 \begin{aligned}
@@ -82,7 +82,7 @@ $$
 
 $$I_{D1} - I_{D2} \approx G_m\Delta V_{in} = (3.66\ \mathrm{mS})(50\ \mathrm{mV}) = 0.183\ \mathrm{mA},$$
 
-只比精确值 0.1823 mA 高 0.4 %：与完全导向所需的 0.386 V 输入相比，50 mV 很小。
+线性估计比精确值 0.1823 mA 约高 0.4%。50 mV 的输入远小于完全转向阈值 386 mV。
 
 ### 结果
 
@@ -90,6 +90,6 @@ $$I_{D1} \approx 0.591\ \mathrm{mA}, \qquad I_{D2} \approx 0.409\ \mathrm{mA}\qq
 
 由 $I_{D1} - I_{D2} = \tfrac12\beta\Delta V_{in}\sqrt{4I_{SS}/\beta - \Delta V_{in}^2}$（$\beta = 13.4\ \mathrm{mA/V^2}$）得到。栅极电压较高的一边（$M_1$）电流较大。
 
-**常见错误。** 以为 50 mV 就能使差分对“翻转”，把全部 1 mA 送入 $M_1$。完全导向需要 $|\Delta V_{in}| \ge \sqrt{2I_{SS}/\beta} = 0.386$ V；在 50 mV 时，电流的不平衡只有 $I_{SS}$ 的约 18 %。
+**常见错误：** 以为 50 mV 就能使差分对“翻转”，把全部 1 mA 送入 $M_1$。完全导向需要 $|\Delta V_{in}| \ge \sqrt{2I_{SS}/\beta} = 0.386$ V；在 50 mV 时，电流的不平衡只有 $I_{SS}$ 的约 18%。
 
-**常见错误。** 使用错误的关系式，如 $\Delta I = \beta\Delta V_{in}^2$（得到 0.034 mA），或者忘记两个电流之和仍须等于 $I_{SS} = 1$ mA。
+**常见错误：** 使用错误的关系式，如 $\Delta I = \beta\Delta V_{in}^2$（得到 0.034 mA），或者忘记两个电流之和仍须等于 $I_{SS} = 1$ mA。

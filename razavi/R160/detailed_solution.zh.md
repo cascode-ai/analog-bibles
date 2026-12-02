@@ -1,80 +1,48 @@
-# 详细步骤 - R160
+# 详细解答 - R160
 
-**思路。** 对 $W/L = 25/0.5$，利用平方律差分对的大信号（large-signal）特性 $I_{D1} - I_{D2} = \tfrac12\beta\Delta V\sqrt{4I_{SS}/\beta - \Delta V^2}$ 以及 $I_{D1} + I_{D2} = I_{SS}$ 求解；然后对 $W/L = 50/0.5$ 重复计算并加以比较。
+### 1. 在尾电流固定时求电流差
 
-### 第 1 步 — 大信号特性
+令 $I_{SS}$ 为尾电流，$\beta=\mu_nC_{ox}(W/L)$，$\Delta V=V_{in1}-V_{in2}$。假设漏极电压满足导通的 NMOS 处于饱和区的条件 $V_{DS}\ge V_{GS}-V_{TH}$。题设 $\lambda=0$，各管电流为 $I_{Di}=\beta V_{ov,i}^2/2$，其中 $V_{ov,i}=V_{in,i}-V_S-V_{TH}$，$V_S$ 为共同源极电压。两个器件共用源极且阈值相同，因此 $V_{ov,1}-V_{ov,2}=\Delta V$。
 
-两个器件都处于饱和区（saturation region），$\lambda = 0$。令 $\beta = \mu_nC_{ox}W/L$，$\Delta V = V_{in1} - V_{in2}$。由 $I_{D1} + I_{D2} = I_{SS}$、$\Delta V = V_{GS1} - V_{GS2}$ 和 $V_{GS} = V_{TH} + \sqrt{2I_D/\beta}$（两个器件的 $V_{TH}$ 相同），得 $\Delta V = \sqrt{2I_{D1}/\beta} - \sqrt{2I_{D2}/\beta}$。两边平方，代入电流之和，分离出 $\sqrt{I_{D1}I_{D2}}$ 后再平方一次：
-
-$$
-\begin{aligned}
-\Delta V^2 &= \frac{2}{\beta}\left(I_{SS} - 2\sqrt{I_{D1}I_{D2}}\right)\\
-4I_{D1}I_{D2} &= \left(I_{SS} - \frac{\beta}{2}\Delta V^2\right)^2\\
-(I_{D1} - I_{D2})^2 &= I_{SS}^2 - 4I_{D1}I_{D2} = \beta I_{SS}\Delta V^2 - \frac{\beta^2}{4}\Delta V^4\\
-I_{D1} - I_{D2} &= \frac{\beta}{2}\,\Delta V\sqrt{\frac{4I_{SS}}{\beta} - \Delta V^2} ,
-\end{aligned}
-$$
-
-该式在两个器件都导通时成立，即 $|\Delta V| \le \sqrt{2I_{SS}/\beta}$。
-
-### 第 2 步 — $W/L = 25/0.5$ 时的电流分配
+定义两管过驱动电压之和 $S=V_{ov,1}+V_{ov,2}$。理想尾电流源固定 $I_{D1}+I_{D2}=I_{SS}$。用两管过驱动电压的和与差，可得
 
 $$
 \begin{aligned}
-\beta &= (134\ \mu\mathrm{A/V^2})\left(\frac{25}{0.5}\right) = (134\ \mu\mathrm{A/V^2})(50) = 6.7\ \mathrm{mA/V^2},\\
-\sqrt{2I_{SS}/\beta} &= \sqrt{2(1\ \mathrm{mA})/(6.7\ \mathrm{mA/V^2})} = 0.546\ \mathrm{V} \gg 50\ \mathrm{mV}\quad\text{(both devices on)},\\
-\frac{4I_{SS}}{\beta} &= \frac{4(1\ \mathrm{mA})}{6.7\ \mathrm{mA/V^2}} = 0.5970\ \mathrm{V^2},\\
-\sqrt{0.5970 - 0.0025}\ \mathrm{V} &= \sqrt{0.5945}\ \mathrm{V} = 0.7711\ \mathrm{V},\\
-\frac{\beta}{2}\Delta V &= (3.35\ \mathrm{mA/V^2})(0.05\ \mathrm{V}) = 0.1675\ \mathrm{mA/V},\\
-I_{D1} - I_{D2} &= (0.1675\ \mathrm{mA/V})(0.7711\ \mathrm{V}) = 0.1292\ \mathrm{mA}.
+I_{SS} &= \frac{\beta}{2}(V_{ov,1}^2+V_{ov,2}^2)
+       = \frac{\beta}{4}(S^2+\Delta V^2),\\
+S &= \sqrt{\frac{4I_{SS}}{\beta}-\Delta V^2},\\
+\Delta I_D &= I_{D1}-I_{D2}
+            = \frac{\beta}{2}(V_{ov,1}-V_{ov,2})(V_{ov,1}+V_{ov,2})
+            = \frac{\beta}{2}\Delta V S.
 \end{aligned}
 $$
 
-由 $I_{D1} + I_{D2} = 1$ mA：
+两管的过驱动电压分别为 $(S+\Delta V)/2$ 和 $(S-\Delta V)/2$。两者都为正要求 $S>|\Delta V|$，即 $|\Delta V|<\sqrt{2I_{SS}/\beta}$。在等号处，一侧刚好截止，另一侧承载全部尾电流。
+
+### 2. 核对工作区并计算支路电流
+
+当 $W/L=25/0.5$ 时，$\beta=(134\ \mu\mathrm{A/V^2})(50)=6.7\ \mathrm{mA/V^2}$，电流完全转向单侧的输入幅值为 $\sqrt{2I_{SS}/\beta}\approx0.546\ \mathrm V$。器件宽度加倍后，$\beta$ 加倍至 $13.4\ \mathrm{mA/V^2}$，此幅值降为 $0.386\ \mathrm V$。两者均高于题设的 $0.050\ \mathrm V$，所以两种尺寸下均为两个器件导通。
+
+将 $W/L=25/0.5$ 的参数代入第 1 步，得到
 
 $$
 \begin{aligned}
-I_{D1} &= \frac{1 + 0.1292}{2}\ \mathrm{mA} = 0.565\ \mathrm{mA},\\
-I_{D2} &= \frac{1 - 0.1292}{2}\ \mathrm{mA} = 0.435\ \mathrm{mA}.
+S &=\sqrt{\frac{4(1\ \mathrm{mA})}{6.7\ \mathrm{mA/V^2}}-(0.050\ \mathrm V)^2}
+    \approx 0.7710\ \mathrm V,\\
+\Delta I_D&=\frac{6.7\ \mathrm{mA/V^2}}2(0.050\ \mathrm V)S
+    \approx0.12915\ \mathrm{mA}.
 \end{aligned}
 $$
 
-**验证。** $\sqrt{2(0.5646)/6.7} - \sqrt{2(0.4354)/6.7} = 0.4105 - 0.3605 = 0.0500$ V，正好还原输入。
+将电流之和与电流差相加或相减，得到 $I_{D1}=(I_{SS}+\Delta I_D)/2$ 和 $I_{D2}=(I_{SS}-\Delta I_D)/2$。第一组的结果为 $(1\pm0.12915)\ \mathrm{mA}/2$，支路 1 取加号。对 $\beta=13.4\ \mathrm{mA/V^2}$ 使用相同公式，即可比较两种尺寸。
 
-### 第 3 步 — $W/L = 50/0.5$ 时的电流分配（作比较）
+| $W/L$ | $S$（V） | $I_{D1}$（mA） | $I_{D2}$（mA） | $\Delta I_D$（mA） |
+|---|---:|---:|---:|---:|
+| $25/0.5$ | 0.7710 | 0.5646 | 0.4354 | 0.1292 |
+| $50/0.5$ | 0.5441 | 0.5911 | 0.4089 | 0.1823 |
 
-$$
-\begin{aligned}
-\beta &= 13.4\ \mathrm{mA/V^2}, \qquad \frac{4I_{SS}}{\beta} = 0.2985\ \mathrm{V^2},\\
-\sqrt{0.2985 - 0.0025}\ \mathrm{V} &= 0.5441\ \mathrm{V},\\
-I_{D1} - I_{D2} &= (6.7\ \mathrm{mA/V^2})(0.05\ \mathrm{V})(0.5441\ \mathrm{V}) = 0.1823\ \mathrm{mA},\\
-I_{D1} &= 0.591\ \mathrm{mA}, \qquad I_{D2} = 0.409\ \mathrm{mA}.
-\end{aligned}
-$$
+两种尺寸下，输入电压较高的支路 1 都承载较大的电流，两支路的电流相加均为 $1\ \mathrm{mA}$。
 
-### 第 4 步 — 比较
+### 3. 比较两种尺寸的电流差
 
-| $W/L$ | $\beta$ | 平衡时的 $V_{ov}$ | $I_{D1}$ / $I_{D2}$ | $I_{D1} - I_{D2}$ | 不平衡度 $\Delta I/I_{SS}$ |
-|---|---|---|---|---|---|
-| 25/0.5 | 6.7 mA/V² | 0.386 V | 0.565 / 0.435 mA | 0.129 mA | 12.9 % |
-| 50/0.5 | 13.4 mA/V² | 0.273 V | 0.591 / 0.409 mA | 0.182 mA | 18.2 % |
-
-电流差之比为
-
-$$\frac{0.1292}{0.1823} = 0.709 \approx \frac{1}{\sqrt2},$$
-
-这与 $I_{D1} - I_{D2} \approx G_m\Delta V$、$G_m = \sqrt{\beta I_{SS}}$ 的预期一致：把 $\beta$ 减半会使 $G_m$ 缩小 $\sqrt2$ 倍。数值上，$G_m = \sqrt{(6.7\ \mathrm{mA/V^2})(1\ \mathrm{mA})} = 2.59$ mS 给出 $(2.59\ \mathrm{mS})(50\ \mathrm{mV}) = 0.129$ mA，与精确值相差在 0.3 % 以内。
-
-所以较窄的差分对**灵敏度较低**（$G_m$ 较小），但**线性度更好**：它的过驱动电压（overdrive voltage）大 $\sqrt2$ 倍，因此 50 mV 只占其输入范围的较小部分（完全导向发生在 0.546 V 而不是 0.386 V）。
-
-### 结果
-
-对于 $W/L = 25/0.5$：$I_{D1} \approx 0.565$ mA，$I_{D2} \approx 0.435$ mA（$I_{D1} - I_{D2} \approx 0.129$ mA）。
-
-对于 $W/L = 50/0.5$：$I_{D1} \approx 0.591$ mA，$I_{D2} \approx 0.409$ mA（$0.182$ mA）。
-
-较窄的器件导向的电流约为后者的 $1/\sqrt2$：$G_m$ 较低，但差分对的线性度更好。
-
-**常见错误。** 认为较窄的差分对因为“器件较弱”而产生**更大**的不平衡。不平衡量 $\approx\sqrt{\beta I_{SS}}\,\Delta V$，随 $\beta$ 减小而减小。
-
-**常见错误。** 得出的电流之和不等于 $I_{SS} = 1$ mA，例如在固定 $V_P$ 的情况下对每个器件分别使用平方律。尾电流源固定了电流之和，而 $V_P$ 会随之调整。
+两组电流差之比为 $0.1292/0.1823\approx0.709$。当 $|\Delta V|\ll\sqrt{2I_{SS}/\beta}$ 时，可在第 1 步的根号内取 $\Delta V^2\approx0$，得到 $\Delta I_D\approx G_{m0}\Delta V$，其中 $G_{m0}=\sqrt{\beta I_{SS}}$。因此，$\beta$ 减半后，电流差约为原来的 $1/\sqrt2$。估算的相对误差 $|G_{m0}\Delta V/\Delta I_D-1|$ 在 $25/0.5$ 时约为 0.21%，在 $50/0.5$ 时约为 0.42%。

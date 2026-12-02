@@ -2,11 +2,15 @@
 
 ## Reference answer
 
-Each output can swing between $V_{DD} = 3$ V and $V_{in,CM} - V_{TH1} \approx 0.44$ V, i.e. ≈ 2.56 V peak-to-peak single-ended, or ≈ 5.1 V peak-to-peak differential (centered on an output CM level of ≈ 1.72 V). Without body effect: 0.5 V, 2.5 V and 5.0 V.
-- $M_1$, $M_2$ must stay saturated: $V_{out} \ge V_{in} - V_{TH1}$; with small input swing this is $V_{in,CM} - V_{TH1}$. The upper limit is $V_{DD}$ (output when the transistor's current goes to zero).
-- Overdrive at 0.25 mA: $\sqrt{2(0.25\ \mathrm{mA})/(134\ \mu \times 100)} = 0.193$ V. $V_P = 1.2 - 0.193 - V_{TH1}$ and $V_{TH1} = 0.7 + 0.45(\sqrt{0.9 + V_P} - \sqrt{0.9})$ give $V_P \approx 0.25$ V, $V_{TH1} \approx 0.756$ V, so $V_{out,min} \approx 0.444$ V.
-- Swing per output: 3 − 0.444 ≈ 2.56 V pp; differential $2 \times 2.56 \approx 5.1$ V pp (requires the output CM level at the middle, $(3 + 0.444)/2 \approx 1.72$ V).
+Using the quiescent threshold for the small-input-swing estimate, each output ranges from $V_{out,min}\approx0.444$ V to $V_{DD}=3$ V. The resulting swings are 2.56 V peak-to-peak single-ended and 5.11 V peak-to-peak differential.
+
+- Saturation requires $V_{out}\ge V_{in}-V_{TH}$. At the balanced current $I_{SS}/2$, the saturation square law gives $V_{ov}=\sqrt{2(I_{SS}/2)/[\mu_n C_{ox}(W/L)]}\approx0.193$ V. The grounded-bulk body-effect equation and $V_P=V_{in,CM}-V_{ov}-V_{TH}$ give $V_P\approx0.251$ V and $V_{TH}\approx0.756$ V, so $V_{out,min}\approx V_{in,CM}-V_{TH}$.
+- With resistive loads the upper limit is $V_{DD}$ as branch current tends to zero. The differential peak-to-peak swing is $2(V_{DD}-V_{out,min})$ with the outputs swinging in opposite directions about $(V_{DD}+V_{out,min})/2\approx1.72$ V.
+- Neglecting body effect gives a 0.5 V lower limit and swings of 2.5 V single-ended and 5.0 V differential, both peak-to-peak.
 
 ## Grading notes
 
-+2: lower limit $V_{in,CM} - V_{TH}$ with body effect (≈ 0.44 V, ±0.02 V) and upper limit $V_{DD}$, giving ≈ 2.55 V pp single-ended or ≈ 5.1 V pp differential (either clearly stated). +1: body effect neglected (0.5 V, 2.5 V, 5.0 V) with otherwise correct reasoning, or the right limits with an arithmetic slip. 0: correct limit expressions without numbers. -2 (asserted as fact): lower limit taken as $V_{in,CM} - V_{GS}$ or as the overdrive only (e.g., 0.19 V), upper limit below $V_{DD}$ for a resistive load (e.g., $V_{DD} - V_{TH}$), or swing computed from the tail headroom.
+- +2: Lower limit $V_{in,CM}-V_{TH}$ with body effect (about 0.44 V, ±0.02 V) and upper limit $V_{DD}$, giving about 2.55 V peak-to-peak single-ended or about 5.1 V peak-to-peak differential, with either convention clearly stated.
+- +1: Body effect neglected (0.5 V, 2.5 V and 5.0 V) with otherwise correct reasoning, or correct limits with an arithmetic slip.
+- 0: Correct limit expressions without numbers.
+- -2 (asserted as fact): Taking the lower limit as $V_{in,CM}-V_{GS}$ or as the overdrive alone (e.g., 0.19 V), assigning a resistive-load upper limit below $V_{DD}$ (e.g., $V_{DD}-V_{TH}$), or calculating swing from tail headroom.

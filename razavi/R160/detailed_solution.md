@@ -1,80 +1,48 @@
 # Detailed solution - R160
 
-**Approach.** Use the large-signal characteristic of the square-law pair, $I_{D1} - I_{D2} = \tfrac12\beta\Delta V\sqrt{4I_{SS}/\beta - \Delta V^2}$, with $I_{D1} + I_{D2} = I_{SS}$, for $W/L = 25/0.5$; then repeat for $W/L = 50/0.5$ and compare.
+### 1. Find the current difference for a fixed tail current
 
-### Step 1 — Large-signal characteristic
+Let $I_{SS}$ be the tail current, $\beta=\mu_nC_{ox}(W/L)$, and $\Delta V=V_{in1}-V_{in2}$. Assume the drain voltages allow each conducting NMOS to remain in saturation ($V_{DS}\ge V_{GS}-V_{TH}$). With $\lambda=0$, the current in each device is $I_{Di}=\beta V_{ov,i}^2/2$, where $V_{ov,i}=V_{in,i}-V_S-V_{TH}$ and $V_S$ is the common-source voltage. The common source and equal thresholds give $V_{ov,1}-V_{ov,2}=\Delta V$.
 
-Both devices are saturated, with $\lambda = 0$. Let $\beta = \mu_nC_{ox}W/L$ and $\Delta V = V_{in1} - V_{in2}$. With $I_{D1} + I_{D2} = I_{SS}$, $\Delta V = V_{GS1} - V_{GS2}$ and $V_{GS} = V_{TH} + \sqrt{2I_D/\beta}$ (same $V_{TH}$ for both devices), $\Delta V = \sqrt{2I_{D1}/\beta} - \sqrt{2I_{D2}/\beta}$. Square, substitute the sum, isolate $\sqrt{I_{D1}I_{D2}}$ and square again:
-
-$$
-\begin{aligned}
-\Delta V^2 &= \frac{2}{\beta}\left(I_{SS} - 2\sqrt{I_{D1}I_{D2}}\right)\\
-4I_{D1}I_{D2} &= \left(I_{SS} - \frac{\beta}{2}\Delta V^2\right)^2\\
-(I_{D1} - I_{D2})^2 &= I_{SS}^2 - 4I_{D1}I_{D2} = \beta I_{SS}\Delta V^2 - \frac{\beta^2}{4}\Delta V^4\\
-I_{D1} - I_{D2} &= \frac{\beta}{2}\,\Delta V\sqrt{\frac{4I_{SS}}{\beta} - \Delta V^2} ,
-\end{aligned}
-$$
-
-valid while both devices conduct, $|\Delta V| \le \sqrt{2I_{SS}/\beta}$.
-
-### Step 2 — Sharing for $W/L = 25/0.5$
+Define the sum $S=V_{ov,1}+V_{ov,2}$. The ideal tail source sets $I_{D1}+I_{D2}=I_{SS}$. Using the sum and difference of the two overdrives,
 
 $$
 \begin{aligned}
-\beta &= (134\ \mu\mathrm{A/V^2})\left(\frac{25}{0.5}\right) = (134\ \mu\mathrm{A/V^2})(50) = 6.7\ \mathrm{mA/V^2},\\
-\sqrt{2I_{SS}/\beta} &= \sqrt{2(1\ \mathrm{mA})/(6.7\ \mathrm{mA/V^2})} = 0.546\ \mathrm{V} \gg 50\ \mathrm{mV}\quad\text{(both devices on)},\\
-\frac{4I_{SS}}{\beta} &= \frac{4(1\ \mathrm{mA})}{6.7\ \mathrm{mA/V^2}} = 0.5970\ \mathrm{V^2},\\
-\sqrt{0.5970 - 0.0025}\ \mathrm{V} &= \sqrt{0.5945}\ \mathrm{V} = 0.7711\ \mathrm{V},\\
-\frac{\beta}{2}\Delta V &= (3.35\ \mathrm{mA/V^2})(0.05\ \mathrm{V}) = 0.1675\ \mathrm{mA/V},\\
-I_{D1} - I_{D2} &= (0.1675\ \mathrm{mA/V})(0.7711\ \mathrm{V}) = 0.1292\ \mathrm{mA}.
+I_{SS} &= \frac{\beta}{2}(V_{ov,1}^2+V_{ov,2}^2)
+       = \frac{\beta}{4}(S^2+\Delta V^2),\\
+S &= \sqrt{\frac{4I_{SS}}{\beta}-\Delta V^2},\\
+\Delta I_D &= I_{D1}-I_{D2}
+            = \frac{\beta}{2}(V_{ov,1}-V_{ov,2})(V_{ov,1}+V_{ov,2})
+            = \frac{\beta}{2}\Delta V S.
 \end{aligned}
 $$
 
-With $I_{D1} + I_{D2} = 1$ mA:
+The two overdrives are $(S+\Delta V)/2$ and $(S-\Delta V)/2$. Both are positive when $S>|\Delta V|$, which gives $|\Delta V|<\sqrt{2I_{SS}/\beta}$. At equality one branch reaches cutoff and the other carries the full tail current.
+
+### 2. Check the range and calculate the branch currents
+
+For $W/L=25/0.5$, $\beta=(134\ \mu\mathrm{A/V^2})(50)=6.7\ \mathrm{mA/V^2}$. The full-steering threshold is $\sqrt{2I_{SS}/\beta}\approx0.546\ \mathrm V$. Doubling the width doubles $\beta$ to $13.4\ \mathrm{mA/V^2}$ and lowers the threshold to $0.386\ \mathrm V$. Both thresholds exceed the applied $0.050\ \mathrm V$, so both devices conduct in either case.
+
+Using step 1 at $W/L=25/0.5$,
 
 $$
 \begin{aligned}
-I_{D1} &= \frac{1 + 0.1292}{2}\ \mathrm{mA} = 0.565\ \mathrm{mA},\\
-I_{D2} &= \frac{1 - 0.1292}{2}\ \mathrm{mA} = 0.435\ \mathrm{mA}.
+S &=\sqrt{\frac{4(1\ \mathrm{mA})}{6.7\ \mathrm{mA/V^2}}-(0.050\ \mathrm V)^2}
+    \approx 0.7710\ \mathrm V,\\
+\Delta I_D&=\frac{6.7\ \mathrm{mA/V^2}}2(0.050\ \mathrm V)S
+    \approx0.12915\ \mathrm{mA}.
 \end{aligned}
 $$
 
-**Check.** $\sqrt{2(0.5646)/6.7} - \sqrt{2(0.4354)/6.7} = 0.4105 - 0.3605 = 0.0500$ V, which reproduces the input.
+Adding and subtracting the current sum and difference gives $I_{D1}=(I_{SS}+\Delta I_D)/2$ and $I_{D2}=(I_{SS}-\Delta I_D)/2$. For the first pair this gives $(1\pm0.12915)\ \mathrm{mA}/2$, with the plus sign for branch 1. Use the same formulas at $\beta=13.4\ \mathrm{mA/V^2}$ to compare both sizes.
 
-### Step 3 — Sharing for $W/L = 50/0.5$ (for comparison)
+| $W/L$ | $S$ (V) | $I_{D1}$ (mA) | $I_{D2}$ (mA) | $\Delta I_D$ (mA) |
+|---|---:|---:|---:|---:|
+| $25/0.5$ | 0.7710 | 0.5646 | 0.4354 | 0.1292 |
+| $50/0.5$ | 0.5441 | 0.5911 | 0.4089 | 0.1823 |
 
-$$
-\begin{aligned}
-\beta &= 13.4\ \mathrm{mA/V^2}, \qquad \frac{4I_{SS}}{\beta} = 0.2985\ \mathrm{V^2},\\
-\sqrt{0.2985 - 0.0025}\ \mathrm{V} &= 0.5441\ \mathrm{V},\\
-I_{D1} - I_{D2} &= (6.7\ \mathrm{mA/V^2})(0.05\ \mathrm{V})(0.5441\ \mathrm{V}) = 0.1823\ \mathrm{mA},\\
-I_{D1} &= 0.591\ \mathrm{mA}, \qquad I_{D2} = 0.409\ \mathrm{mA}.
-\end{aligned}
-$$
+The larger input on side 1 gives that side the higher current in both cases, and the branch currents add to $1\ \mathrm{mA}$.
 
-### Step 4 — Comparison
+### 3. Compare the imbalance
 
-| $W/L$ | $\beta$ | $V_{ov}$ at equilibrium | $I_{D1}$ / $I_{D2}$ | $I_{D1} - I_{D2}$ | imbalance $\Delta I/I_{SS}$ |
-|---|---|---|---|---|---|
-| 25/0.5 | 6.7 mA/V² | 0.386 V | 0.565 / 0.435 mA | 0.129 mA | 12.9 % |
-| 50/0.5 | 13.4 mA/V² | 0.273 V | 0.591 / 0.409 mA | 0.182 mA | 18.2 % |
-
-The ratio of the current differences is
-
-$$\frac{0.1292}{0.1823} = 0.709 \approx \frac{1}{\sqrt2},$$
-
-as expected from $I_{D1} - I_{D2} \approx G_m\Delta V$ with $G_m = \sqrt{\beta I_{SS}}$: halving $\beta$ divides $G_m$ by $\sqrt2$. Numerically, $G_m = \sqrt{(6.7\ \mathrm{mA/V^2})(1\ \mathrm{mA})} = 2.59$ mS gives $(2.59\ \mathrm{mS})(50\ \mathrm{mV}) = 0.129$ mA, within 0.3 % of the exact value.
-
-So the narrower pair is **less sensitive** (lower $G_m$) but **more linear**: its overdrive is $\sqrt2$ larger, so 50 mV is a smaller fraction of its input range (full steering at 0.546 V instead of 0.386 V).
-
-### Result
-
-For $W/L = 25/0.5$: $I_{D1} \approx 0.565$ mA and $I_{D2} \approx 0.435$ mA ($I_{D1} - I_{D2} \approx 0.129$ mA).
-
-For $W/L = 50/0.5$: $I_{D1} \approx 0.591$ mA and $I_{D2} \approx 0.409$ mA ($0.182$ mA).
-
-The narrower devices steer about $1/\sqrt2$ as much current: lower $G_m$, but a more linear pair.
-
-**Common mistake.** Concluding that the narrower pair gives the *larger* imbalance because "its devices are weaker". The imbalance is $\approx\sqrt{\beta I_{SS}}\,\Delta V$, which shrinks with $\beta$.
-
-**Common mistake.** Producing currents that do not add up to $I_{SS} = 1$ mA, for example by applying the square law to each device with a fixed $V_P$. The tail source fixes the sum, and $V_P$ adjusts.
+The ratio of the two current differences is $0.1292/0.1823\approx0.709$. For $|\Delta V|\ll\sqrt{2I_{SS}/\beta}$, setting $\Delta V^2\approx0$ inside the square root in step 1 gives $\Delta I_D\approx G_{m0}\Delta V$ with $G_{m0}=\sqrt{\beta I_{SS}}$. This explains why halving $\beta$ makes the imbalance about $1/\sqrt2$ as large. The relative error of the estimate, $|G_{m0}\Delta V/\Delta I_D-1|$, is about 0.21% for $25/0.5$ and 0.42% for $50/0.5$.

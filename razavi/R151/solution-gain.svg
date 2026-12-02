@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="446" viewBox="0 0 768 446" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">Differential gain versus supply voltage</title>
+<desc id="desc">The two example loads show whether the input devices reach saturation in the supply range.</desc>
+<rect width="768" height="446" fill="#ffffff"/>
+<g font-family="Arial, Microsoft YaHei, sans-serif">
+<text x="104" y="34" fill="#263348" text-anchor="start" font-size="15">Example loads, λ = 0.1 V⁻¹</text>
+<path d="M105 61L139 61" fill="none" stroke="#145b9b" stroke-width="3"/>
+<text x="150" y="66" fill="#263348" text-anchor="start" font-size="15">RD = 2 kΩ</text>
+<path d="M315 61L349 61" fill="none" stroke="#a64c18" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="360" y="66" fill="#263348" text-anchor="start" font-size="15">RD = 10 kΩ</text>
+<path d="M104 330L730 330" fill="none" stroke="#e0e7ef" stroke-width="1"/>
+<path d="M99 330L104 330" fill="none" stroke="#263348" stroke-width="1"/>
+<text x="93" y="335" fill="#263348" text-anchor="end" font-size="14">0</text>
+<path d="M104 293.538L730 293.538" fill="none" stroke="#e0e7ef" stroke-width="1"/>
+<path d="M99 293.538L104 293.538" fill="none" stroke="#263348" stroke-width="1"/>
+<text x="93" y="298.538" fill="#263348" text-anchor="end" font-size="14">1</text>
+<path d="M104 257.077L730 257.077" fill="none" stroke="#e0e7ef" stroke-width="1"/>
+<path d="M99 257.077L104 257.077" fill="none" stroke="#263348" stroke-width="1"/>
+<text x="93" y="262.077" fill="#263348" text-anchor="end" font-size="14">2</text>
+<path d="M104 220.615L730 220.615" fill="none" stroke="#e0e7ef" stroke-width="1"/>
+<path d="M99 220.615L104 220.615" fill="none" stroke="#263348" stroke-width="1"/>
+<text x="93" y="225.615" fill="#263348" text-anchor="end" font-size="14">3</text>
+<path d="M104 184.154L730 184.154" fill="none" stroke="#e0e7ef" stroke-width="1"/>
+<path d="M99 184.154L104 184.154" fill="none" stroke="#263348" stroke-width="1"/>
+<text x="93" y="189.154" fill="#263348" text-anchor="end" font-size="14">4</text>
+<path d="M104 147.692L730 147.692" fill="none" stroke="#e0e7ef" stroke-width="1"/>
+<path d="M99 147.692L104 147.692" fill="none" stroke="#263348" stroke-width="1"/>
+<text x="93" y="152.692" fill="#263348" text-anchor="end" font-size="14">5</text>
+<path d="M104 111.231L730 111.231" fill="none" stroke="#e0e7ef" stroke-width="1"/>
+<path d="M99 111.231L104 111.231" fill="none" stroke="#263348" stroke-width="1"/>
+<text x="93" y="116.231" fill="#263348" text-anchor="end" font-size="14">6</text>
+<path d="M325.201 93L325.201 330" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M344.501 93L344.501 330" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M104 93L104 330" fill="none" stroke="#263348" stroke-width="1.4"/>
+<path d="M104 330L730 330" fill="none" stroke="#263348" stroke-width="1.4"/>
+<path d="M104 330L104 335" fill="none" stroke="#263348" stroke-width="1"/>
+<text x="104" y="353" fill="#263348" text-anchor="middle" font-size="14">0</text>
+<path d="M208.333 330L208.333 335" fill="none" stroke="#263348" stroke-width="1"/>
+<text x="208.333" y="353" fill="#263348" text-anchor="middle" font-size="14">0.5</text>
+<path d="M417 330L417 335" fill="none" stroke="#263348" stroke-width="1"/>
+<text x="417" y="353" fill="#263348" text-anchor="middle" font-size="14">1.5</text>
+<path d="M521.333 330L521.333 335" fill="none" stroke="#263348" stroke-width="1"/>
+<text x="521.333" y="353" fill="#263348" text-anchor="middle" font-size="14">2</text>
+<path d="M625.667 330L625.667 335" fill="none" stroke="#263348" stroke-width="1"/>
+<text x="625.667" y="353" fill="#263348" text-anchor="middle" font-size="14">2.5</text>
+<path d="M730 330L730 335" fill="none" stroke="#263348" stroke-width="1"/>
+<text x="730" y="353" fill="#263348" text-anchor="middle" font-size="14">3</text>
+<text x="417" y="376" fill="#263348" text-anchor="middle" font-size="15">Supply voltage VDD (V)</text>
+<text x="36" y="211.5" fill="#263348" text-anchor="middle" font-size="15" transform="rotate(-90 36 211.5)">Differential gain magnitude |Av|</text>
+<path d="M104 330 L107.253 329.957 L110.506 329.913 L113.759 329.868 L117.012 329.822 L120.265 329.775 L123.518 329.726 L126.771 329.676 L130.024 329.624 L133.277 329.572 L136.529 329.517 L139.782 329.461 L143.035 329.404 L146.288 329.344 L149.541 329.283 L152.794 329.22 L156.047 329.155 L159.3 329.087 L162.553 329.018 L165.806 328.946 L169.059 328.872 L172.312 328.795 L175.565 328.715 L178.818 328.633 L182.071 328.547 L185.324 328.458 L188.577 328.365 L191.83 328.269 L195.083 328.169 L198.336 328.064 L201.588 327.955 L204.841 327.841 L208.094 327.722 L211.347 327.597 L214.6 327.467 L217.853 327.329 L221.106 327.185 L224.359 327.033 L227.612 326.873 L230.865 326.704 L234.118 326.524 L237.371 326.334 L240.624 326.133 L243.877 325.918 L247.13 325.688 L250.383 325.443 L253.636 325.179 L256.889 324.896 L260.142 324.589 L263.395 324.258 L266.647 323.897 L269.9 323.503 L273.153 323.071 L276.406 322.594 L279.659 322.066 L282.912 321.478 L286.165 320.817 L289.418 320.07 L292.671 319.219 L295.924 318.24 L299.177 317.103 L302.43 315.767 L305.683 314.178 L308.936 312.262 L312.189 309.915 L315.442 306.993 L318.695 303.29 L321.948 298.505 L325.201 292.195 L326.005 290.334 L326.809 288.34 L327.613 286.2 L328.417 283.899 L329.222 281.419 L330.026 278.743 L330.83 275.847 L331.634 272.706 L332.438 269.29 L333.242 265.566 L334.047 261.492 L334.851 257.022 L335.655 252.098 L336.459 246.653 L337.263 240.604 L338.068 233.852 L338.872 226.273 L339.676 217.712 L340.48 207.976 L341.284 196.813 L342.088 183.897 L342.893 168.795 L343.697 150.915 L344.501 129.434 L350.008 129.145 L355.515 128.858 L361.022 128.571 L366.53 128.284 L372.037 127.997 L377.544 127.711 L383.051 127.425 L388.558 127.14 L394.065 126.855 L399.572 126.57 L405.079 126.286 L410.587 126.002 L416.094 125.719 L421.601 125.436 L427.108 125.153 L432.615 124.87 L438.122 124.588 L443.629 124.307 L449.136 124.025 L454.644 123.744 L460.151 123.464 L465.658 123.184 L471.165 122.904 L476.672 122.624 L482.179 122.345 L487.686 122.066 L493.193 121.788 L498.701 121.509 L504.208 121.232 L509.715 120.954 L515.222 120.677 L520.729 120.4 L526.236 120.124 L531.743 119.848 L537.251 119.572 L542.758 119.297 L548.265 119.022 L553.772 118.747 L559.279 118.473 L564.786 118.199 L570.293 117.925 L575.8 117.652 L581.308 117.379 L586.815 117.106 L592.322 116.833 L597.829 116.561 L603.336 116.29 L608.843 116.018 L614.35 115.747 L619.857 115.476 L625.365 115.206 L630.872 114.936 L636.379 114.666 L641.886 114.397 L647.393 114.127 L652.9 113.859 L658.407 113.59 L663.914 113.322 L669.422 113.054 L674.929 112.786 L680.436 112.519 L685.943 112.252 L691.45 111.985 L696.957 111.719 L702.464 111.453 L707.971 111.187 L713.479 110.922 L718.986 110.657 L724.493 110.392 L730 110.127" fill="none" stroke="#145b9b" stroke-width="3" stroke-linejoin="round"/>
+<path d="M104 330 L110.26 329.979 L116.52 329.957 L122.78 329.935 L129.04 329.913 L135.3 329.891 L141.56 329.868 L147.82 329.845 L154.08 329.822 L160.34 329.799 L166.6 329.775 L172.86 329.75 L179.12 329.726 L185.38 329.701 L191.64 329.675 L197.9 329.65 L204.16 329.624 L210.42 329.597 L216.68 329.57 L222.94 329.543 L229.2 329.515 L235.46 329.487 L241.72 329.459 L247.98 329.43 L254.24 329.4 L260.5 329.37 L266.76 329.34 L273.02 329.309 L279.28 329.277 L285.54 329.245 L291.8 329.213 L298.06 329.18 L304.32 329.146 L310.58 329.112 L316.84 329.077 L323.1 329.041 L329.36 329.005 L335.62 328.969 L341.88 328.931 L348.14 328.893 L354.4 328.854 L360.66 328.814 L366.92 328.774 L373.18 328.733 L379.44 328.691 L385.7 328.648 L391.96 328.604 L398.22 328.559 L404.48 328.513 L410.74 328.467 L417 328.419 L423.26 328.37 L429.52 328.321 L435.78 328.27 L442.04 328.218 L448.3 328.164 L454.56 328.11 L460.82 328.054 L467.08 327.996 L473.34 327.938 L479.6 327.877 L485.86 327.816 L492.12 327.752 L498.38 327.687 L504.64 327.62 L510.9 327.552 L517.16 327.481 L523.42 327.408 L529.68 327.333 L535.94 327.256 L542.2 327.177 L548.46 327.095 L554.72 327.01 L560.98 326.923 L567.24 326.833 L573.5 326.74 L579.76 326.644 L586.02 326.544 L592.28 326.44 L598.54 326.333 L604.8 326.221 L611.06 326.106 L617.32 325.985 L623.58 325.86 L629.84 325.729 L636.1 325.592 L642.36 325.45 L648.62 325.301 L654.88 325.144 L661.14 324.98 L667.4 324.807 L673.66 324.625 L679.92 324.434 L686.18 324.231 L692.44 324.016 L698.7 323.788 L704.96 323.545 L711.22 323.286 L717.48 323.008 L723.74 322.71 L730 322.388" fill="none" stroke="#a64c18" stroke-width="3" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<circle cx="325.201" cy="292.195" r="4" fill="#ffffff" stroke="#145b9b" stroke-width="2"/>
+<circle cx="344.501" cy="129.434" r="4" fill="#ffffff" stroke="#145b9b" stroke-width="2"/>
+<text x="105" y="410" fill="#263348" text-anchor="start" font-size="15">2 kΩ boundaries: tail saturation at 1.060 V, input saturation at 1.153 V.</text>
+</g>
+</svg>
