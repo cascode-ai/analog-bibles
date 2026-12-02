@@ -334,14 +334,14 @@ function shot(p){
   let c=$('wafer'), w=c.clientWidth, h=c.clientHeight, A=w/h, F=2.1*Math.min(1,A/.97);
   let approach=smooth(.12,.57,p), turn=smooth(.18,.67,p), close=smooth(.35,.78,p);
   let macroD=innerWidth<1100?1.85:1.57;
-  let baseD=(mobile?1.5:mix(macroD,2.48,viewBlend))*mix(1,mobile?.86:.8,focus.k);
+  let baseD=(mobile?2.28:mix(macroD,2.48,viewBlend))*mix(1,mobile?.84:.8,focus.k);
   let dist=baseD*Math.exp(Math.log(.105/baseD)*close);
   let rx=(mix(mix(.30,.17,viewBlend),0,turn)+orbit.x+mouse.y*.22)*(1-turn);
   let ry=(mix(-.22,0,turn)+orbit.y+mouse.x*.26)*(1-turn);
   let rz=(mix(-.32,0,turn)+orbit.z)*(1-turn);
   let [ex,ey]=rot(rx,ry,rz);
   let q=pointByID[selected[1]], vx=q.x*GRID, vy=-q.y*GRID;
-  let centerX=mobile?0:mix(.44,.34,viewBlend)*A*baseD/F*(1-approach), centerY=(mobile?-.5*mix(1,.35,focus.k)*baseD/F:mix(.055,0,viewBlend))*(1-approach);
+  let centerX=mobile?0:mix(.44,.34,viewBlend)*A*baseD/F*(1-approach), centerY=(mobile?0:mix(.055,0,viewBlend))*(1-approach);
   let fx=focus.x*(1-approach), fy=focus.y*(1-approach);
   let center=[centerX-(ex[0]*vx+ey[0]*vy)*approach-(ex[0]*fx+ey[0]*fy),centerY-(ex[1]*vx+ey[1]*vy)*approach-(ex[1]*fx+ey[1]*fy),-(ex[2]*vx+ey[2]*vy)*approach-(ex[2]*fx+ey[2]*fy)];
   dist*=mix(1.05,1,smooth(0,1,intro));
