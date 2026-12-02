@@ -1,49 +1,31 @@
-# 详细步骤 - R159
+# 详细解答 - R159
 
-**思路。** 平衡时每个器件流过 $I_{SS}/2$，因此由平方律得 $V_{ov} = \sqrt{I_{SS}/(\mu_nC_{ox}W/L)}$；对两种宽长比（aspect ratio）分别求值，即可看出过驱动电压如何随 $W/L$ 变化。
+### 1. 求每个器件的电流和过驱动电压
 
-### 第 1 步 — 平衡时的过驱动电压
+平衡时 $V_{in1}=V_{in2}$。两个匹配的 NMOS 共用源极且阈值相同，因此过驱动电压 $V_{ov}=V_{GS}-V_{TH}$ 相等。采用饱和区平方律，要求漏极电压足以满足 $V_{DS}\ge V_{ov}$。题设 $\lambda=0$，因此过驱动电压相同的两管电流也相同。理想尾电流源提供 $I_{SS}$，所以
 
-平衡时（$V_{in1} = V_{in2}$），两个相同器件的 $V_{GS}$ 和 $V_{TH}$ 都相等，且 $\lambda = 0$，因此 $I_{D1} = I_{D2} = I_{SS}/2 = 0.5$ mA。令 $\beta = \mu_nC_{ox}W/L$：
+$$
+I_{D1}+I_{D2}=I_{SS},\qquad I_{D1}=I_{D2}=I_{SS}/2.
+$$
+
+单管电流为 $I_D=\beta V_{ov}^2/2$，其中 $\beta=\mu_nC_{ox}(W/L)$。令其等于 $I_{SS}/2$，并对导通的 NMOS 取正根，得到
+
+$$
+V_{ov}=\sqrt{\frac{I_{SS}}{\beta}}.
+$$
+
+### 2. 计算并比较两种尺寸
+
+当 $W/L=25/0.5=50$ 时，器件系数和过驱动电压为
 
 $$
 \begin{aligned}
-\frac{I_{SS}}{2} &= \frac12\,\beta\,V_{ov}^2\\
-V_{ov} &= \sqrt{\frac{I_{SS}}{\beta}} .
+\beta &=(134\ \mu\mathrm{A/V^2})(50)=6.7\ \mathrm{mA/V^2},\\
+V_{ov}&=\sqrt{\frac{1\ \mathrm{mA}}{6.7\ \mathrm{mA/V^2}}}
+       \approx 0.386\ \mathrm V.
 \end{aligned}
 $$
 
-### 第 2 步 — $W/L = 25/0.5$ 时的数值
+当 $W/L=50/0.5=100$ 时，$\beta$ 加倍至 $13.4\ \mathrm{mA/V^2}$。代入同一公式得 $V_{ov}=\sqrt{1\ \mathrm{mA}/(13.4\ \mathrm{mA/V^2})}\approx 0.273\ \mathrm V$。
 
-$$
-\begin{aligned}
-\frac{W}{L} &= \frac{25}{0.5} = 50,\\
-\beta &= (134\ \mu\mathrm{A/V^2})(50) = 6.7\ \mathrm{mA/V^2},\\
-V_{ov} &= \sqrt{\frac{1\ \mathrm{mA}}{6.7\ \mathrm{mA/V^2}}} = \sqrt{0.1493\ \mathrm{V^2}} = 0.386\ \mathrm{V}.
-\end{aligned}
-$$
-
-### 第 3 步 — 与 $W/L = 50/0.5$ 比较
-
-对于 $W/L = 100$，$\beta = 13.4\ \mathrm{mA/V^2}$，
-
-$$V_{ov} = \sqrt{\frac{1\ \mathrm{mA}}{13.4\ \mathrm{mA/V^2}}} = \sqrt{0.0746\ \mathrm{V^2}} = 0.273\ \mathrm{V}.$$
-
-电流固定时 $V_{ov} \propto 1/\sqrt{W/L}$：
-
-$$\frac{V_{ov}(25/0.5)}{V_{ov}(50/0.5)} = \sqrt{\frac{(W/L)_{50/0.5}}{(W/L)_{25/0.5}}} = \sqrt{\frac{100}{50}} = \sqrt2 = 1.414, \qquad \frac{0.386}{0.273} = 1.414\ \checkmark$$
-
-为了流过同样的 0.5 mA，较窄的器件需要两倍的过驱动电压平方。对差分对而言，这意味着：
-
-- 跨导（transconductance）较低：$g_m = 2I_D/V_{ov}$ 从 $2(0.5\ \mathrm{mA})/0.273\ \mathrm{V} = 3.66$ mS 降到 $2(0.5\ \mathrm{mA})/0.386\ \mathrm{V} = 2.59$ mS，即缩小 $\sqrt2$ 倍；
-- 线性输入范围更宽：完全导向电流现在需要 $\sqrt2\,V_{ov} = 0.546$ V，而不是 0.386 V。
-
-### 结果
-
-$$V_{GS} - V_{TH} = \sqrt{\frac{I_{SS}}{\mu_nC_{ox}(W/L)}} = \sqrt{\frac{1\ \mathrm{mA}}{(134\ \mu\mathrm{A/V^2})(50)}} \approx 0.386\ \mathrm{V},$$
-
-是相同尾电流下 $W/L = 50/0.5$ 差分对的 0.273 V 的 $\sqrt2$ 倍：在电流不变时把 $W/L$ 减半，过驱动电压增大为原来的 $\sqrt2$ 倍。
-
-**常见错误。** 认为 $W/L$ 越小，过驱动电压**越小**。在固定电流下，较窄的器件需要**更大**的 $V_{GS} - V_{TH}$。
-
-**常见错误。** 把过驱动电压按因子 2 缩放（得到 0.546 V），而不是按 $\sqrt2$。把 $W/L$ 减半会使 $V_{ov}^2$ 乘以 2，使 $V_{ov}$ 乘以 $\sqrt2$。
+两种差分对中的每个器件均承载 $0.5\ \mathrm{mA}$。电流固定时，$W/L$ 减半会使所需的 $V_{ov}^2$ 加倍，因此 $25/0.5$ 的单管过驱动电压是 $50/0.5$ 的 $\sqrt2$ 倍。

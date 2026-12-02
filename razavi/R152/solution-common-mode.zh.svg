@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="760" viewBox="0 0 768 760" role="img" aria-labelledby="title desc" xml:lang="zh">
+<title id="title">PMOS 差分对共模特性</title>
+<desc id="desc">三张子图分别显示支路电流、公共源极电压和输出电压。</desc>
+<rect width="768" height="760" fill="#ffffff"/>
+<g font-family="Arial, Microsoft YaHei, sans-serif">
+<text x="104" y="33" fill="#263348" text-anchor="start" font-size="15">示例：Vb = 1.9 V，RD = 4 kΩ，β1 = 12.5 mA/V²，β3 ≈ 11.11 mA/V²</text>
+<text x="104" y="54" fill="#263348" text-anchor="start" font-size="15">分界：输入对进入线性区 0.20 V，尾管饱和 1.70 V，输入对截止 2.20 V</text>
+<path d="M104 232L730 232" fill="none" stroke="#e0e7ef" stroke-width="1"/>
+<path d="M99 232L104 232" fill="none" stroke="#263348" stroke-width="1"/>
+<text x="93" y="237" fill="#263348" text-anchor="end" font-size="14">0</text>
+<path d="M104 182.508L730 182.508" fill="none" stroke="#e0e7ef" stroke-width="1"/>
+<path d="M99 182.508L104 182.508" fill="none" stroke="#263348" stroke-width="1"/>
+<text x="93" y="187.508" fill="#263348" text-anchor="end" font-size="14">0.1</text>
+<path d="M104 133.017L730 133.017" fill="none" stroke="#e0e7ef" stroke-width="1"/>
+<path d="M99 133.017L104 133.017" fill="none" stroke="#263348" stroke-width="1"/>
+<text x="93" y="138.017" fill="#263348" text-anchor="end" font-size="14">0.2</text>
+<path d="M104 108.271L730 108.271" fill="none" stroke="#e0e7ef" stroke-width="1"/>
+<path d="M99 108.271L104 108.271" fill="none" stroke="#263348" stroke-width="1"/>
+<text x="93" y="113.271" fill="#263348" text-anchor="end" font-size="14">0.25</text>
+<path d="M145.733 86L145.733 232" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M458.733 86L458.733 232" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M563.067 86L563.067 232" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M104 86L104 232" fill="none" stroke="#263348" stroke-width="1.4"/>
+<path d="M104 232L730 232" fill="none" stroke="#263348" stroke-width="1.4"/>
+<path d="M104 232L104 237" fill="none" stroke="#263348" stroke-width="1"/>
+<text x="104" y="255" fill="#263348" text-anchor="middle" font-size="14">0</text>
+<path d="M145.733 232L145.733 237" fill="none" stroke="#263348" stroke-width="1"/>
+<text x="145.733" y="255" fill="#263348" text-anchor="middle" font-size="14">0.2</text>
+<path d="M312.667 232L312.667 237" fill="none" stroke="#263348" stroke-width="1"/>
+<text x="312.667" y="255" fill="#263348" text-anchor="middle" font-size="14">1</text>
+<path d="M458.733 232L458.733 237" fill="none" stroke="#263348" stroke-width="1"/>
+<text x="458.733" y="255" fill="#263348" text-anchor="middle" font-size="14">1.7</text>
+<path d="M563.067 232L563.067 237" fill="none" stroke="#263348" stroke-width="1"/>
+<text x="563.067" y="255" fill="#263348" text-anchor="middle" font-size="14">2.2</text>
+<path d="M730 232L730 237" fill="none" stroke="#263348" stroke-width="1"/>
+<text x="730" y="255" fill="#263348" text-anchor="middle" font-size="14">3</text>
+<text x="417" y="278" fill="#263348" text-anchor="middle" font-size="15">共模输入 Vin,CM（V）</text>
+<text x="36" y="159" fill="#263348" text-anchor="middle" font-size="15" transform="rotate(-90 36 159)">支路电流（mA）</text>
+<path d="M104 108.271 L106.087 108.271 L108.173 108.271 L110.26 108.271 L112.347 108.271 L114.433 108.271 L116.52 108.271 L118.607 108.271 L120.693 108.271 L122.78 108.271 L124.867 108.271 L126.953 108.271 L129.04 108.271 L131.127 108.271 L133.213 108.271 L135.3 108.271 L137.387 108.271 L139.473 108.271 L141.56 108.271 L143.647 108.271 L145.733 108.271 L165.296 108.271 L184.858 108.271 L204.421 108.271 L223.983 108.271 L243.546 108.271 L263.108 108.271 L282.671 108.271 L302.233 108.271 L321.796 108.271 L341.358 108.271 L360.921 108.271 L380.483 108.271 L400.046 108.271 L419.608 108.271 L439.171 108.271 L458.733 108.271 L460.82 108.406 L462.907 108.798 L464.993 109.432 L467.08 110.294 L469.167 111.37 L471.253 112.649 L473.34 114.118 L475.427 115.768 L477.513 117.588 L479.6 119.568 L481.687 121.7 L483.773 123.975 L485.86 126.384 L487.947 128.919 L490.033 131.572 L492.12 134.335 L494.207 137.201 L496.293 140.162 L498.38 143.212 L500.467 146.342 L502.553 149.545 L504.64 152.814 L506.727 156.141 L508.813 159.52 L510.9 162.942 L512.987 166.4 L515.073 169.887 L517.16 173.394 L519.247 176.913 L521.333 180.436 L523.42 183.954 L525.507 187.458 L527.593 190.938 L529.68 194.384 L531.767 197.786 L533.853 201.132 L535.94 204.409 L538.027 207.606 L540.113 210.707 L542.2 213.697 L544.287 216.558 L546.373 219.271 L548.46 221.814 L550.547 224.161 L552.633 226.284 L554.72 228.147 L556.807 229.71 L558.893 230.92 L560.98 231.712 L563.067 232 L576.978 232 L590.889 232 L604.8 232 L618.711 232 L632.622 232 L646.533 232 L660.444 232 L674.356 232 L688.267 232 L702.178 232 L716.089 232 L730 232" fill="none" stroke="#145b9b" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="145.733" cy="108.271" r="4" fill="#ffffff" stroke="#145b9b" stroke-width="2"/>
+<circle cx="458.733" cy="108.271" r="4" fill="#ffffff" stroke="#145b9b" stroke-width="2"/>
+<circle cx="563.067" cy="232" r="4" fill="#ffffff" stroke="#145b9b" stroke-width="2"/>
+<text x="105" y="77" fill="#263348" text-anchor="start" font-size="15">ID1 = ID2</text>
+<path d="M104 459L730 459" fill="none" stroke="#e0e7ef" stroke-width="1"/>
+<path d="M99 459L104 459" fill="none" stroke="#263348" stroke-width="1"/>
+<text x="93" y="464" fill="#263348" text-anchor="end" font-size="14">0</text>
+<path d="M104 416.059L730 416.059" fill="none" stroke="#e0e7ef" stroke-width="1"/>
+<path d="M99 416.059L104 416.059" fill="none" stroke="#263348" stroke-width="1"/>
+<text x="93" y="421.059" fill="#263348" text-anchor="end" font-size="14">1</text>
+<path d="M104 373.118L730 373.118" fill="none" stroke="#e0e7ef" stroke-width="1"/>
+<path d="M99 373.118L104 373.118" fill="none" stroke="#263348" stroke-width="1"/>
+<text x="93" y="378.118" fill="#263348" text-anchor="end" font-size="14">2</text>
+<path d="M104 330.176L730 330.176" fill="none" stroke="#e0e7ef" stroke-width="1"/>
+<path d="M99 330.176L104 330.176" fill="none" stroke="#263348" stroke-width="1"/>
+<text x="93" y="335.176" fill="#263348" text-anchor="end" font-size="14">3</text>
+<path d="M145.733 313L145.733 459" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M458.733 313L458.733 459" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M563.067 313L563.067 459" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M104 313L104 459" fill="none" stroke="#263348" stroke-width="1.4"/>
+<path d="M104 459L730 459" fill="none" stroke="#263348" stroke-width="1.4"/>
+<path d="M104 459L104 464" fill="none" stroke="#263348" stroke-width="1"/>
+<text x="104" y="482" fill="#263348" text-anchor="middle" font-size="14">0</text>
+<path d="M145.733 459L145.733 464" fill="none" stroke="#263348" stroke-width="1"/>
+<text x="145.733" y="482" fill="#263348" text-anchor="middle" font-size="14">0.2</text>
+<path d="M312.667 459L312.667 464" fill="none" stroke="#263348" stroke-width="1"/>
+<text x="312.667" y="482" fill="#263348" text-anchor="middle" font-size="14">1</text>
+<path d="M458.733 459L458.733 464" fill="none" stroke="#263348" stroke-width="1"/>
+<text x="458.733" y="482" fill="#263348" text-anchor="middle" font-size="14">1.7</text>
+<path d="M563.067 459L563.067 464" fill="none" stroke="#263348" stroke-width="1"/>
+<text x="563.067" y="482" fill="#263348" text-anchor="middle" font-size="14">2.2</text>
+<path d="M730 459L730 464" fill="none" stroke="#263348" stroke-width="1"/>
+<text x="730" y="482" fill="#263348" text-anchor="middle" font-size="14">3</text>
+<text x="417" y="505" fill="#263348" text-anchor="middle" font-size="15">共模输入 Vin,CM（V）</text>
+<text x="36" y="386" fill="#263348" text-anchor="middle" font-size="15" transform="rotate(-90 36 386)">源极电压 VP（V）</text>
+<path d="M104 412.501 L106.087 412.372 L108.173 412.234 L110.26 412.087 L112.347 411.931 L114.433 411.765 L116.52 411.587 L118.607 411.398 L120.693 411.196 L122.78 410.981 L124.867 410.751 L126.953 410.506 L129.04 410.244 L131.127 409.966 L133.213 409.669 L135.3 409.353 L137.387 409.018 L139.473 408.663 L141.56 408.287 L143.647 407.889 L145.733 407.471 L165.296 403.445 L184.858 399.419 L204.421 395.393 L223.983 391.368 L243.546 387.342 L263.108 383.316 L282.671 379.29 L302.233 375.265 L321.796 371.239 L341.358 367.213 L360.921 363.188 L380.483 359.162 L400.046 355.136 L419.608 351.11 L439.171 347.085 L458.733 343.059 L460.82 342.634 L462.907 342.218 L464.993 341.811 L467.08 341.412 L469.167 341.02 L471.253 340.636 L473.34 340.258 L475.427 339.888 L477.513 339.524 L479.6 339.166 L481.687 338.815 L483.773 338.469 L485.86 338.13 L487.947 337.796 L490.033 337.468 L492.12 337.146 L494.207 336.83 L496.293 336.519 L498.38 336.213 L500.467 335.913 L502.553 335.618 L504.64 335.329 L506.727 335.046 L508.813 334.768 L510.9 334.496 L512.987 334.229 L515.073 333.968 L517.16 333.713 L519.247 333.464 L521.333 333.22 L523.42 332.984 L525.507 332.753 L527.593 332.529 L529.68 332.312 L531.767 332.101 L533.853 331.899 L535.94 331.703 L538.027 331.516 L540.113 331.337 L542.2 331.167 L544.287 331.007 L546.373 330.857 L548.46 330.718 L550.547 330.591 L552.633 330.478 L554.72 330.379 L556.807 330.296 L558.893 330.233 L560.98 330.191 L563.067 330.176 L576.978 330.176 L590.889 330.176 L604.8 330.176 L618.711 330.176 L632.622 330.176 L646.533 330.176 L660.444 330.176 L674.356 330.176 L688.267 330.176 L702.178 330.176 L716.089 330.176 L730 330.176" fill="none" stroke="#145b9b" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="145.733" cy="407.471" r="4" fill="#ffffff" stroke="#145b9b" stroke-width="2"/>
+<circle cx="458.733" cy="343.059" r="4" fill="#ffffff" stroke="#145b9b" stroke-width="2"/>
+<circle cx="563.067" cy="330.176" r="4" fill="#ffffff" stroke="#145b9b" stroke-width="2"/>
+<text x="105" y="304" fill="#263348" text-anchor="start" font-size="15">VP</text>
+<path d="M104 686L730 686" fill="none" stroke="#e0e7ef" stroke-width="1"/>
+<path d="M99 686L104 686" fill="none" stroke="#263348" stroke-width="1"/>
+<text x="93" y="691" fill="#263348" text-anchor="end" font-size="14">0</text>
+<path d="M104 654.534L730 654.534" fill="none" stroke="#e0e7ef" stroke-width="1"/>
+<path d="M99 654.534L104 654.534" fill="none" stroke="#263348" stroke-width="1"/>
+<text x="93" y="659.534" fill="#263348" text-anchor="end" font-size="14">0.25</text>
+<path d="M104 623.069L730 623.069" fill="none" stroke="#e0e7ef" stroke-width="1"/>
+<path d="M99 623.069L104 623.069" fill="none" stroke="#263348" stroke-width="1"/>
+<text x="93" y="628.069" fill="#263348" text-anchor="end" font-size="14">0.5</text>
+<path d="M104 591.603L730 591.603" fill="none" stroke="#e0e7ef" stroke-width="1"/>
+<path d="M99 591.603L104 591.603" fill="none" stroke="#263348" stroke-width="1"/>
+<text x="93" y="596.603" fill="#263348" text-anchor="end" font-size="14">0.75</text>
+<path d="M104 560.138L730 560.138" fill="none" stroke="#e0e7ef" stroke-width="1"/>
+<path d="M99 560.138L104 560.138" fill="none" stroke="#263348" stroke-width="1"/>
+<text x="93" y="565.138" fill="#263348" text-anchor="end" font-size="14">1</text>
+<path d="M145.733 540L145.733 686" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M458.733 540L458.733 686" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M563.067 540L563.067 686" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M104 540L104 686" fill="none" stroke="#263348" stroke-width="1.4"/>
+<path d="M104 686L730 686" fill="none" stroke="#263348" stroke-width="1.4"/>
+<path d="M104 686L104 691" fill="none" stroke="#263348" stroke-width="1"/>
+<text x="104" y="709" fill="#263348" text-anchor="middle" font-size="14">0</text>
+<path d="M145.733 686L145.733 691" fill="none" stroke="#263348" stroke-width="1"/>
+<text x="145.733" y="709" fill="#263348" text-anchor="middle" font-size="14">0.2</text>
+<path d="M312.667 686L312.667 691" fill="none" stroke="#263348" stroke-width="1"/>
+<text x="312.667" y="709" fill="#263348" text-anchor="middle" font-size="14">1</text>
+<path d="M458.733 686L458.733 691" fill="none" stroke="#263348" stroke-width="1"/>
+<text x="458.733" y="709" fill="#263348" text-anchor="middle" font-size="14">1.7</text>
+<path d="M563.067 686L563.067 691" fill="none" stroke="#263348" stroke-width="1"/>
+<text x="563.067" y="709" fill="#263348" text-anchor="middle" font-size="14">2.2</text>
+<path d="M730 686L730 691" fill="none" stroke="#263348" stroke-width="1"/>
+<text x="730" y="709" fill="#263348" text-anchor="middle" font-size="14">3</text>
+<text x="417" y="732" fill="#263348" text-anchor="middle" font-size="15">共模输入 Vin,CM（V）</text>
+<text x="36" y="613" fill="#263348" text-anchor="middle" font-size="15" transform="rotate(-90 36 613)">输出电压（V）</text>
+<path d="M104 560.138 L106.087 560.138 L108.173 560.138 L110.26 560.138 L112.347 560.138 L114.433 560.138 L116.52 560.138 L118.607 560.138 L120.693 560.138 L122.78 560.138 L124.867 560.138 L126.953 560.138 L129.04 560.138 L131.127 560.138 L133.213 560.138 L135.3 560.138 L137.387 560.138 L139.473 560.138 L141.56 560.138 L143.647 560.138 L145.733 560.138 L165.296 560.138 L184.858 560.138 L204.421 560.138 L223.983 560.138 L243.546 560.138 L263.108 560.138 L282.671 560.138 L302.233 560.138 L321.796 560.138 L341.358 560.138 L360.921 560.138 L380.483 560.138 L400.046 560.138 L419.608 560.138 L439.171 560.138 L458.733 560.138 L460.82 560.275 L462.907 560.674 L464.993 561.319 L467.08 562.196 L469.167 563.29 L471.253 564.591 L473.34 566.086 L475.427 567.764 L477.513 569.615 L479.6 571.63 L481.687 573.799 L483.773 576.112 L485.86 578.563 L487.947 581.141 L490.033 583.84 L492.12 586.651 L494.207 589.567 L496.293 592.579 L498.38 595.681 L500.467 598.865 L502.553 602.123 L504.64 605.448 L506.727 608.833 L508.813 612.27 L510.9 615.751 L512.987 619.269 L515.073 622.816 L517.16 626.383 L519.247 629.963 L521.333 633.547 L523.42 637.126 L525.507 640.69 L527.593 644.23 L529.68 647.735 L531.767 651.196 L533.853 654.599 L535.94 657.934 L538.027 661.185 L540.113 664.34 L542.2 667.381 L544.287 670.292 L546.373 673.051 L548.46 675.638 L550.547 678.026 L552.633 680.185 L554.72 682.081 L556.807 683.67 L558.893 684.901 L560.98 685.707 L563.067 686 L576.978 686 L590.889 686 L604.8 686 L618.711 686 L632.622 686 L646.533 686 L660.444 686 L674.356 686 L688.267 686 L702.178 686 L716.089 686 L730 686" fill="none" stroke="#145b9b" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="145.733" cy="560.138" r="4" fill="#ffffff" stroke="#145b9b" stroke-width="2"/>
+<circle cx="458.733" cy="560.138" r="4" fill="#ffffff" stroke="#145b9b" stroke-width="2"/>
+<circle cx="563.067" cy="686" r="4" fill="#ffffff" stroke="#145b9b" stroke-width="2"/>
+<text x="105" y="531" fill="#263348" text-anchor="start" font-size="15">Vout1 = Vout2</text>
+</g>
+</svg>

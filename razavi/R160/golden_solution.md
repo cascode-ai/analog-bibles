@@ -2,10 +2,27 @@
 
 ## Reference answer
 
-$I_{D1} \approx 0.565$ mA, $I_{D2} \approx 0.435$ mA ($\Delta I_D = 0.129$ mA), versus 0.591/0.409 mA ($\Delta I_D = 0.182$ mA) for $W/L = 50/0.5$: the narrower pair is less sensitive (lower $G_m$) and more linear.
-- $\beta = 6.7\ \mathrm{mA/V^2}$, $4I_{SS}/\beta = 0.597\ \mathrm{V^2}$: $\Delta I_D = \tfrac12(6.7\ \mathrm{m})(0.05)\sqrt{0.597 - 0.0025} = 0.129$ mA.
-- For 50/0.5: $\Delta I_D = \tfrac12(13.4\ \mathrm{m})(0.05)\sqrt{0.2985 - 0.0025} = 0.182$ mA. The ratio is ≈ $1/\sqrt2$, as for $G_m$.
+Let $\Delta V=V_{in1}-V_{in2}$, $\beta=\mu_nC_{ox}(W/L)$, and $I_{SS}$ be the tail current. In the two-device saturated conduction range $|\Delta V|<\sqrt{2I_{SS}/\beta}$, the current difference and branch currents are
+
+$$
+\Delta I_D=I_{D1}-I_{D2}
+ =\frac{\beta}{2}\Delta V\sqrt{\frac{4I_{SS}}{\beta}-\Delta V^2},
+\qquad
+I_{D1}=\frac{I_{SS}+\Delta I_D}{2},\quad I_{D2}=\frac{I_{SS}-\Delta I_D}{2}.
+$$
+
+At $\Delta V=50\ \mathrm{mV}$, both sizes lie in this range.
+
+| $W/L$ | $I_{D1}$ (mA) | $I_{D2}$ (mA) | $\Delta I_D$ (mA) |
+|---|---:|---:|---:|
+| $25/0.5$ | 0.5646 | 0.4354 | 0.1292 |
+| $50/0.5$ | 0.5911 | 0.4089 | 0.1823 |
+
+The narrower pair produces about $1/\sqrt2$ of the wider pair's current imbalance.
 
 ## Grading notes
 
-+2: 0.565/0.435 mA (±2%) and the comparison with 0.591/0.409 mA (smaller imbalance, about 1/√2), whether obtained from the exact square-law formula or from the small-signal estimate $G_m\Delta V$ (they differ by < 0.3% here). A notational slip that does not enter the result (e.g., an overdrive written as $V_{in} - V_{TH}$ without the common-source voltage when only the difference of overdrives is used) does not cost credit. +1: comparison missing. 0: one of the two cases right (an error confined to the 50/0.5 comparison case, with the 25/0.5 sharing right, is 0). -2 (asserted as fact): currents not summing to 1 mA, or a formula error that makes the 25/0.5 sharing wrong (e.g., the narrower devices giving the larger imbalance).
+- +2. Obtain 0.565/0.435 mA (±2%) and compare with 0.591/0.409 mA, showing the smaller imbalance of about $1/\sqrt2$. Accept the exact square-law solution or the small-signal estimate $\Delta I_D\approx G_{m0}\Delta V$, with equilibrium transconductance $G_{m0}=\sqrt{\beta I_{SS}}$. The relative errors in the estimated current differences are about 0.21% and 0.42%, respectively. A harmless notation slip, such as omitting the common-source voltage when only the difference of the overdrives is used, does not cost credit.
+- +1. Give the correct sharing for $25/0.5$ with the comparison missing.
+- 0. Get only one of the two cases right when both are attempted, including an error confined to the $50/0.5$ case.
+- -2. Assert branch currents that do not add up to 1 mA, or use an incorrect formula that gives the wrong sharing for $25/0.5$, such as a larger imbalance for the narrower pair.

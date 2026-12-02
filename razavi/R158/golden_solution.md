@@ -2,11 +2,26 @@
 
 ## Reference answer
 
-10% drop at $|V_{in1} - V_{in2}| \approx 0.139$ V; 90% drop at ≈ 0.372 V (for reference, $G_m$ reaches zero at $\sqrt{2}\,V_{ov} = 0.386$ V).
-- $G_m/G_{m0} = (2 - x^2)/\sqrt{4 - x^2}$ with $x = \Delta V_{in}/V_{ov}$ and $V_{ov} = \sqrt{I_{SS}/\beta} = 0.273$ V.
-- 0.9: $(2-u)^2 = 0.81(4 - u)$ with $u = x^2$ gives $u = 0.259$, $x = 0.509$, $\Delta V_{in} = 0.139$ V.
-- 0.1: $(2-u)^2 = 0.01(4-u)$ gives $u = 1.854$, $x = 1.361$, $\Delta V_{in} = 0.372$ V.
+Let $\Delta V=V_{in1}-V_{in2}$, $\beta=\mu_nC_{ox}(W/L)$, $V_{ov}=\sqrt{I_{SS}/\beta}\approx0.273\ \mathrm{V}$ and $u=(\Delta V/V_{ov})^2$. In the saturation square-law model, the ratio to the equilibrium transconductance is
+
+$$
+r=\frac{G_m}{G_m(0)}=\frac{2-u}{\sqrt{4-u}},
+\qquad
+(2-u)^2=r^2(4-u),\quad 0\le u<2 .
+$$
+
+| Drop | Remaining ratio $r$ | Physical root $u$ | Differential input $\Delta V=\pm V_{ov}\sqrt{u}$ |
+| --- | ---: | ---: | ---: |
+| 10% | 0.90 | 0.2593 | $\pm0.139\ \mathrm{V}$ |
+| 90% | 0.10 | 1.8535 | $\pm0.372\ \mathrm{V}$ |
+
+Both magnitudes are below the full-steering threshold $\sqrt{2}V_{ov}\approx0.386\ \mathrm{V}$.
 
 ## Grading notes
 
-Two values, equal weight. +2: ≈ 0.139 V and ≈ 0.372 V (±3%, sign ± accepted). +1: one value right and the other off by a slip, or both within ±8%. 0: one value right, the other wrong; or correct equation unsolved. -2 (asserted as fact): values beyond the cut-off 0.386 V, values from a linearized or wrong $G_m$ expression (e.g., 10% drop at 0.027 V), or a monotonically increasing $G_m$.
+The two values carry equal weight. Either sign is accepted.
+
+- +2 for approximately 0.139 V and 0.372 V, both within $\pm3\%$.
+- +1 for one correct value and a numerical slip in the other, or for both values within $\pm8\%$.
+- 0 for one correct value and a substantive error in the other, or for a correct equation left unsolved.
+- −2 for asserting values beyond the 0.386 V cutoff, giving values from a linearized or incorrect expression for $G_m$ (such as 0.027 V for the 10% drop), or asserting that $G_m$ increases as the imbalance grows.

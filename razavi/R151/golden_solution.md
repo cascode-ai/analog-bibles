@@ -2,11 +2,22 @@
 
 ## Reference answer
 
-The gain is zero at $V_{DD} = 0$, stays small (≪ 1) while $M_1$/$M_2$ (and at low $V_{DD}$ also $M_3$) are in triode, rises steeply as $M_1$/$M_2$ reach saturation, and then stays flat at $|A_v| = g_mR_D \approx (2.84\ \mathrm{mS})R_D$ for $V_{DD} \gtrsim 0.53\ \mathrm{V} + (0.30\ \mathrm{mA})R_D$ up to 3 V.
-- Tail: $M_3$ saturated gives $I_{SS} = \tfrac12(134\ \mu)(100)(1 - 0.7)^2 = 0.603$ mA, i.e. 0.30 mA per side, $g_m = \sqrt{2(13.4\ \mathrm{mA/V^2})(0.30\ \mathrm{mA})} = 2.84$ mS, overdrive of $M_1$ 0.21 V. With body effect $V_{TH1} \approx 0.77$ V and $V_P = 1.3 - 0.77 - 0.21 \approx 0.32$ V > 0.3 V, so $M_3$ is saturated once $M_1$ is (without body effect $V_P$ = 0.39 V).
-- Plateau: $M_1$ saturated needs $V_X \ge V_{in,CM} - V_{TH1} \approx 0.53$ V, i.e. $V_{DD} \ge 0.53\ \mathrm{V} + R_DI_{SS}/2$ (0.60 V + $R_DI_{SS}/2$ without body effect): e.g. 1.13 V for $R_D$ = 2 kΩ, 1.74 V for 4 kΩ, 2.34 V for 6 kΩ. Above it $|A_v| = g_mR_D$ is constant (λ = 0); including λ, $g_m(R_D\|r_O)$ with $r_O \approx 33$ kΩ, nearly constant. If $R_D \gtrsim 8$ kΩ the plateau is not reached below 3 V.
-- Below the plateau: current flows for any $V_{DD} > 0$ (both gate voltages exceed $V_{TH}$), but $M_1$, $M_2$ are in triode with their drains only slightly above $V_P$, so $g_m = \beta V_{DS}$ is small: e.g. for $R_D$ = 2 kΩ the gain is ≈ 0.06 at 0.5 V, 0.2 at 0.8 V, 0.65 at 1.0 V, then jumps to 5.7 by 1.13 V.
+For differential excitation, $P$ is an AC ground. The gain magnitude is $|A_v|=g_{m1}/(1/R_D+g_{ds1})$. It starts at zero and rises as the input pair moves through triode toward saturation. The exact curve depends on $R_D$.
+
+With $\beta=\mu_n C_{ox}(W/L)=13.4\ \mathrm{mA/V^2}$, the leading-order square-law result is
+$$
+I_D=\frac{\beta}{4}(V_b-V_{TH0})^2\approx0.302\ \mathrm{mA},\qquad
+g_{m1}=\sqrt{2\beta I_D}\approx2.84\ \mathrm{mS}.
+$$
+Here $I_D=I_{D1}=I_{D2}$ and the tail current is $2I_D$. Body effect gives $V_P\approx0.318\ \mathrm{V}$ and $V_{TH1}\approx0.770\ \mathrm{V}$. The saturation knee is approximately $V_{in,CM}-V_{TH1}+R_DI_D\approx0.530\ \mathrm{V}+(0.302\ \mathrm{mA})R_D$. The leading-order plateau is $g_{m1}R_D$ where the knee lies within the sweep.
+
+For the given $\lambda$, finite $g_{ds1}$ lowers the gain relative to $g_{m1}R_D$ at the same bias. The bias and $g_{m1}$ also vary with $V_{DD}$. The example shows a gently rising saturation segment for $R_D=2\ \mathrm{k}\Omega$ and an input pair that remains in triode for $R_D=10\ \mathrm{k}\Omega$.
+
+![Differential gain magnitude versus supply voltage for two example loads](/q/R151/solution-gain.svg)
 
 ## Grading notes
 
-+2: zero gain at $V_{DD} = 0$, small gain in the triode region, a sharp rise and a flat plateau at $g_mR_D$ ≈ (2.8 mS)·$R_D$ (±5%, or $g_m(R_D\|r_O)$) beginning at $V_{DD} \approx V_{in,CM} - V_{TH1} + R_DI_{SS}/2 \approx 0.53\ \mathrm{V} + (0.30\ \mathrm{mA})R_D$ with $I_{SS}$ ≈ 0.6 mA. +1: body effect neglected (break at 0.60 V + 0.30 mA·$R_D$) with the rest right, or the break point given without the $R_DI_{SS}/2$ term. 0: only the plateau value, or only a qualitative shape without the plateau expression. -2 (asserted as fact): gain growing indefinitely with $V_{DD}$, gain falling at high $V_{DD}$ (input pair entering triode as $V_{DD}$ rises), a threshold-like turn-on at $V_{DD} = V_{TH}$ with saturation immediately after, or $I_{SS}$/$g_m$ off by a formula error.
+- +2 for zero gain at the origin, small initial gain in triode, a steep rise toward the knee, and an approximately flat saturation segment where reached. Give $g_mR_D\approx(2.8\ \mathrm{mS})R_D$ (within ±5%) or the finite-output-resistance expression $g_m(R_D\parallel r_o)$. Give the leading-order knee $V_{in,CM}-V_{TH1}+R_DI_D\approx0.53\ \mathrm{V}+(0.30\ \mathrm{mA})R_D$ and a tail current of about 0.6 mA. Accept a consistent solution with nonzero $\lambda$.
+- +1 for an otherwise correct answer that neglects body effect (knee $0.60\ \mathrm{V}+(0.30\ \mathrm{mA})R_D$), or omits the $R_DI_D$ term in the knee.
+- 0 for only the plateau value, or only a qualitative shape without the plateau expression.
+- −2 for asserting indefinite gain growth in place of the saturation segment, a high-supply fall attributed to entering triode, a supply threshold at $V_{TH}$ followed immediately by saturation, or a formula error in the tail current or $g_m$.

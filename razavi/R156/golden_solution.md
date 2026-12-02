@@ -2,11 +2,20 @@
 
 ## Reference answer
 
-$I_{D1} \approx 0.591$ mA and $I_{D2} \approx 0.409$ mA ($I_{D1} - I_{D2} \approx 0.182$ mA).
-- Large-signal relation: $I_{D1} - I_{D2} = \tfrac12\beta\,\Delta V_{in}\sqrt{4I_{SS}/\beta - \Delta V_{in}^2}$ with $\beta = \mu_nC_{ox}W/L = 13.4\ \mathrm{mA/V^2}$.
-- $4I_{SS}/\beta = 0.2985\ \mathrm{V^2}$, $\Delta V_{in}^2 = 0.0025\ \mathrm{V^2}$: $I_{D1} - I_{D2} = 6.7\ \mathrm{mA/V^2}\times 0.05\times\sqrt{0.2960} = 0.182$ mA; with $I_{D1} + I_{D2} = 1$ mA this gives 0.591 mA and 0.409 mA.
-- (The small-signal estimate $G_m\Delta V_{in} = 3.66\ \mathrm{mS}\times 50\ \mathrm{mV} = 0.183$ mA is almost the same.)
+Let $\Delta V=V_{in1}-V_{in2}$, $\Delta I=I_{D1}-I_{D2}$ and $\beta=\mu_nC_{ox}(W/L)=13.4\ \mathrm{mA/V^2}$. The two-device saturation solution applies because $|\Delta V|=50\ \mathrm{mV}<\sqrt{2I_{SS}/\beta}\approx386\ \mathrm{mV}$, the full-steering threshold.
+
+$$
+\begin{aligned}
+\Delta I &= \frac{\beta}{2}\Delta V\sqrt{\frac{4I_{SS}}{\beta}-\Delta V^2}
+           \approx 0.182\ \mathrm{mA},\\
+I_{D1}&=\frac{I_{SS}+\Delta I}{2}\approx 0.591\ \mathrm{mA},\\
+I_{D2}&=\frac{I_{SS}-\Delta I}{2}\approx 0.409\ \mathrm{mA}.
+\end{aligned}
+$$
 
 ## Grading notes
 
-+2: 0.59 mA / 0.41 mA (±2%), from the square-law large-signal relation or an equivalent exact solution. +1: the small-signal linear estimate (0.592/0.408 mA) presented as the answer, or a slip within ±5%. 0: correct method, wrong numbers. -2 (asserted as fact): treating "50 mV" as fully steering the current, a split from a wrong formula (e.g., $\Delta I = \beta\Delta V^2$), or currents not summing to 1 mA.
+- +2 for 0.59 mA and 0.41 mA within $\pm2\%$, using the square-law large-signal relation or an equivalent exact solution.
+- +1 for giving the small-signal estimate (0.592 mA and 0.408 mA) as the answer, or for a numerical slip within $\pm5\%$.
+- 0 for the correct method with incorrect numerical results outside those criteria.
+- −2 for asserting that 50 mV fully steers the tail current, giving a split from an incorrect relation such as $\Delta I=\beta\Delta V^2$, or giving currents whose sum differs from 1 mA.
