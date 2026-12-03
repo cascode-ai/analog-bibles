@@ -1,101 +1,84 @@
 # Detailed solution - R170
 
-**Approach.** The threshold mismatch gives the two input devices slightly different overdrives, hence $g_{m1} \neq g_{m2}$. A common-mode input then produces unequal currents in the two halves, and part of the common-mode noise reaches the differential output with gain $\Delta g_mR_D/(1 + 2g_mR_{SS})$, while the signal is amplified by $g_mR_D$. The SNR is the ratio of the two output amplitudes.
+### 1. Determine the bias parameters and transconductance mismatch
 
-### Step 1 — Bias quantities
+Let $X$ and $Y$ be the left and right drains, $P$ the common source, and $v_o=v_X-v_Y$. In this problem both loads are $R_D$. Use the small-signal model about the 1.5 V input common-mode bias, assuming the NMOS devices stay in saturation. The supply and bias voltages determine the available headroom.
 
-**Tail impedance.** The NMOS tail source carries $I_{SS} = 1$ mA:
-
-$$R_{SS} = r_O = \frac{1}{\lambda I_{SS}} = \frac{1}{(0.1\ \mathrm{V^{-1}})(1\ \mathrm{mA})} = 10\ \mathrm{k}\Omega .$$
-
-**Input devices.** Each carries about $I_{SS}/2 = 0.5$ mA, and $\beta = \mu_nC_{ox}(W/L) = (134\ \mu\mathrm{A/V^2})(100) = 13.4\ \mathrm{mA/V^2}$:
+The tail transistor carries $I_{SS}=1\ \mathrm{mA}$. Its small-signal output conductance is approximately $\lambda I_{SS}$. For an input transistor, the saturation square law $I_D=\beta(V_{GS}-V_{TH})^2/2$ gives $g_m=\beta(V_{GS}-V_{TH})$. Take $V_{ov}$ and $g_m$ at the nominal per-branch current $I_D=I_{SS}/2$:
 
 $$
 \begin{aligned}
-V_{ov} &= \sqrt{\frac{2I_D}{\beta}} = \sqrt{\frac{2(0.5\ \mathrm{mA})}{13.4\ \mathrm{mA/V^2}}} = 0.273\ \mathrm{V},\\
-g_m &= \beta V_{ov} = (13.4\ \mathrm{mA/V^2})(0.273\ \mathrm{V}) = 3.66\ \mathrm{mS}.
+R_{SS}&\approx\frac{1}{\lambda I_{SS}}
+       =\frac{1}{(0.1\ \mathrm{V^{-1}})(1\ \mathrm{mA})}
+       =10\ \mathrm{k}\Omega,\\
+\beta&=\mu_nC_{ox}(W/L)=(134\ \mu\mathrm{A/V^2})(50/0.5)
+       =13.4\ \mathrm{mA/V^2},\\
+V_{ov}&=\sqrt{I_{SS}/\beta}\approx0.2732\ \mathrm V,\qquad
+g_m=\beta V_{ov}\approx3.6606\ \mathrm{mS}.
 \end{aligned}
 $$
 
-### Step 2 — Transconductance mismatch caused by the threshold mismatch
+At zero differential input the two gates share the same DC voltage, and both sources are at $P$. Choose $V_{TH2}-V_{TH1}=\Delta V_{TH}=1\ \mathrm{mV}$ to set the output polarity. Then $V_{ov1}-V_{ov2}=\Delta V_{TH}$, so
 
-Both gates sit at the same common-mode voltage and both sources at $P$, so $V_{GS1} = V_{GS2}$. With $V_{TH2} = V_{TH1} + \Delta V_{TH}$:
+$$
+\Delta g_m=g_{m1}-g_{m2}=\beta\Delta V_{TH}
+=(13.4\ \mathrm{mA/V^2})(1\ \mathrm{mV})=13.4\ \mu\mathrm S.
+$$
 
-$$V_{ov1} - V_{ov2} = (V_{GS} - V_{TH1}) - (V_{GS} - V_{TH2}) = \Delta V_{TH} = 1\ \mathrm{mV}.$$
+The relative mismatch $\Delta g_m/g_m=\Delta V_{TH}/V_{ov}$ is about 0.37%. Using the nominal $g_m$ for the mean is more accurate still. The current sum $I_{SS}=(g_{m1}^2+g_{m2}^2)/(2\beta)$ gives $(g_{m1}+g_{m2})/2=\sqrt{\beta I_{SS}-(\Delta g_m/2)^2}$, which differs from $g_m$ only to second order in $\Delta g_m$.
 
-With $g_m = \beta V_{ov}$:
+### 2. Find the source-node voltage and both small-signal gains
+
+Let $v_{dm}=v_{in1}-v_{in2}$ and $v_{cm}=(v_{in1}+v_{in2})/2$ for the small-signal gate voltages. With input-device channel-length modulation and body effect neglected, the branch currents are
+
+$$
+i_1=g_{m1}(v_{cm}+v_{dm}/2-v_P),\qquad
+i_2=g_{m2}(v_{cm}-v_{dm}/2-v_P).
+$$
 
 $$
 \begin{aligned}
-\Delta g_m = g_{m1} - g_{m2} &= \beta\,\Delta V_{TH} = (13.4\ \mathrm{mA/V^2})(1\ \mathrm{mV}) = 13.4\ \mu\mathrm{S},\\
-\frac{\Delta g_m}{g_m} &= \frac{\Delta V_{TH}}{V_{ov}} = \frac{1\ \mathrm{mV}}{273\ \mathrm{mV}} = 0.37\ \%.
+v_P &= R_{SS}(i_1+i_2),\\
+v_P &= \frac{R_{SS}\bigl[(g_{m1}+g_{m2})v_{cm}+\Delta g_m v_{dm}/2\bigr]}{D},
+\qquad D=1+(g_{m1}+g_{m2})R_{SS}.
 \end{aligned}
 $$
 
-### Step 3 — Differential gain (signal path)
-
-With $P$ (to first order) at ac ground and equal loads,
-
-$$|A_{DM}| \approx g_mR_D = (3.66\ \mathrm{mS})(2\ \mathrm{k}\Omega) = 7.32 ,$$
-
-since the differential gain depends on the *average* $(g_{m1} + g_{m2})/2$, the 0.37 % difference is negligible here. The 10-mV peak-to-peak input gives
-
-$$v_{out,signal} = 7.32\times 10\ \mathrm{mV} = 73.2\ \mathrm{mV}\ \text{peak-to-peak}.$$
-
-### Step 4 — Common-mode to differential conversion (noise path)
-
-For a common-mode change $v_{cm}$ on both gates, transistor $k$ is a current source $g_{mk}v_{gs}$ from its drain to $P$, with the same $v_{gs} = v_{cm} - v_P$ for both; $R_{SS}$ connects $P$ to ground, and the equal loads $R_D$ connect the drains to ac ground.
+For common-mode excitation the shared gate-to-source change is $v_{cm}-v_P=v_{cm}/D$.
 
 <!-- diagram: diagram-01.cir -->
 
-KCL at $P$, where both currents flow into $R_{SS}$:
+The equal loads give $v_o=-R_D(i_1-i_2)$. For $v_{dm}=0$, the two currents differ by $\Delta g_m v_{cm}/D$, so
+
+$$
+A_{CM-DM}=-\frac{R_D\Delta g_m}{D}
+\approx-\frac{(2\ \mathrm{k}\Omega)(13.4\ \mu\mathrm S)}{74.21}
+\approx-3.61\times10^{-4}.
+$$
+
+For $v_{cm}=0$, $i_1-i_2=(g_{m1}+g_{m2})v_{dm}/2-\Delta g_m v_P$. Substituting the source-node voltage gives
+
+$$
+A_{DM}=-R_D\left(\frac{g_{m1}+g_{m2}}{2}
+          -\frac{R_{SS}(\Delta g_m)^2}{2D}\right)
+\approx -g_mR_D\approx -7.32.
+$$
+
+The source-node correction to the differential gain is quadratic in the mismatch. The common-mode conversion is linear in the mismatch.
+
+### 3. Calculate the output SNR
+
+In Fig. 1 the signal drives the left gate relative to the right, so it contributes $v_{cm}=v_{dm}/2$ in addition to $v_{dm}$. Its common-mode contribution at the output is only about $1.81\ \mu\mathrm V$ peak-to-peak. The noise drives the gates equally and is converted by $A_{CM-DM}$.
 
 $$
 \begin{aligned}
-v_P &= (g_{m1} + g_{m2})(v_{cm} - v_P)R_{SS}\\
-v_{cm} - v_P &= \frac{v_{cm}}{1 + (g_{m1} + g_{m2})R_{SS}} .
+V_{o,\mathrm{signal,pp}}&=|A_{DM}+A_{CM-DM}/2|(10\ \mathrm{mV})\approx73.2\ \mathrm{mV},\\
+V_{o,\mathrm{noise,pp}}&=|A_{CM-DM}|(100\ \mathrm{mV})\approx36.1\ \mu\mathrm V,\\
+\mathrm{SNR}&=\frac{V_{o,\mathrm{signal,pp}}}{V_{o,\mathrm{noise,pp}}}
+              \approx2.03\times10^3.
 \end{aligned}
 $$
 
-The unequal currents $i_1 = g_{m1}(v_{cm} - v_P)$ and $i_2 = g_{m2}(v_{cm} - v_P)$ flow through equal loads:
+The amplitude ratio in decibels is $20\log_{10}(\mathrm{SNR})\approx66.1\ \mathrm{dB}$. Reversing the sign of the threshold mismatch reverses the sign of the noise gain. For the one-sided connection, the output signal changes by only a few microvolts, so the reported SNR is the same at this precision.
 
-$$
-\begin{aligned}
-v_X - v_Y &= -R_D(i_1 - i_2) = -R_D\,\Delta g_m\,(v_{cm} - v_P)\\
-|A_{CM-DM}| &= \frac{\Delta g_m R_D}{1 + (g_{m1} + g_{m2})R_{SS}} \approx \frac{\Delta g_m R_D}{1 + 2g_mR_{SS}} .
-\end{aligned}
-$$
-
-Numerically:
-
-$$
-\begin{aligned}
-1 + 2g_mR_{SS} &= 1 + 2(3.66\ \mathrm{mS})(10\ \mathrm{k}\Omega) = 74.2,\\
-\Delta g_mR_D &= (13.4\ \mu\mathrm{S})(2\ \mathrm{k}\Omega) = 0.0268,\\
-|A_{CM-DM}| &= \frac{0.0268}{74.2} = 3.61\times10^{-4}.
-\end{aligned}
-$$
-
-The 100-mV peak-to-peak common-mode noise therefore appears at the differential output as
-
-$$v_{out,noise} = (3.61\times10^{-4})(100\ \mathrm{mV}) = 36.1\ \mu\mathrm{V}\ \text{peak-to-peak}.$$
-
-### Step 5 — Signal-to-noise ratio
-
-$$\mathrm{SNR} = \frac{73.2\ \mathrm{mV}}{36.1\ \mu\mathrm{V}} \approx 2.03\times10^3, \qquad 20\log_{10}(2030) \approx 66.1\ \mathrm{dB}.$$
-
-**Cross-check.** $\mathrm{CMRR} = A_{DM}/A_{CM-DM} = (g_m/\Delta g_m)(1 + 2g_mR_{SS}) = 273\times 74.2 = 2.03\times10^4$; with an input SNR of 0.1, the output SNR is $2.03\times10^4\times 0.1 = 2.03\times10^3$. ✓
-
-(The mismatch also produces a constant differential output offset of about $g_mR_D\times 1\ \mathrm{mV} = 7.3$ mV, a fixed DC error that does not enter the SNR.)
-
-### Result
-
-$$\mathrm{SNR} = \frac{g_mR_D\times 10\ \mathrm{mV}}{\dfrac{\Delta g_mR_D}{1 + 2g_mR_{SS}}\times 100\ \mathrm{mV}} = \frac{73.2\ \mathrm{mV}}{36.1\ \mu\mathrm{V}} \approx 2{,}030\quad(\approx 66.1\ \mathrm{dB}),$$
-
-with $g_m = 3.66$ mS, $\Delta g_m = \beta\Delta V_{TH} = 13.4\ \mu$S and $R_{SS} = 10$ kΩ.
-
-**Common mistake.** Treating the 1-mV mismatch only as an extra input signal (a DC offset) that leaves the noise unaffected. It also makes $g_{m1} \neq g_{m2}$, which is what converts the common-mode noise into a differential output.
-
-**Common mistake.** Getting $\Delta g_m$ from a wrong relation, such as $\Delta g_m/g_m = \Delta V_{TH}/V_{GS}$ or $2\Delta V_{TH}/V_{ov}$. Since $g_m = \beta V_{ov}$, $\Delta g_m/g_m = \Delta V_{TH}/V_{ov} = 0.37$ %.
-
-**Common mistake.** Omitting the factor $1 + 2g_mR_{SS}$, i.e. using $\Delta g_mR_D$ as the conversion gain, which underestimates the SNR by a factor of 74.
+The mismatch also gives a DC output offset of magnitude $R_D(I_{D1}-I_{D2})=R_D\Delta g_m(g_{m1}+g_{m2})/(2\beta)\approx7.32\ \mathrm{mV}$ for the stated choice of polarity. A constant offset cancels in a peak-to-peak measurement.

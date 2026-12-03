@@ -1,83 +1,72 @@
-# 详细步骤 - R169
+# 详细解答 - R169
 
-**思路。** 差模增益为 $g_mR_D$。共模输入使匹配的两个晶体管流过相等的电流；这些电流受到 $R_{SS}$ 的源极负反馈（degeneration），并且只因负载失配（mismatch）$\Delta R_D$ 才转换成差分输出。计算两个增益并取其比值。
+### 1. 计算偏置点的小信号参数
 
-### 第 1 步 — 偏置量
+令 $X$、$Y$ 分别表示左右漏极，$P$ 表示公共源极，$v_o=v_X-v_Y$。小写电压和电流表示相对于直流偏置点的小信号变化。分析假设各 NMOS 在直流偏置点和小信号摆幅内保持饱和。1.5 V 输入共模电平用来设置工作点，漏极和尾管的电压余量取决于电源及偏置电压。
 
-**尾阻抗。** NMOS 尾电流源流过 $I_{SS} = 1$ mA，因此
-
-$$R_{SS} = r_O = \frac{1}{\lambda I_{SS}} = \frac{1}{(0.1\ \mathrm{V^{-1}})(1\ \mathrm{mA})} = 10\ \mathrm{k}\Omega .$$
-
-**输入跨导（transconductance）。** 每个输入器件流过 $I_{SS}/2 = 0.5$ mA，且 $\mu_nC_{ox}(W/L) = (134\ \mu\mathrm{A/V^2})(50/0.5) = 13.4\ \mathrm{mA/V^2}$：
-
-$$g_m = \sqrt{2\mu_nC_{ox}\frac{W}{L}I_D} = \sqrt{2(13.4\ \mathrm{mA/V^2})(0.5\ \mathrm{mA})} = 3.66\ \mathrm{mS}.$$
-
-**负载。** 左侧为 $R_D = 2$ kΩ，右侧为 $R_D + \Delta R_D$，其中 $\Delta R_D = 0.005\times 2\ \mathrm{k}\Omega = 10\ \Omega$。1.5 V 的输入共模电平只是用来保证所有器件都处于饱和区（saturation region）。
-
-### 第 2 步 — 差模增益
-
-两个栅极上加 $\pm v_{in}/2$ 时，两个电流分别变化 $\pm g_mv_{in}/2$，因此 $P$ 为虚地（virtual ground）：
+尾管承载 $I_{SS}=1\ \mathrm{mA}$。小信号输出电导为 $g_{ds}\approx\lambda I_{SS}$，因此尾管输出电阻为
 
 $$
-\begin{aligned}
-v_X &= -\frac{g_mv_{in}}{2}R_D, \qquad v_Y = +\frac{g_mv_{in}}{2}(R_D + \Delta R_D),\\
-|A_{DM}| &= \left|\frac{v_X - v_Y}{v_{in}}\right| = g_m\left(R_D + \frac{\Delta R_D}{2}\right) \approx g_mR_D = (3.66\ \mathrm{mS})(2\ \mathrm{k}\Omega) = 7.32 .
-\end{aligned}
+R_{SS}\approx\frac{1}{\lambda I_{SS}}
+=\frac{1}{(0.1\ \mathrm{V^{-1}})(1\ \mathrm{mA})}
+=10\ \mathrm{k}\Omega.
 $$
 
-### 第 3 步 — 共模到差模的转换增益
+每只匹配输入管的偏置电流为 $I_D=I_{SS}/2$。饱和区平方律为 $I_D=\beta V_{ov}^2/2$，其中 $\beta=\mu_n C_{ox}(W/L)$，$V_{ov}=V_{GS}-V_{TH}$。求导得 $g_m=\beta V_{ov}=\sqrt{2\beta I_D}$。代入 $\beta=(134\ \mu\mathrm{A/V^2})(50/0.5)=13.4\ \mathrm{mA/V^2}$，得到
 
-对于两个栅极上的共模变化 $v_{cm}$，每个晶体管都是从其漏极到 $P$ 的电流源 $g_mv_{gs}$，其中 $v_{gs} = v_{cm} - v_P$；$R_{SS}$ 从 $P$ 接到地，负载从漏极接到交流地。
+$$
+g_m=\sqrt{2(13.4\ \mathrm{mA/V^2})(0.5\ \mathrm{mA})}\approx3.6606\ \mathrm{mS}.
+$$
+
+右侧负载比左侧大 $\Delta R_D=0.005R_D=(0.005)(2\ \mathrm{k}\Omega)=10\ \Omega$。
+
+### 2. 差模增益
+
+对纯差模输入 $v_{dm}=v_{in1}-v_{in2}$，两栅极分别变化 $+v_{dm}/2$ 和 $-v_{dm}/2$。两输入管的 $g_m$ 相同，且忽略其输出电导，因而栅极变化对源极总电流的贡献相消，公共源极为交流地。两漏极的电压变化分别为 $v_X=-g_m(v_{dm}/2)R_D$ 和 $v_Y=g_m(v_{dm}/2)(R_D+\Delta R_D)$，所以
+
+$$
+A_{DM}=\frac{v_X-v_Y}{v_{dm}}=-g_m(R_D+\Delta R_D/2),\qquad
+|A_{DM}|\approx(3.6606\ \mathrm{mS})(2.005\ \mathrm{k}\Omega)\approx7.34.
+$$
+
+用 $R_D$ 近似平均负载时，得到 $|A_{DM}|\approx7.32$，变化约为 0.25%。
+
+### 3. 共模到差模的转换
+
+共模变化 $v_{cm}$ 同时加在两栅极。每只输入管的小信号漏电流均为 $i=g_m(v_{cm}-v_P)$。
 
 <!-- diagram: diagram-01.cir -->
 
-两个晶体管流过相等的小信号电流 $i$，$R_{SS}$ 流过 $2i$：
+在公共源极，尾电阻承载两支路电流，因此 $v_P=2iR_{SS}$。求解 $i$ 得
+
+$$
+i=g_m(v_{cm}-2iR_{SS})
+\quad\Longrightarrow\quad
+i=\frac{g_m}{1+2g_mR_{SS}}v_{cm}.
+$$
+
+两漏极的电压变化为 $v_X=-iR_D$ 和 $v_Y=-i(R_D+\Delta R_D)$，两者之差为 $i\Delta R_D$，因此
+
+$$
+A_{CM-DM}=\frac{g_m\Delta R_D}{1+2g_mR_{SS}}
+\approx\frac{(3.6606\ \mathrm{mS})(10\ \Omega)}{1+2(3.6606\ \mathrm{mS})(10\ \mathrm{k}\Omega)}
+\approx4.93\times10^{-4}.
+$$
+
+尾电阻使共模电流缩小至原来的约 $1/74.2$。差分端取两负载产生的电压之差。在这个模型中，两负载相等时该电压差为零。
+
+### 4. 求共模抑制比
+
+两种增益都取差分输出。用第 2 步的差模增益除以第 3 步的转换增益，约去两个分子中的 $g_m$，得到
 
 $$
 \begin{aligned}
-v_P &= 2iR_{SS},\\
-i &= g_m(v_{cm} - v_P) = g_mv_{cm} - 2g_mR_{SS}\,i,\\
-i &= \frac{g_m}{1 + 2g_mR_{SS}}\,v_{cm}.
+\mathrm{CMRR}
+&=\frac{|A_{DM}|}{|A_{CM-DM}|}
+ =\frac{R_D+\Delta R_D/2}{\Delta R_D}(1+2g_mR_{SS})\\
+&\approx\frac{2.005\ \mathrm{k}\Omega}{10\ \Omega}(74.212)
+ \approx1.49\times10^4.
 \end{aligned}
 $$
 
-由 $v_X = -iR_D$ 和 $v_Y = -i(R_D + \Delta R_D)$，
-
-$$v_X - v_Y = i\,\Delta R_D \quad\Longrightarrow\quad |A_{CM-DM}| = \frac{g_m\Delta R_D}{1 + 2g_mR_{SS}} .$$
-
-数值计算：
-
-$$
-\begin{aligned}
-1 + 2g_mR_{SS} &= 1 + 2(3.66\ \mathrm{mS})(10\ \mathrm{k}\Omega) = 1 + 73.2 = 74.2,\\
-|A_{CM-DM}| &= \frac{(3.66\ \mathrm{mS})(10\ \Omega)}{74.2} = \frac{0.0366}{74.2} = 4.93\times10^{-4}.
-\end{aligned}
-$$
-
-### 第 4 步 — 共模抑制比
-
-$$
-\begin{aligned}
-\mathrm{CMRR} = \frac{|A_{DM}|}{|A_{CM-DM}|} &= \frac{g_mR_D}{g_m\Delta R_D/(1 + 2g_mR_{SS})} = \frac{R_D}{\Delta R_D}\left(1 + 2g_mR_{SS}\right)\\
-&= \frac{2\ \mathrm{k}\Omega}{10\ \Omega}\times 74.2 = 200\times 74.2 \approx 1.48\times10^4 ,
-\end{aligned}
-$$
-
-即 $20\log_{10}(14{,}840) \approx 83.4$ dB。共模抑制比是两个因子的乘积：
-
-- $R_D/\Delta R_D = 200$，即相对失配的倒数（完全匹配的电路共模抑制比为无穷大）；
-- $1 + 2g_mR_{SS} = 74.2$，即尾阻抗对共模电流的抑制；采用更好的电流源，例如共源共栅（cascode）电流源，会成比例地提高共模抑制比。
-
-$M_1$、$M_2$ 中的二阶效应最多会使该数值改变约 20 %，但不改变结果的结构。例如，考虑体效应时（$V_P \approx 0.43$ V，$g_{mb} \approx 0.19g_m$），负反馈因子变为 $1 + 2(g_m + g_{mb})R_{SS} \approx 88$，共模抑制比升至约 $1.8\times10^4$。
-
-### 结果
-
-$$\mathrm{CMRR} = \frac{R_D}{\Delta R_D}\left(1 + 2g_mR_{SS}\right) = 200\times 74.2 \approx 14{,}800\quad(\approx 83.4\ \mathrm{dB}),$$
-
-其中 $g_m = 3.66$ mS，$R_{SS} = 10$ kΩ，$A_{DM} = 7.32$，$A_{CM-DM} = 4.93\times10^{-4}$。
-
-**常见错误。** 除以**对称**的共模增益 $R_D/(2R_{SS})$（≈ 0.1，得到约 73 的“共模抑制比”；若取单端输出则约为 37）。那是到输出**共模**的增益；这里的共模抑制比使用的是到**差分**输出的转换增益，它只因 $\Delta R_D$ 而存在。
-
-**常见错误。** 漏掉因子 $1 + 2g_mR_{SS}$（得到 CMRR = $R_D/\Delta R_D$ = 200），好像尾电流源是对地短路一样。大部分抑制来自尾电流源的负反馈。
-
-**常见错误。** 用错误的电流或公式计算 $R_{SS}$，例如 $1/(\lambda\cdot 0.5\ \mathrm{mA}) = 20$ kΩ 或 $\lambda/I_D$。尾电流管流过全部 1 mA。
+该幅度比换算为分贝得 $20\log_{10}(\mathrm{CMRR})\approx83.45\ \mathrm{dB}$。若用 $g_mR_D$ 近似差模增益，结果约为 $1.484\times10^4$（$83.43\ \mathrm{dB}$）。这个比值体现了负载相对失配的倒数和尾阻抗对共模电流的抑制。

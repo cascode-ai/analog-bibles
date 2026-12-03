@@ -1,103 +1,72 @@
-# 详细步骤 - R168
+# 详细解答 - R168
 
-**思路。** 差分信号被放大 $A_{DM} = g_mR_D$ 倍。共模噪声只能通过负载失配到达差分输出，增益为 $A_{CM-DM} = g_m\Delta R_D/(1 + 2g_mR_{SS})$。输出信噪比就是两个输出幅度之比。
+### 1. 计算偏置点的小信号参数
 
-### 第 1 步 — 偏置量
+令 $X$、$Y$ 分别表示左右漏极，$P$ 表示公共源极，$v_o=v_X-v_Y$。小写电压和电流表示相对于直流偏置点的小信号变化。分析假设各 NMOS 在直流偏置点和小信号摆幅内保持饱和。1.5 V 输入共模电平用来设置工作点，漏极和尾管的电压余量取决于电源及偏置电压。
 
-**尾电流源。** NMOS 电流源流过 $I_{SS} = 1$ mA，因此
-
-$$R_{SS} = r_O = \frac{1}{\lambda I_{SS}} = \frac{1}{(0.1\ \mathrm{V^{-1}})(1\ \mathrm{mA})} = 10\ \mathrm{k}\Omega .$$
-
-**输入器件。** 每个器件流过 $I_{SS}/2 = 0.5$ mA，且 $\mu_nC_{ox}(W/L) = (134\ \mu\mathrm{A/V^2})(100) = 13.4\ \mathrm{mA/V^2}$：
-
-$$g_m = \sqrt{2\mu_nC_{ox}\frac{W}{L}I_D} = \sqrt{2(13.4\ \mathrm{mA/V^2})(0.5\ \mathrm{mA})} = \sqrt{13.4}\ \mathrm{mS} = 3.66\ \mathrm{mS}.$$
-
-**负载失配。** $\Delta R_D = 0.005\times 2\ \mathrm{k}\Omega = 10\ \Omega$：左侧负载为 $R_D = 2$ kΩ，右侧为 $R_D + \Delta R_D = 2.01$ kΩ。
-
-### 第 2 步 — 差模增益（信号通路）
-
-对于差分输入 $v_{in}$，两个电流分别变化 $\pm g_mv_{in}/2$，因此 $R_{SS}$ 中没有信号电流，$P$ 为交流地。每个漏极电流流过各自的负载：
+尾管承载 $I_{SS}=1\ \mathrm{mA}$。小信号输出电导为 $g_{ds}\approx\lambda I_{SS}$，因此尾管输出电阻为
 
 $$
-\begin{aligned}
-v_X &= -\frac{g_mv_{in}}{2}R_D, \qquad v_Y = +\frac{g_mv_{in}}{2}(R_D + \Delta R_D),\\
-v_X - v_Y &= -g_mv_{in}\left(R_D + \frac{\Delta R_D}{2}\right) \approx -g_mR_D\,v_{in},
-\end{aligned}
+R_{SS}\approx\frac{1}{\lambda I_{SS}}
+=\frac{1}{(0.1\ \mathrm{V^{-1}})(1\ \mathrm{mA})}
+=10\ \mathrm{k}\Omega.
 $$
 
-$$|A_{DM}| = g_mR_D = (3.66\ \mathrm{mS})(2\ \mathrm{k}\Omega) = 7.32 ,$$
+每只匹配输入管的偏置电流为 $I_D=I_{SS}/2$。饱和区平方律为 $I_D=\beta V_{ov}^2/2$，其中 $\beta=\mu_n C_{ox}(W/L)$，$V_{ov}=V_{GS}-V_{TH}$。求导得 $g_m=\beta V_{ov}=\sqrt{2\beta I_D}$。代入 $\beta=(134\ \mu\mathrm{A/V^2})(50/0.5)=13.4\ \mathrm{mA/V^2}$，得到
 
-$\Delta R_D/2$ 带来的 0.25 % 修正可以忽略。因此 10 mV 峰峰值的输入产生
+$$
+g_m=\sqrt{2(13.4\ \mathrm{mA/V^2})(0.5\ \mathrm{mA})}\approx3.6606\ \mathrm{mS}.
+$$
 
-$$v_{out,signal} = 7.32\times 10\ \mathrm{mV} = 73.2\ \mathrm{mV}\ \text{peak-to-peak}.$$
+右侧负载比左侧大 $\Delta R_D=0.005R_D=(0.005)(2\ \mathrm{k}\Omega)=10\ \Omega$。
 
-（$V_{in,DM}$ 只加在 $M_1$ 的栅极上，因此 $V_{in1} - V_{in2} = V_{in,DM}$；它所含的少量共模成分 $V_{in,DM}/2$ 经第 3 步的机制只转换成几微伏的输出，可以忽略。）
+### 2. 差模增益
 
-### 第 3 步 — 共模到差模的转换（噪声通路）
+对纯差模输入 $v_{dm}=v_{in1}-v_{in2}$，两栅极分别变化 $+v_{dm}/2$ 和 $-v_{dm}/2$。两输入管的 $g_m$ 相同，且忽略其输出电导，因而栅极变化对源极总电流的贡献相消，公共源极为交流地。两漏极的电压变化分别为 $v_X=-g_m(v_{dm}/2)R_D$ 和 $v_Y=g_m(v_{dm}/2)(R_D+\Delta R_D)$，所以
 
-对于两个栅极上的共模变化 $v_{cm}$，每个晶体管都是从其漏极到 $P$ 的电流源 $g_mv_{gs}$，其中 $v_{gs} = v_{cm} - v_P$；$R_{SS}$ 把 $P$ 接地，负载 $R_D$ 和 $R_D + \Delta R_D$ 接交流地。
+$$
+A_{DM}=\frac{v_X-v_Y}{v_{dm}}=-g_m(R_D+\Delta R_D/2),\qquad
+|A_{DM}|\approx(3.6606\ \mathrm{mS})(2.005\ \mathrm{k}\Omega)\approx7.34.
+$$
+
+用 $R_D$ 近似平均负载时，得到 $|A_{DM}|\approx7.32$，变化约为 0.25%。
+
+### 3. 共模到差模的转换
+
+共模变化 $v_{cm}$ 同时加在两栅极。每只输入管的小信号漏电流均为 $i=g_m(v_{cm}-v_P)$。
 
 <!-- diagram: diagram-01.cir -->
 
-两个晶体管的 $v_{gs}$ 相同，因此流过相等的电流 $i$，两者都流经 $R_{SS}$：
+在公共源极，尾电阻承载两支路电流，因此 $v_P=2iR_{SS}$。求解 $i$ 得
+
+$$
+i=g_m(v_{cm}-2iR_{SS})
+\quad\Longrightarrow\quad
+i=\frac{g_m}{1+2g_mR_{SS}}v_{cm}.
+$$
+
+两漏极的电压变化为 $v_X=-iR_D$ 和 $v_Y=-i(R_D+\Delta R_D)$，两者之差为 $i\Delta R_D$，因此
+
+$$
+A_{CM-DM}=\frac{g_m\Delta R_D}{1+2g_mR_{SS}}
+\approx\frac{(3.6606\ \mathrm{mS})(10\ \Omega)}{1+2(3.6606\ \mathrm{mS})(10\ \mathrm{k}\Omega)}
+\approx4.93\times10^{-4}.
+$$
+
+尾电阻使共模电流缩小至原来的约 $1/74.2$。差分端取两负载产生的电压之差。在这个模型中，两负载相等时该电压差为零。
+
+### 4. 求输出幅度及信噪比
+
+图 1 中的信号源使左栅极相对右栅极变化，可将其分解为大小为 $v_{dm}$ 的差模输入和大小为 $v_{dm}/2$ 的共模输入。此接法的信号增益为 $A_{DM}+A_{CM-DM}/2$。对 $10\ \mathrm{mV}$ 的峰峰值输入，第二项产生的峰峰值约为 $2.47\ \mu\mathrm V$，保留三位有效数字时，两种算法均给出 $73.4\ \mathrm{mV}$。噪声电压则等量加到两栅极上。
 
 $$
 \begin{aligned}
-v_P &= 2i\,R_{SS},\\
-i &= g_m(v_{cm} - v_P) = g_m(v_{cm} - 2iR_{SS}),\\
-i &= \frac{g_m}{1 + 2g_mR_{SS}}\,v_{cm}.
+V_{o,\mathrm{signal,pp}}&=|A_{DM}+A_{CM-DM}/2|(10\ \mathrm{mV})
+                       \approx73.4\ \mathrm{mV},\\
+V_{o,\mathrm{noise,pp}}&=|A_{CM-DM}|(100\ \mathrm{mV})\approx49.3\ \mu\mathrm V,\\
+\mathrm{SNR}&=\frac{V_{o,\mathrm{signal,pp}}}{V_{o,\mathrm{noise,pp}}}
+             \approx1.49\times10^3.
 \end{aligned}
 $$
 
-相等的电流流过**不相等**的负载：
-
-$$
-\begin{aligned}
-v_X &= -iR_D, \qquad v_Y = -i(R_D + \Delta R_D),\\
-v_X - v_Y &= i\,\Delta R_D = \frac{g_m\Delta R_D}{1 + 2g_mR_{SS}}\,v_{cm},
-\end{aligned}
-$$
-
-因此
-
-$$|A_{CM-DM}| = \frac{g_m\Delta R_D}{1 + 2g_mR_{SS}} .$$
-
-数值计算：
-
-$$
-\begin{aligned}
-2g_mR_{SS} &= 2(3.66\ \mathrm{mS})(10\ \mathrm{k}\Omega) = 73.2, \qquad 1 + 2g_mR_{SS} = 74.2,\\
-g_m\Delta R_D &= (3.66\ \mathrm{mS})(10\ \Omega) = 0.0366,\\
-|A_{CM-DM}| &= \frac{0.0366}{74.2} = 4.93\times10^{-4}.
-\end{aligned}
-$$
-
-因此峰峰值 100 mV 的噪声 $V_n(t)$ 产生的差分输出为
-
-$$v_{out,noise} = (4.93\times10^{-4})(100\ \mathrm{mV}) = 49.3\ \mu\mathrm{V}\ \text{peak-to-peak}.$$
-
-它之所以很小有两个原因：尾电阻的源极负反馈（degeneration）使共模跨导（transconductance）减小 $1 + 2g_mR_{SS} = 74$ 倍；而且只有两个负载之间 0.5 % 的**差值**才会把共模电流转换成差分电压。
-
-### 第 4 步 — 信噪比
-
-$$\mathrm{SNR} = \frac{v_{out,signal}}{v_{out,noise}} = \frac{73.2\ \mathrm{mV}}{49.3\ \mu\mathrm{V}} \approx 1.48\times10^3,$$
-
-即 $20\log_{10}(1484) \approx 63.4$ dB。
-
-**利用共模抑制比交叉验证。**
-
-$$\mathrm{CMRR} = \frac{A_{DM}}{A_{CM-DM}} = \frac{g_mR_D}{g_m\Delta R_D/(1 + 2g_mR_{SS})} = \frac{R_D}{\Delta R_D}(1 + 2g_mR_{SS}) = 200\times 74.2 = 1.48\times10^4 .$$
-
-输入信噪比为 $10\ \mathrm{mV}/100\ \mathrm{mV} = 0.1$，因此输出信噪比为 $\mathrm{CMRR}\times 0.1 \approx 1.48\times10^3$ ✓：电路把信噪比从输入端的 0.1 提高到输出端的约 1,500。
-
-### 结果
-
-$$\mathrm{SNR} \approx \frac{g_mR_D\times 10\ \mathrm{mV}}{\dfrac{g_m\Delta R_D}{1 + 2g_mR_{SS}}\times 100\ \mathrm{mV}} = \frac{73.2\ \mathrm{mV}}{49.3\ \mu\mathrm{V}} \approx 1{,}480\quad(\approx 63.4\ \mathrm{dB}),$$
-
-其中 $g_m = 3.66$ mS，$R_{SS} = 10$ kΩ，$A_{DM} = 7.32$，$A_{CM-DM} = 4.93\times10^{-4}$。
-
-**常见错误。** 把对称差分对的单端共模增益 $R_D/(2R_{SS})$（或 $g_mR_D/(1 + 2g_mR_{SS})$）当作噪声增益。该增益描述的是两个输出**一起**移动的程度；差分输出只看到由不对称引起的部分 $g_m\Delta R_D/(1 + 2g_mR_{SS})$。
-
-**常见错误。** 用错误的公式计算尾阻抗，例如 $\lambda/I_D$，或用 0.5 mA 计算 $1/(\lambda I_D)$。电流源流过全部 1 mA，因此 $R_{SS} = 1/(0.1\times 1\ \mathrm{mA}) = 10$ kΩ。
-
-**常见错误。** 认为信噪比保持输入端的值 0.1。差分对把差分信号放大 7.3 倍，并相对于差分信号把共模噪声抑制约 $1.5\times10^4$ 倍。
+幅度比换算为分贝得 $20\log_{10}(\mathrm{SNR})\approx63.45\ \mathrm{dB}$。作为核对，仅计入信号的差模分量时，$\mathrm{SNR}\approx(|A_{DM}|/|A_{CM-DM}|)(10/100)$，在所示精度下结果相同。

@@ -1,4 +1,32 @@
-信噪比 ≈ 2,030（≈ 66.1 dB）：信号 ≈ 73 mV pp，噪声 ≈ 36 µV pp。
-- 两个器件的 $V_{GS}$ 相同，因此它们的过驱动电压（overdrive voltage）相差 1 mV：$\Delta g_m = \mu_nC_{ox}(W/L)\Delta V_{TH} = 13.4\ \mathrm{mA/V^2}\times 1\ \mathrm{mV} = 13.4\ \mu$S，其中 $g_m = 3.66$ mS（$\Delta g_m/g_m = 1\ \mathrm{mV}/0.273\ \mathrm{V} = 0.37\%$）。
-- $|A_{CM-DM}| = \dfrac{\Delta g_mR_D}{1 + (g_{m1} + g_{m2})R_{SS}} = \dfrac{13.4\ \mu\times 2\ \mathrm{k}}{74.2} = 3.61\times10^{-4}$，$R_{SS} = 10$ kΩ：输出噪声为 36.1 µV pp。
-- $A_{DM} \approx g_mR_D = 7.32$：输出信号为 73.2 mV pp。信噪比 = 73.2 mV/36.1 µV ≈ 2,030。
+# 参考答案 - R170
+
+在直流偏置点，两只输入管的 $V_{GS}$ 相同。两管均在饱和区时，1 mV 的阈值差 $\Delta V_{TH}$ 使两管的过驱动电压相差同样的幅值。令 $I_{SS}$ 为尾电流，$g_m$ 为输入管的标称跨导。小信号参数、增益和输出峰峰值为
+
+$$
+\begin{aligned}
+\beta&=\mu_nC_{ox}(W/L)=13.4\ \mathrm{mA/V^2},
+&g_m&\approx\sqrt{\beta I_{SS}}=3.66\ \mathrm{mS},\\
+\Delta g_m&=\beta\Delta V_{TH}=13.4\ \mu\mathrm S,
+&R_{SS}&\approx\frac1{\lambda I_{SS}}=10\ \mathrm{k}\Omega .
+\end{aligned}
+$$
+
+$$
+|A_{DM}|\approx g_mR_D=7.32,\qquad
+|A_{CM-DM}|\approx\frac{\Delta g_m R_D}{1+2g_mR_{SS}}=3.61\times10^{-4}.
+$$
+
+$$
+V_{o,\mathrm{signal,pp}}\approx |A_{DM}|(10\ \mathrm{mV})\approx73.2\ \mathrm{mV},
+\qquad
+V_{o,\mathrm{noise,pp}}=|A_{CM-DM}|(100\ \mathrm{mV})\approx36.1\ \mu\mathrm V.
+$$
+
+两者的幅度比为 $\mathrm{SNR}\approx2.03\times10^3$，即 $20\log_{10}\mathrm{SNR}\approx66.1\ \mathrm{dB}$。
+
+## 评分说明
+
+- +2 分。使用 $\Delta g_m=\beta\Delta V_{TH}$ 或 $g_m\Delta V_{TH}/V_{ov}$，其中 $V_{ov}$ 为标称过驱动电压。采用转换增益 $\Delta g_mR_D/(1+2g_mR_{SS})$，也可用 $g_{m1}+g_{m2}$ 代替 $2g_m$，得到信噪比约 1,900–2,150（65.6–66.6 dB）。
+- +1 分。有一处小失误且信噪比在 ±25% 内。
+- 0 分。方法正确，但数值有重大错误，或仅给出 CMRR。
+- -2 分。断言阈值失配只相当于输入信号且不影响噪声，采用错误的跨导失配关系如 $\Delta g_m/g_m=\Delta V_{TH}/V_{GS}$ 或 $2\Delta V_{TH}/V_{ov}$，或漏掉 $1+2g_mR_{SS}$。

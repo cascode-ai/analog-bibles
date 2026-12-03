@@ -2,9 +2,26 @@
 
 ## Reference answer
 
-10% drop at ≈ 0.197 V, 90% drop at ≈ 0.526 V (cut-off at 0.546 V), versus 0.139 V and 0.372 V for $W/L = 50/0.5$: the input range scales with the overdrive, i.e. it is $\sqrt2$ wider for the narrower devices (more linear, lower gain).
-- $G_m/G_{m0} = (2 - x^2)/\sqrt{4 - x^2}$ with $x = \Delta V/V_{ov}$; the 10% and 90% points are at $x = 0.509$ and $x = 1.361$; $V_{ov} = 0.386$ V here (0.273 V for 50/0.5).
+Let $\Delta V=V_{in1}-V_{in2}$, $I_{SS}$ be the tail current, $\beta=\mu_nC_{ox}(W/L)$, $V_{ov}=\sqrt{I_{SS}/\beta}$ at equilibrium, and $x=\Delta V/V_{ov}$. In the two-device conduction range $|x|<\sqrt2$, the ratio to equilibrium transconductance $G_{m0}$ is
+
+$$
+\frac{G_m}{G_{m0}}=\frac{2-x^2}{\sqrt{4-x^2}},
+\qquad
+|\Delta V|=|x|V_{ov}.
+$$
+
+The ratios 0.90 and 0.10 give $|x|\approx0.5092$ and $1.3614$, respectively. The ratio is even in $\Delta V$, so either polarity of the tabulated magnitude gives the same drop.
+
+| $W/L$ | $V_{ov}$ (V) | $\lvert\Delta V\rvert$ for 10% drop (V) | $\lvert\Delta V\rvert$ for 90% drop (V) |
+|---|---:|---:|---:|
+| $25/0.5$ | 0.3863 | 0.197 | 0.526 |
+| $50/0.5$ | 0.2732 | 0.139 | 0.372 |
+
+For each drop, the narrower pair requires $\sqrt2$ times the input magnitude of the wider pair.
 
 ## Grading notes
 
-+2: ≈ 0.197 V and ≈ 0.526 V (±3%) with the √2 comparison to 0.139/0.372 V. +1: values right, comparison missing or one value slightly off. 0: one value right. -2 (asserted as fact): a narrower input range for smaller W/L, or values from a wrong $G_m$ expression.
+- +2. Obtain approximately 0.197 V and 0.526 V (±3%) and make the $\sqrt2$ comparison with 0.139 V and 0.372 V.
+- +1. Give the correct values with the comparison missing, or have one value slightly off.
+- 0. Give only one correct value.
+- -2. Assert a narrower input range for smaller $W/L$, or report values obtained using an incorrect $G_m$ expression.

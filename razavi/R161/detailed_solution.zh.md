@@ -1,79 +1,57 @@
-# 详细步骤 - R161
+# 详细解答 - R161
 
-**思路。** 对平方律差分对的大信号（large-signal）特性求导得到 $G_m(\Delta V)$，对 $W/L = 25/0.5$ 在 $\Delta V = 50$ mV 处求值，再对 $W/L = 50/0.5$ 重复计算。平衡值只略高一点，因此需要使用有限输入下的表达式。
+### 1. 求两支路的电流差
 
-### 第 1 步 — 大信号特性
+令 $I_{SS}$ 为尾电流，$\beta=\mu_nC_{ox}(W/L)$，$\Delta V=V_{in1}-V_{in2}$。假设漏极电压满足导通的 NMOS 处于饱和区的条件 $V_{DS}\ge V_{GS}-V_{TH}$。题设 $\lambda=0$，各管电流为 $I_{Di}=\beta V_{ov,i}^2/2$，其中 $V_{ov,i}=V_{in,i}-V_S-V_{TH}$，$V_S$ 为共同源极电压。两个器件共用源极且阈值相同，因此 $V_{ov,1}-V_{ov,2}=\Delta V$。
 
-两个器件都处于饱和区（saturation region），$\lambda = 0$。令 $\beta = \mu_nC_{ox}W/L$，$\Delta V = V_{in1} - V_{in2}$。由 $I_{D1} + I_{D2} = I_{SS}$ 和 $\Delta V = V_{GS1} - V_{GS2} = \sqrt{2I_{D1}/\beta} - \sqrt{2I_{D2}/\beta}$（相等的阈值相互抵消），两边平方，利用电流之和，再平方一次，并利用 $(I_{D1} - I_{D2})^2 = I_{SS}^2 - 4I_{D1}I_{D2}$：
-
-$$
-\begin{aligned}
-\Delta V^2 &= \frac{2}{\beta}\left(I_{SS} - 2\sqrt{I_{D1}I_{D2}}\right)\;\Rightarrow\; 4I_{D1}I_{D2} = \left(I_{SS} - \frac{\beta}{2}\Delta V^2\right)^2,\\
-I_{D1} - I_{D2} &= \frac{\beta}{2}\,\Delta V\sqrt{K - \Delta V^2}, \qquad K \equiv \frac{4I_{SS}}{\beta}.
-\end{aligned}
-$$
-
-### 第 2 步 — 等效跨导
-
-利用乘积求导法则：
+定义两管过驱动电压之和 $S=V_{ov,1}+V_{ov,2}$。理想尾电流源固定 $I_{D1}+I_{D2}=I_{SS}$。用两管过驱动电压的和与差，可得
 
 $$
 \begin{aligned}
-G_m = \frac{\partial(I_{D1} - I_{D2})}{\partial\Delta V} &= \frac{\beta}{2}\left[\sqrt{K - \Delta V^2} + \Delta V\cdot\frac{-\Delta V}{\sqrt{K - \Delta V^2}}\right]\\
-&= \frac{\beta}{2}\,\frac{K - 2\Delta V^2}{\sqrt{K - \Delta V^2}} .
+I_{SS} &= \frac{\beta}{2}(V_{ov,1}^2+V_{ov,2}^2)
+       = \frac{\beta}{4}(S^2+\Delta V^2),\\
+S &= \sqrt{\frac{4I_{SS}}{\beta}-\Delta V^2},\\
+\Delta I_D &= I_{D1}-I_{D2}
+            = \frac{\beta}{2}(V_{ov,1}-V_{ov,2})(V_{ov,1}+V_{ov,2})
+            = \frac{\beta}{2}\Delta V S.
 \end{aligned}
 $$
 
-平衡时它化为 $G_{m0} = \tfrac{\beta}{2}\sqrt{K} = \sqrt{\beta I_{SS}}$，即单个器件在 $I_{SS}/2$ 下的 $g_m$。
+两管的过驱动电压分别为 $(S+\Delta V)/2$ 和 $(S-\Delta V)/2$。两者都为正要求 $S>|\Delta V|$，即 $|\Delta V|<\sqrt{2I_{SS}/\beta}$。在等号处，一侧刚好截止，另一侧承载全部尾电流。
 
-### 第 3 步 — $W/L = 25/0.5$，$\Delta V = 50$ mV
+### 2. 对工作点处的电流差求导
+
+令 $S=\sqrt{K-\Delta V^2}$，其中 $K=4I_{SS}/\beta$。对 $\Delta I_D=(\beta/2)\Delta V S$ 应用乘积求导法则，得到
 
 $$
 \begin{aligned}
-\beta &= (134\ \mu\mathrm{A/V^2})(50) = 6.7\ \mathrm{mA/V^2}, \qquad \frac{\beta}{2} = 3.35\ \mathrm{mA/V^2},\\
-K &= \frac{4(1\ \mathrm{mA})}{6.7\ \mathrm{mA/V^2}} = 0.5970\ \mathrm{V^2},\\
-K - 2\Delta V^2 &= 0.5970 - 0.0050 = 0.5920\ \mathrm{V^2},\\
-\sqrt{K - \Delta V^2} &= \sqrt{0.5970 - 0.0025}\ \mathrm{V} = \sqrt{0.5945}\ \mathrm{V} = 0.7711\ \mathrm{V},\\
-G_m &= (3.35\ \mathrm{mA/V^2})\,\frac{0.5920\ \mathrm{V^2}}{0.7711\ \mathrm{V}} = (3.35\ \mathrm{mA/V^2})(0.7678\ \mathrm{V}) = 2.57\ \mathrm{mS}.
+G_m &= \frac{\partial\Delta I_D}{\partial\Delta V}
+     = \frac{\beta}{2}\left(\sqrt{K-\Delta V^2}
+       -\frac{\Delta V^2}{\sqrt{K-\Delta V^2}}\right)\\
+    &= \frac{\beta}{2}\frac{K-2\Delta V^2}{\sqrt{K-\Delta V^2}},
+       \qquad K=\frac{4I_{SS}}{\beta}.
 \end{aligned}
 $$
 
-平衡值为
+平衡时 $\Delta V=0$，因此 $G_{m0}=(\beta/2)\sqrt K=\sqrt{\beta I_{SS}}$，等于单个器件在承载一半尾电流时的跨导。
 
-$$G_{m0} = \sqrt{\beta I_{SS}} = \sqrt{(6.7\ \mathrm{mA/V^2})(1\ \mathrm{mA})} = 2.59\ \mathrm{mS},$$
+### 3. 计算 50 mV 处的斜率并比较
 
-所以 $G_m/G_{m0} = 2.572/2.588 = 0.994$，只下降了 0.6 %。
+当 $W/L=25/0.5$ 时，$\beta=(134\ \mu\mathrm{A/V^2})(50)=6.7\ \mathrm{mA/V^2}$。$W/L$ 加倍后，$\beta$ 加倍至 $13.4\ \mathrm{mA/V^2}$。由第 1 步，两管均导通的输入幅值上限 $\sqrt{2I_{SS}/\beta}$ 分别约为 0.546 V 和 0.386 V，均高于题设的 50 mV。
 
-**归一化验证。** 取 $V_{ov} = \sqrt{I_{SS}/\beta} = \sqrt{1/6.7}\ \mathrm{V} = 0.386$ V，$x = \Delta V/V_{ov} = 0.05/0.386 = 0.129$，则 $G_m/G_{m0} = (2 - x^2)/\sqrt{4 - x^2} = (2 - 0.0168)/\sqrt{3.9833} = 1.9833/1.9958 = 0.994$。✓
-
-### 第 4 步 — $W/L = 50/0.5$，$\Delta V = 50$ mV（作比较）
+对较窄的差分对，$K=4(1\ \mathrm{mA})/(6.7\ \mathrm{mA/V^2})\approx0.5970\ \mathrm{V^2}$。将 $\Delta V=0.050\ \mathrm V$ 代入第 2 步，得到
 
 $$
-\begin{aligned}
-\beta &= 13.4\ \mathrm{mA/V^2}, \qquad K = \frac{4(1\ \mathrm{mA})}{13.4\ \mathrm{mA/V^2}} = 0.2985\ \mathrm{V^2},\\
-G_m &= (6.7\ \mathrm{mA/V^2})\,\frac{0.2985 - 0.0050}{\sqrt{0.2985 - 0.0025}}\ \mathrm{V} = (6.7\ \mathrm{mA/V^2})\,\frac{0.2935}{0.5441}\ \mathrm{V} = 3.61\ \mathrm{mS},\\
-G_{m0} &= \sqrt{(13.4\ \mathrm{mA/V^2})(1\ \mathrm{mA})} = 3.66\ \mathrm{mS}\quad(\text{a drop of }1.3\ \%).
-\end{aligned}
+G_m\approx(3.35\ \mathrm{mA/V^2})
+          \frac{0.5920\ \mathrm{V^2}}{0.7710\ \mathrm V}
+       \approx 2.572\ \mathrm{mS}.
 $$
 
-### 第 5 步 — 比较
+对较宽的差分对应用同一表达式。两组的相对降幅均按 $1-G_m/G_{m0}$ 计算。
 
-| $W/L$ | $V_{ov}$ | $x = \Delta V/V_{ov}$ | $G_{m0}$ | 50 mV 时的 $G_m$ | 下降量 |
-|---|---|---|---|---|---|
-| 25/0.5 | 0.386 V | 0.129 | 2.59 mS | 2.57 mS | 0.6 % |
-| 50/0.5 | 0.273 V | 0.183 | 3.66 mS | 3.61 mS | 1.3 % |
+| $W/L$ | $K$（V²） | $G_{m0}$（mS） | 50 mV 处的 $G_m$（mS） | 相对降幅 |
+|---|---:|---:|---:|---:|
+| $25/0.5$ | 0.5970 | 2.588 | 2.572 | 0.63% |
+| $50/0.5$ | 0.2985 | 3.661 | 3.614 | 1.26% |
 
-- **大小。** $G_{m0} = \sqrt{\beta I_{SS}}$，因此把 $W/L$ 减半会使它缩小 $\sqrt2$ 倍：$3.66/2.59 = 1.414$。在 50 mV 时，两者之比为 $3.61/2.57 = 1.405 \approx \sqrt2$。
-- **线性度。** 较窄的差分对的过驱动电压（overdrive voltage）大 $\sqrt2$ 倍，因此 50 mV 只占其输入范围的较小部分（$x = 0.129$ 而不是 0.183），其 $G_m$ 的退化也较小：0.6 % 而不是 1.3 %。
-
-把器件变窄是以跨导（增益）换取线性度。
-
-### 结果
-
-$$G_m(25/0.5,\ 50\ \mathrm{mV}) = \frac{\beta}{2}\,\frac{4I_{SS}/\beta - 2\Delta V^2}{\sqrt{4I_{SS}/\beta - \Delta V^2}} \approx 2.57\ \mathrm{mS}$$
-
-（为其平衡值 2.59 mS 的 99.4 %），而 $W/L = 50/0.5$ 时约为 **3.61 mS**（平衡值 3.66 mS）。较窄的差分对的跨导约为后者的 $1/\sqrt2$，但在相同输入下退化较少。
-
-**常见错误。** 对 $W/L = 25/0.5$ 使用单个器件承载全部 1 mA 时的 $g_m$，即 $\sqrt{2\beta I_{SS}} = 3.66$ mS。在平衡点附近每个器件只承载 $I_{SS}/2$，差分对的 $G_m$ 为 $\sqrt{\beta I_{SS}}$。
-
-**常见错误。** 认为较窄的差分对因为过驱动电压较大而具有**更大**的 $G_m$。在固定电流下，$g_m = 2I_D/V_{ov}$ 随过驱动电压升高而下降。
+平衡时，较宽差分对的跨导恰为较窄者的 $\sqrt2$ 倍。在 50 mV 处，两者之比约为 $3.614/2.572=1.405$。对较窄的差分对，同一 50 mV 输入占两管均导通范围的比例较小，跨导的相对降幅也较小。
