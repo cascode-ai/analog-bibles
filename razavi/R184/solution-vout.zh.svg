@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 730 448" role="img" aria-labelledby="plot-title plot-desc">
+ <title id="plot-title">共同输入的对称响应</title>
+ <desc id="plot-desc">共同输入从 0 扫到 3 V 时，对称响应的差分输出恒为零。</desc>
+ <rect width="730" height="448" fill="#ffffff"/>
+ <g fill="#203546" font-family="Segoe UI, Microsoft YaHei, sans-serif">
+ 
+ 
+ 
+ <line x1="103" y1="345.545" x2="682" y2="345.545" stroke="#dae5ec"/>
+<line x1="103" y1="283.273" x2="682" y2="283.273" stroke="#dae5ec"/>
+<line x1="103" y1="221.000" x2="682" y2="221.000" stroke="#99adbc" stroke-dasharray="5 5"/>
+<line x1="103" y1="158.727" x2="682" y2="158.727" stroke="#dae5ec"/>
+<line x1="103" y1="96.455" x2="682" y2="96.455" stroke="#dae5ec"/>
+ <path d="M 103 84 V 358 H 682" fill="none" stroke="#415969" stroke-width="1.5"/>
+ <g font-size="14">
+ <line x1="97" y1="345.545" x2="103" y2="345.545" stroke="#415969"/><text x="89" y="350.545" text-anchor="end">−0.2</text>
+<line x1="97" y1="283.273" x2="103" y2="283.273" stroke="#415969"/><text x="89" y="288.273" text-anchor="end">−0.1</text>
+<line x1="97" y1="221.000" x2="103" y2="221.000" stroke="#415969"/><text x="89" y="226.000" text-anchor="end">0</text>
+<line x1="97" y1="158.727" x2="103" y2="158.727" stroke="#415969"/><text x="89" y="163.727" text-anchor="end">0.1</text>
+<line x1="97" y1="96.455" x2="103" y2="96.455" stroke="#415969"/><text x="89" y="101.455" text-anchor="end">0.2</text>
+ <line x1="103" y1="358" x2="103" y2="364" stroke="#415969"/><text x="103" y="385" text-anchor="middle">0</text>
+<line x1="199.5" y1="358" x2="199.5" y2="364" stroke="#415969"/><text x="199.5" y="385" text-anchor="middle">0.5</text>
+<line x1="296" y1="358" x2="296" y2="364" stroke="#415969"/><text x="296" y="385" text-anchor="middle">1</text>
+<line x1="392.5" y1="358" x2="392.5" y2="364" stroke="#415969"/><text x="392.5" y="385" text-anchor="middle">1.5</text>
+<line x1="489" y1="358" x2="489" y2="364" stroke="#415969"/><text x="489" y="385" text-anchor="middle">2</text>
+<line x1="585.5" y1="358" x2="585.5" y2="364" stroke="#415969"/><text x="585.5" y="385" text-anchor="middle">2.5</text>
+<line x1="682" y1="358" x2="682" y2="364" stroke="#415969"/><text x="682" y="385" text-anchor="middle">3</text>
+ </g>
+ <text x="392" y="417" font-size="16" text-anchor="middle">共同输入 Vᵢₙ (V)</text>
+ <text x="34" y="221" font-size="16" text-anchor="middle" transform="rotate(-90 34 221)">差分输出 Vₒᵤₜ (V)</text>
+ 
+   <path d="M 103.000 221.000 L 682.000 221.000" fill="none" stroke="#086b9b" stroke-width="3.1" stroke-linecap="round"/>
+   <text x="392" y="173" font-size="14" text-anchor="middle">对称解</text>
+   <text x="392" y="200" font-size="16" text-anchor="middle" fill="#07577e">Vₒᵤₜ = 0 V</text>
+ 
+ </g>
+</svg>

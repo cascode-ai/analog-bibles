@@ -1,11 +1,19 @@
-# Golden Solution - R179
+# Golden solution - R179
 
 ## Reference answer
 
-$V_b \approx 1.74$ V.
-- $I_{D5} = 0.4$ mA: $|V_{GS5}| - 0.8 = \sqrt{2(0.4\ \mathrm{mA})/(38.4\ \mu\times100)} = 0.456$ V, so $|V_{GS5}| = 1.256$ V and $V_b = 3 - 1.256 = 1.744$ V.
-- (Including $\lambda_p = 0.2\ \mathrm{V^{-1}}$ with $V_{SD5} = |V_{GS3}| \approx 1.03$ V gives $V_b \approx 1.78$ V.)
+The gate bias is $V_b \approx 1.74\ \mathrm{V}$ in the saturation square-law model without channel-length modulation.
+
+$$
+I_{D5}=I_{D6}=0.8(I_{SS}/2)=0.40\ \mathrm{mA},\qquad
+V_b=V_{DD}-|V_{TH}|-\sqrt{\frac{2I_{D5}}{\mu_p C_{ox}(W/L)}}.
+$$
+
+The overdrive is $0.456\ \mathrm{V}$, so $V_{SG5}=1.256\ \mathrm{V}$. At balance $V_{SD5}\approx 1.028\ \mathrm{V}$, consistent with saturation. If one additionally assumes $\lambda_p=0.2\ \mathrm{V^{-1}}$, the first correction using this drain voltage gives $V_b\approx 1.78\ \mathrm{V}$.
 
 ## Grading notes
 
-+2: 1.74 V (±0.02 V), or ≈ 1.78 V with a stated λ correction. +1: correct method, small slip (±0.05 V). 0: $|V_{GS5}|$ = 1.256 V found but $V_b$ given as 1.256 V (gate voltage referred to ground missed). -2 (asserted as fact): NMOS parameters used, current 0.5 mA or 0.1 mA used, or $V_b = V_{DD} - |V_{TH}|$.
+- +2: $1.74\ \mathrm{V}$ (±$0.02\ \mathrm{V}$), or about $1.78\ \mathrm{V}$ with a stated channel-length modulation correction.
+- +1: Correct method with a small numerical error (±$0.05\ \mathrm{V}$).
+- 0: Finds $V_{SG5}=1.256\ \mathrm{V}$ and reports it as the ground-referenced gate bias.
+- -2 (asserted as fact): Uses NMOS parameters, uses $0.5$ or $0.1\ \mathrm{mA}$ for $I_{D5}$, or gives $V_b=V_{DD}-|V_{TH}|$.

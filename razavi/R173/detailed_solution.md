@@ -1,108 +1,81 @@
 # Detailed solution - R173
 
-**Approach.** With $P$ a virtual ground, the gain is that of the half circuit $M_1$ driving the diode load $M_3$: $|A_v| = g_{m1}(1/g_{m3}\parallel r_{ds1}\parallel r_{O3})$. As $V_{DD}$ rises, the circuit passes through three regimes: no current (diode loads off), all devices in triode with a tiny gain, and $M_1$, $M_2$ saturated with a constant gain $g_{m1}/g_{m3}$. Find the break points and the gain in each region.
+### Step 1 — Set up the DC bias
 
-### Step 1 — Device constants and the gain expression
+Use the saturation and triode square laws with $\lambda=0$ for the bias. In Step 3, the given $\lambda$ values enter as incremental output conductances. Denote the per-branch current by $I$, the common source voltage by $p=V_P$, the input NMOS overdrive by $a$, and its drain-source voltage by $q=V_X-p$. The device coefficients are
 
-$$\beta_1 = \mu_nC_{ox}(W/L)_1 = (134\ \mu\mathrm{A/V^2})(100) = 13.4\ \mathrm{mA/V^2}, \qquad \beta_3 = \mu_pC_{ox}(W/L)_3 = (38.4\ \mu\mathrm{A/V^2})(20) = 0.768\ \mathrm{mA/V^2}.$$
+$$
+\beta_n=\mu_nC_{ox}(W/L)_{1,2,SS}=13.4\ \mathrm{mA/V^2},
+\qquad
+\beta_p=\mu_pC_{ox}(W/L)_{3,4}=0.768\ \mathrm{mA/V^2}.
+$$
 
-**Tail gate voltage**, set for 0.5 mA in the saturated $50/0.5$ tail device:
-
-$$V_{GS,SS} = V_{TH0} + \sqrt{\frac{2(0.5\ \mathrm{mA})}{13.4\ \mathrm{mA/V^2}}} = 0.7 + 0.273 = 0.973\ \mathrm{V}.$$
-
-**Half circuit.** With $P$ at ac ground, $M_1$ (transconductance $g_{m1}$, channel resistance $r_{ds1}$) drives the diode $M_3$, which presents $1/g_{m3}\parallel r_{O3}$:
-
-$$|A_v| = g_{m1}\left(\frac{1}{g_{m3}}\parallel r_{ds1}\parallel r_{O3}\right).$$
-
-In saturation $g_{m1} = \beta_1V_{ov1}$ and $r_{ds1} = r_{O1} = 1/(\lambda I_D)$; in triode $g_{m1} = \beta_1V_{DS1}$ and $1/r_{ds1} = \beta_1(V_{ov1} - V_{DS1})$. The diode load is saturated whenever it conducts ($V_{SD} = V_{SG}$), with $g_{m3} = \sqrt{2\beta_3I_D}$.
-
-### Step 2 — Region 1: $V_{DD} < 0.8$ V, no current
-
-The diode-connected PMOS conducts only if $V_{SG3} = V_{DD} - V_X > |V_{THP}| = 0.8$ V, impossible for $V_{DD} < 0.8$ V since $V_X \ge 0$. So no current flows anywhere, even though the input gates (1.2 V) and the tail gate (0.973 V) are above the NMOS threshold. Then $V_X = V_P = 0$, $V_{DS1} = 0$ and $g_{m1} = \beta_1V_{DS1} = 0$: **the gain is zero.**
-
-### Step 3 — Bias with all devices saturated, and the tail slightly in triode
-
-Suppose first that the tail is saturated, with 0.25 mA in each input device:
-
-$$V_{ov1} = \sqrt{\frac{2(0.25\ \mathrm{mA})}{13.4\ \mathrm{mA/V^2}}} = 0.193\ \mathrm{V}, \qquad V_P = V_{in,CM} - V_{TH1} - V_{ov1},$$
-
-with $V_{TH1} = 0.7 + 0.45(\sqrt{0.9 + V_P} - \sqrt{0.9})$. Iterating, $V_P = 1.2 - 0.193 - 0.756 = 0.251$ V, *below* the tail's overdrive of 0.273 V: at $V_{in,CM} = 1.2$ V (just under the minimum common-mode level of about 1.23 V) the tail is slightly in triode. Solving the triode tail equation together with the input devices gives
-
-$$V_P = 0.2515\ \mathrm{V}, \qquad I_{SS} = 0.497\ \mathrm{mA}\ (0.248\ \mathrm{mA\ per\ side}), \qquad V_{TH1} = 0.756\ \mathrm{V}, \qquad V_{ov1} = 0.193\ \mathrm{V},$$
-
-only 0.6 % below the nominal current, a negligible effect. The diode drop at this current is
-
-$$|V_{GS3}| = |V_{THP}| + \sqrt{\frac{2I_{D3}}{\beta_3}} = 0.8 + \sqrt{\frac{2(0.248\ \mathrm{mA})}{0.768\ \mathrm{mA/V^2}}} = 0.8 + 0.804 = 1.604\ \mathrm{V}.$$
-
-### Step 4 — Break point: $M_1$, $M_2$ reach saturation
-
-$M_1$ is saturated when $V_X - V_P \ge V_{in,CM} - V_P - V_{TH1}$, i.e. $V_X \ge V_{in,CM} - V_{TH1}$. With $V_X = V_{DD} - |V_{GS3}|$:
+Let $u$ be the tail NMOS's fixed gate overdrive. Its gate is $V_{TH0}+u\approx0.973$ V. While the tail and the input NMOS are in triode, their current laws are
 
 $$
 \begin{aligned}
-V_{DD} &\ge V_{in,CM} - V_{TH1} + |V_{GS3}|\\
-&= 1.2 - 0.756 + 1.604 = 2.05\ \mathrm{V}.
+u&=\sqrt{2I_{SS,\mathrm{nom}}/\beta_n}=\sqrt{\frac{2(0.5\ \mathrm{mA})}{13.4\ \mathrm{mA/V^2}}}\approx0.27318\ \mathrm{V},\\
+V_{TH1}(p)&=V_{TH0}+\gamma\left(\sqrt{2|\phi_F|+p}-\sqrt{2|\phi_F|}\right),\\
+a(p)&=V_{in,CM}-p-V_{TH1}(p),\\
+2I&=\beta_n(up-p^2/2),\\
+I&=\beta_n(aq-q^2/2).
 \end{aligned}
 $$
 
-(Without body effect: $1.2 - 0.7 + 1.607 = 2.11$ V.)
-
-### Step 5 — Region 2: $0.8\ \mathrm{V} < V_{DD} < 2.05$ V, triode operation
-
-Current flows above 0.8 V, but the large diode drop uses up most of the supply, so $X$ sits only tens to a few hundred millivolts above ground and $M_1$, $M_2$ and the tail are all in triode. Solving the three device equations together gives the operating point; for example, at $V_{DD} = 1.5$ V:
-
-$$V_P = 0.086\ \mathrm{V},\quad V_X = 0.112\ \mathrm{V},\quad I_{D1} = 0.133\ \mathrm{mA},\quad V_{TH1} = 0.720\ \mathrm{V},$$
+The conducting PMOS diode has $V_{SD}=V_{SG}$ and is saturated. Its drop is $|V_{THP}|+\sqrt{2I/\beta_p}$. Solve the input current law for $q$ and take the root in $0\le q\le a$.
 
 $$
 \begin{aligned}
-V_{ov1} &= 1.2 - 0.086 - 0.720 = 0.394\ \mathrm{V}, \qquad V_{DS1} = 0.112 - 0.086 = 0.026\ \mathrm{V}\ \ (\ll V_{ov1}:\ \text{triode}),\\
-g_{m1} &= \beta_1V_{DS1} = (13.4\ \mathrm{mA/V^2})(0.026\ \mathrm{V}) = 0.348\ \mathrm{mS},\\
-r_{ds1} &= \frac{1}{\beta_1(V_{ov1} - V_{DS1})} = \frac{1}{(13.4\ \mathrm{mA/V^2})(0.368\ \mathrm{V})} = 203\ \Omega,\\
-g_{m3} &= \sqrt{2\beta_3I_{D1}} = \sqrt{2(0.768\ \mathrm{mA/V^2})(0.133\ \mathrm{mA})} = 0.452\ \mathrm{mS}\ \ (1/g_{m3} = 2.21\ \mathrm{k}\Omega),\\
-|A_v| &= g_{m1}\left(\frac{1}{g_{m3}}\parallel r_{ds1}\right) = (0.348\ \mathrm{mS})(2.21\ \mathrm{k}\Omega\parallel 203\ \Omega) = (0.348\ \mathrm{mS})(186\ \Omega) = 0.065 .
+q&=a-\sqrt{a^2-2I/\beta_n},\\
+V_{DD}&=p+q+|V_{THP}|+\sqrt{2I/\beta_p}.
 \end{aligned}
 $$
 
-For other supplies:
+This gives a parametric bias curve in $p$. As $p$ increases before the boundary, $I$ rises, $a$ falls, and $q$ rises. Thus bisection in $p$ recovers the bias for a specified $V_{DD}$.
 
-| $V_{DD}$ (V) | $I_{D1}$ (mA) | $V_X$ (V) | $M_1$ | $\lvert A_v\rvert$ |
-|---|---|---|---|---|
-| < 0.8 | 0 | 0 | — | 0 |
-| 1.0 | 0.014 | 0.010 | triode | 0.004 |
-| 1.5 | 0.133 | 0.112 | triode | 0.065 |
-| 1.6 | 0.163 | 0.148 | triode | 0.10 |
-| 1.8 | 0.220 | 0.244 | triode | 0.25 |
-| 1.9 | 0.239 | 0.311 | triode | 0.51 |
-| 2.0 | 0.248 | 0.397 | triode | 1.6 |
-| ≥ 2.05 | 0.248 | $V_{DD} - 1.604$ | saturation | 4.18 |
+### Step 2 — Locate cutoff and the saturation boundary
 
-The gain stays far below 1 up to about 1.9 V, then rises steeply in the last ~0.15 V as $V_{DS1}$ approaches $V_{ov1}$ and $r_{ds1}$ grows toward infinity, joining the plateau continuously.
+For $0\le V_{DD}\le0.8$ V, the PMOS diodes are off because $V_{SG}\le |V_{THP}|$. The conducting NMOS paths settle at $V_X=V_Y=p=0$. With $q=0$, the input transconductance is zero and the differential gain is zero.
 
-### Step 6 — Region 3: $V_{DD} \ge 2.05$ V, the plateau
+The input devices reach saturation at $q=a$, where the triode root joins the saturation law $I=\beta_n a^2/2$. The boundary equation follows from equating this current to half the tail current.
 
-All devices (except the marginal tail) are saturated, the currents are fixed by the tail, and a higher $V_{DD}$ only raises $V_X$ and $V_Y$. With $\lambda = 0$:
+$$
+a(p)^2=\frac{2I}{\beta_n}=up-\frac{p^2}{2}.
+$$
 
-$$|A_v| = \frac{g_{m1}}{g_{m3}} = \frac{\sqrt{2\mu_nC_{ox}(W/L)_1I_D}}{\sqrt{2\mu_pC_{ox}(W/L)_3I_D}} = \sqrt{\frac{\mu_n(W/L)_1}{\mu_p(W/L)_3}} = \sqrt{\frac{13.4}{0.768}} = \sqrt{17.45} = 4.18 .$$
+Its conducting root is $p=0.25147$ V, below $u$, so the tail remains in triode. At this point $I=0.24842$ mA, $q=a=0.19256$ V, and $V_X=p+q=0.44403$ V. Adding the diode drop of 1.60432 V gives $V_{DD}=2.04835$ V. Above the boundary the DC equations with $\lambda=0$ contain no further supply dependence in $I$ or $p$. The extra supply voltage raises the drains and keeps the input devices saturated.
 
-Both devices carry the same current, which cancels, so the plateau depends neither on $V_{DD}$ nor on the slight current reduction caused by the triode tail. Numerically, $g_{m1} = 2.58$ mS and $g_{m3} = 0.618$ mS.
+### Step 3 — Calculate the differential gain in each region
 
-**With channel-length modulation:** $r_{O1} = 1/(0.1\times 0.248\ \mathrm{mA}) = 40$ kΩ and $r_{O3} = 1/(0.2\times 0.248\ \mathrm{mA}) = 20$ kΩ, so
+Under differential excitation the two gate swings are equal and opposite, making $P$ an AC virtual ground by symmetry. The gain magnitude is $g_{m1}$ divided by the total incremental conductance from the drain to AC ground. Differentiate the square laws to get the following input-device conductances. The diode contributes $g_{m3}=\sqrt{2\beta_p I}$.
 
-$$|A_v| = g_{m1}\left(\frac{1}{g_{m3}}\parallel r_{O1}\parallel r_{O3}\right) = (2.58\ \mathrm{mS})(1.62\ \mathrm{k}\Omega\parallel 40\ \mathrm{k}\Omega\parallel 20\ \mathrm{k}\Omega) = (2.58\ \mathrm{mS})(1.44\ \mathrm{k}\Omega) \approx 3.7 .$$
+| Region of $M_1,M_2$ | $g_{m1}$ | $g_{ds1,0}$ |
+|---|---|---|
+| Triode | $\beta_n q$ | $\beta_n(a-q)$ |
+| Saturation | $\sqrt{2\beta_n I}$ | 0 |
 
-### Result
+$$
+|A_{v,0}|=\frac{g_{m1}}{g_{m3}+g_{ds1,0}},
+\qquad
+|A_{v,\lambda}|\approx\frac{g_{m1}}{g_{m3}+g_{ds1,0}+(\lambda_n+\lambda_p)I}.
+$$
 
-Sketch of $|A_v|$ versus $V_{DD}$:
+The second expression adds $\lambda_n I$ and $\lambda_p I$ as incremental shunt conductances on the same bias. It uses a continuous approximation through the triode-to-saturation transition. A bias model that includes $\lambda$ in the DC currents can shift the transition and introduce supply dependence on the plateau.
 
-- **$0 \le V_{DD} < 0.8$ V:** gain = 0. The diode-connected loads cannot turn on, so no current flows.
-- **$0.8\ \mathrm{V} < V_{DD} \lesssim 1.9$ V:** current flows, but the drains sit near ground, $M_1$, $M_2$ and the tail are in triode, and the gain is $\ll 1$ (≈ 0.004 at 1.0 V, 0.065 at 1.5 V, 0.10 at 1.6 V, 0.25 at 1.8 V).
-- **Near 2 V:** a steep rise, reaching the plateau at $V_{DD} = V_{in,CM} - V_{TH1} + |V_{GS3}| \approx 0.44 + 1.60 \approx 2.05$ V (2.11 V without body effect).
-- **$2.05\ \mathrm{V} \le V_{DD} \le 3$ V:** flat at
-$$|A_v| = \frac{g_{m1}}{g_{m3}} = \sqrt{\frac{\mu_n(W/L)_1}{\mu_p(W/L)_3}} \approx 4.2,$$
-or about 3.7 including $r_{O1} = 40$ kΩ and $r_{O3} = 20$ kΩ.
+At $V_{DD}=1.50$ V, Step 1 gives $p\approx0.08608$ V, $q\approx0.02600$ V, $a\approx0.39397$ V and $I\approx0.13273$ mA. Thus the input is in triode, and $g_{m1}\approx0.3484$ mS, $g_{ds1,0}\approx4.9308$ mS, $g_{m3}\approx0.4515$ mS. The gain without $\lambda$ is $0.3484/(4.9308+0.4515)\approx0.06473$ V/V. For the incremental estimate, add $(0.1+0.2)\ \mathrm{V^{-1}}\times0.13273\ \mathrm{mA}\approx0.03982$ mS to the denominator.
 
-**Common mistake.** Letting the gain keep rising with $V_{DD}$ above the break point, as for resistive loads. With diode loads the gain is $g_{m1}/g_{m3}$, a ratio of device parameters; extra supply voltage only lifts the drains.
+At the boundary $g_{ds1,0}$ reaches zero and $g_{m1}=\beta_n a=\sqrt{2\beta_n I}$, so both gain curves join their respective plateaus continuously. The no-modulation plateau is $\sqrt{\beta_n/\beta_p}=4.177$ V/V. Adding the shunt conductances gives $2.5803/(0.6177+0.0745)\approx3.727$ V/V, with conductances in mS.
 
-**Common mistake.** Swapping the mobilities in the plateau formula, giving $\sqrt{\mu_p(W/L)_3/(\mu_n(W/L)_1)} \approx 0.24$. The input device, whose $g_m$ is in the numerator, is the NMOS with the larger $\mu C_{ox}(W/L)$.
+| $V_{DD}$ (V) | $\lvert A_{v,0}\rvert$ (V/V) | $\lvert A_{v,\lambda}\rvert$ (V/V) |
+|---|---|---|
+| 0.80 | 0 | 0 |
+| 1.00 | 0.00424 | 0.00424 |
+| 1.50 | 0.06473 | 0.06425 |
+| 1.80 | 0.2540 | 0.2493 |
+| 1.90 | 0.5108 | 0.4965 |
+| 2.00 | 1.5943 | 1.5056 |
+| 2.04835–3.00 | 4.177 | 3.727 |
 
-**Common mistake.** Drawing a nonzero gain below $V_{DD} = 0.8$ V, or a gain that starts rising linearly from $V_{DD} = 0$. Nothing conducts until the PMOS diodes turn on, and the input pair stays in triode until $V_{DD}$ exceeds about 2 V, because the diodes absorb about 1.6 V.
+![Differential gain magnitude versus supply voltage, with two gain models](/q/R173/solution-gain.svg)
+
+**Common mistake:** Extending the plateau toward low supply voltages. At low supply in triode, the input devices have small $q$ and appreciable drain conductance. Below 0.80 V the diode loads are off.

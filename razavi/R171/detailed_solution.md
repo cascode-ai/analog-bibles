@@ -1,18 +1,18 @@
 # Detailed solution - R171
 
-**Approach.** The 1-mV threshold mismatch gives the two input devices slightly different overdrives, hence $g_{m1} \neq g_{m2}$. Solve the small-signal circuit for a differential and for a common-mode input, keeping $g_{m1} \neq g_{m2}$ and the finite tail resistance $R_{SS}$, and take the ratio of the two gains.
+**Approach:** The 1-mV threshold mismatch gives the two input devices slightly different overdrives, hence $g_{m1} \neq g_{m2}$. Solve the small-signal circuit for a differential and for a common-mode input, keeping $g_{m1} \neq g_{m2}$ and the finite tail resistance $R_{SS}$, and take the ratio of the two gains.
 
 ### Step 1 — Bias quantities
 
-**Tail.** The NMOS current source carries $I_{SS} = 1$ mA, so
+Tail current. The NMOS current source carries $I_{SS} = 1$ mA, so
 
 $$R_{SS} = r_O = \frac{1}{\lambda I_{SS}} = \frac{1}{(0.1\ \mathrm{V^{-1}})(1\ \mathrm{mA})} = 10\ \mathrm{k}\Omega .$$
 
-**Input pair.** $\beta = \mu_nC_{ox}(W/L) = (134\ \mu\mathrm{A/V^2})(100) = 13.4\ \mathrm{mA/V^2}$, and each device carries about 0.5 mA:
+Input pair. $\beta = \mu_nC_{ox}(W/L) = (134\ \mu\mathrm{A/V^2})(100) = 13.4\ \mathrm{mA/V^2}$, and each device carries about 0.5 mA. Using the saturation law $I_D=\beta V_{ov}^2/2$,
 
 $$V_{ov} = \sqrt{\frac{2(0.5\ \mathrm{mA})}{13.4\ \mathrm{mA/V^2}}} = 0.273\ \mathrm{V}, \qquad g_m = \beta V_{ov} = 3.66\ \mathrm{mS}.$$
 
-**Mismatch.** Both devices have the same $V_{GS}$ (common gate voltage, common source node), so their overdrives differ by $\Delta V_{TH} = 1$ mV, and with $g_m = \beta V_{ov}$:
+Mismatch. Both devices have the same $V_{GS}$ (common gate voltage, common source node), so the lower-threshold device has the larger overdrive. Choose the numbering so that $\Delta V_{TH}=V_{TH2}-V_{TH1}=1$ mV. With $g_m=\beta V_{ov}$,
 
 $$\Delta g_m = g_{m1} - g_{m2} = \beta\Delta V_{TH} = (13.4\ \mathrm{mA/V^2})(1\ \mathrm{mV}) = 13.4\ \mu\mathrm{S}, \qquad \frac{g_m}{\Delta g_m} = \frac{V_{ov}}{\Delta V_{TH}} = 273 .$$
 
@@ -39,7 +39,7 @@ $$
 
 ### Step 4 — Differential input → differential output
 
-Set $v_{in1} = +v_d/2$ and $v_{in2} = -v_d/2$. Because $g_{m1} \neq g_{m2}$, the currents do not cancel exactly at $P$:
+To obtain the differential gain at fixed mean gate voltage, set $v_{in1}=+v_d/2$ and $v_{in2}=-v_d/2$. Because $g_{m1} \neq g_{m2}$, the currents do not cancel exactly at $P$:
 
 $$
 \begin{aligned}
@@ -74,7 +74,7 @@ $$
 \end{aligned}
 $$
 
-(Equivalently: $A_{CM-DM} = (13.4\ \mu\mathrm{S})(2\ \mathrm{k}\Omega)/74.2 = 3.61\times10^{-4}$ and $7.32/3.61\times10^{-4} = 2.03\times10^4$.)
+(Equivalently: $|A_{CM-DM}| = (13.4\ \mu\mathrm{S})(2\ \mathrm{k}\Omega)/74.2 = 3.61\times10^{-4}$ and $7.32/3.61\times10^{-4} = 2.03\times10^4$.)
 
 As in the load-mismatch case, the CMRR is the product of the inverse relative mismatch $g_m/\Delta g_m = V_{ov}/\Delta V_{TH} = 273$ and the tail's common-mode degeneration $1 + 2g_mR_{SS} = 74$. A larger overdrive makes the pair less sensitive to a given threshold mismatch, and a better tail source raises the second factor.
 
@@ -84,8 +84,8 @@ $$\mathrm{CMRR} = \frac{g_{m1} + g_{m2} + 4g_{m1}g_{m2}R_{SS}}{2\Delta g_m} \app
 
 with $g_m = 3.66$ mS, $\Delta g_m = 13.4\ \mu$S and $R_{SS} = 10$ kΩ.
 
-**Common mistake.** Stopping at CMRR $= g_m/\Delta g_m = 273$, i.e. treating the tail as an ac ground. The tail degenerates the common-mode current by $1 + 2g_mR_{SS} = 74$, and this factor is part of the CMRR.
+**Common mistake:** Stopping at CMRR $= g_m/\Delta g_m = 273$, i.e. treating the tail as an ac ground. The tail degenerates the common-mode current by $1 + 2g_mR_{SS} = 74$, and this factor is part of the CMRR.
 
-**Common mistake.** Using the common-mode gain of the *symmetric* pair, $R_D/(2R_{SS})$, in the ratio. That gain describes the output common-mode level; it is the *mismatch* $\Delta g_m$ that turns a common-mode input into a differential output.
+**Common mistake:** Using the common-mode gain of the *symmetric* pair, $R_D/(2R_{SS})$, in the ratio. That gain describes the output common-mode level; it is the *mismatch* $\Delta g_m$ that turns a common-mode input into a differential output.
 
-**Common mistake.** Getting $\Delta g_m$ wrong, for example from $\Delta g_m/g_m = \Delta V_{TH}/V_{GS}$ or $2\Delta V_{TH}/V_{ov}$. With equal $V_{GS}$ the overdrives differ by exactly $\Delta V_{TH}$, so $\Delta g_m/g_m = \Delta V_{TH}/V_{ov}$.
+**Common mistake:** Getting $\Delta g_m$ wrong, for example from $\Delta g_m/g_m = \Delta V_{TH}/V_{GS}$ or $2\Delta V_{TH}/V_{ov}$. With equal $V_{GS}$ the overdrives differ by exactly $\Delta V_{TH}$, so $\Delta g_m/g_m = \Delta V_{TH}/V_{ov}$.

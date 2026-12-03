@@ -1,114 +1,59 @@
-# 详细步骤 - R181
+# 详细解答 - R181
 
-**思路。** 两个输入围绕固定的 1.5 V 共模电平反向变化，因此差分对只是把尾电流从一边导向另一边。输出在平衡时为零，其变化斜率由二极管负载与 $R_1$ 的一半并联决定；当全部电流都流向一边时输出饱和，饱和电平由两个二极管与 $R_1$ 之间的电流平衡确定。
+### 输入扫描与器件模型
 
-### 第 1 步 — 输入激励
+以 $X$、$Y$ 表示左右输出，$P$ 表示共源节点，$V_{out}=V_X-V_Y$。两个输入反向等速变化，故 $(V_{in1}+V_{in2})/2=V_{DD}/2=1.5\ \mathrm{V}$，而 $\Delta V=V_{in1}-V_{in2}=2V_{in1}-V_{DD}$ 从 $-3$ 变到 $+3\ \mathrm{V}$。对换两输入会对换两输出，所以差分曲线相对扫描中点呈奇对称。
 
-把左侧输出节点（$M_1$、$M_3$ 的漏极）记为 $X$，右侧记为 $Y$，尾节点记为 $P$；$V_{out} = V_X - V_Y$。由 $V_{in2} = V_{DD} - V_{in1}$，
+先设 $M_5$ 饱和，尾电流为 $I_{SS}$。令 $u_i=V_{in,i}-V_P-V_{THN}$ 为输入管 $M_i$ 的过驱动电压。输入管导通且饱和时，$I_{Di}=\beta_n u_i^2/2$，条件为 $u_i>0$ 且 $V_{\mathrm{drain},i}\ge V_{in,i}-V_{THN}$。由 $u_1-u_2=\Delta V$ 及 $u_1^2+u_2^2=2I_{SS}/\beta_n$，可得过驱动之和为 $\sqrt{4I_{SS}/\beta_n-\Delta V^2}$，进而有
 
-$$V_{in,CM} = \frac{V_{in1} + V_{in2}}{2} = \frac{V_{DD}}{2} = 1.5\ \mathrm{V}\ \text{(constant)}, \qquad \Delta V \equiv V_{in1} - V_{in2} = 2V_{in1} - 3\ \mathrm{V}.$$
+$$
+I_{D1}-I_{D2}=\frac{\beta_n}{2}\Delta V\sqrt{\frac{4I_{SS}}{\beta_n}-\Delta V^2},
+\qquad I_{D1}+I_{D2}=I_{SS}.
+$$
 
-当 $V_{in1}$ 从 0 变到 3 V 时，$\Delta V$ 从 $-3$ V 扫到 $+3$ V，并在 $V_{in1} = 1.5$ V 处过零。
+将电流较小一侧的过驱动置零，得其截止边界 $|\Delta V|=\sqrt{2I_{SS}/\beta_n}$。若扫描跨过两个边界且 $M_5$ 能维持尾电流，外侧区域的 $(I_{D1},I_{D2})$ 分别为 $(0,I_{SS})$ 或 $(I_{SS},0)$。在平台上，导通的一侧即使进入线性区，仍可承载全部尾电流。
 
-### 第 2 步 — 尾电流如何分配
+### 由电流分配求输出
 
-在理想尾电流源和平方律（square law）器件的条件下，电流只取决于 $\Delta V$：
+令 $I_R=(V_X-V_Y)/R_1$，取从左向右为正。节点电流定律给出 $I_{D3}=I_{D1}+I_R$、$I_{D4}=I_{D2}-I_R$。由导通的二极管连接 PMOS 电流关系反求两输出电压：
 
-$$I_{D1} - I_{D2} = \frac{\beta_n}{2}\Delta V\sqrt{\frac{4I_{SS}}{\beta_n} - \Delta V^2}, \qquad I_{D1} + I_{D2} = I_{SS},$$
+$$
+V_X=V_{DD}-|V_{THP}|-\sqrt{2I_{D3}/\beta_p},
+\qquad V_Y=V_{DD}-|V_{THP}|-\sqrt{2I_{D4}/\beta_p}.
+$$
 
-该式在 $|\Delta V| \le \sqrt{2I_{SS}/\beta_n}$ 时成立；超出此范围后一个器件承载全部 $I_{SS}$。用 $V_{in1}$ 表示，导向窗口为
+两电压相减并代入欧姆定律，得到用于复算任一点的单变量方程：
 
-$$1.5\ \mathrm{V} - \sqrt{\frac{I_{SS}}{2\beta_n}} \;<\; V_{in1} \;<\; 1.5\ \mathrm{V} + \sqrt{\frac{I_{SS}}{2\beta_n}},$$
+$$
+R_1 I_R=\sqrt{\frac{2}{\beta_p}}\big(\sqrt{I_{D2}-I_R}-\sqrt{I_{D1}+I_R}\big).
+$$
 
-这是中心附近的一个窄区域。在此区域之外，当导通器件的栅极接近 3 V 时，它甚至可能进入线性区（triode region），但它仍然恰好流过由处于饱和区（saturation region）的尾电流管所固定的 $I_{SS}$，因此 $V_{out}$ 是**平**的。
+对于 $I_{SS}>0$ 和有限的 $R_1>0$，在 $-I_{D1}\le I_R\le I_{D2}$ 内，左端单调递增，右端单调递减，两端之差在区间端点异号，故可用二分法求唯一根。平衡时 $I_R=0$，两输出均为 $V_{DD}-|V_{THP}|-\sqrt{I_{SS}/\beta_p}$。左侧平台代入 $I_{D1}=0$、$I_{D2}=I_{SS}$，得到 $V_{sat}=R_1 I_R>0$。右侧平台输出反号。$R_1$ 趋零时，左侧平台的 $I_R\to I_{SS}/2$，于是 $V_{sat}\approx I_{SS}R_1/2$。$R_1$ 趋于无穷大时，$I_R\to0$，故 $V_{sat}\to\sqrt{2I_{SS}/\beta_p}$。
 
-### 第 3 步 — 平衡点
+### 中心斜率
 
-当 $V_{in1} = V_{in2} = 1.5$ V 时，$V_X = V_Y$，$R_1$ 中没有电流，每个二极管流过 $I_{SS}/2$：
-
-$$V_X = V_Y = V_{DD} - |V_{THP}| - \sqrt{\frac{2(I_{SS}/2)}{\beta_p}} = 2.2\ \mathrm{V} - \sqrt{\frac{I_{SS}}{\beta_p}}, \qquad V_{out} = 0 .$$
-
-因此 $R_1$ 不影响输出共模电平。
-
-### 第 4 步 — 中心处的斜率（小信号增益）
-
-在平衡点附近加 $\pm v_d/2$ 时，$v_Y = -v_X$，因此 $R_1$ 的中点保持在交流地，每一半看到 $R_1/2$ 与二极管电阻 $1/g_{m3}$ 并联（忽略沟道长度调制）。
+在平衡点施加差分小信号 $v_d$，两侧输出扰动满足 $v_Y=-v_X$。$R_1$ 的中点是交流地，因此从左输出看到的电阻是 $R_1/2$ 与二极管电阻 $1/g_{m3}$ 并联。
 
 <!-- diagram: diagram-01.cir -->
 
-在 $X$ 点列 KCL，其中流过 $R_1$ 的电流为 $(v_X - v_Y)/R_1 = v_X/(R_1/2)$：
+节点 $X$ 的电流方程为 $g_{m1}v_d/2+(g_{m3}+2/R_1)v_X=0$。由 $v_{out}=2v_X$ 和 $d\Delta V/dV_{in1}=2$ 得
 
 $$
-\begin{aligned}
-g_{m1}\frac{v_d}{2} + g_{m3}v_X + \frac{v_X}{R_1/2} &= 0\\
-v_X &= -g_{m1}\left(\frac{1}{g_{m3}}\parallel\frac{R_1}{2}\right)\frac{v_d}{2},\\
-v_{out} = v_X - v_Y = 2v_X &= -g_{m1}\left(\frac{1}{g_{m3}}\parallel\frac{R_1}{2}\right)v_d .
-\end{aligned}
+\left.\frac{dV_{out}}{d\Delta V}\right|_0=-g_{m1}\left(\frac{1}{g_{m3}}\parallel\frac{R_1}{2}\right),
+\qquad
+\left.\frac{dV_{out}}{dV_{in1}}\right|_{1.5\ \mathrm{V}}=-2g_{m1}\left(\frac{1}{g_{m3}}\parallel\frac{R_1}{2}\right).
 $$
 
-因此
+平方律给出 $g_{m1}=\sqrt{\beta_n I_{SS}}$、$g_{m3}=\sqrt{\beta_p I_{SS}}$，因为平衡时两管各自流过 $I_{SS}/2$。
 
-$$\frac{dV_{out}}{d(V_{in1} - V_{in2})} = -g_{m1}\left(\frac{1}{g_{m3}}\parallel\frac{R_1}{2}\right), \qquad \frac{dV_{out}}{dV_{in1}} = -2g_{m1}\left(\frac{1}{g_{m3}}\parallel\frac{R_1}{2}\right),$$
+### 示例曲线与适用条件验证
 
-其中 $g_{m1} = \sqrt{\beta_nI_{SS}}$，$g_{m3} = \sqrt{\beta_pI_{SS}}$。曲线是**反相**的：升高 $V_{in1}$ 会拉低 $X$，并使 $Y$ 升高。
+图中取 $\beta_n=13.4\ \mathrm{mA/V^2}$、$\beta_p=3.84\ \mathrm{mA/V^2}$、$I_{SS}=1\ \mathrm{mA}$、$R_1=2\ \mathrm{k\Omega}$，尾管过驱动取 $0.25\ \mathrm{V}$（例如 $V_b=0.95\ \mathrm{V}$，且尾管 $\mu_n C_{ox}(W/L)_5=32\ \mathrm{mA/V^2}$）。
 
-### 第 5 步 — 饱和电平
+电流换向的两个边界为 $1.5\ \mathrm{V}\pm\sqrt{I_{SS}/(2\beta_n)}$，即 $1.3068$ 和 $1.6932\ \mathrm{V}$。换向区内，$V_P$ 在平衡时取最小值 $V_P=1.5\ \mathrm{V}-V_{THN}-\sqrt{I_{SS}/\beta_n}=0.527\ \mathrm{V}$。最小输出为 $1.545\ \mathrm{V}$，高于换向区内最严格的输入管漏极电压要求 $1.6932\ \mathrm{V}-V_{THN}=0.9932\ \mathrm{V}$。在平台区，$V_P$ 随导通管栅压升高而上升。即使该输入管进入线性区，在固定漏压和电流下，关系式 $I_D=\frac{\beta_n}{2}[(V_{in,i}-V_{THN}-V_P)^2-(V_{in,i}-V_{THN}-V_{\mathrm{drain},i})^2]$ 也给出同样的单调趋势。因此整个示例扫描中，$V_P$ 均高于尾管过驱动。
 
-取 $V_{in1}$ 较低，使 $M_1$ 截止、$M_2$ 流过 $I_{SS}$。$M_1$ 截止时，$M_3$ 的全部二极管电流（记为 $I_R$）经 $R_1$ 流入 $Y$；在 $Y$ 点，$M_2$ 抽取 $I_{SS}$，由 $R_1$（$I_R$）和 $M_4$（$I_{SS} - I_R$）共同提供。由二极管方程得
+取 $V_{in1}=1.40\ \mathrm{V}$，由换向方程得 $I_{D1}=0.15935\ \mathrm{mA}$、$I_{D2}=0.84065\ \mathrm{mA}$。解负载方程得 $I_R=0.11717\ \mathrm{mA}$，$V_{out}=+0.23435\ \mathrm{V}$。在左侧平台，解得 $I_R=0.17611\ \mathrm{mA}$，故 $V_{sat}=0.35221\ \mathrm{V}$。在两个换向边界处，平台与过渡段连续相接，斜率均为零。图中横轴对应的中心斜率约为 $-2.47\ \mathrm{V/V}$。
 
-$$V_X = 2.2\ \mathrm{V} - \sqrt{\frac{2I_R}{\beta_p}}, \qquad V_Y = 2.2\ \mathrm{V} - \sqrt{\frac{2(I_{SS} - I_R)}{\beta_p}} ,$$
+![由电流分配方程和负载方程采样得到的差分输出曲线](/q/R181/solution-vout.zh.svg)
 
-再由 $R_1$ 上的欧姆定律闭合回路：
-
-$$V_{sat} = V_X - V_Y = I_RR_1 = \sqrt{\frac{2}{\beta_p}}\left(\sqrt{I_{SS} - I_R} - \sqrt{I_R}\right).$$
-
-该方程确定 $I_R$（介于 0 与 $I_{SS}/2$ 之间），然后 $V_{sat} = I_RR_1$。极限情况：
-
-- **$R_1$ 较小：** $I_R \to I_{SS}/2$（电阻几乎把两个输出短接），因此 $V_{sat} \approx I_{SS}R_1/2$，很小。
-- **$R_1$ 较大：** $I_R \to 0$，因此 $V_{sat} \to \sqrt{2I_{SS}/\beta_p}$，即普通二极管负载时的值。
-
-一般情况下 $0 < V_{sat} < \sqrt{2I_{SS}/\beta_p}$：电阻减小了摆幅。截止一侧的输出位于 $2.2\ \mathrm{V} - \sqrt{2I_R/\beta_p}$，$R_1$ 较大时略低于 2.2 V，$R_1$ 较小时接近平衡电平。当 $V_{in1}$ 较高时两边角色互换：$V_{out} = -V_{sat}$。
-
-### 第 6 步 — 说明性数值
-
-仅为说明起见，取 $\beta_n = 13.4\ \mathrm{mA/V^2}$，$\beta_p = 3.84\ \mathrm{mA/V^2}$，$I_{SS} = 1$ mA，$R_1 = 2$ kΩ：
-
-$$
-\begin{aligned}
-g_{m1} &= \sqrt{13.4\times 1}\ \mathrm{mS} = 3.66\ \mathrm{mS}, \qquad g_{m3} = \sqrt{3.84\times 1}\ \mathrm{mS} = 1.96\ \mathrm{mS}\ \ (1/g_{m3} = 510\ \Omega),\\
-\frac{dV_{out}}{d\Delta V} &= -(3.66\ \mathrm{mS})(510\ \Omega\parallel 1\ \mathrm{k}\Omega) = -(3.66\ \mathrm{mS})(338\ \Omega) = -1.24,\\
-\text{steering window:}\quad & V_{in1} = 1.5 \pm \sqrt{1/(2\times 13.4)}\ \mathrm{V} = 1.5 \pm 0.193\ \mathrm{V},\\
-\text{balance level:}\quad & 2.2 - \sqrt{1/3.84} = 1.69\ \mathrm{V}.
-\end{aligned}
-$$
-
-求解饱和方程得 $I_R = 0.176$ mA，因此 $V_{sat} = (0.176\ \mathrm{mA})(2\ \mathrm{k}\Omega) = 0.35$ V，低于两个极限值 $I_{SS}R_1/2 = 1.0$ V 和 $\sqrt{2I_{SS}/\beta_p} = 0.72$ V。完整曲线：
-
-| $V_{in1}$ (V) | $\Delta V$ (V) | $I_{D1}$ (mA) | $V_X$ (V) | $V_Y$ (V) | $V_{out}$ (V) |
-|---|---|---|---|---|---|
-| 0 – 1.30 | ≤ −0.40 | 0 | 1.897 | 1.545 | +0.352 |
-| 1.35 | −0.30 | 0.041 | 1.876 | 1.555 | +0.321 |
-| 1.40 | −0.20 | 0.159 | 1.821 | 1.586 | +0.234 |
-| 1.45 | −0.10 | 0.320 | 1.754 | 1.632 | +0.122 |
-| 1.50 | 0 | 0.500 | 1.690 | 1.690 | 0 |
-| 1.55 | +0.10 | 0.680 | 1.632 | 1.754 | −0.122 |
-| 1.60 | +0.20 | 0.841 | 1.586 | 1.821 | −0.234 |
-| 1.70 – 3 | ≥ +0.40 | 1.000 | 1.545 | 1.897 | −0.352 |
-
-### 结果
-
-$V_{out}$ 是一条**以 $V_{in1} = V_{in2} = 1.5$ V 为中心的反相、奇对称 S 形曲线**：
-
-- 当 $V_{in1} \le 1.5\ \mathrm{V} - \sqrt{I_{SS}/(2\beta_n)}$ 时 $V_{out} = +V_{sat}$（平坦，$M_1$ 截止）；当 $V_{in1} \ge 1.5\ \mathrm{V} + \sqrt{I_{SS}/(2\beta_n)}$ 时 $V_{out} = -V_{sat}$（平坦，$M_2$ 截止）。也就是说，曲线只在 $|V_{in1} - V_{in2}| < \sqrt{2I_{SS}/\beta_n}$ 时变化。
-- 通过中心点（$V_{out} = 0$，两个输出都位于 $V_{DD} - |V_{THP}| - \sqrt{I_{SS}/\beta_p}$；$R_1$ 中没有电流）时的斜率为
-$$\frac{dV_{out}}{d(V_{in1} - V_{in2})} = -g_{m1}\left(\frac{1}{g_{m3}}\parallel\frac{R_1}{2}\right),$$
-因为 $R_1$ 的中点是虚地。
-- 饱和电平为 $V_{sat} = I_RR_1 = \sqrt{2/\beta_p}\,(\sqrt{I_{SS} - I_R} - \sqrt{I_R})$，且 $0 < V_{sat} < \sqrt{2I_{SS}/\beta_p}$。$R_1$ 较小时它约为 $I_{SS}R_1/2$，$R_1$ 较大时趋近于普通二极管负载的值 $\sqrt{2I_{SS}/\beta_p}$。
-
-与普通二极管负载相比，$R_1$ 同时降低了增益和摆幅。
-
-**常见错误。** 把饱和电平取为恰好等于 $\sqrt{2I_{SS}/\beta_p}$（忽略截止一侧的二极管经 $R_1$ 送出的电流），或恰好等于 $I_{SS}R_1/2$。两者都只是极限情况；$I_R$ 必须满足第 5 步的电流平衡。
-
-**常见错误。** 在半边电路（half circuit）中使用 $R_1$ 而不是 $R_1/2$。对差分信号而言，$R_1$ 的中点处于交流地。
-
-**常见错误。** 画出同相曲线、在整个 0–3 V 扫描范围内都是直线的曲线，或者输出达到 $V_{DD}$ 或地。差分对在平衡点附近几百毫伏范围内就会饱和，而二极管使两个输出都保持在大约 $2.2\ \mathrm{V} - \sqrt{2I_{SS}/\beta_p}$ 与 2.2 V 之间。
+对其他参数，应先核对尾管饱和条件和各导通输入管的工作区。如某管离开假定工作区，可保持节点方程，并改用对应的截止、线性区或饱和区电流关系。题中未给出偏置和尺寸，因此实际平台幅度和工作区边界不能唯一确定。

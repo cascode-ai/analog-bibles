@@ -2,12 +2,20 @@
 
 ## Reference answer
 
-Each load is a PMOS whose gate is taken from the bottom of $R_1$, so $M_3$ carries $I_{D1}$ and the left output is $V_{A} = V_{DD} - |V_{THP}| - \sqrt{2I_{D1}/\beta_p} + I_{D1}R_1$ (while $M_3$ is saturated, i.e. $I_{D1}R_1 < |V_{THP}|$); likewise on the right. Hence $V_{out} = f(I_{D1}) - f(I_{D2})$ with $f(I) = IR_1 - \sqrt{2I/\beta_p}$.
-- Typical case, $R_1 < 1/g_{m3}$ ($g_{m3} = \sqrt{\beta_pI_{SS}}$ at balance): an inverting S-curve like that of a diode-loaded pair but with lower gain and swing. Central slope $dV_{out}/d(V_{in1} - V_{in2}) = -g_{m1}(1/g_{m3} - R_1)$; flat ends (full steering) at $V_{out} = \pm[\sqrt{2I_{SS}/\beta_p} - I_{SS}R_1]$, positive for low $V_{in1}$. The off side sits at $V_{DD} - |V_{THP}| = 2.2$ V.
-- $R_1 = 1/g_{m3}$: zero small-signal gain at balance (the curve is flat at the center but still has nonzero ends, since $f$ is convex). For $1/g_{m3} < R_1 < \sqrt2/g_{m3}$ the slope at the center is positive while the ends keep the inverting signs (a non-monotonic curve); for larger $R_1$ the end levels change sign and the curve becomes non-inverting at the center, but it remains non-monotonic: near the edges of the steering region the slope tends to $-\sqrt{\beta_n/\beta_p}$ for any $R_1$ (the side whose current goes to zero has $1/g_m \to \infty$), so the curve first moves beyond the end levels and then crosses zero with positive slope.
-- If $I_{SS}R_1 > |V_{THP}|$, the PMOS carrying the large current enters triode at full steering. In triode $I = \tfrac12\beta_p[V_{ov}^2 - (IR_1 - |V_{THP}|)^2]$ with $V_{ov} = |V_{GS}| - |V_{THP}|$, so the end level for low $V_{in1}$ becomes $+\big[\sqrt{2I_{SS}/\beta_p + (I_{SS}R_1 - |V_{THP}|)^2} - I_{SS}R_1\big]$ (the negative of it for high $V_{in1}$); at the low-$V_{in1}$ end this is algebraically larger than the saturated formula extrapolated, not smaller.
-- These curves assume a constant tail current and an input pair saturated in the steering region (normal bias of $V_b$); at the extremes ($V_{in1} \to 3$ V) the conducting input device enters triode, which leaves the full-steering plateau unchanged as long as $M_5$ keeps carrying $I_{SS}$.
+Each PMOS carries its own branch current $I$. Its gate is below $R=R_1=R_2$ and its drain output is above $R$. For saturated loads, $V_{out}=f(I_{D1})-f(I_{D2})$ with $f(I)=IR-\sqrt{2I/\beta_p}$.
+
+- Central slope against $V_{in1}-V_{in2}$: $-g_{m1}(1/g_{m3}-R)$, with $g_{m1}=\sqrt{\beta_n I_{SS}}$, $g_{m3}=\sqrt{\beta_p I_{SS}}$.
+- For $R<1/g_{m3}$ the saturated-load curve is an inverting S. At full steering it reaches $+\big(\sqrt{2I_{SS}/\beta_p}-I_{SS}R\big)$ at low $V_{in1}$ and its negative at high $V_{in1}$.
+- Larger $R$ can cancel or reverse the central slope. If $IR>|V_{THP}|$, the load is in triode and the radical in $f(I)$ becomes $\sqrt{2I/\beta_p+(IR-|V_{THP}|)^2}$.
+
+![Differential transfer at three example resistor values](/q/R189/solution-transfer.svg)
 
 ## Grading notes
 
-+2: correct identification that $M_3$/$M_4$ carry the drain currents with gate drive taken below $R_1$, the central slope $-g_{m1}(1/g_{m3} - R_1)$ (inverting for $g_{m3}R_1 < 1$), and flat ends at ±$(\sqrt{2I_{SS}/\beta_p} - I_{SS}R_1)$ or an equivalent description; discussion of other $R_1$ ranges is a plus. +1: correct typical-case sketch and slope but the end level misstated (e.g., the plain diode value $\sqrt{2I_{SS}/\beta_p}$). 0: a correct inverting S-curve described only qualitatively, without a gain or end-level formula. -2 (asserted as fact): any reading that makes $R_1$ drop out of the result — $M_3$/$M_4$ taken as plain diode-connected with gates at the output nodes, or outputs taken at the drains of $M_1$/$M_2$ (gain $\sqrt{\beta_n/\beta_p} = g_{m1}/g_{m3}$ and ends ±$\sqrt{2I_{SS}/\beta_p}$ stated as the answer) — $R_1$ read as an extra load resistor adding to $1/g_{m3}$ (gain $g_{m1}(1/g_{m3} + R_1)$), or a non-inverting curve claimed for small $R_1$.
+- +2: Correct gate and output placement, central slope $-g_{m1}(1/g_{m3}-R)$, and flat ends at the stated saturated-load levels or an equivalent description. Other resistance ranges are a bonus.
+- +1: Correct typical sketch and slope with a wrong end level, such as the plain diode-load value.
+- 0: Qualitatively correct inverting S without a gain or end-level formula.
+- -2 (asserted as fact):
+  - Omitting $R_1$ by treating the loads as ordinary diode-connected devices or taking the output at the input NMOS drains.
+  - Adding $R_1$ to $1/g_{m3}$ in the gain magnitude.
+  - Claiming a non-inverting curve for small $R_1$.

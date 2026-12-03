@@ -1,10 +1,15 @@
-# Golden Solution - R184
+# Golden solution - R184
 
 ## Reference answer
 
-$V_{out} = 0$ for the whole sweep: equal inputs into a symmetric circuit give identical voltages at the two outputs.
-- (Common level of the outputs, for reference: $V_{DD}$ while $M_1$, $M_2$ are off; once the pair conducts, it is set by the balance between the PMOS source currents and the tail current, which is not well defined without common-mode feedback, but it is always the same on both sides.)
+$$V_{out}=V_X-V_Y=0\ \mathrm{V}\qquad (0\le V_{in1}=V_{in2}\le 3\ \mathrm{V}).$$
+
+The symmetric solution has $V_X=V_Y$. If the unloaded branches each balance two ideal saturated current sources, the strict $\lambda=0$ model can also admit unequal DC node voltages. The plotted zero line is the symmetric response.
+
+![Zero differential output over the equal-input sweep](/q/R184/solution-vout.svg)
 
 ## Grading notes
 
-+2: $V_{out} = 0$ throughout, by symmetry (a correct remark on the common output level is a bonus). 0: describes only a single-ended output-node voltage as "$V_{out}$" without stating that the differential output is zero. -2 (asserted as fact): a nonzero differential $V_{out}$ varying with the common input.
+- +2: Gives the zero differential output over the sweep and explains it by symmetry. A correct comment on the common output level is optional.
+- 0: Describes only the voltage at one output node and identifies it as $V_{out}$, without giving the zero differential response.
+- -2 (asserted as fact): Predicts a nonzero differential response that varies with the common input.

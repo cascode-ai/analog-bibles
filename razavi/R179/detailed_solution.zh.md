@@ -1,59 +1,38 @@
-# 详细步骤 - R179
+# 详细解答 - R179
 
-**思路。** $M_5$ 是源极接 $V_{DD}$ 的 PMOS 电流源，其电流由 $V_{DD} - V_b$ 决定。由平方律（square law）求出使电流为 0.4 mA 的 $|V_{GS5}|$，再换算成对地的电压。
+### 支路电流与器件模型
 
-### 第 1 步 — 所需电流
+平衡时，匹配的 NMOS 差分对均分 $I_{SS}$。偏置目标是 $I_{D5}=I_{D6}=0.8(I_{SS}/2)=0.40\ \mathrm{mA}$。由节点电流定律，二极管连接的 $M_3$ 流过 $I_{D3}=I_{SS}/2-I_{D5}=0.10\ \mathrm{mA}$，$M_4$ 流过相同电流。
 
-每个输入器件流过 $I_{SS}/2 = 0.5$ mA，$M_5$（$M_6$ 同理）必须提供其中的 80 %：
+各 PMOS 的源极和衬底均接 $V_{DD}$。令 $\beta_p=\mu_p C_{ox}(W/L)=(38.4\ \mu\mathrm{A/V^2})(100)=3.84\ \mathrm{mA/V^2}$。PMOS 的电压和电流取正值，先采用忽略沟道长度调制的饱和区平方律：
 
-$$I_{D5} = I_{D6} = 0.8\times\frac{I_{SS}}{2} = 0.8\times 0.5\ \mathrm{mA} = 0.4\ \mathrm{mA}.$$
+$$
+I_D=\tfrac12\beta_p V_{ov}^2,\qquad
+V_{ov}=V_{SG}-|V_{TH}|,\qquad V_{SD}\ge V_{ov}>0.
+$$
 
-余下的 0.1 mA 由二极管连接（diode-connected）的 $M_3$ 提供。
+### 栅极偏置与饱和区验证
 
-### 第 2 步 — $M_5$ 的过驱动电压（overdrive voltage）与栅极电压
-
-由 $\mu_pC_{ox}(W/L) = (38.4\ \mu\mathrm{A/V^2})(100) = 3.84\ \mathrm{mA/V^2}$（$W/L = 50/0.5 = 100$）以及 $I_{D5} = \tfrac12\mu_pC_{ox}(W/L)(|V_{GS5}| - |V_{TH}|)^2$：
+由电流关系反求过驱动电压，再换算成栅极对地电压：
 
 $$
 \begin{aligned}
-|V_{GS5}| - |V_{TH}| &= \sqrt{\frac{2I_{D5}}{\mu_pC_{ox}(W/L)}} = \sqrt{\frac{2(0.4\ \mathrm{mA})}{3.84\ \mathrm{mA/V^2}}} = \sqrt{0.2083\ \mathrm{V^2}} = 0.456\ \mathrm{V},\\
-|V_{GS5}| &= 0.8 + 0.456 = 1.256\ \mathrm{V}.
+V_{ov5}&=\sqrt{\frac{2I_{D5}}{\beta_p}}
+=\sqrt{\frac{2(0.40\ \mathrm{mA})}{3.84\ \mathrm{mA/V^2}}}=0.456\ \mathrm{V},\\
+V_{SG5}&=|V_{TH}|+V_{ov5}=1.256\ \mathrm{V},\\
+V_b&=V_{DD}-V_{SG5}\approx 1.744\ \mathrm{V}.
 \end{aligned}
 $$
 
-$M_5$ 的源极接 $V_{DD}$，因此其栅极比 $V_{DD}$ **低** $|V_{GS5}|$：
+$M_5$ 的漏极同接 $M_3$ 的栅极和漏极。因此 $V_{SD5}=V_{SG3}=|V_{TH}|+\sqrt{2I_{D3}/\beta_p}\approx 1.028\ \mathrm{V}$，大于 $V_{ov5}=0.456\ \mathrm{V}$。右支路同样满足饱和条件。
 
-$$V_b = V_{DD} - |V_{GS5}| = 3 - 1.256 = 1.744\ \mathrm{V}.$$
+### 计入沟道长度调制的可选估算
 
-### 第 3 步 — 检查 $M_5$ 是否饱和
-
-$M_5$ 的漏极就是节点 $X$，它被二极管 $M_3$（0.1 mA）保持在 $V_{DD} - |V_{GS3}|$，其中
-
-$$|V_{GS3}| = 0.8 + \sqrt{\frac{2(0.1\ \mathrm{mA})}{3.84\ \mathrm{mA/V^2}}} = 0.8 + 0.228 = 1.028\ \mathrm{V}.$$
-
-所以 $V_{SD5} = |V_{GS3}| = 1.028$ V $>$ 0.456 V：$M_5$ 处于饱和区（saturation region）。
-
-### 第 4 步 — 计入沟道长度调制（channel-length modulation）的修正（可选）
-
-取 $\lambda_p = 0.2\ \mathrm{V^{-1}}$，$I_{D5} = \tfrac12\mu_pC_{ox}(W/L)V_{ov5}^2(1 + \lambda_pV_{SD5})$，其中 $V_{SD5} \approx 1.028$ V：
+题目未给出 $\lambda_p$。若另取 $\lambda_p=0.2\ \mathrm{V^{-1}}$，并将上一步的漏源电压作为初值，则电流模型为 $I_{D5}=\tfrac12\beta_p V_{ov5}^2(1+\lambda_p V_{SD5})$，可得
 
 $$
-\begin{aligned}
-V_{ov5} &= \sqrt{\frac{2(0.4\ \mathrm{mA})}{(3.84\ \mathrm{mA/V^2})(1 + 0.2\times 1.028)}} = \sqrt{\frac{0.8}{3.84\times 1.206}}\ \mathrm{V} = 0.416\ \mathrm{V},\\
-V_b &= 3 - 0.8 - 0.416 = 1.784\ \mathrm{V} \approx 1.78\ \mathrm{V}.
-\end{aligned}
+V_{ov5}\approx\sqrt{\frac{2(0.40\ \mathrm{mA})}{(3.84\ \mathrm{mA/V^2})[1+(0.2\ \mathrm{V^{-1}})(1.028\ \mathrm{V})]}}
+=0.416\ \mathrm{V},\qquad V_b\approx 1.78\ \mathrm{V}.
 $$
 
-沟道长度调制使电流增大，因此所需的过驱动电压略小，$V_b$ 上移约 40 mV；基本的平方律答案为 1.74 V。
-
-### 结果
-
-$$V_b = V_{DD} - |V_{TH}| - \sqrt{\frac{2(0.4\ \mathrm{mA})}{\mu_pC_{ox}(W/L)}} = 3 - 0.8 - 0.456 \approx 1.74\ \mathrm{V}$$
-
-（$|V_{GS5}| = 1.256$ V）。若计入 $\lambda_p$ 并取 $V_{SD5} \approx 1.03$ V，则约为 1.78 V。
-
-**常见错误。** 给出 $V_b = 1.256$ V，这只是 $|V_{GS5}|$ 本身。PMOS 的源极接 $V_{DD}$，因此 $V_b = V_{DD} - |V_{GS5}|$。
-
-**常见错误。** 使用错误的电流（0.5 mA，即整个支路电流；或 0.1 mA，即二极管电流）或 NMOS 参数。$M_5$ 是流过 $0.8\times 0.5 = 0.4$ mA 的 PMOS。
-
-**常见错误。** 令 $V_b = V_{DD} - |V_{TH}| = 2.2$ V，这会使 $M_5$ 恰好偏置在阈值处，不流过电流；还需要在此基础上再加 0.456 V 的过驱动电压。
+给定过驱动电压时，调制因子会增加电流，因此达到目标电流所需的过驱动电压减小，栅极偏置升高。

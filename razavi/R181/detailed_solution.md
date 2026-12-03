@@ -1,114 +1,59 @@
 # Detailed solution - R181
 
-**Approach.** The inputs move in opposite directions around a fixed common-mode level of 1.5 V, so the pair simply steers the tail current from one side to the other. The output is zero at balance, changes with a slope set by the diode loads in parallel with half of $R_1$, and saturates once all the current is on one side, at a level fixed by a current balance between the two diodes and $R_1$.
+### Input sweep and model
 
-### Step 1 — The input drive
+Let $X$ and $Y$ be the left and right outputs, $P$ the common source node, and $V_{out}=V_X-V_Y$. The equal and opposite input drive holds $(V_{in1}+V_{in2})/2=V_{DD}/2=1.5\ \mathrm{V}$, while $\Delta V=V_{in1}-V_{in2}=2V_{in1}-V_{DD}$ varies from $-3$ to $+3\ \mathrm{V}$. Exchanging the inputs exchanges the two outputs, so the differential curve is odd about the midpoint.
 
-Call the left output node (drains of $M_1$, $M_3$) $X$, the right one $Y$, and the tail node $P$; $V_{out} = V_X - V_Y$. With $V_{in2} = V_{DD} - V_{in1}$,
+First assume $M_5$ is saturated, so its current is $I_{SS}$. For the input pair, let $u_i=V_{in,i}-V_P-V_{THN}$ be the overdrive of $M_i$. For saturated, conducting input devices, $I_{Di}=\beta_n u_i^2/2$, with $u_i>0$ and $V_{\mathrm{drain},i}\ge V_{in,i}-V_{THN}$. Since $u_1-u_2=\Delta V$ and $u_1^2+u_2^2=2I_{SS}/\beta_n$, the sum of their overdrives is $\sqrt{4I_{SS}/\beta_n-\Delta V^2}$. The current split is therefore
 
-$$V_{in,CM} = \frac{V_{in1} + V_{in2}}{2} = \frac{V_{DD}}{2} = 1.5\ \mathrm{V}\ \text{(constant)}, \qquad \Delta V \equiv V_{in1} - V_{in2} = 2V_{in1} - 3\ \mathrm{V}.$$
+$$
+I_{D1}-I_{D2}=\frac{\beta_n}{2}\Delta V\sqrt{\frac{4I_{SS}}{\beta_n}-\Delta V^2},
+\qquad I_{D1}+I_{D2}=I_{SS}.
+$$
 
-As $V_{in1}$ goes from 0 to 3 V, $\Delta V$ sweeps from $-3$ V to $+3$ V, passing through zero at $V_{in1} = 1.5$ V.
+The weaker input device cuts off at $|\Delta V|=\sqrt{2I_{SS}/\beta_n}$, obtained by setting its overdrive to zero. If both boundaries are reached and $M_5$ sustains its current, the outer regions have $(I_{D1},I_{D2})=(0,I_{SS})$ or $(I_{SS},0)$. A conducting input transistor can enter triode on a plateau while still carrying the full tail current.
 
-### Step 2 — How the tail current is split
+### Convert the current split into output voltage
 
-With an ideal tail and square-law devices, the currents depend only on $\Delta V$:
+Define $I_R=(V_X-V_Y)/R_1$, positive from left to right. KCL gives $I_{D3}=I_{D1}+I_R$ and $I_{D4}=I_{D2}-I_R$. For conducting diode-connected PMOS loads, their current law gives the output voltages
 
-$$I_{D1} - I_{D2} = \frac{\beta_n}{2}\Delta V\sqrt{\frac{4I_{SS}}{\beta_n} - \Delta V^2}, \qquad I_{D1} + I_{D2} = I_{SS},$$
+$$
+V_X=V_{DD}-|V_{THP}|-\sqrt{2I_{D3}/\beta_p},
+\qquad V_Y=V_{DD}-|V_{THP}|-\sqrt{2I_{D4}/\beta_p}.
+$$
 
-valid for $|\Delta V| \le \sqrt{2I_{SS}/\beta_n}$; beyond this one device carries all of $I_{SS}$. In terms of $V_{in1}$, the steering window is
+Subtract the voltages and use Ohm's law to get a scalar equation for every point on the curve:
 
-$$1.5\ \mathrm{V} - \sqrt{\frac{I_{SS}}{2\beta_n}} \;<\; V_{in1} \;<\; 1.5\ \mathrm{V} + \sqrt{\frac{I_{SS}}{2\beta_n}},$$
+$$
+R_1 I_R=\sqrt{\frac{2}{\beta_p}}\big(\sqrt{I_{D2}-I_R}-\sqrt{I_{D1}+I_R}\big).
+$$
 
-a narrow region around the centre. Outside it the conducting device may even enter triode as its gate approaches 3 V, but it still carries exactly $I_{SS}$, fixed by the saturated tail, so $V_{out}$ is **flat**.
+For $I_{SS}>0$ and finite $R_1>0$, the left side increases and the right side decreases over $-I_{D1}\le I_R\le I_{D2}$. Their difference changes sign between the endpoints, so bisection finds the unique root. At balance $I_R=0$ and both outputs sit at $V_{DD}-|V_{THP}|-\sqrt{I_{SS}/\beta_p}$. On the left plateau use $I_{D1}=0$ and $I_{D2}=I_{SS}$ to find $V_{sat}=R_1 I_R>0$. On the right plateau the sign reverses. As $R_1$ decreases toward zero, $I_R\to I_{SS}/2$ on the left plateau, giving $V_{sat}\approx I_{SS}R_1/2$. As $R_1$ increases without bound, $I_R\to0$ and $V_{sat}\to \sqrt{2I_{SS}/\beta_p}$.
 
-### Step 3 — Balance point
+### Centre slope
 
-At $V_{in1} = V_{in2} = 1.5$ V, $V_X = V_Y$, $R_1$ carries no current, and each diode carries $I_{SS}/2$:
-
-$$V_X = V_Y = V_{DD} - |V_{THP}| - \sqrt{\frac{2(I_{SS}/2)}{\beta_p}} = 2.2\ \mathrm{V} - \sqrt{\frac{I_{SS}}{\beta_p}}, \qquad V_{out} = 0 .$$
-
-So $R_1$ does not affect the output common-mode level.
-
-### Step 4 — Slope at the centre (small-signal gain)
-
-For $\pm v_d/2$ about balance, $v_Y = -v_X$, so the midpoint of $R_1$ stays at ac ground, and each half sees $R_1/2$ in parallel with the diode resistance $1/g_{m3}$ (channel-length modulation neglected).
+Under a differential perturbation $v_d$ about balance, the two output perturbations satisfy $v_Y=-v_X$. The midpoint of $R_1$ is at AC ground, so the left output sees $R_1/2$ in parallel with the diode resistance $1/g_{m3}$.
 
 <!-- diagram: diagram-01.cir -->
 
-KCL at $X$, with the current through $R_1$ equal to $(v_X - v_Y)/R_1 = v_X/(R_1/2)$:
+KCL at $X$ gives $g_{m1}v_d/2+(g_{m3}+2/R_1)v_X=0$. As $v_{out}=2v_X$ and $d\Delta V/dV_{in1}=2$,
 
 $$
-\begin{aligned}
-g_{m1}\frac{v_d}{2} + g_{m3}v_X + \frac{v_X}{R_1/2} &= 0\\
-v_X &= -g_{m1}\left(\frac{1}{g_{m3}}\parallel\frac{R_1}{2}\right)\frac{v_d}{2},\\
-v_{out} = v_X - v_Y = 2v_X &= -g_{m1}\left(\frac{1}{g_{m3}}\parallel\frac{R_1}{2}\right)v_d .
-\end{aligned}
+\left.\frac{dV_{out}}{d\Delta V}\right|_0=-g_{m1}\left(\frac{1}{g_{m3}}\parallel\frac{R_1}{2}\right),
+\qquad
+\left.\frac{dV_{out}}{dV_{in1}}\right|_{1.5\ \mathrm{V}}=-2g_{m1}\left(\frac{1}{g_{m3}}\parallel\frac{R_1}{2}\right).
 $$
 
-So
+The square law gives $g_{m1}=\sqrt{\beta_n I_{SS}}$ and $g_{m3}=\sqrt{\beta_p I_{SS}}$ because each device carries $I_{SS}/2$ at balance.
 
-$$\frac{dV_{out}}{d(V_{in1} - V_{in2})} = -g_{m1}\left(\frac{1}{g_{m3}}\parallel\frac{R_1}{2}\right), \qquad \frac{dV_{out}}{dV_{in1}} = -2g_{m1}\left(\frac{1}{g_{m3}}\parallel\frac{R_1}{2}\right),$$
+### Illustrative plot and validity checks
 
-with $g_{m1} = \sqrt{\beta_nI_{SS}}$ and $g_{m3} = \sqrt{\beta_pI_{SS}}$. The curve is **inverting**: raising $V_{in1}$ pulls $X$ down and lets $Y$ rise.
+Use $\beta_n=13.4\ \mathrm{mA/V^2}$, $\beta_p=3.84\ \mathrm{mA/V^2}$, $I_{SS}=1\ \mathrm{mA}$, $R_1=2\ \mathrm{k\Omega}$ and a tail overdrive of $0.25\ \mathrm{V}$ (for example, $V_b=0.95\ \mathrm{V}$ and a tail device with $\mu_n C_{ox}(W/L)_5=32\ \mathrm{mA/V^2}$).
 
-### Step 5 — Saturation level
+The current-steering edges are at $1.5\ \mathrm{V}\pm\sqrt{I_{SS}/(2\beta_n)}$, giving $1.3068$ and $1.6932\ \mathrm{V}$. The minimum $V_P$ in that window is at balance, where $V_P=1.5\ \mathrm{V}-V_{THN}-\sqrt{I_{SS}/\beta_n}=0.527\ \mathrm{V}$. The smallest output is $1.545\ \mathrm{V}$, above the largest input drain requirement $1.6932\ \mathrm{V}-V_{THN}=0.9932\ \mathrm{V}$ in this window. On the plateaus $V_P$ rises as the active gate rises. If that input device enters triode, the relation $I_D=\frac{\beta_n}{2}[(V_{in,i}-V_{THN}-V_P)^2-(V_{in,i}-V_{THN}-V_{\mathrm{drain},i})^2]$ at a fixed drain voltage and current gives the same monotonic trend. Thus $V_P$ stays above the example tail overdrive throughout.
 
-Take $V_{in1}$ low, so that $M_1$ is off and $M_2$ carries $I_{SS}$. With $M_1$ off, the whole diode current of $M_3$, call it $I_R$, flows through $R_1$ into $Y$; at $Y$, $M_2$ takes $I_{SS}$, supplied by $R_1$ ($I_R$) and $M_4$ ($I_{SS} - I_R$). The diode equations give
+At $V_{in1}=1.40\ \mathrm{V}$, the steering equation gives $I_{D1}=0.15935\ \mathrm{mA}$ and $I_{D2}=0.84065\ \mathrm{mA}$. Solving the load equation gives $I_R=0.11717\ \mathrm{mA}$ and $V_{out}=+0.23435\ \mathrm{V}$. On the left plateau it gives $I_R=0.17611\ \mathrm{mA}$, hence $V_{sat}=0.35221\ \mathrm{V}$. These plateaus join the transition continuously with zero slope at the two steering edges. The centre slope on the plotted axis is about $-2.47\ \mathrm{V/V}$.
 
-$$V_X = 2.2\ \mathrm{V} - \sqrt{\frac{2I_R}{\beta_p}}, \qquad V_Y = 2.2\ \mathrm{V} - \sqrt{\frac{2(I_{SS} - I_R)}{\beta_p}} ,$$
+![Differential output versus left input, sampled from the current and load equations](/q/R181/solution-vout.svg)
 
-and Ohm's law for $R_1$ closes the loop:
-
-$$V_{sat} = V_X - V_Y = I_RR_1 = \sqrt{\frac{2}{\beta_p}}\left(\sqrt{I_{SS} - I_R} - \sqrt{I_R}\right).$$
-
-This equation fixes $I_R$ (between 0 and $I_{SS}/2$), and then $V_{sat} = I_RR_1$. Limiting cases:
-
-- **Small $R_1$:** $I_R \to I_{SS}/2$ (the resistor nearly shorts the outputs), so $V_{sat} \approx I_{SS}R_1/2$, small.
-- **Large $R_1$:** $I_R \to 0$, so $V_{sat} \to \sqrt{2I_{SS}/\beta_p}$, the value for plain diode loads.
-
-In general $0 < V_{sat} < \sqrt{2I_{SS}/\beta_p}$: the resistor reduces the swing. The off-side output sits at $2.2\ \mathrm{V} - \sqrt{2I_R/\beta_p}$, just below 2.2 V for large $R_1$ and near the balanced level for small $R_1$. For $V_{in1}$ high the roles reverse: $V_{out} = -V_{sat}$.
-
-### Step 6 — Illustrative numbers
-
-For illustration only, take $\beta_n = 13.4\ \mathrm{mA/V^2}$, $\beta_p = 3.84\ \mathrm{mA/V^2}$, $I_{SS} = 1$ mA and $R_1 = 2$ kΩ:
-
-$$
-\begin{aligned}
-g_{m1} &= \sqrt{13.4\times 1}\ \mathrm{mS} = 3.66\ \mathrm{mS}, \qquad g_{m3} = \sqrt{3.84\times 1}\ \mathrm{mS} = 1.96\ \mathrm{mS}\ \ (1/g_{m3} = 510\ \Omega),\\
-\frac{dV_{out}}{d\Delta V} &= -(3.66\ \mathrm{mS})(510\ \Omega\parallel 1\ \mathrm{k}\Omega) = -(3.66\ \mathrm{mS})(338\ \Omega) = -1.24,\\
-\text{steering window:}\quad & V_{in1} = 1.5 \pm \sqrt{1/(2\times 13.4)}\ \mathrm{V} = 1.5 \pm 0.193\ \mathrm{V},\\
-\text{balance level:}\quad & 2.2 - \sqrt{1/3.84} = 1.69\ \mathrm{V}.
-\end{aligned}
-$$
-
-Solving the saturation equation gives $I_R = 0.176$ mA, so $V_{sat} = (0.176\ \mathrm{mA})(2\ \mathrm{k}\Omega) = 0.35$ V, below both limiting values $I_{SS}R_1/2 = 1.0$ V and $\sqrt{2I_{SS}/\beta_p} = 0.72$ V. The full curve:
-
-| $V_{in1}$ (V) | $\Delta V$ (V) | $I_{D1}$ (mA) | $V_X$ (V) | $V_Y$ (V) | $V_{out}$ (V) |
-|---|---|---|---|---|---|
-| 0 – 1.30 | ≤ −0.40 | 0 | 1.897 | 1.545 | +0.352 |
-| 1.35 | −0.30 | 0.041 | 1.876 | 1.555 | +0.321 |
-| 1.40 | −0.20 | 0.159 | 1.821 | 1.586 | +0.234 |
-| 1.45 | −0.10 | 0.320 | 1.754 | 1.632 | +0.122 |
-| 1.50 | 0 | 0.500 | 1.690 | 1.690 | 0 |
-| 1.55 | +0.10 | 0.680 | 1.632 | 1.754 | −0.122 |
-| 1.60 | +0.20 | 0.841 | 1.586 | 1.821 | −0.234 |
-| 1.70 – 3 | ≥ +0.40 | 1.000 | 1.545 | 1.897 | −0.352 |
-
-### Result
-
-$V_{out}$ is an **inverting, odd-symmetric S-curve centred at $V_{in1} = V_{in2} = 1.5$ V**:
-
-- $V_{out} = +V_{sat}$ (flat) for $V_{in1} \le 1.5\ \mathrm{V} - \sqrt{I_{SS}/(2\beta_n)}$ ($M_1$ off), and $V_{out} = -V_{sat}$ (flat) for $V_{in1} \ge 1.5\ \mathrm{V} + \sqrt{I_{SS}/(2\beta_n)}$ ($M_2$ off). That is, the curve changes only while $|V_{in1} - V_{in2}| < \sqrt{2I_{SS}/\beta_n}$.
-- Through the centre ($V_{out} = 0$, both outputs at $V_{DD} - |V_{THP}| - \sqrt{I_{SS}/\beta_p}$; $R_1$ carries no current) the slope is
-$$\frac{dV_{out}}{d(V_{in1} - V_{in2})} = -g_{m1}\left(\frac{1}{g_{m3}}\parallel\frac{R_1}{2}\right),$$
-because the midpoint of $R_1$ is a virtual ground.
-- The saturation level is $V_{sat} = I_RR_1 = \sqrt{2/\beta_p}\,(\sqrt{I_{SS} - I_R} - \sqrt{I_R})$, with $0 < V_{sat} < \sqrt{2I_{SS}/\beta_p}$. It is about $I_{SS}R_1/2$ for small $R_1$ and approaches the plain diode-load value $\sqrt{2I_{SS}/\beta_p}$ for large $R_1$.
-
-$R_1$ lowers both the gain and the swing compared with plain diode loads.
-
-**Common mistake.** Taking the saturation level as exactly $\sqrt{2I_{SS}/\beta_p}$ (ignoring the current that the off-side diode sends through $R_1$) or as exactly $I_{SS}R_1/2$. Both are only limiting cases; $I_R$ must satisfy the current balance of Step 5.
-
-**Common mistake.** Using $R_1$ instead of $R_1/2$ in the half circuit. The midpoint of $R_1$ is at ac ground for differential signals.
-
-**Common mistake.** Drawing a non-inverting curve, a straight line over the whole 0–3 V sweep, or outputs that reach $V_{DD}$ or ground. The pair saturates within a few hundred millivolts of balance, and the diodes keep both outputs between about $2.2\ \mathrm{V} - \sqrt{2I_{SS}/\beta_p}$ and 2.2 V.
+For other parameter choices, verify tail saturation and each active input device's region before applying these expressions. If a device leaves its assumed region, solve the same node equations using the appropriate cutoff, triode or saturation current law. The unspecified bias and sizes leave the actual plateau levels and region boundaries undetermined.
