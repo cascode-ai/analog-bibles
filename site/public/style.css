@@ -511,7 +511,7 @@ figure.diagram figcaption { margin-top: 4px; color: var(--muted); font-size: 12p
   }
   .single-reading .reader .panel > h4:first-child {
     position: sticky; top: 0; z-index: 1; margin: 0 0 12px;
-    padding: 12px 0 8px; background: var(--surface);
+    padding: 12px 0 8px; background: var(--bg);
     border-bottom: 1px solid var(--border); color: var(--text); font-size: 14px;
   }
   .single-reading .solution-label { display: block; }
@@ -1545,7 +1545,7 @@ body:not(.distraction-free) .toolbar :is(#prev, #next):enabled:hover {
 .single-reading .reader .cols { background: transparent; border-top: 0; }
 .single-reading .reader .question-panel { background: transparent; border-right: 0; }
 .single-reading .reader .solution-panel { background: transparent; }
-.single-reading .reader .panel > h4:first-child { background: transparent; border-bottom: 0; color: var(--book); }
+.single-reading .reader .panel > h4:first-child { border-bottom: 0; color: var(--book); }
 .pane-resizer::before { width: 1px; inset-inline-start: 3px; opacity: .55; }
 .solution-tabs, .solution-tools { background: var(--bg); box-shadow: none; }
 .solution-tabs { border-bottom-color: var(--border); }
