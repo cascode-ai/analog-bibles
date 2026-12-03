@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 730 538" role="img" aria-labelledby="plot-title plot-desc">
+ <title id="plot-title">同相折叠共源共栅传输曲线</title>
+ <desc id="plot-desc">示例在两个平台之间连续过零，低端负一伏，高端正一伏。</desc>
+ <rect width="730" height="538" fill="#fff"/>
+ <g fill="#193849" font-family="Segoe UI, Microsoft YaHei, sans-serif">
+ 
+ 
+ <rect x="349.344" y="72" width="86.312" height="286" fill="#edf6fb"/>
+ <line x1="349.344" y1="72" x2="349.344" y2="358" stroke="#9daeb9" stroke-dasharray="4 5"/>
+<line x1="435.656" y1="72" x2="435.656" y2="358" stroke="#9daeb9" stroke-dasharray="4 5"/>
+ <text x="189.85" y="64" font-size="13" text-anchor="middle">M₂ 截止</text>
+<text x="392.5" y="64" font-size="13" text-anchor="middle">两输入管导通</text>
+<text x="595.15" y="64" font-size="13" text-anchor="middle">M₁ 截止</text>
+ <line x1="103" y1="340.439" x2="682" y2="340.439" stroke="#dce7ee"/>
+<line x1="103" y1="277.719" x2="682" y2="277.719" stroke="#dce7ee"/>
+<line x1="103" y1="215" x2="682" y2="215" stroke="#8ea6b6" stroke-dasharray="5 5"/>
+<line x1="103" y1="152.281" x2="682" y2="152.281" stroke="#dce7ee"/>
+<line x1="103" y1="89.561" x2="682" y2="89.561" stroke="#dce7ee"/>
+ <path d="M 103 72 V 358 H 682" fill="none" stroke="#425b6a" stroke-width="1.5"/>
+ <g font-size="14">
+ <line x1="97" y1="340.439" x2="103" y2="340.439" stroke="#425b6a"/><text x="88" y="345.439" text-anchor="end">−1</text>
+<line x1="97" y1="277.719" x2="103" y2="277.719" stroke="#425b6a"/><text x="88" y="282.719" text-anchor="end">−0.5</text>
+<line x1="97" y1="215" x2="103" y2="215" stroke="#425b6a"/><text x="88" y="220" text-anchor="end">0</text>
+<line x1="97" y1="152.281" x2="103" y2="152.281" stroke="#425b6a"/><text x="88" y="157.281" text-anchor="end">0.5</text>
+<line x1="97" y1="89.561" x2="103" y2="89.561" stroke="#425b6a"/><text x="88" y="94.561" text-anchor="end">1</text>
+ <line x1="103" y1="358" x2="103" y2="364" stroke="#425b6a"/><text x="103" y="382" text-anchor="middle">0</text>
+<line x1="199.5" y1="358" x2="199.5" y2="364" stroke="#425b6a"/><text x="199.5" y="382" text-anchor="middle">0.5</text>
+<line x1="296" y1="358" x2="296" y2="364" stroke="#425b6a"/><text x="296" y="382" text-anchor="middle">1</text>
+<line x1="392.5" y1="358" x2="392.5" y2="364" stroke="#425b6a"/><text x="392.5" y="382" text-anchor="middle">1.5</text>
+<line x1="489" y1="358" x2="489" y2="364" stroke="#425b6a"/><text x="489" y="382" text-anchor="middle">2</text>
+<line x1="585.5" y1="358" x2="585.5" y2="364" stroke="#425b6a"/><text x="585.5" y="382" text-anchor="middle">2.5</text>
+<line x1="682" y1="358" x2="682" y2="364" stroke="#425b6a"/><text x="682" y="382" text-anchor="middle">3</text>
+ </g>
+ <text x="392" y="408" font-size="16" text-anchor="middle">左输入 Vᵢₙ₁ (V)</text>
+ <text x="34" y="215" font-size="16" text-anchor="middle" transform="rotate(-90 34 215)">差分输出 Vₒᵤₜ (V)</text>
+ <path d="M 103 340.439 L 349.344 340.439 L 350.423 340.286 L 351.502 339.841 L 352.581 339.124 L 353.659 338.154 L 354.738 336.945 L 355.817 335.512 L 356.896 333.869 L 357.975 332.028 L 359.054 330.001 L 360.133 327.797 L 361.212 325.426 L 362.291 322.899 L 363.37 320.223 L 364.449 317.407 L 365.527 314.458 L 366.606 311.384 L 367.685 308.191 L 368.764 304.887 L 369.843 301.478 L 370.922 297.97 L 372.001 294.368 L 373.08 290.679 L 374.159 286.909 L 375.238 283.061 L 376.316 279.143 L 377.395 275.157 L 378.474 271.111 L 379.553 267.008 L 380.632 262.853 L 381.711 258.651 L 382.79 254.406 L 383.869 250.123 L 384.948 245.806 L 386.027 241.459 L 387.105 237.088 L 388.184 232.695 L 389.263 228.286 L 390.342 223.864 L 391.421 219.434 L 392.5 215 L 393.579 210.566 L 394.658 206.136 L 395.737 201.714 L 396.816 197.305 L 397.895 192.912 L 398.973 188.541 L 400.052 184.194 L 401.131 179.877 L 402.21 175.594 L 403.289 171.349 L 404.368 167.147 L 405.447 162.992 L 406.526 158.889 L 407.605 154.843 L 408.684 150.857 L 409.762 146.939 L 410.841 143.091 L 411.92 139.321 L 412.999 135.632 L 414.078 132.03 L 415.157 128.522 L 416.236 125.113 L 417.315 121.809 L 418.394 118.616 L 419.473 115.542 L 420.551 112.593 L 421.63 109.777 L 422.709 107.101 L 423.788 104.574 L 424.867 102.203 L 425.946 99.999 L 427.025 97.972 L 428.104 96.131 L 429.183 94.488 L 430.262 93.055 L 431.341 91.846 L 432.419 90.876 L 433.498 90.159 L 434.577 89.714 L 435.656 89.561 L 682 89.561" fill="none" stroke="#096b9a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+ <g font-size="14" fill="#096b9a"><text x="139" y="320">−1.00 V</text><text x="558" y="121">+1.00 V</text></g>
+   <g font-size="14">
+    <text x="103" y="444">示例参数</text>
+    <text x="103" y="468">βₚ = 2 mA/V²</text><text x="296" y="468">Iₛₛ = 0.20 mA</text><text x="489" y="468">Iₙ = 0.30 mA</text>
+    <text x="103" y="492">Rᴅ = 5 kΩ</text>
+    <text x="103" y="516">换向边界 1.27639 / 1.72361 V</text>
+   </g>
+ </g>
+</svg>

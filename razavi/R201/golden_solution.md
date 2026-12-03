@@ -2,11 +2,25 @@
 
 ## Reference answer
 
-$A_v = -\dfrac{g_{m1}r_{O1}r_{O3}(1 - g_{m3}R_1)}{R_1 + r_{O1} + r_{O3} + g_{m3}r_{O1}r_{O3}}$; for $r_O \to \infty$, $A_v \to -g_{m1}\left(\dfrac{1}{g_{m3}} - R_1\right)$.
-- Half circuit (P at ac ground): node A = output (drain of $M_3$, top of $R_1$), node B = drain of $M_1$ = gate of $M_3$ (bottom of $R_1$).
-- KCL at A: $-g_{m3}v_B - v_A/r_{O3} = (v_A - v_B)/R_1$; at B: $(v_A - v_B)/R_1 = g_{m1}v_{in} + v_B/r_{O1}$. Solving gives the result. With λ = 0: $v_B = -(g_{m1}/g_{m3})v_{in}$ and $v_A = v_B(1 - g_{m3}R_1)$.
-- The gain falls as $R_1$ grows, vanishes at $R_1 = 1/g_{m3}$ and changes sign beyond.
+$$
+A_v=-\frac{g_{m1}r_{O1}r_{O3}(1-g_{m3}R_1)}
+{R_1+r_{O1}+r_{O3}+g_{m3}r_{O1}r_{O3}}.
+$$
+
+In the left half circuit, $A$ is the drain of $M_3$ and $B$ is the drain of $M_1$ and gate of $M_3$. With the tail at ac ground and $v_d=v_{in1}-v_{in2}$, the node equations are
+
+$$
+-g_{m3}v_B-\frac{v_A}{r_{O3}}
+=\frac{v_A-v_B}{R_1}
+=g_{m1}\frac{v_d}{2}+\frac{v_B}{r_{O1}}.
+$$
+
+The gain crosses zero at $R_1=1/g_{m3}$. As both output resistances tend to infinity, $A_v\to-g_{m1}(1/g_{m3}-R_1)$.
 
 ## Grading notes
 
-+2: the exact expression or an equivalent form, or the λ = 0 limit $-g_{m1}(1/g_{m3} - R_1)$ given together with a correct finite-$r_O$ treatment; magnitude/sign convention consistent. Since the question names only $(g_m, r_O)$, an answer that uses one $g_m$ and one $r_O$ for all devices under a stated or evident equal-parameter assumption, e.g. $g_mr_O^2(g_mR_1 - 1)/(g_mr_O^2 + 2r_O + R_1)$, is exact and earns +2. +1: only the λ = 0 result $g_{m1}(1/g_{m3} - R_1)$ (with the minus sign between the terms). 0: correct nodal setup with an algebra error. -2 (asserted as fact): $-g_{m1}(1/g_{m3} + R_1)$ ($R_1$ read as adding to the load), $-g_{m1}/g_{m3}$ ($R_1$ ignored), or the output taken at the drain of $M_1$.
+- +2: Exact expression or an equivalent form. The $\lambda=0$ limit accompanied by a correct finite-$r_O$ treatment also qualifies. Use a consistent sign convention for gain or magnitude.
+- +2 also applies to a stated or evident equal-parameter assumption with the exact result $g_m r_O^2(g_mR_1-1)/(g_m r_O^2+2r_O+R_1)$.
+- +1: Gives only the $\lambda=0$ result, with the difference $1/g_{m3}-R_1$.
+- 0: Correct node equations with an algebra error.
+- -2 if asserted as fact: Uses $-g_{m1}(1/g_{m3}+R_1)$ or $-g_{m1}/g_{m3}$, or takes the output at the drain of $M_1$.

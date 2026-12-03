@@ -1,148 +1,85 @@
 # 详细步骤 - R205
 
-**思路。** 每个输出端的负载包括一个二极管连接的 PMOS（$M_5$ 或 $M_6$），它是正电导；以及交叉耦合对管中的一个器件（$M_3$ 或 $M_4$），它对差分信号而言是负电导。用两个二极管的过驱动电压（overdrive voltage）写出两个输出端的大信号（large-signal）基尔霍夫电流定律（KCL）方程，在中心区域精确求解，再跟踪电路一直到完全电流导引。预期的尺寸是 $W_{3,4} < W_{5,6}$（$L$ 相等），即 $\beta_3 < \beta_5$；最后说明 $\beta_3 > \beta_5$ 时会有什么变化。
+**思路：** 先由输入对管求各输出支路的电流，再分工作区求 PMOS 负载上的电压。曲线形状和扫描能够到达的分支取决于器件强度与尾管偏置。
 
-### 第 1 步 — 用二极管过驱动电压表示的大信号方程
+### 1. 输入对管的电流转向
 
-把左输出端记为 X，右输出端记为 Y，则 $V_{out} = V_X - V_Y$。由于 $V_{in2} = 3\ \mathrm{V} - V_{in1}$，输入共模电平（common-mode level）为 1.5 V，且 $\Delta V_{in} = V_{in1} - V_{in2} = 2V_{in1} - 3$ V；由对称性，$V_{out}$ 关于 $V_{in1} = 1.5$ V 奇对称。
+令 $X$、$Y$ 为左右输出，$P$ 为 NMOS 公共源节点，$\beta_n=\mu_nC_{ox}(W/L)_1=\mu_nC_{ox}(W/L)_2$，$\Delta I=I_{D1}-I_{D2}$。当 $M_7$ 饱和时，尾电流为固定的 $I_{SS}$。两只输入管均导通且饱和时，令 $u_k=V_{ink}-V_P-V_{THN}$，则 $I_{Dk}=\beta_nu_k^2/2$。由 $u_1-u_2=d$ 和 $u_1^2+u_2^2=2I_{SS}/\beta_n$ 得 $u_1+u_2=\sqrt{4I_{SS}/\beta_n-d^2}$。用平方差分解即可求得电流之差。
 
-定义两个二极管的过驱动电压
+$$
+d=V_{in1}-V_{in2}=2V_{in1}-3\ \mathrm V,\qquad
+I_{D1,2}=\frac{I_{SS}\pm\Delta I}{2}.
+$$
 
-$$a = V_{DD} - V_X - |V_{THP}|\ (\text{for } M_5), \qquad b = V_{DD} - V_Y - |V_{THP}|\ (\text{for } M_6),$$
+$$
+\Delta I=\frac{\beta_n}{2}d\sqrt{\frac{4I_{SS}}{\beta_n}-d^2},
+\qquad
+|d|\le d_{\rm FS}=\sqrt{\frac{2I_{SS}}{\beta_n}} .
+$$
 
-于是 $V_{out} = V_X - V_Y = b - a$。$M_3$（栅极接 Y）的过驱动电压为 $b$，$M_4$（栅极接 X）的过驱动电压为 $a$。四个 PMOS 都饱和时，对两个输出端列 KCL 得
+在 $|d|=d_{\rm FS}$ 时，栅压较低的输入管刚好截止。继续沿同一方向改变输入，只要导通支路仍可承载全部尾电流，两支电流就保持在 $0$ 和 $I_{SS}$。导通的输入管可能在该平台内进入三极区。
+
+### 2. 四只 PMOS 均导通且饱和的中心分支
+
+令 $a=V_{DD}-V_X-|V_{THP}|$、$b=V_{DD}-V_Y-|V_{THP}|$，则 $V_{out}=b-a$。$M_5$ 和 $M_4$ 的过驱动电压均为 $a$，$M_6$ 和 $M_3$ 的均为 $b$。用饱和区平方律计算四只负载管的电流，得到
 
 $$
 \begin{aligned}
-I_{D1} &= I_5 + I_3 = \tfrac12\beta_5a^2 + \tfrac12\beta_3b^2 \quad(\text{KCL at X}),\\
-I_{D2} &= I_6 + I_4 = \tfrac12\beta_5b^2 + \tfrac12\beta_3a^2 \quad(\text{KCL at Y}).
+I_{D1}&=\tfrac12\beta_5 a^2+\tfrac12\beta_3 b^2,\\
+I_{D2}&=\tfrac12\beta_5 b^2+\tfrac12\beta_3 a^2,\\
+I_{SS}&=\tfrac12(\beta_5+\beta_3)(a^2+b^2),\\
+\Delta I&=\tfrac12(\beta_5-\beta_3)(a^2-b^2).
 \end{aligned}
 $$
 
-两式相加、相减，并利用 $I_{D1} + I_{D2} = I_{SS}$ 和 $\Delta I = I_{D1} - I_{D2}$：
+$$
+a^2=\frac{I_{SS}}{\beta_5+\beta_3}+\frac{\Delta I}{\beta_5-\beta_3},
+\qquad
+b^2=\frac{I_{SS}}{\beta_5+\beta_3}-\frac{\Delta I}{\beta_5-\beta_3}.
+$$
+
+$a$、$b$ 取非负平方根。交叉耦合管保持饱和还需 $|V_{out}|\le|V_{THP}|$。该判据由 $V_{SD3}=|V_{THP}|+a\ge b$ 和 $M_4$ 的对应条件给出。当 $\sqrt{2I_{SS}/(\beta_5+\beta_3)}\le|V_{THP}|$ 时，整个中心分支满足此条件。
+
+平衡时 $a=b=a_0=\sqrt{I_{SS}/(\beta_5+\beta_3)}$。由上述负载方程求导，得到 $dV_{out}/d\Delta I=-1/[(\beta_5-\beta_3)a_0]$。由输入转向公式得此处 $d\Delta I/dd=g_{m1}=\sqrt{\beta_nI_{SS}}$。再用 $g_{m5}=\beta_5a_0$、$g_{m3}=\beta_3a_0$，可得 $dV_{out}/dd=-g_{m1}/(g_{m5}-g_{m3})$。因 $dd/dV_{in1}=2$，图中的中心斜率为该值的两倍。当 $a,b$ 非零时，交叉耦合两管跨导的乘积与二极管连接两管跨导的乘积之比为 $(\beta_3/\beta_5)^2$。若 $\beta_3<\beta_5$，在输入管饱和的准静态模型下，中心分支局部稳定。
+
+### 3. 截止边界与外侧分支
+
+输出左高右低时，$I_{D1}/I_{D2}=\beta_3/\beta_5$ 对应 $a=0$。在中心分支的这个端点，$V_X=V_{DD}-|V_{THP}|$。$a=0$ 后，$V_X$ 再升高时 $M_5$ 和 $M_4$ 可保持截止。只要 $M_3$ 仍满足 $V_{SD3}\ge b$，其电流就与 $V_X$ 无关。因此在这个固定输入下，负载方程允许 $V_{out}$ 从 $b=\sqrt{2I_{SS}/(\beta_5+\beta_3)}$ 变化到 $|V_{THP}|$。后一端点对应 $M_3$ 刚好到达饱和边界。若这两个电压相等，该区间缩为一点。
+
+当 $I_{D1}/I_{D2}$ 进一步减小时，$M_6$ 单独提供 $I_{D2}$，$M_3$ 必须在三极区提供 $I_{D1}$。解方程时取满足 $0\le V_{SD3}\le b$ 的根。
 
 $$
 \begin{aligned}
-I_{SS} &= \tfrac12(\beta_5 + \beta_3)(a^2 + b^2),\\
-\Delta I &= \tfrac12(\beta_5 - \beta_3)(a^2 - b^2),
+b&=\sqrt{2I_{D2}/\beta_5},\\
+I_{D1}&=\beta_3(bV_{SD3}-V_{SD3}^2/2),\\
+V_{SD3}&=b-\sqrt{b^2-2I_{D1}/\beta_3}.
 \end{aligned}
 $$
 
-因此
-
-$$a^2 = \frac{I_{SS}}{\beta_5 + \beta_3} + \frac{\Delta I}{\beta_5 - \beta_3}, \qquad b^2 = \frac{I_{SS}}{\beta_5 + \beta_3} - \frac{\Delta I}{\beta_5 - \beta_3}.$$
-
-所以在中心区域，
-
-$$V_{out} = b - a = \sqrt{\frac{I_{SS}}{\beta_5 + \beta_3} - \frac{\Delta I}{\beta_5 - \beta_3}} - \sqrt{\frac{I_{SS}}{\beta_5 + \beta_3} + \frac{\Delta I}{\beta_5 - \beta_3}},$$
-
-其中采用常用的电流导引关系 $\Delta I = \tfrac{\beta_n}{2}\Delta V_{in}\sqrt{4I_{SS}/\beta_n - \Delta V_{in}^2}$，$\beta_n = \mu_nC_{ox}(W/L)_{1,2}$。曲线是**反相**的：$\Delta I > 0$（$V_{in1}$ 较高）使 $a > b$，即 $V_{out} < 0$。
-
-**适用条件。** 只要 $V_{DD} - V_X \ge b$，即 $V_{out} \le |V_{THP}|$，$M_3$ 就处于饱和区（saturation region）；若 $\sqrt{2I_{SS}/(\beta_5 + \beta_3)} < |V_{THP}|$（这里假设如此），该条件在整个区域内都成立。
-
-### 第 2 步 — 中心斜率（小信号验证）
-
-平衡时 $a = b = a_0 = \sqrt{I_{SS}/(\beta_5 + \beta_3)}$，且
-
-$$\frac{dV_{out}}{d\Delta I}\bigg|_0 = \frac{db}{d\Delta I} - \frac{da}{d\Delta I} = -\frac{1}{2a_0(\beta_5 - \beta_3)} - \frac{1}{2a_0(\beta_5 - \beta_3)} = -\frac{1}{(\beta_5 - \beta_3)a_0}.$$
-
-利用 $d\Delta I/d\Delta V_{in} = g_{m1} = \sqrt{\beta_nI_{SS}}$、$g_{m5} = \beta_5a_0$ 和 $g_{m3} = \beta_3a_0$（平衡时过驱动电压相同）：
-
-$$\frac{dV_{out}}{d(V_{in1} - V_{in2})}\bigg|_0 = -\frac{g_{m1}}{g_{m5} - g_{m3}} .$$
-
-在每一边，二极管 $M_5$ 提供 $+g_{m5}$，而 $M_3$ 的栅极感受到 $v_Y = -v_X$，它向 X 注入 $+g_{m3}v_X$，相当于电导 $-g_{m3}$。当 $\beta_3 < \beta_5$ 时，净电导 $g_{m5} - g_{m3}$ 很小但为正，因此增益很高。
-
-### 第 3 步 — 无再生、无迟滞（$\beta_3 < \beta_5$ 时）
-
-保持输入对管电流不变，断开环路 $X \to M_4 \to Y \to M_3 \to X$。X 的变化 $v_X$ 使 $M_4$ 的电流变化 $-g_{m4}v_X$，这一变化必须由二极管 $M_6$ 吸收，因此 $v_Y = -(g_{m4}/g_{m6})v_X$；同理 $v_X' = -(g_{m3}/g_{m5})v_Y$。环路增益为
-
-$$LG = \frac{g_{m3}g_{m4}}{g_{m5}g_{m6}} = \frac{\beta_3b\cdot\beta_3a}{\beta_5a\cdot\beta_5b} = \left(\frac{\beta_3}{\beta_5}\right)^2 ,$$
-
-这是因为 $M_3$ 与 $M_6$ 的过驱动电压同为 $b$，$M_4$ 与 $M_5$ 的过驱动电压同为 $a$。当 $\beta_3 < \beta_5$ 时，在所有器件都饱和的**任何**偏置点上它都小于 1，因此永远不会发生再生：曲线是单值的（没有迟滞）且单调。
-
-### 第 4 步 — 中心区域的边缘：近乎垂直的台阶
-
-当 $V_{in1}$ 降到 1.5 V 以下时，$\Delta I < 0$ 的幅度增大，$a$ 减小。当
-
-$$|\Delta I| = I_{SS}\frac{\beta_5 - \beta_3}{\beta_5 + \beta_3},\qquad\text{i.e.}\quad \frac{I_{D1}}{I_{D2}} = \frac{\beta_3}{\beta_5},$$
-
-时，$a$ 降到 0：$M_5$ 和 $M_4$（过驱动电压都是 $a$）截止，X 位于 $V_{DD} - |V_{THP}|$，$V_{out} = b = \sqrt{2I_{SS}/(\beta_5 + \beta_3)}$。
-
-再往外一点，X 只与两个饱和器件相连：$M_3$ 相当于电流为 $\tfrac12\beta_3b^2$ 的电流源（current source），$M_1$ 吸收 $I_{D1}$；$M_5$ 截止，$M_4$ 的栅极不吸取电流。在 $\lambda = 0$ 时，没有任何因素能确定 $V_X$，直到 $M_3$ 在 $V_X = V_Y + |V_{THP}|$ 处退出饱和区，因此 $V_X$ 从 $V_{DD} - |V_{THP}|$ 跳到 $V_Y + |V_{THP}|$，$V_{out}$ 从 $\sqrt{2I_{SS}/(\beta_5 + \beta_3)}$ **垂直**上升到 $|V_{THP}|$。考虑 $\lambda$ 和亚阈值（subthreshold）导电后，这一段变为非常陡峭但仍然单值的曲线。
-
-### 第 5 步 — 外侧区域与两端电平
-
-台阶之外，$M_5$ 和 $M_4$ 截止，$M_6$ 单独流过 $I_{D2}$，$M_3$ 处于线性区（triode region）并流过 $I_{D1}$：
-
 $$
-\begin{aligned}
-b &= \sqrt{\frac{2I_{D2}}{\beta_5}}, \qquad V_Y = V_{DD} - |V_{THP}| - b,\\
-I_{D1} &= \beta_3\left(bV_{SD3} - \tfrac12V_{SD3}^2\right)\ \Rightarrow\ V_{SD3} = b - \sqrt{b^2 - \frac{2I_{D1}}{\beta_3}},\\
-V_X &= V_{DD} - V_{SD3}.
-\end{aligned}
+V_{out}=V_X-V_Y
+=|V_{THP}|+\sqrt{\frac{2I_{D2}}{\beta_5}-\frac{2I_{D1}}{\beta_3}} .
 $$
 
-两者相减：
+外侧分支的两个输出均有正的恢复电导。二极管连接的负载设定 $Y$，$M_3$ 的三极区输出电导使 $X$ 回到平衡值。完全转向时，$I_{D1}=0$、$I_{D2}=I_{SS}$，因而 $V_{SD3}=0$，$X$ 达到 $V_{DD}$，$V_{out}=|V_{THP}|+\sqrt{2I_{SS}/\beta_5}$。左右互换得到另一外侧分支和负电平平台。
 
-$$V_{out} = V_X - V_Y = |V_{THP}| + \sqrt{\frac{2I_{D2}}{\beta_5} - \frac{2I_{D1}}{\beta_3}} .$$
+### 4. 交叉耦合较强或临界时
 
-在这一区域的起点，$I_{D1}/I_{D2} = \beta_3/\beta_5$，$V_{out} = |V_{THP}|$，与台阶顶部衔接。在**完全导引**时（$V_{in1}$ 较低：$I_{D1} = 0$，$I_{D2} = I_{SS}$，对应 $|\Delta V_{in}| \ge \sqrt{2I_{SS}/\beta_n}$），左节点升到 $V_{DD}$（$M_3$ 导通，栅极接低电位的右节点，但不流过电流，因此 $V_{SD3} = 0$；$M_5$ 截止），而 $M_4$（栅极接 $V_{DD}$）截止，因此只有二极管 $M_6$ 流过 $I_{SS}$：
+$\beta_3>\beta_5$ 时，中心分支因正反馈发生再生。若满足上述余量检查，平衡输入附近有两个共存的外侧平衡点。令 $\Delta I_c=I_{SS}(\beta_3-\beta_5)/(\beta_5+\beta_3)>0$。正扫时，正输出分支在 $\Delta I=+\Delta I_c$ 处终止，此时 $I_{D1}/I_{D2}=\beta_3/\beta_5$，输出随后切换至负分支。反扫时左右互换，在 $\Delta I=-\Delta I_c$ 处切换。若 $\beta_3=\beta_5$，负载均饱和时的方程要求 $\Delta I=0$，且只固定 $a^2+b^2$，理想中心增益方程奇异。
 
-$$V_{out} = |V_{THP}| + \sqrt{\frac{2I_{SS}}{\beta_5}}\quad(\text{low } V_{in1}),$$
+若一只交叉耦合管在二极管连接负载截止前已进入三极区，需在更早的边界将该管的三极区电流代入 KCL。不同尾管偏置也可能使恒定尾电流的假设失效。示例图采用第 1–3 步的工作条件。
 
-$V_{in1}$ 较高时取其相反数。
+### 5. 数值校核与草图
 
-### 第 6 步 — 数值示例
+示例取 $\beta_n=2$、$\beta_5=1$、$\beta_3=0.8$ 或 $1.2$，单位均为 $\mathrm{mA/V^2}$，取 $I_{SS}=0.200\ \mathrm{mA}$。取示例尾管过驱动电压为 $0.25\ \mathrm V$，供饱和余量核对。
 
-取 $\beta_n = 2\ \mathrm{mA/V^2}$，$\beta_5 = 1\ \mathrm{mA/V^2}$，$\beta_3 = 0.8\ \mathrm{mA/V^2}$，$I_{SS} = 200\ \mu$A（示例值）：
+- 输入转向公式给出 $d_{\rm FS}=0.44721\ \mathrm V$。两端平台分别从 $V_{in1}=1.27639$ 和 $1.72361\ \mathrm V$ 开始，$V_{out}=\pm1.43246\ \mathrm V$。
+- $\beta_3=0.8\ \mathrm{mA/V^2}$ 时，$a_0=0.33333\ \mathrm V$，$V_{out}$ 对 $V_{in1}$ 的中心斜率为 $-18.97\ \mathrm{V/V}$。截止边界为 $|\Delta I|=22.22\ \mu\mathrm A$，对应 $V_{in1}\approx1.48240$ 和 $1.51760\ \mathrm V$。中性区间为 $|V_{out}|=0.47140$ 至 $0.80000\ \mathrm V$。在 $V_{in1}=1.490\ \mathrm V$，代入输入转向公式得 $\Delta I\approx-12.64\ \mu\mathrm A$，第 2 步给出 $V_{out}\approx+0.199\ \mathrm V$。在 $1.400\ \mathrm V$，$I_{D1}=0.040\ \mathrm{mA}$、$I_{D2}=0.160\ \mathrm{mA}$，由第 3 步得 $V_{out}=0.8\ \mathrm V+\sqrt{0.22\ \mathrm{V^2}}\approx1.269\ \mathrm V$。
+- $\beta_3=1.2\ \mathrm{mA/V^2}$ 时，$|\Delta I_c|\approx18.18\ \mu\mathrm A$，对应正扫切换输入 $V_{in1}\approx1.51439\ \mathrm V$ 和反扫切换输入 $1.48561\ \mathrm V$。中心放大图画出两个外侧分支和不稳定的中心平衡分支。
+- 平衡时 $V_P=1.5-0.7-\sqrt{I_{SS}/\beta_n}=0.484\ \mathrm V$，转向过程中逐渐上升。完全转向前，NMOS 饱和所需 $V_D\ge V_{in,k}-V_{THN}\le1.024\ \mathrm V$，而负载使两端漏压均不低于 $1.568\ \mathrm V$。平台上，导通支路的漏压为 $V_D=1.568\ \mathrm V$。当较高栅压超过 $V_D+V_{THN}$，该 NMOS 进入三极区，使用 $I_{SS}=\tfrac12\beta_n[(V_{in,k}-V_{THN}-V_P)^2-(V_{in,k}-V_{THN}-V_D)^2]$ 求其公共源电压。所得 $V_P$ 随较高的栅压继续上升，并保持在示例尾管过驱动电压以上。
 
-$$
-\begin{aligned}
-a_0 &= \sqrt{\frac{200\ \mu\mathrm{A}}{1.8\ \mathrm{mA/V^2}}} = 0.333\ \mathrm{V}\ \Rightarrow\ V_X = V_Y = 2.2 - 0.333 = 1.867\ \mathrm{V}\ \text{at balance},\\
-g_{m1} &= \sqrt{(2\ \mathrm{mA/V^2})(200\ \mu\mathrm{A})} = 0.632\ \mathrm{mS}, \quad g_{m5} - g_{m3} = (0.2\ \mathrm{mA/V^2})(0.333\ \mathrm{V}) = 0.0667\ \mathrm{mS},\\
-\text{central slope} &= -\frac{0.632}{0.0667} = -9.5\ \text{per volt of } \Delta V_{in}\ (-19\ \text{per volt of } V_{in1}),\\
-\text{step} &: |\Delta I| = 200\ \mu\mathrm{A}\times\frac{0.2}{1.8} = 22.2\ \mu\mathrm{A}\ \Rightarrow\ \Delta V_{in} = \mp0.035\ \mathrm{V},\ V_{in1} = 1.5 \mp 0.018\ \mathrm{V},\\
-&\phantom{:}\ |V_{out}|\ \text{jumps from}\ \sqrt{0.222}\ \mathrm{V} = 0.47\ \mathrm{V}\ \text{to}\ 0.8\ \mathrm{V},\\
-\text{end levels} &= \pm\left(0.8 + \sqrt{\frac{2(200\ \mu\mathrm{A})}{1\ \mathrm{mA/V^2}}}\right) = \pm(0.8 + 0.632) = \pm1.43\ \mathrm{V},\ \text{for } |V_{in1} - 1.5\ \mathrm{V}| \ge 0.224\ \mathrm{V}.
-\end{aligned}
-$$
+![差分输出随输入一变化的示例，含理想切换和迟滞分支](/q/R205/solution-transfer.zh.svg)
 
-**两个算例：**
+**常见错误：** 在差模增益中把 $g_{m3}$ 和 $g_{m5}$ 相加。$M_3$ 的栅极接对侧输出，因而产生负的差模电导。
 
-- **$V_{in1} = 1.49$ V**（$\Delta V_{in} = -0.02$ V）：$\Delta I = (1\ \mathrm{mA/V^2})(-0.02)\sqrt{0.4 - 0.0004} = -12.6\ \mu$A，因此 $a^2 = 0.1111 - 0.0632 = 0.0479$，$b^2 = 0.1743$，得 $V_{out} = 0.4175 - 0.2189 = 0.199$ V。
-- **$V_{in1} = 1.40$ V**（$\Delta V_{in} = -0.2$ V）：$\Delta I = (1\ \mathrm{mA/V^2})(-0.2)(0.6) = -120\ \mu$A，因此 $I_{D1} = 40\ \mu$A，$I_{D2} = 160\ \mu$A，得 $V_{out} = 0.8 + \sqrt{0.32 - 0.10} = 1.27$ V。
-
-| $V_{in1}$ (V) | 区域 | $V_{out}$ (V) |
-|---|---|---|
-| 0 到 1.276 | 完全导引 | +1.43 |
-| 1.40 | 外侧区域（$M_5$、$M_4$ 截止） | +1.27 |
-| 1.45 | 外侧区域 | +1.10 |
-| 1.482 | 台阶 | 0.47 → 0.80 |
-| 1.485 | 中心区域 | +0.33 |
-| 1.49 | 中心区域 | +0.20 |
-| 1.495 | 中心区域 | +0.10 |
-| 1.50 | 平衡点 | 0 |
-| > 1.5 | 镜像 | 最低到 −1.43 |
-
-对本例进行正反两个方向的直流数值扫描，得到的曲线相同，没有迟滞。
-
-### 第 7 步 — 若 $W_{3,4} > W_{5,6}$
-
-此时 $\beta_3 > \beta_5$，因此 $g_{m3} > g_{m5}$，$(\beta_3/\beta_5)^2 > 1$：净负载电导 $g_{m5} - g_{m3}$ 为负，平衡点不稳定，电路会像普通的交叉耦合负载那样**锁存并出现迟滞**。
-
-### 结果
-
-对于预期的尺寸 $W_{3,4} < W_{5,6}$，$V_{out}$ 是一条以 $V_{in1} = V_{in2}$ 为中心的**反相高增益 S 形曲线**，**没有迟滞**：
-
-- **中心斜率：** $dV_{out}/d(V_{in1} - V_{in2}) = -g_{m1}/(g_{m5} - g_{m3})$。每边的负载是二极管 $M_5$（$+g_{m5}$）与交叉耦合器件的负电导 $-g_{m3}$ 并联；净负载电导 $g_{m5} - g_{m3}$ 很小但为正，因此增益很高而不会发生再生（在所有器件都饱和的任何偏置点上，环路增益 $(\beta_3/\beta_5)^2 < 1$）。
-- **中心区域的边缘：** 在 $|V_{out}| = \sqrt{2I_{SS}/(\beta_5 + \beta_3)}$ 处，曲线变得非常陡峭（在理想模型中是垂直的），一直到 $|V_{out}| = |V_{THP}|$。
-- **外侧区域与两端：** $V_{out} = |V_{THP}| + \sqrt{2I_{D2}/\beta_5 - 2I_{D1}/\beta_3}$，最终饱和于
-$$V_{out} = \pm\left(|V_{THP}| + \sqrt{\frac{2I_{SS}}{\beta_5}}\right)$$
-（$V_{in1}$ 较低时为正）。完全导引时，一个输出位于 $V_{DD}$，另一个由流过全部 $I_{SS}$ 的二极管决定。
-- 若 $W_{3,4} > W_{5,6}$，电路会锁存并出现迟滞。
-
-**常见错误。** 把交叉耦合对管当作额外的二极管，从而得到增益 $g_{m1}/(g_{m5} + g_{m3})$。$M_3$/$M_4$ 的栅极由**对侧**输出驱动，因此对差分信号而言它们减小电导：$g_{m5} - g_{m3}$。
-
-**常见错误。** 认为 $W_3 < W_5$ 时会出现迟滞或锁存。正反馈（positive feedback）的环路增益 $(\beta_3/\beta_5)^2$ 始终小于一，因此它只起提高增益的作用。
-
-**常见错误。** 给出普通二极管负载差分对的端电平 $\pm\sqrt{2I_{SS}/\beta_5}$。完全导引时，截止一侧的节点被（不流过电流的）$M_3$ 一直拉到 $V_{DD}$，这就多出了 $|V_{THP}|$。
+**常见错误：** 把较弱交叉耦合时的竖直区间当作迟滞。理想模型的正反扫在同一输入电压到达该区间。

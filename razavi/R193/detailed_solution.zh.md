@@ -1,118 +1,36 @@
-# 详细步骤 - R193
+# 详细解答 - R193
 
-**思路。** 这是一个折叠式共源共栅（folded cascode）差分级，采用 **PMOS** 输入对管，并且其折叠连接是**交叉**的：$M_1$ 接到右输出，$M_2$ 接到左输出。对两个折叠节点应用基尔霍夫电流定律（KCL）得到共源共栅管的电流，对 $R_D$ 应用欧姆定律得到输出，再利用 PMOS 差分对的大信号（large-signal）电流导引（current steering）得到整条曲线。PMOS 输入和交叉连线共同决定了曲线的符号。
+### 折叠节点的电流平衡与极性
 
-### 第 1 步 — 节点命名与扫描方式
-
-把 $M_1$、$M_2$ 的公共源极节点（由尾电流管 $M_7$ 供电）记为 S；把 $M_1$ 漏极处的节点（与 $M_3$ 及**右侧**共源共栅管 $M_6$ 的源极相连）记为 F1；把 $M_2$ 漏极处的节点（与 $M_4$ 及**左侧**共源共栅管 $M_5$ 的源极相连）记为 F2。$V_{out} = V_{left} - V_{right}$，两者分别取自 $M_5$ 和 $M_6$ 的漏极。
-
-由于 $V_{in2} = 3\ \mathrm{V} - V_{in1}$，输入共模电平（common-mode level）保持在 1.5 V，且 $\Delta V_{in} = V_{in1} - V_{in2} = 2V_{in1} - 3$ V。由对称性，$V_{out}$ 关于 $V_{in1} = 1.5$ V 奇对称。
-
-### 第 2 步 — 对折叠节点列 KCL
-
-首先假设 $I_N \ge I_{SS}$（这是折叠式共源共栅的正常设计），且所有晶体管都饱和。在 F1 点，$M_1$ 注入 $I_{D1}$，$M_3$ 抽走 $I_N$，其余部分由共源共栅管 $M_6$ 提供（$I_{D1} + I_{M6} = I_N$）；F2 点同理：
-
-$$I_{M6} = I_N - I_{D1}, \qquad I_{M5} = I_N - I_{D2}.$$
-
-由于 $I_{D1}, I_{D2} \le I_{SS} \le I_N$，两个共源共栅管的电流始终非负，因此它们永远不会截止。
-
-### 第 3 步 — 输出电压与 $V_{out}$
-
-每个共源共栅管的电流都从 $V_{DD}$ 经 $R_D$ 流入：
-
+PMOS 输入对的共源节点为 $S$。令 $F_1$ 连接 $M_1$、下拉管 $M_3$ 和右侧共源共栅管 $M_6$ 的源极。令 $F_2$ 连接 $M_2$、下拉管 $M_4$ 和左侧共源共栅管 $M_5$ 的源极。电流取从电源流向地为正。若各下拉管饱和并吸收 $I_N$，由节点电流定律和欧姆定律得
 $$
-\begin{aligned}
-V_{left} &= V_{DD} - R_DI_{M5} = V_{DD} - R_D(I_N - I_{D2}),\\
-V_{right} &= V_{DD} - R_DI_{M6} = V_{DD} - R_D(I_N - I_{D1}).
-\end{aligned}
+I_{D6}=I_N-I_{D1},\quad I_{D5}=I_N-I_{D2},\qquad
+V_{\mathrm{left}}=V_{DD}-R_DI_{D5},\quad V_{\mathrm{right}}=V_{DD}-R_DI_{D6}.
 $$
+相减得 $V_{out}=R_D(I_{D2}-I_{D1})$。增大 $V_{in1}$ 会使 PMOS $M_1$ 的电流变小，$I_{D6}$ 增大，右输出下降。同时左输出上升。因此这段差分传输为同相。
 
-两式相减：
+### 电流换向
 
+尾管饱和且两输入管均饱和时，定义 $u_i=V_S-V_{in,i}-|V_{THP}|$、$\beta_p=\mu_pC_{ox}(W/L)_{1,2}$。由平方律 $I_{Di}=\beta_p u_i^2/2$、$u_2-u_1=\Delta V=2V_{in1}-V_{DD}$ 及 $u_1^2+u_2^2=2I_{SS}/\beta_p$，可得过驱动之和为 $\sqrt{4I_{SS}/\beta_p-\Delta V^2}$，从而
 $$
-\begin{aligned}
-V_{out} &= V_{left} - V_{right} = -R_D(I_N - I_{D2}) + R_D(I_N - I_{D1})\\
-V_{out} &= R_D\,(I_{D2} - I_{D1}).
-\end{aligned}
+I_{D2}-I_{D1}=\frac{\beta_p}{2}\Delta V\sqrt{4I_{SS}/\beta_p-\Delta V^2}.
 $$
+该式适用于两管过驱动非负的区间，边界 $|\Delta V|=D=\sqrt{2I_{SS}/\beta_p}$ 处较弱输入管的过驱动为零。超过边界后，若尾管仍提供 $I_{SS}$，全部尾电流由较强输入管承载。若 $I_N\ge I_{SS}$，共源共栅管无须反向供电，差分输出在 $V_{in1}$ 低端为 $-R_DI_{SS}$，高端为 $+R_DI_{SS}$。
 
-$I_N$ 被消去：恒定的灌电流源只决定输出共模电平。
+电流差在 $\Delta V=0$ 处的导数为 $g_{m1}=\sqrt{\beta_p I_{SS}}$，因此相对 $\Delta V$ 的斜率是 $g_{m1}R_D$，相对 $V_{in1}$ 的斜率是 $2g_{m1}R_D$。在差分半电路中，饱和下拉管没有增量电流，各支路信号电流经对应的 $R_D$，给出相同增益。$|\Delta V|=D$ 时斜率为零，故示例曲线与平台平滑相接。
 
-### 第 4 步 — PMOS 差分对中的电流导引
+### 示例及电压余度检验
 
-两个 PMOS 器件共用源极节点 S，因此
+取 $\beta_p=2\ \mathrm{mA/V^2}$、$I_{SS}=0.20\ \mathrm{mA}$、$I_N=0.30\ \mathrm{mA}$、$R_D=5\ \mathrm{k\Omega}$。平台为 $\pm R_DI_{SS}=\pm1.00\ \mathrm{V}$，边界为 $1.5\ \mathrm{V}\pm D/2$，即 $1.27639$ 和 $1.72361\ \mathrm{V}$。当 $V_{in1}=1.60\ \mathrm{V}$，由换向公式得 $I_{D2}-I_{D1}=(1\ \mathrm{mA/V^2})(0.20\ \mathrm{V})(0.60\ \mathrm{V})=0.12\ \mathrm{mA}$，故 $V_{out}=0.60\ \mathrm{V}$。相对图中横轴的中心斜率约为 $+6.325\ \mathrm{V/V}$。
 
-$$V_{SG1} - V_{SG2} = (V_S - V_{in1}) - (V_S - V_{in2}) = V_{in2} - V_{in1} = -\Delta V_{in},$$
+具体偏置可取 $V_{b2}=1.90\ \mathrm{V}$、$\mu_pC_{ox}(W/L)_7=(40/9)\ \mathrm{mA/V^2}$，使尾管在 $0.30\ \mathrm{V}$ 过驱动下提供 $I_{SS}$。取 $V_{b1}=0.90\ \mathrm{V}$、$\mu_nC_{ox}(W/L)_{3,4}=15\ \mathrm{mA/V^2}$，使下拉管在 $0.20\ \mathrm{V}$ 过驱动下提供 $I_N$。再取 $V_{b3}=1.70\ \mathrm{V}$、$\beta_c=\mu_nC_{ox}(W/L)_{5,6}=4\ \mathrm{mA/V^2}$。共源共栅管电流为 $0.10$–$0.30\ \mathrm{mA}$。流过 $I_c$ 的共源共栅管，其折叠节点电压为
+$$V_F=V_{b3}-V_{THN}-\sqrt{2I_c/\beta_c},$$
+故折叠电压在 $0.613$–$0.776\ \mathrm{V}$ 之间。该范围高于下拉管的饱和要求 $0.20\ \mathrm{V}$，并低于任一导通输入管的 PMOS 饱和上限 $V_{in,i}+|V_{THP}|\ge0.80\ \mathrm{V}$。输出范围为 $1.50$–$2.50\ \mathrm{V}$，高于共源共栅管的饱和边界 $V_{b3}-V_{THN}=1.00\ \mathrm{V}$。输入对源极电压以平衡时最高，为 $V_S=1.5\ \mathrm{V}+|V_{THP}|+\sqrt{I_{SS}/\beta_p}=2.616\ \mathrm{V}$，低于尾管饱和上限 $V_{b2}+|V_{THP}|=2.70\ \mathrm{V}$。示例扫描全程满足这些条件。
 
-而且栅极电压**越低**，电流**越大**。于是，利用 $\beta_p = \mu_pC_{ox}(W/L)_{1,2}$ 和 $I_{D1} + I_{D2} = I_{SS}$，标准的平方律（square law）电流导引结果为
+![由 PMOS 电流换向关系计算的差分传输曲线](/q/R193/solution-vout.zh.svg)
 
-$$I_{D1} - I_{D2} = -\frac{\beta_p}{2}\,\Delta V_{in}\sqrt{\frac{4I_{SS}}{\beta_p} - \Delta V_{in}^2}, \qquad |\Delta V_{in}| \le \sqrt{\frac{2I_{SS}}{\beta_p}}.$$
+### 下拉电流较小的情况
 
-在此窗口之外，一个器件流过全部 $I_{SS}$：$V_{in1}$ 较低时，$M_1$（栅极接近 0）导通全部电流，$I_{D1} = I_{SS}$，$I_{D2} = 0$；$V_{in1}$ 较高时，$I_{D2} = I_{SS}$，$I_{D1} = 0$。
+若 $I_{SS}/2<I_N<I_{SS}$ 且中心段满足饱和条件，较强输入管达到 $I_N$ 时，该支路的共源共栅管电流先降为零，对应 $|V_{out}|=R_D(2I_N-I_{SS})$。之后要重新求电流平衡。若强侧共源共栅管截止而其下拉管仍吸收 $I_N$，则该侧输入管提供 $I_N$。随弱侧输入管截止，尾电流必须降到 $I_{SS}$ 以下。若一只共源共栅管截止、另一只流过 $I_N$，端点达到 $\pm R_DI_N$。
 
-### 第 5 步 — 传输曲线
-
-把第 4 步代入第 3 步：
-
-$$V_{out} = R_D(I_{D2} - I_{D1}) = R_D\,\frac{\beta_p}{2}\,\Delta V_{in}\sqrt{\frac{4I_{SS}}{\beta_p} - \Delta V_{in}^2}, \qquad \Delta V_{in} = 2V_{in1} - 3\ \mathrm{V}.$$
-
-**两端电平：** $V_{in1}$ 较低时，$V_{out} = R_D(0 - I_{SS}) = -R_DI_{SS}$；$V_{in1}$ 较高时，$V_{out} = R_D(I_{SS} - 0) = +R_DI_{SS}$。
-
-**中心斜率。** 在 $\Delta V_{in} = 0$ 处，$\dfrac{d(I_{D2} - I_{D1})}{d\Delta V_{in}} = \dfrac{\beta_p}{2}\sqrt{\dfrac{4I_{SS}}{\beta_p}} = \sqrt{\beta_pI_{SS}} = g_{m1}$，即每个输入器件在 $I_{SS}/2$ 下的跨导（transconductance），因此
-
-$$\frac{dV_{out}}{d(V_{in1} - V_{in2})}\bigg|_0 = +g_{m1}R_D, \qquad \frac{dV_{out}}{dV_{in1}}\bigg|_{1.5\ \mathrm{V}} = +2g_{m1}R_D .$$
-
-**为什么是同相的。** 提高 $V_{in1}$ 会**减小** PMOS $M_1$ 的电流，于是流入 F1 的电流减少，右侧共源共栅管 $M_6$ 的电流**增大**（$I_N - I_{D1}$ 增大），右输出**下降**；与此同时 $I_{D2}$ 增大，$M_5$ 的电流减小，左输出**上升**。PMOS 输入、折叠结构和交叉连线共同使 $V_{left} - V_{right}$ 随 $V_{in1}$ 上升。
-
-**小信号验证。** 对差分输入而言，S 是虚地（virtual ground），$M_1$ 的信号电流 $g_{m1}\Delta v_{in}/2$ 流入 F1。$M_3$ 相当于开路，因此该电流全部流入 $M_6$ 的低阻抗源极（$1/g_{m6}$），再流过 $R_D$：每个输出变化 $g_{m1}R_D\Delta v_{in}/2$，与上面的斜率一致。
-
-### 第 6 步 — 数值示例
-
-自由选取 $\beta_p = 2\ \mathrm{mA/V^2}$、$I_{SS} = 200\ \mu$A、$I_N = 300\ \mu$A 和 $R_D = 5\ \mathrm{k}\Omega$：
-
-$$
-\begin{aligned}
-R_DI_{SS} &= (5\ \mathrm{k}\Omega)(200\ \mu\mathrm{A}) = 1.0\ \mathrm{V},\\
-g_{m1} &= \sqrt{\beta_pI_{SS}} = \sqrt{(2\ \mathrm{mA/V^2})(200\ \mu\mathrm{A})} = 0.632\ \mathrm{mS},\\
-g_{m1}R_D &= (0.632\ \mathrm{mS})(5\ \mathrm{k}\Omega) = 3.16\quad(6.3\ \text{per volt of } V_{in1}),\\
-\sqrt{2I_{SS}/\beta_p} &= \sqrt{\frac{2(200\ \mu\mathrm{A})}{2\ \mathrm{mA/V^2}}} = 0.447\ \mathrm{V}\ \Rightarrow\ \text{flat outside } 1.276\ \mathrm{V} < V_{in1} < 1.724\ \mathrm{V}.
-\end{aligned}
-$$
-
-平衡时，$V_{left} = V_{right} = 3 - (5\ \mathrm{k}\Omega)(300 - 100)\ \mu\mathrm{A} = 2.0$ V。$V_{in1}$ 较低时，$V_{left} = 3 - (5\ \mathrm{k}\Omega)(300\ \mu\mathrm{A}) = 1.5$ V，$V_{right} = 3 - (5\ \mathrm{k}\Omega)(100\ \mu\mathrm{A}) = 2.5$ V，因此 $V_{out} = -1.0$ V。当 $V_{in1} = 1.6$ V（$\Delta V_{in} = 0.2$ V）时：
-
-$$V_{out} = (5\ \mathrm{k}\Omega)(1\ \mathrm{mA/V^2})(0.2\ \mathrm{V})\sqrt{0.4 - 0.04}\ \mathrm{V} = (5\ \mathrm{k}\Omega)(120\ \mu\mathrm{A}) = +0.6\ \mathrm{V}.$$
-
-| $V_{in1}$ (V) | $I_{D1}$ (µA) | $I_{D2}$ (µA) | $V_{left}$ (V) | $V_{right}$ (V) | $V_{out}$ (V) |
-|---|---|---|---|---|---|
-| 0 到 1.276 | 200 | 0 | 1.5 | 2.5 | −1.0 |
-| 1.4 | 160 | 40 | 1.7 | 2.3 | −0.6 |
-| 1.5 | 100 | 100 | 2.0 | 2.0 | 0 |
-| 1.6 | 40 | 160 | 2.3 | 1.7 | +0.6 |
-| 1.724 到 3 | 0 | 200 | 2.5 | 1.5 | +1.0 |
-
-### 第 7 步 — 适用条件及其他情况
-
-**电压余度。** 即使在最低输出电压下，共源共栅管也必须保持饱和，即 $V_{DD} - R_DI_N \ge V_{b3} - V_{THN}$，因此 $R_DI_N$ 必须足够小；$M_3$、$M_4$ 和尾电流管 $M_7$ 也必须保持饱和。若导通的 PMOS 输入器件在扫描两端进入线性区，饱和的尾电流管仍迫使其电流为 $I_{SS}$，因此两端电平不变。
-
-**若 $I_{SS}/2 < I_N < I_{SS}$。** 曲线遵循上述公式，直到电流较大的支路达到 $I_N$，此时 $|V_{out}| = R_D(2I_N - I_{SS})$。之后该共源共栅管截止（$I_N - I_{D1} = 0$），输入器件和尾电流管被推入线性区，斜率改变，两端变为 $\pm R_DI_N$。
-
-**若 $I_{SS} > 2I_N$。** 即使在平衡点，每条支路也需要 $I_{SS}/2 > I_N$，因此尾电流管无法流过其标称电流。中心附近两个共源共栅管都截止，形成 $V_{out} = 0$ 的死区，然后曲线才向外移向 $\pm R_DI_N$。
-
-### 结果
-
-$V_{out}$ 是一条以 $V_{in1} = V_{in2} = 1.5$ V 为中心的**同相 S 形曲线**：
-
-$$V_{out} = R_D(I_{D2} - I_{D1}) = R_D\frac{\beta_p}{2}(V_{in1} - V_{in2})\sqrt{\frac{4I_{SS}}{\beta_p} - (V_{in1} - V_{in2})^2}.$$
-
-- 它从 $-R_DI_{SS}$（$V_{in1}$ 较低时）变化到 $+R_DI_{SS}$（$V_{in1}$ 较高时）。
-- 对 $V_{in1} - V_{in2}$ 的中心斜率为 $+g_{m1}R_D$（即对 $V_{in1}$ 的斜率为 $2g_{m1}R_D$），其中 $g_{m1} = \sqrt{\beta_pI_{SS}}$。
-- 当 $|V_{in1} - V_{in2}| > \sqrt{2I_{SS}/\beta_p}$ 时曲线平坦。
-
-以上假设 $I_N \ge I_{SS}$，且 $M_3$–$M_7$ 有足够的电压余度。当 $I_N < I_{SS}$ 时，两端缩小到 $\pm R_DI_N$（见第 7 步）。
-
-**常见错误。** 画出反相曲线，原因是忽略了 PMOS 输入（提高 $V_{in1}$ 会**降低** $I_{D1}$）或交叉连线（$M_1$ 的电流折叠进入**右侧**共源共栅管）。
-
-**常见错误。** 在正常情况 $I_N \ge I_{SS}$ 下，把两端电平写成 $\pm R_DI_N$。恒定的 $I_N$ 同时出现在两个输出中并相互抵消；$V_{out}$ 中只出现被导引的电流 $I_{SS}$。
-
-**常见错误。** 给出经共源共栅提升的增益，例如 $g_{m1}(R_D \parallel g_{m5}r_{O5}r_{O1})$。在 $\lambda = 0$ 时输出电阻（output resistance）就是 $R_D$，因此斜率为 $g_{m1}R_D$，而两端电平由大信号电流导引决定。
+若 $I_{SS}>2I_N$，平衡时在共源共栅电流非负的条件下，两只饱和下拉管无法吸收标称尾电流。尾管在线性区时，若输入对的两支路均能在足够余度下各提供 $I_N$，就可能出现两只共源共栅管都截止、两个输出均为 $V_{DD}$ 的区间。该区间宽度和后续斜率需要实际偏置与尺寸才能确定。若下拉管也离开饱和区，需在该节点方程中用实际漏极电流代替 $I_N$。

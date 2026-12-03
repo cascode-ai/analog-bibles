@@ -2,11 +2,21 @@
 
 ## Reference answer
 
-With λ = 0: $A_v = -\dfrac{g_{m1}}{g_{m5}}\cdot\dfrac{(g_{m3} + g_{mb3})R_1/2}{1 + (g_{m3} + g_{mb3})R_1/2}$.
-- Half circuit: the midpoint of $R_1$ is a virtual ground, so node X sees $R_1/2$ to ground. The small-signal current $g_{m1}v_{in}$ drawn by $M_1$ from X divides between $R_1/2$ and the source of cascode $M_3$ (input resistance $1/(g_{m3} + g_{mb3})$ for λ = 0); only the part through $M_3$ reaches the diode load $1/g_{m5}$.
-- $v_{out,half} = -g_{m1}v_{in}\,\dfrac{R_1/2}{R_1/2 + 1/(g_{m3}+g_{mb3})}\cdot\dfrac{1}{g_{m5}}$, and the differential gain equals the half-circuit gain.
-- With λ ≠ 0, approximately replace $R_1/2$ by $R_1/2\|r_{O1}$ and $1/g_{m5}$ by $1/g_{m5}\|r_{O5}$. As $R_1 \to \infty$ the gain approaches $g_{m1}/g_{m5}$; as $R_1 \to 0$ it vanishes.
+### Negligible channel-length modulation
+
+$$A_v\big|_{\lambda=0}=-\frac{g_{m1}}{g_{m5}}\frac{(g_{m3}+g_{mb3})R_1/2}{1+(g_{m3}+g_{mb3})R_1/2}.$$
+
+At $X$, the signal current divides between $R_1/2$ and the cascode source. Only the cascode current drives the diode load.
+
+### Finite output resistances
+
+Use $R_X=r_{O1}\parallel(R_1/2)$, $Z_L=(1/g_{m5})\parallel r_{O5}$, $G_3=g_{m3}+g_{mb3}$.
+
+$$A_v=-\frac{g_{m1}Z_L(1+G_3r_{O3})R_X}{r_{O3}+(1+G_3r_{O3})R_X+Z_L}.$$
 
 ## Grading notes
 
-+2: the current-division result above (with or without $g_{mb3}$ if body effect is explicitly addressed; a λ ≠ 0 extension consistent with it is fine). +1: body effect omitted ($g_{m3}$ only) with the rest right, or $R_1$ used instead of $R_1/2$. 0: correct structure (current division at X) with an algebra error. -2 (asserted as fact): gain $g_{m1}/g_{m5}$ claimed independent of $R_1$, $R_1$ treated as degenerating the input pair ($g_{m1}/(1 + g_{m1}R_1/2)$ form), or the cascode treated as a source follower to the output.
+- +2: Correct current division with the treatment of body effect stated. Accept a consistent finite-$\lambda$ extension.
+- +1: Silently omits body effect with the rest correct, or uses $R_1$ in place of $R_1/2$.
+- 0: Correct current-division structure at $X$, with an algebra error.
+- -2 (asserted as fact): Gain independent of $R_1$, treating $R_1$ as input-pair source degeneration, or treating the cascode as a source follower to the output.

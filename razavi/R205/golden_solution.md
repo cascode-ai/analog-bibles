@@ -2,11 +2,27 @@
 
 ## Reference answer
 
-For the intended sizing $W_{3,4} < W_{5,6}$: an inverting, high-gain S-curve centered at $V_{in1} = V_{in2}$, central slope $dV_{out}/d(V_{in1} - V_{in2}) = -g_{m1}/(g_{m5} - g_{m3})$, saturating at $V_{out} = \pm(|V_{THP}| + \sqrt{2I_{SS}/\beta_5})$ (positive for low $V_{in1}$), with no hysteresis.
-- Per side the load is the diode $M_5$ ($+g_{m5}$) in parallel with the negative conductance $-g_{m3}$ of the cross-coupled device, so the net load conductance $g_{m5} - g_{m3}$ is small but positive: high gain without regeneration (the feedback loop gain $(\beta_3/\beta_5)^2 < 1$ for all bias points with all devices saturated).
-- Full steering, low $V_{in1}$ ($I_{D1} = 0$, $I_{D2} = I_{SS}$): the left node rises to $V_{DD}$ ($M_3$, drain at the left node and gate at the low right node, is on but must carry no current; $M_5$ is off); $M_4$ (gate at the left node, now $V_{DD}$) is off, so diode $M_6$ alone carries $I_{SS}$: right output $V_{DD} - |V_{THP}| - \sqrt{2I_{SS}/\beta_5}$. Hence $V_{out} = |V_{THP}| + \sqrt{2I_{SS}/\beta_5}$; the mirror value at high $V_{in1}$.
-- If instead $W_{3,4} > W_{5,6}$, the net load conductance is negative and the circuit latches with hysteresis.
+### Weaker cross-coupling
+
+Let $d=V_{in1}-V_{in2}=2V_{in1}-3\ \mathrm V$. For $\beta_3<\beta_5$ under the model conditions, $V_{out}$ falls as $V_{in1}$ rises and is antisymmetric about $1.5\ \mathrm V$. Its central slope is
+
+$$
+\left.\frac{dV_{out}}{dV_{in1}}\right|_{1.5\,\mathrm V}
+=-\frac{2g_{m1}}{g_{m5}-g_{m3}}.
+$$
+
+- At full steering, one output is at $V_{DD}$ and the diode-connected load carrying the tail current sets the other output. The endpoints are $\pm(|V_{THP}|+\sqrt{2I_{SS}/\beta_5})$, positive at low $V_{in1}$.
+- For $\sqrt{2I_{SS}/(\beta_5+\beta_3)}<|V_{THP}|$, the vertical segments at the center boundaries represent neutral voltage intervals at fixed inputs. Their input width is zero, and the two sweep directions coincide in the example.
+
+### Stronger or critical cross-coupling
+
+For $\beta_3>\beta_5$, the symmetric point is unstable. If tail current and voltage headroom allow both thresholds to be reached, the two sweep directions switch at different inputs. At $\beta_3=\beta_5$, the ideal central gain equation is singular.
+
+![Example differential output versus input 1, showing the ideal transitions and hysteresis branches](/q/R205/solution-transfer.svg)
 
 ## Grading notes
 
-+2: inverting S-curve with a high central gain $g_{m1}/(g_{m5} - g_{m3})$, ends at ±($|V_{THP}| + \sqrt{2I_{SS}/\beta_5}$) or an equivalent description (one output at $V_{DD}$, the other set by the diode carrying $I_{SS}$), and the dependence on $W_3$ vs $W_5$ (latch if $W_3 > W_5$) noted. +1: correct for $W_3 < W_5$ without mentioning the other case, or ends misdescribed. 0: generic diode-load S-curve with gain $g_{m1}/g_{m5}$. -2 (asserted as fact): hysteresis claimed for $W_3 < W_5$, gain $g_{m1}/(g_{m5} + g_{m3})$ (cross-coupled pair treated as extra diodes), or a non-inverting curve.
+- +2: Inverting curve with central gain magnitude $g_{m1}/(g_{m5}-g_{m3})$, endpoints $\pm(|V_{THP}|+\sqrt{2I_{SS}/\beta_5})$ or an equivalent description, and recognition that stronger cross-coupling gives latching and can produce hysteresis. Use $W_3/W_5$ for the strength comparison when the lengths are equal.
+- +1: Correct curve for weaker cross-coupling with the other sizing case omitted, or with incorrect endpoints.
+- 0: Generic diode-load S-curve with gain $g_{m1}/g_{m5}$.
+- -2 if asserted as fact: Claims hysteresis in the weaker-cross-coupling regime above, uses $g_{m1}/(g_{m5}+g_{m3})$, or sketches a non-inverting curve.

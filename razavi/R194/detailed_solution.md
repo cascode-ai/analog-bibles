@@ -1,74 +1,25 @@
 # Detailed solution - R194
 
-**Approach.** The inputs are tied together, so the excitation is purely common-mode: in the symmetric circuit the two input devices carry equal currents, so do the two cascodes, and the two outputs sit at the same voltage. KCL at the folding nodes shows this; the common output level is followed for reference.
+### Differential response from the folding nodes
 
-### Step 1 — KCL shows the two outputs are equal
+Let $F_1$ join $M_1$, $M_3$ and the right cascode $M_6$, and let $F_2$ join $M_2$, $M_4$ and the left cascode $M_5$. The common PMOS source is $S$. For $V_{in}=V_{in1}=V_{in2}$, the two branches are matched and obey the same node equations. Retaining the actual sink currents,
+$$
+I_{D6}=I_{D3}-I_{D1},\quad I_{D5}=I_{D4}-I_{D2},\qquad
+V_{out}=R_D(I_{D6}-I_{D5}).
+$$
 
-Call the common source node of the PMOS pair S. The drain of $M_1$ joins $M_3$ and the source of the right cascode $M_6$; the drain of $M_2$ joins $M_4$ and the source of the left cascode $M_5$; $V_{out} = V_{left} - V_{right}$, the drains of $M_5$ and $M_6$. Throughout the sweep $V_{in1} = V_{in2} = V_{in,CM}$.
+On the symmetric solution $I_{D1}=I_{D2}$ and $I_{D3}=I_{D4}$, so $I_{D5}=I_{D6}$ and $V_{out}=0$. In the usual saturated-sink case, both sinks draw $I_N$, giving $V_{out}=R_D(I_{D2}-I_{D1})$ directly. The two outputs move together even as the tail or cascode currents vary.
 
-KCL at the folding node of $M_1$, then of $M_2$:
+![Zero differential output for the entire equal-input sweep](/q/R194/solution-vout.svg)
 
-$$I_{D1} + I_{M6} = I_N \quad\Longrightarrow\quad I_{M6} = I_N - I_{D1}, \qquad I_{M5} = I_N - I_{D2}.$$
+### Check the common output level
 
-With the load resistors,
+With the sinks saturated and cascodes conducting, the shared level is $V_{DD}-R_D(I_N-I_{D7}/2)$. It is constant while the tail is saturated, decreases as the tail current falls, and is $V_{DD}-R_DI_N$ after the pair switches off. For $V_{in}\ge V_{DD}-|V_{THP}|=2.2\ \mathrm{V}$ the pair must be off, because even $V_S=V_{DD}$ cannot give positive overdrive.
 
-$$V_{left} = V_{DD} - R_D(I_N - I_{D2}), \qquad V_{right} = V_{DD} - R_D(I_N - I_{D1}),$$
+For an example, let $I_{SS}=0.20\ \mathrm{mA}$, $I_N=0.30\ \mathrm{mA}$, $R_D=5\ \mathrm{k\Omega}$, $\beta_p=\mu_p C_{ox}(W/L)_{1,2}=2\ \mathrm{mA/V^2}$ and $V_{b2}=1.9\ \mathrm{V}$. Choose $\beta_7=\mu_pC_{ox}(W/L)_7=(40/9)\ \mathrm{mA/V^2}$, so $u_7=V_{DD}-V_{b2}-|V_{THP}|=0.30\ \mathrm{V}$ gives $I_{SS}=\beta_7u_7^2/2$. Let $V_{b3}=1.7\ \mathrm{V}$, $\mu_n C_{ox}(W/L)_{5,6}=4\ \mathrm{mA/V^2}$, and the sink overdrive be $0.20\ \mathrm{V}$. The latter can be achieved with $V_{b1}=0.90\ \mathrm{V}$ and $\mu_n C_{ox}(W/L)_{3,4}=15\ \mathrm{mA/V^2}$. For $I_{D7}$ from 0 to $0.20\ \mathrm{mA}$, each cascode carries $0.20$–$0.30\ \mathrm{mA}$. Using its square law, the folding voltage $V_{b3}-V_{THN}-\sqrt{2(I_N-I_{D7}/2)/(4\ \mathrm{mA/V^2})}$ stays between $0.613$ and $0.684\ \mathrm{V}$. This is above the sink's $0.20\ \mathrm{V}$ requirement and below $V_{in}+|V_{THP}|$ throughout. The minimum output, $1.50\ \mathrm{V}$, exceeds the cascode saturation boundary $V_{b3}-V_{THN}=1.00\ \mathrm{V}$.
 
-so
-
-$$V_{out} = V_{left} - V_{right} = R_D(I_{D2} - I_{D1}).$$
-
-$M_1$ and $M_2$ have the same gate ($V_{in,CM}$) and source (S) voltages and identical sizes, and their drains are held by identical cascodes and sinks, so they carry equal currents, $I_{D1} = I_{D2} = I_{D7}/2$. Therefore
-
-$$V_{out} = R_D(I_{D2} - I_{D1}) = 0 .$$
-
-The crossed wiring only decides which output each input device controls; with equal currents both outputs are pulled down equally.
-
-### Step 2 — The common output level (for reference)
-
-With $I_{D1} = I_{D2} = I_{D7}/2$, both outputs are at
-
-$$V_{left} = V_{right} = V_{DD} - R_D\left(I_N - \frac{I_{D7}}{2}\right),$$
-
-so the common level follows the tail current. Example design (free choices): $\beta_p = \mu_pC_{ox}(W/L)_{1,2} = 2\ \mathrm{mA/V^2}$, $I_{SS} = 200\ \mu$A, $I_N = 300\ \mu$A, $R_D = 5\ \mathrm{k}\Omega$; the tail $M_7$ has overdrive 0.3 V, i.e. $V_{SG7} = 1.1$ V, so $V_{b2} = 1.9$ V.
-
-**(a) Low and middle $V_{in,CM}$: pair and tail saturated.** Each branch carries $I_{SS}/2$:
-
-$$V_{left} = V_{right} = V_{DD} - R_D\left(I_N - \frac{I_{SS}}{2}\right) = 3 - (5\ \mathrm{k}\Omega)(300 - 100)\ \mu\mathrm{A} = 2.0\ \mathrm{V}.$$
-
-At very low $V_{in,CM}$ the PMOS input devices may enter triode (their drains sit above $V_{in,CM} + |V_{THP}|$), but the saturated tail still forces $I_{SS}/2$ through each, so the level does not change.
-
-**(b) The tail leaves saturation.** The source node sits at $V_S = V_{in,CM} + V_{SG1}$, with
-
-$$V_{SG1} = |V_{THP}| + \sqrt{\frac{2(I_{SS}/2)}{\beta_p}} = 0.8 + \sqrt{\frac{2(100\ \mu\mathrm{A})}{2\ \mathrm{mA/V^2}}} = 0.8 + 0.316 = 1.116\ \mathrm{V}.$$
-
-The tail is saturated while $V_{SD7} \ge V_{SG7} - |V_{THP}|$, i.e. $V_S \le V_{b2} + |V_{THP}| = 2.7$ V, which fails for
-
-$$V_{in,CM} > 2.7 - 1.116 = 1.58\ \mathrm{V}.$$
-
-Above that, $M_7$ is in triode and the tail current shrinks; with less current folded in, the cascodes carry *more* ($I_N - I_{D7}/2$ grows), so both outputs **fall**.
-
-**(c) Pair off.** For $V_{in,CM} \ge V_{DD} - |V_{THP}| = 2.2$ V, even $V_S = V_{DD}$ gives $V_{SG} \le |V_{THP}|$, so the pair is off and the cascodes carry the full $I_N$:
-
-$$V_{left} = V_{right} = V_{DD} - R_DI_N = 3 - (5\ \mathrm{k}\Omega)(300\ \mu\mathrm{A}) = 1.5\ \mathrm{V}.$$
-
-Solving the triode tail together with the square law of the pair at a few points gives:
-
-| $V_{in,CM}$ (V) | Tail current (µA) | $V_{left} = V_{right}$ (V) | $V_{out}$ (V) |
-|---|---|---|---|
-| 0 to 1.58 | 200 | 2.00 | 0 |
-| 1.8 | 140 | 1.85 | 0 |
-| 2.0 | 51 | 1.63 | 0 |
-| 2.2 to 3.0 | 0 | 1.50 | 0 |
-
-(The breakpoint at 1.58 V depends on the chosen $V_{b2}$ and device sizes; the end value $V_{DD} - R_DI_N$ and the turn-off point $V_{DD} - |V_{THP}|$ do not.)
-
-### Result
-
-$$V_{out} = 0 \quad\text{for the whole sweep } 0 \le V_{in1} = V_{in2} \le 3\ \mathrm{V}.$$
-
-Equal inputs give equal currents in $M_1$ and $M_2$, hence equal cascode currents and identical outputs; the sketch is a horizontal line on the axis. For reference, the common output level is $V_{DD} - R_D(I_N - I_{SS}/2)$ while the PMOS pair and tail are saturated; as the input common mode approaches $V_{DD} - |V_{THP}|$, the tail leaves saturation, the pair turns off, and the outputs fall to $V_{DD} - R_DI_N$.
-
-**Common mistake.** Plotting one output (for example its drop from 2.0 V to 1.5 V near the top of the sweep) and calling it $V_{out}$. That is the common-mode output level; $V_{left} - V_{right}$ is zero.
-
-**Common mistake.** Thinking the crossed folding connections create a differential output for a common-mode input. With identical gate voltages both input devices carry identical currents, so both outputs move together.
+The saturated-input square law gives $V_S=V_{in}+|V_{THP}|+\sqrt{I_{SS}/\beta_p}$ while the tail supplies $I_{SS}$. This reaches the tail's saturation boundary $V_{DD}-u_7=2.70\ \mathrm{V}$ at $V_{in}=2.70-0.80-\sqrt{0.20/2}\approx1.584\ \mathrm{V}$. Above that, while the input pair is on and saturated, write $d_7=V_{DD}-V_S$ and equate
+$$
+I_{D7}=\beta_7(u_7d_7-d_7^2/2)=\beta_p(V_S-V_{in}-|V_{THP}|)^2.
+$$
+At $V_{in}=1.80\ \mathrm{V}$, the triode root is $V_S=2.8645\ \mathrm{V}$, so $d_7=0.1355\ \mathrm{V}<u_7$, $I_{D7}\approx0.1399\ \mathrm{mA}$ and each output is about $1.850\ \mathrm{V}$. The same node equation gives $2.00\ \mathrm{V}$ with the tail saturated and $1.50\ \mathrm{V}$ with the pair off. These common-level values are illustrative. The differential plot remains zero in all three regimes.

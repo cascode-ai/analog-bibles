@@ -1,13 +1,18 @@
-# Golden Solution - R191
+# Golden solution - R191
 
 ## Reference answer
 
-An inverting curve with three regions on each side: a central region of gain $g_{m1}/g_{m3}$, a sharp jump when one diode load turns off, and flat ends at $V_{out} = \pm[\,|V_{THP}| + \sqrt{2(I_{SS} - I_P)/\beta_p}\,]$ (positive for low $V_{in1}$).
-- At balance each diode ($M_3$, $M_4$) carries $I_{SS}/2 - I_P$; near $V_{in1} = V_{in2}$ the slope is $dV_{out}/d(V_{in1} - V_{in2}) = -g_{m1}/g_{m3}$, higher than with plain diode loads because $g_{m3}$ is evaluated at the reduced current.
-- When $|I_{D1} - I_{D2}|$ reaches $I_{SS} - 2I_P$, the diode on the low-current side turns off. That node is then driven only by the current source ($M_5$ or $M_6$) against a smaller NMOS current, so it shoots up from $V_{DD} - |V_{THP}| = 2.2$ V toward $V_{DD}$ (the PMOS source entering triode): a near-vertical step in $V_{out}$.
-- Full steering (low $V_{in1}$): $M_1$ off, left output = $V_{DD}$; right output: $M_6$ supplies $I_P$, diode $M_4$ carries $I_{SS} - I_P$: $V_{DD} - |V_{THP}| - \sqrt{2(I_{SS} - I_P)/\beta_p}$. So $V_{out} = |V_{THP}| + \sqrt{2(I_{SS} - I_P)/\beta_p}$; the mirror value for high $V_{in1}$.
-- (Example with $I_{SS}$ = 1 mA, $I_P$ = 0.4 mA, $W/L$ = 50/0.5: the kink is at $|V_{out}| \approx 0.32$ V and the ends at ±1.36 V.)
+The differential transfer is inverting and odd about $V_{in1}=1.5\ \mathrm{V}$. With the tail and PMOS current sources saturated at balance, each diode carries $I_{SS}/2-I_P$. The slope per volt of $V_{in1}-V_{in2}$ is $-g_{m1}/g_{m3}$, with $g_{m3}=\sqrt{2\beta_p(I_{SS}/2-I_P)}$.
+
+Let $B_D=V_{DD}-|V_{THP}|$ and $B_P=V_{b1}+|V_{THP}|$. If $B_P>B_D$, as drawn in the example, the weaker-side diode turns off at $|I_{D1}-I_{D2}|=I_{SS}-2I_P$. Its output steps across $B_P-B_D$ in the ideal model and then tends toward $V_{DD}$ as the PMOS source enters triode. If $B_P\le B_D$, the cutoff has no finite step and the detailed shape follows the applicable load regions.
+
+With full steering and adequate headroom, the off side sits at $V_{DD}$, and the conducting side sits at $B_D-\sqrt{2(I_{SS}-I_P)/\beta_p}$. Thus $V_{out}=\pm[|V_{THP}|+\sqrt{2(I_{SS}-I_P)/\beta_p}]$, positive at low $V_{in1}$.
+
+![Differential transfer and magnified diode cutoff transitions](/q/R191/solution-vout.svg)
 
 ## Grading notes
 
-+2: inverting curve centered at $V_{in1} = V_{in2}$ with central slope $-g_{m1}/g_{m3}$ (diodes at reduced current), recognition that a diode load turns off when the current imbalance exceeds $I_{SS} - 2I_P$ with the node then rising steeply toward $V_{DD}$, and asymmetric-node end levels (one output at $V_{DD}$, the other at $V_{DD} - |V_{THP}| - \sqrt{2(I_{SS} - I_P)/\beta_p}$). +1: correct central region and ends, but the diode cut-off step not described. 0: plain diode-load S-curve with ends at ±$\sqrt{2I_{SS}/\beta_p}$ or similar, no role for $M_5$/$M_6$. -2 (asserted as fact): a non-inverting curve, $M_5$/$M_6$ treated as loads that keep both outputs saturated with gain $g_{m1}(r_{O1}\|r_{O5})$, or outputs limited at 2.2 V on the high side.
+- +2: Inverting curve centred at equal inputs, centre slope $-g_{m1}/g_{m3}$ using the reduced diode current, and correct cutoff behaviour and end levels. In the nominal step case, identifies cutoff when the current imbalance reaches $I_{SS}-2I_P$ and the subsequent rise of the weak-side node toward $V_{DD}$.
+- +1: Correct central region and ends, with the diode cutoff transition omitted.
+- 0: Plain diode-load curve, for example with ends at $\pm\sqrt{2I_{SS}/\beta_p}$, and no role for $M_5$ or $M_6$.
+- -2 (asserted as fact): A non-inverting curve, a gain of $g_{m1}(r_{O1}\parallel r_{O5})$ from treating the two PMOS devices as the sole loads, or a $2.2\ \mathrm{V}$ high-side ceiling.

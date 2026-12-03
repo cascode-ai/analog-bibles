@@ -1,10 +1,15 @@
-# Golden Solution - R194
+# Golden solution - R194
 
 ## Reference answer
 
-$V_{out} = 0$ for the whole sweep: equal inputs into a symmetric circuit give identical voltages at the two outputs.
-- (Common output level, for reference: $V_{DD} - R_D(I_N - I_{SS}/2)$ while the PMOS pair and tail are saturated; as the input CM approaches $V_{DD} - |V_{THP}|$ the pair turns off and the outputs fall to $V_{DD} - R_DI_N$.)
+$$V_{out}=0\ \mathrm{V}\qquad(0\le V_{in1}=V_{in2}\le 3\ \mathrm{V}).$$
+
+Matched folding branches carry equal cascode currents under equal inputs. The two equal load resistors therefore have equal voltage drops throughout the sweep.
+
+![Differential output against common input](/q/R194/solution-vout.svg)
 
 ## Grading notes
 
-+2: $V_{out} = 0$ throughout, by symmetry (comments on the common level are a bonus). 0: describes only a single-ended output-node voltage as "$V_{out}$" without stating that the differential output is zero. -2 (asserted as fact): a nonzero differential $V_{out}$ varying with the common input.
+- +2: Gives zero differential output throughout the sweep and justifies it by symmetry. A correct comment about the common output level is optional.
+- 0: Describes only a single-ended output voltage as $V_{out}$ and omits the zero differential response.
+- -2 (asserted as fact): Gives a nonzero differential response that varies with the common input.
