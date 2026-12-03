@@ -1,14 +1,16 @@
 # Detailed solution - R206
 
-**Approach.** In the differential half circuit ($\lambda = 0$), each output has a diode-connected PMOS ($M_5$, conductance $+g_{m5}$) and one device of the cross-coupled pair ($M_3$, gate at the *opposite* output), which contributes $-g_{m3}$. KCL gives $A_v = -g_{m1}/(g_{m5} - g_{m3})$. For the numerical case, $g_{m3}$ follows from $g_{m5}$ because at balance $M_3$ and $M_5$ have the **same** gate–source voltage.
+**Approach:** In the differential half circuit ($\lambda = 0$), each output has a diode-connected PMOS ($M_5$, conductance $+g_{m5}$) and one device of the cross-coupled pair ($M_3$, gate at the *opposite* output), which contributes $-g_{m3}$. KCL gives $A_v = -g_{m1}/(g_{m5} - g_{m3})$. For the numerical case, $g_{m3}$ follows from $g_{m5}$ because at balance $M_3$ and $M_5$ have the same gate–source voltage.
 
 ### Step 1 — Half-circuit small-signal model
 
+Let $v_d=v_{in1}-v_{in2}$.
+
 Call the left output (drains of $M_1$, $M_3$, $M_5$) X and the right output Y. With $v_{in1} = +v_d/2$, $v_{in2} = -v_d/2$, symmetry gives $v_Y = -v_X$ and the common source node P is a virtual ground. With $\lambda = 0$ the elements at X are:
 
-- **$M_1$:** draws $g_{m1}v_d/2$ out of X.
-- **$M_5$ (diode):** its current $g_{m5}v_{gs5} = g_{m5}v_X$ leaves X, a conductance $+g_{m5}$.
-- **$M_3$ (cross-coupled):** gate at Y, so its current leaving X is $g_{m3}v_{gs3} = g_{m3}v_Y = -g_{m3}v_X$, a conductance $-g_{m3}$: when X rises, $M_3$ pushes *more* current into X.
+- $M_1$: draws $g_{m1}v_d/2$ out of X.
+- $M_5$ (diode): its current $g_{m5}v_{gs5} = g_{m5}v_X$ leaves X, a conductance $+g_{m5}$.
+- $M_3$ (cross-coupled): gate at Y, so its current leaving X is $g_{m3}v_{gs3} = g_{m3}v_Y = -g_{m3}v_X$, a conductance $-g_{m3}$: when X rises, $M_3$ pushes *more* current into X.
 
 <!-- diagram: diagram-01.cir -->
 
@@ -36,7 +38,7 @@ and since $g_m = 2I_D/V_{ov}$ at equal overdrive,
 
 $$\frac{g_{m3}}{g_{m5}} = \frac{2I_3/V_{ov}}{2I_5/V_{ov}} = \frac{I_3}{I_5} = 0.8 \quad\Longrightarrow\quad g_{m3} = 0.8\,g_{m5}.$$
 
-**Gain:**
+Gain:
 
 $$A_v = -\frac{g_{m1}}{g_{m5} - 0.8g_{m5}} = -\frac{g_{m1}}{0.2\,g_{m5}} = -5\,\frac{g_{m1}}{g_{m5}} .$$
 
@@ -63,8 +65,8 @@ $$A_v = -\frac{g_{m1}}{g_{m5} - g_{m3}}, \qquad\text{and for } W_{3,4} = 0.8W_{5
 
 The left output sees the diode $M_5$ (conductance $g_{m5}$) and $M_3$, whose gate is driven by the right output ($-v_X$) and which therefore injects $g_{m3}v_X$: the net conductance is $g_{m5} - g_{m3}$. At balance $M_3$ and $M_5$ have the same $V_{SG}$, so $I_3/I_5 = W_3/W_5 = 0.8$ and $g_{m3} = 0.8g_{m5}$.
 
-**Common mistake.** Using $g_m \propto \sqrt{W}$ to get $g_{m3} = \sqrt{0.8}\,g_{m5} = 0.89g_{m5}$, which gives about $9g_{m1}/g_{m5}$. That rule holds at equal *currents*; here the devices have equal *overdrives*, so $g_m$ scales directly with $W$.
+**Common mistake:** Using $g_m \propto \sqrt{W}$ to get $g_{m3} = \sqrt{0.8}\,g_{m5} = 0.89g_{m5}$, which gives about $9g_{m1}/g_{m5}$. That rule holds at equal *currents*; here the devices have equal *overdrives*, so $g_m$ scales directly with $W$.
 
-**Common mistake.** Adding the conductances, $g_{m1}/(g_{m5} + g_{m3})$, as if $M_3$ were another diode. Its gate is at the opposite output, which moves by $-v_X$.
+**Common mistake:** Adding the conductances, $g_{m1}/(g_{m5} + g_{m3})$, as if $M_3$ were another diode. Its gate is at the opposite output, which moves by $-v_X$.
 
-**Common mistake.** Ignoring the cross-coupled pair ($A_v = -g_{m1}/g_{m5}$), or declaring the circuit a latch. With $W_3 < W_5$ the net conductance $0.2g_{m5}$ is still positive, so the circuit is a stable high-gain amplifier.
+**Common mistake:** Ignoring the cross-coupled pair ($A_v = -g_{m1}/g_{m5}$), or declaring the circuit a latch. At the stated width ratio the differential conductance $0.2g_{m5}$ is still positive, so the circuit is a stable high-gain amplifier.

@@ -1,118 +1,36 @@
 # Detailed solution - R193
 
-**Approach.** This is a folded-cascode differential stage with a **PMOS** input pair whose folding connections **cross over**: $M_1$ feeds the right output and $M_2$ the left. KCL at the two folding nodes gives the cascode currents, Ohm's law on $R_D$ gives the outputs, and the large-signal current steering of the PMOS pair gives the whole curve. The PMOS input and the crossed wiring together fix the sign.
+### Folded-node current balance and sign
 
-### Step 1 — Nodes and the sweep
-
-Call the common source node of $M_1$, $M_2$ (fed by the tail $M_7$) S; the node at the drain of $M_1$, shared with $M_3$ and the source of the **right** cascode $M_6$, F1; and the node at the drain of $M_2$, shared with $M_4$ and the source of the **left** cascode $M_5$, F2. $V_{out} = V_{left} - V_{right}$, the drains of $M_5$ and $M_6$.
-
-Since $V_{in2} = 3\ \mathrm{V} - V_{in1}$, the input common mode stays at 1.5 V and $\Delta V_{in} = V_{in1} - V_{in2} = 2V_{in1} - 3$ V. By symmetry, $V_{out}$ is odd about $V_{in1} = 1.5$ V.
-
-### Step 2 — KCL at the folding nodes
-
-Assume first $I_N \ge I_{SS}$, the normal folded-cascode design, with every transistor saturated. At F1, $M_1$ pushes in $I_{D1}$, $M_3$ pulls out $I_N$, and the cascode $M_6$ supplies the rest ($I_{D1} + I_{M6} = I_N$); F2 is the same:
-
-$$I_{M6} = I_N - I_{D1}, \qquad I_{M5} = I_N - I_{D2}.$$
-
-Since $I_{D1}, I_{D2} \le I_{SS} \le I_N$, both cascode currents stay non-negative, so the cascodes never turn off.
-
-### Step 3 — The outputs and $V_{out}$
-
-Each cascode current flows from $V_{DD}$ through $R_D$:
-
+The shared PMOS source is $S$. Let $F_1$ join $M_1$, sink $M_3$ and the source of the right cascode $M_6$. Let $F_2$ join $M_2$, sink $M_4$ and the source of the left cascode $M_5$. Currents are positive from the supply toward ground. If the sinks are saturated and each draws $I_N$, KCL and Ohm's law give
 $$
-\begin{aligned}
-V_{left} &= V_{DD} - R_DI_{M5} = V_{DD} - R_D(I_N - I_{D2}),\\
-V_{right} &= V_{DD} - R_DI_{M6} = V_{DD} - R_D(I_N - I_{D1}).
-\end{aligned}
+I_{D6}=I_N-I_{D1},\quad I_{D5}=I_N-I_{D2},\qquad
+V_{\mathrm{left}}=V_{DD}-R_DI_{D5},\quad V_{\mathrm{right}}=V_{DD}-R_DI_{D6}.
 $$
+Subtracting gives $V_{out}=R_D(I_{D2}-I_{D1})$. Raising $V_{in1}$ weakens PMOS $M_1$, which increases $I_{D6}$ and lowers the right output. At the same time the left output rises. Thus the differential transfer is non-inverting on this branch.
 
-Subtracting:
+### Current steering
 
+With a saturated tail and both inputs in saturation, define $u_i=V_S-V_{in,i}-|V_{THP}|$ and $\beta_p=\mu_pC_{ox}(W/L)_{1,2}$. Then $I_{Di}=\beta_p u_i^2/2$. Since $u_2-u_1=\Delta V=2V_{in1}-V_{DD}$ and $u_1^2+u_2^2=2I_{SS}/\beta_p$, the sum of the overdrives is $\sqrt{4I_{SS}/\beta_p-\Delta V^2}$. Hence
 $$
-\begin{aligned}
-V_{out} &= V_{left} - V_{right} = -R_D(I_N - I_{D2}) + R_D(I_N - I_{D1})\\
-V_{out} &= R_D\,(I_{D2} - I_{D1}).
-\end{aligned}
+I_{D2}-I_{D1}=\frac{\beta_p}{2}\Delta V\sqrt{4I_{SS}/\beta_p-\Delta V^2}.
 $$
+This applies while both overdrives are nonnegative, up to $|\Delta V|=D=\sqrt{2I_{SS}/\beta_p}$ where the weaker overdrive is zero. Beyond that, if the tail still supplies $I_{SS}$, the stronger input carries it all. Provided $I_N\ge I_{SS}$, no negative cascode current is needed, and the differential end levels are $-R_DI_{SS}$ at low $V_{in1}$ and $+R_DI_{SS}$ at high $V_{in1}$.
 
-$I_N$ cancels: the constant sinks set only the output common-mode level.
+The current-difference derivative at zero is $g_{m1}=\sqrt{\beta_p I_{SS}}$, so the slope is $g_{m1}R_D$ versus $\Delta V$ and $2g_{m1}R_D$ versus $V_{in1}$. In the differential half circuit the saturated sink contributes no incremental current. Each folded signal current flows through its own $R_D$, giving the same gain. The slope goes to zero at $|\Delta V|=D$, so the example joins the plateaus smoothly.
 
-### Step 4 — Current steering in the PMOS pair
+### Example and headroom check
 
-The two PMOS devices share the source node S, so
+Take $\beta_p=2\ \mathrm{mA/V^2}$, $I_{SS}=0.20\ \mathrm{mA}$, $I_N=0.30\ \mathrm{mA}$ and $R_D=5\ \mathrm{k\Omega}$. The curve has plateaus at $\pm R_DI_{SS}=\pm1.00\ \mathrm{V}$, with edges $1.5\ \mathrm{V}\pm D/2$, or $1.27639$ and $1.72361\ \mathrm{V}$. At $V_{in1}=1.60\ \mathrm{V}$, the steering formula gives $I_{D2}-I_{D1}=(1\ \mathrm{mA/V^2})(0.20\ \mathrm{V})(0.60\ \mathrm{V})=0.12\ \mathrm{mA}$, so $V_{out}=0.60\ \mathrm{V}$. The centre slope on the plotted axis is $+6.325\ \mathrm{V/V}$.
 
-$$V_{SG1} - V_{SG2} = (V_S - V_{in1}) - (V_S - V_{in2}) = V_{in2} - V_{in1} = -\Delta V_{in},$$
+For a concrete bias, choose $V_{b2}=1.90\ \mathrm{V}$ and $\mu_pC_{ox}(W/L)_7=(40/9)\ \mathrm{mA/V^2}$ to give $I_{SS}$ at $0.30\ \mathrm{V}$ overdrive. Take $V_{b1}=0.90\ \mathrm{V}$ and $\mu_nC_{ox}(W/L)_{3,4}=15\ \mathrm{mA/V^2}$ to give $I_N$ at $0.20\ \mathrm{V}$ overdrive. Choose $V_{b3}=1.70\ \mathrm{V}$ and $\beta_c=\mu_nC_{ox}(W/L)_{5,6}=4\ \mathrm{mA/V^2}$. The cascode currents range from $0.10$ to $0.30\ \mathrm{mA}$. The folding voltage of a cascode at current $I_c$ is
+$$V_F=V_{b3}-V_{THN}-\sqrt{2I_c/\beta_c},$$
+which gives $0.613$–$0.776\ \mathrm{V}$. It is above the sinks' saturation requirement, $0.20\ \mathrm{V}$, and below every conducting PMOS input's saturation ceiling $V_{in,i}+|V_{THP}|\ge0.80\ \mathrm{V}$. The output range is $1.50$–$2.50\ \mathrm{V}$, above the cascode saturation boundary $V_{b3}-V_{THN}=1.00\ \mathrm{V}$. The input-pair source is highest at balance, where $V_S=1.5\ \mathrm{V}+|V_{THP}|+\sqrt{I_{SS}/\beta_p}=2.616\ \mathrm{V}$, below the tail saturation ceiling $V_{b2}+|V_{THP}|=2.70\ \mathrm{V}$. These checks hold for the illustrated sweep.
 
-and a **lower** gate voltage means **more** current. The standard square-law steering result, with $\beta_p = \mu_pC_{ox}(W/L)_{1,2}$ and $I_{D1} + I_{D2} = I_{SS}$, is then
+![Differential transfer computed from the PMOS steering law](/q/R193/solution-vout.svg)
 
-$$I_{D1} - I_{D2} = -\frac{\beta_p}{2}\,\Delta V_{in}\sqrt{\frac{4I_{SS}}{\beta_p} - \Delta V_{in}^2}, \qquad |\Delta V_{in}| \le \sqrt{\frac{2I_{SS}}{\beta_p}}.$$
+### If the sink current is smaller
 
-Outside this window one device carries all of $I_{SS}$: at low $V_{in1}$, $M_1$ (gate near 0) conducts everything, $I_{D1} = I_{SS}$, $I_{D2} = 0$; at high $V_{in1}$, $I_{D2} = I_{SS}$, $I_{D1} = 0$.
+If $I_{SS}/2<I_N<I_{SS}$ and the central region satisfies the saturation conditions, the first cascode reaches zero current when the stronger input current equals $I_N$. At that point $|V_{out}|=R_D(2I_N-I_{SS})$. The subsequent branch requires a new current balance. If the stronger cascode cuts off, its sink stays at $I_N$ and its input supplies $I_N$. As the weaker input turns off, the tail current has to fall below $I_{SS}$. The end level reaches $\pm R_DI_N$ if one cascode is off and the other carries $I_N$.
 
-### Step 5 — The transfer curve
-
-Substituting Step 4 into Step 3:
-
-$$V_{out} = R_D(I_{D2} - I_{D1}) = R_D\,\frac{\beta_p}{2}\,\Delta V_{in}\sqrt{\frac{4I_{SS}}{\beta_p} - \Delta V_{in}^2}, \qquad \Delta V_{in} = 2V_{in1} - 3\ \mathrm{V}.$$
-
-**End levels:** at low $V_{in1}$, $V_{out} = R_D(0 - I_{SS}) = -R_DI_{SS}$; at high $V_{in1}$, $V_{out} = R_D(I_{SS} - 0) = +R_DI_{SS}$.
-
-**Central slope.** At $\Delta V_{in} = 0$, $\dfrac{d(I_{D2} - I_{D1})}{d\Delta V_{in}} = \dfrac{\beta_p}{2}\sqrt{\dfrac{4I_{SS}}{\beta_p}} = \sqrt{\beta_pI_{SS}} = g_{m1}$, the transconductance of each input device at $I_{SS}/2$, so
-
-$$\frac{dV_{out}}{d(V_{in1} - V_{in2})}\bigg|_0 = +g_{m1}R_D, \qquad \frac{dV_{out}}{dV_{in1}}\bigg|_{1.5\ \mathrm{V}} = +2g_{m1}R_D .$$
-
-**Why it is non-inverting.** Raising $V_{in1}$ *reduces* the current of the PMOS $M_1$, so less current enters F1, the right cascode $M_6$ carries *more* ($I_N - I_{D1}$ grows) and the right output *falls*; meanwhile $I_{D2}$ grows, $M_5$ carries less and the left output *rises*. The PMOS input, the folding and the crossed wiring combine to make $V_{left} - V_{right}$ rise with $V_{in1}$.
-
-**Small-signal check.** For a differential input S is a virtual ground, and $M_1$'s signal current $g_{m1}\Delta v_{in}/2$ enters F1. $M_3$ is an open circuit, so all of it flows into the low-impedance source of $M_6$ ($1/g_{m6}$) and on through $R_D$: each output moves by $g_{m1}R_D\Delta v_{in}/2$, in agreement with the slope above.
-
-### Step 6 — A numerical illustration
-
-With the free choices $\beta_p = 2\ \mathrm{mA/V^2}$, $I_{SS} = 200\ \mu$A, $I_N = 300\ \mu$A and $R_D = 5\ \mathrm{k}\Omega$:
-
-$$
-\begin{aligned}
-R_DI_{SS} &= (5\ \mathrm{k}\Omega)(200\ \mu\mathrm{A}) = 1.0\ \mathrm{V},\\
-g_{m1} &= \sqrt{\beta_pI_{SS}} = \sqrt{(2\ \mathrm{mA/V^2})(200\ \mu\mathrm{A})} = 0.632\ \mathrm{mS},\\
-g_{m1}R_D &= (0.632\ \mathrm{mS})(5\ \mathrm{k}\Omega) = 3.16\quad(6.3\ \text{per volt of } V_{in1}),\\
-\sqrt{2I_{SS}/\beta_p} &= \sqrt{\frac{2(200\ \mu\mathrm{A})}{2\ \mathrm{mA/V^2}}} = 0.447\ \mathrm{V}\ \Rightarrow\ \text{flat outside } 1.276\ \mathrm{V} < V_{in1} < 1.724\ \mathrm{V}.
-\end{aligned}
-$$
-
-At balance, $V_{left} = V_{right} = 3 - (5\ \mathrm{k}\Omega)(300 - 100)\ \mu\mathrm{A} = 2.0$ V. At low $V_{in1}$, $V_{left} = 3 - (5\ \mathrm{k}\Omega)(300\ \mu\mathrm{A}) = 1.5$ V and $V_{right} = 3 - (5\ \mathrm{k}\Omega)(100\ \mu\mathrm{A}) = 2.5$ V, so $V_{out} = -1.0$ V. At $V_{in1} = 1.6$ V ($\Delta V_{in} = 0.2$ V):
-
-$$V_{out} = (5\ \mathrm{k}\Omega)(1\ \mathrm{mA/V^2})(0.2\ \mathrm{V})\sqrt{0.4 - 0.04}\ \mathrm{V} = (5\ \mathrm{k}\Omega)(120\ \mu\mathrm{A}) = +0.6\ \mathrm{V}.$$
-
-| $V_{in1}$ (V) | $I_{D1}$ (µA) | $I_{D2}$ (µA) | $V_{left}$ (V) | $V_{right}$ (V) | $V_{out}$ (V) |
-|---|---|---|---|---|---|
-| 0 to 1.276 | 200 | 0 | 1.5 | 2.5 | −1.0 |
-| 1.4 | 160 | 40 | 1.7 | 2.3 | −0.6 |
-| 1.5 | 100 | 100 | 2.0 | 2.0 | 0 |
-| 1.6 | 40 | 160 | 2.3 | 1.7 | +0.6 |
-| 1.724 to 3 | 0 | 200 | 2.5 | 1.5 | +1.0 |
-
-### Step 7 — Conditions and other cases
-
-**Headroom.** The cascodes must stay saturated even at the lowest output, $V_{DD} - R_DI_N \ge V_{b3} - V_{THN}$, so $R_DI_N$ must be small enough; $M_3$, $M_4$ and the tail $M_7$ must also stay saturated. If the conducting PMOS input device enters triode at the extremes of the sweep, the saturated tail still forces its current to $I_{SS}$, so the end levels do not change.
-
-**If $I_{SS}/2 < I_N < I_{SS}$.** The curve follows the formula until the strong branch reaches $I_N$, at $|V_{out}| = R_D(2I_N - I_{SS})$. Then that cascode cuts off ($I_N - I_{D1} = 0$), the input device and the tail are pushed into triode, the slope changes, and the ends become $\pm R_DI_N$.
-
-**If $I_{SS} > 2I_N$.** Even at balance each branch would need $I_{SS}/2 > I_N$, so the tail cannot carry its nominal current. Both cascodes are off around the centre, giving a dead zone with $V_{out} = 0$, before the curve moves out toward $\pm R_DI_N$.
-
-### Result
-
-$V_{out}$ is a **non-inverting S-curve** centred at $V_{in1} = V_{in2} = 1.5$ V:
-
-$$V_{out} = R_D(I_{D2} - I_{D1}) = R_D\frac{\beta_p}{2}(V_{in1} - V_{in2})\sqrt{\frac{4I_{SS}}{\beta_p} - (V_{in1} - V_{in2})^2}.$$
-
-- It goes from $-R_DI_{SS}$ (low $V_{in1}$) to $+R_DI_{SS}$ (high $V_{in1}$).
-- Its central slope is $+g_{m1}R_D$ per volt of $V_{in1} - V_{in2}$ (i.e. $2g_{m1}R_D$ per volt of $V_{in1}$), with $g_{m1} = \sqrt{\beta_pI_{SS}}$.
-- It is flat for $|V_{in1} - V_{in2}| > \sqrt{2I_{SS}/\beta_p}$.
-
-This assumes $I_N \ge I_{SS}$ and enough headroom for $M_3$–$M_7$. For $I_N < I_{SS}$ the ends shrink to $\pm R_DI_N$ (Step 7).
-
-**Common mistake.** Drawing an inverting curve, by overlooking either the PMOS input (raising $V_{in1}$ *lowers* $I_{D1}$) or the crossed wiring ($M_1$'s current folds into the *right* cascode).
-
-**Common mistake.** Giving the end levels as $\pm R_DI_N$ for the normal case $I_N \ge I_{SS}$. The constant $I_N$ appears in both outputs and cancels; only the steered current $I_{SS}$ appears in $V_{out}$.
-
-**Common mistake.** Quoting a cascode-boosted gain such as $g_{m1}(R_D \parallel g_{m5}r_{O5}r_{O1})$. With $\lambda = 0$ the output resistance is just $R_D$, so the slope is $g_{m1}R_D$, and the end levels follow from the large-signal steering.
+If $I_{SS}>2I_N$, two saturated sinks cannot absorb the nominal tail current at balance with nonnegative cascode currents. With the tail in triode, a region with both cascodes off and both outputs at $V_{DD}$ can occur if both input branches supply $I_N$ with adequate headroom. The extent of that region and the subsequent slope require the actual bias and sizes. If a sink leaves saturation, replace $I_N$ in its node equation by its actual drain current.

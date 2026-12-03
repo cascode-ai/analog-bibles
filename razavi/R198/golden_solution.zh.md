@@ -1,3 +1,17 @@
-$A_v = -g_{m1}\left\{r_{O1}\,\big\|\,\left[R_1 + r_{O3} + (g_{m3} + g_{mb3})r_{O3}R_1\right]\right\} \approx -g_{m1}\{r_{O1}\|[(g_{m3} + g_{mb3})r_{O3}R_1]\}$。
-- $M_3$（栅极接固定电压 $V_{b2}$）是一个由 $R_1$ 构成源极负反馈（source degeneration）的 PMOS 电流源（current source）；其输出电阻（output resistance）为 $R_{out3} = R_1 + r_{O3}[1 + (g_{m3} + g_{mb3})R_1]$。这里存在体效应（body effect），因为其源极电位低于接在 $V_{DD}$ 上的衬底。
-- $P$ 是虚地（virtual ground），因此半边电路（half circuit）增益为 $-g_{m1}(r_{O1}\|R_{out3})$；这就是差模增益。
+# 参考答案 - R198
+
+## 参考答案
+
+$$
+R_{out3}=R_1+r_{O3}\bigl[1+(g_{m3}+g_{mb3})R_1\bigr],
+\qquad A_v=-g_{m1}(r_{O1}\parallel R_{out3}).
+$$
+
+$R_1$ 构成 PMOS 的源极负反馈。栅极和衬底均为交流地，源极扰动同时通过 $g_{m3}$、$g_{mb3}$ 起作用。NMOS 公共源极为虚地，带符号的半电路增益等于差模增益。
+
+## 评分说明
+
+- +2：求得计入 $g_{mb3}$ 的正确负反馈输出电阻，并与 $r_{O1}$ 并联。
+- +1：漏掉 $g_{mb3}$ 或单独相加的 $R_1$ 项。
+- 0：只取 $R_{out3}=r_{O3}$。
+- -2（断言为事实时）：将 $R_1$ 作为输出至电源的负载，将 PMOS 视作二极管连接，或在 $R_{out3}$ 错误的同时漏掉 $r_{O1}$。

@@ -1,17 +1,17 @@
 # Detailed solution - R208
 
-**Approach.** In the differential half circuit the tail node P and the midpoint of $R_1$ are virtual grounds, so X sees $R_1/2$ to ground. The signal current that $M_1$ draws from X splits between $R_1/2$ and the source of the cascode $M_3$, and only the part through $M_3$ reaches the diode load $M_5$. Derive this current division with $\lambda = 0$ (including the cascode's body effect), then give the exact result for $\lambda \ne 0$.
+**Approach:** In the differential half circuit the tail node P and the midpoint of $R_1$ are virtual grounds, so X sees $R_1/2$ to ground. The signal current that $M_1$ draws from X splits between $R_1/2$ and the source of the cascode $M_3$, and only the part through $M_3$ reaches the diode load $M_5$. Derive this current division with $\lambda = 0$ (including the cascode's body effect), then give the exact result for $\lambda \ne 0$.
 
 ### Step 1 — The half circuit
 
-Call the left output (drains of $M_3$, $M_5$) A. Apply $v_{in1} = +v_{in}$, $v_{in2} = -v_{in}$ (so $v_{in1} - v_{in2} = 2v_{in}$); by symmetry X and Y move oppositely, so P and the midpoint of $R_1$ are ac grounds. Body effect: $M_1$'s source is at the virtual ground P and $M_5$'s at its bulk ($V_{DD}$), but $M_3$'s source X moves while its bulk is grounded, so **$M_3$ has a body-effect transconductance $g_{mb3}$**.
+Call the left output (drains of $M_3$, $M_5$) A. Apply $v_{in1} = +v_{in}$, $v_{in2} = -v_{in}$ (so $v_{in1} - v_{in2} = 2v_{in}$); by symmetry X and Y move oppositely, so P and the midpoint of $R_1$ are ac grounds. Body effect: $M_1$'s source is at the virtual ground P and $M_5$'s at its bulk ($V_{DD}$), but $M_3$'s source X moves while its bulk is grounded, so $M_3$ has a body-effect transconductance $g_{mb3}$.
 
 The left half circuit, with $\lambda = 0$:
 
-- **$M_1$:** a current $g_{m1}v_{in}$ drawn from X to ground.
-- **$R_1/2$:** from X to ground.
-- **$M_3$** (gate at ac ground, source at X, drain at A): its current from A down into X is $i_3 = g_{m3}(0 - v_X) + g_{mb3}(0 - v_X) = -(g_{m3} + g_{mb3})v_X$.
-- **$M_5$ (diode):** a conductance $g_{m5}$ from A to ac ground.
+- $M_1$: a current $g_{m1}v_{in}$ drawn from X to ground.
+- $R_1/2$: from X to ground.
+- $M_3$ (gate at ac ground, source at X, drain at A): its current from A down into X is $i_3 = g_{m3}(0 - v_X) + g_{mb3}(0 - v_X) = -(g_{m3} + g_{mb3})v_X$.
+- $M_5$ (diode): a conductance $g_{m5}$ from A to ac ground.
 
 <!-- diagram: diagram-01.cir -->
 
@@ -69,16 +69,8 @@ A_v &= -\frac{0.632}{0.447}\cdot\frac{1.905}{2.905} = -1.414\times0.656 = -0.93 
 \end{aligned}
 $$
 
-### Result
+**Common mistake:** Taking the gain as $g_{m1}/g_{m5}$ independent of $R_1$. $R_1$ gives a second path at X (through its virtual-ground midpoint), and the signal current divides between that path and the cascode.
 
-With $\lambda = 0$:
+**Common mistake:** Treating $R_1$ as source degeneration of the input pair, e.g. $g_{m1}/(1 + g_{m1}R_1/2)$. $R_1$ joins the drains of $M_1$ and $M_2$; with $\lambda = 0$ it does not change $M_1$'s current, only diverts it from the cascode.
 
-$$A_v = \frac{V_{out}}{V_{in1} - V_{in2}} = -\frac{g_{m1}}{g_{m5}}\cdot\frac{(g_{m3} + g_{mb3})R_1/2}{1 + (g_{m3} + g_{mb3})R_1/2}.$$
-
-In the half circuit the midpoint of $R_1$ is a virtual ground, so X sees $R_1/2$. The current $g_{m1}v_{in}$ drawn by $M_1$ divides between $R_1/2$ and the source of the cascode $M_3$, whose input resistance is $1/(g_{m3} + g_{mb3})$; only the part through $M_3$ reaches the diode load $1/g_{m5}$. With $\lambda \ne 0$, approximately replace $R_1/2$ by $R_1/2\parallel r_{O1}$ and $1/g_{m5}$ by $1/g_{m5}\parallel r_{O5}$ (exact form in Step 4). As $R_1 \to \infty$ the gain approaches $g_{m1}/g_{m5}$; as $R_1 \to 0$ it vanishes.
-
-**Common mistake.** Taking the gain as $g_{m1}/g_{m5}$ independent of $R_1$. $R_1$ gives a second path at X (through its virtual-ground midpoint), and the signal current divides between that path and the cascode.
-
-**Common mistake.** Treating $R_1$ as source degeneration of the input pair, e.g. $g_{m1}/(1 + g_{m1}R_1/2)$. $R_1$ joins the **drains** of $M_1$ and $M_2$; with $\lambda = 0$ it does not change $M_1$'s current, only diverts it from the cascode.
-
-**Common mistake.** Using $R_1$ instead of $R_1/2$, or omitting $g_{mb3}$. Each half sees half of the resistor, and the cascode's moving source with grounded bulk raises its source conductance to $g_{m3} + g_{mb3}$.
+**Common mistake:** Using $R_1$ instead of $R_1/2$, or omitting $g_{mb3}$. Each half sees half of the resistor, and the cascode's moving source with grounded bulk raises its source conductance to $g_{m3} + g_{mb3}$.

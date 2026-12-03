@@ -1,10 +1,15 @@
-# Golden Solution - R192
+# Golden solution - R192
 
 ## Reference answer
 
-$V_{out} = 0$ for the whole sweep: equal inputs into a symmetric circuit give identical voltages at the two outputs.
-- (Common output level, for reference: $V_{DD}$ while the pair carries less than $2I_P$ (the PMOS sources then pull the outputs up, diodes off), then dropping to $V_{DD} - |V_{THP}| - \sqrt{2(I_{SS}/2 - I_P)/\beta_p}$ once the tail saturates.)
+$$V_{out}=0\ \mathrm{V}\qquad(0\le V_{in1}=V_{in2}\le 3\ \mathrm{V}).$$
+
+The two branches obey the same current balance. The plotted line is the symmetric response, including at any bias where the ideal model leaves the individual output voltages undetermined.
+
+![Differential output against common input](/q/R192/solution-vout.svg)
 
 ## Grading notes
 
-+2: $V_{out} = 0$ throughout, by symmetry (comments on the common level are a bonus). 0: describes only a single-ended output-node voltage as "$V_{out}$" without stating that the differential output is zero. -2 (asserted as fact): a nonzero differential $V_{out}$ varying with the common input.
+- +2: Gives zero differential output throughout the sweep and justifies it by symmetry. A correct comment about the common output level is optional.
+- 0: Describes only a single-ended output voltage as $V_{out}$ and omits the zero differential response.
+- -2 (asserted as fact): Gives a nonzero differential response that varies with the common input.

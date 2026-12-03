@@ -2,9 +2,13 @@
 
 ## Reference answer
 
-$A_v = -g_{m1}\left(\dfrac{1}{g_{m3}}\Big\|r_{O1}\Big\|r_{O3}\Big\|\dfrac{R_1}{2}\right)$.
-- Half circuit: $P$ is a virtual ground and the midpoint of $R_1$ is a virtual ground for differential signals, so each output sees the diode-connected $M_3$ ($1/g_{m3}\|r_{O3}$), $r_{O1}$ and $R_1/2$.
+$$A_v=-\frac{g_{m1}}{g_{m3}+1/r_{O1}+1/r_{O3}+2/R_1}.$$
+
+In the differential half circuit, $P$ and the midpoint of $R_1$ are at AC ground. Each output sees $1/g_{m3}$, both output resistances and $R_1/2$ in parallel. The sign corresponds to left minus right output.
 
 ## Grading notes
 
-+2: the expression above or an equivalent form (sign consistent with the stated convention; magnitude-only answers accepted); an equal-parameter form given only as a labelled special case of it is fine. +1: one of the $r_O$'s omitted, or a correct half circuit (diode load, both $r_O$'s, $R_1/2$) with all devices given one $g_m$ and $r_O$, e.g. $-g_m/(g_m + 2/r_O + 2/R_1)$: the reference with $g_{m1} = g_{m3}$, $r_{O1} = r_{O3}$, which loses the $g_{m1}/g_{m3}$ ratio (an earlier wording of the question, "($g_m$, $r_O$)", invited this). 0: $R_1$ instead of $R_1/2$ in parallel. -2 (asserted as fact): $M_3$/$M_4$ treated as current sources (gain $g_{m1}(r_{O1}\|r_{O3}\|R_1/2)$), $R_1$ added in series, or $R_1$ ignored.
+- +2: The stated expression or an equivalent form. Accept a magnitude-only answer or a labelled equal-parameter special case accompanying the general result.
+- +1: Omits one $r_O$, or gives the correct half circuit with a single $g_m$ and $r_O$ imposed on all devices, e.g. $-g_m/(g_m+2/r_O+2/R_1)$.
+- 0: Uses $R_1$ in parallel in place of $R_1/2$.
+- -2 (asserted as fact): Treats the diode loads as current sources, puts $R_1$ in series, or ignores $R_1$.

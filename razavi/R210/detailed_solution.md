@@ -1,6 +1,6 @@
 # Detailed solution - R210
 
-**Approach.** The parasitic $R_P$ runs from the drain of $M_1$ (node X) to the common source node P, which breaks the symmetry, so half circuits cannot be used. Write the small-signal equations of the whole circuit (transistor currents, KCL at P, where the ideal tail adds no signal current, and KCL at the two drains), solve once for a general input, and read off the differential and common-mode gains.
+**Approach:** The parasitic $R_P$ runs from the drain of $M_1$ (node X) to the common source node P, which breaks the symmetry, so half circuits cannot be used. Write the small-signal equations of the whole circuit (transistor currents, KCL at P, where the ideal tail adds no signal current, and KCL at the two drains), solve once for a general input, and read off the differential and common-mode gains.
 
 ### Step 1 — The small-signal model
 
@@ -64,21 +64,21 @@ With $v_{in1} = v_{CM} + v_d/2$ and $v_{in2} = v_{CM} - v_d/2$, $v_{in2} - g_mR_
 
 $$v_{out} = \frac{2g_mR_D}{1 + g_mR_D + 2g_mR_P}\,v_{CM} - \frac{g_mR_D(1 + 2g_mR_P)}{1 + g_mR_D + 2g_mR_P}\,v_d .$$
 
-**Differential gain:**
+Differential gain:
 
-$$A_{DM} = \frac{v_{out}}{v_d} = -g_mR_D\,\frac{1 + 2g_mR_P}{1 + g_mR_D + 2g_mR_P} \approx -g_mR_D\quad(\text{for } 2g_mR_P \gg g_mR_D).$$
+$$A_{DM} = \frac{v_{out}}{v_d} = -g_mR_D\,\frac{1 + 2g_mR_P}{1 + g_mR_D + 2g_mR_P} \approx -g_mR_D\quad(2g_mR_P\gg 1+g_mR_D).$$
 
-**Common-mode gain** (common-mode input to differential output):
+Common-mode gain (common-mode input to differential output):
 
-$$A_{CM} = \frac{v_{out}}{v_{CM}} = \frac{2g_mR_D}{1 + g_mR_D + 2g_mR_P} \approx \frac{R_D}{R_P}\quad(\text{large } R_P).$$
+$$A_{CM} = \frac{v_{out}}{v_{CM}} = \frac{2g_mR_D}{1 + g_mR_D + 2g_mR_P} \approx \frac{R_D}{R_P}\quad(2g_mR_P\gg1+g_mR_D).$$
 
-**CMRR:**
+CMRR:
 
 $$\mathrm{CMRR} = \left|\frac{A_{DM}}{A_{CM}}\right| = \frac{g_mR_D(1 + 2g_mR_P)}{2g_mR_D} = \frac{1 + 2g_mR_P}{2} \approx g_mR_P .$$
 
 ### Step 5 — Physical mechanism (common mode)
 
-With a pure common-mode input, $u_1 = u_2 = u$ and $i_1 = i_2 = g_mu$, so KCL at P forces $i_{RP} = -2g_mu$: to keep the total tail current fixed, the extra current must return through $R_P$, which is attached to X only. Then $v_Y = -R_Dg_mu$ and $v_X = -R_D(g_mu - 2g_mu) = +R_Dg_mu$: the outputs move in **opposite** directions, a differential output appears even with an ideal tail, and the output common-mode level does not move. As $R_P \to \infty$, $A_{CM} \to 0$, $\mathrm{CMRR} \to \infty$ and $A_{DM} \to -g_mR_D$, the defect-free values.
+With a pure common-mode input, $u_1 = u_2 = u$ and $i_1 = i_2 = g_mu$, so KCL at P forces $i_{RP} = -2g_mu$: to keep the total tail current fixed, the extra current must return through $R_P$, which is attached to X only. Then $v_Y = -R_Dg_mu$ and $v_X = -R_D(g_mu - 2g_mu) = +R_Dg_mu$: the outputs move in opposite directions, a differential output appears even with an ideal tail, and the output common-mode level does not move. As $R_P \to \infty$, $A_{CM} \to 0$, $\mathrm{CMRR} \to \infty$ and $A_{DM} \to -g_mR_D$, the defect-free values.
 
 *Numerical feel:* with $g_m = 1$ mS, $R_D = 5\ \mathrm{k}\Omega$ and $R_P = 500\ \mathrm{k}\Omega$:
 
@@ -91,18 +91,8 @@ A_{CM} &= \frac{10}{1006} = 0.0099,\\
 \end{aligned}
 $$
 
-### Result
+**Common mistake:** Claiming $A_{CM} = 0$ because the tail source is ideal. An ideal tail fixes only the *sum* of the currents into P; $R_P$ is a third path whose current is taken from X only.
 
-$$A_{DM} = -g_mR_D\,\frac{1 + 2g_mR_P}{1 + g_mR_D + 2g_mR_P} \approx -g_mR_D,$$
+**Common mistake:** Treating $R_P$ as a load in parallel with $R_D$. Its other terminal connects to $P$, which moves with the input. Its current enters the tail-node KCL.
 
-$$A_{CM} = \frac{V_{out}}{V_{in,CM}} = \frac{2g_mR_D}{1 + g_mR_D + 2g_mR_P} \approx \frac{R_D}{R_P},$$
-
-$$\mathrm{CMRR} = \frac{1 + 2g_mR_P}{2} \approx g_mR_P .$$
-
-$R_P$ ties the tail node to one output: a common-mode input that moves $V_P$ drives a current through $R_P$ drawn from one side only, which converts common mode to differential mode even with an ideal tail.
-
-**Common mistake.** Claiming $A_{CM} = 0$ because the tail source is ideal. An ideal tail fixes only the *sum* of the currents into P; $R_P$ is a third path whose current is taken from X only.
-
-**Common mistake.** Treating $R_P$ as a load in parallel with $R_D$. Its lower end is P, which moves with the input: for differential signals P is nearly fixed, so $R_P$ barely changes the gain, but for common-mode signals it causes the conversion.
-
-**Common mistake.** Halving $A_{DM}$ by taking only one drain's swing. Both drains swing, so $A_{DM} \approx -g_mR_D$, not $-g_mR_D/2$.
+**Common mistake:** Halving $A_{DM}$ by taking only one drain's swing. Both drains swing, so $A_{DM} \approx -g_mR_D$, not $-g_mR_D/2$.

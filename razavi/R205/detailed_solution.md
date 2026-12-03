@@ -1,148 +1,85 @@
 # Detailed solution - R205
 
-**Approach.** Each output is loaded by a diode-connected PMOS ($M_5$ or $M_6$), a positive conductance, and by one device of the cross-coupled pair ($M_3$ or $M_4$), which for differential signals is a negative conductance. Write the large-signal KCL at both outputs in terms of the two diode overdrives, solve it exactly in the central region, and follow the circuit out to full current steering. The intended sizing is $W_{3,4} < W_{5,6}$ (equal $L$), i.e. $\beta_3 < \beta_5$; the end notes what changes if $\beta_3 > \beta_5$.
+**Approach:** Use the input pair to find the current demanded at each output. Solve the PMOS load equations in each operating region. Device strengths and tail bias determine the shape and which branches the sweep can reach.
 
-### Step 1 — Large-signal equations in terms of the diode overdrives
+### 1. Input current steering
 
-Call the left output X and the right output Y, so $V_{out} = V_X - V_Y$. Since $V_{in2} = 3\ \mathrm{V} - V_{in1}$, the input common mode is 1.5 V and $\Delta V_{in} = V_{in1} - V_{in2} = 2V_{in1} - 3$ V; by symmetry $V_{out}$ is odd about $V_{in1} = 1.5$ V.
+Let $X$ and $Y$ be the left and right outputs, $P$ the NMOS common source, $\beta_n=\mu_nC_{ox}(W/L)_1=\mu_nC_{ox}(W/L)_2$, and $\Delta I=I_{D1}-I_{D2}$. Treat $I_{SS}$ as fixed while $M_7$ remains saturated. While both inputs are conducting in saturation, write $u_k=V_{ink}-V_P-V_{THN}$ and $I_{Dk}=\beta_nu_k^2/2$. Then $u_1-u_2=d$ and $u_1^2+u_2^2=2I_{SS}/\beta_n$. Hence $u_1+u_2=\sqrt{4I_{SS}/\beta_n-d^2}$, and the current difference follows by factoring $u_1^2-u_2^2$.
 
-Define the overdrives of the two diodes,
+$$
+d=V_{in1}-V_{in2}=2V_{in1}-3\ \mathrm V,\qquad
+I_{D1,2}=\frac{I_{SS}\pm\Delta I}{2}.
+$$
 
-$$a = V_{DD} - V_X - |V_{THP}|\ (\text{for } M_5), \qquad b = V_{DD} - V_Y - |V_{THP}|\ (\text{for } M_6),$$
+$$
+\Delta I=\frac{\beta_n}{2}d\sqrt{\frac{4I_{SS}}{\beta_n}-d^2},
+\qquad
+|d|\le d_{\rm FS}=\sqrt{\frac{2I_{SS}}{\beta_n}} .
+$$
 
-so that $V_{out} = V_X - V_Y = b - a$. $M_3$ (gate at Y) has overdrive $b$ and $M_4$ (gate at X) has overdrive $a$. With all four PMOS saturated, KCL at the outputs gives
+At $|d|=d_{\rm FS}$ the lower-gate device just cuts off. Further drive in the same direction leaves the branch currents at $0$ and $I_{SS}$ as long as the conducting branch can carry the tail current. It may enter triode within this plateau.
+
+### 2. Central branch with all four PMOS devices conducting in saturation
+
+Let $a=V_{DD}-V_X-|V_{THP}|$ and $b=V_{DD}-V_Y-|V_{THP}|$, so $V_{out}=b-a$. $M_5$ and $M_4$ share overdrive $a$, and $M_6$ and $M_3$ share $b$. Applying the saturation square law to the four load currents gives
 
 $$
 \begin{aligned}
-I_{D1} &= I_5 + I_3 = \tfrac12\beta_5a^2 + \tfrac12\beta_3b^2 \quad(\text{KCL at X}),\\
-I_{D2} &= I_6 + I_4 = \tfrac12\beta_5b^2 + \tfrac12\beta_3a^2 \quad(\text{KCL at Y}).
+I_{D1}&=\tfrac12\beta_5 a^2+\tfrac12\beta_3 b^2,\\
+I_{D2}&=\tfrac12\beta_5 b^2+\tfrac12\beta_3 a^2,\\
+I_{SS}&=\tfrac12(\beta_5+\beta_3)(a^2+b^2),\\
+\Delta I&=\tfrac12(\beta_5-\beta_3)(a^2-b^2).
 \end{aligned}
 $$
 
-Adding and subtracting, with $I_{D1} + I_{D2} = I_{SS}$ and $\Delta I = I_{D1} - I_{D2}$:
+$$
+a^2=\frac{I_{SS}}{\beta_5+\beta_3}+\frac{\Delta I}{\beta_5-\beta_3},
+\qquad
+b^2=\frac{I_{SS}}{\beta_5+\beta_3}-\frac{\Delta I}{\beta_5-\beta_3}.
+$$
+
+Use the nonnegative roots for $a$ and $b$. Check $|V_{out}|\le|V_{THP}|$ for the cross-coupled devices to remain saturated. This follows from $V_{SD3}=|V_{THP}|+a\ge b$ and the corresponding condition for $M_4$. The entire central branch satisfies this check when $\sqrt{2I_{SS}/(\beta_5+\beta_3)}\le|V_{THP}|$.
+
+At balance $a=b=a_0=\sqrt{I_{SS}/(\beta_5+\beta_3)}$. The central PMOS equations give $dV_{out}/d\Delta I=-1/[(\beta_5-\beta_3)a_0]$. The steering law gives $d\Delta I/dd=g_{m1}=\sqrt{\beta_nI_{SS}}$ there. Using $g_{m5}=\beta_5a_0$ and $g_{m3}=\beta_3a_0$ yields $dV_{out}/dd=-g_{m1}/(g_{m5}-g_{m3})$. Since $dd/dV_{in1}=2$, the slope on the plotted axis is twice this value. At nonzero $a,b$, the product of the two cross-coupled transconductances divided by the two diode transconductances is $(\beta_3/\beta_5)^2$. For $\beta_3<\beta_5$ the central branch is locally stable in this quasistatic model with saturated inputs.
+
+### 3. Cutoff boundary and outer branch
+
+For the left output high, $a$ reaches zero at $I_{D1}/I_{D2}=\beta_3/\beta_5$. At that current ratio $V_X=V_{DD}-|V_{THP}|$ at the end of the central branch. Once $a=0$, $M_5$ and $M_4$ can be off for any higher $V_X$. While $M_3$ still has $V_{SD3}\ge b$, its current is independent of $V_X$. At this one input the load model therefore permits $V_{out}$ to range from $b=\sqrt{2I_{SS}/(\beta_5+\beta_3)}$ to $|V_{THP}|$. At the latter endpoint $M_3$ is just at the saturation boundary. The span shrinks to zero if these two voltages coincide.
+
+For smaller $I_{D1}/I_{D2}$, $M_6$ alone supplies $I_{D2}$. $M_3$ must operate in triode and supply $I_{D1}$. Use the root with $0\le V_{SD3}\le b$.
 
 $$
 \begin{aligned}
-I_{SS} &= \tfrac12(\beta_5 + \beta_3)(a^2 + b^2),\\
-\Delta I &= \tfrac12(\beta_5 - \beta_3)(a^2 - b^2),
+b&=\sqrt{2I_{D2}/\beta_5},\\
+I_{D1}&=\beta_3(bV_{SD3}-V_{SD3}^2/2),\\
+V_{SD3}&=b-\sqrt{b^2-2I_{D1}/\beta_3}.
 \end{aligned}
 $$
 
-so
-
-$$a^2 = \frac{I_{SS}}{\beta_5 + \beta_3} + \frac{\Delta I}{\beta_5 - \beta_3}, \qquad b^2 = \frac{I_{SS}}{\beta_5 + \beta_3} - \frac{\Delta I}{\beta_5 - \beta_3}.$$
-
-Hence, in the central region,
-
-$$V_{out} = b - a = \sqrt{\frac{I_{SS}}{\beta_5 + \beta_3} - \frac{\Delta I}{\beta_5 - \beta_3}} - \sqrt{\frac{I_{SS}}{\beta_5 + \beta_3} + \frac{\Delta I}{\beta_5 - \beta_3}},$$
-
-with the usual steering law $\Delta I = \tfrac{\beta_n}{2}\Delta V_{in}\sqrt{4I_{SS}/\beta_n - \Delta V_{in}^2}$, $\beta_n = \mu_nC_{ox}(W/L)_{1,2}$. The curve is **inverting**: $\Delta I > 0$ (high $V_{in1}$) makes $a > b$, i.e. $V_{out} < 0$.
-
-**Validity.** $M_3$ is saturated while $V_{DD} - V_X \ge b$, i.e. $V_{out} \le |V_{THP}|$, which holds throughout this region if $\sqrt{2I_{SS}/(\beta_5 + \beta_3)} < |V_{THP}|$ (assumed).
-
-### Step 2 — Central slope (small-signal check)
-
-At balance $a = b = a_0 = \sqrt{I_{SS}/(\beta_5 + \beta_3)}$, and
-
-$$\frac{dV_{out}}{d\Delta I}\bigg|_0 = \frac{db}{d\Delta I} - \frac{da}{d\Delta I} = -\frac{1}{2a_0(\beta_5 - \beta_3)} - \frac{1}{2a_0(\beta_5 - \beta_3)} = -\frac{1}{(\beta_5 - \beta_3)a_0}.$$
-
-With $d\Delta I/d\Delta V_{in} = g_{m1} = \sqrt{\beta_nI_{SS}}$, $g_{m5} = \beta_5a_0$ and $g_{m3} = \beta_3a_0$ (same overdrive at balance):
-
-$$\frac{dV_{out}}{d(V_{in1} - V_{in2})}\bigg|_0 = -\frac{g_{m1}}{g_{m5} - g_{m3}} .$$
-
-Per side, the diode $M_5$ gives $+g_{m5}$, while $M_3$, whose gate sees $v_Y = -v_X$, injects $+g_{m3}v_X$ into X, a conductance $-g_{m3}$. The net $g_{m5} - g_{m3}$ is small but positive for $\beta_3 < \beta_5$, so the gain is high.
-
-### Step 3 — No regeneration, no hysteresis (for $\beta_3 < \beta_5$)
-
-Break the loop $X \to M_4 \to Y \to M_3 \to X$ with the input-pair currents fixed. A change $v_X$ changes $M_4$'s current by $-g_{m4}v_X$, which diode $M_6$ must absorb, so $v_Y = -(g_{m4}/g_{m6})v_X$; likewise $v_X' = -(g_{m3}/g_{m5})v_Y$. The loop gain is
-
-$$LG = \frac{g_{m3}g_{m4}}{g_{m5}g_{m6}} = \frac{\beta_3b\cdot\beta_3a}{\beta_5a\cdot\beta_5b} = \left(\frac{\beta_3}{\beta_5}\right)^2 ,$$
-
-because $M_3$ shares its overdrive $b$ with $M_6$, and $M_4$ shares $a$ with $M_5$. For $\beta_3 < \beta_5$ this is below 1 at **every** bias point with all devices saturated, so there is never regeneration: the curve is single-valued (no hysteresis) and monotonic.
-
-### Step 4 — Edge of the central region: a near-vertical step
-
-As $V_{in1}$ falls below 1.5 V, $\Delta I < 0$ grows and $a$ shrinks. When
-
-$$|\Delta I| = I_{SS}\frac{\beta_5 - \beta_3}{\beta_5 + \beta_3},\qquad\text{i.e.}\quad \frac{I_{D1}}{I_{D2}} = \frac{\beta_3}{\beta_5},$$
-
-$a$ reaches 0: $M_5$ and $M_4$ (both with overdrive $a$) turn off, X is at $V_{DD} - |V_{THP}|$, and $V_{out} = b = \sqrt{2I_{SS}/(\beta_5 + \beta_3)}$.
-
-Just beyond, X is connected only to two saturated devices, $M_3$ (a current source of $\tfrac12\beta_3b^2$) and $M_1$ (sinking $I_{D1}$); $M_5$ is off and $M_4$'s gate draws no current. With $\lambda = 0$ nothing fixes $V_X$ until $M_3$ leaves saturation at $V_X = V_Y + |V_{THP}|$, so $V_X$ jumps from $V_{DD} - |V_{THP}|$ to $V_Y + |V_{THP}|$ and $V_{out}$ steps **vertically** from $\sqrt{2I_{SS}/(\beta_5 + \beta_3)}$ up to $|V_{THP}|$. With $\lambda$ and subthreshold conduction this becomes a very steep but still single-valued segment.
-
-### Step 5 — Outer region and the end levels
-
-Beyond the step, $M_5$ and $M_4$ are off, $M_6$ alone carries $I_{D2}$, and $M_3$ is in triode carrying $I_{D1}$:
-
 $$
-\begin{aligned}
-b &= \sqrt{\frac{2I_{D2}}{\beta_5}}, \qquad V_Y = V_{DD} - |V_{THP}| - b,\\
-I_{D1} &= \beta_3\left(bV_{SD3} - \tfrac12V_{SD3}^2\right)\ \Rightarrow\ V_{SD3} = b - \sqrt{b^2 - \frac{2I_{D1}}{\beta_3}},\\
-V_X &= V_{DD} - V_{SD3}.
-\end{aligned}
+V_{out}=V_X-V_Y
+=|V_{THP}|+\sqrt{\frac{2I_{D2}}{\beta_5}-\frac{2I_{D1}}{\beta_3}} .
 $$
 
-Subtracting:
+This outer branch has positive restoring conductance at the two outputs: the diode sets $Y$, and the triode output conductance of $M_3$ restores $X$. At full steering $I_{D1}=0$ and $I_{D2}=I_{SS}$. Then $V_{SD3}=0$, so $X$ reaches $V_{DD}$ and $V_{out}=|V_{THP}|+\sqrt{2I_{SS}/\beta_5}$. Exchanging sides gives the other outer branch and the negative plateau.
 
-$$V_{out} = V_X - V_Y = |V_{THP}| + \sqrt{\frac{2I_{D2}}{\beta_5} - \frac{2I_{D1}}{\beta_3}} .$$
+### 4. Stronger or critical cross-coupling
 
-At the start of this region $I_{D1}/I_{D2} = \beta_3/\beta_5$ and $V_{out} = |V_{THP}|$, matching the top of the step. At **full steering** (low $V_{in1}$: $I_{D1} = 0$, $I_{D2} = I_{SS}$, for $|\Delta V_{in}| \ge \sqrt{2I_{SS}/\beta_n}$) the left node goes to $V_{DD}$ ($M_3$ is on, gate at the low right node, but carries no current, so $V_{SD3} = 0$; $M_5$ is off), and $M_4$ (gate at $V_{DD}$) is off, so the diode $M_6$ alone carries $I_{SS}$:
+For $\beta_3>\beta_5$, the central branch has regenerative positive feedback. With the voltage headroom checks above, two outer equilibria coexist around balance. Define $\Delta I_c=I_{SS}(\beta_3-\beta_5)/(\beta_5+\beta_3)>0$. On the increasing sweep the positive-output branch ends at $\Delta I=+\Delta I_c$, where $I_{D1}/I_{D2}=\beta_3/\beta_5$. The output then switches to the negative branch. The decreasing sweep exchanges the sides and switches at $\Delta I=-\Delta I_c$. At $\beta_3=\beta_5$, the all-saturated load equations require $\Delta I=0$ and fix $a^2+b^2$, leaving the ideal central gain singular.
 
-$$V_{out} = |V_{THP}| + \sqrt{\frac{2I_{SS}}{\beta_5}}\quad(\text{low } V_{in1}),$$
+If a cross-coupled PMOS enters triode before a diode reaches cutoff, use its triode current in KCL at that earlier boundary. A different tail bias can also invalidate the constant-current assumption. The example plot uses the conditions in Steps 1–3.
 
-and the negative of this at high $V_{in1}$.
+### 5. Numerical check and sketch
 
-### Step 6 — Numerical example
+Use illustrative values $\beta_n=2$, $\beta_5=1$ and $\beta_3=0.8$ or $1.2$, all in $\mathrm{mA/V^2}$, with $I_{SS}=0.200\ \mathrm{mA}$. Take an illustrative tail overdrive of $0.25\ \mathrm V$ so that its saturation can be checked.
 
-Take $\beta_n = 2\ \mathrm{mA/V^2}$, $\beta_5 = 1\ \mathrm{mA/V^2}$, $\beta_3 = 0.8\ \mathrm{mA/V^2}$ and $I_{SS} = 200\ \mu$A (example values):
+- The steering law gives $d_{\rm FS}=0.44721\ \mathrm V$. The plateaus begin at $V_{in1}=1.27639$ and $1.72361\ \mathrm V$, with $V_{out}=\pm1.43246\ \mathrm V$.
+- For $\beta_3=0.8\ \mathrm{mA/V^2}$, $a_0=0.33333\ \mathrm V$ and the central slope versus $V_{in1}$ is $-18.97\ \mathrm{V/V}$. The cutoff boundary occurs at $|\Delta I|=22.22\ \mu\mathrm A$, or $V_{in1}\approx1.48240$ and $1.51760\ \mathrm V$. Its neutral interval spans $|V_{out}|=0.47140$ to $0.80000\ \mathrm V$. At $V_{in1}=1.490\ \mathrm V$, the steering law gives $\Delta I\approx-12.64\ \mu\mathrm A$, and Step 2 gives $V_{out}\approx+0.199\ \mathrm V$. At $1.400\ \mathrm V$, $I_{D1}=0.040\ \mathrm{mA}$ and $I_{D2}=0.160\ \mathrm{mA}$, so Step 3 gives $V_{out}=0.8\ \mathrm V+\sqrt{0.22\ \mathrm{V^2}}\approx1.269\ \mathrm V$.
+- For $\beta_3=1.2\ \mathrm{mA/V^2}$, $|\Delta I_c|\approx18.18\ \mu\mathrm A$. This gives $V_{in1}\approx1.51439\ \mathrm V$ on the increasing sweep and $1.48561\ \mathrm V$ on the decreasing sweep. The center zoom shows the two outer branches and the unstable central equilibrium.
+- At balance $V_P=1.5-0.7-\sqrt{I_{SS}/\beta_n}=0.484\ \mathrm V$ and it rises as current steers. Before full steering, the NMOS saturation requirement is $V_D\ge V_{in,k}-V_{THN}\le1.024\ \mathrm V$, while the loads keep both drains at or above $1.568\ \mathrm V$. On a plateau the conducting drain is $V_D=1.568\ \mathrm V$. When the higher gate exceeds $V_D+V_{THN}$, use $I_{SS}=\tfrac12\beta_n[(V_{in,k}-V_{THN}-V_P)^2-(V_{in,k}-V_{THN}-V_D)^2]$ for that NMOS in triode. The resulting $V_P$ keeps rising with the higher gate and stays above the assumed tail overdrive.
 
-$$
-\begin{aligned}
-a_0 &= \sqrt{\frac{200\ \mu\mathrm{A}}{1.8\ \mathrm{mA/V^2}}} = 0.333\ \mathrm{V}\ \Rightarrow\ V_X = V_Y = 2.2 - 0.333 = 1.867\ \mathrm{V}\ \text{at balance},\\
-g_{m1} &= \sqrt{(2\ \mathrm{mA/V^2})(200\ \mu\mathrm{A})} = 0.632\ \mathrm{mS}, \quad g_{m5} - g_{m3} = (0.2\ \mathrm{mA/V^2})(0.333\ \mathrm{V}) = 0.0667\ \mathrm{mS},\\
-\text{central slope} &= -\frac{0.632}{0.0667} = -9.5\ \text{per volt of } \Delta V_{in}\ (-19\ \text{per volt of } V_{in1}),\\
-\text{step} &: |\Delta I| = 200\ \mu\mathrm{A}\times\frac{0.2}{1.8} = 22.2\ \mu\mathrm{A}\ \Rightarrow\ \Delta V_{in} = \mp0.035\ \mathrm{V},\ V_{in1} = 1.5 \mp 0.018\ \mathrm{V},\\
-&\phantom{:}\ |V_{out}|\ \text{jumps from}\ \sqrt{0.222}\ \mathrm{V} = 0.47\ \mathrm{V}\ \text{to}\ 0.8\ \mathrm{V},\\
-\text{end levels} &= \pm\left(0.8 + \sqrt{\frac{2(200\ \mu\mathrm{A})}{1\ \mathrm{mA/V^2}}}\right) = \pm(0.8 + 0.632) = \pm1.43\ \mathrm{V},\ \text{for } |V_{in1} - 1.5\ \mathrm{V}| \ge 0.224\ \mathrm{V}.
-\end{aligned}
-$$
+![Example differential output versus input 1, showing the ideal transitions and hysteresis branches](/q/R205/solution-transfer.svg)
 
-*Two points worked out:*
+**Common mistake:** Adding $g_{m3}$ to $g_{m5}$ in the differential gain. The gate of $M_3$ sees the opposite output, which gives a negative differential conductance.
 
-- **$V_{in1} = 1.49$ V** ($\Delta V_{in} = -0.02$ V): $\Delta I = (1\ \mathrm{mA/V^2})(-0.02)\sqrt{0.4 - 0.0004} = -12.6\ \mu$A, so $a^2 = 0.1111 - 0.0632 = 0.0479$ and $b^2 = 0.1743$, giving $V_{out} = 0.4175 - 0.2189 = 0.199$ V.
-- **$V_{in1} = 1.40$ V** ($\Delta V_{in} = -0.2$ V): $\Delta I = (1\ \mathrm{mA/V^2})(-0.2)(0.6) = -120\ \mu$A, so $I_{D1} = 40\ \mu$A and $I_{D2} = 160\ \mu$A, giving $V_{out} = 0.8 + \sqrt{0.32 - 0.10} = 1.27$ V.
-
-| $V_{in1}$ (V) | Region | $V_{out}$ (V) |
-|---|---|---|
-| 0 to 1.276 | full steering | +1.43 |
-| 1.40 | outer ($M_5$, $M_4$ off) | +1.27 |
-| 1.45 | outer | +1.10 |
-| 1.482 | step | 0.47 → 0.80 |
-| 1.485 | central | +0.33 |
-| 1.49 | central | +0.20 |
-| 1.495 | central | +0.10 |
-| 1.50 | balance | 0 |
-| > 1.5 | mirror image | down to −1.43 |
-
-A numerical DC sweep of this example in both directions gives the same curve with no hysteresis.
-
-### Step 7 — If instead $W_{3,4} > W_{5,6}$
-
-Then $\beta_3 > \beta_5$, so $g_{m3} > g_{m5}$ and $(\beta_3/\beta_5)^2 > 1$: the net load conductance $g_{m5} - g_{m3}$ is negative, the balanced point is unstable, and the circuit **latches with hysteresis**, like a plain cross-coupled load.
-
-### Result
-
-For the intended sizing $W_{3,4} < W_{5,6}$, $V_{out}$ is an **inverting, high-gain S-curve** centred at $V_{in1} = V_{in2}$, with **no hysteresis**:
-
-- **Central slope:** $dV_{out}/d(V_{in1} - V_{in2}) = -g_{m1}/(g_{m5} - g_{m3})$. Per side the load is the diode $M_5$ ($+g_{m5}$) in parallel with the negative conductance $-g_{m3}$ of the cross-coupled device; the net load conductance $g_{m5} - g_{m3}$ is small but positive, which gives high gain without regeneration (loop gain $(\beta_3/\beta_5)^2 < 1$ at every bias point with all devices saturated).
-- **Edge of the central region:** at $|V_{out}| = \sqrt{2I_{SS}/(\beta_5 + \beta_3)}$ the curve becomes very steep (vertical in the ideal model) up to $|V_{out}| = |V_{THP}|$.
-- **Outer region and ends:** $V_{out} = |V_{THP}| + \sqrt{2I_{D2}/\beta_5 - 2I_{D1}/\beta_3}$, saturating at
-$$V_{out} = \pm\left(|V_{THP}| + \sqrt{\frac{2I_{SS}}{\beta_5}}\right)$$
-(positive for low $V_{in1}$). At full steering one output is at $V_{DD}$, and the other is set by the diode carrying all of $I_{SS}$.
-- If $W_{3,4} > W_{5,6}$, the circuit latches with hysteresis.
-
-**Common mistake.** Treating the cross-coupled pair as extra diodes, which gives gain $g_{m1}/(g_{m5} + g_{m3})$. The gates of $M_3$/$M_4$ are driven by the **opposite** outputs, so for differential signals they subtract conductance: $g_{m5} - g_{m3}$.
-
-**Common mistake.** Claiming hysteresis or latching for $W_3 < W_5$. The positive feedback's loop gain $(\beta_3/\beta_5)^2$ stays below one, so it only boosts the gain.
-
-**Common mistake.** Giving the end levels of a plain diode-loaded pair, $\pm\sqrt{2I_{SS}/\beta_5}$. At full steering the off-side node is pulled all the way to $V_{DD}$ by $M_3$ (carrying no current), which adds $|V_{THP}|$.
+**Common mistake:** Treating the vertical interval for weaker cross-coupling as hysteresis. Both sweeps reach it at the same input in the ideal model.

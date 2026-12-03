@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 730 446" role="img" aria-labelledby="plot-title plot-desc">
+ <title id="plot-title">Zero differential response to common input</title>
+ <desc id="plot-desc">The symmetry response is zero differential output throughout the 0 to 3 V sweep.</desc>
+ <rect width="730" height="446" fill="#fff"/>
+ <g fill="#193849" font-family="Segoe UI, Microsoft YaHei, sans-serif">
+ 
+ 
+ 
+ 
+ 
+ <line x1="103" y1="345" x2="682" y2="345" stroke="#dce7ee"/>
+<line x1="103" y1="280" x2="682" y2="280" stroke="#dce7ee"/>
+<line x1="103" y1="215" x2="682" y2="215" stroke="#8ea6b6" stroke-dasharray="5 5"/>
+<line x1="103" y1="150" x2="682" y2="150" stroke="#dce7ee"/>
+<line x1="103" y1="85" x2="682" y2="85" stroke="#dce7ee"/>
+ <path d="M 103 72 V 358 H 682" fill="none" stroke="#425b6a" stroke-width="1.5"/>
+ <g font-size="14">
+ <line x1="97" y1="345" x2="103" y2="345" stroke="#425b6a"/><text x="88" y="350" text-anchor="end">−0.2</text>
+<line x1="97" y1="280" x2="103" y2="280" stroke="#425b6a"/><text x="88" y="285" text-anchor="end">−0.1</text>
+<line x1="97" y1="215" x2="103" y2="215" stroke="#425b6a"/><text x="88" y="220" text-anchor="end">0</text>
+<line x1="97" y1="150" x2="103" y2="150" stroke="#425b6a"/><text x="88" y="155" text-anchor="end">0.1</text>
+<line x1="97" y1="85" x2="103" y2="85" stroke="#425b6a"/><text x="88" y="90" text-anchor="end">0.2</text>
+ <line x1="103" y1="358" x2="103" y2="364" stroke="#425b6a"/><text x="103" y="382" text-anchor="middle">0</text>
+<line x1="199.5" y1="358" x2="199.5" y2="364" stroke="#425b6a"/><text x="199.5" y="382" text-anchor="middle">0.5</text>
+<line x1="296" y1="358" x2="296" y2="364" stroke="#425b6a"/><text x="296" y="382" text-anchor="middle">1</text>
+<line x1="392.5" y1="358" x2="392.5" y2="364" stroke="#425b6a"/><text x="392.5" y="382" text-anchor="middle">1.5</text>
+<line x1="489" y1="358" x2="489" y2="364" stroke="#425b6a"/><text x="489" y="382" text-anchor="middle">2</text>
+<line x1="585.5" y1="358" x2="585.5" y2="364" stroke="#425b6a"/><text x="585.5" y="382" text-anchor="middle">2.5</text>
+<line x1="682" y1="358" x2="682" y2="364" stroke="#425b6a"/><text x="682" y="382" text-anchor="middle">3</text>
+ </g>
+ <text x="392" y="408" font-size="16" text-anchor="middle">Common input Vᵢₙ (V)</text>
+ <text x="34" y="215" font-size="16" text-anchor="middle" transform="rotate(-90 34 215)">Differential output Vₒᵤₜ (V)</text>
+ <path d="M 103 215 L 682 215" fill="none" stroke="#096b9a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="392" y="194" font-size="16" text-anchor="middle" fill="#096b9a">Vₒᵤₜ = 0 V</text>
+ </g>
+</svg>

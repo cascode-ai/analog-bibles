@@ -2,11 +2,17 @@
 
 ## Reference answer
 
-$A_v = -\dfrac{g_{m1}}{g_{m5} - g_{m3}}$; with $W_{3,4} = 0.8W_{5,6}$, $A_v = -5\,g_{m1}/g_{m5}$.
-- Half circuit: the left output sees the diode $M_5$ (conductance $g_{m5}$) and $M_3$, whose gate is driven by the right output ($-v_X$), injecting $g_{m3}v_X$: net conductance $g_{m5} - g_{m3}$. $P$ is a virtual ground, so $v_X = -g_{m1}v_{in}/(g_{m5} - g_{m3})$.
-- At balance $M_3$ and $M_5$ have the same $V_{SG}$ (both outputs equal), so $I_3/I_5 = W_3/W_5 = 0.8$ and $g_{m3} = 0.8g_{m5}$: $A_v = -g_{m1}/(0.2g_{m5}) = -5g_{m1}/g_{m5}$.
-- In device terms: $I_5 = I_{D1}/1.8$, so $|A_v| = 5\sqrt{1.8\,\mu_n(W/L)_1/[\mu_p(W/L)_5]} \approx 6.7\sqrt{\mu_n(W/L)_1/[\mu_p(W/L)_5]}$.
+$$
+A_v=-\frac{g_{m1}}{g_{m5}-g_{m3}},\qquad
+A_v\big|_{W_3/W_5=0.8}=-5\frac{g_{m1}}{g_{m5}}.
+$$
+
+- In the differential half circuit, the diode contributes $+g_{m5}$ and the cross-coupled gate contributes $-g_{m3}$.
+- At the symmetric bias, $M_3$ and $M_5$ have the same overdrive. With equal lengths, $g_m=\mu_p C_{ox}(W/L)V_{ov}$ gives $g_{m3}/g_{m5}=0.8$.
 
 ## Grading notes
 
-+2: $-g_{m1}/(g_{m5} - g_{m3})$ and $-5g_{m1}/g_{m5}$ (or the equivalent device expression); magnitude accepted. +1: correct general expression with the 0.8 ratio applied as a current ratio but a slip in the final factor (e.g., using $g_m \propto \sqrt{W}$ to get $g_{m3} = 0.89g_{m5}$, gain ≈ 9). 0: correct general expression only. -2 (asserted as fact): $g_{m1}/(g_{m5} + g_{m3})$, $g_{m1}/g_{m5}$ (cross-coupled pair ignored), or a negative-resistance latch claimed for this ratio.
+- +2: Correct general gain and $-5g_{m1}/g_{m5}$ for the width ratio, or the equivalent device-parameter result. Magnitude accepted.
+- +1: Correct general gain and current ratio of 0.8, with a slip in the final factor, for example using $g_m\propto\sqrt W$ to obtain $g_{m3}\approx0.89g_{m5}$ and a factor near 9.
+- 0: Correct general expression only.
+- -2 if asserted as fact: Uses $g_{m1}/(g_{m5}+g_{m3})$, uses $g_{m1}/g_{m5}$ by ignoring the cross-coupled pair, or claims latching at this width ratio.
