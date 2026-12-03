@@ -1,101 +1,84 @@
-# 详细步骤 - R170
+# 详细解答 - R170
 
-**思路。** 阈值失配使两个输入器件的过驱动电压略有不同，因而 $g_{m1} \neq g_{m2}$。于是共模输入在两半电路中产生不相等的电流，部分共模噪声以增益 $\Delta g_mR_D/(1 + 2g_mR_{SS})$ 到达差分输出，而信号被放大 $g_mR_D$ 倍。信噪比就是两个输出幅度之比。
+### 1. 求偏置点参数和跨导失配
 
-### 第 1 步 — 偏置量
+令 $X$、$Y$ 分别为左右漏极，$P$ 为公共源极，$v_o=v_X-v_Y$。本题两个负载均为 $R_D$。在 1.5 V 输入共模偏置点附近采用小信号模型，假设各 NMOS 保持饱和。可用的电压余量取决于电源及偏置电压。
 
-**尾阻抗。** NMOS 尾电流源流过 $I_{SS} = 1$ mA：
-
-$$R_{SS} = r_O = \frac{1}{\lambda I_{SS}} = \frac{1}{(0.1\ \mathrm{V^{-1}})(1\ \mathrm{mA})} = 10\ \mathrm{k}\Omega .$$
-
-**输入器件。** 每个器件约流过 $I_{SS}/2 = 0.5$ mA，且 $\beta = \mu_nC_{ox}(W/L) = (134\ \mu\mathrm{A/V^2})(100) = 13.4\ \mathrm{mA/V^2}$：
+尾管承载 $I_{SS}=1\ \mathrm{mA}$，其小信号输出电导约为 $\lambda I_{SS}$。输入管的饱和区平方律 $I_D=\beta(V_{GS}-V_{TH})^2/2$ 给出 $g_m=\beta(V_{GS}-V_{TH})$。按标称支路电流 $I_D=I_{SS}/2$ 计算 $V_{ov}$ 和 $g_m$：
 
 $$
 \begin{aligned}
-V_{ov} &= \sqrt{\frac{2I_D}{\beta}} = \sqrt{\frac{2(0.5\ \mathrm{mA})}{13.4\ \mathrm{mA/V^2}}} = 0.273\ \mathrm{V},\\
-g_m &= \beta V_{ov} = (13.4\ \mathrm{mA/V^2})(0.273\ \mathrm{V}) = 3.66\ \mathrm{mS}.
+R_{SS}&\approx\frac{1}{\lambda I_{SS}}
+       =\frac{1}{(0.1\ \mathrm{V^{-1}})(1\ \mathrm{mA})}
+       =10\ \mathrm{k}\Omega,\\
+\beta&=\mu_nC_{ox}(W/L)=(134\ \mu\mathrm{A/V^2})(50/0.5)
+       =13.4\ \mathrm{mA/V^2},\\
+V_{ov}&=\sqrt{I_{SS}/\beta}\approx0.2732\ \mathrm V,\qquad
+g_m=\beta V_{ov}\approx3.6606\ \mathrm{mS}.
 \end{aligned}
 $$
 
-### 第 2 步 — 阈值失配引起的跨导（transconductance）失配
+差模输入为零时，两栅极的直流电压相同，两源极都接 $P$。取 $V_{TH2}-V_{TH1}=\Delta V_{TH}=1\ \mathrm{mV}$ 以确定输出极性。于是 $V_{ov1}-V_{ov2}=\Delta V_{TH}$，得到
 
-两个栅极处于相同的共模电压，两个源极都接在 $P$，因此 $V_{GS1} = V_{GS2}$。设 $V_{TH2} = V_{TH1} + \Delta V_{TH}$：
+$$
+\Delta g_m=g_{m1}-g_{m2}=\beta\Delta V_{TH}
+=(13.4\ \mathrm{mA/V^2})(1\ \mathrm{mV})=13.4\ \mu\mathrm S.
+$$
 
-$$V_{ov1} - V_{ov2} = (V_{GS} - V_{TH1}) - (V_{GS} - V_{TH2}) = \Delta V_{TH} = 1\ \mathrm{mV}.$$
+相对失配 $\Delta g_m/g_m=\Delta V_{TH}/V_{ov}$ 约为 0.37%。用标称 $g_m$ 近似平均跨导时，误差更小。由电流之和 $I_{SS}=(g_{m1}^2+g_{m2}^2)/(2\beta)$ 得到 $(g_{m1}+g_{m2})/2=\sqrt{\beta I_{SS}-(\Delta g_m/2)^2}$，其与 $g_m$ 的差只在 $\Delta g_m$ 的二阶项出现。
 
-由 $g_m = \beta V_{ov}$：
+### 2. 求公共源极电压和两种小信号增益
+
+对小信号栅压，令 $v_{dm}=v_{in1}-v_{in2}$，$v_{cm}=(v_{in1}+v_{in2})/2$。忽略输入管的沟道长度调制和体效应，两支路电流为
+
+$$
+i_1=g_{m1}(v_{cm}+v_{dm}/2-v_P),\qquad
+i_2=g_{m2}(v_{cm}-v_{dm}/2-v_P).
+$$
 
 $$
 \begin{aligned}
-\Delta g_m = g_{m1} - g_{m2} &= \beta\,\Delta V_{TH} = (13.4\ \mathrm{mA/V^2})(1\ \mathrm{mV}) = 13.4\ \mu\mathrm{S},\\
-\frac{\Delta g_m}{g_m} &= \frac{\Delta V_{TH}}{V_{ov}} = \frac{1\ \mathrm{mV}}{273\ \mathrm{mV}} = 0.37\ \%.
+v_P &= R_{SS}(i_1+i_2),\\
+v_P &= \frac{R_{SS}\bigl[(g_{m1}+g_{m2})v_{cm}+\Delta g_m v_{dm}/2\bigr]}{D},
+\qquad D=1+(g_{m1}+g_{m2})R_{SS}.
 \end{aligned}
 $$
 
-### 第 3 步 — 差模增益（信号通路）
-
-$P$（在一阶近似下）处于交流地，且负载相等，
-
-$$|A_{DM}| \approx g_mR_D = (3.66\ \mathrm{mS})(2\ \mathrm{k}\Omega) = 7.32 ,$$
-
-由于差模增益取决于**平均**跨导 $(g_{m1} + g_{m2})/2$，这里 0.37 % 的差别可以忽略。10 mV 峰峰值的输入产生
-
-$$v_{out,signal} = 7.32\times 10\ \mathrm{mV} = 73.2\ \mathrm{mV}\ \text{peak-to-peak}.$$
-
-### 第 4 步 — 共模到差模的转换（噪声通路）
-
-对于两个栅极上的共模变化 $v_{cm}$，晶体管 $k$ 是从其漏极到 $P$ 的电流源 $g_{mk}v_{gs}$，两者的 $v_{gs} = v_{cm} - v_P$ 相同；$R_{SS}$ 把 $P$ 接地，相等的负载 $R_D$ 把两个漏极接到交流地。
+施加共模激励时，两管的栅源电压变化均为 $v_{cm}-v_P=v_{cm}/D$。
 
 <!-- diagram: diagram-01.cir -->
 
-在 $P$ 点列 KCL，两个电流都流入 $R_{SS}$：
+两负载相等，故 $v_o=-R_D(i_1-i_2)$。当 $v_{dm}=0$ 时，两管电流之差为 $\Delta g_m v_{cm}/D$，得到
+
+$$
+A_{CM-DM}=-\frac{R_D\Delta g_m}{D}
+\approx-\frac{(2\ \mathrm{k}\Omega)(13.4\ \mu\mathrm S)}{74.21}
+\approx-3.61\times10^{-4}.
+$$
+
+当 $v_{cm}=0$ 时，$i_1-i_2=(g_{m1}+g_{m2})v_{dm}/2-\Delta g_m v_P$。代入公共源极电压，得到
+
+$$
+A_{DM}=-R_D\left(\frac{g_{m1}+g_{m2}}{2}
+          -\frac{R_{SS}(\Delta g_m)^2}{2D}\right)
+\approx -g_mR_D\approx -7.32.
+$$
+
+公共源极变化对差模增益的修正与跨导失配的平方成正比，共模转换增益与跨导失配成正比。
+
+### 3. 求输出信噪比
+
+图 1 中的信号源使左栅极相对右栅极变化，因此除差模输入 $v_{dm}$ 外，还产生共模输入 $v_{cm}=v_{dm}/2$。这部分共模信号在输出中的峰峰值约为 $1.81\ \mu\mathrm V$。噪声等量加在两栅极，由 $A_{CM-DM}$ 转换到差分输出。
 
 $$
 \begin{aligned}
-v_P &= (g_{m1} + g_{m2})(v_{cm} - v_P)R_{SS}\\
-v_{cm} - v_P &= \frac{v_{cm}}{1 + (g_{m1} + g_{m2})R_{SS}} .
+V_{o,\mathrm{signal,pp}}&=|A_{DM}+A_{CM-DM}/2|(10\ \mathrm{mV})\approx73.2\ \mathrm{mV},\\
+V_{o,\mathrm{noise,pp}}&=|A_{CM-DM}|(100\ \mathrm{mV})\approx36.1\ \mu\mathrm V,\\
+\mathrm{SNR}&=\frac{V_{o,\mathrm{signal,pp}}}{V_{o,\mathrm{noise,pp}}}
+              \approx2.03\times10^3.
 \end{aligned}
 $$
 
-不相等的电流 $i_1 = g_{m1}(v_{cm} - v_P)$ 和 $i_2 = g_{m2}(v_{cm} - v_P)$ 流过相等的负载：
+幅度比换算为分贝得 $20\log_{10}(\mathrm{SNR})\approx66.1\ \mathrm{dB}$。阈值失配反向时，噪声增益变号。单侧接法的信号在输出端只变化几微伏，所以信噪比在所示精度下相同。
 
-$$
-\begin{aligned}
-v_X - v_Y &= -R_D(i_1 - i_2) = -R_D\,\Delta g_m\,(v_{cm} - v_P)\\
-|A_{CM-DM}| &= \frac{\Delta g_m R_D}{1 + (g_{m1} + g_{m2})R_{SS}} \approx \frac{\Delta g_m R_D}{1 + 2g_mR_{SS}} .
-\end{aligned}
-$$
-
-数值计算：
-
-$$
-\begin{aligned}
-1 + 2g_mR_{SS} &= 1 + 2(3.66\ \mathrm{mS})(10\ \mathrm{k}\Omega) = 74.2,\\
-\Delta g_mR_D &= (13.4\ \mu\mathrm{S})(2\ \mathrm{k}\Omega) = 0.0268,\\
-|A_{CM-DM}| &= \frac{0.0268}{74.2} = 3.61\times10^{-4}.
-\end{aligned}
-$$
-
-因此峰峰值 100 mV 的共模噪声在差分输出端表现为
-
-$$v_{out,noise} = (3.61\times10^{-4})(100\ \mathrm{mV}) = 36.1\ \mu\mathrm{V}\ \text{peak-to-peak}.$$
-
-### 第 5 步 — 信噪比
-
-$$\mathrm{SNR} = \frac{73.2\ \mathrm{mV}}{36.1\ \mu\mathrm{V}} \approx 2.03\times10^3, \qquad 20\log_{10}(2030) \approx 66.1\ \mathrm{dB}.$$
-
-**交叉验证。** $\mathrm{CMRR} = A_{DM}/A_{CM-DM} = (g_m/\Delta g_m)(1 + 2g_mR_{SS}) = 273\times 74.2 = 2.03\times10^4$；输入信噪比为 0.1，因此输出信噪比为 $2.03\times10^4\times 0.1 = 2.03\times10^3$。✓
-
-此外，失配还会产生约 $g_mR_D\times 1\ \mathrm{mV} = 7.3$ mV 的恒定差分输出失调（offset），这是一个固定的直流误差，不计入信噪比。
-
-### 结果
-
-$$\mathrm{SNR} = \frac{g_mR_D\times 10\ \mathrm{mV}}{\dfrac{\Delta g_mR_D}{1 + 2g_mR_{SS}}\times 100\ \mathrm{mV}} = \frac{73.2\ \mathrm{mV}}{36.1\ \mu\mathrm{V}} \approx 2{,}030\quad(\approx 66.1\ \mathrm{dB}),$$
-
-其中 $g_m = 3.66$ mS，$\Delta g_m = \beta\Delta V_{TH} = 13.4\ \mu$S，$R_{SS} = 10$ kΩ。
-
-**常见错误。** 只把 1 mV 的失配当作额外的输入信号（直流失调），认为它不影响噪声。它还使 $g_{m1} \neq g_{m2}$，而正是这一点把共模噪声转换成差分输出。
-
-**常见错误。** 用错误的关系式求 $\Delta g_m$，例如 $\Delta g_m/g_m = \Delta V_{TH}/V_{GS}$ 或 $2\Delta V_{TH}/V_{ov}$。由于 $g_m = \beta V_{ov}$，$\Delta g_m/g_m = \Delta V_{TH}/V_{ov} = 0.37$ %。
-
-**常见错误。** 漏掉因子 $1 + 2g_mR_{SS}$，即把 $\Delta g_mR_D$ 当作转换增益，这会把信噪比低估 74 倍。
+按所取的失配极性，直流输出失调幅值为 $R_D(I_{D1}-I_{D2})=R_D\Delta g_m(g_{m1}+g_{m2})/(2\beta)\approx7.32\ \mathrm{mV}$。测量峰峰值时，恒定失调会相消。

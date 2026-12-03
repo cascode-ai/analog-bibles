@@ -2,9 +2,22 @@
 
 ## Reference answer
 
-10% drop at ≈ 0.197 V, 90% drop at ≈ 0.526 V (cut-off 0.546 V), versus 0.139 V and 0.372 V at 1 mA: the linear range grows by √2 with the overdrive, and at the same time $G_m$ rises by √2 (unlike reducing W/L, which widens the range but lowers $G_m$); the price is doubled power.
-- $V_{ov} = 0.386$ V; the 10% and 90% points are at $\Delta V/V_{ov} = 0.509$ and 1.361 from $G_m/G_{m0} = (2 - x^2)/\sqrt{4 - x^2}$.
+The entries are magnitudes of $V_{in1}-V_{in2}$. Either polarity gives the same transconductance drop.
+
+| $I_{SS}$ | 10% drop | 90% drop | Full steering |
+|---|---|---|---|
+| 2 mA | 0.197 V | 0.526 V | 0.546 V |
+| 1 mA | 0.139 V | 0.372 V | 0.386 V |
+
+With $V_{ov}=\sqrt{I_{SS}/\beta}$ and $\beta=\mu_nC_{ox}(W/L)$, set $x=|V_{in1}-V_{in2}|/V_{ov}$. Within $x\le\sqrt{2}$,
+
+$$\frac{G_m}{G_{m0}}=\frac{2-x^2}{\sqrt{4-x^2}}.$$
+
+The remaining fractions 0.9 and 0.1 give $x=0.50924$ and $1.36143$, respectively. Doubling $I_{SS}$ multiplies both voltage thresholds by $\sqrt{2}$.
 
 ## Grading notes
 
-+2: ≈ 0.197 V and ≈ 0.526 V (±3%) and the 1-mA values ≈ 0.139 V and ≈ 0.372 V (or the statement that they are 1/√2 of the 2-mA values); noting that $G_{m0}$ also rises by √2 is welcome but not required. +1: 2-mA values right but the 1-mA comparison missing or wrong. 0: one value right. -2 (asserted as fact): a narrower range at higher current, or values from a wrong expression.
+- +2: About 0.197 V and 0.526 V (±3%) at 2 mA, and about 0.139 V and 0.372 V at 1 mA, or the statement that the 1 mA values are $1/\sqrt{2}$ of the 2 mA values. Noting the $\sqrt{2}$ increase in $G_{m0}$ is optional.
+- +1: Correct 2 mA values with the 1 mA comparison missing or wrong.
+- 0: One value correct.
+- -2 (asserted as fact): A narrower range at higher current or values obtained from an incorrect expression.

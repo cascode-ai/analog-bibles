@@ -1,95 +1,78 @@
-# 详细步骤 - R162
+# 详细解答 - R162
 
-**思路。** 把差分对的等效跨导写成归一化形式 $G_m/G_{m0} = (2 - x^2)/\sqrt{4 - x^2}$，其中 $x = \Delta V/V_{ov}$，并求出使该比值为 0.9 和 0.1 的 $x$；这些值与器件尺寸无关。然后用各设计的过驱动电压把 $x$ 换算成电压。
+### 1. 求电流差与适用范围
 
-### 第 1 步 — 大信号（large-signal）特性
+令 $I_{SS}$ 为尾电流，$\beta=\mu_nC_{ox}(W/L)$，$\Delta V=V_{in1}-V_{in2}$。假设漏极电压满足导通的 NMOS 处于饱和区的条件 $V_{DS}\ge V_{GS}-V_{TH}$。题设 $\lambda=0$，各管电流为 $I_{Di}=\beta V_{ov,i}^2/2$，其中 $V_{ov,i}=V_{in,i}-V_S-V_{TH}$，$V_S$ 为共同源极电压。两个器件共用源极且阈值相同，因此 $V_{ov,1}-V_{ov,2}=\Delta V$。
 
-两个器件都处于饱和区（saturation region），$\lambda = 0$。令 $\beta = \mu_nC_{ox}W/L$，$\Delta V = V_{in1} - V_{in2}$。由 $I_{D1} + I_{D2} = I_{SS}$、$\Delta V = V_{GS1} - V_{GS2}$ 和 $V_{GS} = V_{TH} + \sqrt{2I_D/\beta}$（两者的 $V_{TH}$ 相同）：
-
-$$
-\begin{aligned}
-\Delta V &= \sqrt{2I_{D1}/\beta} - \sqrt{2I_{D2}/\beta},\\
-\Delta V^2 &= \frac{2}{\beta}\left(I_{SS} - 2\sqrt{I_{D1}I_{D2}}\right)\;\Rightarrow\; 4I_{D1}I_{D2} = \left(I_{SS} - \frac{\beta}{2}\Delta V^2\right)^2,\\
-I_{D1} - I_{D2} &= \sqrt{I_{SS}^2 - 4I_{D1}I_{D2}} = \frac{\beta}{2}\,\Delta V\sqrt{\frac{4I_{SS}}{\beta} - \Delta V^2}.
-\end{aligned}
-$$
-
-### 第 2 步 — 归一化的 $G_m$
-
-求导（乘积法则）：
-
-$$G_m = \frac{\partial(I_{D1} - I_{D2})}{\partial\Delta V} = \frac{\beta}{2}\,\frac{4I_{SS}/\beta - 2\Delta V^2}{\sqrt{4I_{SS}/\beta - \Delta V^2}} .$$
-
-利用平衡时的过驱动电压 $V_{ov} = \sqrt{I_{SS}/\beta}$（因此 $4I_{SS}/\beta = 4V_{ov}^2$），并令 $x = \Delta V/V_{ov}$：
+定义两管过驱动电压之和 $S=V_{ov,1}+V_{ov,2}$。理想尾电流源固定 $I_{D1}+I_{D2}=I_{SS}$。用两管过驱动电压的和与差，可得
 
 $$
 \begin{aligned}
-G_m &= \frac{\beta}{2}\,\frac{V_{ov}^2(4 - 2x^2)}{V_{ov}\sqrt{4 - x^2}} = \beta V_{ov}\,\frac{2 - x^2}{\sqrt{4 - x^2}},\\
-G_{m0} &= \beta V_{ov} = \sqrt{\beta I_{SS}},\\
-\frac{G_m}{G_{m0}} &= \frac{2 - x^2}{\sqrt{4 - x^2}} ,
+I_{SS} &= \frac{\beta}{2}(V_{ov,1}^2+V_{ov,2}^2)
+       = \frac{\beta}{4}(S^2+\Delta V^2),\\
+S &= \sqrt{\frac{4I_{SS}}{\beta}-\Delta V^2},\\
+\Delta I_D &= I_{D1}-I_{D2}
+            = \frac{\beta}{2}(V_{ov,1}-V_{ov,2})(V_{ov,1}+V_{ov,2})
+            = \frac{\beta}{2}\Delta V S.
 \end{aligned}
 $$
 
-它只与 $x$ 有关，从 $x = 0$ 时的 1 下降到 $x = \sqrt2$（完全导向）时的 0。
+两管的过驱动电压分别为 $(S+\Delta V)/2$ 和 $(S-\Delta V)/2$。两者都为正要求 $S>|\Delta V|$，即 $|\Delta V|<\sqrt{2I_{SS}/\beta}$。在等号处，一侧刚好截止，另一侧承载全部尾电流。
 
-### 第 3 步 — 求 10 % 和 90 % 下降点（以 $x$ 表示）
+### 2. 用平衡跨导归一化斜率
 
-令 $u = x^2$（在有效范围内 $u < 2$），并对每个条件两边平方。
-
-**$G_m/G_{m0} = 0.9$：**
+令 $K=4I_{SS}/\beta$，对第 1 步的结果应用乘积求导法则。
 
 $$
 \begin{aligned}
-(2 - u)^2 &= 0.81(4 - u)\\
-u^2 - 4u + 4 &= 3.24 - 0.81u\\
-u^2 - 3.19u + 0.76 &= 0\\
-u &= \frac{3.19 \pm \sqrt{10.176 - 3.04}}{2} = \frac{3.19 \pm 2.671}{2} = 0.2593\ \ (\text{or } 2.93,\ \text{rejected since } u > 2),\\
-x &= \sqrt{0.2593} = 0.5092 .
+G_m &= \frac{\partial\Delta I_D}{\partial\Delta V}
+     = \frac{\beta}{2}\left(\sqrt{K-\Delta V^2}
+       -\frac{\Delta V^2}{\sqrt{K-\Delta V^2}}\right)\\
+    &= \frac{\beta}{2}\frac{K-2\Delta V^2}{\sqrt{K-\Delta V^2}},
+       \qquad K=\frac{4I_{SS}}{\beta}.
 \end{aligned}
 $$
 
-**$G_m/G_{m0} = 0.1$：**
+平衡时每个器件承载 $I_{SS}/2$，过驱动电压为 $V_{ov}=\sqrt{I_{SS}/\beta}$。因此 $K=4V_{ov}^2$，$G_{m0}=G_m(0)=(\beta/2)\sqrt K=\beta V_{ov}$。令 $x=\Delta V/V_{ov}$，约去公因子 $\beta V_{ov}$，得到
+
+$$
+\frac{G_m}{G_{m0}}=\frac{2-x^2}{\sqrt{4-x^2}},
+\qquad |x|<\sqrt2.
+$$
+
+比值只取决于 $x^2$，所以差分输入的两种极性对应同样的降幅。当 $|x|=\sqrt2$ 时，斜率降为零，电流差达到电流完全转向单侧时的恒定值。
+
+### 3. 求两个相对降幅对应的输入
+
+令 $r=G_m/G_{m0}$ 为剩余比例，$u=x^2$。下降 10% 对应 $r=0.90$，下降 90% 对应 $r=0.10$。工作区要求 $0\le u<2$，故 $2-u>0$。对 $2-u=r\sqrt{4-u}$ 两边平方后求解，得到
 
 $$
 \begin{aligned}
-(2 - u)^2 &= 0.01(4 - u)\\
-u^2 - 3.99u + 3.96 &= 0\\
-u &= \frac{3.99 \pm \sqrt{15.920 - 15.840}}{2} = \frac{3.99 \pm 0.283}{2} = 1.8535\ \ (\text{or } 2.137,\ \text{rejected}),\\
-x &= \sqrt{1.8535} = 1.3614 .
+(2-u)^2 &= r^2(4-u),\\
+u^2-(4-r^2)u+4(1-r^2)&=0,\\
+u &= \frac{4-r^2\pm r\sqrt{8+r^2}}2.
 \end{aligned}
 $$
 
-舍去的根是平方引入的；它们对应 $2 - u < 0$，超出了完全导向点。
+当 $0<r<1$ 时，取加号所得的根大于 2。取减号所得的根处于两管均导通的范围内，并满足平方前的方程。$r=0.90$ 时，得到 $u\approx0.2593$、$|x|\approx0.5092$。$r=0.10$ 时，得到 $u\approx1.8535$、$|x|\approx1.3614$。代回未平方的跨导比值，分别得到 0.90 和 0.10。
 
-### 第 4 步 — $W/L = 25/0.5$ 时换算成电压
+### 4. 将归一化幅值换算成电压
+
+当 $W/L=25/0.5$ 时，$\beta=(134\ \mu\mathrm{A/V^2})(50)=6.7\ \mathrm{mA/V^2}$。取 $I_{SS}=1\ \mathrm{mA}$，得到
 
 $$
 \begin{aligned}
-\beta &= (134\ \mu\mathrm{A/V^2})(25/0.5) = 6.7\ \mathrm{mA/V^2},\\
-V_{ov} &= \sqrt{\frac{1\ \mathrm{mA}}{6.7\ \mathrm{mA/V^2}}} = 0.3863\ \mathrm{V},\\
-\Delta V_{10\%} &= (0.5092)(0.3863\ \mathrm{V}) = 0.197\ \mathrm{V},\\
-\Delta V_{90\%} &= (1.3614)(0.3863\ \mathrm{V}) = 0.526\ \mathrm{V},\\
-\Delta V_{cut} &= \sqrt2\,(0.3863\ \mathrm{V}) = 0.546\ \mathrm{V}\ \ (G_m = 0).
+V_{ov}&=\sqrt{\frac{1\ \mathrm{mA}}{6.7\ \mathrm{mA/V^2}}}\approx0.3863\ \mathrm V,\\
+|\Delta V|_{10\%}&=|x|_{10\%}V_{ov}\approx(0.5092)(0.3863\ \mathrm V)\approx0.197\ \mathrm V,\\
+|\Delta V|_{90\%}&=|x|_{90\%}V_{ov}\approx(1.3614)(0.3863\ \mathrm V)\approx0.526\ \mathrm V.
 \end{aligned}
 $$
 
-### 第 5 步 — 与 $W/L = 50/0.5$ 比较
+当 $W/L=50/0.5$ 时，$\beta$ 加倍至 $13.4\ \mathrm{mA/V^2}$，得到 $V_{ov}\approx0.2732\ \mathrm V$，使用相同的 $|x|$ 即可换算。两种尺寸下，电流完全转向单侧的输入幅值均为各自的 $\sqrt2 V_{ov}$。
 
-对于 $W/L = 50/0.5$：$\beta = 13.4\ \mathrm{mA/V^2}$，$V_{ov} = \sqrt{1/13.4}\ \mathrm{V} = 0.2732$ V，因此
+| $W/L$ | 下降 10% 的幅值（V） | 下降 90% 的幅值（V） | 电流完全转向单侧的幅值（V） |
+|---|---:|---:|---:|
+| $25/0.5$ | 0.197 | 0.526 | 0.546 |
+| $50/0.5$ | 0.139 | 0.372 | 0.386 |
 
-$$\Delta V_{10\%} = (0.5092)(0.2732\ \mathrm{V}) = 0.139\ \mathrm{V}, \qquad \Delta V_{90\%} = (1.3614)(0.2732\ \mathrm{V}) = 0.372\ \mathrm{V}, \qquad \Delta V_{cut} = 0.386\ \mathrm{V}.$$
-
-| $W/L$ | $V_{ov}$ | $G_{m0}$ | 下降 10 % 处 | 下降 90 % 处 | $G_m = 0$ 处 |
-|---|---|---|---|---|---|
-| 25/0.5 | 0.386 V | 2.59 mS | 0.197 V | 0.526 V | 0.546 V |
-| 50/0.5 | 0.273 V | 3.66 mS | 0.139 V | 0.372 V | 0.386 V |
-
-较窄差分对的每个电压都大 $V_{ov}(25/0.5)/V_{ov}(50/0.5) = \sqrt{100/50} = \sqrt2$ 倍：$0.197/0.139 = 1.41$，$0.526/0.372 = 1.41$。在电流不变时把 $W/L$ 减半，差分对的线性度提高 $\sqrt2$ 倍，代价是 $G_{m0}$ 降低 $\sqrt2$ 倍（因而增益更低）。
-
-### 结果
-
-对于 $W/L = 25/0.5$，$G_m$ 在 $|V_{in1} - V_{in2}| \approx 0.197$ V 时下降 10 %，在 $\approx 0.526$ V 时下降 90 %（截止点为 0.546 V）。对于 $W/L = 50/0.5$，相应值为 0.139 V 和 0.372 V。较窄差分对的输入范围宽 $\sqrt2$ 倍（线性度更好），但跨导低 $\sqrt2$ 倍。
-
-**常见错误。** 认为较窄的器件会使输入范围**变窄**。输入范围与过驱动电压 $\sqrt{I_{SS}/\beta}$ 成正比，而 $W/L$ 减小时过驱动电压增大。
-
-**常见错误。** 使用线性化的 $G_m$ 表达式，或者保留平方后方程的增根，而这些增根落在截止电压之外。
+两种尺寸的两个下降点都在电流完全转向单侧之前。尾电流恒定时，$W/L$ 减半会使 $V_{ov}$ 增至原来的 $\sqrt2$ 倍，因此达到任一相对降幅所需的输入幅值也增至原来的 $\sqrt2$ 倍。每组输入可取正负两种符号，幅值如表所示。

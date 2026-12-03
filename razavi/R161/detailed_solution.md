@@ -1,79 +1,57 @@
 # Detailed solution - R161
 
-**Approach.** Differentiate the large-signal characteristic of the square-law pair to get $G_m(\Delta V)$, evaluate it at $\Delta V = 50$ mV for $W/L = 25/0.5$, and repeat for $W/L = 50/0.5$. The equilibrium value is only slightly higher, so the finite-input expression is needed.
+### 1. Find the current difference
 
-### Step 1 — Large-signal characteristic
+Let $I_{SS}$ be the tail current, $\beta=\mu_nC_{ox}(W/L)$, and $\Delta V=V_{in1}-V_{in2}$. Assume the drain voltages allow each conducting NMOS to remain in saturation ($V_{DS}\ge V_{GS}-V_{TH}$). With $\lambda=0$, the current in each device is $I_{Di}=\beta V_{ov,i}^2/2$, where $V_{ov,i}=V_{in,i}-V_S-V_{TH}$ and $V_S$ is the common-source voltage. The common source and equal thresholds give $V_{ov,1}-V_{ov,2}=\Delta V$.
 
-Both devices are saturated, with $\lambda = 0$. Let $\beta = \mu_nC_{ox}W/L$ and $\Delta V = V_{in1} - V_{in2}$. With $I_{D1} + I_{D2} = I_{SS}$ and $\Delta V = V_{GS1} - V_{GS2} = \sqrt{2I_{D1}/\beta} - \sqrt{2I_{D2}/\beta}$ (the equal thresholds cancel), square, use the sum, square again, and use $(I_{D1} - I_{D2})^2 = I_{SS}^2 - 4I_{D1}I_{D2}$:
-
-$$
-\begin{aligned}
-\Delta V^2 &= \frac{2}{\beta}\left(I_{SS} - 2\sqrt{I_{D1}I_{D2}}\right)\;\Rightarrow\; 4I_{D1}I_{D2} = \left(I_{SS} - \frac{\beta}{2}\Delta V^2\right)^2,\\
-I_{D1} - I_{D2} &= \frac{\beta}{2}\,\Delta V\sqrt{K - \Delta V^2}, \qquad K \equiv \frac{4I_{SS}}{\beta}.
-\end{aligned}
-$$
-
-### Step 2 — Equivalent transconductance
-
-With the product rule:
+Define the sum $S=V_{ov,1}+V_{ov,2}$. The ideal tail source sets $I_{D1}+I_{D2}=I_{SS}$. Using the sum and difference of the two overdrives,
 
 $$
 \begin{aligned}
-G_m = \frac{\partial(I_{D1} - I_{D2})}{\partial\Delta V} &= \frac{\beta}{2}\left[\sqrt{K - \Delta V^2} + \Delta V\cdot\frac{-\Delta V}{\sqrt{K - \Delta V^2}}\right]\\
-&= \frac{\beta}{2}\,\frac{K - 2\Delta V^2}{\sqrt{K - \Delta V^2}} .
+I_{SS} &= \frac{\beta}{2}(V_{ov,1}^2+V_{ov,2}^2)
+       = \frac{\beta}{4}(S^2+\Delta V^2),\\
+S &= \sqrt{\frac{4I_{SS}}{\beta}-\Delta V^2},\\
+\Delta I_D &= I_{D1}-I_{D2}
+            = \frac{\beta}{2}(V_{ov,1}-V_{ov,2})(V_{ov,1}+V_{ov,2})
+            = \frac{\beta}{2}\Delta V S.
 \end{aligned}
 $$
 
-At equilibrium this reduces to $G_{m0} = \tfrac{\beta}{2}\sqrt{K} = \sqrt{\beta I_{SS}}$, the $g_m$ of one device at $I_{SS}/2$.
+The two overdrives are $(S+\Delta V)/2$ and $(S-\Delta V)/2$. Both are positive when $S>|\Delta V|$, which gives $|\Delta V|<\sqrt{2I_{SS}/\beta}$. At equality one branch reaches cutoff and the other carries the full tail current.
 
-### Step 3 — $W/L = 25/0.5$ at $\Delta V = 50$ mV
+### 2. Differentiate at the operating point
+
+Write $S=\sqrt{K-\Delta V^2}$, with $K=4I_{SS}/\beta$. The product rule applied to $\Delta I_D=(\beta/2)\Delta V S$ gives
 
 $$
 \begin{aligned}
-\beta &= (134\ \mu\mathrm{A/V^2})(50) = 6.7\ \mathrm{mA/V^2}, \qquad \frac{\beta}{2} = 3.35\ \mathrm{mA/V^2},\\
-K &= \frac{4(1\ \mathrm{mA})}{6.7\ \mathrm{mA/V^2}} = 0.5970\ \mathrm{V^2},\\
-K - 2\Delta V^2 &= 0.5970 - 0.0050 = 0.5920\ \mathrm{V^2},\\
-\sqrt{K - \Delta V^2} &= \sqrt{0.5970 - 0.0025}\ \mathrm{V} = \sqrt{0.5945}\ \mathrm{V} = 0.7711\ \mathrm{V},\\
-G_m &= (3.35\ \mathrm{mA/V^2})\,\frac{0.5920\ \mathrm{V^2}}{0.7711\ \mathrm{V}} = (3.35\ \mathrm{mA/V^2})(0.7678\ \mathrm{V}) = 2.57\ \mathrm{mS}.
+G_m &= \frac{\partial\Delta I_D}{\partial\Delta V}
+     = \frac{\beta}{2}\left(\sqrt{K-\Delta V^2}
+       -\frac{\Delta V^2}{\sqrt{K-\Delta V^2}}\right)\\
+    &= \frac{\beta}{2}\frac{K-2\Delta V^2}{\sqrt{K-\Delta V^2}},
+       \qquad K=\frac{4I_{SS}}{\beta}.
 \end{aligned}
 $$
 
-The equilibrium value is
+At equilibrium, $\Delta V=0$, so $G_{m0}=(\beta/2)\sqrt K=\sqrt{\beta I_{SS}}$. This equals the transconductance of one device at half the tail current.
 
-$$G_{m0} = \sqrt{\beta I_{SS}} = \sqrt{(6.7\ \mathrm{mA/V^2})(1\ \mathrm{mA})} = 2.59\ \mathrm{mS},$$
+### 3. Evaluate the slope at 50 mV and compare
 
-so $G_m/G_{m0} = 2.572/2.588 = 0.994$, a drop of only 0.6 %.
+With $W/L=25/0.5$, $\beta=(134\ \mu\mathrm{A/V^2})(50)=6.7\ \mathrm{mA/V^2}$. Doubling $W/L$ doubles $\beta$ to $13.4\ \mathrm{mA/V^2}$. By step 1, the two-device conduction limits $\sqrt{2I_{SS}/\beta}$ are about 0.546 V and 0.386 V. Both exceed the applied 50 mV.
 
-**Normalized check.** With $V_{ov} = \sqrt{I_{SS}/\beta} = \sqrt{1/6.7}\ \mathrm{V} = 0.386$ V and $x = \Delta V/V_{ov} = 0.05/0.386 = 0.129$, $G_m/G_{m0} = (2 - x^2)/\sqrt{4 - x^2} = (2 - 0.0168)/\sqrt{3.9833} = 1.9833/1.9958 = 0.994$. ✓
-
-### Step 4 — $W/L = 50/0.5$ at $\Delta V = 50$ mV (comparison)
+For the narrower pair, $K=4(1\ \mathrm{mA})/(6.7\ \mathrm{mA/V^2})\approx0.5970\ \mathrm{V^2}$. Substituting $\Delta V=0.050\ \mathrm V$ into step 2 gives
 
 $$
-\begin{aligned}
-\beta &= 13.4\ \mathrm{mA/V^2}, \qquad K = \frac{4(1\ \mathrm{mA})}{13.4\ \mathrm{mA/V^2}} = 0.2985\ \mathrm{V^2},\\
-G_m &= (6.7\ \mathrm{mA/V^2})\,\frac{0.2985 - 0.0050}{\sqrt{0.2985 - 0.0025}}\ \mathrm{V} = (6.7\ \mathrm{mA/V^2})\,\frac{0.2935}{0.5441}\ \mathrm{V} = 3.61\ \mathrm{mS},\\
-G_{m0} &= \sqrt{(13.4\ \mathrm{mA/V^2})(1\ \mathrm{mA})} = 3.66\ \mathrm{mS}\quad(\text{a drop of }1.3\ \%).
-\end{aligned}
+G_m\approx(3.35\ \mathrm{mA/V^2})
+          \frac{0.5920\ \mathrm{V^2}}{0.7710\ \mathrm V}
+       \approx 2.572\ \mathrm{mS}.
 $$
 
-### Step 5 — Comparison
+Use the same expression for the wider pair. The relative drop in each case is $1-G_m/G_{m0}$.
 
-| $W/L$ | $V_{ov}$ | $x = \Delta V/V_{ov}$ | $G_{m0}$ | $G_m$ at 50 mV | drop |
-|---|---|---|---|---|---|
-| 25/0.5 | 0.386 V | 0.129 | 2.59 mS | 2.57 mS | 0.6 % |
-| 50/0.5 | 0.273 V | 0.183 | 3.66 mS | 3.61 mS | 1.3 % |
+| $W/L$ | $K$ (V²) | $G_{m0}$ (mS) | $G_m$ at 50 mV (mS) | Relative drop |
+|---|---:|---:|---:|---:|
+| $25/0.5$ | 0.5970 | 2.588 | 2.572 | 0.63% |
+| $50/0.5$ | 0.2985 | 3.661 | 3.614 | 1.26% |
 
-- **Magnitude.** $G_{m0} = \sqrt{\beta I_{SS}}$, so halving $W/L$ divides it by $\sqrt2$: $3.66/2.59 = 1.414$. At 50 mV the ratio is $3.61/2.57 = 1.405 \approx \sqrt2$.
-- **Linearity.** The narrower pair has a $\sqrt2$ larger overdrive, so 50 mV is a smaller fraction of its input range ($x = 0.129$ instead of 0.183), and its $G_m$ degrades less: 0.6 % instead of 1.3 %.
-
-Narrowing the devices trades transconductance (gain) for linearity.
-
-### Result
-
-$$G_m(25/0.5,\ 50\ \mathrm{mV}) = \frac{\beta}{2}\,\frac{4I_{SS}/\beta - 2\Delta V^2}{\sqrt{4I_{SS}/\beta - \Delta V^2}} \approx 2.57\ \mathrm{mS}$$
-
-(99.4 % of its equilibrium value 2.59 mS), versus about **3.61 mS** (equilibrium 3.66 mS) for $W/L = 50/0.5$. The narrower pair has about $1/\sqrt2$ the transconductance but degrades less at the same input.
-
-**Common mistake.** Using the $g_m$ of one device carrying the whole 1 mA, $\sqrt{2\beta I_{SS}} = 3.66$ mS for $W/L = 25/0.5$. Near equilibrium each device carries only $I_{SS}/2$, and the pair's $G_m$ is $\sqrt{\beta I_{SS}}$.
-
-**Common mistake.** Claiming that the narrower pair has the *larger* $G_m$ because its overdrive is larger. For a fixed current, $g_m = 2I_D/V_{ov}$ falls as the overdrive rises.
+At equilibrium the ratio of the wider pair's transconductance to that of the narrower pair is exactly $\sqrt2$. At 50 mV it is about $3.614/2.572=1.405$. The same 50 mV uses a smaller fraction of the narrower pair's two-device conduction range, and its slope falls by a smaller percentage.

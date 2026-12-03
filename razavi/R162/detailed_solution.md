@@ -1,95 +1,78 @@
 # Detailed solution - R162
 
-**Approach.** Write the pair's equivalent transconductance in normalized form, $G_m/G_{m0} = (2 - x^2)/\sqrt{4 - x^2}$ with $x = \Delta V/V_{ov}$, and solve for the $x$ giving 0.9 and 0.1; these do not depend on the device size. Then convert $x$ to volts with the overdrive of each design.
+### 1. Find the current difference and its range
 
-### Step 1 — Large-signal characteristic
+Let $I_{SS}$ be the tail current, $\beta=\mu_nC_{ox}(W/L)$, and $\Delta V=V_{in1}-V_{in2}$. Assume the drain voltages allow each conducting NMOS to remain in saturation ($V_{DS}\ge V_{GS}-V_{TH}$). With $\lambda=0$, the current in each device is $I_{Di}=\beta V_{ov,i}^2/2$, where $V_{ov,i}=V_{in,i}-V_S-V_{TH}$ and $V_S$ is the common-source voltage. The common source and equal thresholds give $V_{ov,1}-V_{ov,2}=\Delta V$.
 
-Both devices are saturated, with $\lambda = 0$. Let $\beta = \mu_nC_{ox}W/L$ and $\Delta V = V_{in1} - V_{in2}$. With $I_{D1} + I_{D2} = I_{SS}$, $\Delta V = V_{GS1} - V_{GS2}$ and $V_{GS} = V_{TH} + \sqrt{2I_D/\beta}$ (same $V_{TH}$ for both):
-
-$$
-\begin{aligned}
-\Delta V &= \sqrt{2I_{D1}/\beta} - \sqrt{2I_{D2}/\beta},\\
-\Delta V^2 &= \frac{2}{\beta}\left(I_{SS} - 2\sqrt{I_{D1}I_{D2}}\right)\;\Rightarrow\; 4I_{D1}I_{D2} = \left(I_{SS} - \frac{\beta}{2}\Delta V^2\right)^2,\\
-I_{D1} - I_{D2} &= \sqrt{I_{SS}^2 - 4I_{D1}I_{D2}} = \frac{\beta}{2}\,\Delta V\sqrt{\frac{4I_{SS}}{\beta} - \Delta V^2}.
-\end{aligned}
-$$
-
-### Step 2 — Normalized $G_m$
-
-Differentiating (product rule):
-
-$$G_m = \frac{\partial(I_{D1} - I_{D2})}{\partial\Delta V} = \frac{\beta}{2}\,\frac{4I_{SS}/\beta - 2\Delta V^2}{\sqrt{4I_{SS}/\beta - \Delta V^2}} .$$
-
-With the equilibrium overdrive $V_{ov} = \sqrt{I_{SS}/\beta}$ (so $4I_{SS}/\beta = 4V_{ov}^2$) and $x = \Delta V/V_{ov}$:
+Define the sum $S=V_{ov,1}+V_{ov,2}$. The ideal tail source sets $I_{D1}+I_{D2}=I_{SS}$. Using the sum and difference of the two overdrives,
 
 $$
 \begin{aligned}
-G_m &= \frac{\beta}{2}\,\frac{V_{ov}^2(4 - 2x^2)}{V_{ov}\sqrt{4 - x^2}} = \beta V_{ov}\,\frac{2 - x^2}{\sqrt{4 - x^2}},\\
-G_{m0} &= \beta V_{ov} = \sqrt{\beta I_{SS}},\\
-\frac{G_m}{G_{m0}} &= \frac{2 - x^2}{\sqrt{4 - x^2}} ,
+I_{SS} &= \frac{\beta}{2}(V_{ov,1}^2+V_{ov,2}^2)
+       = \frac{\beta}{4}(S^2+\Delta V^2),\\
+S &= \sqrt{\frac{4I_{SS}}{\beta}-\Delta V^2},\\
+\Delta I_D &= I_{D1}-I_{D2}
+            = \frac{\beta}{2}(V_{ov,1}-V_{ov,2})(V_{ov,1}+V_{ov,2})
+            = \frac{\beta}{2}\Delta V S.
 \end{aligned}
 $$
 
-which depends only on $x$ and falls from 1 at $x = 0$ to 0 at $x = \sqrt2$ (full steering).
+The two overdrives are $(S+\Delta V)/2$ and $(S-\Delta V)/2$. Both are positive when $S>|\Delta V|$, which gives $|\Delta V|<\sqrt{2I_{SS}/\beta}$. At equality one branch reaches cutoff and the other carries the full tail current.
 
-### Step 3 — Solve for the 10 % and 90 % points (in $x$)
+### 2. Normalize the slope to its equilibrium value
 
-Let $u = x^2$ ($u < 2$ in the valid range) and square each condition.
-
-**$G_m/G_{m0} = 0.9$:**
+With $K=4I_{SS}/\beta$, differentiate the result of step 1 using the product rule.
 
 $$
 \begin{aligned}
-(2 - u)^2 &= 0.81(4 - u)\\
-u^2 - 4u + 4 &= 3.24 - 0.81u\\
-u^2 - 3.19u + 0.76 &= 0\\
-u &= \frac{3.19 \pm \sqrt{10.176 - 3.04}}{2} = \frac{3.19 \pm 2.671}{2} = 0.2593\ \ (\text{or } 2.93,\ \text{rejected since } u > 2),\\
-x &= \sqrt{0.2593} = 0.5092 .
+G_m &= \frac{\partial\Delta I_D}{\partial\Delta V}
+     = \frac{\beta}{2}\left(\sqrt{K-\Delta V^2}
+       -\frac{\Delta V^2}{\sqrt{K-\Delta V^2}}\right)\\
+    &= \frac{\beta}{2}\frac{K-2\Delta V^2}{\sqrt{K-\Delta V^2}},
+       \qquad K=\frac{4I_{SS}}{\beta}.
 \end{aligned}
 $$
 
-**$G_m/G_{m0} = 0.1$:**
+At equilibrium each device carries $I_{SS}/2$, so its overdrive is $V_{ov}=\sqrt{I_{SS}/\beta}$. Thus $K=4V_{ov}^2$ and $G_{m0}=G_m(0)=(\beta/2)\sqrt K=\beta V_{ov}$. Writing $x=\Delta V/V_{ov}$ and canceling the common factor $\beta V_{ov}$ gives
+
+$$
+\frac{G_m}{G_{m0}}=\frac{2-x^2}{\sqrt{4-x^2}},
+\qquad |x|<\sqrt2.
+$$
+
+The ratio depends only on $x^2$, so both input polarities yield the same drop. At $|x|=\sqrt2$, the slope reaches zero and the current difference meets its constant full-steering value.
+
+### 3. Solve for the two fractional drops
+
+Let $r=G_m/G_{m0}$ be the remaining fraction and $u=x^2$. A drop of 10% gives $r=0.90$, and a drop of 90% gives $r=0.10$. The physical roots obey $0\le u<2$, so $2-u>0$. Square $2-u=r\sqrt{4-u}$ and solve for $u$:
 
 $$
 \begin{aligned}
-(2 - u)^2 &= 0.01(4 - u)\\
-u^2 - 3.99u + 3.96 &= 0\\
-u &= \frac{3.99 \pm \sqrt{15.920 - 15.840}}{2} = \frac{3.99 \pm 0.283}{2} = 1.8535\ \ (\text{or } 2.137,\ \text{rejected}),\\
-x &= \sqrt{1.8535} = 1.3614 .
+(2-u)^2 &= r^2(4-u),\\
+u^2-(4-r^2)u+4(1-r^2)&=0,\\
+u &= \frac{4-r^2\pm r\sqrt{8+r^2}}2.
 \end{aligned}
 $$
 
-The rejected roots come from squaring; they correspond to $2 - u < 0$, beyond full steering.
+For $0<r<1$, the plus root is greater than 2. The minus root is in the conducting range and satisfies the original positive-sign equation. At $r=0.90$, it gives $u\approx0.2593$ and $|x|\approx0.5092$. At $r=0.10$, it gives $u\approx1.8535$ and $|x|\approx1.3614$. Substitution into the unsquared ratio gives 0.90 and 0.10, respectively.
 
-### Step 4 — Convert to volts for $W/L = 25/0.5$
+### 4. Convert the normalized magnitudes to volts
+
+For $W/L=25/0.5$, $\beta=(134\ \mu\mathrm{A/V^2})(50)=6.7\ \mathrm{mA/V^2}$. With $I_{SS}=1\ \mathrm{mA}$,
 
 $$
 \begin{aligned}
-\beta &= (134\ \mu\mathrm{A/V^2})(25/0.5) = 6.7\ \mathrm{mA/V^2},\\
-V_{ov} &= \sqrt{\frac{1\ \mathrm{mA}}{6.7\ \mathrm{mA/V^2}}} = 0.3863\ \mathrm{V},\\
-\Delta V_{10\%} &= (0.5092)(0.3863\ \mathrm{V}) = 0.197\ \mathrm{V},\\
-\Delta V_{90\%} &= (1.3614)(0.3863\ \mathrm{V}) = 0.526\ \mathrm{V},\\
-\Delta V_{cut} &= \sqrt2\,(0.3863\ \mathrm{V}) = 0.546\ \mathrm{V}\ \ (G_m = 0).
+V_{ov}&=\sqrt{\frac{1\ \mathrm{mA}}{6.7\ \mathrm{mA/V^2}}}\approx0.3863\ \mathrm V,\\
+|\Delta V|_{10\%}&=|x|_{10\%}V_{ov}\approx(0.5092)(0.3863\ \mathrm V)\approx0.197\ \mathrm V,\\
+|\Delta V|_{90\%}&=|x|_{90\%}V_{ov}\approx(1.3614)(0.3863\ \mathrm V)\approx0.526\ \mathrm V.
 \end{aligned}
 $$
 
-### Step 5 — Comparison with $W/L = 50/0.5$
+For $W/L=50/0.5$, doubling $\beta$ gives $13.4\ \mathrm{mA/V^2}$ and $V_{ov}\approx0.2732\ \mathrm V$. Use the same $|x|$ values for that pair. The full-steering magnitude is $\sqrt2 V_{ov}$ in each case.
 
-For $W/L = 50/0.5$: $\beta = 13.4\ \mathrm{mA/V^2}$ and $V_{ov} = \sqrt{1/13.4}\ \mathrm{V} = 0.2732$ V, so
+| $W/L$ | 10% drop (V) | 90% drop (V) | Full steering (V) |
+|---|---:|---:|---:|
+| $25/0.5$ | 0.197 | 0.526 | 0.546 |
+| $50/0.5$ | 0.139 | 0.372 | 0.386 |
 
-$$\Delta V_{10\%} = (0.5092)(0.2732\ \mathrm{V}) = 0.139\ \mathrm{V}, \qquad \Delta V_{90\%} = (1.3614)(0.2732\ \mathrm{V}) = 0.372\ \mathrm{V}, \qquad \Delta V_{cut} = 0.386\ \mathrm{V}.$$
-
-| $W/L$ | $V_{ov}$ | $G_{m0}$ | 10 % drop at | 90 % drop at | $G_m = 0$ at |
-|---|---|---|---|---|---|
-| 25/0.5 | 0.386 V | 2.59 mS | 0.197 V | 0.526 V | 0.546 V |
-| 50/0.5 | 0.273 V | 3.66 mS | 0.139 V | 0.372 V | 0.386 V |
-
-Every voltage of the narrower pair is larger by $V_{ov}(25/0.5)/V_{ov}(50/0.5) = \sqrt{100/50} = \sqrt2$: $0.197/0.139 = 1.41$ and $0.526/0.372 = 1.41$. Halving $W/L$ at constant current makes the pair $\sqrt2$ times more linear, at the cost of a $\sqrt2$ lower $G_{m0}$ (and thus lower gain).
-
-### Result
-
-For $W/L = 25/0.5$, $G_m$ falls by 10 % at $|V_{in1} - V_{in2}| \approx 0.197$ V and by 90 % at $\approx 0.526$ V (cut-off at 0.546 V). For $W/L = 50/0.5$ the values are 0.139 V and 0.372 V. The narrower pair's input range is $\sqrt2$ wider (more linear) but its transconductance is $\sqrt2$ lower.
-
-**Common mistake.** Concluding that the narrower devices give a *narrower* input range. The range scales with the overdrive $\sqrt{I_{SS}/\beta}$, which grows when $W/L$ shrinks.
-
-**Common mistake.** Using a linearized $G_m$ expression, or keeping the extraneous roots of the squared equations, which fall beyond the cut-off voltage.
+Both drop points precede full steering for each size. At fixed tail current, halving $W/L$ raises $V_{ov}$ and thus the input magnitude for any given fractional drop by $\sqrt2$. The signs of the two possible inputs are opposite, and their magnitudes are as tabulated.

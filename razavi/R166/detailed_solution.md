@@ -1,84 +1,66 @@
 # Detailed solution - R166
 
-**Approach.** Write the pair's equivalent transconductance in normalized form, $G_m/G_{m0} = (2 - x^2)/\sqrt{4 - x^2}$ with $x = \Delta V/V_{ov}$. The 10 % and 90 % points occur at fixed values of $x$; converting them to volts with the overdrive at 2 mA and at 1 mA gives both sets of answers.
+### Step 1 — Determine the two-device operating range
 
-### Step 1 — Large-signal characteristic
-
-Both devices are saturated, with $\lambda = 0$. Let $\beta = \mu_nC_{ox}W/L$ and $\Delta V = V_{in1} - V_{in2}$. With $I_{D1} + I_{D2} = I_{SS}$ and $\Delta V = \sqrt{2I_{D1}/\beta} - \sqrt{2I_{D2}/\beta}$ (KVL with the square law; equal thresholds), squaring twice gives
+Take matched devices in saturation, with $\lambda=0$ and an ideal tail current. Define $\beta=\mu_nC_{ox}(W/L)$, $\Delta V=V_{in1}-V_{in2}$ and $V_{ov,j}=V_{GSj}-V_{TH}$ for device $j$. While both devices conduct, $I_{Dj}=\beta V_{ov,j}^2/2$. The common source and equal thresholds give $V_{ov,1}-V_{ov,2}=\Delta V$. The tail source gives $I_{D1}+I_{D2}=I_{SS}$.
 
 $$
 \begin{aligned}
-\Delta V^2 &= \frac{2}{\beta}\left(I_{SS} - 2\sqrt{I_{D1}I_{D2}}\right) \;\Rightarrow\; 4I_{D1}I_{D2} = \left(I_{SS} - \frac{\beta}{2}\Delta V^2\right)^2,\\
-I_{D1} - I_{D2} &= \sqrt{I_{SS}^2 - 4I_{D1}I_{D2}} = \frac{\beta}{2}\,\Delta V\sqrt{\frac{4I_{SS}}{\beta} - \Delta V^2}.
+(V_{ov,1}+V_{ov,2})^2
+&=2(V_{ov,1}^2+V_{ov,2}^2)-(V_{ov,1}-V_{ov,2})^2
+=\frac{4I_{SS}}{\beta}-\Delta V^2,\\
+\Delta I_D\equiv I_{D1}-I_{D2}
+&=\frac{\beta}{2}(V_{ov,1}-V_{ov,2})(V_{ov,1}+V_{ov,2})
+=\frac{\beta}{2}\Delta V\sqrt{\frac{4I_{SS}}{\beta}-\Delta V^2}.
 \end{aligned}
 $$
 
-### Step 2 — Normalized transconductance
+The sum of overdrives is positive. At full steering one overdrive is zero and the other is $|\Delta V|$, so the boundary is $|\Delta V|=\sqrt{2I_{SS}/\beta}$. The formula applies inside that boundary and extends to it by continuity. Beyond it the current difference is fixed at $+I_{SS}$ or $-I_{SS}$ according to the input polarity.
 
-Differentiating (product rule):
+### Step 2 — Normalize the differential transconductance
 
-$$G_m = \frac{\partial(I_{D1} - I_{D2})}{\partial\Delta V} = \frac{\beta}{2}\,\frac{4I_{SS}/\beta - 2\Delta V^2}{\sqrt{4I_{SS}/\beta - \Delta V^2}} .$$
-
-With the equilibrium overdrive $V_{ov} = \sqrt{I_{SS}/\beta}$ (so $4I_{SS}/\beta = 4V_{ov}^2$) and $x = \Delta V/V_{ov}$:
-
-$$G_m = \beta V_{ov}\,\frac{2 - x^2}{\sqrt{4 - x^2}}, \qquad G_{m0} = \beta V_{ov} = \sqrt{\beta I_{SS}}, \qquad \frac{G_m}{G_{m0}} = \frac{2 - x^2}{\sqrt{4 - x^2}} ,$$
-
-which depends only on $x$ and falls from 1 at $x = 0$ to 0 at $x = \sqrt2$, where all of $I_{SS}$ flows in one device.
-
-### Step 3 — The 10 % and 90 % points in normalized form
-
-With $u = x^2$ ($u < 2$), square each condition and solve the quadratic.
-
-**10 % drop, $G_m/G_{m0} = 0.9$:**
+Set $V_{ov}=\sqrt{I_{SS}/\beta}$, the equilibrium overdrive obtained from $I_D=I_{SS}/2$. Differentiate Step 1 by the product rule at fixed $I_{SS}$. Then substitute $4I_{SS}/\beta=4V_{ov}^2$ and divide by the equilibrium slope.
 
 $$
 \begin{aligned}
-(2 - u)^2 &= 0.81(4 - u) \;\Rightarrow\; u^2 - 3.19u + 0.76 = 0,\\
-u &= \frac{3.19 - \sqrt{3.19^2 - 4(0.76)}}{2} = \frac{3.19 - 2.671}{2} = 0.2593,\qquad x = 0.5092 .
+G_m&=\frac{\partial\Delta I_D}{\partial\Delta V}
+=\frac{\beta}{2}\frac{4I_{SS}/\beta-2\Delta V^2}{\sqrt{4I_{SS}/\beta-\Delta V^2}},\\
+G_{m0}&=G_m(0)=\sqrt{\beta I_{SS}},\\
+\frac{G_m}{G_{m0}}&=\frac{2-x^2}{\sqrt{4-x^2}},
+\qquad x=\frac{|\Delta V|}{V_{ov}},\quad 0\le x\le\sqrt{2}.
 \end{aligned}
 $$
 
-**90 % drop, $G_m/G_{m0} = 0.1$:**
+The ratio is even in $\Delta V$ and decreases from 1 to 0 as $x$ goes from zero to $\sqrt{2}$. At and beyond the full-steering boundary $G_m=0$ in the ideal model.
+
+### Step 3 — Solve for the required remaining fraction
+
+Let $r=G_m/G_{m0}$ and $u=x^2$. The 10% and 90% drops require $r=0.9$ and $r=0.1$. With $0\le u\le 2$, squaring the first equation gives the quadratic below.
 
 $$
 \begin{aligned}
-(2 - u)^2 &= 0.01(4 - u) \;\Rightarrow\; u^2 - 3.99u + 3.96 = 0,\\
-u &= \frac{3.99 - \sqrt{3.99^2 - 4(3.96)}}{2} = \frac{3.99 - 0.283}{2} = 1.8535,\qquad x = 1.3614 .
+2-u&=r\sqrt{4-u},\\
+u^2-(4-r^2)u+4(1-r^2)&=0,\\
+u&=\frac{4-r^2\ \pm\sqrt{(4-r^2)^2-16(1-r^2)}}{2}.
 \end{aligned}
 $$
 
-In both cases the "+" root ($u = 2.93$ and $u = 2.14$) exceeds 2, beyond full steering; it comes from squaring and is rejected.
+For example, with $r=0.9$ the equation is $u^2-3.19u+0.76=0$. In both cases the larger root exceeds 2, so it lies beyond the full-steering boundary. The smaller roots give the required ratios when substituted in $(2-u)/\sqrt{4-u}$.
 
-### Step 4 — Convert to volts at $I_{SS} = 2$ mA
+| Drop | $r$ | Accepted $u$ | Rejected $u$ | $x=\sqrt{u}$ |
+|---|---|---|---|---|
+| 10% | 0.9 | 0.259326 | 2.930674 | 0.509241 |
+| 90% | 0.1 | 1.853490 | 2.136510 | 1.361429 |
 
-$$
-\begin{aligned}
-\beta &= (134\ \mu\mathrm{A/V^2})(50/0.5) = 13.4\ \mathrm{mA/V^2},\\
-V_{ov} &= \sqrt{\frac{2\ \mathrm{mA}}{13.4\ \mathrm{mA/V^2}}} = 0.3863\ \mathrm{V},\\
-\Delta V_{10\%} &= (0.5092)(0.3863\ \mathrm{V}) = 0.197\ \mathrm{V},\\
-\Delta V_{90\%} &= (1.3614)(0.3863\ \mathrm{V}) = 0.526\ \mathrm{V},\\
-\Delta V_{cut} &= \sqrt2\,(0.3863\ \mathrm{V}) = 0.546\ \mathrm{V}.
-\end{aligned}
-$$
+### Step 4 — Convert to volts and compare
 
-### Step 5 — Comparison with $I_{SS} = 1$ mA
+Use $\beta=(134\ \mu\mathrm{A/V^2})(50/0.5)=13.4\ \mathrm{mA/V^2}$ and $|\Delta V|=xV_{ov}$. The equilibrium overdrives are $\sqrt{(2\ \mathrm{mA})/\beta}\approx0.38633$ V and $\sqrt{(1\ \mathrm{mA})/\beta}\approx0.27318$ V. For example, the 10% drop at 2 mA occurs at $(0.509241)(0.38633\ \mathrm{V})\approx0.197$ V. Applying the same conversion to the other thresholds gives
 
-At 1 mA, $V_{ov} = \sqrt{1/13.4}\ \mathrm{V} = 0.2732$ V, so
+| $I_{SS}$ | 10% drop | 90% drop | Full steering |
+|---|---|---|---|
+| 2 mA | 0.197 V | 0.526 V | 0.546 V |
+| 1 mA | 0.139 V | 0.372 V | 0.386 V |
 
-$$\Delta V_{10\%} = (0.5092)(0.2732\ \mathrm{V}) = 0.139\ \mathrm{V}, \qquad \Delta V_{90\%} = (1.3614)(0.2732\ \mathrm{V}) = 0.372\ \mathrm{V}, \qquad \Delta V_{cut} = 0.386\ \mathrm{V}.$$
+Each threshold is below its corresponding full-steering input. Either sign of the listed input difference gives the same reduction. Since the normalized threshold $x$ is fixed for a given $r$, doubling the tail current multiplies each threshold magnitude by $\sqrt{2}$.
 
-| $I_{SS}$ | $V_{ov}$ | $G_{m0}$ | 10 % drop | 90 % drop | cut-off |
-|---|---|---|---|---|---|
-| 2 mA | 0.386 V | 5.18 mS | 0.197 V | 0.526 V | 0.546 V |
-| 1 mA | 0.273 V | 3.66 mS | 0.139 V | 0.372 V | 0.386 V |
-
-- The linear range scales with $V_{ov} = \sqrt{I_{SS}/\beta}$: doubling the current widens it by $\sqrt2$ ($0.197/0.139 = 1.41$).
-- $G_{m0} = \sqrt{\beta I_{SS}}$ also rises by $\sqrt2$. Reducing $W/L$ would widen the range by the same factor but *lower* $G_m$; increasing the current improves both, at the price of doubled power.
-
-### Result
-
-With $I_{SS} = 2$ mA, $G_m$ drops by 10 % at $|V_{in1} - V_{in2}| \approx 0.197$ V and by 90 % at $\approx 0.526$ V (cut-off 0.546 V). With 1 mA the values are 0.139 V and 0.372 V, i.e. $1/\sqrt2$ of the 2-mA values. The linear range grows by $\sqrt2$ together with the overdrive, while $G_{m0}$ also rises by $\sqrt2$ (from 3.66 to 5.18 mS), at the cost of twice the power.
-
-**Common mistake.** Concluding that the range gets *narrower* at the higher current because the pair has more gain. The range is set by the overdrive, which grows as $\sqrt{I_{SS}}$.
-
-**Common mistake.** Solving a linearized $G_m$ expression, or keeping the extraneous roots of the squared equations, which lie beyond the cut-off voltage.
+**Common mistake:** Keeping a root of the squared equation with $u>2$. There the current is fully steered and $G_m/G_{m0}$ is zero.
