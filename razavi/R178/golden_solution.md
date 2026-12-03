@@ -2,11 +2,14 @@
 
 ## Reference answer
 
-$|A_v| = g_{m1}/g_{m3} \approx 4.2$ with λ = 0; ≈ 3.6 including channel-length modulation.
-- $g_{m1} = \sqrt{2(134\ \mu\times100)(0.5\ \mathrm{mA})} = 3.66$ mS. $M_3$ carries $0.2 \times 0.5 = 0.1$ mA: $g_{m3} = \sqrt{2(38.4\ \mu\times100)(0.1\ \mathrm{mA})} = 0.876$ mS ($1/g_{m3} = 1.14$ kΩ).
-- Half circuit: $|A_v| = g_{m1}(1/g_{m3}\|r_{O1}\|r_{O3}\|r_{O5})$ with $r_{O1} = 20$ kΩ, $r_{O3} = 1/(0.2\times0.1\ \mathrm{m}) = 50$ kΩ, $r_{O5} = 1/(0.2\times0.4\ \mathrm{m}) = 12.5$ kΩ: $3.66\ \mathrm{m}\times 0.974\ \mathrm{k} \approx 3.57$; with λ = 0, $g_{m1}/g_{m3} = 4.18$.
-- (Without $M_5$, $M_6$, the same loads carrying 0.5 mA would give $g_{m1}/g_{m3} = 1.87$; reducing the load current to 20% raises the gain by √5 here, since the W/L is not reduced.)
+The differential gain magnitude is about $3.57\ \mathrm{V/V}$ with the given $\lambda$ values, or $4.18\ \mathrm{V/V}$ when $\lambda=0$.
+
+- At each output, $I_{D1}=I_{SS}/2=0.5\ \mathrm{mA}$, $I_{D5}=0.8I_{D1}=0.4\ \mathrm{mA}$, and $I_{D3}=I_{D1}-I_{D5}=0.1\ \mathrm{mA}$. The square-law relation $g_m=\sqrt{2\mu C_{ox}(W/L)I_D}$ gives $g_{m1}=3.66\ \mathrm{mS}$ and $g_{m3}=0.876\ \mathrm{mS}$.
+- The differential half circuit gives $|A_v|=g_{m1}/(g_{m3}+1/r_{O1}+1/r_{O3}+1/r_{O5})$. From $r_O=1/(\lambda I_D)$, the three resistances are 20, 50 and $12.5\ \mathrm{k}\Omega$, respectively. The gate of $M_5$ is at fixed bias, so its small-signal contribution is $1/r_{O5}$.
 
 ## Grading notes
 
-+2: 4.18 (λ = 0) or ≈ 3.5–3.6 (with $r_O$'s, including $r_{O5}$), ±5%, with $g_{m3}$ evaluated at 0.1 mA. +1: correct structure with one slip, or $r_{O5}$ omitted (≈ 3.9). 0: correct formula, gross numerical error. -2 (asserted as fact): $g_{m3}$ evaluated at 0.5 mA (gain ≈ 1.9), the gain claimed to be 5 times the plain diode-load gain without justification (≈ 9.3), or current sources treated as part of the diode.
+- +2: 4.18 for $\lambda=0$ or about 3.5–3.6 including the output resistances, including $r_{O5}$ (±5%), with $g_{m3}$ evaluated at 0.1 mA.
+- +1: Correct structure with one slip, or omits $r_{O5}$ (gain about 3.9).
+- 0: Correct formula with a gross numerical error.
+- -2 if asserted as fact: Evaluates $g_{m3}$ at 0.5 mA (gain about 1.9), claims a fivefold increase over the plain diode-load gain without justification (gain about 9.3), or treats the current-source transistors as part of the diode load.

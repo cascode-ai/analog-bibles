@@ -2,12 +2,17 @@
 
 ## Reference answer
 
-Gain = 0 for $V_{DD} < 0.8$ V; very small (≪ 1) from 0.8 V to about 1.9 V; a steep rise near 2 V; then a flat plateau $|A_v| \approx g_{m1}/g_{m3} = \sqrt{\mu_n(W/L)_1/[\mu_p(W/L)_3]} \approx 4.2$ (≈ 3.7 with channel-length modulation) from $V_{DD} \approx 2.05$ V to 3 V.
-- No current flows until $V_{DD} > |V_{THP}| = 0.8$ V (the diode loads are off; tail gate ≈ 0.97 V and input gates at 1.2 V are already above $V_{THN}$).
-- From 0.8 V to ≈ 1.9 V the current grows, but the drains of $M_1$, $M_2$ sit only tens to hundreds of mV above ground: $M_1$, $M_2$ and the tail are in triode, $g_{m1} = \beta V_{DS}$ is small, and the gain is ≈ 0.004 at 1.0 V, 0.065 at 1.5 V, 0.10 at 1.6 V, 0.25 at 1.8 V.
-- $M_1$ saturates when $V_X = V_{in,CM} - V_{TH1} \approx 1.2 - 0.756 = 0.44$ V, i.e. at $V_{DD} = 0.44 + |V_{GS3}| \approx 0.44 + 1.60 = 2.05$ V (2.11 V without body effect). Above it $|A_v| = g_{m1}/g_{m3} = 2.59\ \mathrm{mS}/0.62\ \mathrm{mS} = 4.18$, independent of $V_{DD}$; with λ, $g_{m1}(1/g_{m3}\|r_{O1}\|r_{O3}) = 2.59\ \mathrm{m}\times(1.61\ \mathrm{k}\|40\ \mathrm{k}\|20\ \mathrm{k}) \approx 3.7$.
-- Since $V_{in,CM} = 1.2$ V is just below the minimum CM level (≈ 1.23 V with body effect), the tail sits slightly in triode ($V_P \approx 0.25$ V < 0.273 V, current ≈ 0.497 mA); the plateau gain is not affected because $g_{m1}/g_{m3}$ does not depend on the current.
+The differential gain magnitude is zero up to 0.80 V, rises while the input NMOS pair is in triode, and reaches a plateau near 2.05 V.
+
+- The onset is $V_{DD}=|V_{THP}|$. The saturation boundary is $V_{DD}=V_{in,CM}-V_{TH1}+|V_{GS3}|\approx2.048$ V, evaluated at the actual branch current (about 0.248 mA).
+- At 1.50 V and 2.00 V the gain without $\lambda$ is about 0.065 and 1.59 V/V, respectively.
+- With $\beta=\mu C_{ox}(W/L)$, the plateau without $\lambda$ is $g_{m1}/g_{m3}=\sqrt{\beta_n/\beta_p}\approx4.18$ V/V. With $\lambda$ included as an incremental shunt conductance at the same DC bias, it is about 3.73 V/V.
+
+![Differential gain magnitude versus supply voltage, with two gain models](/q/R173/solution-gain.svg)
 
 ## Grading notes
 
-+2: zero gain below ≈ 0.8 V, small gain while the input pair is in triode, plateau ≈ 4.2 (or ≈ 3.7 with λ) starting near $V_{DD}$ ≈ 2.05–2.1 V, flat to 3 V. +1: plateau and break point right but the low-$V_{DD}$ part wrong (e.g., gain rising linearly from 0 V), or break point off by > 0.15 V. 0: only the plateau value. -2 (asserted as fact): gain proportional to $V_{DD}$ above the break point (resistive-load behaviour), plateau from a wrong formula (e.g., $g_{m1}/g_{m3}$ with $\mu_p$ and $\mu_n$ swapped, ≈ 0.24), or gain nonzero for $V_{DD} < 0.8$ V.
+- +2: Zero gain below about 0.8 V, small gain in triode, and a plateau near 4.2 (or 3.7 with $\lambda$) starting near 2.05–2.1 V and lasting to 3 V.
+- +1: Correct plateau and breakpoint with an incorrect low-supply curve, such as a linear rise from 0 V, or breakpoint error greater than 0.15 V.
+- 0: Only the plateau value.
+- -2 (asserted as fact): Gain proportional to supply above the breakpoint, plateau from an incorrect formula (such as 0.24 from swapping the mobilities), or nonzero gain below 0.8 V.

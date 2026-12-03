@@ -2,11 +2,22 @@
 
 ## Reference answer
 
-Gain ≈ 2.4 ($g_{m1}/g_{m3} = 2.64$ if λ is neglected); $V_{in,CM,min} \approx 1.46$ V (1.37 V without body effect); each output can swing only between ≈ 1.18 V and 2.2 V (≈ 1.0 V pp single-ended, ≈ ±1.0 V, i.e. ≈ 2.0 V pp, differential), limited by the diode loads rather than by the input pair.
-- $g_{m1} = \sqrt{2(13.4\ \mathrm{m})(0.5\ \mathrm{m})} = 3.66$ mS; $g_{m3} = \sqrt{2(38.4\ \mu\times50)(0.5\ \mathrm{m})} = 1.39$ mS ($1/g_{m3} = 722$ Ω); $r_{O1} = 20$ kΩ, $r_{O3} = 10$ kΩ. $|A_v| = g_{m1}(1/g_{m3}\|r_{O1}\|r_{O3}) = 3.66\ \mathrm{m}\times 651\ \Omega = 2.38$.
-- Minimum CM: $V_P = 0.4$ V, overdrive of $M_1$ = 0.273 V, $V_{TH1}(V_{SB} = 0.4) = 0.786$ V: $V_{in,CM} = 0.4 + 0.273 + 0.786 = 1.46$ V.
-- With this CM level and zero differential input, $M_1$ stays saturated down to $V_{in,CM} - V_{TH1} = 0.4 + 0.273 = 0.673$ V; at full steering ($|V_{in1}-V_{in2}| \approx 0.386$ V) the tail node rises to ≈ 0.467 V, $V_{TH1} \approx 0.80$ V and the conducting device needs $V_D \ge 1.653 - 0.80 \approx 0.85$ V. But a diode-connected load gives $V_{out} = V_{DD} - |V_{THP}| - \sqrt{2I_D/\beta_p}$ with $\beta_p = 1.92\ \mathrm{mA/V^2}$: from 2.2 V ($I_D \to 0$) down to only $3 - 0.8 - 1.02 = 1.18$ V ($I_D = I_{SS}$), with the CM level at 1.48 V. So each output covers 1.18–2.2 V and $V_{out1} - V_{out2}$ reaches ±1.02 V at full current steering; neither the 0.673-V nor the 0.85-V limit is reached, and the tail headroom only grows as the pair steers.
+### Differential voltage gain
+
+$|A_v|=g_{m1}/(g_{m3}+1/r_{O1}+1/r_{O3})\approx 2.38\ \mathrm{V/V}$, or $2.64\ \mathrm{V/V}$ for $\lambda=0$. At $I_D=I_{SS}/2=0.5\ \mathrm{mA}$, $g_m=\sqrt{2\mu C_{ox}(W/L)I_D}$ gives $g_{m1}=3.66\ \mathrm{mS}$ and $g_{m3}=1.386\ \mathrm{mS}$. From $r_O=1/(\lambda I_D)$, the respective resistances are 20 and $10\ \mathrm{k}\Omega$.
+
+### Minimum input common-mode voltage
+
+With square-law DC bias and $V_P=V_{SB1}=0.4\ \mathrm{V}$, $V_{ov1}=0.273\ \mathrm{V}$, and the body-effect threshold $V_{TH1}=0.786\ \mathrm{V}$, $V_{in,CM,min}=V_P+V_{TH1}+V_{ov1}\approx1.46\ \mathrm{V}$ (1.37 V without body effect).
+
+### Maximum output swing
+
+Each output spans approximately $1.18$–$2.20\ \mathrm{V}$, or $1.02\ \mathrm{V}$ peak-to-peak. The differential output reaches $\pm1.02\ \mathrm{V}$, or $2.04\ \mathrm{V}$ peak-to-peak. The endpoints follow from $V_{\mathrm{out}}=V_{DD}-|V_{THP}|-\sqrt{2I_D/\beta_p}$ with $0\le I_D\le I_{SS}$ and $\beta_p=\mu_pC_{ox}(W/L)_3=1.92\ \mathrm{mA/V^2}$. The limiting voltage approached at cutoff is $2.20\ \mathrm{V}$. The lowest output stays above the conducting NMOS saturation limit, at most $0.853\ \mathrm{V}$ up to full current steering.
 
 ## Grading notes
 
-Three parts: gain, minimum CM, swing. +2: gain ≈ 2.4 (or 2.64 with λ = 0), $V_{in,CM,min}$ ≈ 1.46 V (body effect), and the swing limited by the diode loads (≈ 1.18–2.2 V per output, ≈ 1 V pp single-ended or ≈ 2 V pp differential). +1: body effect neglected in the CM level (1.37 V) with the rest right, or a slip in one number. 0: gain and CM level right but the swing taken as $V_{DD} - |V_{THP}|$ down to $V_{in,CM} - V_{TH1}$ (≈ 1.53 V per output) without checking that the diode cannot reach the lower limit. -2 (asserted as fact): gain from a wrong formula (e.g., $g_{m1}(r_{O1}\|r_{O3})$ ≈ 24 for diode loads), output allowed to reach $V_{DD}$, or minimum CM without the 0.4-V tail headroom. Including λ in the dc bias equations ($I_D = \tfrac12\beta V_{ov}^2(1 + \lambda V_{DS})$) is an acceptable alternative: it gives $|V_{GS3}|$ ≈ 1.44 V, $V_{in,CM,min}$ ≈ 1.445 V, gain ≈ 2.25–2.3, and a diode-limited swing of ≈ 1.32–2.2 V per output (≈ ±0.88 V differential); grade such answers on the same scale as the λ-free values.
+- +2: Gain about 2.4 (or 2.64 for $\lambda=0$), minimum input common-mode voltage about 1.46 V with body effect, and diode-limited swing of about 1.18–2.20 V at each output (about 1 V peak-to-peak single-ended or 2 V peak-to-peak differential).
+- +1: Neglects body effect in the common-mode calculation (1.37 V) with the rest correct, or makes one numerical slip.
+- 0: Correct gain and minimum common-mode level, but uses $V_{DD}-|V_{THP}|$ and $V_{in,CM}-V_{TH1}$ as the swing endpoints (about 1.53 V per output) without checking the attainable diode current.
+- -2 if asserted as fact: Uses an incorrect gain formula such as $g_{m1}(r_{O1}\parallel r_{O3})\approx24$, allows the output to reach $V_{DD}$, or omits the 0.4 V tail headroom from the minimum common-mode level.
+- Accept the DC model $I_D=\tfrac12\beta V_{ov}^2(1+\lambda V_{DS})$ using $V_{SD}$ for PMOS and current magnitudes. It gives $|V_{GS3}|\approx1.44\ \mathrm{V}$, $V_{in,CM,min}\approx1.445\ \mathrm{V}$, gain magnitude about 2.25–2.3, and a diode-limited range of about 1.32–2.20 V per output (differential peaks of about $\pm0.88\ \mathrm{V}$). Apply the same grading scale.

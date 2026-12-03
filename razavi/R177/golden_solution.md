@@ -2,11 +2,21 @@
 
 ## Reference answer
 
-Gain ≈ 24.4; $V_{in,CM,min} \approx 1.46$ V (1.37 V without body effect); each output can swing from 0.67 V to 2.28 V, ≈ 1.6 V pp single-ended (≈ 3.2 V pp differential).
-- $g_{m1} = 3.66$ mS, $r_{O1} = 1/(0.1\times0.5\ \mathrm{m}) = 20$ kΩ, $r_{O3} = 1/(0.2\times0.5\ \mathrm{m}) = 10$ kΩ: $|A_v| = g_{m1}(r_{O1}\|r_{O3}) = 3.66\ \mathrm{mS}\times 6.67\ \mathrm{k\Omega} = 24.4$.
-- Minimum CM: $0.4 + 0.273 + V_{TH1}(0.4\ \mathrm{V}) = 0.4 + 0.273 + 0.786 = 1.46$ V.
-- Lower output limit: $V_{in,CM} - V_{TH1} = 0.4 + 0.273 = 0.673$ V. Upper limit: $M_3$ saturated, $V_{DD} - |V_{GS3} - V_{TH3}|$ with $|V_{GS3} - V_{TH3}| = \sqrt{2(0.5\ \mathrm{m})/(38.4\ \mu\times 50)} = 0.722$ V, i.e. 2.278 V. Swing 2.278 − 0.673 = 1.61 V per output, 3.21 V pp differential (output CM must be held near 1.48 V, e.g. by common-mode feedback).
+### Differential voltage gain
+
+$|A_v|=g_{m1}(r_{O1}\parallel r_{O3})\approx24.4\ \mathrm{V/V}$. At $I_D=I_{SS}/2=0.5\ \mathrm{mA}$, $g_{m1}=\sqrt{2\mu_nC_{ox}(W/L)_1 I_D}=3.66\ \mathrm{mS}$. From $r_O=1/(\lambda I_D)$, $r_{O1}=20\ \mathrm{k}\Omega$ and $r_{O3}=10\ \mathrm{k}\Omega$.
+
+### Minimum input common-mode voltage
+
+With square-law DC bias, at $V_P=V_{SB1}=0.4\ \mathrm{V}$ the body-effect threshold is $V_{TH1}=0.786\ \mathrm{V}$ and the NMOS overdrive is $V_{ov1}=0.273\ \mathrm{V}$. Thus $V_{in,CM,min}=V_P+V_{TH1}+V_{ov1}\approx1.46\ \mathrm{V}$ (1.37 V without body effect).
+
+### Maximum output swing
+
+Using the balanced bias to estimate saturation headroom, the NMOS sets the lower limit $V_P+V_{ov1}=0.673\ \mathrm{V}$, and the fixed-bias PMOS sets the upper limit $V_{DD}-V_{ov3}=2.278\ \mathrm{V}$, with $V_{ov3}=\sqrt{2I_D/[\mu_pC_{ox}(W/L)_3]}=0.722\ \mathrm{V}$. The window is $1.61\ \mathrm{V}$ peak-to-peak at each output. The corresponding symmetric differential swing is about $3.21\ \mathrm{V}$ peak-to-peak if the output common-mode level is held near the midpoint, $1.48\ \mathrm{V}$.
 
 ## Grading notes
 
-Three parts: gain, minimum CM, swing. +2: gain ≈ 24.4 (±5%), $V_{in,CM,min}$ ≈ 1.46 V, swing ≈ 1.6 V pp per output (or ≈ 3.2 V pp differential). +1: body effect neglected in the CM level (1.37 V; the swing limits are unchanged), a stated λp ∝ 1/L choice (λp = 0.1 V⁻¹, gain ≈ 36.6), or one slip. 0: two of the three parts right. -2 (asserted as fact): gain $g_{m1}/g_{m3}$ (diode formula), upper output limit $V_{DD}$ or $V_{DD} - |V_{THP}|$, or the PMOS overdrive computed with $\mu_nC_{ox}$.
+- +2: Gain about 24.4 (±5%), $V_{in,CM,min}$ about 1.46 V, and swing about 1.6 V peak-to-peak at each output (or 3.2 V peak-to-peak differential).
+- +1: Neglects body effect in the minimum common-mode level (1.37 V, with the swing limits unchanged), explicitly rescales $\lambda_p$ as $1/L$ ($\lambda_p=0.1\ \mathrm{V^{-1}}$, gain about 36.6), or makes one slip. The specified $\lambda_p$ applies to the given length for full credit.
+- 0: Two of the three parts correct.
+- -2 if asserted as fact: Uses $g_{m1}/g_{m3}$ for the gain, uses $V_{DD}$ or $V_{DD}-|V_{THP}|$ for the upper output limit, or computes the PMOS overdrive using $\mu_nC_{ox}$.

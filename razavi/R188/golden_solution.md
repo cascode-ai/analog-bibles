@@ -2,9 +2,14 @@
 
 ## Reference answer
 
-$V_{out} = 0$ for the whole sweep (symmetric circuit, identical output voltages; $R_1$ and $R_2$ carry no current).
-- (Common output level, for reference: between $V_{DD} - |V_{THP}|$ (square-law limit) and $V_{DD}$ (subthreshold conduction) while the pair is off, then falling to $V_{DD} - |V_{GS3}(I_{SS}/2)|$ once the tail saturates.)
+The equal gate voltages and matched branches give equal output voltages. The resistor string carries zero current.
+
+$$V_{out}=V_X-V_Y=0,\qquad 0\le V_{in1}=V_{in2}\le3\ \mathrm{V}.$$
+
+![Zero differential output during the common-mode sweep](/q/R188/solution-transfer.svg)
 
 ## Grading notes
 
-+2: $V_{out} = 0$ throughout, by symmetry (comments on the common level are a bonus). 0: describes only a single-ended output-node voltage as "$V_{out}$" without stating that the differential output is zero. -2 (asserted as fact): a nonzero differential $V_{out}$ varying with the common input.
+- +2: Zero differential output throughout, justified by symmetry. Comments on the common level are a bonus.
+- 0: Only a single-ended output voltage is described as $V_{out}$, with no zero differential result.
+- -2 (asserted as fact): A nonzero differential output that varies with the common input.

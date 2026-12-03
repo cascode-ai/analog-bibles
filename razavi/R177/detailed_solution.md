@@ -1,12 +1,14 @@
 # Detailed solution - R177
 
-**Approach.** (1) With PMOS current-source loads, each output sees only output resistances, so the half-circuit gain is $g_{m1}(r_{O1}\parallel r_{O3})$. (2) The minimum input common-mode level stacks the 0.4-V tail headroom, the overdrive of $M_1$ and its body-affected threshold. (3) Each output may move between the point where $M_1$ leaves saturation (bottom) and the point where $M_3$ leaves saturation (top).
+**Approach:** (1) With PMOS current-source loads, each output sees only output resistances, so the half-circuit gain is $g_{m1}(r_{O1}\parallel r_{O3})$. (2) The minimum input common-mode level stacks the 0.4-V tail headroom, the overdrive of $M_1$ and its body-affected threshold. (3) Each output may move between the point where $M_1$ leaves saturation (bottom) and the point where $M_3$ leaves saturation (top).
 
 ### Step 1 — Small-signal parameters
 
+Let $\beta_n=\mu_nC_{ox}(W/L)_1$ and $\beta_p=\mu_pC_{ox}(W/L)_3$. Use the saturation square law $I_D=\beta V_{ov}^2/2$ for DC bias, giving $V_{ov}=\sqrt{2I_D/\beta}$ and $g_m=\sqrt{2\beta I_D}$. Account for channel-length modulation in the small-signal model with $r_O\approx1/(\lambda I_D)$. Currents and overdrives are magnitudes.
+
 At equilibrium each branch, and each PMOS load, carries $I_{SS}/2 = 0.5$ mA.
 
-**Input devices** ($\mu_nC_{ox}(W/L) = (134\ \mu\mathrm{A/V^2})(50/0.5) = 13.4\ \mathrm{mA/V^2}$):
+Input devices ($\mu_nC_{ox}(W/L) = (134\ \mu\mathrm{A/V^2})(50/0.5) = 13.4\ \mathrm{mA/V^2}$):
 
 $$
 \begin{aligned}
@@ -15,11 +17,13 @@ r_{O1} &= \frac{1}{\lambda_nI_D} = \frac{1}{(0.1\ \mathrm{V^{-1}})(0.5\ \mathrm{
 \end{aligned}
 $$
 
-**PMOS loads** ($\lambda_p = 0.2\ \mathrm{V^{-1}}$, used as given for $L = 1\ \mu$m):
+PMOS loads ($\lambda_p = 0.2\ \mathrm{V^{-1}}$, used as given for $L = 1\ \mu$m):
 
 $$r_{O3} = \frac{1}{\lambda_pI_D} = \frac{1}{(0.2\ \mathrm{V^{-1}})(0.5\ \mathrm{mA})} = 10\ \mathrm{k}\Omega .$$
 
 ### Step 2 — Differential voltage gain
+
+Let $v_{in}$ be the voltage difference between the input terminals. In differential mode the two branch-current increments are opposite, so the common source node $P$ is at ac ground and the NMOS source-to-bulk voltage has no small-signal change. With $G_X$ the total small-signal load conductance at $X$, KCL gives $G_Xv_X+g_{m1}v_{in}/2=0$. Since $v_Y=-v_X$, $A_v=(v_X-v_Y)/v_{in}=-g_{m1}/G_X$. Here $G_X=1/r_{O1}+1/r_{O3}$.
 
 With $P$ at ac ground, each half is a common-source stage. The gate ($V_b$) and source ($V_{DD}$) of $M_3$ are ac grounds, so it contributes only $r_{O3}$, in parallel with $r_{O1}$:
 
@@ -41,47 +45,42 @@ $$V_{ov1} = \sqrt{\frac{2(0.5\ \mathrm{mA})}{13.4\ \mathrm{mA/V^2}}} = 0.273\ \m
 
 The source of $M_1$ is 0.4 V above its grounded bulk, so
 
-$$V_{TH1} = 0.7 + 0.45\left(\sqrt{0.9 + 0.4} - \sqrt{0.9}\right) = 0.7 + 0.45(1.1402 - 0.9487) = 0.786\ \mathrm{V},$$
+$$
+V_{TH1}(V_{SB1})=V_{TH0}+\gamma\left(\sqrt{2|\phi_F|+V_{SB1}}-\sqrt{2|\phi_F|}\right),
+$$
 
-$$V_{in,CM,min} = 0.4 + 0.273 + 0.786 = 1.46\ \mathrm{V}.$$
+$$
+V_{TH1}(0.4\ \mathrm V)
+=0.7\ \mathrm V+(0.45\ \mathrm{V}^{1/2})\left(\sqrt{1.3\ \mathrm V}-\sqrt{0.9\ \mathrm V}\right)
+\approx0.786\ \mathrm V.
+$$
+
+$$V_{in,CM,min} = V_P+V_{TH1}+V_{ov1} =(0.4+0.273+0.786)\ \mathrm V\approx1.46\ \mathrm V.$$
 
 (Without body effect: 1.37 V.)
 
-### Step 4 — Lower limit of each output
+### Step 4 — Output saturation window
 
-$M_1$ stays saturated while $V_X \ge V_{in,CM} - V_{TH1}$ (the input swing is small). With $V_{in,CM} = 1.46$ V:
+Estimate the output headroom at the balanced bias from Step 3. For the NMOS, $V_{DS1}\ge V_{ov1}$ implies $V_X\ge V_P+V_{ov1}$. Treat the changes in terminal voltages due to the differential input as small to obtain the lower limit.
 
-$$V_{out,min} = 1.46 - 0.786 = 0.673\ \mathrm{V},$$
+$$V_{\mathrm{out,min}}\approx V_P+V_{ov1}=0.4\ \mathrm V+0.273\ \mathrm V=0.673\ \mathrm V.$$
 
-which is simply $V_P + V_{ov1} = 0.4 + 0.273$ V.
+For the fixed-gate PMOS, $V_{SD3}=V_{DD}-V_X$ and saturation requires $V_{SD3}\ge V_{ov3}$. At the balanced current $I_{D3}=0.5\ \mathrm{mA}$, the square law from Step 1 gives
 
-### Step 5 — Upper limit of each output
+$$V_{ov3}=\sqrt{\frac{2I_{D3}}{\beta_p}}
+=\sqrt{\frac{2(0.5\ \mathrm{mA})}{1.92\ \mathrm{mA/V^2}}}
+=0.722\ \mathrm V.$$
 
-$M_3$ stays saturated while $V_{SD3} \ge |V_{GS3}| - |V_{TH3}|$. With 0.5 mA and $\mu_pC_{ox}(W/L)_3 = (38.4\ \mu\mathrm{A/V^2})(50/1) = 1.92\ \mathrm{mA/V^2}$:
+Thus $V_{\mathrm{out,max}}=V_{DD}-V_{ov3}=3.0\ \mathrm V-0.722\ \mathrm V=2.278\ \mathrm V$. The same window applies to the other side at this level of approximation.
 
-$$|V_{GS3} - V_{TH3}| = \sqrt{\frac{2(0.5\ \mathrm{mA})}{1.92\ \mathrm{mA/V^2}}} = \sqrt{0.521\ \mathrm{V^2}} = 0.722\ \mathrm{V},$$
+### Step 5 — Maximum symmetric swing
 
-$$V_{out,max} = V_{DD} - |V_{GS3} - V_{TH3}| = 3 - 0.722 = 2.278\ \mathrm{V}.$$
+The single-ended peak-to-peak span is $V_{\mathrm{out,max}}-V_{\mathrm{out,min}}\approx1.61\ \mathrm V$. If the output common-mode level is set at the midpoint $(V_{\mathrm{out,max}}+V_{\mathrm{out,min}})/2\approx1.48\ \mathrm V$, the two outputs can approach opposite limits. Exchanging the outputs reverses the sign of their difference, so the peak-to-peak differential swing is $2(V_{\mathrm{out,max}}-V_{\mathrm{out,min}})\approx3.21\ \mathrm V$.
 
-### Step 6 — Maximum swing
+These values estimate saturation headroom at the balanced bias. The quiescent output common mode depends on the load bias and the device output conductances. To hold it near the midpoint, common-mode feedback or biasing for the given operating condition can be used. For actual limits under large differential drive, recheck saturation and tail headroom with the shifted gate voltages, common source voltage and branch currents.
 
-$$
-\begin{aligned}
-\text{per output:}\quad & V_{out,max} - V_{out,min} = 2.278 - 0.673 = 1.61\ \mathrm{V}\ \text{peak-to-peak},\\
-\text{differential:}\quad & 2\times 1.61 = 3.21\ \mathrm{V}\ \text{peak-to-peak}.
-\end{aligned}
-$$
+**Common mistake:** Using the diode-load gain formula $g_{m1}/g_{m3}$. The gates of $M_3$ and $M_4$ are at fixed bias $V_b$, so the small-signal load is set by each device's output resistance.
 
-The full symmetric swing needs the output common-mode level at the midpoint, $(2.278 + 0.673)/2 \approx 1.48$ V. With current-source loads the high-impedance outputs do not fix this level themselves, so in practice common-mode feedback must hold it there.
+**Common mistake:** Taking the upper output limit as $V_{DD}$ or $V_{DD} - |V_{THP}|$. The PMOS current source stays saturated only while its source–drain voltage exceeds its *overdrive* (0.72 V), so the output can rise to 2.28 V and no further.
 
-### Result
-
-- **Gain:** $|A_v| = g_{m1}(r_{O1}\parallel r_{O3}) = (3.66\ \mathrm{mS})(6.67\ \mathrm{k}\Omega) \approx 24.4$.
-- **Minimum input CM level:** $V_{in,CM,min} = 0.4 + 0.273 + 0.786 \approx 1.46$ V (1.37 V without body effect).
-- **Maximum swing:** each output from $V_{in,CM} - V_{TH1} = 0.673$ V to $V_{DD} - |V_{GS3} - V_{TH3}| = 2.28$ V, i.e. about 1.6 V peak-to-peak single-ended, or about 3.2 V peak-to-peak differential (with the output CM level held near 1.48 V).
-
-**Common mistake.** Using the diode-load formula $g_{m1}/g_{m3}$. The gates of $M_3$, $M_4$ are at a fixed $V_b$, so the loads are current sources with resistance $r_{O3}$, not $1/g_{m3}$.
-
-**Common mistake.** Taking the upper output limit as $V_{DD}$ or $V_{DD} - |V_{THP}|$. The PMOS current source stays saturated only while its source–drain voltage exceeds its *overdrive* (0.72 V), so the output can rise to 2.28 V and no further.
-
-**Common mistake.** Computing the PMOS overdrive with $\mu_nC_{ox}$ instead of $\mu_pC_{ox} = 38.4\ \mu\mathrm{A/V^2}$.
+**Common mistake:** Computing the PMOS overdrive with $\mu_nC_{ox}$ instead of $\mu_pC_{ox} = 38.4\ \mu\mathrm{A/V^2}$.
