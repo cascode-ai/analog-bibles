@@ -306,7 +306,17 @@ body[data-mode="browse"] .steps { margin-left: auto; }
 .formula-display { position: relative; display: block; margin-block: 1.6em; }
 .formula-display > .formula-copy-button { inset-block-start: 4px; inset-inline-end: 4px; }
 :is(.solution-content, .question-panel) .md .formula-display > .katex-display {
-  margin-block: 0; padding-inline-end: 2rem;
+  margin-block: 0;
+}
+@media screen {
+  /* Leave the copy button outside the horizontally scrollable equation. */
+  .formula-display { padding-inline-end: 2rem; }
+}
+@media screen and (hover: hover) {
+  .formula-display > .formula-copy-button { opacity: 0; pointer-events: none; }
+  .formula-display:is(:hover, :focus-within) > .formula-copy-button {
+    opacity: 1; pointer-events: auto;
+  }
 }
 .export-menu { position: relative; margin-inline-start: auto; }
 .export-menu > summary { list-style: none; }
