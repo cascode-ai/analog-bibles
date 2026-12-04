@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 730 824" role="img" aria-labelledby="plot-title plot-desc">
+ <title id="plot-title">参考电流扫描</title>
+ <desc id="plot-desc">正电流分支的 X 上升、Y 下降。零参考电流处的标记表示右极限。</desc>
+ <rect width="730" height="824" fill="#ffffff"/>
+ <g fill="#223b4b" font-family="Segoe UI, Microsoft YaHei, sans-serif">
+ 
+ <text x="113" y="40" font-size="17">参考电流扫描</text>
+ <rect x="656.14" y="77" width="23.86" height="213" fill="#eef3f6"/>
+ 
+ <line x1="113" x2="680" y1="278" y2="278" stroke="#dce7ee"/><line x1="107" x2="113" y1="278" y2="278" stroke="#3d596d"/><text x="100" y="283" font-size="14" text-anchor="end">0</text>
+<line x1="113" x2="680" y1="218.313" y2="218.313" stroke="#dce7ee"/><line x1="107" x2="113" y1="218.313" y2="218.313" stroke="#3d596d"/><text x="100" y="223.313" font-size="14" text-anchor="end">1</text>
+<line x1="113" x2="680" y1="158.625" y2="158.625" stroke="#dce7ee"/><line x1="107" x2="113" y1="158.625" y2="158.625" stroke="#3d596d"/><text x="100" y="163.625" font-size="14" text-anchor="end">2</text>
+<line x1="113" x2="680" y1="98.938" y2="98.938" stroke="#dce7ee"/><line x1="107" x2="113" y1="98.938" y2="98.938" stroke="#3d596d"/><text x="100" y="103.938" font-size="14" text-anchor="end">3</text>
+ <line x1="656.14" x2="656.14" y1="77" y2="290" stroke="#99afbe" stroke-dasharray="4 4"/>
+ <path d="M 113 77 V 290 H 680" fill="none" stroke="#3d596d" stroke-width="1.5"/>
+ <line x1="113" x2="113" y1="290" y2="296" stroke="#3d596d"/><text x="113" y="314" font-size="14" text-anchor="middle">0</text>
+<line x1="189.622" x2="189.622" y1="290" y2="296" stroke="#3d596d"/><text x="189.622" y="314" font-size="14" text-anchor="middle">1</text>
+<line x1="266.243" x2="266.243" y1="290" y2="296" stroke="#3d596d"/><text x="266.243" y="314" font-size="14" text-anchor="middle">2</text>
+<line x1="342.865" x2="342.865" y1="290" y2="296" stroke="#3d596d"/><text x="342.865" y="314" font-size="14" text-anchor="middle">3</text>
+<line x1="419.486" x2="419.486" y1="290" y2="296" stroke="#3d596d"/><text x="419.486" y="314" font-size="14" text-anchor="middle">4</text>
+<line x1="496.108" x2="496.108" y1="290" y2="296" stroke="#3d596d"/><text x="496.108" y="314" font-size="14" text-anchor="middle">5</text>
+<line x1="572.73" x2="572.73" y1="290" y2="296" stroke="#3d596d"/><text x="572.73" y="314" font-size="14" text-anchor="middle">6</text>
+<line x1="656.14" x2="656.14" y1="290" y2="296" stroke="#3d596d"/><text x="656.14" y="314" font-size="14" text-anchor="middle">7.089</text>
+ <path d="M 113 190.434 L 113.003 190.329 L 113.01 190.223 L 113.023 190.116 L 113.041 190.008 L 113.064 189.898 L 113.092 189.787 L 113.126 189.675 L 113.164 189.562 L 113.208 189.447 L 113.257 189.332 L 113.311 189.215 L 113.37 189.097 L 113.434 188.977 L 113.503 188.857 L 113.578 188.735 L 113.657 188.613 L 113.742 188.489 L 113.832 188.364 L 113.927 188.238 L 114.027 188.111" stroke="#086c9a" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 114.027 188.111 L 114.206 187.898 L 114.744 187.342 L 115.64 186.575 L 116.894 185.675 L 118.507 184.68 L 120.478 183.611 L 122.808 182.48 L 125.496 181.293 L 128.543 180.057 L 131.948 178.774 L 135.711 177.45 L 139.833 176.086 L 144.313 174.685 L 149.152 173.25 L 154.349 171.782 L 159.905 170.284 L 165.819 168.757 L 172.091 167.203 L 178.722 165.623 L 185.711 164.019 L 193.059 162.391 L 200.765 160.742 L 208.829 159.072 L 217.252 157.383 L 226.034 155.675 L 235.173 153.949 L 244.672 152.206 L 254.528 150.448 L 264.743 148.674 L 275.317 146.886 L 286.249 145.083 L 297.539 143.268 L 309.188 141.44 L 321.195 139.6 L 333.56 137.749 L 346.284 135.887 L 359.367 134.014 L 372.807 132.131 L 386.607 130.239 L 400.764 128.338 L 415.28 126.427 L 430.155 124.509 L 445.388 122.582 L 460.979 120.648 L 476.929 118.706 L 493.237 116.757 L 509.904 114.801 L 526.929 112.839 L 544.312 110.87 L 562.054 108.895 L 580.155 106.914 L 598.613 104.928 L 617.43 102.936 L 636.606 100.939 L 656.14 98.938" stroke="#086c9a" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 113 232.215 L 113.003 232.409 L 113.01 232.602 L 113.023 232.793 L 113.041 232.983 L 113.064 233.172 L 113.092 233.359 L 113.126 233.545 L 113.164 233.731 L 113.208 233.914 L 113.257 234.097 L 113.311 234.279 L 113.37 234.459 L 113.434 234.638 L 113.503 234.816 L 113.578 234.993 L 113.657 235.169 L 113.742 235.344 L 113.832 235.517 L 113.927 235.69 L 114.027 235.861" stroke="#a44d25" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 114.027 235.861 L 114.206 236.142 L 114.744 236.845 L 115.64 237.749 L 116.894 238.728 L 118.507 239.722 L 120.478 240.705 L 122.808 241.664 L 125.496 242.593 L 128.543 243.49 L 131.948 244.354 L 135.711 245.185 L 139.833 245.983 L 144.313 246.75 L 149.152 247.487 L 154.349 248.195 L 159.905 248.875 L 165.819 249.529 L 172.091 250.157 L 178.722 250.761 L 185.711 251.343 L 193.059 251.902 L 200.765 252.441 L 208.829 252.96 L 217.252 253.46 L 226.034 253.943 L 235.173 254.408 L 244.672 254.857 L 254.528 255.29 L 264.743 255.709 L 275.317 256.113 L 286.249 256.505 L 297.539 256.883 L 309.188 257.249 L 321.195 257.603 L 333.56 257.946 L 346.284 258.278 L 359.367 258.6 L 372.807 258.913 L 386.607 259.216 L 400.764 259.51 L 415.28 259.795 L 430.155 260.072 L 445.388 260.341 L 460.979 260.602 L 476.929 260.856 L 493.237 261.104 L 509.904 261.344 L 526.929 261.578 L 544.312 261.806 L 562.054 262.027 L 580.155 262.243 L 598.613 262.454 L 617.43 262.659 L 636.606 262.858 L 656.14 263.053" stroke="#a44d25" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+ <circle cx="113" cy="190.434" r="3.7" fill="#ffffff" stroke="#086c9a" stroke-width="1.8"/>
+<circle cx="113" cy="232.215" r="3.7" fill="#ffffff" stroke="#a44d25" stroke-width="1.8"/>
+ <text x="397" y="342" font-size="16" text-anchor="middle">参考电流 I<tspan font-size="11" dy="3">REF</tspan><tspan dy="-3"> (mA)</tspan></text>
+ <text x="35" y="183.5" font-size="16" text-anchor="middle" transform="rotate(-90 35 183.5)">节点电压 (V)</text>
+ <text x="113" y="391" font-size="17">小电流区放大</text>
+ <rect x="113" y="428" width="63.315" height="215" fill="#eaf4f9"/>
+ <text x="179.15" y="418" font-size="13" text-anchor="middle">M₄ 转换</text>
+<text x="472.1" y="418" font-size="13" text-anchor="middle">M₁、M₄ 线性区</text>
+ <line x1="113" x2="680" y1="631" y2="631" stroke="#dce7ee"/><line x1="107" x2="113" y1="631" y2="631" stroke="#3d596d"/><text x="100" y="636" font-size="14" text-anchor="end">0</text>
+<line x1="113" x2="680" y1="588.111" y2="588.111" stroke="#dce7ee"/><line x1="107" x2="113" y1="588.111" y2="588.111" stroke="#3d596d"/><text x="100" y="593.111" font-size="14" text-anchor="end">0.4</text>
+<line x1="113" x2="680" y1="545.222" y2="545.222" stroke="#dce7ee"/><line x1="107" x2="113" y1="545.222" y2="545.222" stroke="#3d596d"/><text x="100" y="550.222" font-size="14" text-anchor="end">0.8</text>
+<line x1="113" x2="680" y1="502.333" y2="502.333" stroke="#dce7ee"/><line x1="107" x2="113" y1="502.333" y2="502.333" stroke="#3d596d"/><text x="100" y="507.333" font-size="14" text-anchor="end">1.2</text>
+<line x1="113" x2="680" y1="459.444" y2="459.444" stroke="#dce7ee"/><line x1="107" x2="113" y1="459.444" y2="459.444" stroke="#3d596d"/><text x="100" y="464.444" font-size="14" text-anchor="end">1.6</text>
+ <line x1="176.315" x2="176.315" y1="428" y2="643" stroke="#99afbe" stroke-dasharray="4 4"/>
+ <path d="M 113 428 V 643 H 680" fill="none" stroke="#3d596d" stroke-width="1.5"/>
+ <line x1="113" x2="113" y1="643" y2="649" stroke="#3d596d"/><text x="113" y="667" font-size="14" text-anchor="middle">0</text>
+<line x1="176.315" x2="176.315" y1="643" y2="649" stroke="#3d596d"/><text x="176.315" y="667" font-size="14" text-anchor="middle">0.013</text>
+<line x1="302" x2="302" y1="643" y2="649" stroke="#3d596d"/><text x="302" y="667" font-size="14" text-anchor="middle">0.04</text>
+<line x1="396.5" x2="396.5" y1="643" y2="649" stroke="#3d596d"/><text x="396.5" y="667" font-size="14" text-anchor="middle">0.06</text>
+<line x1="491" x2="491" y1="643" y2="649" stroke="#3d596d"/><text x="491" y="667" font-size="14" text-anchor="middle">0.08</text>
+<line x1="585.5" x2="585.5" y1="643" y2="649" stroke="#3d596d"/><text x="585.5" y="667" font-size="14" text-anchor="middle">0.1</text>
+<line x1="680" x2="680" y1="643" y2="649" stroke="#3d596d"/><text x="680" y="667" font-size="14" text-anchor="middle">0.12</text>
+ <path d="M 113 473.697 L 113.11 473.541 L 113.44 473.382 L 113.989 473.223 L 114.759 473.061 L 115.748 472.899 L 116.957 472.734 L 118.386 472.568 L 120.035 472.401 L 121.904 472.232 L 123.992 472.062 L 126.301 471.89 L 128.829 471.717 L 131.577 471.542 L 134.545 471.365 L 137.732 471.188 L 141.14 471.008 L 144.767 470.828 L 148.615 470.646 L 152.682 470.462 L 156.969 470.277 L 161.476 470.091 L 166.202 469.903 L 171.149 469.714 L 176.315 469.524" stroke="#086c9a" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 176.315 469.524 L 190.706 469.031 L 205.097 468.584 L 219.488 468.171 L 233.879 467.784 L 248.27 467.418 L 262.661 467.069 L 277.052 466.735 L 291.443 466.414 L 305.834 466.104 L 320.225 465.803 L 334.616 465.512 L 349.007 465.228 L 363.398 464.951 L 377.789 464.68 L 392.18 464.416 L 406.571 464.157 L 420.962 463.903 L 435.353 463.654 L 449.744 463.409 L 464.135 463.168 L 478.526 462.932 L 492.917 462.698 L 507.308 462.469 L 521.699 462.242 L 536.09 462.019 L 550.481 461.798 L 564.872 461.58 L 579.263 461.365 L 593.654 461.153 L 608.045 460.942 L 622.436 460.734 L 636.827 460.529 L 651.218 460.325 L 665.609 460.124 L 680 459.924" stroke="#086c9a" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 113 548.753 L 113.11 549.043 L 113.44 549.331 L 113.989 549.619 L 114.759 549.904 L 115.748 550.188 L 116.957 550.47 L 118.386 550.751 L 120.035 551.031 L 121.904 551.309 L 123.992 551.585 L 126.301 551.86 L 128.829 552.133 L 131.577 552.405 L 134.545 552.676 L 137.732 552.945 L 141.14 553.212 L 144.767 553.478 L 148.615 553.743 L 152.682 554.006 L 156.969 554.268 L 161.476 554.529 L 166.202 554.788 L 171.149 555.045 L 176.315 555.301" stroke="#a44d25" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 176.315 555.301 L 190.706 555.949 L 205.097 556.52 L 219.488 557.034 L 233.879 557.504 L 248.27 557.939 L 262.661 558.345 L 277.052 558.727 L 291.443 559.087 L 305.834 559.43 L 320.225 559.757 L 334.616 560.069 L 349.007 560.368 L 363.398 560.656 L 377.789 560.934 L 392.18 561.202 L 406.571 561.461 L 420.962 561.712 L 435.353 561.955 L 449.744 562.192 L 464.135 562.422 L 478.526 562.646 L 492.917 562.864 L 507.308 563.077 L 521.699 563.285 L 536.09 563.488 L 550.481 563.686 L 564.872 563.88 L 579.263 564.071 L 593.654 564.257 L 608.045 564.439 L 622.436 564.618 L 636.827 564.794 L 651.218 564.967 L 665.609 565.136 L 680 565.302" stroke="#a44d25" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+ <circle cx="113" cy="473.697" r="3.7" fill="#ffffff" stroke="#086c9a" stroke-width="1.8"/>
+<circle cx="113" cy="548.753" r="3.7" fill="#ffffff" stroke="#a44d25" stroke-width="1.8"/>
+ <text x="397" y="695" font-size="16" text-anchor="middle">参考电流 I<tspan font-size="11" dy="3">REF</tspan><tspan dy="-3"> (mA)</tspan></text>
+ <text x="35" y="535.5" font-size="16" text-anchor="middle" transform="rotate(-90 35 535.5)">节点电压 (V)</text>
+ <line x1="113" x2="144" y1="715" y2="715" stroke="#086c9a" stroke-width="2.7"/><text x="155" y="720" font-size="15">V<tspan font-size="11" dy="3">X</tspan></text><line x1="225" x2="256" y1="715" y2="715" stroke="#a44d25" stroke-width="2.7"/><text x="267" y="720" font-size="15">V<tspan font-size="11" dy="3">Y</tspan></text><g font-size="14">
+  <text x="113" y="746">示例 · βₙ = 2.68 mA/V²</text><text x="360" y="746">βₚ = 0.768 mA/V²</text>
+  <text x="113" y="771">零电流：解不唯一，圆点为右极限</text>
+  <text x="113" y="797">M₄ 转换 0.0134 mA · X 到达电源轨 7.0886 mA</text></g>
+ </g>
+ </svg>

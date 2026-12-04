@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="418" viewBox="0 0 700 418" role="img" aria-labelledby="title desc">
+<title id="title">Node voltages versus supply voltage</title>
+<desc id="desc">The horizontal axis is supply voltage. The two node voltage curves coincide, with a straight cutoff segment and a gradually flattening saturation segment.</desc>
+<rect width="700" height="418" fill="#ffffff"/>
+<g font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" fill="#20343c" font-size="15">
+<text x="95" y="44" font-size="21" font-weight="600">Node voltages versus supply voltage</text>
+<text x="95" y="70">Example   βR₁ = 10 V⁻¹</text>
+<line x1="455" y1="65" x2="482" y2="65" stroke="#156f75" stroke-width="3.5" stroke-linecap="round"/>
+<text x="493" y="70">Vₓ and Vᵧ coincide</text>
+<line x1="95" y1="308" x2="644" y2="308" stroke="#d9e2e7"/>
+<line x1="95" y1="235.4193548387097" x2="644" y2="235.4193548387097" stroke="#d9e2e7"/>
+<line x1="95" y1="162.83870967741936" x2="644" y2="162.83870967741936" stroke="#d9e2e7"/>
+<line x1="95" y1="90.25806451612902" x2="644" y2="90.25806451612902" stroke="#d9e2e7"/>
+<line x1="223.1" y1="206.38709677419354" x2="223.1" y2="308" stroke="#9a662e" stroke-width="1.4" stroke-dasharray="4 5"/>
+<path d="M 95 83 V 308 H 644" fill="none" stroke="#31434b" stroke-width="1.5"/>
+<line x1="95" y1="308" x2="95" y2="314" stroke="#31434b"/><text x="95" y="336" text-anchor="middle">0</text>
+<line x1="223.1" y1="308" x2="223.1" y2="314" stroke="#31434b"/><text x="223.1" y="336" text-anchor="middle" fill="#855220">0.7</text>
+<line x1="278" y1="308" x2="278" y2="314" stroke="#31434b"/><text x="278" y="336" text-anchor="middle">1</text>
+<line x1="461" y1="308" x2="461" y2="314" stroke="#31434b"/><text x="461" y="336" text-anchor="middle">2</text>
+<line x1="644" y1="308" x2="644" y2="314" stroke="#31434b"/><text x="644" y="336" text-anchor="middle">3</text>
+<line x1="89" y1="308" x2="95" y2="308" stroke="#31434b"/><text x="81" y="313" text-anchor="end">0</text>
+<line x1="89" y1="235.4193548387097" x2="95" y2="235.4193548387097" stroke="#31434b"/><text x="81" y="240.4193548387097" text-anchor="end">0.5</text>
+<line x1="89" y1="162.83870967741936" x2="95" y2="162.83870967741936" stroke="#31434b"/><text x="81" y="167.83870967741936" text-anchor="end">1</text>
+<line x1="89" y1="90.25806451612902" x2="95" y2="90.25806451612902" stroke="#31434b"/><text x="81" y="95.25806451612902" text-anchor="end">1.5</text>
+<path d="M 95.0000 308.0000 L 223.1000 206.3871" fill="none" stroke="#156f75" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M 223.1000 206.3871 Q 276.6792 163.8864 644.0000 121.3857" fill="none" stroke="#156f75" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="223.1" cy="206.38709677419354" r="4.5" fill="#ffffff" stroke="#156f75" stroke-width="2"/>
+<circle cx="644" cy="121.38565902643646" r="4" fill="#156f75"/>
+<text x="637" y="109.38565902643646" text-anchor="end" fill="#155e63">1.286 V</text>
+<text x="157" y="115" text-anchor="middle" fill="#455e68">Cutoff</text>
+<text x="377" y="115" text-anchor="middle" fill="#455e68">Saturation</text>
+<text x="370" y="371" text-anchor="middle" font-size="17">Supply voltage Vᴅᴅ (V)</text>
+<text x="40" y="195" text-anchor="middle" transform="rotate(-90 40 195)" font-size="17">Node voltage (V)</text>
+<text x="370" y="396" text-anchor="middle" font-size="14" fill="#455e68">R₂ carries zero current for any positive R₂.</text>
+</g>
+</svg>

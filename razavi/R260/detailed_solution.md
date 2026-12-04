@@ -1,93 +1,30 @@
 # Detailed solution - R260
 
-**Approach.** Trace the dc voltages around the circuit to find the drain–source voltage of $M_2$. Then compare the currents of $M_1$ and $M_2$, which have the same gate–source voltage but different drain–source voltages, using the square law with channel-length modulation.
+### Trace the two mirror drain voltages
 
-### Step 1 — The drain–source voltage of $M_2$
+The two diode-connected reference devices carry $I_{REF}$. Thus $V_{b1}=V_{GS0}+V_{GS1}$. The follower sets the upper output gate at $V_{G3}=V_{b1}-V_{GS4}$. The source of $M_3$ is the drain of $M_2$, and the two devices carry the same $I_{out}$. With the lower sources grounded,
+$$V_{DS2}=V_{GS0}+V_{GS1}-V_{GS4}-V_{GS3},\qquad V_{DS1}=V_{GS1},\qquad V_{GS2}=V_{GS1}.$$
 
-The diodes $M_0$ and $M_1$ carry $I_{REF}$, so $V_{b1} = V_{GS0} + V_{GS1}$ and $V_X = V_{GS1} = V_{GS2}$. The follower $M_4$ puts the gate of $M_3$ at $V_{G3} = V_{b1} - V_{GS4}$, and $M_3$ passes its current to $M_2$, so $I_{out} = I_{D2}$. The drain of $M_2$ is one $V_{GS3}$ below $M_3$'s gate:
+At $\gamma=0$ the two identical upper devices $M_0,M_3$ have equal thresholds. At zeroth order in $\lambda$ and for $M_2$ near its saturation edge, they carry nearly equal currents, so $V_{GS3}\approx V_{GS0}$. The wide, lightly biased follower has $V_{GS4}\approx V_{TH}$ because its required overdrive is small. Hence $V_{DS2}\approx V_{GS1}-V_{TH}$, the intended edge. The exact difference $V_{GS0}-V_{GS3}$ can be retained if the output bias is known.
 
-$$V_{DS2} = V_{G3} - V_{GS3} = V_{GS0} + V_{GS1} - V_{GS4} - V_{GS3}.$$
+### Divide the square-law currents
 
-With $\gamma = 0$, $M_0$ and $M_3$ have the same threshold although their sources are not grounded. They are identical and carry nearly the same current ($I_{REF}$ and $I_{out} \approx I_{REF}$), so $V_{GS3} \approx V_{GS0}$ and
-
-$$V_{DS2} \approx V_{GS1} - V_{GS4}.$$
-
-### Step 2 — Why $M_2$ sits at the edge of saturation
-
-$M_4$ is wide and carries only the small current $I_1$, so its overdrive is tiny:
-
-$$V_{GS4} = V_{TH} + \sqrt{\frac{2I_1}{\mu_nC_{ox}(W/L)_4}} \approx V_{TH}.$$
-
-Therefore
-
-$$V_{DS2} \approx V_{GS1} - V_{TH} = V_{ov1} = V_{ov2}:$$
-
-**$M_2$ is at the edge of saturation**, as intended, which keeps the minimum output voltage at $V_{ov2} + V_{ov3}$ instead of $V_{TH} + 2V_{ov}$ for the standard cascode mirror.
-
-### Step 3 — Comparing the currents of $M_1$ and $M_2$
-
-Both transistors have $V_{GS} = V_{GS1}$ and are saturated ($M_2$ just barely). With $\lambda \ne 0$:
-
+Using $I_D=\beta(V_{GS}-V_{TH})^2(1+\lambda V_{DS})/2$ for the saturated lower devices and $I_{out}=I_{D2}$, divide by the reference current $I_{D1}=I_{REF}$. Their common overdrive factor cancels. Substituting the drain-voltage expression gives
 $$
-\begin{aligned}
-I_{REF} = I_{D1} &= \frac{\beta}{2}(V_{GS1} - V_{TH})^2(1 + \lambda V_{DS1}), \qquad V_{DS1} = V_{GS1} \ \text{(diode)},\\
-I_{out} = I_{D2} &= \frac{\beta}{2}(V_{GS1} - V_{TH})^2(1 + \lambda V_{DS2}), \qquad V_{DS2} \approx V_{GS1} - V_{GS4}.
-\end{aligned}
+\frac{I_{out}-I_{REF}}{I_{REF}}
+=\frac{\lambda(V_{GS0}-V_{GS3}-V_{GS4})}{1+\lambda V_{GS1}}
+\approx-\frac{\lambda V_{GS4}}{1+\lambda V_{GS1}}
+\approx-\frac{\lambda V_{TH}}{1+\lambda V_{GS1}}.
 $$
+This comparison is exact for $M_2$ in saturation when the $V_{GS0}-V_{GS3}$ term is retained. At the edge the triode and saturation expressions agree. If $M_2$ is slightly in triode, the unmodulated square-law current falls by $\beta(V_{ov2}-V_{DS2})^2/2$ relative to its saturation value, so a small shortfall affects the estimate only at second order in that shortfall. A larger shortfall requires the triode law.
 
-The common factor cancels in the ratio:
+With typical $V_{GS1}=0.9\ \mathrm V$, the first-order estimate is $-(0.1\ \mathrm{V^{-1}})(0.7\ \mathrm V)/(1+0.09)=-6.42\%$.
 
-$$\frac{I_{out}}{I_{REF}} = \frac{1 + \lambda V_{DS2}}{1 + \lambda V_{DS1}} = \frac{1 + \lambda(V_{GS1} - V_{GS4})}{1 + \lambda V_{GS1}} .$$
+### Check a feasible operating point
 
-The relative error:
-
+As an example choose $\beta=5.36\ \mathrm{mA/V^2}$ for $M_0$–$M_3$, $\beta_4=53.6\ \mathrm{mA/V^2}$, $I_{REF}=100\ \mu\mathrm A$, $I_1=5\ \mu\mathrm A$, $V_{DD}=3\ \mathrm V$, and output voltage $2\ \mathrm V$. The diode and follower laws are
 $$
-\begin{aligned}
-\frac{I_{out} - I_{REF}}{I_{REF}} &= \frac{1 + \lambda V_{GS1} - \lambda V_{GS4} - 1 - \lambda V_{GS1}}{1 + \lambda V_{GS1}}\\
-&= -\,\frac{\lambda V_{GS4}}{1 + \lambda V_{GS1}} \approx -\,\frac{\lambda V_{TH}}{1 + \lambda V_{GS1}} \approx -\lambda V_{TH}.
-\end{aligned}
+I_{REF}=\tfrac12\beta(V_{GS1}-V_{TH})^2(1+\lambda V_{GS1}),\qquad
+I_1=\tfrac12\beta_4(V_{GS4}-V_{TH})^2[1+\lambda(V_{DD}-V_{G3})].
 $$
-
-The cascode makes $I_{out}$ insensitive to the *output* voltage, but it holds $M_2$'s drain at about $V_{ov}$ while $M_1$'s drain sits at $V_{GS1} = V_{TH} + V_{ov}$: the drains differ by about one threshold, and $M_2$, with the smaller $V_{DS}$, carries less current.
-
-### Step 4 — Numerical estimate
-
-With $\lambda = 0.1\ \mathrm{V^{-1}}$, $V_{GS4} \approx V_{TH} = 0.7$ V, and a typical $V_{GS1} \approx 0.9$ V:
-
-$$\frac{I_{out} - I_{REF}}{I_{REF}} \approx -\frac{(0.1\ \mathrm{V^{-1}})(0.7\ \mathrm{V})}{1 + (0.1\ \mathrm{V^{-1}})(0.9\ \mathrm{V})} = -\frac{0.070}{1.09} = -6.4\% .$$
-
-So $I_{out}$ is about **6–7 % below $I_{REF}$**.
-
-### Step 5 — Check with a concrete design
-
-Take $I_{REF} = 100\ \mu\mathrm{A}$, $M_0$–$M_3$ with $W/L = 20/0.5$, so $\beta = (134\ \mu\mathrm{A/V^2})(40) = 5.36\ \mathrm{mA/V^2}$, and $M_4$ with $W/L = 200/0.5$ ($\beta_4 = 53.6\ \mathrm{mA/V^2}$) at $I_1 = 5\ \mu\mathrm{A}$. Let $V_{DD} = 3$ V and let the output sit at 2 V.
-
-**$M_1$ (diode):** solve $100\ \mu\mathrm{A} = \tfrac12(5.36\ \mathrm{mA/V^2})V_{ov}^2(1 + 0.1V_{GS1})$:
-
-$$V_{ov1} = 0.185\ \mathrm{V}, \quad V_{GS1} = 0.885\ \mathrm{V}, \quad \text{check: } 2.68\ \mathrm{mA/V^2}\times(0.185)^2\times1.0885 = 100\ \mu\mathrm{A}. \ \checkmark$$
-
-**$M_0$** is identical, diode-connected and at the same current (γ = 0), so $V_{GS0} = 0.885$ V and $V_{b1} = 1.770$ V.
-
-**$M_4$:** its drain–source voltage is $V_{DD} - V_{G3} \approx 3 - 1.06 = 1.94$ V, so
-
-$$V_{ov4} = \sqrt{\frac{2(5\ \mu\mathrm{A})}{(53.6\ \mathrm{mA/V^2})(1 + 0.1\times1.94)}} = 0.0125\ \mathrm{V},$$
-
-so $V_{GS4} = 0.7125$ V and $V_{G3} = 1.770 - 0.7125 = 1.058$ V.
-
-**$M_2$ and $M_3$:** solving $I_{D3} = I_{D2}$ numerically gives $V_{DS2} = 0.186$ V (against $V_{ov2} = 0.185$ V, right at the edge) and $V_{GS3} = 0.872$ V. Then
-
-$$I_{out} = \tfrac12(5.36\ \mathrm{mA/V^2})(0.185\ \mathrm{V})^2(1 + 0.1\times0.186) = 93.6\ \mu\mathrm{A},$$
-
-which is **−6.4 %**, in agreement with the estimate. The formula of Step 3 gives $-(0.1)(0.7125)/1.0885 = -6.5\%$; the small difference arises because $V_{GS3}$ is slightly smaller than $V_{GS0}$ ($M_3$ carries less current and has a larger $V_{DS}$). Changing the output voltage from 1.5 V to 3 V moves the result only between −6.5 % and −6.4 %.
-
-### Result
-
-$$I_{out} \approx I_{REF}\,\frac{1 + \lambda(V_{GS1} - V_{GS4})}{1 + \lambda V_{GS1}}, \qquad \frac{I_{out} - I_{REF}}{I_{REF}} \approx -\frac{\lambda V_{GS4}}{1 + \lambda V_{GS1}} \approx -\lambda V_{TH}.$$
-
-Here $V_{DS2} \approx V_{GS1} - V_{GS4} \approx V_{GS1} - V_{TH}$ (edge of saturation), while $V_{DS1} = V_{GS1}$. For $\lambda = 0.1\ \mathrm{V^{-1}}$, **$I_{out}$ is about 6–7 % lower than $I_{REF}$** (−6.4 % for $V_{GS1} \approx 0.9$ V).
-
-**Common mistake.** Claiming that the cascode removes the channel-length-modulation error completely. It makes $I_{out}$ independent of the *output* voltage, but the copy is only as accurate as $V_{DS2}$ matches $V_{DS1}$; here they differ by about $V_{TH}$, leaving an error of about $\lambda V_{TH}$.
-
-**Common mistake.** Predicting $I_{out} > I_{REF}$. $M_2$ has the *smaller* drain–source voltage (about $V_{ov}$ against $V_{GS}$), so with $\lambda > 0$ it carries the *smaller* current.
-
-**Common mistake.** Estimating the mismatch from differences in gate–source voltages, which gives errors of tens of percent. $M_1$ and $M_2$ have exactly the same $V_{GS}$; only $V_{DS}$ differs, and it enters weakly, through $\lambda$.
+They give $V_{GS1}=V_{GS0}=0.88515\ \mathrm V$, $V_{GS4}=0.71250\ \mathrm V$, and $V_{G3}=1.05779\ \mathrm V$. At node $D_2$, equate the square-law currents of $M_2$ and $M_3$ with $V_{GS3}=V_{G3}-V_{DS2}$ and $V_{DS3}=2\ \mathrm V-V_{DS2}$. The root $V_{DS2}=0.18588\ \mathrm V$ slightly exceeds $V_{ov2}=0.18515\ \mathrm V$. $M_3$ and $M_4$ also have drain-source voltages above their overdrives. The resulting $I_{out}=93.576\ \mu\mathrm A$ confirms a deficit of $6.42\%$ at this bias.

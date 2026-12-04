@@ -2,19 +2,28 @@
 
 ## Reference answer
 
-$M_3$ (gate at Y, channel between X and the $V_1$ node) works in both directions. For small $V_1$ it sinks $I_{REF}$ from X into $V_1$: $V_X$ tracks just above $V_1$ and $V_Y = V_{DD}$. Around $V_1 \approx 0.7$–1 V, $M_2$/$M_1$ take over, $V_Y$ falls and $V_X$ settles near $V_{X0} = V_{GS}(I_{REF}) = 0.7 + \sqrt{2I_{REF}/\beta}$. Above that both curves are flat: at $(V_{X0}, V_{Y0})$ with $M_3$ off, or, if $V_{Y0} > V_{X0} + V_{TH3}(V_{X0})$, at slightly shifted levels $(V_{Xh} > V_{X0},\ V_{Yh} < V_{Y0})$ once $M_3$ (now conducting from $V_1$ into X) saturates. Here $V_{Y0} = V_{DD} - R_1I_{REF}$ when $V_{DD} - R_1I_{REF} \ge \sqrt{2I_{REF}/\beta}$.
+$R_1$ is fed by $V_{DD}$. For the low-$V_1$ conducting branch, $M_3$ sinks current from X to $V_1$. While $M_1$ and $M_2$ are off, $V_Y=V_{DD}$ and
+$$V_X=V_1+u-\sqrt{u^2-2I_{REF}/\beta},\qquad u=V_{DD}-V_1-V_{TH3}(V_1),$$
+where $V_{TH3}(s)=V_{TH0}+\gamma(\sqrt{2|\phi_F|+s}-\sqrt{2|\phi_F|})$. This root applies while $u>0$, $V_X-V_1\le u$ and $V_X\le V_{TH0}$.
 
-- Small $V_1$: $V_1$ is $M_3$'s source, its gate (Y) is at $V_{DD}$, and it is in triode carrying all of $I_{REF}$: $V_X = V_{DD} - V_{TH3}(V_1) - \sqrt{[V_{DD} - V_1 - V_{TH3}(V_1)]^2 - 2I_{REF}/\beta} \approx V_1 + I_{REF}/\{\beta[V_{DD} - V_1 - V_{TH3}(V_1)]\}$ (slope ≈ 1). $M_2$, $M_1$ are off while $V_X < 0.7$ V, so $V_Y = V_{DD}$. (This needs $V_X(0) < 0.7$ V, i.e. $I_{REF}/\beta < 1.37\ \mathrm{V^2}$, true for any sensible bias.)
-- Transition: once $V_X > 0.7$ V, $M_2$ and $M_1$ conduct, $V_Y$ drops, $M_3$ diverts less, and $M_2$ takes over $I_{REF}$. $M_3$ carries zero current when $V_1 = V_X = V_{X0}$ and then swaps its source and drain.
-- If $V_{DD} - R_1I_{REF} < \sqrt{2I_{REF}/\beta}$, $M_1$ is in triode at the end and $V_{Y0}$ is the root of $(V_{DD} - V_{Y0})/R_1 = \beta[\sqrt{2I_{REF}/\beta}\,V_{Y0} - V_{Y0}^2/2]$.
-- $V_1 > V_X$ ($V_1$ is now $M_3$'s drain, X its source): if $V_{Y0} \le V_{X0} + V_{TH3}(V_{X0})$, $M_3$ stays off and $V_X = V_{X0}$, $V_Y = V_{Y0}$ up to $V_{DD}$. Otherwise $M_3$ injects current into X, first in triode (small $V_1 - V_X$, so $V_X$ keeps rising and $V_Y$ keeps falling), then saturated from $V_1 = V_{Yh} - V_{TH3}(V_{Xh})$ on, where $\tfrac12\beta(V_{Xh} - 0.7)^2 = I_{REF} + \tfrac12\beta[V_{Yh} - V_{Xh} - V_{TH3}(V_{Xh})]^2$ and $V_{Yh} = V_{DD} - \tfrac12\beta R_1(V_{Xh} - 0.7)^2$. With $\lambda = 0$ both voltages are constant from there to $V_{DD}$ (the feedback $M_3 \to M_2 \to M_1 \to Y$ holds $V_Y \approx V_X + V_{GS3}$).
-- Large $R_1I_{REF}$ can make the curve bistable: the $M_3$-off solution exists once $V_1 + V_{TH3}(V_1) > V_{Y0}$, while the low ($M_3$-sinking) branch survives past $V_X = 0.7$ V until it folds. E.g. β = 1 mA/V², $I_{REF}$ = 0.2 mA, $R_1$ = 10 kΩ (square-law simulation): an upward sweep stays on the low branch up to $V_1 \approx 0.82$ V ($V_X \approx 1.0$ V, $V_Y \approx 2.4$ V) and then jumps to $V_X = 1.33$ V, $V_Y = 1.0$ V; a downward sweep stays there down to $V_1 \approx 0.25$ V. For the example below the solution is unique.
-- Example ($I_{REF}$ = 100 μA, $R_1$ = 10 kΩ, β = 2.68 mA/V², i.e. W/L = 10/0.5 with $\mu_nC_{ox}$ = 134 μA/V²; square-law simulation): $V_X \approx V_1$ + 16–25 mV and $V_Y$ = 3 V up to $V_1 \approx 0.65$ V; $V_Y$ = 2.79, 2.33 V at $V_1$ = 0.8, 0.9 V; $M_3$ reverses at $V_1 \approx 0.97$ V; flat from $V_1 \approx 1.05$ V at $V_X$ = 0.98 V, $V_Y$ = 1.94 V ($M_3$ carrying ≈ 6 μA).
+As $M_1$ and $M_2$ turn on, $V_Y$ falls along the plotted branch. The mirror-only solution has $V_{X0}=V_{TH0}+\sqrt{2I_{REF}/\beta}$. Its $V_{Y0}$ is $V_{DD}-R_1I_{REF}$ if $M_1$ is saturated, or the triode load-line solution otherwise.
+
+Let $h(s)=s+V_{TH3}(s)$. If $V_{Y0}\le h(V_{X0})$, the cutoff plateau $(V_{X0},V_{Y0})$ is a dc solution whenever $h(\min(V_1,V_{X0}))\ge V_{Y0}$. For strict inequality, a reverse cutoff boundary within the sweep satisfies $h(V_1)=V_{Y0}$ with $V_1<V_{X0}$. For some parameters the reverse-conducting and cutoff solutions coexist, and the branch followed determines when the sweep reaches the plateau.
+
+If $V_{Y0}>h(V_{X0})$, the channel of $M_3$ remains on at $V_1=V_{X0}$ and the current reverses through zero as its terminals become equipotential. It then injects current into X and reaches the high plateau $(V_{Xh},V_{Yh})$ in saturation, where
+$$
+\frac{\beta}{2}(V_{Xh}-V_{TH0})^2
+=I_{REF}+\frac{\beta}{2}[V_{Yh}-V_{Xh}-V_{TH3}(V_{Xh})]^2,\qquad
+V_{Yh}=V_{DD}-\frac{\beta R_1}{2}(V_{Xh}-V_{TH0})^2 .
+$$
+This plateau starts at $V_1=V_{Yh}-V_{TH3}(V_{Xh})$.
+
+![Piecewise node voltage curves V_X and V_Y](/q/R254/solution-node-voltages.svg)
 
 ## Grading notes
 
-Answers may describe the curves symbolically, by cases of $I_{REF}$, $R_1$, β, or with their own example values; grade the mechanism and shape. An exact square-law treatment (triode/saturation of $M_3$ in both directions, $M_1$ triode load line) must not be docked.
-+2: low-$V_1$ region with $M_3$ sinking $I_{REF}$ into the $V_1$ node ($V_X \approx V_1$, $V_Y = V_{DD}$, M1/M2 off); transition as $V_X$ passes $V_{TH}$ with $V_X \to V_{GS}(I_{REF})$ and $V_Y$ falling; flat curves at high $V_1$, either $(V_{X0}, V_{DD} - R_1I_{REF})$ with $M_3$ off or slightly shifted levels with $M_3$ conducting from $V_1$ into X (the condition between the two need not be exact). A short triode stretch of $M_3$ right after its source/drain swap may be included or omitted; saying the curves are flat right from the swap is not an error worth docking. Discussing bistability is optional.
-+1: the above with one flaw that does not change the overall shape, e.g. low-$V_1$ levels only roughly described, or in a large-$R_1$ case the jump/turn-off point placed wrongly (e.g. at the point where the $M_3$-off solution first exists) when the main case is right.
-0: high-$V_1$ region right but the low-$V_1$ reverse conduction missed ($M_3$ assumed off throughout), or low region right and high region wrong.
--2 (asserted as fact): $M_3$'s gate read as driven by $V_1$ or its channel as connected to Y or $V_{DD}$ (misread topology); $V_X$ constant at $V_{GS}(I_{REF})$ for all $V_1$ with $V_Y$ constant (ignoring the reversed conduction); $V_Y$ following $V_1$.
+Accept symbolic, parameter-dependent, and correctly justified numerical examples, including exact triode and saturation load lines.
+- +2: Low-$V_1$ reverse current into $V_1$, with $V_X$ tracking $V_1$ and $V_Y=V_{DD}$ on the cutoff branch, followed by a fall in $V_Y$ as the mirror turns on and a high-$V_1$ plateau with $M_3$ off or injecting. Exact plateau conditions, the short forward triode interval, and discussion of multiple equilibria are optional.
+- +1: The overall shape is correct with one minor error, such as a rough low-$V_1$ level or an incorrect jump or cutoff location in the large-$R_1$ case.
+- 0: Correct high-$V_1$ range but no reverse conduction, or correct low range and wrong high range.
+- -2 (if asserted as fact): Connects the gate or channel of $M_3$ to the wrong node, claims $V_X$ and $V_Y$ are constant throughout, or has $V_Y$ follow $V_1$.

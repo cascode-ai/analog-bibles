@@ -1,74 +1,54 @@
 # Detailed solution - R247
 
-**Approach.** The reference device $M_2$ is a plain diode, so $V_X$ follows the simple resistor-plus-diode curve. The copy $M_1$ has $R_2$ in its source (with the body effect that comes with it), so with the same gate voltage it carries *less* current than $M_2$. Its $R_1$ drops less, and $V_Y$ ends up above $V_X$, rising almost linearly with $V_{DD}$.
+### 1. Find X from the reference branch
 
-### Step 1 — Equations, and $V_{DD} \le 0.7$ V
+The source and bulk of diode-connected $M_2$ are grounded. For $0\le V_{DD}\le V_{TH0}=0.7\ \mathrm V$, both devices are off and $V_X=V_Y=V_{DD}$. For $V_{DD}>V_{TH0}$, $M_2$ is saturated and $I_2=\beta(V_X-V_{TH0})^2/2$. Substituting in $V_{DD}=V_X+R_1I_2$ gives a quadratic in the overdrive $V_X-V_{TH0}$. Taking its positive root gives the expression for $V_X$ below.
 
-The source of $M_1$ sits at $R_2I_1$ and the bulks are grounded, so $V_{SB1} = R_2I_1$ and
+### 2. Solve for the current in the degenerated branch
 
-$$V_{TH1} = 0.7 + 0.45\left(\sqrt{0.9 + R_2I_1} - \sqrt{0.9}\right) \ge 0.7\ \mathrm{V},$$
+Assume $M_1$ is saturated. Its gate voltage is the sum of its source voltage, threshold, and overdrive. The right-hand side of that relation increases strictly with $I_1$. It equals $V_{TH0}$ at $I_1=0$ and exceeds $V_X$ at $I_1=I_2$ because both $V_{SB1}$ and the body-effect increment increase the required gate voltage. Thus the unique solution satisfies $0<I_1<I_2$.
 
-while $V_{TH2} = 0.7$ V. For $V_{DD} \le 0.7$ V no device can turn on, so no current flows and
 
-$$V_X = V_Y = V_{DD} .$$
+$$
+V_{SB1}=R_2I_1,\qquad
+V_{TH1}=V_{TH0}+\gamma\left(\sqrt{2|\phi_F|+V_{SB1}}-\sqrt{2|\phi_F|}\right).
+$$
 
-### Step 2 — $V_X$ above 0.7 V: the plain diode curve
+$$
+V_X=V_{TH0}+\frac{\sqrt{1+2\beta R_1(V_{DD}-V_{TH0})}-1}{\beta R_1},
+\qquad V_{DD}>V_{TH0}=0.7\ \mathrm V .
+$$
+$$
+V_X=V_{SB1}+V_{TH1}+\sqrt{2I_1/\beta},\qquad V_Y=V_{DD}-R_1I_1.
+$$
 
-KCL at X for the grounded-source diode $M_2$:
+The right $R_1$ drops less voltage than the left one, so $V_Y>V_X$. Since $V_{TH1}\ge V_{TH0}>0$,
+$$
+V_Y>V_X>V_X-V_{TH1}
+\quad\Longrightarrow\quad
+V_{DS1}=V_Y-V_{SB1}>V_X-V_{SB1}-V_{TH1}=V_{OV1}.
+$$
+Canceling the common $V_{SB1}$ shows that the saturation test is $V_Y\ge V_X-V_{TH1}$. Thus $M_1$ stays saturated throughout conduction.
 
-$$\frac{V_{DD} - V_X}{R_1} = \frac{\beta}{2}(V_X - 0.7)^2 .$$
+### 3. Slopes and example
 
-With $w = V_X - 0.7$ and $D = V_{DD} - 0.7$, multiplying by $2R_1$ gives $\beta R_1w^2 + 2w - 2D = 0$, whose positive root is
+Body effect gives $\frac{dV_{TH1}}{dV_{SB1}}=
+\frac{\gamma}{2\sqrt{2|\phi_F|+V_{SB1}}}>0$. Use $I_1<I_2$ to compare the branch derivatives. Differentiate $V_{DD}=V_X+R_1I_2$ for the reference slope. For the output, apply the chain rule to $I_1(V_X(V_{DD}))$ in $V_Y=V_{DD}-R_1I_1$.
+$$
+\frac{dV_X}{dI_1}=\frac{1}{\sqrt{2\beta I_1}}+
+R_2\left(1+\frac{dV_{TH1}}{dV_{SB1}}\right)
+>\frac{1}{\sqrt{2\beta I_2}}=\frac{1}{g_{m2}} .
+$$
+$$
+\frac{dV_X}{dV_{DD}}=\frac{1}{1+R_1g_{m2}},\qquad
+\frac{dV_Y}{dV_{DD}}=1-R_1\frac{dI_1}{dV_X}\frac{dV_X}{dV_{DD}}.
+$$
+$$
+1>\frac{dV_Y}{dV_{DD}}>1-R_1g_{m2}\frac{dV_X}{dV_{DD}}
+=\frac{1}{1+R_1g_{m2}}=\frac{dV_X}{dV_{DD}}.
+$$
+The upper bound follows from $dI_1/dV_X>0$, and the lower bound from $dI_1/dV_X<g_{m2}$. As the supply approaches turn-on, $g_{m2}\to0$ and both slopes tend to 1.
 
-$$V_X = 0.7 + \frac{\sqrt{1 + 2\beta R_1(V_{DD} - 0.7)} - 1}{\beta R_1} .$$
+With $\beta=2.68\ \mathrm{mA/V^2}$, $R_1=5\ \mathrm{k}\Omega$, and $R_2=1\ \mathrm{k}\Omega$, at 2 V the two nodes are about 1.072 V and 1.546 V. At 3 V they reach 1.216 V and 2.256 V.
 
-Its slope, $dV_X/dV_{DD} = 1/\sqrt{1 + 2\beta R_1(V_{DD} - 0.7)} = 1/(1 + g_{m2}R_1)$, is 1 at turn-on and then falls steadily: $V_X$ rises **slowly and sub-linearly**.
-
-### Step 3 — $M_1$ carries less current, so $V_Y > V_X$
-
-$M_1$ has the same gate voltage but only $V_{GS1} = V_X - R_2I_1$ and a higher threshold. Assuming saturation,
-
-$$I_1 = \frac{\beta}{2}\left(V_X - R_2I_1 - V_{TH1}\right)^2 < \frac{\beta}{2}(V_X - 0.7)^2 = I_2 ,$$
-
-and KCL at Y gives
-
-$$V_Y = V_{DD} - R_1I_1 > V_{DD} - R_1I_2 = V_X .$$
-
-$M_1$ is indeed saturated: $V_{DS1} = V_Y - R_2I_1$ and $V_{GS1} - V_{TH1} = V_X - R_2I_1 - V_{TH1}$, and $V_Y > V_X > V_X - V_{TH1}$, so $V_{DS1} > V_{GS1} - V_{TH1}$ ✓ over the whole sweep.
-
-### Step 4 — How fast $V_Y$ rises
-
-Differentiating $V_Y = V_{DD} - R_1I_1$:
-
-$$\frac{dV_Y}{dV_{DD}} = 1 - R_1\frac{dI_1}{dV_X}\cdot\frac{dV_X}{dV_{DD}} = 1 - \frac{R_1G_{m1}}{1 + g_{m2}R_1}, \qquad G_{m1} = \frac{g_{m1}}{1 + (g_{m1} + g_{mb1})R_2} ,$$
-
-with $G_{m1}$ the transconductance of the degenerated $M_1$. Since $g_{m1} < g_{m2}$ (less current) and $G_{m1} < g_{m1}$ (degeneration), $R_1G_{m1} < g_{m2}R_1 < 1 + g_{m2}R_1$, so the slope is always **positive and below 1**. Near turn-on both transconductances are small and the slope is close to 1; at larger $V_{DD}$, $G_{m1}$ saturates at about $1/[(1 + \eta)R_2]$ while $g_{m2}$ keeps growing, so the slope climbs back toward 1.
-
-So $V_Y$ rises **almost linearly**, with a slope somewhat below 1, pulling away from the slowly rising $V_X$: the current of $M_1$ grows only about as $(V_X - V_{GS1})/R_2$, and $V_X$ itself barely moves.
-
-### Step 5 — Numerical example
-
-With $W/L = 10/0.5$ ($\beta = 2.68\ \mathrm{mA/V^2}$), $R_1 = 5\ \mathrm{k}\Omega$, $R_2 = 1\ \mathrm{k}\Omega$ (body effect included):
-
-| $V_{DD}$ (V) | 0.7 | 0.8 | 1.0 | 1.5 | 2.0 | 2.5 | 3.0 |
-|---|---|---|---|---|---|---|---|
-| $V_X$ (V) | 0.700 | 0.769 | 0.850 | 0.979 | 1.072 | 1.149 | 1.216 |
-| $V_Y$ (V) | 0.700 | 0.774 | 0.897 | 1.211 | 1.546 | 1.896 | 2.256 |
-| $I_2$ (μA) | 0 | 6 | 30 | 104 | 186 | 270 | 357 |
-| $I_1$ (μA) | 0 | 5 | 21 | 58 | 91 | 121 | 149 |
-
-The slope of $V_Y$ is about 0.61 at 1 V, 0.69 at 2 V and 0.73 at 3 V, while that of $V_X$ falls from 0.33 to 0.13 over the same range.
-
-### Result
-
-- **$V_{DD} \le 0.7$ V:** $V_X = V_Y = V_{DD}$.
-- **Above 0.7 V, $V_X$:** the simple diode curve
-$$V_X = 0.7 + \frac{\sqrt{1 + 2\beta R_1(V_{DD} - 0.7)} - 1}{\beta R_1},$$
-rising slowly and sub-linearly.
-- **Above 0.7 V, $V_Y$:** $V_Y > V_X$. $M_1$, degenerated by $R_2$ and with $V_{SB1} = R_2I_1$, carries less current than $M_2$, so $V_Y = V_{DD} - R_1I_1$ keeps rising almost linearly with $V_{DD}$ (slope below 1, increasing toward 1). $M_1$ stays saturated throughout.
-
-**Common mistake.** Putting $V_Y$ below $V_X$, as when the degeneration is on the diode side. Here it weakens the *copy* $M_1$, so the right branch carries less current and its node sits higher.
-
-**Common mistake.** Taking $V_Y = V_X$ (ignoring $R_2$), or drawing $V_Y$ flat like $V_X$. The drop across the right-hand $R_1$ grows only slowly, so Y follows $V_{DD}$ with a much larger slope than X.
-
-**Common mistake.** Claiming that $M_1$ enters triode or that $V_Y$ falls at high $V_{DD}$. Since $V_Y > V_X$, the drain of $M_1$ is always above its gate, and $dV_Y/dV_{DD} > 0$ throughout.
+![Supply sweep of the two node voltages](/q/R247/solution-voltage-sweep.svg)

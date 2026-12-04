@@ -2,12 +2,24 @@
 
 ## Reference answer
 
-$V_X = V_Y$ for all $V_{DD}$: both equal $V_{DD}$ up to $V_{DD} = V_{TH} = 0.7$ V, then both follow the diode voltage $V_X = V_{TH} + \dfrac{\sqrt{1+2\beta R_1(V_{DD}-V_{TH})}-1}{\beta R_1}$, which rises with slope 1 just above 0.7 V and then ever more slowly (roughly as $\sqrt{V_{DD}}$).
+The two curves coincide. Both devices are off at and below threshold. Above threshold, the diode-connected $M_2$ satisfies $(V_{DD}-V_X)/R_1=\beta(V_X-V_{TH})^2/2$. With the same gate voltage, $M_1$ carries the same current in saturation and its equal resistor gives $V_Y=V_X$. That voltage satisfies $V_Y\ge V_X-V_{TH}$.
 
-- $V_{DD} < V_{TH}$: no current, no drop across either $R_1$: $V_X = V_Y = V_{DD}$.
-- $V_{DD} > V_{TH}$: $M_2$ (diode) carries $I = (V_{DD}-V_X)/R_1 = \tfrac{\beta}{2}(V_X-V_{TH})^2$, which gives the expression above.
-- $M_1$ has the same $V_{GS}$; if saturated it carries the same $I$, so $V_Y = V_{DD} - R_1I = V_X$. Then $V_{DS1} = V_{GS1}$, so $M_1$ is indeed saturated — the assumption is self-consistent for all $V_{DD}$.
+$$
+V_X=V_Y=
+\begin{cases}
+V_{DD},&0\le V_{DD}\le V_{TH},\\[2pt]
+V_{TH}+\dfrac{\sqrt{1+2\beta R_1(V_{DD}-V_{TH})}-1}{\beta R_1},&V_{TH}<V_{DD}\le 3\ \mathrm{V},
+\end{cases}
+\qquad V_{TH}=0.7\ \mathrm{V}.
+$$
+
+The curve is continuous with slope 1 at 0.7 V. Above 0.7 V its slope decreases while remaining positive.
+
+![Both node voltages versus supply voltage, with coincident curves](/q/R243/solution-node-voltages.svg)
 
 ## Grading notes
 
-+2: $V_X = V_Y$ at all $V_{DD}$ (identical branches), equal to $V_{DD}$ below 0.7 V and following the diode curve (slowly rising, sub-linear) above it. +1: correct shapes but $V_Y$ drawn slightly different from $V_X$ without contradiction in reasoning, or the region below 0.7 V missing. 0: $V_X$ right but $V_Y$ not determined. -2 (asserted as fact): $M_1$ claimed to be in triode, $V_Y$ falling toward zero, $V_X$ clamped at exactly $V_{TH}$ independent of $V_{DD}$, or $V_X$ rising linearly with slope 1 throughout. Reading the pair as a cross-coupled latch (in the figure $M_2$ is diode-connected and both gates are tied to X) is a misread topology: an answer that asserts this and a latch/bifurcation in which one output falls is -2, even if it also derives the symmetric curve, since its "which reading is intended" alternatives rest on the wrong circuit.
+- +2: Shows both curves coinciding, at $V_{DD}$ up to 0.7 V and rising sublinearly on the diode curve above it.
+- +1: Correct shapes with a small graphical separation and no conflicting reasoning, or omission of the region below 0.7 V.
+- 0: Correct $V_X$ with $V_Y$ undetermined.
+- -2 (if asserted as fact): $M_1$ in triode, $V_Y$ falling toward zero, $V_X$ clamped exactly to $V_{TH}$ above threshold, or unit slope throughout. Interpreting the circuit as a cross-coupled latch and claiming a falling branch or bifurcation also earns -2, even if a coincident curve is offered as another reading.
