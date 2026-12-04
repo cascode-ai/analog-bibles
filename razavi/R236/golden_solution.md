@@ -2,12 +2,18 @@
 
 ## Reference answer
 
-About 12 mV ($\Delta V_Y \approx 11.6$ mV, in the same direction as $\Delta V_P$).
+A 1 V change at $P$ produces about $11.6\ \mathrm{mV}$ at $Y$ in the same direction, using the linearized saturation model near $I_{out}\approx I_{REF}$.
 
-- $g_{m3} = \sqrt{2(134\ \mu\mathrm{A/V^2})(80)(0.3\ \mathrm{mA})} = 2.54$ mS; $r_{O2} = r_{O3} = 1/(\lambda I_D) = 1/(0.1\times 0.3\ \mathrm{mA}) = 33.3$ kΩ; $g_{m3}r_{O3} = 84.5$.
-- Node Y sees $r_{O2}$ to ground and the cascode from P: $\dfrac{\Delta V_Y}{\Delta V_P} = \dfrac{r_{O2}}{r_{O2} + r_{O3} + g_{m3}r_{O3}r_{O2}} = \dfrac{1}{2 + g_{m3}r_{O3}} = \dfrac{1}{86.5}$.
-- $\Delta V_Y \approx 1\ \mathrm{V}/86.5 \approx 11.6$ mV (≈ 1 V/($g_{m3}r_{O3}$) = 11.8 mV).
+$$
+\frac{\Delta V_Y}{\Delta V_P}
+=\frac{1/r_{O3}}{g_{m3}+1/r_{O3}+1/r_{O2}}
+\approx\frac{1}{2+g_{m3}r_{O3}}.
+$$
+Use $g_{m3}\approx\sqrt{2\mu_nC_{ox}(W/L)I_{REF}}=2.54\ \mathrm{mS}$ and $r_{O2}\approx r_{O3}\approx1/(\lambda I_{REF})=33.3\ \mathrm{k}\Omega$.
 
 ## Grading notes
 
-+2: $\Delta V_Y$ = 10–13 mV, i.e., $\Delta V_P/(g_{m3}r_{O3})$ approximately, with $g_m \approx 2.5$ mS and $r_O \approx 33$ kΩ. +1: correct expression with a numerical slip (e.g., 8–16 mV). 0: correct attenuation idea but $r_O$ or $g_m$ wrong by a large factor. -2 (asserted as fact): $\Delta V_Y$ = 1 V or 0.5 V (no shielding), exactly 0, or attenuation by $g_mr_O$ squared (≈ 0.1 mV).
+- +2: $|\Delta V_Y|=10$–13 mV, approximately $|\Delta V_P|/(g_{m3}r_{O3})$, with $g_m\approx2.5\ \mathrm{mS}$ and $r_O\approx33\ \mathrm{k}\Omega$.
+- +1: Correct expression with a numerical slip, for example 8–16 mV.
+- 0: Correct attenuation mechanism but $r_O$ or $g_m$ wrong by a large factor.
+- -2 if asserted as fact: Gives 1 V, 0.5 V, exactly zero, or attenuation by $(g_mr_O)^2$ (about 0.1 mV).

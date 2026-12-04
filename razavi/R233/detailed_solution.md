@@ -1,123 +1,80 @@
 # Detailed solution - R233
 
-**Approach.** $M_1$ has a fixed gate voltage $V_{in}$, so it acts as a current source once it has enough $V_{DS}$. Its current flows through the diode-connected $M_2$, and $M_3$ mirrors it into $R_L$. As $V_{DD}$ rises there are three regions: no current ($M_2$ off), a rising current ($M_2$ on, $M_1$ in triode), and a constant current ($M_1$ saturated). $V_{out}$ is $R_L$ times the mirrored current.
+**Approach:** Use $M_1$ and diode-connected $M_2$ to find the reference current and PMOS overdrive. Then find the operating point of $M_3$ and $R_L$. After the reference current levels off, the output can flatten only when $M_3$ has enough voltage to saturate.
 
-### Step 1 — Branch equations
+### 1. Cutoff and the reference branch
 
-Take $V_{THN} = 0.7$ V and $|V_{THP}| = 0.8$ V; the overdrive of $M_1$ is fixed at $V_{ov1} = V_{in} - 0.7$ V. Call the drain node of $M_1$ and $M_2$ A, so $V_A = V_{DS1}$. KVL from $V_{DD}$ through $M_2$ and $M_1$ to ground and KCL at A give
+Let $a=V_{in}-V_{THN}>0$, $v=V_{DS1}$, $u=V_{SG2}-|V_{THP}|$ and $I=I_{D1}=|I_{D2}|$. Use $\beta_1=\mu_n C_{ox}(W/L)_1$ and $\beta_{2,3}=\mu_p C_{ox}(W/L)_{2,3}$. Each source and bulk are at the same potential, so use the given thresholds.
 
-$$V_{DD} = |V_{GS2}| + V_{DS1}, \qquad I_{D1} = I_{D2} .$$
+For $0\le V_{DD}\le |V_{THP}|$, the on-state channel of $M_1$ holds its drain at ground with zero current. Both PMOS devices have $V_{SG}=V_{DD}$ and are at or below threshold. The load resistor holds the output at zero.
 
-$M_3$ has the same $V_{SG}$ as $M_2$; if it is saturated (checked in Step 6),
-
-$$I_{D3} = \frac{(W/L)_3}{(W/L)_2}I_{D2}, \qquad V_{out} = R_LI_{D3} = R_L\frac{(W/L)_3}{(W/L)_2}I_{D1} .$$
-
-### Step 2 — Region I: $0 \le V_{DD} \le 0.8$ V, $V_{out} = 0$
-
-Node A cannot go below ground, so $V_{DS1} \ge 0$ and
-
-$$|V_{GS2}| = V_{DD} - V_{DS1} \le V_{DD} \le 0.8\ \mathrm{V} = |V_{THP}| .$$
-
-$M_2$ is off, so $I_{D2} = I_{D1} = 0$; $M_1$ has a channel but no current, so $V_{DS1} = 0$. $M_3$, with the same $V_{SG} = V_{DD} < 0.8$ V, is off too:
-
-$$V_{out} = 0 \quad\text{for } V_{DD} \le 0.8\ \mathrm{V} .$$
-
-### Step 3 — Region II: $M_2$ on, $M_1$ in triode
-
-Just above 0.8 V, $M_2$ conducts while $M_1$, with a fixed overdrive but a small $V_{DS1}$, is in the **triode** region:
+Just above $0.8\ \mathrm V$, $M_1$ has $v<a$ and the conducting diode-connected $M_2$ is saturated. The device and branch equations are
 
 $$
-\begin{aligned}
-I_{D2} &= \tfrac12\mu_pC_{ox}(W/L)_2\left(V_{DD} - V_{DS1} - 0.8\right)^2 &&(M_2,\ \text{saturated as a diode}),\\
-I_{D1} &= \mu_nC_{ox}(W/L)_1\left(V_{ov1}V_{DS1} - \tfrac12V_{DS1}^2\right) &&(M_1,\ \text{triode}),
-\end{aligned}
+I=\beta_1(av-v^2/2)=\frac{\beta_2}{2}u^2,\qquad
+V_{DD}=|V_{THP}|+v+u .
 $$
 
-with $I_{D1} = I_{D2}$.
+Sweeping $v$ from 0 to $a$ parametrizes this rising segment. The conductances $g_{m2}=\beta_2u$ and $g_{ds1}=\beta_1(a-v)$ give $dI/dV_{DD}=(1/g_{m2}+1/g_{ds1})^{-1}$. The slope starts at zero when $u=0$ and returns to zero when $v=a$. Near onset, $v$ is of second order in $u$, giving $I\approx\beta_2(V_{DD}-|V_{THP}|)^2/2$.
 
-**Near the onset**, $M_1$ in deep triode is a resistor
-
-$$R_{on1} = \frac{1}{\mu_nC_{ox}(W/L)_1V_{ov1}}$$
-
-in series with the diode $M_2$:
-
-<!-- diagram: diagram-01.cir -->
-
-At small currents the drop across $R_{on1}$ is negligible, so $M_2$ alone sets the current:
-
-$$V_{out} \approx R_L\frac{(W/L)_3}{(W/L)_2}\cdot\tfrac12\mu_pC_{ox}(W/L)_2(V_{DD} - 0.8)^2 = \tfrac12R_L\,\mu_pC_{ox}(W/L)_3(V_{DD} - 0.8)^2 ,$$
-
-which leaves zero quadratically, with zero slope.
-
-**Slope.** Differentiating the KVL, $dV_{DD} = d|V_{GS2}| + dV_{DS1}$, with $dI = g_{m2}\,d|V_{GS2}|$ and $dI = g_{ds1}\,dV_{DS1}$, $g_{ds1} = \mu_nC_{ox}(W/L)_1(V_{ov1} - V_{DS1})$:
-
-$$\frac{dI_{D1}}{dV_{DD}} = \frac{1}{1/g_{m2} + 1/g_{ds1}} .$$
-
-At the onset $g_{m2} = 0$, and as $V_{DS1} \to V_{ov1}$, $g_{ds1} \to 0$: the slope starts at zero, rises, and falls back to zero, so the curve **bends over** as $M_1$ approaches saturation.
-
-### Step 4 — Break point: $M_1$ saturates
-
-$M_1$ saturates when $V_{DS1} = V_{ov1} = V_{in} - 0.7$ V, with current
-
-$$I_{D1,sat} = \tfrac12\mu_nC_{ox}\left(\frac{W}{L}\right)_1(V_{in} - 0.7)^2,$$
-
-which $M_2$ carries with $|V_{GS2}| = 0.8 + V_{ov2}$, $V_{ov2} = \sqrt{2I_{D1,sat}/[\mu_pC_{ox}(W/L)_2]}$. From the KVL, this happens at
-
-$$V_{DD,1} = |V_{GS2}| + (V_{in} - 0.7) = 0.8 + \sqrt{\frac{2I_{D1,sat}}{\mu_pC_{ox}(W/L)_2}} + (V_{in} - 0.7) .$$
-
-### Step 5 — Region III: the plateau
-
-For $V_{DD} \ge V_{DD,1}$, $M_1$ is saturated and, with $\lambda = 0$, its current no longer depends on $V_{DD}$; extra supply voltage only raises $V_{DS1}$. Therefore
-
-$$V_{out,max} = R_L\frac{(W/L)_3}{(W/L)_2}\cdot\tfrac12\mu_nC_{ox}\left(\frac{W}{L}\right)_1(V_{in} - 0.7)^2,$$
-
-constant up to $V_{DD} = 3$ V (creeping up slightly if $\lambda > 0$): $M_1$ converts $V_{in}$ into a current and the mirror delivers a scaled copy to $R_L$.
-
-### Step 6 — Is $M_3$ saturated?
-
-With $V_{SD3} = V_{DD} - V_{out}$ and $V_{SG3} = |V_{GS2}| = 0.8 + V_{ov2}$, $V_{SD3} \ge V_{SG3} - 0.8$ V means
-
-$$V_{DD} - V_{out} \ge V_{ov2} \quad\Longleftrightarrow\quad V_{out} \le V_{DD} - V_{ov2} .$$
-
-For a moderate $R_L$ this holds everywhere. If $R_L$ is so large that $V_{out,max}$ would violate it, $M_3$ enters triode and $V_{out}$ follows $V_{DD}$ a little below it until $V_{DD} \ge V_{out,max} + V_{ov2}$; from there on the plateau is the same (if this happens before 3 V).
-
-### Step 7 — Illustrative example
-
-To show the shape, take $\mu_nC_{ox} = 134\ \mu\mathrm{A/V^2}$, $\mu_pC_{ox} = 38.4\ \mu\mathrm{A/V^2}$, $(W/L)_1 = 10$, $(W/L)_2 = (W/L)_3 = 20$, $V_{in} = 1.0$ V and $R_L = 10\ \mathrm{k}\Omega$:
+At $v=a$ the input device reaches saturation and the reference current becomes constant. The boundary is
 
 $$
-\begin{aligned}
-V_{ov1} &= 1.0 - 0.7 = 0.3\ \mathrm{V},\\
-I_{D1,sat} &= \tfrac12(134\ \mu\mathrm{A/V^2})(10)(0.3\ \mathrm{V})^2 = 60.3\ \mu\mathrm{A},\\
-V_{ov2} &= \sqrt{\frac{2(60.3\ \mu\mathrm{A})}{(38.4\ \mu\mathrm{A/V^2})(20)}} = 0.396\ \mathrm{V},\\
-V_{DD,1} &= 0.8 + 0.396 + 0.3 = 1.50\ \mathrm{V},\\
-V_{out,max} &= (10\ \mathrm{k}\Omega)(1)(60.3\ \mu\mathrm{A}) = 0.603\ \mathrm{V} .
-\end{aligned}
+I_{\rm sat}=\frac{\beta_1a^2}{2},\quad
+u_s=\sqrt{\frac{2I_{\rm sat}}{\beta_2}},\quad
+V_{DD,1}=|V_{THP}|+a+u_s .
 $$
 
-$M_3$ check: $V_{out,max} = 0.603$ V $\le V_{DD} - V_{ov2} = 1.50 - 0.40 = 1.10$ V ✓. Solving the Region-II equations numerically:
+For $V_{DD}\ge V_{DD,1}$, use $u=u_s$ and $v=V_{DD}-|V_{THP}|-u_s$.
 
-| $V_{DD}$ (V) | 0.8 | 0.9 | 1.0 | 1.1 | 1.2 | 1.3 | 1.4 | 1.5 | 2.0 | 3.0 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| $V_{DS1}$ (V) | 0 | 0.008 | 0.029 | 0.061 | 0.102 | 0.154 | 0.219 | 0.304 | 0.804 | 1.804 |
-| $V_{out}$ (V) | 0 | 0.032 | 0.112 | 0.220 | 0.341 | 0.460 | 0.559 | 0.603 | 0.603 | 0.603 |
+### 2. Output branch and plateau
 
-### Result
+The overdrive of $M_3$ is also $u$. Write its load equation for both possible regions, using $w=V_{SD3}$.
 
-Sketch of $V_{out}$ versus $V_{DD}$:
+$$
+\frac{V_{out}}{R_L}
+=\begin{cases}
+\beta_3u^2/2,& w\ge u,\\
+\beta_3(uw-w^2/2),& 0\le w<u,
+\end{cases}\qquad w=V_{DD}-V_{out}.
+$$
 
-| $V_{DD}$ range | Devices | $V_{out}$ |
-|---|---|---|
-| 0 to $\lvert V_{THP}\rvert = 0.8$ V | $M_2$, $M_3$ off | 0 |
-| 0.8 V to $V_{DD,1}$ | $M_2$, $M_3$ on; $M_1$ in triode | rises from 0 (first $\approx\tfrac12R_L\mu_pC_{ox}(W/L)_3(V_{DD} - 0.8)^2$), then bends over |
-| $V_{DD,1}$ to 3 V | $M_1$ saturated | flat at $V_{out,max}$ |
+First try the saturation value $V_{out}=R_L(\beta_3/\beta_2)I$ and check $V_{DD}-V_{out}\ge u$. If this fails, use the triode equation. Collecting the terms in $w$ gives a quadratic. The smaller root lies in $0\le w<u$ and gives
 
-$$V_{out,max} = R_L\frac{(W/L)_3}{(W/L)_2}\cdot\frac12\mu_nC_{ox}\left(\frac{W}{L}\right)_1(V_{in} - 0.7)^2, \qquad V_{DD,1} = |V_{GS2}| + (V_{in} - 0.7),$$
+$$
+B=1+R_L\beta_3 u,\qquad
+w=\frac{2V_{DD}}{B+\sqrt{B^2-2R_L\beta_3 V_{DD}}},\qquad
+V_{out}=V_{DD}-w .
+$$
 
-with $|V_{GS2}| = 0.8 + \sqrt{2I_{D1,sat}/[\mu_pC_{ox}(W/L)_2]}$. This requires $M_3$ to remain saturated, $V_{out} \le V_{DD} - (|V_{GS2}| - 0.8)$; for a very large $R_L$ the curve instead follows $V_{DD}$ until that condition is met.
+The current laws agree at $w=u$. The boundary condition is $R_L(\beta_3/\beta_2)I=|V_{THP}|+v$, which locates each region change for the specified parameters. When $M_3$ is in triode, saturation of $M_1$ fixes $u$, and the output can still vary with the supply. The output flattens once both $M_1$ and $M_3$ are saturated.
 
-**Common mistake.** Drawing $V_{out}$ proportional to $V_{DD}$ over the whole range, or constant from $V_{DD} = 0$. The output is zero until $M_2$ turns on (0.8 V) and independent of $V_{DD}$ once $M_1$ saturates, because $V_{in}$ sets the current.
+$$
+V_{\max}=R_L\frac{\beta_3}{\beta_2}I_{\rm sat},\qquad
+V_{DD,\rm flat}=\max\{V_{DD,1},\,V_{\max}+u_s\}.
+$$
 
-**Common mistake.** Placing the break point at $|V_{GS2}| + V_{in}$ or $|V_{GS2}| + V_{THN}$. $M_1$ needs only $V_{DS1} = V_{in} - V_{THN}$ to saturate.
+If that supply exceeds 3 V, the plateau lies outside the sweep.
 
-**Common mistake.** Inverting the mirror ratio: $M_3$ is the output device and $M_2$ the input, so the current gain is $(W/L)_3/(W/L)_2$.
+### 3. Numerical checks and sketch
+
+For illustration, take $V_{in}=1.0\ \mathrm V$, $\mu_nC_{ox}=134\ \mu\mathrm{A/V^2}$, $\mu_pC_{ox}=38.4\ \mu\mathrm{A/V^2}$, $(W/L)_1=10$ and $(W/L)_2=(W/L)_3=20$. Then $a=0.300\ \mathrm V$, $\beta_1=1.340\ \mathrm{mA/V^2}$ and $\beta_2=\beta_3=0.768\ \mathrm{mA/V^2}$. The saturation equations in Section 1 give $I_{\rm sat}=60.30\ \mu\mathrm A$, $u_s=0.39627\ \mathrm V$ and $V_{DD,1}=1.49627\ \mathrm V$.
+
+- For $R_L=10\ \mathrm{k}\Omega$, the trial mirror output stays at or below $0.6030\ \mathrm V<|V_{THP}|$, so $M_3$ satisfies saturation whenever on. The plateau starts at $1.49627\ \mathrm V$.
+- For $R_L=30\ \mathrm{k}\Omega$, the boundary equation in Section 2 first gives $v\approx0.08567\ \mathrm V$, or $V_{DD}\approx1.16295\ \mathrm V$. $M_3$ is in triode thereafter until $V_{DD}=1.8090\ \mathrm V+0.39627\ \mathrm V=2.20527\ \mathrm V$. The plateau is $1.8090\ \mathrm V$.
+- At $V_{DD}=1.800\ \mathrm V$ with the larger load, $u=u_s$ and $B=1+(30\ \mathrm{k}\Omega)(0.768\ \mathrm{mA/V^2})(0.39627\ \mathrm V)\approx10.130$. The solution has $w\approx0.24716\ \mathrm V<u$, giving $V_{out}\approx1.55284\ \mathrm V$.
+
+All tabulated output voltages are in V.
+
+| $V_{DD}$ (V) | $R_L=10\ \mathrm{k}\Omega$ | $R_L=30\ \mathrm{k}\Omega$ |
+|---|---:|---:|
+| 0.8000 | 0 | 0 |
+| 1.0000 | 0.1119 | 0.3358 |
+| 1.1629 | 0.2952 | 0.8857 |
+| 1.4963 | 0.6030 | 1.3084 |
+| 1.8000 | 0.6030 | 1.5528 |
+| 2.2053 | 0.6030 | 1.8090 |
+
+![Supply-to-output transfer curves for two load resistances](/q/R233/solution-transfer.svg)
+
+**Common mistake:** Applying the mirror ratio to $M_3$ in triode. Check $V_{SD3}\ge u$ before choosing the output current law.

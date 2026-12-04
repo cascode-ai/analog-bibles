@@ -1,10 +1,10 @@
 # Detailed solution - R236
 
-**Approach.** Treat the change of $V_P$ as a small signal at the drain of the cascode device $M_3$, with $V_b$ and the gate of $M_2$ at ac ground. Node Y is fed from P through $M_3$ and loaded by $r_{O2}$; KCL at Y gives the attenuation $\Delta V_Y/\Delta V_P \approx 1/(g_{m3}r_{O3})$, the "shielding" a cascode provides.
+**Approach:** Treat the change of $V_P$ as a small signal at the drain of the cascode device $M_3$, with $V_b$ and the gate of $M_2$ at ac ground. Node Y is fed from P through $M_3$ and loaded by $r_{O2}$; KCL at Y gives the attenuation $\Delta V_Y/\Delta V_P \approx 1/(g_{m3}r_{O3})$, the "shielding" a cascode provides.
 
 ### Step 1 — Bias and small-signal parameters
 
-All three transistors have $W/L = 40/0.5 = 80$ and carry about $I_{REF} = 0.3$ mA; $\gamma = 0$.
+Let $\beta=\mu_nC_{ox}(W/L)$. Estimate $I_{out}\approx I_{REF}$ near the nominal mirror bias and use the saturation approximations $g_m\approx\sqrt{2\beta I_D}$ and $r_O\approx1/(\lambda I_D)$. The aspect ratio is $40/0.5=80$ and $\gamma=0$.
 
 $$g_{m3} = \sqrt{2(134\ \mu\mathrm{A/V^2})(80)(0.3\ \mathrm{mA})} = \sqrt{6.432\times10^{-6}}\ \mathrm{A/V} = 2.54\ \mathrm{mS} ,$$
 
@@ -42,7 +42,7 @@ so for $\Delta V_P = 1$ V,
 
 $$\Delta V_Y = \frac{1\ \mathrm{V}}{86.5} = 11.6\ \mathrm{mV},$$
 
-in the **same direction** as $\Delta V_P$. The estimate $\Delta V_P/(g_{m3}r_{O3}) = 1\ \mathrm{V}/84.5 = 11.8$ mV is essentially the same.
+in the same direction as $\Delta V_P$. The estimate $\Delta V_P/(g_{m3}r_{O3}) = 1\ \mathrm{V}/84.5 = 11.8$ mV is essentially the same.
 
 ### Step 5 — Cross-check with the cascode output resistance
 
@@ -50,14 +50,12 @@ $$\Delta I_{out} = \frac{\Delta V_Y}{r_{O2}} = \frac{11.6\ \mathrm{mV}}{33.3\ \m
 
 consistent with $R_{out} = r_{O3} + r_{O2} + g_{m3}r_{O3}r_{O2} = 33.3\ \mathrm{k}\Omega\times(2 + 84.5) = 2.88\ \mathrm{M}\Omega$: $1\ \mathrm{V}/2.88\ \mathrm{M}\Omega = 0.35\ \mu$A ✓. Without the cascode, the full 1 V across $r_{O2}$ would change the current by $1\ \mathrm{V}/33.3\ \mathrm{k}\Omega = 30\ \mu$A (10 %); with it, $M_2$ sees only 11.6 mV and the current changes by about 0.1 %.
 
-### Result
+### Scope for a finite voltage step
 
-$$\frac{\Delta V_Y}{\Delta V_P} = \frac{r_{O2}}{r_{O2} + r_{O3} + g_{m3}r_{O3}r_{O2}} = \frac{1}{2 + g_{m3}r_{O3}} = \frac{1}{86.5},$$
+The 11.6 mV result uses the nominal bias parameters to estimate the response to a 1 V step. To compute an exact finite change, solve both DC bias points with their respective $V_{DS3}$ and $V_{GS3}$. The saturation model applies throughout if $V_P\ge V_b-V_{TH}$ and $M_2$ also remains saturated.
 
-with $g_{m3} = 2.54$ mS and $r_{O2} = r_{O3} = 33.3\ \mathrm{k}\Omega$. So a 1-V change of $V_P$ changes $V_Y$ by **about 12 mV (11.6 mV)**, in the same direction.
+**Common mistake:** Letting $V_Y$ follow $V_P$ (1 V), or splitting the change between two equal resistances (0.5 V). That treats $M_3$ as a plain resistor $r_{O3}$ and ignores the controlled source that attenuates the change by $\approx g_mr_O$.
 
-**Common mistake.** Letting $V_Y$ follow $V_P$ (1 V), or splitting the change between two equal resistances (0.5 V). That treats $M_3$ as a plain resistor $r_{O3}$ and ignores the controlled source that attenuates the change by $\approx g_mr_O$.
+**Common mistake:** Claiming $V_Y$ does not change at all. The nonzero $\Delta V_Y$ is what produces the small current change $\Delta V_Y/r_{O2}$, i.e. the finite output resistance of the cascode.
 
-**Common mistake.** Claiming $V_Y$ does not change at all. The nonzero $\Delta V_Y$ is what produces the small current change $\Delta V_Y/r_{O2}$, i.e. the finite output resistance of the cascode.
-
-**Common mistake.** Attenuating by $(g_mr_O)^2$ (≈ 0.14 mV). The path from P to Y passes through only one cascode device, so the attenuation is a single factor of about $g_mr_O$.
+**Common mistake:** Attenuating by $(g_mr_O)^2$ (≈ 0.14 mV). The path from P to Y passes through only one cascode device, so the attenuation is a single factor of about $g_mr_O$.

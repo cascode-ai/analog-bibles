@@ -1,7 +1,20 @@
-$I_T \approx 0.46$ mA（≈ 464 μA），而 $M_3$/$M_4$ 各自只流过 ≈ 34 μA，而不是 50 μA（约少 30%）。
+# 参考答案 - R232
 
-- 每个电流镜（current mirror）的比例都要乘以 $(1+\lambda V_{DS,out})/(1+\lambda V_{DS,in})$。$M_0$：$V_{DS} = V_{GS0} \approx 0.96$ V。尾电流管（tail transistor）：$V_{DS} = V_P \approx 0.18$ V → $I_T = 500\ \mu\mathrm{A}\times\frac{1+0.1(0.18)}{1+0.1(0.96)} \approx 464\ \mu$A。
-- $2(W/L)_N$ 器件：$V_{DS} = V_{DD} - |V_{GS,ref}| \approx 1.55$ V → 流过 PMOS 基准二极管的电流为 $200\ \mu\mathrm{A}\times\frac{1.155}{1.096} \approx 211\ \mu$A（$|V_{GS}| \approx 1.45$ V）。
-- $M_5$：$V_{SD5} = V_{DD} - V_{D3} \approx 1.07$ V，而基准二极管为 1.45 V → $I_{D5} \approx 211\times\frac{1+0.2(1.07)}{1+0.2(1.45)} \approx 198\ \mu$A。
-- $M_3$：$I_T/2 - I_{D5} \approx 232 - 198 \approx 34\ \mu$A（漏极 ≈ 1.93 V）。完整的自洽求解给出 464 μA 和 33.9 μA。这个小的差值电流非常敏感：$I_T/2$ 和 $I_{D5}$ 中百分之几的误差会变成负载电流 30% 的误差。
-- 若考虑尾电流管在 $V_P \approx 0.18$ V 时工作于线性区（triode region），则 $I_T \approx 0.43$ mA，$M_3$/$M_4$ 只得到 ≈ 19 μA。
+## 参考答案
+
+按题设全饱和模型，$I_T\approx464.2\ \mu\mathrm A$，$I_{D3}=I_{D4}\approx33.9\ \mu\mathrm A$。在求得的节点电压处应用
+$$
+I_T=5I_{REF}\frac{1+\lambda_n V_P}{1+\lambda_n V_X},\qquad
+I_{D3}=I_T/2-I_{D5},\qquad
+I_{D5}=I_B\frac{1+\lambda_p V_{SD5}}{1+\lambda_p V_{SD,\mathrm{ref}}}.
+$$
+其中 $I_B$ 为 PMOS 基准电流。解节点方程得 $V_X=0.9609\ \mathrm{V}$、$V_P=0.1762\ \mathrm{V}$、$I_B=210.7\ \mu\mathrm A$、$I_{D5}=198.2\ \mu\mathrm A$。
+
+计算所得尾管 $V_{DS}$ 低于其 $0.2609\ \mathrm{V}$ 过驱动。对尾管改用线性区平方律并沿用同一线性调制因子，得到约 $429\ \mu\mathrm A$ 和 $18.7\ \mu\mathrm A$。
+
+## 评分说明
+
+- +2：用 $1+\lambda V_{DS}^{*}$ 的比值修正电流镜，得到 $I_T=455$–$470\ \mu\mathrm A$ 和 $I_{D3}=I_{D4}=28$–$40\ \mu\mathrm A$。自洽的线性区尾管结果约为 $0.43\ \mathrm{mA}$ 和 $19\ \mu\mathrm A$，也给满分。
+- +1：尾电流正确，负载变化的方向与数量级正确，但有超出容差的失误；或明确说明简化并省略 $M_5$/$M_6$ 修正。若有器件公式错误但两电流仍在满分数值范围内，也给 +1。
+- 0：尾电流正确，负载电流仍取 $50\ \mu\mathrm A$ 或未计算。
+- -2（当作确定结论时）：给出 $I_T>500\ \mu\mathrm A$；用除法或 $1-\lambda V_{DS}^{*}$ 替代沟道长度调制因子并造成较大误差；或声称负载电流增加。
