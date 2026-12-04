@@ -1,6 +1,6 @@
 # Detailed solution - R216
 
-**Approach.** Take the limit $R_{SS} \to \infty$ of the given expression, keeping the dominant terms. Then analyse a pair with an *ideal* tail ($i_1 + i_2 = 0$) and unequal transconductances directly from the small-signal equations, compare the two results, and check the common-mode-to-differential conversion in the same limit.
+**Approach:** Take the limit $R_{SS} \to \infty$ of the given expression, keeping the dominant terms. Then analyse a pair with an *ideal* tail ($i_1 + i_2 = 0$) and unequal transconductances directly from the small-signal equations, compare the two results, and check the common-mode-to-differential conversion in the same limit.
 
 ### Step 1 — The small-signal model
 
@@ -13,6 +13,8 @@ so $v_{out} = -R_D(i_1 - i_2)$, with $R_{SS}$ from P to ground.
 <!-- diagram: diagram-01.cir -->
 
 ### Step 2 — Where the given formula comes from (for reference)
+
+Define $v_d=v_{in1}-v_{in2}$. Solve for $v_P$ before finding the gain because the input transconductances differ.
 
 KCL at P gives $i_1 + i_2 = v_P/R_{SS}$. For $v_{in1} = v_d/2$, $v_{in2} = -v_d/2$:
 
@@ -39,7 +41,7 @@ so
 
 $$|A_{DM}|_{R_{SS}\to\infty} = \frac{2g_{m1}g_{m2}R_D}{g_{m1} + g_{m2}} = \frac{2R_D}{\dfrac{1}{g_{m1}} + \dfrac{1}{g_{m2}}} .$$
 
-This is $R_D$ times the **harmonic mean** of the two transconductances, $g_mR_D$ when $g_{m1} = g_{m2} = g_m$. For a small mismatch, $g_{m1,2} = g_m \pm \Delta g_m/2$, it equals $R_D\left[g_m - \Delta g_m^2/(4g_m)\right]$, differing from $g_mR_D$ only to second order.
+This is $R_D$ times the harmonic mean of the two transconductances, $g_mR_D$ when $g_{m1} = g_{m2} = g_m$. For a small mismatch, $g_{m1,2} = g_m \pm \Delta g_m/2$, it equals $R_D\left[g_m - \Delta g_m^2/(4g_m)\right]$, differing from $g_mR_D$ only to second order.
 
 ### Step 4 — Direct analysis with an ideal tail and $g_{m1} \ne g_{m2}$
 
@@ -68,26 +70,16 @@ The ideal-tail result,
 
 $$|A_{DM}| = \frac{2g_{m1}g_{m2}R_D}{g_{m1} + g_{m2}},$$
 
-is **identical** to the $R_{SS} \to \infty$ limit, so **yes**, the same result follows from a pair with an ideal tail and $g_{m1} \ne g_{m2}$.
+is identical to the $R_{SS} \to \infty$ limit, so yes, the same result follows from a pair with an ideal tail and $g_{m1} \ne g_{m2}$.
 
 With the ideal tail $v_{out}$ depends only on $v_{in1} - v_{in2}$, so a common-mode input produces no output. With finite $R_{SS}$, a common-mode input $v_c$ gives
 
 $$v_c - v_P = \frac{v_c}{1 + (g_{m1} + g_{m2})R_{SS}}, \qquad v_{out} = -R_D(g_{m1} - g_{m2})\frac{v_c}{1 + (g_{m1} + g_{m2})R_{SS}},$$
 
-a CM-to-DM gain of $\Delta g_mR_D/[1 + (g_{m1} + g_{m2})R_{SS}]$, which vanishes as $R_{SS} \to \infty$, so the CMRR becomes infinite. An infinite tail impedance means $i_1 = -i_2$ at all times, exactly the ideal-tail condition, so a $g_m$ mismatch alone cannot change either drain current in response to a common-mode input.
+The common-mode to differential gain magnitude is $R_D|g_{m1}-g_{m2}|/[1+(g_{m1}+g_{m2})R_{SS}]$. It tends to zero as $R_{SS}\to\infty$, while the differential gain from Step 3 approaches a finite nonzero value, so $\mathrm{CMRR}\to\infty$. With an ideal tail, $v_P$ follows a common-mode input and neither device has a gate-to-source signal voltage.
 
-### Result
+**Common mistake:** Concluding that the gain goes to zero or to infinity because $R_{SS}$ appears in both numerator and denominator. Both grow linearly with $R_{SS}$, so the ratio approaches a finite limit.
 
-As $R_{SS} \to \infty$:
+**Common mistake:** Writing the limit as the arithmetic-mean gain $\tfrac12(g_{m1} + g_{m2})R_D$. With an ideal tail the two devices are effectively in series ($1/g_{m1} + 1/g_{m2}$), so the harmonic mean is correct; the two agree only to first order in the mismatch.
 
-$$|A_{DM}| \to \frac{2g_{m1}g_{m2}R_D}{g_{m1} + g_{m2}} = \frac{2R_D}{1/g_{m1} + 1/g_{m2}},$$
-
-which equals $g_mR_D$ when the transconductances are equal. The CM-to-DM conversion $\Delta g_mR_D/[1 + (g_{m1} + g_{m2})R_{SS}]$ vanishes, so CMRR → ∞.
-
-**Yes**, an analysis with an ideal tail ($i_1 + i_2 = 0$) and $g_{m1} \ne g_{m2}$ gives exactly the same gain, because an infinite tail impedance *is* the ideal-tail condition.
-
-**Common mistake.** Concluding that the gain goes to zero or to infinity because $R_{SS}$ appears in both numerator and denominator. Both grow linearly with $R_{SS}$, so the ratio approaches a finite limit.
-
-**Common mistake.** Writing the limit as the arithmetic-mean gain $\tfrac12(g_{m1} + g_{m2})R_D$. With an ideal tail the two devices are effectively in series ($1/g_{m1} + 1/g_{m2}$), so the harmonic mean is correct; the two agree only to first order in the mismatch.
-
-**Common mistake.** Claiming that a $g_m$ mismatch alone degrades the CMRR with an ideal tail. With $i_1 + i_2 = 0$ enforced, a common-mode input cannot change either current.
+**Common mistake:** Claiming that a $g_m$ mismatch alone degrades the CMRR with an ideal tail. With $i_1 + i_2 = 0$ enforced, a common-mode input cannot change either current.

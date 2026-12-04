@@ -1,5 +1,14 @@
-$(V_X - V_Y)/(2V_{in1}) = -g_m(R_D\|r_O)$，与半边电路法的结果相同。
-- 从 $M_2$ 源极看进去的阻抗（栅极接地，漏极接负载 $R_D$）：$R_S = \dfrac{R_D + r_O}{1 + g_mr_O}$。
-- 把 $M_1$ 看作带源极负反馈的共源级：$\dfrac{v_X}{v_{in}} = -\dfrac{g_mr_OR_D}{R_D + r_O + (1 + g_mr_O)R_S} = -\dfrac{g_mr_OR_D}{2(R_D + r_O)} = -\tfrac12 g_m(R_D\|r_O)$。
-- 把 $M_2$ 看作共栅级，由 $M_1$ 在 P 点的戴维南等效电路（Thevenin equivalent）驱动（$V_T = \dfrac{g_mr_O}{1+g_mr_O}v_{in}$，$R_T = \dfrac{R_D + r_O}{1 + g_mr_O}$）：$\dfrac{v_Y}{V_T} = \dfrac{(1 + g_mr_O)R_D}{R_D + r_O + (1+g_mr_O)R_T} = \dfrac{(1 + g_mr_O)R_D}{2(R_D + r_O)}$，因此 $\dfrac{v_Y}{v_{in}} = +\tfrac12 g_m(R_D\|r_O)$。
-- 仅左侧输入作用时：$v_X - v_Y = -g_m(R_D\|r_O)v_{in}$。由对称性，右侧输入（$-V_{in1}$）再贡献 $-g_m(R_D\|r_O)V_{in1}$；总计 $V_X - V_Y = -2g_m(R_D\|r_O)V_{in1}$。
+# 参考答案 - R220
+
+## 参考答案
+
+$$\frac{V_X-V_Y}{2V_{in1}}=-g_m(R_D\parallel r_O).$$
+
+仅左侧栅极接 $v_{in}=V_{in1}$ 时，$M_2$ 的源端输入阻抗为 $R_S=(R_D+r_O)/(1+g_mr_O)$。带源极负反馈的共源级给出 $v_X/v_{in}=-g_m(R_D\parallel r_O)/2$，共栅级给出 $v_Y/v_{in}=+g_m(R_D\parallel r_O)/2$。仅右侧栅极接 $-v_{in}$ 时，两输出增量各与前一情况相同。两次结果相加即得所求增益。
+
+## 评分说明
+
+- +2：给出 $R_S=(R_D+r_O)/(1+g_mr_O)$、两个分项增益 $\mp g_m(R_D\parallel r_O)/2$ 或等价表达式，以及最终增益 $-g_m(R_D\parallel r_O)$。
+- +1：最终增益正确，但一个中间步骤较简略，或中间有小失误并已纠正。
+- 0：仅用半边电路法算出正确增益。
+- -2（当作确定结论时）：在 $r_O$ 有限时仍取 $R_S=1/g_m$ 并因此得出错误增益，或给出正确差分增益幅度的一半。

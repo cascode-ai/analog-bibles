@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 730 578" role="img" aria-labelledby="plot-title plot-desc">
+ <title id="plot-title">Overall transconductance at two device sizes</title>
+ <desc id="plot-desc">A fourfold increase in width-to-length ratio halves the transition width and doubles the peak at the same area.</desc>
+ <rect width="730" height="578" fill="#ffffff"/>
+ <g fill="#203746" font-family="Segoe UI, Microsoft YaHei, sans-serif">
+  <text x="110" y="40" font-size="18">Overall transconductance at two device sizes</text>
+  <line x1="204" x2="204" y1="60" y2="370" stroke="#afbec8" stroke-dasharray="4 5"/>
+<line x1="298" x2="298" y1="60" y2="370" stroke="#afbec8" stroke-dasharray="4 5"/>
+<line x1="486" x2="486" y1="60" y2="370" stroke="#afbec8" stroke-dasharray="4 5"/>
+<line x1="580" x2="580" y1="60" y2="370" stroke="#afbec8" stroke-dasharray="4 5"/>
+  <line x1="110" x2="674" y1="351" y2="351" stroke="#b0c0ca"/>
+<line x1="110" x2="674" y1="308" y2="308" stroke="#dce7ed"/>
+<line x1="110" x2="674" y1="265" y2="265" stroke="#dce7ed"/>
+<line x1="110" x2="674" y1="222" y2="222" stroke="#dce7ed"/>
+<line x1="110" x2="674" y1="179" y2="179" stroke="#dce7ed"/>
+<line x1="110" x2="674" y1="136" y2="136" stroke="#dce7ed"/>
+<line x1="110" x2="674" y1="93" y2="93" stroke="#dce7ed"/>
+  <path d="M 110.00 351.00 L 204.00 351.00 L 208.70 342.71 L 213.40 334.99 L 218.10 327.79 L 222.80 321.04 L 227.50 314.72 L 232.20 308.77 L 236.90 303.18 L 241.60 297.90 L 246.30 292.93 L 251.00 288.24 L 255.70 283.80 L 260.40 279.61 L 265.10 275.66 L 269.80 271.91 L 274.50 268.38 L 279.20 265.04 L 283.90 261.89 L 288.60 258.92 L 293.30 256.12 L 298.00 253.49 L 302.70 251.01 L 307.40 248.69 L 312.10 246.52 L 316.80 244.49 L 321.50 242.60 L 326.20 240.85 L 330.90 239.23 L 335.60 237.75 L 340.30 236.39 L 345.00 235.15 L 349.70 234.05 L 354.40 233.06 L 359.10 232.19 L 363.80 231.44 L 368.50 230.81 L 373.20 230.29 L 377.90 229.89 L 382.60 229.61 L 387.30 229.43 L 392.00 229.38 L 396.70 229.43 L 401.40 229.61 L 406.10 229.89 L 410.80 230.29 L 415.50 230.81 L 420.20 231.44 L 424.90 232.19 L 429.60 233.06 L 434.30 234.05 L 439.00 235.15 L 443.70 236.39 L 448.40 237.75 L 453.10 239.23 L 457.80 240.85 L 462.50 242.60 L 467.20 244.49 L 471.90 246.52 L 476.60 248.69 L 481.30 251.01 L 486.00 253.49 L 490.70 256.12 L 495.40 258.92 L 500.10 261.89 L 504.80 265.04 L 509.50 268.38 L 514.20 271.91 L 518.90 275.66 L 523.60 279.61 L 528.30 283.80 L 533.00 288.24 L 537.70 292.93 L 542.40 297.90 L 547.10 303.18 L 551.80 308.77 L 556.50 314.72 L 561.20 321.04 L 565.90 327.79 L 570.60 334.99 L 575.30 342.71 L 580.00 351.00 L 674.00 351.00" fill="none" stroke="#436c87" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/><path d="M 110.00 351.00 L 298.00 351.00 L 300.35 334.42 L 302.70 318.98 L 305.05 304.57 L 307.40 291.08 L 309.75 278.43 L 312.10 266.54 L 314.45 255.35 L 316.80 244.81 L 319.15 234.86 L 321.50 225.47 L 323.85 216.61 L 326.20 208.23 L 328.55 200.31 L 330.90 192.83 L 333.25 185.76 L 335.60 179.08 L 337.95 172.78 L 340.30 166.84 L 342.65 161.24 L 345.00 155.97 L 347.35 151.02 L 349.70 146.38 L 352.05 142.03 L 354.40 137.98 L 356.75 134.20 L 359.10 130.70 L 361.45 127.47 L 363.80 124.49 L 366.15 121.78 L 368.50 119.31 L 370.85 117.09 L 373.20 115.11 L 375.55 113.38 L 377.90 111.88 L 380.25 110.62 L 382.60 109.58 L 384.95 108.78 L 387.30 108.21 L 389.65 107.87 L 392.00 107.76 L 394.35 107.87 L 396.70 108.21 L 399.05 108.78 L 401.40 109.58 L 403.75 110.62 L 406.10 111.88 L 408.45 113.38 L 410.80 115.11 L 413.15 117.09 L 415.50 119.31 L 417.85 121.78 L 420.20 124.49 L 422.55 127.47 L 424.90 130.70 L 427.25 134.20 L 429.60 137.98 L 431.95 142.03 L 434.30 146.38 L 436.65 151.02 L 439.00 155.97 L 441.35 161.24 L 443.70 166.84 L 446.05 172.78 L 448.40 179.08 L 450.75 185.76 L 453.10 192.83 L 455.45 200.31 L 457.80 208.23 L 460.15 216.61 L 462.50 225.47 L 464.85 234.86 L 467.20 244.81 L 469.55 255.35 L 471.90 266.54 L 474.25 278.43 L 476.60 291.08 L 478.95 304.57 L 481.30 318.98 L 483.65 334.42 L 486.00 351.00 L 674.00 351.00" fill="none" stroke="#096b99" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 110 60 V 370 H 674" fill="none" stroke="#435c6d" stroke-width="1.4"/>
+  <g font-size="14">
+  <line x1="104" x2="110" y1="351" y2="351" stroke="#435c6d"/><text x="96" y="356" text-anchor="end">0</text>
+<line x1="104" x2="110" y1="308" y2="308" stroke="#435c6d"/><text x="96" y="313" text-anchor="end">1</text>
+<line x1="104" x2="110" y1="265" y2="265" stroke="#435c6d"/><text x="96" y="270" text-anchor="end">2</text>
+<line x1="104" x2="110" y1="222" y2="222" stroke="#435c6d"/><text x="96" y="227" text-anchor="end">3</text>
+<line x1="104" x2="110" y1="179" y2="179" stroke="#435c6d"/><text x="96" y="184" text-anchor="end">4</text>
+<line x1="104" x2="110" y1="136" y2="136" stroke="#435c6d"/><text x="96" y="141" text-anchor="end">5</text>
+<line x1="104" x2="110" y1="93" y2="93" stroke="#435c6d"/><text x="96" y="98" text-anchor="end">6</text>
+  <line x1="110" x2="110" y1="370" y2="376" stroke="#435c6d"/><text x="110" y="396" text-anchor="middle">−0.75</text>
+<line x1="204" x2="204" y1="370" y2="376" stroke="#435c6d"/><text x="204" y="396" text-anchor="middle">−0.5</text>
+<line x1="298" x2="298" y1="370" y2="376" stroke="#435c6d"/><text x="298" y="396" text-anchor="middle">−0.25</text>
+<line x1="392" x2="392" y1="370" y2="376" stroke="#435c6d"/><text x="392" y="396" text-anchor="middle">0</text>
+<line x1="486" x2="486" y1="370" y2="376" stroke="#435c6d"/><text x="486" y="396" text-anchor="middle">0.25</text>
+<line x1="580" x2="580" y1="370" y2="376" stroke="#435c6d"/><text x="580" y="396" text-anchor="middle">0.5</text>
+<line x1="674" x2="674" y1="370" y2="376" stroke="#435c6d"/><text x="674" y="396" text-anchor="middle">0.75</text>
+  </g>
+  <text x="392" y="424" text-anchor="middle" font-size="16">Differential input ΔVᵢₙ (V)</text>
+  <text x="38" y="215" text-anchor="middle" transform="rotate(-90 38 215)" font-size="16">Overall transconductance Gₘ (mS)</text>
+  <line x1="110" x2="140" y1="446" y2="446" stroke="#436c87" stroke-width="2.6" stroke-dasharray="6 4"/><text x="151" y="451" font-size="15">Original W/L · 2.828 mS</text><line x1="364" x2="394" y1="446" y2="446" stroke="#096b99" stroke-width="2.6"/><text x="405" y="451" font-size="15">4× W/L · 5.657 mS</text>
+  <text x="110" y="480" font-size="15">Area of each curve 2.00 mA</text>
+  <g font-size="14">
+   <text x="110" y="510">Cutoff half-width 0.50 V → 0.25 V</text>
+   <text x="110" y="538">Example · Iₛₛ = 1.00 mA</text>
+   <text x="110" y="558">k = 8 → 32 mA/V²</text>
+  </g>
+ </g>
+</svg>

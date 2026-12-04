@@ -1,6 +1,18 @@
-证明（小信号、线性工作）：
-- 设 $V_1$、$V_2$ 分别为 $D_1$、$D_2$ 的控制电压（栅源电压）。由对称性，两管偏置电流相等，因而具有相同的跨导（transconductance）$g_m$。于是 $\Delta I_1 = g_m\Delta V_1$，$\Delta I_2 = g_m\Delta V_2$，其中 $\Delta V_1 = \Delta V_{in1} - \Delta V_P$，$\Delta V_2 = \Delta V_{in2} - \Delta V_P$。
-- 接入电阻后，对 P 点应用基尔霍夫电流定律（KCL）：$\Delta I_1 + \Delta I_2 = \Delta V_P/R_T$。
-- 代入得 $g_m(\Delta V_{in1} + \Delta V_{in2}) - 2g_m\Delta V_P = \Delta V_P/R_T$，即 $\Delta V_P\,(1/R_T + 2g_m) = g_m(\Delta V_{in1} + \Delta V_{in2})$。
-- 对差分输入，$\Delta V_{in1} + \Delta V_{in2} = 0$，因此 $\Delta V_P = 0$（因为 $1/R_T + 2g_m \ne 0$）。从而 $\Delta V_1 = \Delta V_{in}$，$\Delta V_2 = -\Delta V_{in}$，$\Delta I_1 = -\Delta I_2$。
-- 等价地：从 P 看进去，每半边电路都是一个戴维南（Thevenin）等效电压源 $\pm\Delta V_{in}$ 串联 $1/g_m$；两边电阻相等、电压源反相，因此无论 P 与地之间接的是什么（电流源或 $R_T$），P 点的变化都为零。这一结论要求电路对称且为小信号（$g_m$ 相等）；对于共模（common-mode）输入，$V_P$ 会变化 $\dfrac{2g_mR_T}{1 + 2g_mR_T}\Delta V_{CM}$。
+# 参考答案 - R221
+
+## 参考答案
+
+器件匹配且在线性范围内作差分驱动时，共用节点的电压增量 $\Delta V_P=0$。在跨导模型中，两相同器件处于同一偏置点，具有相同的 $g_m$。对 P 点列节点电流方程得
+$$
+\frac{\Delta V_P}{R_T}
+=\Delta I_1+\Delta I_2
+=g_m(\Delta V_{in1}+\Delta V_{in2})-2g_m\Delta V_P.
+$$
+两个输入增量之和为零，且 $2g_m+1/R_T>0$，所以 $R_T$ 两端的电压不变。
+
+## 评分说明
+
+- +2：正确列出含 $\Delta V_P/R_T$ 的节点方程，或用戴维南等效或叠加正确证明 $\Delta V_P=0$，并说明线性与对称条件。
+- +1：结论正确但有小缺漏，例如未说明相等的 $g_m$ 来自对称偏置。
+- 0：仅用文字援引对称性，没有方程。
+- -2（当作确定结论时）：断言改用尾电阻后结论不成立，或在证明开始就假定 $\Delta I_1+\Delta I_2=0$。

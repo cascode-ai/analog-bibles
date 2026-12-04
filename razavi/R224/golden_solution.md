@@ -2,12 +2,15 @@
 
 ## Reference answer
 
-CMRR is infinite (to first order): a threshold mismatch of the diode loads produces only a dc output offset of ≈ 1 mV, not common-mode-to-differential conversion.
-- $M_1$ and $M_2$ are matched and have equal $V_{GS}$, so (λ = 0) they carry equal currents, 0.25 mA each, regardless of the load voltages; the loads carry these same currents.
-- A diode-connected device carrying a fixed current $I$ has $g_m = \sqrt{2\mu_pC_{ox}(W/L)I}$, independent of $V_{TH}$: $g_{m3} = g_{m4} = 0.62$ mS. The mismatch only shifts $|V_{GS3}|$ relative to $|V_{GS4}|$ by 1 mV, i.e. $V_X - V_Y = 1$ mV of offset.
-- A CM input changes both drain currents equally ($\Delta I = g_{m1}v_{CM}/(1 + 2g_{m1}R_{SS})$, $R_{SS}$ = 20 kΩ), and equal load resistances turn this into equal output changes, so $A_{CM-DM} = 0$ while $A_{DM} = g_{m1}/g_{m3} \approx 4.2$.
-- Within the stated model the CMRR is exactly infinite. Effects outside the given data would make it finite (channel-length modulation of $M_1$, $M_2$ seeing drain voltages that differ by 1 mV; a $\beta$ mismatch of the loads, which gives a direct $\Delta g_m/g_m = \tfrac12\Delta\beta/\beta$), but their size cannot be estimated from the data given.
+The CMRR is infinite in the stated small-signal model. The 1 mV threshold mismatch produces a dc output offset with magnitude $|V_X-V_Y|=1\ \mathrm{mV}$.
+
+- The matched, saturated input devices have equal $V_{GS}$ at the common-mode bias. With $\lambda=0$ for $M_1$–$M_4$, each branch carries $I_D=I_{SS}/2=0.25\ \mathrm{mA}$.
+- The PMOS loads have the same overdrive and $g_m=\sqrt{2\mu_pC_{ox}(W/L)I_D}$, so $g_{m3}=g_{m4}\simeq0.620\ \mathrm{mS}$. The offset follows from $V_X-V_Y=-(|V_{TH3}|-|V_{TH4}|)$.
+- A common-mode input produces equal branch current increments and equal voltage increments across the equal load resistances. Thus $A_{CM-DM}=0$. The differential gain has magnitude $|A_{DM}|=g_{m1}/g_{m3}=\sqrt{\mu_n C_{ox}(W/L)_{1,2}/[\mu_p C_{ox}(W/L)_{3,4}]}\simeq4.18\ \mathrm{V/V}$.
 
 ## Grading notes
 
-+2: CMRR infinite (or "extremely large, limited only by second-order effects") with the reason that the loads' $g_m$ depends on current, not $V_{TH}$, and the currents are equal. +1: correct conclusion with incomplete reasoning, or a very large finite CMRR from a correctly argued second-order effect. 0: hedged answer with partly correct analysis. -2 (asserted as fact): a finite CMRR computed as if the 1-mV mismatch produced a $g_m$ mismatch (e.g., $\Delta g_m/g_m = \Delta V/V_{ov}$ giving ≈ 85,000–110,000) or a load-resistance mismatch.
+- +2: Infinite CMRR, or extremely large CMRR limited only by second-order effects, with the explanation that equal currents give equal load transconductances independent of threshold.
+- +1: Correct conclusion with incomplete reasoning, or a very large finite CMRR based on a correctly argued second-order effect.
+- 0: Hedged answer with partly correct analysis.
+- -2 if asserted as fact: A finite CMRR obtained by treating the 1 mV threshold mismatch as a load transconductance mismatch, for example using $\Delta g_m/g_m=\Delta V/V_{ov}$ to obtain roughly 85,000–110,000, or as a load-resistance mismatch.

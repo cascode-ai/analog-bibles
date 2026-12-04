@@ -1,6 +1,6 @@
 # Detailed solution - R211
 
-**Approach.** The parasitic $R_P$ connects node A (the drain of $M_1$, i.e. the source of the cascode $M_3$) to the right output Y (the drain of $M_4$). The circuit is no longer symmetric, so write the small-signal equations of the whole circuit. A common-mode input cannot change any current, because the tail is ideal, the pair is matched and $R_P$ sits *above* the pair; the differential case then follows from KCL at the internal nodes.
+**Approach:** The parasitic $R_P$ connects node A (the drain of $M_1$, i.e. the source of the cascode $M_3$) to the right output Y (the drain of $M_4$). The circuit is no longer symmetric, so write the small-signal equations of the whole circuit. A common-mode input cannot change any current, because the tail is ideal, the pair is matched and $R_P$ sits *above* the pair; the differential case then follows from KCL at the internal nodes.
 
 ### Step 1 — The small-signal model
 
@@ -35,17 +35,17 @@ $$i_1 = g_m\frac{v_d}{2}, \qquad i_2 = -g_m\frac{v_d}{2} = -i_1 .$$
 
 ### Step 4 — KCL at the internal nodes
 
-**Node B:** only $M_4$ and $M_2$ connect here, so $i_4 = i_2$; this fixes $v_B = -i_2/g_{m4}$, which affects nothing else.
+At B: only $M_4$ and $M_2$ connect here, so $i_4 = i_2$; this fixes $v_B = -i_2/g_{m4}$, which affects nothing else.
 
-**Node A** ($i_3$ and the $R_P$ current arrive, $i_1$ leaves):
+Node A ($i_3$ and the $R_P$ current arrive, $i_1$ leaves):
 
 $$-g_{m3}v_A + \frac{v_Y - v_A}{R_P} = i_1 . \tag{1}$$
 
-**Output X** (the current down the left $R_D$ is $M_3$'s):
+Output X (the current down the left $R_D$ is $M_3$'s):
 
 $$-\frac{v_X}{R_D} = i_3 = -g_{m3}v_A\quad\Longrightarrow\quad v_X = g_{m3}R_Dv_A . \tag{2}$$
 
-**Output Y** (the current down the right $R_D$ feeds $M_4$ and $R_P$):
+Output Y (the current down the right $R_D$ feeds $M_4$ and $R_P$):
 
 $$-\frac{v_Y}{R_D} = i_4 + \frac{v_Y - v_A}{R_P} = i_2 + \frac{v_Y - v_A}{R_P}. \tag{3}$$
 
@@ -79,16 +79,8 @@ For $R_P \to \infty$, $A_{DM} \to -g_mR_D$, the normal cascode differential pair
 
 $$A_{DM} = -5\times\frac{500}{500 + 5 + 1} = -4.94 .$$
 
-### Result
+**Common mistake:** Claiming a nonzero common-mode gain such as $R_D/R_P$, by analogy with a resistor tied to the tail node, which moves with $V_{in,CM}$. Here $R_P$ joins two nodes above the input pair, which no common-mode current reaches.
 
-$$A_{DM} = -g_mR_D\,\frac{g_{m3}R_P}{1 + g_{m3}(R_D + R_P)} = -g_mR_D\,\frac{R_P}{R_P + R_D + 1/g_{m3}} \approx -g_mR_D,$$
+**Common mistake:** Halving or doubling $A_{DM}$. Both outputs move ($v_X = -v_Y$), so $v_{out} = 2v_X$ while $v_d = 2v_{in}$, and $|A_{DM}| \approx g_mR_D$.
 
-$$A_{CM} = 0, \qquad \mathrm{CMRR} = \infty\ (\text{within this model}).$$
-
-With $\lambda = 0$ the tail $M_5$ is ideal and $M_1$, $M_2$ are matched, so a common-mode input changes neither drain current ($i_1 = i_2$ and $i_1 + i_2 = 0$). Nothing else in the circuit is driven, since the cascode gates are at a fixed bias, so no output appears: the parasitic resistor sits above the input pair and cannot convert common mode to differential mode.
-
-**Common mistake.** Claiming a nonzero common-mode gain such as $R_D/R_P$, by analogy with a resistor tied to the tail node, which moves with $V_{in,CM}$. Here $R_P$ joins two nodes above the input pair, which no common-mode current reaches.
-
-**Common mistake.** Halving or doubling $A_{DM}$. Both outputs move ($v_X = -v_Y$), so $v_{out} = 2v_X$ while $v_d = 2v_{in}$, and $|A_{DM}| \approx g_mR_D$.
-
-**Common mistake.** Mixing up which node $R_P$ touches. Writing KCL separately at A, B, X and Y, with $R_P$ between A and Y, avoids such slips.
+**Common mistake:** Mixing up which node $R_P$ touches. Writing KCL separately at A, B, X and Y, with $R_P$ between A and Y, avoids such slips.
