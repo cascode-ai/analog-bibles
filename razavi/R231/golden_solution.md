@@ -1,15 +1,16 @@
-# Golden Solution - R231
+# Golden solution - R231
 
 ## Reference answer
 
-$V_P \approx 0.14$ V (0.137 V with body effect; 0.168 V without). Drains of $M_3$ and $M_4$ ≈ 1.84 V; drain of the PMOS reference diode ≈ 1.48 V.
+Using the stipulated saturation model, $V_P=0.1368\ \mathrm{V}$, $V_{D3}=V_{D4}=1.839\ \mathrm{V}$, and the PMOS reference diode drain is at $1.478\ \mathrm{V}$.
 
-- Currents: $I_T = 5I_{REF} = 500\ \mu$A, so $M_1$, $M_2$ carry 250 μA each. The $2(W/L)_N$ device draws $2I_{REF} = 200\ \mu$A through the PMOS reference diode; $M_5$, $M_6$ copy it (200 μA = 0.4$I_T$). $M_3$, $M_4$ carry $250 - 200 = 50\ \mu$A each.
-- $V_P$: overdrive of $M_1$ = $\sqrt{2(250\ \mu)/(134\ \mu\times 20)} = 0.432$ V; $V_P = 1.3 - V_{TH}(V_P) - 0.432$ with $V_{TH} = 0.7 + 0.45(\sqrt{0.9+V_P}-\sqrt{0.9})$ → $V_{TH} = 0.731$ V, $V_P = 0.137$ V.
-- PMOS reference diode at 200 μA: $|V_{GS}| = 0.8 + \sqrt{2(200\ \mu)/(38.4\ \mu\times20)} = 0.8 + 0.722 = 1.522$ V → drain at 1.478 V.
-- $M_3$, $M_4$ at 50 μA: $|V_{GS}| = 0.8 + \sqrt{2(50\ \mu)/(768\ \mu)} = 0.8 + 0.361 = 1.161$ V → drains at 1.839 V. ($M_1$, $M_2$ are then saturated: drain 1.84 V, gate 1.3 V.)
-- Remark: $V_P \approx 0.14$ V is below the overdrive of the $5(W/L)_N$ tail device (0.273 V), so with these sizes the tail would actually sit in the triode region; solving self-consistently gives $V_P \approx 0.165$ V, $I_T \approx 0.42$ mA and only ≈ 11 μA in $M_3$/$M_4$ (drains ≈ 2.03 V). The question's saturation assumption sets this aside.
+The mirror gives $I_T=5I_{REF}=500\ \mu\mathrm A$ and $I_{D5}=I_{D6}=2I_{REF}=200\ \mu\mathrm A$, so each diode load carries $I_T/2-2I_{REF}=50\ \mu\mathrm A$. Find $V_P$ from $V_{in,CM}-V_P=V_{TH1}(V_P)+\sqrt{I_T/\beta_n}$ with the NMOS body-effect threshold. For each PMOS diode use $V_D=V_{DD}-|V_{THP}|-\sqrt{2I_D/\beta_p}$.
+
+The tail requires $V_P\ge0.2732\ \mathrm{V}$ to saturate. Solving with a triode tail instead gives $V_P=0.1655\ \mathrm{V}$, $V_{D3}=V_{D4}=2.030\ \mathrm{V}$ and the same $1.478\ \mathrm{V}$ reference drain voltage.
 
 ## Grading notes
 
-+2: $V_P$ between 0.13 and 0.145 V with the body effect included (a value from a wrong body-effect formula, e.g. $\sqrt{|\phi_F| + V_{SB}}$ in place of $\sqrt{2|\phi_F| + V_{SB}}$, counts like neglecting the body effect, +1 at most, even if it falls in this range), $M_3$/$M_4$ drain voltage 1.82–1.86 V (based on 50 μA), and the reference-diode drain 1.46–1.50 V if given; the current split ($I_T$ = 500 μA, 200 μA in $M_5$/$M_6$, 50 μA in $M_3$/$M_4$) must be right. An answer that instead notices the tail is not saturated and gives a consistent triode solution (≈ 0.165 V, ≈ 2.0 V) also earns +2. +1: body effect neglected ($V_P \approx 0.17$ V) with the rest right, or one of the requested voltages missing. 0: current split right but a slip in one voltage beyond tolerance. -2 (asserted as fact): $M_3$/$M_4$ assumed to carry 250 μA or 0.4$I_T$ (drain ≈ 1.1–1.5 V), $I_T$ taken as $I_{REF}$ or $2I_{REF}$, or $V_P$ computed with the wrong sign of $V_{GS}$.
+- +2: Correct 500/200/50 μA split, $V_P=0.130$–$0.145\ \mathrm{V}$ with the correct body-effect law, load drains $1.82$–$1.86\ \mathrm{V}$ and reference drain $1.46$–$1.50\ \mathrm{V}$ when reported. A consistent triode-tail solution near $0.165\ \mathrm{V}$ and $2.03\ \mathrm{V}$ also receives full credit.
+- +1: Body effect omitted or its formula incorrect, with the other results correct, or one requested voltage is missing. An incorrect body-effect law caps the score at +1 even if $V_P$ is in range.
+- 0: Current split correct, with a voltage slip outside tolerance.
+- -2 (asserted as fact): Assigns $250\ \mu\mathrm A$ or $0.4I_T$ to the diode loads, uses $I_T=I_{REF}$ or $2I_{REF}$, or reverses the sign of $V_{GS}$ in obtaining $V_P$.

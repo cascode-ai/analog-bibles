@@ -2,11 +2,18 @@
 
 ## Reference answer
 
-About 0.9% (≈ 2.7 μA out of 0.3 mA); $I_{out}$ is higher than $I_{REF}$ if $V_b$ is raised and lower if it is lowered.
+A $+100\ \mathrm{mV}$ bias error raises $I_{out}$ by about $2.7\ \mu\mathrm A$ (0.9%). A $-100\ \mathrm{mV}$ error lowers it by about the same amount, with $P$ held fixed and both output devices saturated.
 
-- $V_{GS3}$ is set by the (nearly unchanged) current, so $V_Y = V_b - V_{GS3}$ moves by the full ±100 mV while $V_X = V_{GS1} = 0.937$ V stays fixed.
-- $\frac{I_{out}}{I_{REF}} = \frac{1+\lambda V_{DS2}}{1+\lambda V_{DS1}} = \frac{1 + 0.1(0.937 \pm 0.1)}{1+0.1(0.937)}$ → $\pm\frac{0.01}{1.094} = \pm 0.91\%$, i.e., ±2.7 μA (≈ λΔV = 1% to first order).
+The source of $M_3$ follows $V_b$ closely, so $\Delta V_Y\approx\Delta V_b$. The mirror gates stay fixed at $V_X$. Starting from $V_Y=V_X$,
+$$
+\frac{I_{out}-I_{REF}}{I_{REF}}
+=\frac{\lambda\Delta V_Y}{1+\lambda V_X}.
+$$
+Using $V_X\approx0.937\ \mathrm V$ gives about $\pm0.91\%$. Including the follower attenuation gives about $\pm0.89\%$.
 
 ## Grading notes
 
-+2: mismatch ≈ 0.9–1.0% (≈ 2.7–3 μA), from $\Delta V_{DS2} \approx \pm 100$ mV and the $(1+\lambda V_{DS})$ ratio. +1: correct mechanism with a factor error within ±30%, or only the percentage without the absolute value. 0: correct mechanism but $\Delta V_Y$ taken much smaller than 100 mV without justification. -2 (asserted as fact): mismatch computed as if $V_{GS}$ of $M_2$ changed by 100 mV (tens of percent), a claim of zero mismatch because the cascode shields $M_2$, or λ applied with the wrong device (PMOS λ).
+- +2: Mismatch about 0.9–1.0% (about 2.7–3 μA), using $\Delta V_{DS2}\approx\pm100\ \mathrm{mV}$ and the channel-length modulation factors.
+- +1: Correct mechanism with a factor error within ±30%, or reports the percentage only.
+- 0: Correct mechanism but takes $\Delta V_Y$ much smaller than 100 mV without justification.
+- -2 if asserted as fact: Changes $V_{GS2}$ by 100 mV, claims zero mismatch due to the cascode, or uses an unrelated PMOS $\lambda$.

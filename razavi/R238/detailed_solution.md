@@ -1,6 +1,6 @@
 # Detailed solution - R238
 
-**Approach.** With the drain of $M_3$ at $V_X$, the output branch is an exact copy of the reference branch, so $I_{out} = I_{REF}$ even with channel-length modulation. Raising that drain by 1 V changes the current by $\Delta V/R_{out}$, where $R_{out}$ is the output resistance of the cascode $M_3$–$M_2$. Derive $R_{out}$ (including the body effect of $M_3$), evaluate it, and compare with a simple mirror.
+**Approach:** With the drain of $M_3$ at $V_X$, the output branch is an exact copy of the reference branch, so $I_{out} = I_{REF}$ even with channel-length modulation. Raising that drain by 1 V changes the current by approximately $\Delta V/R_{out}$, where $R_{out}$ is the output resistance of the cascode $M_3$–$M_2$. Compute $R_{out}$ with the body effect of $M_3$.
 
 ### Step 1 — The nominal current
 
@@ -31,56 +31,38 @@ $$
 
 $$R_{out} = \frac{v_t}{i_t} = \left[1 + (g_{m3} + g_{mb3})r_{O3}\right]r_{O2} + r_{O3} .$$
 
-$M_3$ holds B nearly fixed: any rise of $v_B$ reduces $v_{gs3}$ and pinches off the extra current, boosting $r_{O2}$ by about $(g_{m3} + g_{mb3})r_{O3}$.
+A rise at B reduces both $v_{gs3}$ and $v_{bs3}$, opposing the increase in current.
 
-### Step 3 — Small-signal parameters
+### Step 3 — Estimate the current rise
 
-With $W/L = 120$ and $I_D = 100\ \mu$A,
+Let $k_i=\mu_n C_{ox}(W/L)_i$, with $k_3=k_0=16.08\ \mathrm{mA/V^2}$ and $k_2=k_1=5.36\ \mathrm{mA/V^2}$. At the nominal bias, $V_B$ is about 0.19–0.78 V. Using the usual first-order saturation parameters,
 
-$$g_{m3} = \sqrt{2(134\ \mu\mathrm{A/V^2})(120)(100\ \mu\mathrm{A})} = \sqrt{3.216\times10^{-6}}\ \mathrm{A/V} = 1.79\ \mathrm{mS} ,$$
+$$
+g_{m3}\approx\sqrt{2k_0 I_{REF}}=1.793\ \mathrm{mS},\qquad
+r_{O2}\approx r_{O3}\approx\frac{1}{\lambda I_{REF}}=100\ \mathrm{k}\Omega,\qquad
+\frac{g_{mb3}}{g_{m3}}=\frac{\gamma}{2\sqrt{2|\phi_F|+V_B}}.
+$$
 
-$$r_{O2} = r_{O3} = \frac{1}{(0.1\ \mathrm{V^{-1}})(100\ \mu\mathrm{A})} = 100\ \mathrm{k}\Omega, \qquad g_{m3}r_{O3} = 179 .$$
+For $V_B=0.2$ V, $g_{mb3}/g_{m3}=0.215$. The test-circuit expression gives $R_{out}\approx21.98$ MΩ, so $\Delta I_{out}\approx(1\ \mathrm V)/R_{out}=45.5$ nA, or $0.0455\%$ of the nominal current. Near $V_B=0.78$ V the ratio is 0.174 and the estimate becomes 47.1 nA. Omitting $g_{mb3}$ gives $R_{out}\approx18.13$ MΩ and 55.1 nA. B rises by only $r_{O2}\Delta I_{out}\approx4.6$ mV in the 0.2 V example, so the cascode absorbs most of the 1 V change.
 
-$g_{mb3} = \eta g_{m3}$ with $\eta = \gamma/(2\sqrt{2|\phi_F| + V_{SB3}})$, where the source of $M_3$ is at $V_B = V_A$, about 0.19 V to 0.78 V depending on $V_b$. For a low-voltage design $V_b$ is near the bottom of its range, $V_B \approx 0.2$ V:
+### Step 4 — Check the 1 V step with the square law
 
-$$\eta = \frac{0.45}{2\sqrt{0.9 + 0.2}} = \frac{0.45}{2(1.049)} = 0.215, \qquad g_{mb3} = 0.215\times1.79\ \mathrm{mS} = 0.385\ \mathrm{mS}$$
+For a finite step, retain $(1+\lambda V_{DS})$ in the saturation current. With source voltage $s$ above the grounded bulk, use the threshold below. At a chosen $V_b$, solve for $V_A,V_X$ in the reference branch, then for $V_B$ in the output branch.
 
-(at $V_B = 0.78$ V, $\eta = 0.174$, which changes the result by only a few percent).
+$$
+\begin{aligned}
+I_{REF}
+ &=\frac{k_1}{2}(V_X-V_{TH}(0))^2(1+\lambda V_A)\\
+ &=\frac{k_0}{2}[V_b-V_A-V_{TH}(V_A)]^2[1+\lambda(V_X-V_A)],\\
+I_{out}
+ &=\frac{k_1}{2}(V_X-V_{TH}(0))^2(1+\lambda V_B)\\
+ &=\frac{k_0}{2}[V_b-V_B-V_{TH}(V_B)]^2[1+\lambda(V_X+1\ \mathrm V-V_B)] .
+\end{aligned}
+$$
 
-### Step 4 — Numerical output resistance
+$$
+V_{TH}(s)=V_{TH}(0)+\gamma\left(\sqrt{2|\phi_F|+s}-\sqrt{2|\phi_F|}\right),\qquad
+\Delta I_{out}=I_{REF}\frac{\lambda(V_B-V_A)}{1+\lambda V_A}.
+$$
 
-Without body effect:
-
-$$R_{out} = (1 + 179.3)(100\ \mathrm{k}\Omega) + 100\ \mathrm{k}\Omega = 18.03\ \mathrm{M}\Omega + 0.1\ \mathrm{M}\Omega = 18.1\ \mathrm{M}\Omega .$$
-
-With body effect:
-
-$$(g_{m3} + g_{mb3})r_{O3} = (1.79 + 0.385)\ \mathrm{mS}\times100\ \mathrm{k}\Omega = 217.8, \qquad R_{out} = (1 + 217.8)(100\ \mathrm{k}\Omega) + 100\ \mathrm{k}\Omega = 22.0\ \mathrm{M}\Omega .$$
-
-The body effect *helps*: with the bulk fixed, a rise of B also reduces the current through the back gate.
-
-### Step 5 — Deviation of $I_{out}$
-
-$$\Delta I_{out} \approx \frac{\Delta V}{R_{out}} = \frac{1\ \mathrm{V}}{22.0\ \mathrm{M}\Omega} = 45\ \mathrm{nA} \quad\left(\text{or } \frac{1\ \mathrm{V}}{18.1\ \mathrm{M}\Omega} = 55\ \mathrm{nA} \text{ without } g_{mb}\right) ,$$
-
-$$\frac{\Delta I_{out}}{I_{out}} \approx \frac{45\ \mathrm{nA}}{100\ \mu\mathrm{A}} = 0.045\ \% \quad(0.055\ \%\ \text{without } g_{mb}) ,$$
-
-an *increase* (higher drain voltage, more current). Node B moves by only $\Delta V_B = \Delta I_{out}\,r_{O2} = 45\ \mathrm{nA}\times100\ \mathrm{k}\Omega = 4.5$ mV, about $1/218$ of the 1-V step.
-
-**Large-signal check.** Solving the full square-law equations with $(1 + \lambda V_{DS})$ and the body effect, for $V_b$ anywhere in its allowed range, gives $\Delta I_{out} \approx 38$–40 nA, slightly less because in that model $r_O = (1 + \lambda V_{DS})/(\lambda I_D)$ and $g_m$ are a little larger; the order of magnitude is the same.
-
-**Simple mirror.** Without the cascode, 1 V across $M_2$ would change its current by about $\lambda\Delta V\cdot I_D = (0.1)(1)(100\ \mu\mathrm{A}) = 10\ \mu$A (10 %): the cascode reduces this by a factor of about 200.
-
-### Result
-
-Nominal: $I_{out} = I_{REF} = 100\ \mu$A (exact when the drain of $M_3$ is at $V_X$). With the drain 1 V higher:
-
-$$\Delta I_{out} \approx \frac{1\ \mathrm{V}}{R_{out}}, \qquad R_{out} = \left[1 + (g_{m3} + g_{mb3})r_{O3}\right]r_{O2} + r_{O3} \approx 18\text{–}22\ \mathrm{M}\Omega,$$
-
-with $g_{m3} = 1.79$ mS, $g_{mb3} \approx 0.39$ mS and $r_{O2} = r_{O3} = 100\ \mathrm{k}\Omega$. So $I_{out}$ rises by **about 0.045–0.055 μA (≈ 0.05 %)**; an exact large-signal solution gives about 0.04 μA.
-
-**Common mistake.** Treating the output as a simple mirror, $\Delta I = \lambda\Delta V\cdot I_D = 10\ \mu$A (10 %). The 1-V change appears across $M_3$; $M_2$ sees only a few millivolts.
-
-**Common mistake.** Claiming the deviation is exactly zero because "the cascode holds node B fixed." The shielding ($\approx g_mr_O \approx 200$) is strong but finite.
-
-**Common mistake.** Scaling the nominal current by $(W/L)_3/(W/L)_2 = 3$ (300 μA). The current is set by $M_2$, which matches $M_1$; $M_3$ only shields it.
+For example, at $V_b=1.4$ V the equations give $V_A\approx0.48749$ V, $V_X\approx0.88862$ V, and $V_B\approx0.49158$ V. The $M_2$ and $M_3$ drain-source voltages are about 0.492 V and 1.397 V, above their overdrives of about 0.189 V and 0.1045 V. The resulting rise is 39.0 nA. Checking the bias endpoints where $M_1$ or $M_0$ reaches its saturation boundary gives about 38 and 40 nA, respectively.

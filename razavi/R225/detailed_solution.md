@@ -1,51 +1,26 @@
 # Detailed solution - R225
 
-**Approach.** With $M_1$ saturated and $\lambda = 0$, the square law gives the $V_{GS}$ needed for $I_{out} = 0.5$ mA. The gate draws no current, so $R_1$–$R_2$ is an unloaded divider whose output must equal that $V_{GS}$, which fixes $R_2/R_1$.
+**Approach:** Find the gate voltage that produces the specified current, then choose the divider ratio that supplies that voltage.
 
-### Step 1 — Required overdrive from the square law
+### Step 1 — Required gate voltage
 
-The source and bulk are grounded, so $V_{GS} = V_G$ and $V_{TH} = 0.7$ V. With $W/L = 50\ \mu\mathrm{m}/0.5\ \mu\mathrm{m} = 100$,
+The source and bulk are grounded, so $V_{GS}=V_G$ and the given $V_{TH}$ applies. With $M_1$ saturated and $\lambda=0$,
 
-$$\mu_nC_{ox}\frac{W}{L} = (134\ \mu\mathrm{A/V^2})(100) = 13.4\ \mathrm{mA/V^2} ,$$
+$$I_{out}=\tfrac12\mu_n C_{ox}(W/L)V_{ov}^{2},\qquad V_{ov}=V_{GS}-V_{TH}.$$
 
-and $I_{out} = \frac12\mu_nC_{ox}\frac{W}{L}\left(V_{GS} - V_{TH}\right)^2$ gives
+For a conducting device take the positive root. The effective dimensions give $W/L=50/0.5=100$, so $\mu_nC_{ox}(W/L)=(134\ \mu\mathrm{A/V^2})(100)=13.4\ \mathrm{mA/V^2}$.
 
-$$V_{ov} = \sqrt{\frac{2I_{out}}{\mu_nC_{ox}W/L}} = \sqrt{\frac{2\,(0.5\ \mathrm{mA})}{13.4\ \mathrm{mA/V^2}}} = \sqrt{0.07463\ \mathrm{V^2}} = 0.273\ \mathrm{V} ,$$
+$$V_{ov}=\sqrt{\frac{2I_{out}}{\mu_nC_{ox}(W/L)}}=\sqrt{\frac{2(0.5\ \mathrm{mA})}{13.4\ \mathrm{mA/V^2}}}\approx0.273\ \mathrm{V},\qquad
+V_{GS}=V_{TH}+V_{ov}\approx0.973\ \mathrm{V}.$$
 
-$$V_{GS} = V_{TH} + V_{ov} = 0.7\ \mathrm{V} + 0.273\ \mathrm{V} = 0.973\ \mathrm{V} .$$
+### Step 2 — Divider ratio and model check
 
-### Step 2 — The divider
+The gate draws no dc current. The current through $R_1$ and $R_2$ is therefore the same. The voltage drops are $V_{DD}-V_{GS}$ across the upper resistor $R_1$ and $V_{GS}$ across the lower resistor $R_2$. By Ohm's law,
 
-The gate draws no dc current, so
+$$\frac{R_2}{R_1+R_2}=\frac{V_{GS}}{V_{DD}}\approx0.324,\qquad
+\frac{R_2}{R_1}=\frac{V_{GS}}{V_{DD}-V_{GS}}\approx
+\frac{0.973\ \mathrm{V}}{3\ \mathrm{V}-0.973\ \mathrm{V}}\approx0.480.$$
 
-$$V_{GS} = V_{DD}\,\frac{R_2}{R_1 + R_2}, \qquad \frac{R_2}{R_1 + R_2} = \frac{V_{GS}}{V_{DD}} = \frac{0.973\ \mathrm{V}}{3\ \mathrm{V}} = 0.324 .$$
+Substituting this ratio into the divider recovers $V_{GS}\approx0.973\ \mathrm{V}$ and hence $I_{out}\approx0.500\ \mathrm{mA}$. The positive overdrive confirms conduction. Saturation requires $V_{DS}\ge V_{ov}\approx0.273\ \mathrm{V}$, which the problem assumes at the drain.
 
-Writing $\frac{R_2}{R_1 + R_2} = \frac{R_2/R_1}{1 + R_2/R_1}$ and solving for $R_2/R_1$:
-
-$$
-\begin{aligned}
-\frac{R_2}{R_1}\cdot V_{DD} &= V_{GS}\left(1 + \frac{R_2}{R_1}\right),\\
-\frac{R_2}{R_1}\left(V_{DD} - V_{GS}\right) &= V_{GS},\\
-\frac{R_2}{R_1} &= \frac{V_{GS}}{V_{DD} - V_{GS}} ,
-\end{aligned}
-$$
-
-the ratio of the voltages across $R_2$ and $R_1$, which carry the same current. Numerically:
-
-$$\frac{R_2}{R_1} = \frac{0.973\ \mathrm{V}}{3\ \mathrm{V} - 0.973\ \mathrm{V}} = \frac{0.973}{2.027} = 0.480 .$$
-
-### Step 3 — Checks
-
-- **Back-substitution.** With $R_2/R_1 = 0.480$, $V_{GS} = 3\ \mathrm{V}\times\frac{0.480}{1.480} = 0.973$ V and $I_{out} = \tfrac12(13.4\ \mathrm{mA/V^2})(0.273\ \mathrm{V})^2 = 0.500$ mA. ✓
-- **Saturation** requires $V_{DS} \ge V_{ov} = 0.273$ V, a condition on the circuit fed by $I_{out}$, which the problem states holds.
-- **Only the ratio is set.** Larger resistors draw less supply current (for example $R_1 = 20.8\ \mathrm{k}\Omega$, $R_2 = 10\ \mathrm{k}\Omega$ draws $3\ \mathrm{V}/30.8\ \mathrm{k}\Omega \approx 0.1$ mA) but make the gate node more sensitive to noise and leakage.
-
-### Result
-
-$$V_{GS} = 0.7 + 0.273 = 0.973\ \mathrm{V}, \qquad \frac{R_2}{R_1 + R_2} = 0.324, \qquad \frac{R_2}{R_1} = \frac{V_{GS}}{V_{DD} - V_{GS}} \approx 0.48 .$$
-
-**Common mistake.** Inverting the divider, $V_{GS} = V_{DD}R_1/(R_1 + R_2)$, which gives $R_2/R_1 \approx 2.1$. $R_2$ is the resistor from the gate to *ground*.
-
-**Common mistake.** Dropping the factor $\tfrac12$ in the square law, which gives $V_{ov} = \sqrt{0.5/13.4} = 0.193$ V, $V_{GS} = 0.893$ V and $R_2/R_1 \approx 0.42$.
-
-**Common mistake.** Setting $V_{GS} = V_{TH}$ ("the transistor just turns on"), where the current is zero; 0.5 mA needs an overdrive of 0.273 V on top of the threshold.
+**Common mistake:** Use the lower resistor $R_2$ when forming the divider fraction. Setting $V_{GS}=V_{TH}$ would give zero current in this model.

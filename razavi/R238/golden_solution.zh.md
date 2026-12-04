@@ -1,6 +1,19 @@
-$I_{out}$ 的标称值为 $I_{REF} = 100\ \mu$A（当 $M_3$ 的漏极处于 $V_X$ 时，输出支路精确地复制基准支路）。漏极电压高出 1 V 时，$I_{out}$ 只增加 ≈ 0.04–0.05 μA，约为 0.04–0.05%：小信号估算为 ≈ 45–55 nA，精确的大信号（large-signal）求解为 ≈ 40 nA。
+# 参考答案 - R238
 
-- $\Delta I_{out} \approx \Delta V/R_{out}$，$R_{out} \approx [1 + (g_{m3}+g_{mb3})r_{O3}]r_{O2} + r_{O3}$。
-- $g_{m3} = \sqrt{2(134\ \mu)(120)(100\ \mu)} = 1.79$ mS；$r_{O2} = r_{O3} = 1/(0.1\times100\ \mu\mathrm{A}) = 100$ kΩ；$g_{m3}r_{O3} = 179$。
-- 不计 $g_{mb}$：$R_{out} \approx 18.1$ MΩ → $\Delta I_{out} \approx 55$ nA。计入 $g_{mb3} \approx 0.22g_{m3}$（$M_3$ 的源极位于 ≈ 0.2 V）：$R_{out} \approx 22$ MΩ → ≈ 46 nA。
-- 计入 $(1+\lambda V_{DS})$ 和体效应（body effect），按平方律（square law）进行精确的大信号求解，$V_b$ 在 1.2 到 1.6 V 之间任取，得到 $\Delta I_{out} \approx$ 38–40 nA，略小一些，因为在该模型中 $r_O = (1+\lambda V_{DS})/(\lambda I_D)$ 和 $g_m$ 都稍大。
+## 参考答案
+
+当 $V_{D3}=V_X$ 时，两支路匹配，标称电流为 $I_{out}=I_{REF}=100\ \mu\mathrm A$。$V_{D3}$ 升高 1 V 后，计入体效应时电流约增加 45–47 nA（略去 $g_{mb3}$ 时约增加 55 nA）。
+
+$$
+\Delta I_{out}\approx\frac{1\ \mathrm V}{R_{out}},\qquad
+R_{out}=r_{O2}+r_{O3}+(g_{m3}+g_{mb3})r_{O2}r_{O3}.
+$$
+
+取 $g_{m3}\approx1.79$ mS、$r_{O2}\approx r_{O3}\approx100$ kΩ，计入体效应时得约 21–22 MΩ。联立含 $(1+\lambda V_{DS})$ 的平方律电流方程，允许偏置范围内约增加 38–40 nA。
+
+## 评分说明
+
+- +2：$\Delta I_{out}$ 为 0.035–0.06 μA（约 0.035–0.06%）。接受用 $\Delta V/R_{out}$ 及 $R_{out}\approx(g_{m3}+g_{mb3})r_{O3}r_{O2}$ 估算（$g_m\approx1.8$ mS、$r_O\approx100$ kΩ，计入或略去 $g_{mb}$ 均可），也接受用含 $(1+\lambda V_{DS})$ 的平方律大信号方程得到约 0.038–0.040 μA。
+- +1：正确使用共源共栅输出电阻法，其中一个参数偏差不超过 2 倍。
+- 0：思路正确但数值误差更大，或将标称电流取为 300 μA 而共源共栅分析其余部分一致。
+- -2（断言为事实时）：按简单电流镜估算偏差，即用 $I_{REF}\lambda\Delta V$ 得到约 10 μA，或断言偏差严格为零，或给出百分之几的偏差。

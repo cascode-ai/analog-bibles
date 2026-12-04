@@ -1,14 +1,14 @@
-# Golden Solution - R229
+# Golden solution - R229
 
 ## Reference answer
 
-Worst case: $I_{out}$ falls to ≈ 0.078 mA, a change of about −0.42 mA (−85%), for $V_{DD} = 2.7$ V, $V_{TH} = 0.75$ V and $T = 370$ K. (The opposite corner, $V_{DD} = 3.3$ V and $V_{TH} = 0.65$ V at 370 K, gives ≈ 0.865 mA, +73%.)
+At the specified final temperature of $370\ \mathrm{K}$, the largest absolute deviation is a decrease to $0.0775\ \mathrm{mA}$, or $\Delta I_{out}=-0.4225\ \mathrm{mA}$ ($-84.5\%$). It occurs at $V_{DD}=2.7\ \mathrm{V}$ and $V_{TH}=0.75\ \mathrm{V}$.
 
-- Divider ratio from the nominal design: $V_{GS} = 0.973$ V at 3 V → $R_2/(R_1+R_2) = 0.324$.
-- Low corner: $V_{GS} = 0.324 \times 2.7 = 0.876$ V, overdrive $0.876 - 0.75 = 0.126$ V, mobility factor 0.730: $I_{out} = 0.730 \times \tfrac12(13.4\ \mathrm{mA/V^2})(0.126)^2 = 0.078$ mA.
-- High corner: $V_{GS} = 1.070$ V, overdrive 0.420 V: $I_{out} = 0.730 \times \tfrac12(13.4\ \mathrm{mA/V^2})(0.420)^2 = 0.865$ mA.
-- The changes must be combined in the square law; adding the individual linear sensitivities gives more than −100%, which is meaningless.
+The nominal design gives $\alpha=R_2/(R_1+R_2)=(V_{TH,0}+\sqrt{2I_{out,0}/\beta_{300}})/V_{DD,0}=0.324393$, where $\beta_{300}=13.4\ \mathrm{mA/V^2}$. Evaluate $I_{out}=\tfrac12\beta_{300}(370/300)^{-3/2}(\alpha V_{DD}-V_{TH})^2$ at the two extreme voltage corners. The opposite corner gives $0.8649\ \mathrm{mA}$ ($+73.0\%$).
 
 ## Grading notes
 
-+2: the corner $V_{DD}$ −10%, $V_{TH}$ +50 mV, $T$ = 370 K identified, with $I_{out} \approx 0.078$ mA (−84% to −86%; values 0.07–0.09 mA accepted); giving the other corner too is fine. +1: correct corners and method with a slip, or the largest-magnitude change reported as +137% (1.18 mA) by leaving the temperature at 300 K in the high corner while the −85% corner is also computed correctly. 0: correct method but only one effect combined correctly, or a linearized estimate presented with a warning that it is inaccurate. -2 (asserted as fact): linear superposition of sensitivities giving a change beyond −100% (negative current), a worst case of only a few tens of percent, or the temperature effect taken in the wrong direction.
+- +2: Identifies $2.7\ \mathrm{V}$, $0.75\ \mathrm{V}$ and $370\ \mathrm{K}$ and obtains about $0.078\ \mathrm{mA}$ (accept $0.07$–$0.09\ \mathrm{mA}$ or an $84$–$86\%$ decrease). Reporting the opposite corner as well is optional.
+- +1: Correct corners and method with a slip, or reports the $300\ \mathrm{K}$ high-current corner ($1.18\ \mathrm{mA}$, $+137\%$) as the largest change while also computing the $370\ \mathrm{K}$ low corner correctly.
+- 0: Correct method with only one effect combined correctly, or warns that a reported linearized estimate is inaccurate.
+- -2 (asserted as fact): Adds linear sensitivities to predict negative current, gives a worst case of only a few tens of percent, or reverses the temperature effect.

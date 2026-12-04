@@ -1,140 +1,42 @@
 # Detailed solution - R230
 
-**Approach.** Because $I_{REF}$ is ideal, $M_1$ always carries $I_{REF}$ and gives $M_2$ a fixed gate–source voltage. The only $V_{DD}$-dependent part is the branch $M_2$–$M_3$, which must fit $|V_{GS3}| + V_{DS2}$ under $V_{DD}$. This gives three regions: $M_3$ off; $M_3$ on with $M_2$ in triode; $M_2$ saturated. $M_4$ simply copies the current of $M_3$.
+### Fixed gate bias and branch equations
 
-### Step 1 — $M_1$ fixes the gate voltage of $M_2$ for every $V_{DD}$
+Let $\beta_i=(\mu C_{ox})_i(W/L)_i$, using the coefficient for the corresponding device type, and assume $I_{REF}>0$. The ideal source forces $I_{D1}=I_{REF}$ even when the supply is below the gate voltage of $M_1$. The latter is diode-connected, so in the square-law model it sets $V_{GS1}=V_{THN}+u$ with $u=\sqrt{2I_{REF}/\beta_1}$. This is also the overdrive of $M_2$.
 
-Take $V_{THN} = 0.7$ V and $|V_{THP}| = 0.8$ V. The diode-connected $M_1$ is always saturated, and the ideal source forces $I_{D1} = I_{REF}$ (even at very low $V_{DD}$), so
+Call the common drain of $M_2$ and the diode-connected $M_3$ node A, as marked in the equivalent circuit below. Since the source of $M_2$ is grounded, $x=V_A=V_{DS2}$. Let $I=I_{D2}=I_{D3}$. Then $V_{SG3}=V_{DD}-x$. The gate of $M_4$ is at the same voltage as that of $M_3$. Its drain is grounded, so $V_{SD4}=V_{DD}\ge V_{DD}-x-|V_{THP}|$, which ensures saturation whenever it conducts. Therefore $I_{out}=(\beta_4/\beta_3)I$.
 
-$$V_{GS1} = V_{THN} + V_{ov1}, \qquad V_{ov1} = \sqrt{\frac{2I_{REF}}{\mu_nC_{ox}(W/L)_1}},$$
+### Cutoff, rise, and saturation
 
-**independent of $V_{DD}$**. $M_2$ has $V_{GS2} = V_{GS1}$, so its channel is always formed with overdrive $V_{ov1}$; whether it conducts depends only on the voltage across it, $V_{DS2}$.
-
-### Step 2 — The $M_2$–$M_3$ branch and the output mirror
-
-Call the drain node of $M_2$ and $M_3$ A, so $V_A = V_{DS2}$. KVL from $V_{DD}$ through $M_3$ and $M_2$ to ground and KCL at A give
-
-$$V_{DD} = |V_{GS3}| + V_{DS2}, \qquad I_{D2} = I_{D3} .$$
-
-$M_4$ has $V_{SG4} = V_{SG3}$ and $V_{SD4} = V_{DD} - 0 = V_{DD}$; it is saturated if $V_{SD4} \ge V_{SG4} - |V_{THP}|$, i.e.
-
-$$V_{DD} \ge V_{DD} - V_{DS2} - 0.8\ \mathrm{V},$$
-
-which always holds. So with $\lambda = 0$, for every $V_{DD}$,
-
-$$I_{out} = \frac{(W/L)_4}{(W/L)_3}\,I_{D3} = \frac{(W/L)_4}{(W/L)_3}\,I_{D2} ,$$
-
-and the $I_{out}(V_{DD})$ curve is a scaled copy of $I_{D2}(V_{DD})$.
-
-### Step 3 — Region I: $0 \le V_{DD} \le 0.8$ V, $I_{out} = 0$
-
-Node A cannot be below ground, so $V_{DS2} \ge 0$ and
-
-$$|V_{GS3}| = V_{DD} - V_{DS2} \le V_{DD} \le 0.8\ \mathrm{V} = |V_{THP}| .$$
-
-$M_3$ is off, so $I_{D3} = I_{D2} = 0$; $M_2$ has a channel but no current, so $V_{DS2} = 0$ and $|V_{GS3}| = V_{DD}$. $M_4$, with the same $|V_{GS}|$, is off too:
-
-$$I_{out} = 0 \quad\text{for } V_{DD} \le |V_{THP}| = 0.8\ \mathrm{V} .$$
-
-The onset is set by the **PMOS** threshold; the NMOS threshold plays no role, because the ideal source biases $M_1$ at any $V_{DD}$.
-
-### Step 4 — Region II: $M_3$ on, $M_2$ in triode
-
-Just above 0.8 V, $M_3$ turns on, and $M_2$ has a large overdrive $V_{ov1}$ but a small $V_{DS2}$, so it is in the **triode** region:
-
-$$
-\begin{aligned}
-I_{D3} &= \tfrac12\mu_pC_{ox}(W/L)_3\left(V_{DD} - V_{DS2} - 0.8\right)^2 &&\text{($M_3$, saturated)},\\
-I_{D2} &= \mu_nC_{ox}(W/L)_2\left(V_{ov1}V_{DS2} - \tfrac12V_{DS2}^2\right) &&\text{($M_2$, triode)},
-\end{aligned}
-$$
-
-solved together with $I_{D2} = I_{D3}$ for $V_{DS2}$ and the current.
-
-**Just above onset.** For small $V_{DS2}$, $M_2$ is a resistor
-
-$$R_{on2} = \frac{1}{\mu_nC_{ox}(W/L)_2V_{ov1}}$$
-
-in series with the diode-connected $M_3$.
+For $V_{DD}\le |V_{THP}|$, $V_{SG3}$ cannot exceed the PMOS threshold since $x\ge0$. The PMOS devices are off and $x=0$ follows from zero current in the biased $M_2$ channel. Just above this threshold, $M_3$ conducts and is saturated by its diode connection. With $0<x<u$, $M_2$ is in triode. Combining the NMOS triode law with the PMOS saturation law gives a parametric rising segment:
+$$I(x)=\beta_2(ux-x^2/2),\qquad
+V_{DD}=|V_{THP}|+x+\sqrt{2I(x)/\beta_3},\qquad I_{out}=\frac{\beta_4}{\beta_3}I(x).$$
 
 <!-- diagram: diagram-01.cir -->
 
-At small currents the drop $I_{D2}R_{on2}$ is negligible compared with $V_{DD} - 0.8$ V, so $M_3$ alone sets the current:
+Just above onset, $x\ll u$, so the $x^2/2$ term in the $M_2$ triode law is negligible compared with $ux$. Thus $I\simeq\beta_2ux$ and $M_2$ acts as the resistance $R_{\mathrm{on}2}=1/(\beta_2u)$ shown between A and ground. It follows that $x\simeq I R_{\mathrm{on}2}$.
 
-$$I_{D2} \approx \tfrac12\mu_pC_{ox}(W/L)_3\left(V_{DD} - 0.8\ \mathrm{V}\right)^2 ,$$
+The supply increment $V_{DD}-|V_{THP}|$ is the sum of $x$ and the PMOS overdrive $\sqrt{2I/\beta_3}$. Their ratio $x/\sqrt{2I/\beta_3}\simeq R_{\mathrm{on}2}\sqrt{\beta_3 I/2}$ tends to zero as $I\to0^+$. Keeping the leading term gives $I\simeq \tfrac12\beta_3(V_{DD}-|V_{THP}|)^2$ near onset.
 
-which leaves zero **quadratically**, with zero slope at 0.8 V.
-
-**Slope.** Differentiating the KVL, $dV_{DD} = d|V_{GS3}| + dV_{DS2}$, with $dI = g_{m3}\,d|V_{GS3}|$, $g_{m3} = \mu_pC_{ox}(W/L)_3(|V_{GS3}| - 0.8)$, and $dI = g_{ds2}\,dV_{DS2}$, $g_{ds2} = \partial I_{D2}/\partial V_{DS2} = \mu_nC_{ox}(W/L)_2(V_{ov1} - V_{DS2})$:
-
-$$dV_{DD} = \frac{dI}{g_{m3}} + \frac{dI}{g_{ds2}} \quad\Longrightarrow\quad \frac{dI_{D2}}{dV_{DD}} = \frac{1}{1/g_{m3} + 1/g_{ds2}} ,$$
-
-two conductances in series. At onset $g_{m3} = 0$, so the slope is zero; as the current grows, $g_{m3}$ grows and the curve steepens; as $V_{DS2}$ approaches $V_{ov1}$, $g_{ds2} \to 0$ and the curve **bends over** into the plateau.
-
-### Step 5 — Second break point: $M_2$ enters saturation
-
-$M_2$ saturates when $V_{DS2} = V_{GS2} - V_{THN} = V_{ov1}$, where its current is the ideal mirror current
-
-$$I_{D2} = \tfrac12\mu_nC_{ox}(W/L)_2V_{ov1}^2 = \tfrac12\mu_nC_{ox}(W/L)_2\cdot\frac{2I_{REF}}{\mu_nC_{ox}(W/L)_1} = \frac{(W/L)_2}{(W/L)_1}I_{REF} .$$
-
-$M_3$ carries it with
-
-$$|V_{GS3}| = 0.8\ \mathrm{V} + \sqrt{\frac{2I_{D2}}{\mu_pC_{ox}(W/L)_3}} ,$$
-
-so, from the KVL, the break point is at
-
-$$V_{DD,1} = |V_{GS3}| + V_{ov1} = |V_{THP}| + \sqrt{\frac{2I_{D2}}{\mu_pC_{ox}(W/L)_3}} + \sqrt{\frac{2I_{REF}}{\mu_nC_{ox}(W/L)_1}} .$$
-
-The slope here is zero ($g_{ds2} = 0$), so the rising curve joins the plateau smoothly.
-
-### Step 6 — Region III: $V_{DD} \ge V_{DD,1}$, the plateau
-
-$M_2$ is saturated and, with $\lambda = 0$, its current no longer depends on $V_{DS2}$; a higher $V_{DD}$ only raises $V_{DS2} = V_{DD} - |V_{GS3}|$. The output is constant up to 3 V:
-
-$$I_{out} = \frac{(W/L)_4}{(W/L)_3}\cdot\frac{(W/L)_2}{(W/L)_1}\,I_{REF}$$
-
-(rising slowly with $V_{DD}$ if $\lambda > 0$). This assumes $V_{DD,1} < 3$ V, which holds for reasonable sizes; with very small devices or a very large $I_{REF}$ the plateau might not be reached within 3 V.
-
-### Step 7 — Illustrative example
-
-To show the shape, take $\mu_nC_{ox} = 134\ \mu\mathrm{A/V^2}$, $\mu_pC_{ox} = 38.4\ \mu\mathrm{A/V^2}$, $(W/L)_{1,2} = 20$, $(W/L)_{3,4} = 50$ and $I_{REF} = 100\ \mu$A:
-
+Inside the segment, differentiation of $V_{DD}=x+V_{SG3}$ gives
 $$
-\begin{aligned}
-V_{ov1} &= \sqrt{\frac{2(100\ \mu\mathrm{A})}{(134\ \mu\mathrm{A/V^2})(20)}} = 0.273\ \mathrm{V},\\
-I_{D2,sat} &= \frac{20}{20}(100\ \mu\mathrm{A}) = 100\ \mu\mathrm{A},\\
-V_{ov3} &= \sqrt{\frac{2(100\ \mu\mathrm{A})}{(38.4\ \mu\mathrm{A/V^2})(50)}} = 0.323\ \mathrm{V},\\
-V_{DD,1} &= 0.8 + 0.323 + 0.273 = 1.40\ \mathrm{V} .
-\end{aligned}
+\frac{dI}{dV_{DD}}=\frac{1}{1/g_{ds2}+1/g_{m3}},\qquad
+g_{ds2}=\beta_2(u-x),\qquad g_{m3}=\sqrt{2\beta_3 I}.
 $$
+At onset $g_{m3}\to0$. As $x\to u$, $g_{ds2}\to0$. Thus the rise is continuous with zero slope where it leaves zero and where it meets the plateau.
 
-Solving the two Region-II equations numerically:
+The breakpoint and saturated current follow by setting $x=u$:
+$$u=\sqrt{2I_{REF}/\beta_1},\qquad I_S=\tfrac12\beta_2u^2,\qquad
+V_{DD,1}=|V_{THP}|+u+\sqrt{2I_S/\beta_3}.$$
+Beyond $V_{DD,1}$, increasing $V_{DD}$ increases $x$ while $I=I_S$ stays fixed. The output plateau is $(\beta_4/\beta_3)(\beta_2/\beta_1)I_{REF}$. If $V_{DD,1}>3\ \mathrm{V}$, the sweep ends on the rising branch.
 
-| $V_{DD}$ (V) | 0.8 | 0.9 | 1.0 | 1.1 | 1.2 | 1.3 | 1.4 | 2.0 | 3.0 |
-|---|---|---|---|---|---|---|---|---|---|
-| $V_{DS2}$ (V) | 0 | 0.011 | 0.037 | 0.076 | 0.127 | 0.192 | 0.277 | 0.877 | 1.877 |
-| $I_{out}$ (µA) | 0 | 7.7 | 25.4 | 48.1 | 71.4 | 91.1 | 100 | 100 | 100 |
+### Plot example
 
-The curve starts flat at 0.8 V, is steepest around 1.1–1.2 V, and levels off smoothly at 1.40 V (beyond which $V_{DS2} = V_{DD} - |V_{GS3}| = V_{DD} - 1.123$ V).
+Use the illustrative coefficients $\beta_1=\beta_2=2.68\ \mathrm{mA/V^2}$ and $\beta_3=\beta_4=1.92\ \mathrm{mA/V^2}$ with $I_{REF}=0.10\ \mathrm{mA}$. The ratios are unity, so $I_S=0.10\ \mathrm{mA}$ and
+$$
+u=\sqrt{\frac{2(0.10\ \mathrm{mA})}{2.68\ \mathrm{mA/V^2}}}=0.273179\ \mathrm{V},\qquad
+V_{DD,1}=0.8\ \mathrm{V}+u+\sqrt{\frac{2(0.10\ \mathrm{mA})}{1.92\ \mathrm{mA/V^2}}}=1.395928\ \mathrm{V}.
+$$
+At $V_{DD}=1.10\ \mathrm{V}$, solving the parametric relation gives $x=0.076279\ \mathrm{V}<u$ and $I_{out}=48.05\ \mu\mathrm{A}$. The plateau is $100\ \mu\mathrm{A}$. The plot uses the full parametric curve between the exact boundaries.
 
-### Result
-
-Sketch of $I_{out}$ versus $V_{DD}$ (0 to 3 V):
-
-| $V_{DD}$ range | State of the devices | $I_{out}$ |
-|---|---|---|
-| $0$ to $\lvert V_{THP}\rvert = 0.8$ V | $M_3$, $M_4$ off; $M_2$ has no $V_{DS}$ | $0$ |
-| $0.8$ V to $V_{DD,1}$ | $M_3$, $M_4$ on (saturated); $M_2$ in triode | rises from 0, first $\approx\tfrac{(W/L)_4}{(W/L)_3}\tfrac12\mu_pC_{ox}(W/L)_3(V_{DD} - 0.8)^2$, then bends over |
-| $V_{DD,1}$ to 3 V | $M_2$ saturated | flat at $\dfrac{(W/L)_2}{(W/L)_1}\cdot\dfrac{(W/L)_4}{(W/L)_3}I_{REF}$ |
-
-with
-
-$$V_{DD,1} = |V_{THP}| + \sqrt{\frac{2I_{D2}}{\mu_pC_{ox}(W/L)_3}} + \sqrt{\frac{2I_{REF}}{\mu_nC_{ox}(W/L)_1}}, \qquad I_{D2} = \frac{(W/L)_2}{(W/L)_1}I_{REF} .$$
-
-The slope is zero at both break points ($dI/dV_{DD} = 1/(1/g_{m3} + 1/g_{ds2})$), so the transition is a smooth S-shaped rise. Above $V_{DD,1}$ the output is constant (with $\lambda = 0$).
-
-**Common mistake.** Placing the onset at the NMOS threshold (0.7 V) because of $M_1$. The ideal $I_{REF}$ keeps $M_1$ biased at any supply; nothing flows until $V_{DD} > |V_{THP}| = 0.8$ V turns on $M_3$.
-
-**Common mistake.** Drawing a constant $I_{out}$ for all $V_{DD}$, or putting the second break point at $|V_{GS3}| + V_{GS1}$. $M_2$ needs only $V_{DS2} = V_{ov1}$ to saturate, not a full $V_{GS1}$.
-
-**Common mistake.** Inverting the mirror ratios. Each mirror scales by (output device)/(input device): $(W/L)_2/(W/L)_1$ and $(W/L)_4/(W/L)_3$.
+![Formula-based output current curve from 0 to 3 V](/q/R230/solution-iout.svg)
