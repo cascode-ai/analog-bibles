@@ -1,6 +1,6 @@
 # Detailed solution - R214
 
-**Approach.** Each output must stay inside the window in which both transistors on its side remain saturated: the PMOS load $M_3$ leaves saturation if the output rises too high, and the input device $M_1$ if it falls too low. Compute both limits from the bias currents (square law, $\lambda$ neglected); the lower one needs the source voltage of $M_1$ and its body-effect-raised threshold. The allowable swing is the distance between the limits.
+**Approach:** Each output must stay inside the window in which both transistors on its side remain saturated: the PMOS load $M_3$ leaves saturation if the output rises too high, and the input device $M_1$ if it falls too low. Compute both limits from the bias currents (square law, $\lambda$ neglected); the lower one needs the source voltage of $M_1$ and its body-effect-raised threshold. The allowable swing is the distance between the limits.
 
 ### Step 1 — Bias currents and device parameters
 
@@ -34,11 +34,11 @@ $$V_{out1} - V_P \ge V_{in,CM} - V_P - V_{TH1}\quad\Longrightarrow\quad V_{out1}
 
 the output may sit one threshold *below* the gate. The source of $M_1$ is at $V_P > 0$ with its bulk grounded, so $V_{TH1}$ is raised by the body effect and $V_P$ is needed.
 
-**Overdrive of $M_1$:**
+Overdrive of $M_1$:
 
 $$V_{ov1} = \sqrt{\frac{2I_{D1}}{k_n}} = \sqrt{\frac{2(0.5\ \mathrm{mA})}{13.4\ \mathrm{mA/V^2}}} = \sqrt{0.0746}\ \mathrm{V} = 0.273\ \mathrm{V}.$$
 
-**Source voltage and threshold** (coupled):
+Source voltage and threshold (coupled):
 
 $$V_P = V_{in,CM} - V_{ov1} - V_{TH1} = 1.5 - 0.273 - V_{TH1}, \qquad V_{TH1} = 0.7 + 0.45\left(\sqrt{0.9 + V_P} - \sqrt{0.9}\right).$$
 
@@ -57,33 +57,20 @@ $$V_{out,min} = V_{in,CM} - V_{TH1} = 1.5 - 0.793 = 0.707\ \mathrm{V}.$$
 
 (Without body effect $V_{TH1} = 0.7$ V and the lower limit would be 0.8 V.)
 
-### Step 4 — The allowable swing
+### Step 4 — Convert the saturation window to peak-to-peak swing
 
-Each output can move between 0.707 V and 2.49 V. Using the whole window requires the output common-mode level at its centre (set by $V_b$ or by common-mode feedback):
+Let $V_L,V_H$ be the lower and upper limits from Steps 3 and 2. To use the entire window, hold the output common mode at the midpoint. In the ideal $\lambda=0$ bias model, $V_b$ sets the PMOS current and leaves the quiescent output voltage within the window undetermined.
 
-$$V_{out,CM} = \frac{2.49 + 0.707}{2} \approx 1.60\ \mathrm{V}.$$
+$$
+V_{out,CM}=\frac{V_H+V_L}{2}\approx1.5984\ \mathrm V,\quad
+V_{pp,SE}=V_H-V_L\approx1.7825\ \mathrm V,\quad
+V_{pp,DM}=2(V_H-V_L)\approx3.5650\ \mathrm V.
+$$
 
-**Single-ended swing** (each output):
+Opposite swings give differential extrema of $\pm(V_H-V_L)$. Neglecting body effect gives $V_L=0.800$ V with the same upper limit, or 1.690 V single-ended and 3.379 V differential peak-to-peak.
 
-$$2.49 - 0.707 = 1.78\ \mathrm{V}\ \text{peak-to-peak}.$$
+**Common mistake:** Taking the upper limit as $V_{DD}$ or $V_{DD} - |V_{THP}|$. A current-source load stays saturated only while its drain is at least one *overdrive* (0.51 V), not one threshold, below $V_{DD}$.
 
-**Differential swing.** The outputs move in opposite directions, so $V_{out1} - V_{out2}$ ranges from $-1.78$ V to $+1.78$ V:
+**Common mistake:** Taking the lower limit as $V_P = V_{in,CM} - V_{GS1}$ (about 0.43 V). $M_1$ stays saturated while its drain is no more than one *threshold* below its gate, so the limit is $V_{in,CM} - V_{TH1}$, with $V_{TH1} \approx 0.79$ V from the body effect.
 
-$$2\times1.78 = 3.57\ \mathrm{V}\ \text{peak-to-peak}.$$
-
-Without the body effect: 0.8 V to 2.49 V, i.e. 1.69 V single-ended and 3.38 V differential.
-
-### Result
-
-Each output can swing between about 0.71 V and about 2.49 V:
-
-- **Upper limit:** $V_{DD} - |V_{GS3} - V_{TH3}| = 3 - 0.510 = 2.49$ V ($M_3$ at the edge of saturation).
-- **Lower limit:** $V_{in,CM} - V_{TH1} = 1.5 - 0.793 = 0.707$ V ($M_1$ at the edge of saturation, with $V_{TH1}$ raised by the body effect since $V_P \approx 0.434$ V).
-
-That is about 1.78 V peak-to-peak per output, or about **3.57 V peak-to-peak differential**, with the output common-mode level near 1.6 V. Without the body effect: 0.8–2.49 V, 1.69 V and 3.38 V.
-
-**Common mistake.** Taking the upper limit as $V_{DD}$ or $V_{DD} - |V_{THP}|$. A current-source load stays saturated only while its drain is at least one *overdrive* (0.51 V), not one threshold, below $V_{DD}$.
-
-**Common mistake.** Taking the lower limit as $V_P = V_{in,CM} - V_{GS1}$ (about 0.43 V). $M_1$ stays saturated while its drain is no more than one *threshold* below its gate, so the limit is $V_{in,CM} - V_{TH1}$, with $V_{TH1} \approx 0.79$ V from the body effect.
-
-**Common mistake.** Computing the PMOS overdrive with $\mu_nC_{ox}$ or with the full 1 mA. $M_3$ is a PMOS carrying 0.5 mA: $\sqrt{2(0.5\ \mathrm{mA})/(3.84\ \mathrm{mA/V^2})} = 0.51$ V.
+**Common mistake:** Computing the PMOS overdrive with $\mu_nC_{ox}$ or with the full 1 mA. $M_3$ is a PMOS carrying 0.5 mA: $\sqrt{2(0.5\ \mathrm{mA})/(3.84\ \mathrm{mA/V^2})} = 0.51$ V.

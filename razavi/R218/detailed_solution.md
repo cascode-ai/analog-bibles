@@ -1,6 +1,6 @@
 # Detailed solution - R218
 
-**Approach.** The result rests on **symmetry plus linearity**: equal devices with equal loads, driven by equal and opposite input changes, respond with equal and opposite changes in every branch, so a node both halves share, such as P, can only stay where it is. Three views make this concrete (an intuitive current argument, a Thevenin picture seen from P, and a short formal check), and a fourth shows why the equal loads are essential.
+**Approach:** The result rests on symmetry plus linearity: equal devices with equal loads, driven by equal and opposite input changes, respond with equal and opposite changes in every branch, so a node both halves share, such as P, can only stay where it is. Three views make this concrete (an intuitive current argument, a Thevenin picture seen from P, and a short formal check), and a fourth shows why the equal loads are essential.
 
 ### Step 1 — The setting
 
@@ -16,12 +16,13 @@ The question is whether the terms $\Delta V_{DS}/r_O$ can upset this.
 
 ### Step 2 — Intuitive argument with channel-length modulation
 
-Suppose $I_1$ rises by $\delta$ and $I_2$ falls by $\delta$, keeping the tail current constant.
+Try holding $\Delta V_P=0$. The opposite gate excursions drive equal and opposite current increments. Each load resistor converts its branch current increment into an opposing drain-voltage increment, which feeds back through $r_O$ and reduces the current change. The two sides have identical $R_D$ and $r_O$, so this feedback reduces the two changes by the same proportion.
 
-- **Drain of $D_1$:** X falls by $R_D\delta$, which lowers $V_{DS1}$ and, through $r_O$, slightly *reduces* $I_1$, by $(R_D\delta + \Delta V_P)/r_O$ if P were to move.
-- **Drain of $D_2$:** Y rises by $R_D\delta$, which raises $V_{DS2}$ and slightly *increases* $I_2$ by the same amount.
-
-With equal loads these corrections are **equal and opposite**, so $I_1 + I_2$ stays equal to $I_T$ without any help from $V_P$. The drains move antisymmetrically ($\Delta V_X = -\Delta V_Y$), so whatever one side does to the shared node, the other undoes exactly, and P stays put.
+The linear model from Step 1 then gives
+$$
+(1+R_D/r_O)\Delta I_{1,2}=\pm g_m\Delta V_{in}.
+$$
+The two increments sum to zero, meeting the constant-tail-current condition without a shift at $P$. Step 4 verifies the unique small-signal solution.
 
 ### Step 3 — Thevenin picture seen from P
 
@@ -36,7 +37,7 @@ $$
 
 <!-- diagram: diagram-01.cir -->
 
-P therefore sees two Thevenin sources, $V_{T1}$ and $V_{T2}$, each behind the **same** $R_T$ (equal devices, equal loads), plus the tail. KCL at P with the ideal tail's small-signal current set to zero:
+P therefore sees two Thevenin sources, $V_{T1}$ and $V_{T2}$, each behind the same $R_T$ (equal devices, equal loads), plus the tail. KCL at P with the ideal tail's small-signal current set to zero:
 
 $$
 \begin{aligned}
@@ -75,20 +76,16 @@ $$
 
 With $R_{D1} \ne R_{D2}$, the Thevenin resistances $R_{T1} = (R_{D1} + r_O)/(1 + g_mr_O)$ and $R_{T2} = (R_{D2} + r_O)/(1 + g_mr_O)$ differ, and
 
-$$v_P = \frac{V_{T1}/R_{T1} + V_{T2}/R_{T2}}{1/R_{T1} + 1/R_{T2}} \ne 0 \quad\text{for } V_{T1} = -V_{T2}.$$
+$$v_P = \frac{V_{T1}/R_{T1} + V_{T2}/R_{T2}}{1/R_{T1} + 1/R_{T2}} \ne 0 \quad (V_{T1}=-V_{T2}\ne0).$$
 
-The side with the larger load has the larger drain swing, so its $r_O$ correction is larger and the two no longer cancel. With $r_O = \infty$ the loads drop out of the current equations and the lemma holds regardless; with finite $r_O$, it is the **equality of the loads** that keeps $V_P$ fixed.
+The side with the larger load has the larger drain swing, so its $r_O$ correction is larger and the two no longer cancel. With $r_O = \infty$ the loads drop out of the current equations and the lemma holds regardless; with finite $r_O$, it is the equality of the loads that keeps $V_P$ fixed.
 
-### Result
+### Scope of the result
 
-$V_P$ still does not change because the circuit remains **symmetric and linear**: equal devices with equal loads, driven by equal and opposite inputs, produce equal and opposite changes everywhere, and the shared node P, which lies on the symmetry axis, can only stay put.
+The result applies to the linearized circuit at the symmetric bias. In a symmetric nonlinear circuit, exchanging the halves reverses the differential input while leaving the shared node in place, so $V_P$ can have second-order and higher even-order changes.
 
-- **Intuition.** When $I_1$ rises by $\delta$, the drain of $D_1$ falls by $R_D\delta$, which through $r_O$ slightly reduces $I_1$. On the other side $I_2$ falls by $\delta$ and its drain rises by $R_D\delta$, which slightly increases $I_2$. These corrections are equal and opposite, so $I_1 + I_2$ stays $I_T$ without any help from $V_P$.
-- **Thevenin view.** From P, each half is a source $V_T = \dfrac{g_mr_O}{1 + g_mr_O}V_{in}$ behind $R_T = \dfrac{R_D + r_O}{1 + g_mr_O}$. With equal loads the two $R_T$ are equal and the two $V_T$ change by equal and opposite amounts, so $V_P$ is unchanged.
-- **Equal loads are essential:** with unequal loads the two $R_T$ differ and P moves.
+**Common mistake:** Claiming that $V_P$ must move once $\lambda \ne 0$ because the drain voltages now affect the currents. They do, but antisymmetrically, so the effects cancel in $I_1 + I_2$ and at P.
 
-**Common mistake.** Claiming that $V_P$ must move once $\lambda \ne 0$ because the drain voltages now affect the currents. They do, but antisymmetrically, so the effects cancel in $I_1 + I_2$ and at P.
+**Common mistake:** Arguing from drains that move in the *same* direction (a common-mode picture). For a differential input they move in *opposite* directions, which is what makes the $r_O$ corrections cancel.
 
-**Common mistake.** Arguing from drains that move in the *same* direction (a common-mode picture). For a differential input they move in *opposite* directions, which is what makes the $r_O$ corrections cancel.
-
-**Common mistake.** Leaving out the role of the loads. The argument needs equal Thevenin resistances seen from P; with unequal loads and finite $r_O$ the cancellation fails and P moves.
+**Common mistake:** Leaving out the role of the loads. The argument needs equal Thevenin resistances seen from P; with unequal loads and finite $r_O$ the cancellation fails and P moves.

@@ -1,14 +1,18 @@
-# Golden Solution - R221
+# Golden solution - R221
 
 ## Reference answer
 
-Proof (small-signal, linear operation):
-- Let $V_1$, $V_2$ be the control voltages (gate–source) of $D_1$, $D_2$ and $g_m$ their common transconductance (equal bias currents by symmetry). Then $\Delta I_1 = g_m\Delta V_1$, $\Delta I_2 = g_m\Delta V_2$, with $\Delta V_1 = \Delta V_{in1} - \Delta V_P$ and $\Delta V_2 = \Delta V_{in2} - \Delta V_P$.
-- KCL at P with the resistor: $\Delta I_1 + \Delta I_2 = \Delta V_P/R_T$.
-- Substituting: $g_m(\Delta V_{in1} + \Delta V_{in2}) - 2g_m\Delta V_P = \Delta V_P/R_T$, i.e. $\Delta V_P\,(1/R_T + 2g_m) = g_m(\Delta V_{in1} + \Delta V_{in2})$.
-- For differential inputs $\Delta V_{in1} + \Delta V_{in2} = 0$, so $\Delta V_P = 0$ (since $1/R_T + 2g_m \ne 0$). Consequently $\Delta V_1 = \Delta V_{in}$, $\Delta V_2 = -\Delta V_{in}$, and $\Delta I_1 = -\Delta I_2$.
-- Equivalently: each half seen from P is a Thevenin source $\pm\Delta V_{in}$ behind $1/g_m$; equal resistances and opposite sources give zero at P, whatever is connected from P to ground (current source or $R_T$). The result requires symmetry and small signals (equal $g_m$); for a common-mode input $V_P$ would move by $\dfrac{2g_mR_T}{1 + 2g_mR_T}\Delta V_{CM}$.
+The common-node increment is $\Delta V_P=0$ under matched, linear differential drive. In the transconductance model the identical devices at the same bias have a common $g_m$, and KCL at P gives
+$$
+\frac{\Delta V_P}{R_T}
+=\Delta I_1+\Delta I_2
+=g_m(\Delta V_{in1}+\Delta V_{in2})-2g_m\Delta V_P.
+$$
+The input sum is zero and $2g_m+1/R_T>0$, so the voltage across $R_T$ is unchanged.
 
 ## Grading notes
 
-+2: a correct derivation (KCL at P with $\Delta V_P/R_T$, or a Thevenin/superposition argument) showing $\Delta V_P = 0$ for $\Delta V_{in1} = -\Delta V_{in2}$, with the linearity/symmetry assumption stated. +1: correct conclusion with a minor gap (e.g., not stating that the bias currents, hence $g_m$, are equal by symmetry). 0: a purely verbal symmetry argument without any equation. -2 (asserted as fact): claiming the lemma fails with a resistive tail, or a derivation with $\Delta I_1 + \Delta I_2 = 0$ imposed (treating $R_T$ as a current source) presented as the proof.
+- +2: Correct KCL including $\Delta V_P/R_T$, or a correct Thévenin or superposition proof, showing $\Delta V_P=0$ with the linearity and symmetry conditions.
+- +1: Correct conclusion with a minor gap, such as failing to link equal $g_m$ to the symmetric bias.
+- 0: A purely verbal symmetry claim without an equation.
+- -2 (asserted as fact): Claims the result fails with a resistive tail, or assumes $\Delta I_1+\Delta I_2=0$ as the starting point of the proof.

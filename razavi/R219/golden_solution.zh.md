@@ -1,4 +1,14 @@
-成立。两个源极位于同一节点 P，两个衬底都接地，因此两个器件的 $V_{SB}$ 始终相同；体效应对两边的作用完全相同。
-- 小信号分析：$\Delta I_1 = g_m(\Delta V_{in1} - \Delta V_P) - g_{mb}\Delta V_P$，$\Delta I_2 = g_m(\Delta V_{in2} - \Delta V_P) - g_{mb}\Delta V_P$，尾电流源迫使 $\Delta I_1 + \Delta I_2 = 0$，由此得 $g_m(\Delta V_{in1} + \Delta V_{in2}) = 2(g_m + g_{mb})\Delta V_P$。当 $\Delta V_{in1} = -\Delta V_{in2}$ 时，$\Delta V_P = 0$。
-- 用戴维南等效电路（Thevenin equivalent）来看：每半边电路都相当于电压源 $\dfrac{g_m}{g_m + g_{mb}}V_{in}$ 串联电阻 $\dfrac{1}{g_m + g_{mb}}$；两边电阻相等、电压源反相，因此 P 点电压保持不变。
-- 只有两种情况下体效应才会产生影响：输入为共模（common-mode）输入，此时 $\Delta V_P = g_mv_{CM}/(g_m + g_{mb})$；或者两个器件的体效应系数（body-effect coefficient）不同。
+# 参考答案 - R219
+
+## 参考答案
+
+成立。两管共用 $V_{SB}=V_P$，对称偏置时的 $g_m$ 和 $g_{mb}$ 分别相等。忽略漏压调制时，理想尾源给出
+$$0=\Delta I_1+\Delta I_2=g_m(\Delta V_{in1}+\Delta V_{in2})-2(g_m+g_{mb})\Delta V_P.$$
+两个输入增量之和为零，$\Delta V_P$ 的一阶变化为零。$\Delta V_P$ 的一阶变化为零。
+
+## 评分说明
+
+- +2：回答成立，并说明共用的 $V_{SB}$ 为何保持对称，或用小信号方程、匹配的戴维南等效证明 $\Delta V_P=0$。
+- +1：根据对称性回答成立，但未讨论体效应项。
+- 0：只回答成立而没有理由，或结论不明确且分析部分正确。
+- -2（当作确定结论时）：断言题设差分输入下体效应会使 P 点产生一阶变化。
