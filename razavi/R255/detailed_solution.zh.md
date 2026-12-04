@@ -1,10 +1,10 @@
 # 详细步骤 - R255
 
-**思路。** 利用平方律的晶体管电流，对节点 X 和 Y 列 KCL 方程。先在 $I_{REF} = 0$ 时求解，再求微分，得出 $V_X$ 和 $V_Y$ 随 $I_{REF}$ 增大如何变化，找出两条曲线的交点，并跟踪 $M_1$ 在 $I_{REF}$ 较大时进入线性区的过程。用一个数值示例使草图具体化。
+**思路：** 利用平方律的晶体管电流，对节点 X 和 Y 列 KCL 方程。先在 $I_{REF} = 0$ 时求解，再求微分，得出 $V_X$ 和 $V_Y$ 随 $I_{REF}$ 增大如何变化，找出两条曲线的交点，并跟踪 $M_1$ 在 $I_{REF}$ 较大时进入线性区的过程。用一个数值示例使草图具体化。
 
 ### 第 1 步 — KCL 方程
 
-$M_2$ 为二极管连接（diode-connected），因此始终饱和，且两个晶体管的 $V_{GS} = V_X$。所以，**当 $M_1$ 也饱和时**（器件相同，$\lambda = 0$，$\beta = \mu_nC_{ox}W/L$，$V_{TH} = 0.7$ V）：
+$M_2$ 为二极管连接（diode-connected），因此始终饱和，且两个晶体管的 $V_{GS} = V_X$。所以，当 $M_1$ 也饱和时（器件相同，$\lambda = 0$，$\beta = \mu_nC_{ox}W/L$，$V_{TH} = 0.7$ V）：
 
 $$I_{D1} = I_{D2} = \frac{\beta}{2}(V_X - V_{TH})^2 .$$
 
@@ -30,20 +30,20 @@ $$V_{DD} - (2R_1 + R_2)I_0 = V_{TH} + \sqrt{\frac{2I_0}{\beta}} .$$
 
 因此在 $I_{REF} = 0$ 时，$V_{TH} < V_X < V_Y < V_{DD}$：$V_X$ 略高于 0.7 V，$V_Y$ 比它高 $R_2I_0$。由于 $V_Y > V_X > V_X - V_{TH}$，$M_1$ 处于饱和。
 
-**数值示例**（贯穿全文使用）。取 $W/L = 10/0.5$，$\mu_nC_{ox} = 134\ \mu\mathrm{A/V^2}$，因此 $\beta = 134\ \mu\mathrm{A/V^2}\times20 = 2.68\ \mathrm{mA/V^2}$，并取 $R_1 = R_2 = 10\ \mathrm{k}\Omega$：
+数值示例（贯穿全文使用）。取 $W/L = 10/0.5$，$\mu_nC_{ox} = 134\ \mu\mathrm{A/V^2}$，因此 $\beta = 134\ \mu\mathrm{A/V^2}\times20 = 2.68\ \mathrm{mA/V^2}$，并取 $R_1 = R_2 = 10\ \mathrm{k}\Omega$：
 
 $$3\ \mathrm{V} - (30\ \mathrm{k}\Omega)\,I_0 = 0.7\ \mathrm{V} + \sqrt{\frac{2I_0}{2.68\ \mathrm{mA/V^2}}}.$$
 
-数值求解得 $I_0 = 69.1\ \mu\mathrm{A}$。于是
-
+令 $u_0=V_X-V_{TH}=\sqrt{2I_0/\beta}$，则 $I_0=\beta u_0^2/2$。代入前式得
 $$
-\begin{aligned}
-V_X &= 3 - (30\ \mathrm{k}\Omega)(69.1\ \mu\mathrm{A}) = 3 - 2.073 = 0.927\ \mathrm{V},\\
-V_Y &= 3 - (20\ \mathrm{k}\Omega)(69.1\ \mu\mathrm{A}) = 3 - 1.382 = 1.618\ \mathrm{V}.
-\end{aligned}
+a_0u_0^2+u_0-(V_{DD}-V_{TH})=0,\qquad a_0=(2R_1+R_2)\frac{\beta}{2}.
 $$
-
-验证：$\sqrt{2(69.1\ \mu\mathrm{A})/(2.68\ \mathrm{mA/V^2})} = \sqrt{0.0516}\ \mathrm{V} = 0.227$ V，且 $0.7 + 0.227 = 0.927$ V。✓
+示例中 $a_0=(30\ \mathrm{k}\Omega)(2.68\ \mathrm{mA/V^2})/2=40.2\ \mathrm{V}^{-1}$，所以 $(40.2\ \mathrm{V}^{-1})u_0^2+u_0-2.30\ \mathrm{V}=0$。导通分支取正根
+$$
+u_0=\frac{-1+\sqrt{1+4(40.2\ \mathrm{V}^{-1})(2.30\ \mathrm{V})}}
+{2(40.2\ \mathrm{V}^{-1})}\approx0.22708\ \mathrm{V}.
+$$
+于是 $I_0=(\beta/2)u_0^2\approx69.1\ \mu\mathrm{A}$，$V_X=V_{TH}+u_0\approx0.92708\ \mathrm{V}$，$V_Y=V_{DD}-2R_1I_0\approx1.61805\ \mathrm{V}$。由于 $V_Y>u_0$，$M_1$ 的饱和假设成立。
 
 ### 第 3 步 — $M_1$ 饱和时 $V_X$ 和 $V_Y$ 的斜率
 
@@ -81,17 +81,17 @@ $$
 \end{aligned}
 $$
 
-**含义。**
+含义：
 
 - $dV_X/dI_{REF}$ 为正且很小：当 $g_mR_1$ 和 $g_mR_2$ 较大时，它约为 $(R_1 + R_2)/[g_m(2R_1 + R_2)]$，小于 $1/g_m$，因此 $V_X$ 缓慢上升，比二极管电压上升得稍慢。
-- 在通常的情况下，即 **$g_mR_2 > 1$ 时，$dV_Y/dI_{REF}$ 为负**，因为 $M_1$ 经 $R_1$ 吸取不断增大的镜像电流。当 $g_mR_2 \gg 1$ 时，斜率趋于 $-R_1R_2/(2R_1 + R_2)$，因此 $V_Y$ 几乎线性地下降。
-- 若 $g_mR_2 < 1$（$R_2$ 很小或器件很弱），$V_Y$ 与上升的 $V_X$ 耦合得非常紧，以致它起初会**上升**；由于 $g_m$ 随 $I_{REF}$ 增大，它在 $g_mR_2 = \beta R_2(V_X - V_{TH}) = 1$ 处达到峰值，或者一直上升到 $M_1$ 退出饱和。例如：$\beta = 1\ \mathrm{mA/V^2}$，$R_1 = 2\ \mathrm{k}\Omega$，$R_2 = 0.5\ \mathrm{k}\Omega$ 时，$I_{REF} = 0$ 处 $V_Y = 1.68$ V，3 mA 处为 1.96 V。
+- 在通常的情况下，即 $g_mR_2 > 1$ 时，$dV_Y/dI_{REF}$ 为负，因为 $M_1$ 经 $R_1$ 吸取不断增大的镜像电流。当 $g_mR_2 \gg 1$ 时，斜率趋于 $-R_1R_2/(2R_1 + R_2)$，因此 $V_Y$ 几乎线性地下降。
+- 若 $g_mR_2 < 1$（$R_2$ 很小或器件很弱），$V_Y$ 与上升的 $V_X$ 耦合得非常紧，以致它起初会上升；由于 $g_m$ 随 $I_{REF}$ 增大，它在 $g_mR_2 = \beta R_2(V_X - V_{TH}) = 1$ 处达到峰值，或者一直上升到 $M_1$ 退出饱和。例如：$\beta = 1\ \mathrm{mA/V^2}$，$R_1 = 2\ \mathrm{k}\Omega$，$R_2 = 0.5\ \mathrm{k}\Omega$ 时，$I_{REF} = 0$ 处 $V_Y = 1.68$ V，3 mA 处为 1.96 V。
 
-**示例在 $I_{REF} = 0$ 时的数值：**
+示例在 $I_{REF} = 0$ 时的数值：
 
 $$
 \begin{aligned}
-g_m &= (2.68\ \mathrm{mA/V^2})(0.227\ \mathrm{V}) = 0.609\ \mathrm{mS}, \qquad \frac{1}{g_m} = 1.64\ \mathrm{k}\Omega, \qquad g_mR_2 = 6.1 > 1,\\
+g_m &= (2.68\ \mathrm{mA/V^2})(0.22708\ \mathrm{V}) = 0.609\ \mathrm{mS}, \qquad \frac{1}{g_m} = 1.64\ \mathrm{k}\Omega, \qquad g_mR_2 = 6.1 > 1,\\
 \frac{dV_X}{dI_{REF}} &= \frac{20\ \mathrm{k}\Omega}{1 + (0.609\ \mathrm{mS})(30\ \mathrm{k}\Omega)} = \frac{20\ \mathrm{k}\Omega}{19.3} = 1.04\ \mathrm{k}\Omega \ \ (1.04\ \mathrm{mV}/\mu\mathrm{A}),\\
 \frac{dV_Y}{dI_{REF}} &= -\frac{(10\ \mathrm{k}\Omega)(10 - 1.64)\ \mathrm{k}\Omega}{(20 + 10 + 1.64)\ \mathrm{k}\Omega} = -2.64\ \mathrm{k}\Omega \ \ (-2.64\ \mathrm{mV}/\mu\mathrm{A}).
 \end{aligned}
@@ -99,7 +99,7 @@ $$
 
 ### 第 4 步 — 交点 $V_X = V_Y$
 
-在 $I_{REF} = 0$ 时 $V_Y > V_X$，而 $V_Y$ 下降、$V_X$ 上升，因此两条曲线必然相交。在交点处 $R_2$ 中**没有电流**，因此：
+在 $I_{REF} = 0$ 时 $V_Y > V_X$。下列方程确定两条曲线的唯一交点。在交点处 $R_2$ 中没有电流，因此：
 
 - 由 (1)：$I_{D2} = I_{REF}$，因此 $V_X = V_{TH} + \sqrt{2I_{REF}/\beta}$；
 - 由 (3)：$V_{DD} - V_Y = R_1I_{REF}$，因此 $V_Y = V_{DD} - R_1I_{REF}$。
@@ -108,16 +108,16 @@ $$
 
 $$V_{DD} - R_1I_{REF} = V_{TH} + \sqrt{\frac{2I_{REF}}{\beta}} = V_{GS}(I_{REF}).$$
 
-对于示例，试取 $I_{REF} = 192\ \mu\mathrm{A}$：
-
+令交点处 $u=V_X-V_{TH}$。由于此处 $I_{REF}=\beta u^2/2$，交点方程化为
 $$
-\begin{aligned}
-V_{DD} - R_1I_{REF} &= 3 - (10\ \mathrm{k}\Omega)(192\ \mu\mathrm{A}) = 1.080\ \mathrm{V},\\
-V_{TH} + \sqrt{2I_{REF}/\beta} &= 0.7 + \sqrt{2(192\ \mu\mathrm{A})/(2.68\ \mathrm{mA/V^2})} = 0.7 + 0.379 = 1.079\ \mathrm{V}.
-\end{aligned}
+a_cu^2+u-(V_{DD}-V_{TH})=0,\qquad a_c=R_1\frac{\beta}{2}.
 $$
-
-因此两条曲线在 $I_{REF} \approx 192\ \mu\mathrm{A}$ 处相交，电压约为 1.08 V，此时 $M_1$ 仍处于饱和（$V_{DS1} = V_{GS1}$）。越过这一点后 $V_Y < V_X$，$R_2$ 中的电流从 X 流向 Y。
+示例中 $a_c=(10\ \mathrm{k}\Omega)(2.68\ \mathrm{mA/V^2})/2=13.4\ \mathrm{V}^{-1}$，所以 $(13.4\ \mathrm{V}^{-1})u^2+u-2.30\ \mathrm{V}=0$。取正根得
+$$
+u=\frac{-1+\sqrt{1+4(13.4\ \mathrm{V}^{-1})(2.30\ \mathrm{V})}}
+{2(13.4\ \mathrm{V}^{-1})}\approx0.37866\ \mathrm{V}.
+$$
+因此 $V_X=V_Y=V_{TH}+u\approx1.07866\ \mathrm{V}$，$I_{REF}=(\beta/2)u^2\approx192.134\ \mu\mathrm{A}$。此处 $V_Y>u$，验证了饱和条件。该结果对应曲线图中的 A 点和第 6 步表中的交点。越过交点后 $V_Y<V_X$，$R_2$ 中的电流从 X 流向 Y。
 
 ### 第 5 步 — $M_1$ 进入线性区；$V_Y$ 趋于平坦
 
@@ -125,51 +125,63 @@ $$
 
 $$V_Y = V_X - 0.7\ \mathrm{V}.$$
 
-在示例中，这发生在 $I_{REF} \approx 391\ \mu\mathrm{A}$ 处，此时 $V_X = 1.19$ V，$V_Y = 0.49$ V（通过对 (1) 和 (3) 数值求解得到）。越过这一点后 $I_{D1} \ne I_{D2}$，必须用线性区电流 $I_{D1} = \beta\left[(V_X - V_{TH})V_Y - \tfrac12 V_Y^2\right]$ 代入 (2)。
+在边界令 $V_X=V_{TH}+u$、$V_Y=u$。此时 $M_1$ 的漏电流为 $\beta u^2/2$，且 $(V_Y-V_X)/R_2=-V_{TH}/R_2$。代入 (2) 得
+$$
+\frac{\beta}{2}u^2+\frac{u}{R_1}
+-\left(\frac{V_{DD}}{R_1}+\frac{V_{TH}}{R_2}\right)=0.
+$$
+在示例参数下，上式化为
+$$(1.34\ \mathrm{mA/V^2})u^2+(0.10\ \mathrm{mA/V})u-0.37\ \mathrm{mA}=0.$$
+两边同乘 $R_1=10\ \mathrm{k}\Omega$，取正根得
+$$
+u=\frac{-1+\sqrt{1+4(13.4\ \mathrm{V}^{-1})(3.70\ \mathrm{V})}}
+{2(13.4\ \mathrm{V}^{-1})}\approx0.48948\ \mathrm{V}.
+$$
+于是 $V_Y\approx0.48948\ \mathrm{V}$、$V_X\approx1.18948\ \mathrm{V}$，由 (1) 得 $I_{REF}=(\beta/2)u^2+V_{TH}/R_2\approx391.052\ \mu\mathrm{A}$，即图中的 B 点。越过 B 点后，在 (2) 中使用线性区电流式 $I_{D1}=\beta(uV_Y-V_Y^2/2)$。
 
-当 $I_{REF}$ 很大时，$V_X$ 继续上升，$M_1$ 进入深线性区（deep triode region），表现为一个电阻
-
-$$R_{on1} = \frac{1}{\beta(V_X - V_{TH})}.$$
+下图把深线性区的 $M_1$ 近似为电阻 $1/[\beta(V_X-V_{TH})]$。
 
 <!-- diagram: diagram-01.cir -->
 
-此时节点 Y 一方面经 $R_1$ 由 $V_{DD}$ 供电，另一方面经 $R_2$ 由 X 供电，并经 $R_{on1}$ 泄放到地。对 Y 点列 KCL 得
+线性区的精确负载线及其导数为
+$$
+\frac{V_{DD}-V_Y}{R_1}+\frac{V_X-V_Y}{R_2}
+=\beta\!\left[(V_X-V_{TH})V_Y-\frac{V_Y^2}{2}\right],\quad
+\frac{dV_Y}{dV_X}=\frac{1/R_2-\beta V_Y}{1/R_1+1/R_2+\beta(V_X-V_{TH}-V_Y)}.
+$$
+分母为正且 $dV_Y/dV_X<1$。由式 (1)，$dI_{REF}/dV_X=g_m+(1-dV_Y/dV_X)/R_2>0$，所以 $V_X$ 继续上升。$V_Y$ 高于 $1/(\beta R_2)$ 时随 $V_X$ 下降，低于它时上升，等于它时保持恒定。在理想模型中令 $V_X$ 增大，负载线的首项给出 $V_Y\to1/(\beta R_2)$。图中参数对应 $1/[(2.68\ \mathrm{mA/V^2})(10\ \mathrm{k}\Omega)]\approx37.3\ \mathrm{mV}$。实际由 $V_{DD}$ 供电的参考电流源受顺从电压限制。
 
-$$\frac{V_{DD} - V_Y}{R_1} + \frac{V_X - V_Y}{R_2} = \frac{V_Y}{R_{on1}} \quad\Longrightarrow\quad V_Y = \frac{V_{DD}/R_1 + V_X/R_2}{1/R_1 + 1/R_2 + \beta(V_X - V_{TH})}.$$
-
-当 $V_X$ 变大时，分子以 $V_X/R_2$ 为主，分母以 $\beta V_X$ 为主，因此
-
-$$V_Y \to \frac{V_X/R_2}{\beta V_X} = \frac{1}{\beta R_2}.$$
-
-$R_2$ 与 $R_{on1}$ 构成由 $V_X$ 驱动的分压器；由于 $M_1$ 的电导随 $V_X$ 增大，分压比不断减小，因此 $V_Y$ 停止下降，稳定在一个很小的值。对于示例，$1/(\beta R_2) = 1/(2.68\ \mathrm{mA/V^2}\times10\ \mathrm{k}\Omega) = 37$ mV，但趋近得非常缓慢。
-
-与此同时，由 (1) 得 $I_{D2} = I_{REF} - (V_X - V_Y)/R_2$：$I_{REF}$ 有一小部分经 $R_2$ 被分流，因此 $V_X$ 略低于单纯二极管的值 $V_{TH} + \sqrt{2I_{REF}/\beta}$，但仍保持类似平方根的上升。（接在 3 V 上的实际电流源会使 $V_X$ 在达到 $V_{DD}$ 之前停止上升。）
+例如，当 $I_{REF}=1.00\ \mathrm{mA}$ 时，先由 (1) 消去 $V_Y$：
+$$
+V_Y=V_{TH}+u+R_2\left(\frac{\beta}{2}u^2-I_{REF}\right)
+=(13.4\ \mathrm{V}^{-1})u^2+u-9.30\ \mathrm{V}.
+$$
+将该 $V_Y$ 表达式代入 (2)，并使用线性区电流式，得到关于 $u$ 的方程
+$$
+F(u)=\frac{V_{DD}-V_Y}{R_1}+\frac{V_{TH}+u-V_Y}{R_2}
+-\beta\left(uV_Y-\frac{V_Y^2}{2}\right)=0.
+$$
+在 $u=0.800$ V 和 $0.820$ V 处，$F(u)$ 分别约为 $+0.280$ mA 和 $-0.442$ mA。用二分法得到 $u\approx0.80630\ \mathrm{V}$，从而 $V_X\approx1.50630\ \mathrm{V}$、$V_Y\approx0.21780\ \mathrm{V}$，满足 $0<V_Y<u$。从 $V_{DD}$ 流向 Y 和从 X 流向 Y 的电阻电流分别约为 $0.27822$ mA 和 $0.12885$ mA。将电压代回器件电流式可核验 (1) 与 (2)：
+$$
+\begin{aligned}
+I_{D2}&=\tfrac12\beta u^2\approx0.87115\ \mathrm{mA}
+=1.00000\ \mathrm{mA}-0.12885\ \mathrm{mA},\\
+I_{D1}&=\beta(uV_Y-V_Y^2/2)\approx0.40707\ \mathrm{mA}
+=0.27822\ \mathrm{mA}+0.12885\ \mathrm{mA}.
+\end{aligned}
+$$
 
 ### 第 6 步 — 用于画草图的数值表
 
 对 $\beta = 2.68\ \mathrm{mA/V^2}$ 和 $R_1 = R_2 = 10\ \mathrm{k}\Omega$，用完整的平方律模型求解 (1) 和 (2)：
 
-| $I_{REF}$ | $V_X$ (V) | $V_Y$ (V) | $M_1$ |
-|---|---|---|---|
-| 0 | 0.927 | 1.618 | 饱和 |
-| 100 μA | 1.015 | 1.343 | 饱和 |
-| 192 μA | 1.079 | 1.079 | 饱和（曲线相交） |
-| 300 μA | 1.142 | 0.761 | 饱和 |
-| 391 μA | 1.189 | 0.489 | 线性区边缘 |
-| 600 μA | 1.310 | 0.301 | 线性区 |
-| 1 mA | 1.506 | 0.218 | 线性区 |
-| 2 mA | 1.868 | 0.156 | 线性区 |
+| $I_{REF}$ (μA) | $V_X$ (V) | $V_Y$ (V) |
+| --- | --- | --- |
+| 0.000 | 0.927 | 1.618 |
+| 100.000 | 1.015 | 1.343 |
+| 192.134 | 1.079 | 1.079 |
+| 391.052 | 1.189 | 0.489 |
+| 1000.000 | 1.506 | 0.218 |
+| 2000.000 | 1.868 | 0.156 |
 
-### 结果
-
-- **在 $I_{REF} = 0$ 时电路已经导通**：电流沿 $V_{DD} \to R_1 \to R_2 \to M_2$ 流动，$M_1$ 复制该电流，因此 $V_{TH} < V_X < V_Y$，且 $V_{DD} - (2R_1 + R_2)I_0 = V_{TH} + \sqrt{2I_0/\beta}$（示例：$V_X \approx 0.93$ V，$V_Y \approx 1.62$ V）。
-- **$V_X$ 缓慢上升**，类似二极管，曲线向下凹（concave down），斜率为 $(R_1 + R_2)/[1 + g_m(2R_1 + R_2)]$。
-- 在通常的 $g_mR_2 > 1$ 情况下，**$V_Y$ 大致线性地下降**，其中 $g_m = \beta(V_X - 0.7)$，斜率为 $-R_1(R_2 - 1/g_m)/(2R_1 + R_2 + 1/g_m) \approx -R_1R_2/(2R_1 + R_2)$。若一开始 $\beta R_2(V_X - 0.7) < 1$，$V_Y$ 先上升，并在 $\beta R_2(V_X - 0.7) = 1$ 处达到峰值（或者一直上升到 $M_1$ 退出饱和）。
-- **两条曲线相交**于 $V_{DD} - R_1I_{REF} = V_{GS}(I_{REF}) = 0.7 + \sqrt{2I_{REF}/\beta}$ 处，此时 $R_2$ 中没有电流（示例：约 192 μA，1.08 V）。越过交点后 $V_Y < V_X$。
-- **一旦 $V_Y < V_X - 0.7$ V，$M_1$ 就处于线性区**，$V_Y$ 趋于平坦，并趋近 $1/(\beta R_2)$（$R_2$ 与 $M_1$ 的导通电阻分压）。示例中，1 mA 时为 0.22 V，而 $V_X$ 继续上升（1 mA 时为 1.51 V）。
-
-**常见错误。** 忽略 $R_2$，对所有 $I_{REF}$ 都写成 $V_Y = V_{DD} - R_1I_{REF}$。这只在交点处成立；在其他地方 $R_2$ 中都有电流，而且正是 $R_2$ 使电路在 $I_{REF} = 0$ 时导通，并使 $V_Y$ 在大电流下趋于平坦。
-
-**常见错误。** 断言 $I_{REF} = 0$ 时没有电流、$V_X$ 不确定。如果没有电流，$R_1$ 和 $R_2$ 会把 X 拉到 $V_{DD}$ 并使 $M_2$ 导通，因此自洽的状态必有 $I_0 > 0$。
-
-**常见错误。** 认为 $V_Y$ 一般随 $I_{REF}$ **增大**，或者认为对所有 $I_{REF}$ 都有 $V_X = V_Y$。只有在 $g_mR_2 < 1$ 这一特殊情况下 $V_Y$ 才会上升；通常流过 $R_1$ 的镜像电流起主导作用，$V_Y$ 一直下降到 $M_1$ 进入线性区为止。
+![节点电压 V_X、V_Y 的分段曲线](/q/R255/solution-node-voltages.zh.svg)

@@ -1,14 +1,16 @@
-# Golden Solution - R257
+# Golden solution - R257
 
 ## Reference answer
 
-The two mirrors form a positive-feedback loop ($M_2 \to M_1 \to M_3 \to M_4 \to X$) whose current gain is one when all devices are saturated. With $I_{REF} > 0$ added at X, no all-saturated solution exists (KCL at X would require $I_{REF} = 0$), so the loop latches into a high-current state with $M_1$ in triode ($M_1$ saturated with $M_4$ in triode is impossible: it would need $V_X - V_Y \le 0.7$ V and $> 0.8$ V at once). While $M_4$ is still saturated this gives exactly $V_X - V_Y = 0.7\ \mathrm{V} + \sqrt{2I_{REF}/\beta_n}$, so $M_4$ also enters triode once $I_{REF} > \beta_n(0.1\ \mathrm{V})^2/2$ (about 13 μA for W/L = 10/0.5). $V_X$ rises and $V_Y$ falls monotonically with $I_{REF}$, always with $V_X - V_Y > 0.7$ V: a square-root-like start just above $I_{REF} = 0$, then a slow change while $I_{REF}$ stays below the loop's own current. The levels depend on $r = \sqrt{\beta_n/\beta_p}$: as $I_{REF} \to 0^+$, $V_Y \to 2.2\ \mathrm{V}/(1+r)$ and $V_X \to 0.7\ \mathrm{V} + 2.2\ \mathrm{V}/(1+r)$ (about mid-supply for comparable NMOS and PMOS strengths, near 0.7 V for a much stronger NMOS).
+For $I_{REF}>0$ within the supply rails, $V_X$ rises and $V_Y$ falls. $M_1$ is in triode throughout, so $d=V_X-V_Y>0.7\ \mathrm{V}$. While $M_4$ is saturated, $d=0.7\ \mathrm{V}+\sqrt{2I_{REF}/\beta_n}$. At $d=0.8\ \mathrm{V}$, or $I_{REF}=\beta_n(0.1\ \mathrm{V})^2/2$, $M_4$ enters triode as well. The curves depend on the NMOS and PMOS strengths $\beta_n,\beta_p$.
 
-- $I_{REF} = 0$: the solution is not unique. With all devices saturated the unity-gain loop admits any loop current from zero (everything off, $V_X \le 0.7$ V) up to the value where $M_1$ reaches the triode edge ($V_X - V_Y = 0.7$ V; about 0.79 mA, $V_X \approx 1.47$ V, $V_Y \approx 0.77$ V for the example sizes). The limit $I_{REF} \to 0^+$ is that edge state.
-- Equations: $I_{D2} = I_{REF} + |I_{D4}|$, $I_{D1} = |I_{D3}|$, $M_3$ diode-connected; with $d = V_X - V_Y$, $I_{REF} = \tfrac{\beta_n}{2}(d - 0.7)^2 + \tfrac{\beta_p}{2}[\max(d - 0.8, 0)]^2$ and $\beta_n[(V_X - 0.7)V_Y - V_Y^2/2] = \tfrac{\beta_p}{2}(2.2 - V_Y)^2$.
-- The loop current is set by the transistors (about 0.8 mA for the example sizes); $I_{REF}$ shifts the operating point noticeably only when it becomes comparable to that.
-- Example (all W/L = 10/0.5, $\mu_nC_{ox}$ = 134 μA/V², $\mu_pC_{ox}$ = 38.4 μA/V²; square-law simulation): $I_{REF}$ = 1 μA → $V_X$ ≈ 1.48 V, $V_Y$ ≈ 0.75 V; 25 μA → 1.52, 0.69 V; 100 μA → 1.58, 0.62 V; 1 mA → 1.92, 0.44 V.
+All-saturation would require $I_{D2}=I_{REF}+|I_{D4}|$ with $|I_{D4}|=|I_{D3}|=I_{D1}=I_{D2}$, hence $I_{REF}=0$. The ideal model admits more than one state at exactly zero current. The sketch uses the limit of the positive-current branch there.
+
+![Supply-bounded node voltages and low-current detail](/q/R257/solution-voltages.svg)
 
 ## Grading notes
 
-+2: recognizes that any $I_{REF} > 0$ makes the all-saturated solution impossible (unity-gain positive-feedback loop of the two mirrors, or the equivalent KCL argument), and that the circuit sits in a high-current state with $M_1$ in triode ($M_4$ too except at very small $I_{REF}$), $V_X - V_Y > 0.7$ V, $V_X$ rising and $V_Y$ falling with $I_{REF}$. The word "latch" is not required, and levels may be given symbolically (they depend on $\beta_n/\beta_p$); calling the dependence on $I_{REF}$ weak or slow is not required either. Mentioning that the state at $I_{REF} = 0$ is not unique (zero-current state possible) is a plus. +1: the triode state recognized but the curve trends with $I_{REF}$ wrong or not described. 0: inconsistency noted without a description of the resulting state. -2 (asserted as fact): ordinary mirror behaviour with $V_X = V_{GS}(I_{REF})$ rising as $\sqrt{I_{REF}}$ and $M_4$ simply adding a copy of $I_{REF}$, or $V_X = V_Y$.
+- +2: Explains why all saturation is impossible at positive reference current, gives $M_1$ in triode and $d>0.7\ \mathrm{V}$, and shows $V_X$ rising and $V_Y$ falling. $M_4$ enters triode after the small-current region. The zero-current degeneracy is a useful addition.
+- +1: Recognizes the triode state but omits or misstates the trends.
+- 0: Identifies the inconsistency of all saturation without describing the resulting state.
+- -2 (asserted as fact): Gives ordinary current-mirror behaviour with $V_X=V_{GS}(I_{REF})$, or claims $V_X=V_Y$.

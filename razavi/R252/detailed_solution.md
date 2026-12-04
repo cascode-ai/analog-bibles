@@ -1,80 +1,55 @@
 # Detailed solution - R252
 
-**Approach.** $V_1$ drives the **source of $M_1$** (the copy), while the diode $M_2$ keeps its source grounded. Raising $V_1$ reduces $M_1$'s gate–source voltage and, through the body effect, raises its threshold, so $M_1$'s current falls quickly and Y rises. Once $M_1$ cuts off, $V_1$ disappears from the node equations and both voltages stay constant, with Y at the midpoint of an $R_1$–$R_2$ divider between $V_{DD}$ and X. Write the node equations, follow the trend, find the cutoff point and the flat levels, and give an example.
+### Node equations and the swept device
 
-### Step 1 — Node equations
+Only the source of $M_1$ is driven by $V_1$. The diode-connected $M_2$ has its source and bulk grounded. Its current $f$ and the Y-node current follow from KCL:
+$$
+f(V_X)=\tfrac12\beta\max(V_X-V_{TH0},0)^2
+=I_{REF}+(V_Y-V_X)/R_2,\qquad
+I_{D1}=(V_{DD}-V_Y)/R_1-(V_Y-V_X)/R_2.
+$$
+The first equation gives $V_Y=V_X+R_2[f(V_X)-I_{REF}]$, strictly increasing with $V_X$. For $V_Y\ge V_1$, the overdrive and drain-source voltage of $M_1$ are $u_1=V_X-h(V_1)$ and $d_1=V_Y-V_1$, with
+$$
+V_{TH}(v)=V_{TH0}+\gamma\big(\sqrt{2|\phi_F|+v}-\sqrt{2|\phi_F|}\big),\qquad
+h(v)=v+V_{TH}(v).
+$$
+Use $I_{D1}=\beta u_1^2/2$ in saturation ($d_1\ge u_1>0$), $\beta(u_1d_1-d_1^2/2)$ in triode ($0\le d_1<u_1$), and zero at $u_1\le0$.
 
-$V_{GS2} = V_X$ and $V_{GS1} = V_X - V_1$. With the bulks grounded, $V_{SB1} = V_1$ and
+### Follow the rising branch
 
-$$V_{TH1}(V_1) = 0.7 + 0.45\left(\sqrt{0.9 + V_1} - \sqrt{0.9}\right) .$$
+At fixed node voltages, increasing $V_1$ reduces $u_1$ and $d_1$, lowering the current of a conducting $M_1$. Along the X-node relation, increasing $V_X$ raises $V_Y$ and $f(V_X)$. The Y-node expression for the available current then falls, while the device current at fixed $V_1$ rises. The new balance is therefore at a larger $V_X$, and also a larger $V_Y$. When the diode is well on, $dV_Y/dV_X=1+R_2 f'(V_X)>1$, accounting for the smaller change at X.
 
-KCL at X ($I_{REF}$ and the $R_2$ current from Y in; $M_2$'s current out) and at Y ($R_1$ current in; $R_2$ and $M_1$ currents out):
+### Locate the cutoff and plateau
 
-$$I_{REF} + \frac{V_Y - V_X}{R_2} = \frac{\beta}{2}(V_X - 0.7)^2 , \qquad (1)$$
+Set $I_{D1}=0$. Then the series current is $(V_{DD}-V_{Xf})/(R_1+R_2)$ and the flat solution obeys
+$$f(V_{Xf})=I_{REF}+\frac{V_{DD}-V_{Xf}}{R_1+R_2},\qquad
+V_{Yf}=V_{Xf}+\frac{R_2}{R_1+R_2}(V_{DD}-V_{Xf}).$$
+If the source sweep reaches $h(V_1)=V_{Xf}$, the on branch ends there. At cutoff $I_{D1}$ and its first derivatives vanish, so both voltages meet their plateaus continuously with zero slope. A cutoff beyond $3\ \mathrm{V}$ leaves the on branch throughout the requested sweep.
 
-$$\frac{V_{DD} - V_Y}{R_1} = \frac{V_Y - V_X}{R_2} + I_{D1}, \qquad I_{D1} = \frac{\beta}{2}\left(V_X - V_1 - V_{TH1}(V_1)\right)^2\ \text{(if saturated)} . \qquad (2)$$
+The source and drain labels need care if $V_1$ later exceeds $V_{Yf}$. In that case $V_{Yf}<V_{DD}$ within the sweep, and the divider implies $V_{Xf}\le V_{Yf}$. The gate is below the lower channel terminal as well, so the device stays off. Before cutoff the forward-region law is consistent: at $V_Y=V_1<V_{Yf}$ the resistor-and-diode balance supplies positive current, whereas the device at zero drain-source voltage carries none.
 
-### Step 2 — Starting point, $V_1 = 0$
+### Example and region checks
 
-Both sources are grounded, and the circuit is a resistor-loaded mirror with $R_2$ between X and Y. Typically $R_1$ pulls Y above X, so some current flows from Y into X, $M_2$ carries a bit more than $I_{REF}$, and $V_X$ is slightly above $V_{GS}(I_{REF}) = 0.7 + \sqrt{2I_{REF}/\beta}$.
+Take $\beta=2.68\ \mathrm{mA/V^2}$, $I_{REF}=100\ \mu\mathrm A$ and $R_1=R_2=10\ \mathrm{k\Omega}$. The plateau diode equation becomes
+$$
+\tfrac12\beta u^2=0.10\ \mathrm{mA}+\frac{2.30\ \mathrm{V}-u}{20\ \mathrm{k\Omega}},\qquad u=V_{Xf}-0.70\ \mathrm{V}.
+$$
+Its positive root is $u=0.38234\ \mathrm{V}$, giving $(V_{Xf},V_{Yf})=(1.08234,2.04117)\ \mathrm{V}$. At cutoff, set $h(V_1)=V_{Xf}$ and substitute $V_{TH0}=0.70\ \mathrm{V}$, $\gamma=0.45\ \mathrm{V}^{1/2}$ and $2|\phi_F|=0.90\ \mathrm{V}$. With $w=\sqrt{0.90\ \mathrm{V}+V_1}$,
+$$
+w^2+\gamma w=B,\qquad
+B=V_{Xf}-0.70\ \mathrm{V}+0.90\ \mathrm{V}+\gamma\sqrt{0.90\ \mathrm{V}}
+\approx 1.70924\ \mathrm{V}.
+$$
+The positive root is $w=(\sqrt{\gamma^2+4B}-\gamma)/2\approx 1.10160\ \mathrm{V}^{1/2}$, so $V_{1f}=w^2-0.90\ \mathrm{V}\approx 0.31352\ \mathrm{V}$.
 
-### Step 3 — Raising $V_1$: $M_1$ weakens, $V_Y$ rises
+At $V_1=0$, both devices have zero source-to-bulk voltage. Try the branch with both devices saturated. Substituting $I_{D1}=I_{D2}=\beta u_0^2/2$, with $u_0=V_X-V_{TH0}$, into the node equations and eliminating $V_Y$ gives
+$$
+(2R_1+R_2)(\beta/2)u_0^2+u_0+V_{TH0}-V_{DD}-(R_1+R_2)I_{REF}=0
+\quad\Longrightarrow\quad
+(40.2\ \mathrm{V}^{-1})u_0^2+u_0-4.30\ \mathrm{V}=0.
+$$
+The positive root is $u_0=0.31485\ \mathrm{V}$, giving $V_X(0)=1.01485\ \mathrm{V}$. Substituting into $V_Y=V_X+R_2(\beta u_0^2/2-I_{REF})$ gives $V_Y(0)=1.34324\ \mathrm{V}>u_0$, confirming saturation.
 
-$M_1$'s overdrive, $V_X - V_1 - V_{TH1}(V_1)$, loses $V_1$ itself and the body-effect rise of $V_{TH1}$, while $V_X$ (a diode voltage) hardly moves. So the overdrive shrinks by *more* than the rise of $V_1$, $I_{D1}$ drops quickly, the drop across $R_1$ falls, and **$V_Y$ rises**.
+For $V_1=0.20\ \mathrm{V}$ the node equations give $(V_X,V_Y)=(1.07214,1.92787)\ \mathrm{V}$, so $u_1=0.12708\ \mathrm{V}$ and $d_1=1.72787\ \mathrm{V}$. Throughout the on interval, $u_1\le V_{Xf}-V_{TH0}=0.38234\ \mathrm{V}$, whereas $d_1\ge V_Y(0)-V_{1f}$ because $V_Y$ rises on the conducting branch. At the displayed precision this difference is $1.34324\ \mathrm{V}-0.31352\ \mathrm{V}=1.02972\ \mathrm{V}$. Thus $M_1$ is saturated throughout the illustrated rise.
 
-As $V_Y$ rises above $V_X$, more current flows from Y through $R_2$ into X, adding to $M_2$'s current in (1), so **$V_X$ rises a little**.
-
-### Step 4 — Cutoff of $M_1$
-
-$M_1$ turns off when its overdrive reaches zero:
-
-$$V_X - V_1 = V_{TH1}(V_1) \qquad\Longleftrightarrow\qquad V_1 + V_{TH1}(V_1) = V_X .$$
-
-Since $V_X$ is only a little above $V_{GS}(I_{REF})$, this happens at $V_1 \approx V_X - V_{TH1}$, a few hundred millivolts, roughly the overdrive of $M_2$ (slightly less, because of the body effect).
-
-### Step 5 — The flat region ($M_1$ off)
-
-With $I_{D1} = 0$, $R_1$ and $R_2$ form a series path from $V_{DD}$ to X carrying
-
-$$I_R = \frac{V_{DD} - V_X}{R_1 + R_2} ,$$
-
-so Y is the divider point and $M_2$ carries $I_{REF} + I_R$:
-
-$$V_Y = V_X + (V_{DD} - V_X)\frac{R_2}{R_1 + R_2}, \qquad \frac{\beta}{2}(V_X - 0.7)^2 = I_{REF} + \frac{V_{DD} - V_X}{R_1 + R_2} .$$
-
-**Neither equation contains $V_1$**, so both voltages stay **constant** up to $V_1 = V_{DD}$. Once $V_1 > V_Y$ the source and drain of $M_1$ swap roles, but its gate (at $V_X$) is then below both channel terminals, so it still cannot conduct.
-
-### Step 6 — Numerical example
-
-$I_{REF} = 100\ \mu$A, $W/L = 10/0.5$ ($\beta = 2.68\ \mathrm{mA/V^2}$), $R_1 = R_2 = 10\ \mathrm{k}\Omega$, $V_{DD} = 3$ V.
-
-**Flat levels.** With $u = V_X - 0.7$,
-
-$$1.34\ \mathrm{mA/V^2}\cdot u^2 = 0.1\ \mathrm{mA} + \frac{2.3\ \mathrm{V} - u}{20\ \mathrm{k}\Omega} \;\Longrightarrow\; 1.34u^2 + 0.05u - 0.215 = 0\ \ (u\ \text{in V}),$$
-
-$$u = \frac{-0.05 + \sqrt{0.0025 + 1.1524}}{2.68} = 0.382\ \mathrm{V}, \qquad V_X = 1.082\ \mathrm{V}, \qquad V_Y = 1.082 + (3 - 1.082)\times\tfrac12 = 2.041\ \mathrm{V} .$$
-
-**Cutoff.** $V_1 + V_{TH1}(V_1) = 1.082$ V. At $V_1 = 0.31$ V, $V_{TH1} = 0.7 + 0.45(\sqrt{1.21} - 0.9487) = 0.7 + 0.45(1.1000 - 0.9487) = 0.768$ V and the sum is 1.078 V, just short; at $V_1 = 0.315$ V it is 1.084 V. So $M_1$ turns off at about $V_1 \approx 0.31$ V.
-
-**Full solution** of (1) and (2):
-
-| $V_1$ (V) | 0 | 0.05 | 0.10 | 0.15 | 0.20 | 0.25 | ≥ 0.31 |
-|---|---|---|---|---|---|---|---|
-| $V_X$ (V) | 1.015 | 1.033 | 1.049 | 1.062 | 1.072 | 1.079 | 1.082 |
-| $V_Y$ (V) | 1.343 | 1.522 | 1.682 | 1.819 | 1.928 | 2.004 | 2.041 |
-| $I_{D1}$ (μA) | 133 | 99 | 68 | 42 | 22 | 7 | 0 |
-| $I_{D2}$ (μA) | 133 | 149 | 163 | 176 | 186 | 193 | 196 |
-
-$V_Y$ climbs steeply (from 1.34 V to 2.04 V within 0.3 V of $V_1$), while $V_X$ creeps up by 67 mV.
-
-### Result
-
-- **As $V_1$ rises from 0:** $M_1$'s gate–source voltage $V_X - V_1$ shrinks and its threshold grows (body effect, $V_{SB1} = V_1$), so $I_{D1} = \frac{\beta}{2}(V_X - V_1 - V_{TH1})^2$ falls quickly and **$V_Y$ rises**. **$V_X$ rises slightly**, because current from Y through $R_2$ adds to $M_2$'s current.
-- **$M_1$ cuts off** once $V_1 + V_{TH1}(V_1) = V_X$, i.e. at a few hundred millivolts (about the overdrive of $M_2$; 0.31 V in the example).
-- **Beyond that both voltages are constant:** $V_Y = V_X + (V_{DD} - V_X)\dfrac{R_2}{R_1 + R_2}$, and $V_X$ is slightly above $V_{GS}(I_{REF})$, fixed by $\frac{\beta}{2}(V_X - 0.7)^2 = I_{REF} + \frac{V_{DD} - V_X}{R_1 + R_2}$. In the example, starting from $V_X \approx 1.02$ V and $V_Y \approx 1.34$ V at $V_1 = 0$, the flat levels are $V_X \approx 1.08$ V and $V_Y \approx 2.04$ V.
-
-**Common mistake.** Keeping $M_1$ on up to large $V_1$. Its gate is held near $V_{GS}(I_{REF})$ by the diode, so once its source rises by roughly one overdrive (a little less with the body effect) there is no gate drive left.
-
-**Common mistake.** Placing the flat $V_Y$ at $V_{DD}$ (forgetting $R_2$) or at $V_X$. With $M_1$ off, $R_1$ and $R_2$ still conduct from $V_{DD}$ into X, and Y sits at their divider point.
-
-**Common mistake.** Drawing $V_Y$ decreasing, or letting $V_X$ follow $V_1$. Raising the source of $M_1$ *removes* current from Y, and X is a diode node referred to ground that changes only slightly.
+![Example voltages with the onset of the plateau magnified](/q/R252/solution-voltages.svg)

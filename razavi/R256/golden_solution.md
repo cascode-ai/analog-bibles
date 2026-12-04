@@ -2,11 +2,17 @@
 
 ## Reference answer
 
-- Small $I_{REF}$ (including zero): the loop $M_3 \to M_2 \to M_1 \to R_1$ is a negative-feedback loop that conducts on its own. $M_3$ supplies $I_{D3} = I_{D1} - I_{REF}$, and $V_Y \approx V_X + V_{GS3}$. At $I_{REF} = 0$ the current $I_0$ satisfies $V_{DD} - R_1I_0 = V_{GS2}(I_0) + V_{GS3}(I_0)$, with $V_{TH3}$ raised by the body effect ($V_{SB3} = V_X$). As $I_{REF}$ increases, $V_X$ rises slightly and $V_Y$ decreases slowly while $M_3$'s share shrinks.
-- At $I_{REF}^*$ given by $V_{DD} - R_1I_{REF}^* = V_{GS}(I_{REF}^*) + V_{TH3}(V_X)$, $M_3$ turns off. Beyond it, $V_X = V_{GS}(I_{REF}) = 0.7 + \sqrt{2I_{REF}/\beta}$ (slow rise) and $V_Y = V_{DD} - R_1I_{REF}$ (linear fall, slope $-R_1$).
-- When $V_Y$ falls below $V_X - 0.7$ V, $M_1$ enters triode and $V_Y$ flattens near zero.
-- Example (W/L = 10/0.5 with $\mu_nC_{ox}$ = 134 μA/V², i.e. β = 2.68 mA/V², $R_1$ = 10 kΩ; square-law simulation): $I_{REF}$ = 0 → $V_X$ ≈ 0.96 V, $V_Y$ ≈ 2.10 V (≈ 90 μA loop current); $M_3$ off from ≈ 112 μA ($V_Y$ ≈ 1.9 V); $M_1$ in triode beyond ≈ 256 μA; at 1 mA, $V_X$ ≈ 1.56 V, $V_Y$ ≈ 0.13 V.
+Let $V_{GS}(I)=V_{TH0}+\sqrt{2I/\beta}$ and let $V_{TH3}(x)=V_{TH0}+\gamma(\sqrt{2|\phi_F|+x}-\sqrt{2|\phi_F|})$ be the threshold of $M_3$.
+
+- With $M_3$ on, $I=I_{D2}=I_{D1}$ and $V_X=V_{GS}(I)$, $V_Y=V_{DD}-R_1I$. The equation for $I$ is $I=I_{REF}+\beta[V_Y-V_X-V_{TH3}(V_X)]^2/2$. At zero reference current the loop still conducts.
+- $M_3$ cuts off when $V_{DD}-R_1I_{REF}=V_{GS}(I_{REF})+V_{TH3}(V_{GS}(I_{REF}))$. Then $V_X=V_{GS}(I_{REF})$ and $V_Y=V_{DD}-R_1I_{REF}$ until $V_Y=V_X-V_{TH0}$.
+- In triode, $V_X=V_{GS}(I_{REF})$ still holds. Solve $(V_{DD}-V_Y)/R_1=\beta[(V_X-V_{TH0})V_Y-V_Y^2/2]$ for $0\le V_Y<V_X-V_{TH0}$. The ideal-model $V_Y$ then decreases toward zero.
+
+![Piecewise node voltage curves V_X and V_Y](/q/R256/solution-node-voltages.svg)
 
 ## Grading notes
 
-+2: self-biased conduction at small $I_{REF}$ via $M_3$ with $V_Y \approx V_X + V_{GS3}$, $M_3$ turning off at a finite $I_{REF}$, then $V_X = V_{GS}(I_{REF})$ and $V_Y = V_{DD} - R_1I_{REF}$, and $M_1$ entering triode at large $I_{REF}$. +1: the $M_3$-on and $M_3$-off regions identified but the triode limit missing, or the breakpoint not characterized. 0: only the $M_3$-off behaviour ($V_Y = V_{DD} - R_1I_{REF}$) given, with $M_3$ assumed off throughout. -2 (asserted as fact): $M_3$ conducting at large $I_{REF}$ and pulling $V_X$ toward $V_{DD}$, $V_Y$ increasing with $I_{REF}$, or $M_3$ treated as a PMOS/diode load.
+- +2: Self-biased conduction through $M_3$ at small $I_{REF}$ with $V_Y=V_X+V_{GS3}$, finite $M_3$ cutoff, the mirror expressions after cutoff, and the large-current triode region of $M_1$.
+- +1: Both $M_3$ on and off regions identified, but the triode limit or cutoff characterization missing.
+- 0: Only the $M_3$-off mirror line given and $M_3$ assumed off throughout.
+- -2 (if asserted as fact): $M_3$ conducts at large $I_{REF}$ and pulls X toward $V_{DD}$, $V_Y$ rises with $I_{REF}$, or $M_3$ is treated as a PMOS or diode load.

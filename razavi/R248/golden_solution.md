@@ -2,13 +2,38 @@
 
 ## Reference answer
 
-The loop $M_2 \to M_1 \to M_3 \to M_4 \to X$ is a positive-feedback loop of two unity-gain mirrors, with $R_1$ adding current. It cannot have all four devices saturated, so once the PMOS devices can conduct ($V_{DD} > 0.8$ V) the loop latches into a high-current state with $M_1$ in the triode region (and $M_4$ too for moderate $R_1$ and higher $V_{DD}$): $V_X$ rises roughly linearly with $V_{DD}$ (to a sizable fraction of $V_{DD}$), and $V_Y$ stays low (below $V_X - 0.7$ V), rising slowly.
+Write $t_n=0.7\ \mathrm V$ and $t_p=0.8\ \mathrm V$ for the NMOS threshold and the magnitude of the PMOS threshold. The square-law parameters are $\beta_n$ and $\beta_p$.
 
-- $V_{DD} < 0.7$ V: all devices off, $V_X = V_{DD}$ (no current in $R_1$); $V_Y$ is not set by any current (only leakage), anywhere between $\max(0, V_{DD}-0.8)$ and $V_{DD}$.
-- 0.7 V < $V_{DD}$ < 0.8 V: $M_2$ conducts the $R_1$ current, $V_X = 0.7 + [\sqrt{1+2\beta_nR_1(V_{DD}-0.7)}-1]/(\beta_nR_1)$ (just above 0.7 V); $M_1$ is on but the PMOS diode cannot conduct ($V_{SG3} < 0.8$ V), so $V_Y = 0$.
-- $V_{DD} > 0.8$ V: if all were saturated, $I_{D4} = I_{D3} = I_{D1} = I_{D2}$ and KCL at X would force the $R_1$ current, hence $V_{DD} - V_X$, to zero, leaving $M_4$ no $V_{SD}$ — a contradiction. The currents run up until $M_1$ is in triode ($V_Y < V_X - 0.7$ V), which lowers the loop gain below one. $M_1$ cannot be saturated: with $M_1$ saturated, $M_4$ would have to be in triode, requiring $V_X - V_Y > 0.8$ V and $V_X - V_Y \le 0.7$ V at once. $M_4$ is saturated just above $V_{DD} = 0.8$ V and enters triode ($V_{SD4} < V_{SG4} - 0.8$ V) at higher $V_{DD}$ for moderate $R_1$ (about 0.95–1 V for $R_1$ = 10 kΩ in the example below); for large $R_1$ (e.g., 1 MΩ) it can stay saturated over the whole sweep. The current is then set mainly by the transistors (it barely depends on $R_1$ when $R_1$ is large) and is much larger than $(V_{DD}-V_X)/R_1$.
-- Example (all W/L = 10/0.5, $R_1$ = 10 kΩ): at $V_{DD}$ = 1, 2, 3 V, $V_X$ ≈ 0.84, 1.23, 1.61 V and $V_Y$ ≈ 0.03, 0.30, 0.60 V, with $I_{D2}$ up to about 1 mA at 3 V.
+- For $0\le V_{DD}\le t_n$, $V_X=V_{DD}$ and the ideal model allows any $V_Y$ in $[0,V_{DD}]$.
+- For $t_n<V_{DD}\le t_p$, $V_Y=0$ and $(V_{DD}-V_X)/R_1=\beta_n(V_X-t_n)^2/2$.
+- For $V_{DD}>t_p$, the coupled mirrors have no all-saturated solution. $M_1$ is in triode, with $0<V_Y<V_X-t_n$. $M_4$ is in triode only when $V_X-V_Y>t_p$.
+
+Once both mirrors conduct, raising $V_X$ makes $M_1$ pull $V_Y$ down. The lower $V_Y$ increases the source-to-gate voltage of $M_4$, which injects more current into X. This is positive feedback. $R_1$ supplies the initial current to X.
+
+The conducting branch follows from KCL at Y and X, with $[z]_+=\max(z,0)$.
+
+$$
+I_{D3}=\frac{\beta_p}{2}(V_{DD}-V_Y-t_p)^2
+=I_{D1}=\beta_n\left[(V_X-t_n)V_Y-\frac{V_Y^2}{2}\right].
+$$
+
+$$
+\frac{V_{DD}-V_X}{R_1}
+=\frac{\beta_n}{2}(V_X-t_n-V_Y)^2+\frac{\beta_p}{2}[V_X-V_Y-t_p]_+^2 .
+$$
+
+In the example both nodes rise above $t_p$. For fixed $V_{DD}>t_p$ and large $R_1$, $V_X-t_n-V_Y$ tends to zero, so
+$$
+V_Y\ \approx\ V_X-t_n\ \approx\
+\frac{V_{DD}-t_p}{1+\sqrt{\beta_n/\beta_p}}.
+$$
+Both curves have slope $1/(1+\sqrt{\beta_n/\beta_p})$ in this limit.
+
+![Supply sweep of the two node voltages](/q/R248/solution-voltage-sweep.svg)
 
 ## Grading notes
 
-+2: recognizes the positive-feedback loop of two mirrors (plus the $R_1$ injection) that cannot stay in saturation, so the current runs away until $M_1$ is in triode ($M_4$ saturated or triode depending on $R_1$ and $V_{DD}$); $V_X$ rising with $V_{DD}$ well above $V_{TH}$, $V_Y$ low; and the low-$V_{DD}$ behaviour (off below 0.7 V, PMOS still off up to ≈ 0.8 V). Exact numbers not required. For $V_{DD} < 0.7$ V, $V_Y$ is undetermined in the square-law model; saying so, or picking any value in $[\max(0, V_{DD}-0.8), V_{DD}]$ (e.g., $V_Y = V_{DD}$), is not a critical error. +1: latch-up/high-current state recognized with roughly right curves but the low-$V_{DD}$ segments missing or the triode device misidentified (e.g., $M_1$ claimed saturated; saying that $M_4$ is in triode too is fine). 0: inconsistency of the all-saturated solution noted but no curve given. -2 (asserted as fact): a normal mirror solution with all devices saturated and current set by $R_1$ ($V_X$ just above 0.7 V and $V_Y$ near $V_{DD} - |V_{GS3}|$), $V_X = V_Y$, or $V_X$ pinned at $V_{DD}$ with large currents (M4 cannot conduct with zero $V_{SD}$).
+- +2: Identify the positive feedback of the two mirrors and $R_1$ injection, exclude the all-saturated solution, put $M_1$ in triode with $M_4$ in either applicable region, and show $V_X$ rising above threshold with $V_Y$ low. Include the off region below 0.7 V and PMOS cutoff up to 0.8 V. Exact numbers are optional. For the first region, describing $V_Y$ as undetermined or selecting a value in $[0,V_{DD}]$ is acceptable.
+- +1: Recognize the higher-current state and sketch roughly correct curves, but omit the low-supply ranges or misidentify the triode device. Including $M_4$ in triode where appropriate is acceptable.
+- 0: Identify the contradiction for all devices saturated, with no curves.
+- -2 (asserted as fact): Claim an ordinary all-saturated mirror set by $R_1$, take $V_X=V_Y$, or pin $V_X$ at $V_{DD}$ with substantial current from $M_4$.

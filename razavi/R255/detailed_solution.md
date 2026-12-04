@@ -1,10 +1,10 @@
 # Detailed solution - R255
 
-**Approach.** Write KCL at nodes X and Y with the square-law transistor currents. Solve it at $I_{REF} = 0$, differentiate it to find how $V_X$ and $V_Y$ move as $I_{REF}$ grows, locate the point where the two curves cross, and follow $M_1$ into the triode region at large $I_{REF}$. A numerical example makes the sketch concrete.
+**Approach:** Write KCL at nodes X and Y with the square-law transistor currents. Solve it at $I_{REF} = 0$, differentiate it to find how $V_X$ and $V_Y$ move as $I_{REF}$ grows, locate the point where the two curves cross, and follow $M_1$ into the triode region at large $I_{REF}$. A numerical example makes the sketch concrete.
 
 ### Step 1 — The KCL equations
 
-$M_2$ is diode-connected, so it is always saturated, and both transistors have $V_{GS} = V_X$. So **while $M_1$ is also saturated** (identical devices, $\lambda = 0$, $\beta = \mu_nC_{ox}W/L$, $V_{TH} = 0.7$ V):
+$M_2$ is diode-connected, so it is always saturated, and both transistors have $V_{GS} = V_X$. So while $M_1$ is also saturated (identical devices, $\lambda = 0$, $\beta = \mu_nC_{ox}W/L$, $V_{TH} = 0.7$ V):
 
 $$I_{D1} = I_{D2} = \frac{\beta}{2}(V_X - V_{TH})^2 .$$
 
@@ -30,20 +30,20 @@ $$V_{DD} - (2R_1 + R_2)I_0 = V_{TH} + \sqrt{\frac{2I_0}{\beta}} .$$
 
 So at $I_{REF} = 0$, $V_{TH} < V_X < V_Y < V_{DD}$: $V_X$ sits a little above 0.7 V and $V_Y$ above it by $R_2I_0$. $M_1$ is saturated because $V_Y > V_X > V_X - V_{TH}$.
 
-**Numerical example** (used throughout). Take $W/L = 10/0.5$ with $\mu_nC_{ox} = 134\ \mu\mathrm{A/V^2}$, so $\beta = 134\ \mu\mathrm{A/V^2}\times20 = 2.68\ \mathrm{mA/V^2}$, and take $R_1 = R_2 = 10\ \mathrm{k}\Omega$:
+Numerical example (used throughout). Take $W/L = 10/0.5$ with $\mu_nC_{ox} = 134\ \mu\mathrm{A/V^2}$, so $\beta = 134\ \mu\mathrm{A/V^2}\times20 = 2.68\ \mathrm{mA/V^2}$, and take $R_1 = R_2 = 10\ \mathrm{k}\Omega$:
 
 $$3\ \mathrm{V} - (30\ \mathrm{k}\Omega)\,I_0 = 0.7\ \mathrm{V} + \sqrt{\frac{2I_0}{2.68\ \mathrm{mA/V^2}}}.$$
 
-Solving numerically gives $I_0 = 69.1\ \mu\mathrm{A}$. Then
-
+Define $u_0=V_X-V_{TH}=\sqrt{2I_0/\beta}$, so $I_0=\beta u_0^2/2$. Substitution into the preceding equation gives
 $$
-\begin{aligned}
-V_X &= 3 - (30\ \mathrm{k}\Omega)(69.1\ \mu\mathrm{A}) = 3 - 2.073 = 0.927\ \mathrm{V},\\
-V_Y &= 3 - (20\ \mathrm{k}\Omega)(69.1\ \mu\mathrm{A}) = 3 - 1.382 = 1.618\ \mathrm{V}.
-\end{aligned}
+a_0u_0^2+u_0-(V_{DD}-V_{TH})=0,\qquad a_0=(2R_1+R_2)\frac{\beta}{2}.
 $$
-
-Check: $\sqrt{2(69.1\ \mu\mathrm{A})/(2.68\ \mathrm{mA/V^2})} = \sqrt{0.0516}\ \mathrm{V} = 0.227$ V, and $0.7 + 0.227 = 0.927$ V. ✓
+For this example $a_0=(30\ \mathrm{k}\Omega)(2.68\ \mathrm{mA/V^2})/2=40.2\ \mathrm{V}^{-1}$, so $(40.2\ \mathrm{V}^{-1})u_0^2+u_0-2.30\ \mathrm{V}=0$. The conducting solution uses the positive root
+$$
+u_0=\frac{-1+\sqrt{1+4(40.2\ \mathrm{V}^{-1})(2.30\ \mathrm{V})}}
+{2(40.2\ \mathrm{V}^{-1})}\approx0.22708\ \mathrm{V}.
+$$
+Then $I_0=(\beta/2)u_0^2\approx69.1\ \mu\mathrm{A}$, $V_X=V_{TH}+u_0\approx0.92708\ \mathrm{V}$, and $V_Y=V_{DD}-2R_1I_0\approx1.61805\ \mathrm{V}$. Since $V_Y>u_0$, the assumed saturation of $M_1$ holds.
 
 ### Step 3 — Slopes of $V_X$ and $V_Y$ while $M_1$ is saturated
 
@@ -81,17 +81,17 @@ $$
 \end{aligned}
 $$
 
-**What this means.**
+What this means:
 
 - $dV_X/dI_{REF}$ is positive and small: for large $g_mR_1$ and $g_mR_2$ it is about $(R_1 + R_2)/[g_m(2R_1 + R_2)]$, below $1/g_m$, so $V_X$ rises slowly, a little more slowly than a diode voltage.
-- $dV_Y/dI_{REF}$ is **negative when $g_mR_2 > 1$**, the usual case, because $M_1$ pulls the growing mirrored current through $R_1$. For $g_mR_2 \gg 1$ the slope tends to $-R_1R_2/(2R_1 + R_2)$, so $V_Y$ falls almost linearly.
-- If $g_mR_2 < 1$ (very small $R_2$ or a weak device), $V_Y$ is tied so tightly to the rising $V_X$ that it first **rises**; since $g_m$ grows with $I_{REF}$, it peaks where $g_mR_2 = \beta R_2(V_X - V_{TH}) = 1$, or keeps rising until $M_1$ leaves saturation. Example: $\beta = 1\ \mathrm{mA/V^2}$, $R_1 = 2\ \mathrm{k}\Omega$, $R_2 = 0.5\ \mathrm{k}\Omega$ gives $V_Y = 1.68$ V at $I_{REF} = 0$ and 1.96 V at 3 mA.
+- $dV_Y/dI_{REF}$ is negative when $g_mR_2 > 1$, the usual case, because $M_1$ pulls the growing mirrored current through $R_1$. For $g_mR_2 \gg 1$ the slope tends to $-R_1R_2/(2R_1 + R_2)$, so $V_Y$ falls almost linearly.
+- If $g_mR_2 < 1$ (very small $R_2$ or a weak device), $V_Y$ is tied so tightly to the rising $V_X$ that it first rises; since $g_m$ grows with $I_{REF}$, it peaks where $g_mR_2 = \beta R_2(V_X - V_{TH}) = 1$, or keeps rising until $M_1$ leaves saturation. Example: $\beta = 1\ \mathrm{mA/V^2}$, $R_1 = 2\ \mathrm{k}\Omega$, $R_2 = 0.5\ \mathrm{k}\Omega$ gives $V_Y = 1.68$ V at $I_{REF} = 0$ and 1.96 V at 3 mA.
 
-**Numbers for the example at $I_{REF} = 0$:**
+Numbers for the example at $I_{REF} = 0$:
 
 $$
 \begin{aligned}
-g_m &= (2.68\ \mathrm{mA/V^2})(0.227\ \mathrm{V}) = 0.609\ \mathrm{mS}, \qquad \frac{1}{g_m} = 1.64\ \mathrm{k}\Omega, \qquad g_mR_2 = 6.1 > 1,\\
+g_m &= (2.68\ \mathrm{mA/V^2})(0.22708\ \mathrm{V}) = 0.609\ \mathrm{mS}, \qquad \frac{1}{g_m} = 1.64\ \mathrm{k}\Omega, \qquad g_mR_2 = 6.1 > 1,\\
 \frac{dV_X}{dI_{REF}} &= \frac{20\ \mathrm{k}\Omega}{1 + (0.609\ \mathrm{mS})(30\ \mathrm{k}\Omega)} = \frac{20\ \mathrm{k}\Omega}{19.3} = 1.04\ \mathrm{k}\Omega \ \ (1.04\ \mathrm{mV}/\mu\mathrm{A}),\\
 \frac{dV_Y}{dI_{REF}} &= -\frac{(10\ \mathrm{k}\Omega)(10 - 1.64)\ \mathrm{k}\Omega}{(20 + 10 + 1.64)\ \mathrm{k}\Omega} = -2.64\ \mathrm{k}\Omega \ \ (-2.64\ \mathrm{mV}/\mu\mathrm{A}).
 \end{aligned}
@@ -99,7 +99,7 @@ $$
 
 ### Step 4 — The crossing point $V_X = V_Y$
 
-At $I_{REF} = 0$, $V_Y > V_X$, and $V_Y$ falls while $V_X$ rises, so the curves cross. At the crossing $R_2$ carries **no current**, so:
+At $I_{REF} = 0$, $V_Y > V_X$, and the unique crossing is fixed by the equation below. At the crossing $R_2$ carries no current, so:
 
 - from (1): $I_{D2} = I_{REF}$, hence $V_X = V_{TH} + \sqrt{2I_{REF}/\beta}$;
 - from (3): $V_{DD} - V_Y = R_1I_{REF}$, hence $V_Y = V_{DD} - R_1I_{REF}$.
@@ -108,16 +108,16 @@ The crossing current solves
 
 $$V_{DD} - R_1I_{REF} = V_{TH} + \sqrt{\frac{2I_{REF}}{\beta}} = V_{GS}(I_{REF}).$$
 
-For the example, try $I_{REF} = 192\ \mu\mathrm{A}$:
-
+Let $u=V_X-V_{TH}$ at the crossing. Since $I_{REF}=\beta u^2/2$ there, the crossing equation becomes
 $$
-\begin{aligned}
-V_{DD} - R_1I_{REF} &= 3 - (10\ \mathrm{k}\Omega)(192\ \mu\mathrm{A}) = 1.080\ \mathrm{V},\\
-V_{TH} + \sqrt{2I_{REF}/\beta} &= 0.7 + \sqrt{2(192\ \mu\mathrm{A})/(2.68\ \mathrm{mA/V^2})} = 0.7 + 0.379 = 1.079\ \mathrm{V}.
-\end{aligned}
+a_cu^2+u-(V_{DD}-V_{TH})=0,\qquad a_c=R_1\frac{\beta}{2}.
 $$
-
-So the curves cross at $I_{REF} \approx 192\ \mu\mathrm{A}$, at about 1.08 V, with $M_1$ still saturated ($V_{DS1} = V_{GS1}$). Beyond this point $V_Y < V_X$, and $R_2$ carries current from X to Y.
+The example has $a_c=(10\ \mathrm{k}\Omega)(2.68\ \mathrm{mA/V^2})/2=13.4\ \mathrm{V}^{-1}$, so $(13.4\ \mathrm{V}^{-1})u^2+u-2.30\ \mathrm{V}=0$. Taking the positive root gives
+$$
+u=\frac{-1+\sqrt{1+4(13.4\ \mathrm{V}^{-1})(2.30\ \mathrm{V})}}
+{2(13.4\ \mathrm{V}^{-1})}\approx0.37866\ \mathrm{V}.
+$$
+Thus $V_X=V_Y=V_{TH}+u\approx1.07866\ \mathrm{V}$ and $I_{REF}=(\beta/2)u^2\approx192.134\ \mu\mathrm{A}$. Here $V_Y>u$, confirming saturation, and the values give point A in the plot and the crossing row in Step 6. After the crossing, $V_Y<V_X$ and $R_2$ carries current from X to Y.
 
 ### Step 5 — $M_1$ enters the triode region; $V_Y$ flattens
 
@@ -125,51 +125,63 @@ $M_1$ leaves saturation when $V_{DS1} = V_{GS1} - V_{TH}$, i.e.
 
 $$V_Y = V_X - 0.7\ \mathrm{V}.$$
 
-In the example this happens at $I_{REF} \approx 391\ \mu\mathrm{A}$, with $V_X = 1.19$ V and $V_Y = 0.49$ V (found by solving (1) and (3) numerically). Beyond it, $I_{D1} \ne I_{D2}$, and (2) must be used with the triode current $I_{D1} = \beta\left[(V_X - V_{TH})V_Y - \tfrac12 V_Y^2\right]$.
+At the boundary put $V_X=V_{TH}+u$ and $V_Y=u$. The drain current of $M_1$ is $\beta u^2/2$ there, and $(V_Y-V_X)/R_2=-V_{TH}/R_2$. Substitution into (2) gives
+$$
+\frac{\beta}{2}u^2+\frac{u}{R_1}
+-\left(\frac{V_{DD}}{R_1}+\frac{V_{TH}}{R_2}\right)=0.
+$$
+For the example this becomes
+$$(1.34\ \mathrm{mA/V^2})u^2+(0.10\ \mathrm{mA/V})u-0.37\ \mathrm{mA}=0.$$
+Multiplying by $R_1=10\ \mathrm{k}\Omega$ and taking the positive root gives
+$$
+u=\frac{-1+\sqrt{1+4(13.4\ \mathrm{V}^{-1})(3.70\ \mathrm{V})}}
+{2(13.4\ \mathrm{V}^{-1})}\approx0.48948\ \mathrm{V}.
+$$
+Hence $V_Y\approx0.48948\ \mathrm{V}$, $V_X\approx1.18948\ \mathrm{V}$, and (1) gives $I_{REF}=(\beta/2)u^2+V_{TH}/R_2\approx391.052\ \mu\mathrm{A}$, point B in the plot. Beyond it, use the triode law $I_{D1}=\beta(uV_Y-V_Y^2/2)$ in (2).
 
-For large $I_{REF}$, $V_X$ keeps rising and $M_1$ goes deep into triode, where it behaves like a resistor
-
-$$R_{on1} = \frac{1}{\beta(V_X - V_{TH})}.$$
+The equivalent circuit below uses $1/[\beta(V_X-V_{TH})]$ for $M_1$ in deep triode.
 
 <!-- diagram: diagram-01.cir -->
 
-Node Y is then fed from $V_{DD}$ through $R_1$ and from X through $R_2$, and drained to ground by $R_{on1}$. KCL at Y gives
+The exact triode load line and its slope are
+$$
+\frac{V_{DD}-V_Y}{R_1}+\frac{V_X-V_Y}{R_2}
+=\beta\!\left[(V_X-V_{TH})V_Y-\frac{V_Y^2}{2}\right],\quad
+\frac{dV_Y}{dV_X}=\frac{1/R_2-\beta V_Y}{1/R_1+1/R_2+\beta(V_X-V_{TH}-V_Y)}.
+$$
+The denominator is positive and $dV_Y/dV_X<1$. Equation (1) then gives $dI_{REF}/dV_X=g_m+(1-dV_Y/dV_X)/R_2>0$, so $V_X$ continues to rise. As $V_X$ rises, $V_Y$ falls above $1/(\beta R_2)$, rises below it, and stays constant at equality. For large $V_X$ the dominant terms of the ideal-model load line give $V_Y\to1/(\beta R_2)$. For the plotted parameters this is $1/[(2.68\ \mathrm{mA/V^2})(10\ \mathrm{k}\Omega)]\approx37.3\ \mathrm{mV}$. A physical supply-fed current source has limited compliance.
 
-$$\frac{V_{DD} - V_Y}{R_1} + \frac{V_X - V_Y}{R_2} = \frac{V_Y}{R_{on1}} \quad\Longrightarrow\quad V_Y = \frac{V_{DD}/R_1 + V_X/R_2}{1/R_1 + 1/R_2 + \beta(V_X - V_{TH})}.$$
-
-When $V_X$ becomes large, $V_X/R_2$ dominates the numerator and $\beta V_X$ the denominator, so
-
-$$V_Y \to \frac{V_X/R_2}{\beta V_X} = \frac{1}{\beta R_2}.$$
-
-$R_2$ and $R_{on1}$ form a divider driven by $V_X$ whose ratio falls as $M_1$'s conductance rises with $V_X$, so $V_Y$ stops falling and levels off at a small value. For the example, $1/(\beta R_2) = 1/(2.68\ \mathrm{mA/V^2}\times10\ \mathrm{k}\Omega) = 37$ mV, which is approached very slowly.
-
-Meanwhile (1) gives $I_{D2} = I_{REF} - (V_X - V_Y)/R_2$: a little of $I_{REF}$ is diverted through $R_2$, so $V_X$ stays slightly below the bare diode value $V_{TH} + \sqrt{2I_{REF}/\beta}$ but keeps its square-root-like rise. (A real current source tied to 3 V would stop $V_X$ before it reaches $V_{DD}$.)
+For example, at $I_{REF}=1.00\ \mathrm{mA}$, eliminate $V_Y$ with (1):
+$$
+V_Y=V_{TH}+u+R_2\left(\frac{\beta}{2}u^2-I_{REF}\right)
+=(13.4\ \mathrm{V}^{-1})u^2+u-9.30\ \mathrm{V}.
+$$
+Insert this expression for $V_Y$ into (2) using the triode law. This gives a scalar equation in $u$:
+$$
+F(u)=\frac{V_{DD}-V_Y}{R_1}+\frac{V_{TH}+u-V_Y}{R_2}
+-\beta\left(uV_Y-\frac{V_Y^2}{2}\right)=0.
+$$
+At $u=0.800$ V and $0.820$ V, $F(u)$ is about $+0.280$ mA and $-0.442$ mA, respectively. Bisection gives $u\approx0.80630\ \mathrm{V}$, hence $V_X\approx1.50630\ \mathrm{V}$ and $V_Y\approx0.21780\ \mathrm{V}$. This satisfies $0<V_Y<u$. The resistor currents from $V_{DD}$ to Y and from X to Y are about $0.27822$ mA and $0.12885$ mA. Substituting the voltages into the device laws confirms (1) and (2):
+$$
+\begin{aligned}
+I_{D2}&=\tfrac12\beta u^2\approx0.87115\ \mathrm{mA}
+=1.00000\ \mathrm{mA}-0.12885\ \mathrm{mA},\\
+I_{D1}&=\beta(uV_Y-V_Y^2/2)\approx0.40707\ \mathrm{mA}
+=0.27822\ \mathrm{mA}+0.12885\ \mathrm{mA}.
+\end{aligned}
+$$
 
 ### Step 6 — Table of values for the sketch
 
 Solving (1) and (2) with the full square-law model, for $\beta = 2.68\ \mathrm{mA/V^2}$ and $R_1 = R_2 = 10\ \mathrm{k}\Omega$:
 
-| $I_{REF}$ | $V_X$ (V) | $V_Y$ (V) | $M_1$ |
-|---|---|---|---|
-| 0 | 0.927 | 1.618 | saturation |
-| 100 μA | 1.015 | 1.343 | saturation |
-| 192 μA | 1.079 | 1.079 | saturation (curves cross) |
-| 300 μA | 1.142 | 0.761 | saturation |
-| 391 μA | 1.189 | 0.489 | edge of triode |
-| 600 μA | 1.310 | 0.301 | triode |
-| 1 mA | 1.506 | 0.218 | triode |
-| 2 mA | 1.868 | 0.156 | triode |
+| $I_{REF}$ (μA) | $V_X$ (V) | $V_Y$ (V) |
+| --- | --- | --- |
+| 0.000 | 0.927 | 1.618 |
+| 100.000 | 1.015 | 1.343 |
+| 192.134 | 1.079 | 1.079 |
+| 391.052 | 1.189 | 0.489 |
+| 1000.000 | 1.506 | 0.218 |
+| 2000.000 | 1.868 | 0.156 |
 
-### Result
-
-- **At $I_{REF} = 0$ the circuit already conducts**: current flows $V_{DD} \to R_1 \to R_2 \to M_2$ and $M_1$ copies it, so $V_{TH} < V_X < V_Y$, with $V_{DD} - (2R_1 + R_2)I_0 = V_{TH} + \sqrt{2I_0/\beta}$ (example: $V_X \approx 0.93$ V, $V_Y \approx 1.62$ V).
-- **$V_X$ rises slowly** (diode-like, concave down), with slope $(R_1 + R_2)/[1 + g_m(2R_1 + R_2)]$.
-- **$V_Y$ falls roughly linearly** in the usual case $g_mR_2 > 1$, with $g_m = \beta(V_X - 0.7)$ and slope $-R_1(R_2 - 1/g_m)/(2R_1 + R_2 + 1/g_m) \approx -R_1R_2/(2R_1 + R_2)$. If $\beta R_2(V_X - 0.7) < 1$ at the start, $V_Y$ first rises and peaks where $\beta R_2(V_X - 0.7) = 1$ (or until $M_1$ leaves saturation).
-- **The curves cross** where $V_{DD} - R_1I_{REF} = V_{GS}(I_{REF}) = 0.7 + \sqrt{2I_{REF}/\beta}$, where $R_2$ carries no current (example: about 192 μA at 1.08 V). Beyond it, $V_Y < V_X$.
-- **Once $V_Y < V_X - 0.7$ V, $M_1$ is in triode** and $V_Y$ flattens, approaching $1/(\beta R_2)$ ($R_2$ against $M_1$'s on-resistance). In the example: 0.22 V at 1 mA, while $V_X$ keeps rising (1.51 V at 1 mA).
-
-**Common mistake.** Ignoring $R_2$ and writing $V_Y = V_{DD} - R_1I_{REF}$ for all $I_{REF}$. That holds only at the crossing point; elsewhere $R_2$ carries current, and it is $R_2$ that makes the circuit conduct at $I_{REF} = 0$ and makes $V_Y$ level off at large currents.
-
-**Common mistake.** Claiming that at $I_{REF} = 0$ no current flows and $V_X$ is undefined. With no current, $R_1$ and $R_2$ would pull X to $V_{DD}$ and turn $M_2$ on, so the self-consistent state has $I_0 > 0$.
-
-**Common mistake.** Stating that $V_Y$ generally *increases* with $I_{REF}$, or that $V_X = V_Y$ for all $I_{REF}$. $V_Y$ rises only in the special case $g_mR_2 < 1$; normally the mirror current through $R_1$ dominates and $V_Y$ falls until $M_1$ enters triode.
+![Piecewise node voltage curves V_X and V_Y](/q/R255/solution-node-voltages.svg)

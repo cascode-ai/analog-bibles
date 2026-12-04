@@ -1,8 +1,16 @@
-忽略体效应（body effect）时，CMRR ≈ $(1 + 2g_{m1,2}r_{O5})\,g_{m3,4}(r_{O1,2}\|r_{O3,4}) \approx 1.9\times10^3$（≈ 66 dB）；若在尾电流项中计入 $M_1$、$M_2$ 的体效应，则 ≈ $2.3\times10^3$（≈ 67 dB）。
+# 参考答案 - R242
 
-- $A_{DM} \approx g_{m1}(r_{O1}\|r_{O3})$，$A_{CM} \approx -\dfrac{1}{1+2g_{m1}R_{SS}}\cdot\dfrac{g_{m1}}{g_{m3}}$，其中 $R_{SS} = r_{O5}$。
-- $g_{m1} = \sqrt{2(134\ \mu)(100)(0.25\ \mathrm{m})} = 2.59$ mS；$g_{m3} = \sqrt{2(38.4\ \mu)(100)(0.25\ \mathrm{m})} = 1.39$ mS；$r_{O1} = 40$ kΩ，$r_{O3} = 20$ kΩ → $r_{O1}\|r_{O3} = 13.3$ kΩ；$r_{O5} = 1/(0.1\times0.5\ \mathrm{mA}) = 20$ kΩ。
-- $1 + 2g_{m1}r_{O5} = 104.5$；$g_{m3}(r_{O1}\|r_{O3}) = 18.5$；CMRR ≈ 1.93×10³（65.7 dB）。
-- 计入体效应（$V_P \approx 0.50$ V，$\eta = \gamma/(2\sqrt{2|\phi_F|+V_P}) \approx 0.19$）：$1 + 2(g_{m1}+g_{mb1})r_{O5} = 124$ → CMRR ≈ 2.3×10³（67.2 dB）。
-- 精确的节点分析（计入所有 $r_O$ 和体效应）：$A_{DM} \approx 33.9$，$A_{CM} \approx -0.0144$，CMRR ≈ 2.36×10³（67.4 dB）；不计体效应时为 1.99×10³（66.0 dB）。
-- 若在偏置计算中也保留 $(1+\lambda V_{DS})$ 因子（$g_m = 2I_D/V_{ov}$）：$V_{ov1} \approx 0.180$ V，$g_{m1} \approx 2.77$ mS，$g_{m3} \approx 1.52$ mS，计入体效应时 CMRR ≈ 2.76×10³（68.8 dB），不计时为 2.33×10³（67.3 dB）。这需要用 PMOS 的阈值电压（threshold voltage）来求 $V_{SD3}$，但 $|V_{THP}|$ 在 0.7–0.9 V 之间变化对结果的影响小于 0.1 dB。
+计入体效应，采用常用小信号近似得到 $\mathrm{CMRR}\approx2.30\times10^3$（67.2 dB）。在同一偏置下保留全部输出电导，得到 $2.36\times10^3$（67.4 dB）。
+
+$$A_{DM}\simeq g_{m1}(r_{O2}\|r_{O4}),\qquad
+A_{CM}\simeq-\frac{g_{m1}/g_{m3}}{1+2(g_{m1}+g_{mb1})r_{O5}},\qquad
+\mathrm{CMRR}=\left|\frac{A_{DM}}{A_{CM}}\right|.$$
+
+在 $I_D=I_{D5}/2$ 处，饱和区估算式 $g_m\simeq\sqrt{2\mu C_{ox}(W/L)I_D}$ 和 $r_O\simeq1/(\lambda I_D)$ 给出 $g_{m1}=2.59\ \mathrm{mS}$、$g_{m3}=1.39\ \mathrm{mS}$ 和 $r_{O2}\|r_{O4}=13.3\ \mathrm{k}\Omega$。尾管按全部 $I_{D5}$ 计算，得 $r_{O5}=20\ \mathrm{k}\Omega$。$V_P\approx0.50\ \mathrm{V}$ 时，体效应系数 $\gamma/(2\sqrt{2|\phi_F|+V_P})\approx0.19$。
+
+## 评分说明
+
+- +2：增益比的结构正确，CMRR 在对应模型结果的 ±15% 内。按常用偏置估算，不计体效应约为 $1.9\times10^3$（65–66 dB），计入体效应约为 $2.3\times10^3$（67 dB）。若说明所取的 PMOS 阈值，用直流沟道长度调制因子更新 $g_m$ 而仍用 $r_O\simeq1/(\lambda I_D)$，两种情况分别约为 $2.3\times10^3$ 和 $2.8\times10^3$（68.8 dB）。同时更新输出电导时，接受等价的方程和与所采用模型一致的结果。
+- +1：表达式正确，数值误差在 ±40% 内，或只给出正确的 dB 值而未推导 $A_{CM}$。
+- 0：差模增益正确，但共模增益偏差很大，例如在中间计算中误用单支路电流求尾管电阻，或将 $1+2g_mR_{SS}$ 写成 $g_mR_{SS}/2$。
+- -2（若作为确定结论给出）：以对称为由断言 CMRR 无穷大，认为 $A_{CM}$ 为零，或用 PMOS 的 $\lambda$ 或单支路电流计算尾管电阻。

@@ -1,6 +1,6 @@
 # Detailed solution - R256
 
-**Approach.** Write KCL at X and Y with the square-law currents, then follow the circuit through its regions as $I_{REF}$ grows: (i) a self-biased region in which the source follower $M_3$ supplies part of the current, (ii) $M_3$ cut off, so the circuit is a plain mirror with resistor load, and (iii) $M_1$ in triode. A numerical example ($\beta = 2.68\ \mathrm{mA/V^2}$, $R_1 = 10\ \mathrm{k}\Omega$) fixes the shapes.
+**Approach:** Write KCL at X and Y with the square-law currents, then follow the circuit through its regions as $I_{REF}$ grows: (i) a self-biased region in which the source follower $M_3$ supplies part of the current, (ii) $M_3$ cut off, so the circuit is a plain mirror with resistor load, and (iii) $M_1$ in triode. A numerical example ($\beta = 2.68\ \mathrm{mA/V^2}$, $R_1 = 10\ \mathrm{k}\Omega$) fixes the shapes.
 
 ### Step 1 — Device equations and KCL
 
@@ -8,7 +8,7 @@ $M_3$ (drain at $V_{DD}$, gate at Y, source at X) is a source follower from Y to
 
 $$
 \begin{aligned}
-I_{D2} &= \frac{\beta}{2}(V_X - V_{TH0})^2 \quad (M_2 \text{ diode-connected, always saturated}),\\
+I_{D2} &= \frac{\beta}{2}(V_X - V_{TH0})^2 \quad (M_2 \text{ diode-connected and saturated when on}),\\
 I_{D1} &= \frac{\beta}{2}(V_X - V_{TH0})^2 \quad \text{while } M_1 \text{ is saturated, i.e. } V_Y \ge V_X - V_{TH0},\\
 I_{D3} &= \frac{\beta}{2}\left(V_Y - V_X - V_{TH3}\right)^2 \quad \text{if } V_Y - V_X > V_{TH3}, \text{ else } 0,
 \end{aligned}
@@ -16,9 +16,19 @@ $$
 
 with
 
-$$V_{TH3} = V_{TH0} + \gamma\left(\sqrt{2|\phi_F| + V_X} - \sqrt{2|\phi_F|}\right) = 0.7 + 0.45\left(\sqrt{0.9 + V_X} - 0.949\right)\ \mathrm{V}.$$
+$$
+\begin{aligned}
+V_{TH3}(x)&=V_{TH0}+\gamma\left(\sqrt{2|\phi_F|+x}-\sqrt{2|\phi_F|}\right)\\
+&=0.70\ \mathrm V+(0.45\ \mathrm V^{1/2})
+   \left(\sqrt{0.90\ \mathrm V+x}-\sqrt{0.90\ \mathrm V}\right).
+\end{aligned}
+$$
+
+In the current laws, $V_{TH3}$ denotes $V_{TH3}(V_X)$. Write $V_{GS}(I)=V_{TH0}+\sqrt{2I/\beta}$ for the gate-source voltage needed to carry current $I$ in saturation.
 
 When $M_3$ conducts it is saturated: $V_Y \le V_{DD}$ makes $V_{DS3} = V_{DD} - V_X \ge V_Y - V_X - V_{TH3}$.
+
+Conduction of $M_3$ also requires $V_Y>V_X+V_{TH3}(V_X)>V_X-V_{TH0}$. With the source of $M_1$ at ground, this gives $V_{DS1}>V_{OV1}$. Thus $M_1$ stays saturated throughout the $M_3$-on branch.
 
 KCL at X and at Y (the gates draw no current):
 
@@ -36,18 +46,18 @@ With $I_{REF} = 0$, (1) gives $I_{D3} = I_{D2} = I_1 \equiv I_0$: $M_3$ feeds th
 
 $$V_{DD} - R_1I_0 = \underbrace{V_{TH0} + \sqrt{\frac{2I_0}{\beta}}}_{V_{GS2} = V_X} + \underbrace{V_{TH3}(V_X) + \sqrt{\frac{2I_0}{\beta}}}_{V_{GS3}} .$$
 
-The loop is a **negative-feedback** loop: a larger $I_0$ lowers $V_Y = V_{DD} - R_1I_0$, hence $V_{GS3}$ and the current $M_3$ delivers into X, so $I_{D2}$ and $I_{D1}$ fall back. The operating point is therefore unique and well defined.
+The loop is a negative-feedback loop: a larger $I_0$ lowers $V_Y = V_{DD} - R_1I_0$, hence $V_{GS3}$ and the current $M_3$ delivers into X, so $I_{D2}$ and $I_{D1}$ fall back. The operating point is therefore unique and well defined.
 
-**Numbers** ($\beta = 134\ \mu\mathrm{A/V^2}\times(10/0.5) = 2.68\ \mathrm{mA/V^2}$, $R_1 = 10\ \mathrm{k}\Omega$). Solving numerically gives $I_0 = 89.6\ \mu\mathrm{A}$. Check:
+Numbers ($\beta = 134\ \mu\mathrm{A/V^2}\times(10/0.5) = 2.68\ \mathrm{mA/V^2}$, $R_1 = 10\ \mathrm{k}\Omega$). Solving numerically gives $I_0 = 89.6\ \mu\mathrm{A}$. Check:
 
 $$
 \begin{aligned}
 V_{ov} &= \sqrt{2I_0/\beta} = \sqrt{2(89.6\ \mu\mathrm{A})/(2.68\ \mathrm{mA/V^2})} = \sqrt{0.0669}\ \mathrm{V} = 0.259\ \mathrm{V},\\
 V_X &= 0.7 + 0.259 = 0.959\ \mathrm{V},\\
-V_{TH3} &= 0.7 + 0.45\left(\sqrt{0.9 + 0.959} - 0.949\right) = 0.7 + 0.45(1.363 - 0.949) = 0.887\ \mathrm{V},\\
-V_{GS3} &= 0.887 + 0.259 = 1.145\ \mathrm{V},\\
+V_{TH3}(V_X)&\simeq0.887\ \mathrm V,\qquad
+V_{GS3}=V_{TH3}(V_X)+V_{ov}\simeq1.145\ \mathrm V,\\
 V_Y &= V_X + V_{GS3} = 0.959 + 1.145 = 2.104\ \mathrm{V},\\
-V_{DD} - R_1I_0 &= 3 - (10\ \mathrm{k}\Omega)(89.6\ \mu\mathrm{A}) = 2.104\ \mathrm{V}. \ \checkmark
+V_{DD} - R_1I_0 &= 3 - (10\ \mathrm{k}\Omega)(89.6\ \mu\mathrm{A}) = 2.104\ \mathrm{V}.
 \end{aligned}
 $$
 
@@ -82,7 +92,7 @@ dI_1\left[1 + g_{m3}R_1 + \frac{g_{m3} + g_{mb3}}{g_m}\right] &= dI_{REF},\\
 \end{aligned}
 $$
 
-**Numbers at $I_{REF} = 0$** (all three devices carry 89.6 μA):
+Numbers at $I_{REF} = 0$ (all three devices carry 89.6 μA):
 
 $$
 \begin{aligned}
@@ -93,25 +103,15 @@ g_{mb3} &= 0.693\ \mathrm{mS}\times\frac{0.45}{2(1.363)} = 0.114\ \mathrm{mS},\\
 \end{aligned}
 $$
 
-So **$V_X$ rises very slightly and $V_Y$ decreases slowly**. As $I_{D3}$ shrinks, $g_{m3}$ and $g_{mb3}$ go to zero and the slope of $V_Y$ steepens smoothly toward $-R_1$: in this region the $V_Y$ curve bends downward.
+So $V_X$ rises very slightly and $V_Y$ decreases slowly. As $I_{D3}$ shrinks, $g_{m3}$ and $g_{mb3}$ go to zero and the slope of $V_Y$ steepens smoothly toward $-R_1$: in this region the $V_Y$ curve bends downward.
 
 ### Step 4 — The breakpoint: $M_3$ turns off
 
-$M_3$ stops conducting when $V_Y - V_X = V_{TH3}$. There $I_1 = I_{REF}$, so
-
-$$V_{DD} - R_1I_{REF}^* = V_{GS}(I_{REF}^*) + V_{TH3}(V_X), \qquad V_{GS}(I) = 0.7\ \mathrm{V} + \sqrt{2I/\beta}.$$
-
-For the example, try $I_{REF}^* = 112\ \mu\mathrm{A}$:
-
+At cutoff, $V_Y=V_X+V_{TH3}(V_X)$ and $I_1=I_{REF}^*$. Substitute the two node voltages to get
 $$
-\begin{aligned}
-V_X &= 0.7 + \sqrt{2(112\ \mu\mathrm{A})/(2.68\ \mathrm{mA/V^2})} = 0.7 + 0.289 = 0.989\ \mathrm{V},\\
-V_{TH3} &= 0.7 + 0.45\left(\sqrt{1.889} - 0.949\right) = 0.892\ \mathrm{V},\\
-V_X + V_{TH3} &= 1.881\ \mathrm{V}, \qquad V_{DD} - R_1I_{REF}^* = 3 - 1.12 = 1.880\ \mathrm{V}. \ \checkmark
-\end{aligned}
+V_{DD}-R_1I_{REF}^*=V_{GS}(I_{REF}^*)+V_{TH3}\big(V_{GS}(I_{REF}^*)\big).
 $$
-
-So $M_3$ turns off at $I_{REF}^* \approx 112\ \mu\mathrm{A}$, with $V_X \approx 0.99$ V and $V_Y \approx 1.88$ V.
+The left side decreases with $I_{REF}^*$ while the right side increases, so the boundary is unique. For the example, the root is $I_{REF}^*\simeq111.939\ \mu\mathrm A$ and $V_X\simeq0.98903\ \mathrm V$. With $V_{TH3}(V_X)\simeq0.89158\ \mathrm V$, both sides give $V_Y\simeq1.88061\ \mathrm V$.
 
 ### Step 5 — $M_3$ off: a plain mirror with a resistor load
 
@@ -121,42 +121,54 @@ $$V_X = 0.7\ \mathrm{V} + \sqrt{\frac{2I_{REF}}{\beta}} \ \ \text{(slow, square-
 
 $M_3$ cannot turn back on: $V_Y$ falls and $V_X$ rises, so $V_Y - V_X$ only moves further below $V_{TH3}$.
 
-### Step 6 — $M_1$ enters triode; $V_Y$ flattens near zero
+### Step 6 — $M_1$ enters triode and $V_Y$ approaches zero
 
-$M_1$ leaves saturation when $V_Y = V_X - V_{TH0}$:
+With $M_3$ off, let $u=V_X-V_{TH0}=\sqrt{2I_{REF}/\beta}$. At the edge of saturation $V_Y=u_B$. Substitute $I_{REF,B}=\beta u_B^2/2$ into $V_Y=V_{DD}-R_1I_{REF,B}$ to obtain the quadratic and its positive root:
+$$
+\frac{\beta R_1}{2}u_B^2+u_B-V_{DD}=0,\qquad
+u_B=\frac{2V_{DD}}{1+\sqrt{1+2\beta R_1V_{DD}}},\qquad
+I_{REF,B}=\frac{\beta}{2}u_B^2 .
+$$
+In the example $\beta R_1=26.8\ \mathrm V^{-1}$, so $u_B=6.00\ \mathrm V/(1+\sqrt{161.8})\simeq0.43732\ \mathrm V$. This gives $I_{REF,B}\simeq256.268\ \mu\mathrm A$ and $V_X\simeq1.13732\ \mathrm V$.
 
-$$V_{DD} - R_1I_{REF} = \sqrt{\frac{2I_{REF}}{\beta}} .$$
-
-Example: at $I_{REF} = 256\ \mu\mathrm{A}$, $3 - 2.56 = 0.44$ V and $\sqrt{2(256\ \mu\mathrm{A})/(2.68\ \mathrm{mA/V^2})} = 0.437$ V, so the edge is at about 256 μA ($V_X = 1.14$ V, $V_Y = 0.44$ V).
-
-Beyond it, $M_1$ acts more and more like a resistor $R_{on1} = 1/[\beta(V_X - V_{TH0})]$, with $V_Y \approx V_{DD}\,R_{on1}/(R_1 + R_{on1})$. Since $V_X$ keeps rising, $R_{on1}$ keeps falling and **$V_Y$ flattens toward zero**; $M_1$'s current saturates near $V_{DD}/R_1 = 0.3$ mA however large $I_{REF}$ becomes. $V_X$ still follows $V_{GS}(I_{REF})$, because all of $I_{REF}$ flows in $M_2$.
+For $I_{REF}>I_{REF,B}$, $M_3$ stays off and X follows the diode law of $M_2$. The triode load line at Y is
+$$
+\frac{V_{DD}-V_Y}{R_1}=\beta\left(uV_Y-\frac{V_Y^2}{2}\right),\qquad
+u=V_X-V_{TH0}=\sqrt{\frac{2I_{REF}}{\beta}},\qquad 0\le V_Y<u .
+$$
+Multiplying by $R_1$ and rearranging gives a quadratic. Rationalizing the smaller root gives
+$$
+\frac{\beta R_1}{2}V_Y^2-(1+\beta R_1u)V_Y+V_{DD}=0,
+\qquad
+V_Y=\frac{2V_{DD}}{1+\beta R_1u+\sqrt{(1+\beta R_1u)^2-2\beta R_1V_{DD}}}.
+$$
+On $0\le V_Y\le u$, the resistor current decreases strictly and the device current increases. At $V_Y=0$ the resistor supplies more current, while at $V_Y=u$ the device draws more. The smaller root is the unique physical root in the interval. Differentiate the load line with $du/dI_{REF}=1/(\beta u)$ to get
+$$
+\frac{dV_Y}{dI_{REF}}
+=-\frac{\beta R_1 V_Y}{1+\beta R_1(u-V_Y)}\frac{du}{dI_{REF}}
+=-\frac{R_1 V_Y}{u[1+\beta R_1(u-V_Y)]}.
+$$
+At the boundary $V_Y=u_B$, the slope equals $-R_1$, matching the saturation slope. Both expressions give $V_Y=u_B$ at the boundary. In the ideal model the smaller root tends to zero as $I_{REF}$ rises, and $I_{D1}$ tends to $V_{DD}/R_1$. If the extrapolation takes $V_X>V_{DD}$, the lower channel terminal of $M_3$ becomes $V_{DD}$. Since $V_Y\le V_{DD}$, $M_3$ stays off. The physical reference source's compliance is unspecified.
 
 ### Step 7 — Table of values for the sketch
 
+For $I_{REF}=1.00\ \mathrm{mA}$, the smaller root in Step 6 uses $1+\beta R_1u\simeq24.15167$ and $2\beta R_1V_{DD}=160.8$. Substituting gives
+$$
+u=\sqrt{\frac{2(1.00\ \mathrm{mA})}{2.68\ \mathrm{mA/V^2}}}\simeq0.86387\ \mathrm V,\qquad
+V_Y\simeq\frac{6.00\ \mathrm V}{24.15167+\sqrt{24.15167^2-160.8}}\simeq0.13421\ \mathrm V .
+$$
+Thus $V_X=V_{TH0}+u\simeq1.56387\ \mathrm V$, and $V_Y<u$ verifies triode operation. Substituting these voltages in the resistor current and the triode law gives about $0.28658\ \mathrm{mA}$ in both branches.
+
 Full square-law solution of (1)–(2) with body effect, $\beta = 2.68\ \mathrm{mA/V^2}$, $R_1 = 10\ \mathrm{k}\Omega$:
 
-| $I_{REF}$ | $V_X$ (V) | $V_Y$ (V) | $I_{D3}$ | Region |
-|---|---|---|---|---|
-| 0 | 0.959 | 2.104 | 89.6 μA | $M_3$ on (self-biased loop) |
-| 50 μA | 0.968 | 2.041 | 45.9 μA | $M_3$ on |
-| 100 μA | 0.981 | 1.939 | 6.1 μA | $M_3$ on |
-| 112 μA | 0.989 | 1.881 | 0 | $M_3$ turns off |
-| 150 μA | 1.035 | 1.500 | 0 | mirror, $M_1$ saturated |
-| 200 μA | 1.086 | 1.000 | 0 | mirror, $M_1$ saturated |
-| 256 μA | 1.137 | 0.437 | 0 | $M_1$ at the triode edge |
-| 500 μA | 1.311 | 0.205 | 0 | $M_1$ in triode |
-| 1 mA | 1.564 | 0.134 | 0 | $M_1$ in triode |
+| $I_{REF}$ (μA) | $V_X$ (V) | $V_Y$ (V) |
+| --- | --- | --- |
+| 0.000 | 0.959 | 2.104 |
+| 50.000 | 0.968 | 2.041 |
+| 100.000 | 0.981 | 1.939 |
+| 111.939 | 0.989 | 1.881 |
+| 256.268 | 1.137 | 0.437 |
+| 1000.000 | 1.564 | 0.134 |
+| 2000.000 | 1.922 | 0.092 |
 
-### Result
-
-- **Small $I_{REF}$ (including zero):** the loop $M_3 \to M_2 \to M_1 \to R_1$ is a negative-feedback loop that conducts by itself. $M_3$ supplies $I_{D3} = I_{D1} - I_{REF}$, and $V_Y = V_X + V_{GS3}$. At $I_{REF} = 0$ the loop current $I_0$ satisfies $V_{DD} - R_1I_0 = V_{GS2}(I_0) + V_{GS3}(I_0)$, with $V_{TH3}$ raised by the body effect ($V_{SB3} = V_X$). As $I_{REF}$ increases, $V_X$ rises slightly and $V_Y$ decreases slowly while $M_3$'s share shrinks.
-- **Breakpoint:** $M_3$ turns off at $I_{REF}^*$ given by $V_{DD} - R_1I_{REF}^* = V_{GS}(I_{REF}^*) + V_{TH3}(V_X)$.
-- **Beyond it:** $V_X = 0.7 + \sqrt{2I_{REF}/\beta}$ (slow rise) and $V_Y = V_{DD} - R_1I_{REF}$ (linear fall, slope $-R_1$).
-- **Large $I_{REF}$:** when $V_Y < V_X - 0.7$ V, $M_1$ enters triode and $V_Y$ flattens near zero.
-- **Example** ($\beta = 2.68\ \mathrm{mA/V^2}$, $R_1 = 10\ \mathrm{k}\Omega$): at $I_{REF} = 0$, $V_X \approx 0.96$ V and $V_Y \approx 2.10$ V (90 μA loop current); $M_3$ is off from about 112 μA ($V_Y \approx 1.88$ V); $M_1$ is in triode beyond about 256 μA; at 1 mA, $V_X \approx 1.56$ V and $V_Y \approx 0.13$ V.
-
-**Common mistake.** Assuming $M_3$ is off for all $I_{REF}$ and writing $V_Y = V_{DD} - R_1I_{REF}$ from zero. At small $I_{REF}$ that would put $V_Y$ near 3 V and $V_X$ near 0.7 V, giving $M_3$ more than 2 V of gate–source voltage, so it must conduct.
-
-**Common mistake.** Claiming that $M_3$ conducts harder at large $I_{REF}$ and pulls $V_X$ toward $V_{DD}$. $M_3$ needs $V_Y - V_X > V_{TH3}$, but $V_Y$ falls and $V_X$ rises with $I_{REF}$, so $M_3$ turns off and stays off.
-
-**Common mistake.** Treating $M_3$ as a diode or PMOS load, or ignoring its body effect. $M_3$ is an NMOS source follower whose source sits about 1 V above its bulk, so its threshold is about 0.19 V higher than $V_{TH0}$, which shifts both the $I_{REF} = 0$ point and the breakpoint.
+![Piecewise node voltage curves V_X and V_Y](/q/R256/solution-node-voltages.svg)

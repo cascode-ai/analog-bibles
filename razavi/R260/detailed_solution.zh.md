@@ -1,93 +1,30 @@
-# 详细步骤 - R260
+# 详细解答 - R260
 
-**思路。** 沿电路追踪各直流电压，求出 $M_2$ 的漏源电压。然后利用计入沟道长度调制（channel-length modulation）的平方律（square law）模型，比较 $M_1$ 和 $M_2$ 的电流——两者的栅源电压相同，但漏源电压不同。
+### 追踪镜像对的漏极电压
 
-### 第 1 步 — $M_2$ 的漏源电压
+两个二极管连接的基准器件均流过 $I_{REF}$，故 $V_{b1}=V_{GS0}+V_{GS1}$。跟随器使输出上管的栅极电压为 $V_{G3}=V_{b1}-V_{GS4}$。$M_3$ 的源极为 $M_2$ 的漏极，两管均流过 $I_{out}$。下方两管源极接地，因此
+$$V_{DS2}=V_{GS0}+V_{GS1}-V_{GS4}-V_{GS3},\qquad V_{DS1}=V_{GS1},\qquad V_{GS2}=V_{GS1}.$$
 
-二极管连接的 $M_0$ 和 $M_1$ 流过 $I_{REF}$，因此 $V_{b1} = V_{GS0} + V_{GS1}$，$V_X = V_{GS1} = V_{GS2}$。跟随器 $M_4$ 把 $M_3$ 的栅极电压设为 $V_{G3} = V_{b1} - V_{GS4}$，$M_3$ 把它的电流传给 $M_2$，因此 $I_{out} = I_{D2}$。$M_2$ 的漏极比 $M_3$ 的栅极低一个 $V_{GS3}$：
+$\gamma=0$ 时，两只相同的上管 $M_0,M_3$ 具有相同阈值。在忽略 $\lambda$ 的零阶近似下，且当 $M_2$ 接近饱和边缘时，两管电流近似相等，故 $V_{GS3}\approx V_{GS0}$。跟随器较宽且偏置电流较小，所需过驱动很小，故 $V_{GS4}\approx V_{TH}$。由此 $V_{DS2}\approx V_{GS1}-V_{TH}$，即设计所需的饱和边缘。输出偏置已知时，可保留 $V_{GS0}-V_{GS3}$ 的差值。
 
-$$V_{DS2} = V_{G3} - V_{GS3} = V_{GS0} + V_{GS1} - V_{GS4} - V_{GS3}.$$
+### 用平方律求电流比
 
-由于 $\gamma = 0$，尽管 $M_0$ 和 $M_3$ 的源极不接地，它们的阈值电压（threshold voltage）仍然相同。二者完全相同，且电流几乎相同（$I_{REF}$ 和 $I_{out} \approx I_{REF}$），因此 $V_{GS3} \approx V_{GS0}$，且
-
-$$V_{DS2} \approx V_{GS1} - V_{GS4}.$$
-
-### 第 2 步 — 为什么 $M_2$ 处于饱和区边缘
-
-$M_4$ 很宽，而且只流过很小的电流 $I_1$，因此它的过驱动电压（overdrive voltage）非常小：
-
-$$V_{GS4} = V_{TH} + \sqrt{\frac{2I_1}{\mu_nC_{ox}(W/L)_4}} \approx V_{TH}.$$
-
-因此
-
-$$V_{DS2} \approx V_{GS1} - V_{TH} = V_{ov1} = V_{ov2}:$$
-
-**$M_2$ 处于饱和区边缘**，符合设计意图；这使最低输出电压保持为 $V_{ov2} + V_{ov3}$，而不是标准共源共栅电流镜（cascode current mirror）的 $V_{TH} + 2V_{ov}$。
-
-### 第 3 步 — 比较 $M_1$ 和 $M_2$ 的电流
-
-两个晶体管都有 $V_{GS} = V_{GS1}$，且都处于饱和区（$M_2$ 刚好饱和）。取 $\lambda \ne 0$：
-
+对饱和的下方两管用 $I_D=\beta(V_{GS}-V_{TH})^2(1+\lambda V_{DS})/2$。以 $I_{out}=I_{D2}$ 除以基准电流 $I_{D1}=I_{REF}$，共同过驱动因子抵消。代入漏压关系得到
 $$
-\begin{aligned}
-I_{REF} = I_{D1} &= \frac{\beta}{2}(V_{GS1} - V_{TH})^2(1 + \lambda V_{DS1}), \qquad V_{DS1} = V_{GS1} \ \text{(diode)},\\
-I_{out} = I_{D2} &= \frac{\beta}{2}(V_{GS1} - V_{TH})^2(1 + \lambda V_{DS2}), \qquad V_{DS2} \approx V_{GS1} - V_{GS4}.
-\end{aligned}
+\frac{I_{out}-I_{REF}}{I_{REF}}
+=\frac{\lambda(V_{GS0}-V_{GS3}-V_{GS4})}{1+\lambda V_{GS1}}
+\approx-\frac{\lambda V_{GS4}}{1+\lambda V_{GS1}}
+\approx-\frac{\lambda V_{TH}}{1+\lambda V_{GS1}}.
 $$
+当 $M_2$ 饱和且保留 $V_{GS0}-V_{GS3}$ 项时，上式第一个等号成立。在边界处，线性区和饱和区表达式相同。若 $M_2$ 刚进入线性区，未调制的平方律电流比饱和值少 $\beta(V_{ov2}-V_{DS2})^2/2$，因此很小的余度亏损只造成二阶影响。亏损较大时应使用线性区公式。
 
-取比值时公共因子被约去：
+取典型值 $V_{GS1}=0.9\ \mathrm V$，一阶估计为 $-(0.1\ \mathrm{V^{-1}})(0.7\ \mathrm V)/(1+0.09)=-6.42\%$。
 
-$$\frac{I_{out}}{I_{REF}} = \frac{1 + \lambda V_{DS2}}{1 + \lambda V_{DS1}} = \frac{1 + \lambda(V_{GS1} - V_{GS4})}{1 + \lambda V_{GS1}} .$$
+### 核对一个可行工作点
 
-相对误差为：
-
+示例取 $M_0$–$M_3$ 的 $\beta=5.36\ \mathrm{mA/V^2}$，另取 $\beta_4=53.6\ \mathrm{mA/V^2}$、$I_{REF}=100\ \mu\mathrm A$、$I_1=5\ \mu\mathrm A$、$V_{DD}=3\ \mathrm V$ 和输出 $2\ \mathrm V$。二极管与跟随器的电流关系为
 $$
-\begin{aligned}
-\frac{I_{out} - I_{REF}}{I_{REF}} &= \frac{1 + \lambda V_{GS1} - \lambda V_{GS4} - 1 - \lambda V_{GS1}}{1 + \lambda V_{GS1}}\\
-&= -\,\frac{\lambda V_{GS4}}{1 + \lambda V_{GS1}} \approx -\,\frac{\lambda V_{TH}}{1 + \lambda V_{GS1}} \approx -\lambda V_{TH}.
-\end{aligned}
+I_{REF}=\tfrac12\beta(V_{GS1}-V_{TH})^2(1+\lambda V_{GS1}),\qquad
+I_1=\tfrac12\beta_4(V_{GS4}-V_{TH})^2[1+\lambda(V_{DD}-V_{G3})].
 $$
-
-共源共栅结构使 $I_{out}$ 对**输出**电压不敏感，但它把 $M_2$ 的漏极电压保持在约 $V_{ov}$，而 $M_1$ 的漏极电压为 $V_{GS1} = V_{TH} + V_{ov}$：两个漏极电压相差约一个阈值电压，$V_{DS}$ 较小的 $M_2$ 流过的电流也较小。
-
-### 第 4 步 — 数值估算
-
-取 $\lambda = 0.1\ \mathrm{V^{-1}}$，$V_{GS4} \approx V_{TH} = 0.7$ V，以及典型值 $V_{GS1} \approx 0.9$ V：
-
-$$\frac{I_{out} - I_{REF}}{I_{REF}} \approx -\frac{(0.1\ \mathrm{V^{-1}})(0.7\ \mathrm{V})}{1 + (0.1\ \mathrm{V^{-1}})(0.9\ \mathrm{V})} = -\frac{0.070}{1.09} = -6.4\% .$$
-
-因此 $I_{out}$ **比 $I_{REF}$ 低约 6–7 %**。
-
-### 第 5 步 — 用具体设计验证
-
-取 $I_{REF} = 100\ \mu\mathrm{A}$，$M_0$–$M_3$ 的 $W/L = 20/0.5$，因此 $\beta = (134\ \mu\mathrm{A/V^2})(40) = 5.36\ \mathrm{mA/V^2}$；$M_4$ 的 $W/L = 200/0.5$（$\beta_4 = 53.6\ \mathrm{mA/V^2}$），偏置电流 $I_1 = 5\ \mu\mathrm{A}$。设 $V_{DD} = 3$ V，输出电压为 2 V。
-
-**$M_1$（二极管连接）：** 求解 $100\ \mu\mathrm{A} = \tfrac12(5.36\ \mathrm{mA/V^2})V_{ov}^2(1 + 0.1V_{GS1})$：
-
-$$V_{ov1} = 0.185\ \mathrm{V}, \quad V_{GS1} = 0.885\ \mathrm{V}, \quad \text{check: } 2.68\ \mathrm{mA/V^2}\times(0.185)^2\times1.0885 = 100\ \mu\mathrm{A}. \ \checkmark$$
-
-**$M_0$** 与之相同，也是二极管连接，电流也相同（γ = 0），因此 $V_{GS0} = 0.885$ V，$V_{b1} = 1.770$ V。
-
-**$M_4$：** 其漏源电压为 $V_{DD} - V_{G3} \approx 3 - 1.06 = 1.94$ V，因此
-
-$$V_{ov4} = \sqrt{\frac{2(5\ \mu\mathrm{A})}{(53.6\ \mathrm{mA/V^2})(1 + 0.1\times1.94)}} = 0.0125\ \mathrm{V},$$
-
-于是 $V_{GS4} = 0.7125$ V，$V_{G3} = 1.770 - 0.7125 = 1.058$ V。
-
-**$M_2$ 和 $M_3$：** 数值求解 $I_{D3} = I_{D2}$，得 $V_{DS2} = 0.186$ V（而 $V_{ov2} = 0.185$ V，恰好处于边缘），$V_{GS3} = 0.872$ V。于是
-
-$$I_{out} = \tfrac12(5.36\ \mathrm{mA/V^2})(0.185\ \mathrm{V})^2(1 + 0.1\times0.186) = 93.6\ \mu\mathrm{A},$$
-
-即 **−6.4 %**，与估算一致。第 3 步的公式给出 $-(0.1)(0.7125)/1.0885 = -6.5\%$；这一微小差别是因为 $V_{GS3}$ 略小于 $V_{GS0}$（$M_3$ 的电流较小，$V_{DS}$ 较大）。把输出电压从 1.5 V 改变到 3 V，结果只在 −6.5 % 与 −6.4 % 之间变化。
-
-### 结果
-
-$$I_{out} \approx I_{REF}\,\frac{1 + \lambda(V_{GS1} - V_{GS4})}{1 + \lambda V_{GS1}}, \qquad \frac{I_{out} - I_{REF}}{I_{REF}} \approx -\frac{\lambda V_{GS4}}{1 + \lambda V_{GS1}} \approx -\lambda V_{TH}.$$
-
-其中 $V_{DS2} \approx V_{GS1} - V_{GS4} \approx V_{GS1} - V_{TH}$（饱和区边缘），而 $V_{DS1} = V_{GS1}$。对于 $\lambda = 0.1\ \mathrm{V^{-1}}$，**$I_{out}$ 比 $I_{REF}$ 低约 6–7 %**（$V_{GS1} \approx 0.9$ V 时为 −6.4 %）。
-
-**常见错误。** 认为共源共栅结构完全消除了沟道长度调制引起的误差。它使 $I_{out}$ 与**输出**电压无关，但复制的精度取决于 $V_{DS2}$ 与 $V_{DS1}$ 的匹配程度；这里两者相差约 $V_{TH}$，留下约 $\lambda V_{TH}$ 的误差。
-
-**常见错误。** 预测 $I_{out} > I_{REF}$。$M_2$ 的漏源电压**较小**（约为 $V_{ov}$，而不是 $V_{GS}$），因此在 $\lambda > 0$ 时它的电流**较小**。
-
-**常见错误。** 根据栅源电压的差异来估算失配，从而得到几十个百分点的误差。$M_1$ 和 $M_2$ 的 $V_{GS}$ 完全相同；只有 $V_{DS}$ 不同，而它只通过 $\lambda$ 产生微弱的影响。
+由此得 $V_{GS1}=V_{GS0}=0.88515\ \mathrm V$、$V_{GS4}=0.71250\ \mathrm V$、$V_{G3}=1.05779\ \mathrm V$。对 $M_2$ 漏节点，令 $M_2$ 和 $M_3$ 的平方律电流相等，其中 $V_{GS3}=V_{G3}-V_{DS2}$、$V_{DS3}=2\ \mathrm V-V_{DS2}$。解得 $V_{DS2}=0.18588\ \mathrm V$，略高于 $V_{ov2}=0.18515\ \mathrm V$。$M_3$、$M_4$ 的漏源电压也高于各自过驱动。所得 $I_{out}=93.576\ \mu\mathrm A$，验证此偏置下电流偏低 $6.42\%$。

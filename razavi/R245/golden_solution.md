@@ -2,12 +2,25 @@
 
 ## Reference answer
 
-- $V_{DD} < V_{TH}(1+R_1/R_2)$: both transistors off. $V_X = V_{DD}R_2/(R_1+R_2)$ (divider, slope $R_2/(R_1+R_2)$) and $V_Y = V_{DD}$.
-- At $V_{DD} = V_{TH}(1+R_1/R_2)$, $V_X$ reaches 0.7 V and $M_2$ turns on. Above that, $V_X$ rises slowly from 0.7 V (solution of $(V_{DD}-V_X)/R_1 = V_X/R_2 + \tfrac{\beta}{2}(V_X-V_{TH})^2$), and $V_Y = (1 + R_1/R_2)V_X$: $V_Y$ bends over at the same point and keeps rising, but more slowly than before, always $(1+R_1/R_2)$ times $V_X$.
+Below turn-on, X is the resistor-divider output and Y follows the supply. After turn-on both voltages rise with decreasing slopes. The slopes are continuous at the boundary. If $V_{\mathrm{on}}\ge3$ V, only the divider and supply-following segments appear in the requested sweep.
 
-- Derivation: $M_1$ copies $M_2$'s current $I_2 = (V_{DD}-V_X)/R_1 - V_X/R_2$ (it is saturated since $V_Y > V_X$), so $V_Y = V_{DD} - R_1I_2 = V_X + (R_1/R_2)V_X$.
-- $V_Y$ is continuous at the turn-on point ($V_Y = V_{DD} = 0.7(1+R_1/R_2)$ there).
+$$
+a=1+\frac{R_1}{R_2},\qquad V_{\mathrm{on}}=aV_{TH},
+\qquad
+V_X=
+\begin{cases}
+V_{DD}/a,&V_{DD}\le V_{\mathrm{on}},\\[2pt]
+V_{TH}+\dfrac{\sqrt{a^2+2\beta R_1(V_{DD}-V_{\mathrm{on}})}-a}{\beta R_1},
+&V_{DD}>V_{\mathrm{on}} ,
+\end{cases}
+\qquad V_Y=aV_X .
+$$
+
+![Supply sweep of the two node voltages](/q/R245/solution-voltage-sweep.svg)
 
 ## Grading notes
 
-+2: off region up to $V_{DD} = V_{TH}(1+R_1/R_2)$ with $V_X$ = divider voltage and $V_Y = V_{DD}$; above it $V_X$ slowly rising from 0.7 V and $V_Y = (1+R_1/R_2)V_X$ (or an equivalent statement that $M_1$ carries less than the $R_1$ current of the left branch so $V_Y > V_X$). +1: correct regions but the relation $V_Y = (1+R_1/R_2)V_X$ missing, with $V_Y > V_X$ stated. 0: off region correct but the on region wrongly described as $V_Y = V_X$. -2 (asserted as fact): $V_Y < V_X$ (M1 carrying more than M2's current), $R_2$ read as connected to $V_{DD}$ or to Y, or $M_2$ turning on at $V_{DD} = 0.7$ V.
+- +2: Correct divider and supply-following segments up to $V_{TH}(1+R_1/R_2)$. Above turn-on, $V_X$ rises from 0.7 V and $V_Y=(1+R_1/R_2)V_X$. Accept an equivalent explanation that $M_1$ draws less than the left $R_1$ current, so $V_Y>V_X$.
+- +1: Correct regions and ordering $V_Y>V_X$, with the quantitative relation missing.
+- 0: Correct off region, with $V_Y=V_X$ claimed for the on region.
+- -2 (asserted as fact): $V_Y<V_X$, $R_2$ connected to $V_{DD}$ or Y, or turn-on at $V_{DD}=0.7$ V.

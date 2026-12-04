@@ -1,6 +1,17 @@
-$I_{out} \approx I_{REF}\dfrac{1+\lambda(V_{GS1}-V_{GS4})}{1+\lambda V_{GS1}}$，即 $I_{out} - I_{REF} \approx -\dfrac{\lambda V_{GS4}}{1+\lambda V_{GS1}}I_{REF} \approx -\lambda V_{TH}I_{REF}$：λ = 0.1 V⁻¹ 时偏低约 6–7%。
+# 参考答案 - R260
 
-- $V_{b1} = V_{GS0} + V_{GS1}$；$M_3$ 的栅极电压为 $V_{b1} - V_{GS4}$；$V_{DS2} = V_{b1} - V_{GS4} - V_{GS3}$。
-- 由于 γ = 0，且各器件相同、电流（几乎）相同，$V_{GS3} = V_{GS0}$，因此 $V_{DS2} = V_{GS1} - V_{GS4}$。很宽的 $M_4$ 在小电流下有 $V_{GS4} \approx V_{TH}$，因此 $V_{DS2} \approx V_{GS1} - V_{TH}$——正好处于饱和区边缘，符合设计意图。
-- $M_1$ 是二极管连接（diode-connected）器件，其 $V_{DS1} = V_{GS1}$。$V_{GS}$ 相同而 $V_{DS}$ 不同：$I_{out}/I_{REF} = (1+\lambda V_{DS2})/(1+\lambda V_{DS1})$；对于 $V_{GS1} \approx 0.9$ V，电流偏少 $\lambda V_{GS4}/(1+\lambda V_{GS1}) \approx 0.07/1.09 \approx 6.4\%$。
-- 示例：$I_{REF}$ = 100 μA，$M_0$–$M_3$ = 20/0.5，$M_4$ = 200/0.5 且电流为 5 μA → $V_{DS2}$ = 0.186 V，$I_{out}$ = 93.6 μA（−6.4%）。
+## 参考答案
+
+在设计的饱和边界附近，输出电流偏低约 $6$–$7\%$。跟随器使 $V_{DS2}=V_{GS0}+V_{GS1}-V_{GS4}-V_{GS3}\approx V_{GS1}-V_{GS4}$，而 $V_{DS1}=V_{GS1}$。$M_1$ 与 $M_2$ 共用 $V_{GS1}$，由饱和电流比得到
+$$
+\frac{I_{out}-I_{REF}}{I_{REF}}\approx-\frac{\lambda V_{GS4}}{1+\lambda V_{GS1}}
+\approx-\frac{\lambda V_{TH}}{1+\lambda V_{GS1}}.
+$$
+例如 $\lambda=0.1\ \mathrm{V^{-1}}$、$V_{GS1}=0.9\ \mathrm V$、$V_{GS4}\approx0.7\ \mathrm V$ 时，失配约为 $-6.4\%$。
+
+## 评分说明
+
+- +2：用 $V_{DS2}\approx V_{GS1}-V_{GS4}\approx V_{GS1}-V_{TH}$ 与 $V_{DS1}=V_{GS1}$ 比较，得出相对电流减小 $\lambda V_{TH}/(1+\lambda V_{GS1})$，或偏低约 $6$–$7\%$（接受 $5$–$8\%$）。
+- +1：机制和符号正确，只给出 $\lambda\,\Delta V$ 而未指出 $\Delta V\approx V_{TH}$，或幅度有约 $1.5$ 倍的失误。
+- 0：漏极偏压正确，但没有量化失配。
+- -2（当作确定结论时）：声称失配为零、给出 $I_{out}>I_{REF}$，或把镜像对的栅源电压当作不等并据此得出百分之几十的失配。

@@ -1,69 +1,42 @@
 # 详细步骤 - R244
 
-**思路。** 该电路是电阻负载的电流镜（current mirror），再在 X 与 Y 之间多接一个电阻 $R_2$；其中每条支路接 $R_1$，$M_2$ 为二极管连接（diode-connected），两个栅极都接 X。先证明解满足 $V_X = V_Y$，因此 $R_2$ 中没有电流，曲线与没有 $R_2$ 时相同；然后对 X 点应用 KCL 并结合平方律，求出 $V_X(V_{DD})$。
+### 截止区
 
-### 第 1 步 — 区域 $V_{DD} \le 0.7$ V
+两只管的栅极均接 X，源极均接地，因此 $V_{GS1}=V_{GS2}=V_X$。若 $V_{DD}\le V_{TH}$，两管截止时电阻网络使两节点电压均为 $V_{DD}$，所得 $V_X\le V_{TH}$ 符合截止条件。若 $V_{DD}>V_{TH}$，假设截止会得到 $V_X=V_{DD}>V_{TH}$，因此两管导通。
 
-两个晶体管的 $V_{GS} = V_X$，且任何节点的电压都不可能高于 $V_{DD}$，因此当 $V_{DD} \le 0.7$ V 时两管都截止。剩下的唯一通路 $R_1$–$R_2$–$R_1$ 连接的是两个电位都为 $V_{DD}$ 的点，因此没有电流：
+### 导通区与节点电压
 
-$$V_X = V_Y = V_{DD} \qquad (0 \le V_{DD} \le 0.7\ \mathrm{V}) .$$
+对 X、Y 点分别列基尔霍夫电流定律（KCL），取 $R_2$ 的电流方向为从 X 到 Y。将分流项移至同侧后，两式相减得到
+$$
+\frac{V_{DD}-V_X}{R_1}=I_{D2}+\frac{V_X-V_Y}{R_2},\qquad
+\frac{V_{DD}-V_Y}{R_1}+\frac{V_X-V_Y}{R_2}=I_{D1}.
+$$
+$$(V_Y-V_X)\left(\frac{1}{R_1}+\frac{2}{R_2}\right)=I_{D2}-I_{D1}.$$
+$V_X>V_{TH}$ 时，二极管连接的 $M_2$ 饱和。令 $w=V_X-V_{TH}$。若 $M_1$ 处于线性区，则 $V_Y<w<V_X$，其电流比饱和值小 $\beta(w-V_Y)^2/2$。差值方程左侧为负、右侧为正。因此 $M_1$ 饱和，$I_{D1}=I_{D2}$，差值方程推出 $V_Y=V_X$。所得工作点满足 $V_Y\ge w$，且 $I_{R2}=0$。
 
-### 第 2 步 — 证明晶体管导通时 $V_X = V_Y$
+分流电流为零时，令 $D=V_{DD}-V_{TH}$，由 X 点的电流方程得
+$$\frac{V_{DD}-V_X}{R_1}=\frac{\beta}{2}(V_X-V_{TH})^2,\qquad
+D=w+\frac{\beta R_1}{2}w^2,\qquad
+w=\frac{\sqrt{1+2\beta R_1 D}-1}{\beta R_1}.$$
+当 $D>0$ 时正根唯一，因为 $D=w+(\beta R_1/2)w^2$ 在 $w\ge0$ 时严格递增。
 
-对 X 点和 Y 点列 KCL，其中 $I_{R2} = (V_X - V_Y)/R_2$ 是 $R_2$ 中从 X 流向 Y 的电流：
+### 分段曲线
 
-$$\frac{V_{DD} - V_X}{R_1} = I_{D2} + \frac{V_X - V_Y}{R_2} , \qquad (1)$$
+$$
+V_X=V_Y=
+\begin{cases}
+V_{DD},&0\le V_{DD}\le V_{TH},\\[2pt]
+V_{TH}+\dfrac{\sqrt{1+2\beta R_1(V_{DD}-V_{TH})}-1}{\beta R_1},&V_{TH}<V_{DD}\le 3\ \mathrm{V},
+\end{cases}
+\qquad V_{TH}=0.7\ \mathrm{V}.
+$$
 
-$$\frac{V_{DD} - V_Y}{R_1} + \frac{V_X - V_Y}{R_2} = I_{D1} . \qquad (2)$$
+对导通区的分段式求导得到
 
-用 (1) 减去 (2)：
+$$\frac{dV_X}{dV_{DD}}=\frac{dV_Y}{dV_{DD}}=\frac{1}{1+\beta R_1 w}=\frac{1}{\sqrt{1+2\beta R_1(V_{DD}-V_{TH})}}.$$
 
-$$\frac{V_Y - V_X}{R_1} - \frac{2(V_X - V_Y)}{R_2} = I_{D2} - I_{D1} \quad\Longrightarrow\quad (V_Y - V_X)\left(\frac{1}{R_1} + \frac{2}{R_2}\right) = I_{D2} - I_{D1} . \qquad (3)$$
+在阈值处，左右两段的值均为 0.7 V，左右斜率均为 1。超过阈值后，斜率随电源电压升高而降低，曲线继续上升。
 
-两个器件的 $V_{GS} = V_X$，且二极管连接的 $M_2$ 处于饱和。
+图中取示例参数 $\beta R_1=10\ \mathrm{V^{-1}}$。 将 $V_{DD}=3\ \mathrm{V}$ 代入上式，得 $V_X=V_Y\approx1.286\ \mathrm{V}$。 该结果与正的 $R_2$ 取值无关。
 
-- **若 $M_1$ 饱和**（$V_Y \ge V_X - V_{TH}$），则 $I_{D1} = I_{D2}$（$\lambda = 0$），由 (3) 得 $V_Y - V_X = 0$。
-- **若 $M_1$ 处于线性区（triode region）**（$V_Y < V_X - V_{TH}$，因而 $V_Y < V_X$），则 $I_{D1} < I_{D2}$，而 (3) 要求 $V_Y > V_X$，矛盾。
-
-因此唯一的解是
-
-$$V_Y = V_X, \qquad I_{R2} = 0 ,$$
-
-此时 $V_{DS1} = V_{GS1}$，$M_1$ 确实处于饱和。**$R_2$ 连接的两个节点始终处于相同的电压，因此它没有电流，也不起任何作用。**
-
-### 第 3 步 — $V_{DD} > 0.7$ V 时的曲线
-
-由于 $I_{R2} = 0$，(1) 式与没有 $R_2$ 时相同：
-
-$$\frac{V_{DD} - V_X}{R_1} = \frac{\beta}{2}(V_X - V_{TH})^2 .$$
-
-令 $w = V_X - V_{TH}$，$D = V_{DD} - V_{TH}$，两边乘以 $2R_1$ 并取正根：
-
-$$\beta R_1w^2 + 2w - 2D = 0 \quad\Longrightarrow\quad w = \frac{\sqrt{1 + 2\beta R_1D} - 1}{\beta R_1} ,$$
-
-$$V_X = V_Y = V_{TH} + \frac{\sqrt{1 + 2\beta R_1(V_{DD} - V_{TH})} - 1}{\beta R_1} .$$
-
-斜率 $dV_X/dV_{DD} = 1/\sqrt{1 + 2\beta R_1(V_{DD} - V_{TH})}$ 在 $V_{DD} = 0.7$ V 处为 1（平滑地离开 45° 线），随后不断减小，因此曲线上升得越来越慢；当 $V_{DD}$ 较大时，大致按 $V_{TH} + \sqrt{2(V_{DD} - V_{TH})/(\beta R_1)}$ 变化。
-
-**示例。** 取 $\beta R_1 = 10\ \mathrm{V^{-1}}$（例如 $\beta = 1\ \mathrm{mA/V^2}$，$R_1 = 10\ \mathrm{k}\Omega$），无论 $R_2$ 取何值：
-
-| $V_{DD}$ (V) | 0.5 | 0.7 | 1.0 | 1.5 | 2.0 | 2.5 | 3.0 |
-|---|---|---|---|---|---|---|---|
-| $V_X = V_Y$ (V) | 0.50 | 0.70 | 0.86 | 1.01 | 1.12 | 1.21 | 1.29 |
-
-### 结果
-
-与没有 $R_2$ 的电路完全相同：**对所有 $V_{DD}$，$V_X = V_Y$，且 $R_2$ 中没有电流。**
-
-- $0 \le V_{DD} \le 0.7$ V：两个晶体管都截止，$V_X = V_Y = V_{DD}$。
-- $V_{DD} > 0.7$ V：二者都跟随
-$$V_X = V_Y = V_{TH} + \frac{\sqrt{1 + 2\beta R_1(V_{DD} - V_{TH})} - 1}{\beta R_1},$$
-在 0.7 V 处以斜率 1 离开 45° 线，随后上升得越来越慢。
-
-结果与 $R_2$ 无关，因为 $R_2$ 连接的是两个电位相同的节点。
-
-**常见错误。** 认为 $R_2$ 中必然有电流，从而使 $V_Y$ 偏离 $V_X$。式 (3) 表明，在 $M_1$ 饱和时，任何差值 $V_Y - V_X$ 都必须为零。
-
-**常见错误。** 断言 $M_1$ 处于线性区，或认为 $V_Y$ 趋向于零。$V_Y = V_X$ 给出 $V_{DS1} = V_{GS1}$，器件深处于饱和区（saturation region）。
-
-**常见错误。** 把 $R_2$ 当作接地或接 $V_{DD}$ 的负载。它直接连接 X 和 Y，正因为如此，对称性使它不起作用。
+![两节点电压随电源电压的关系，两条曲线完全重合](/q/R244/solution-node-voltages.zh.svg)

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 730 846" role="img" aria-labelledby="plot-title plot-desc">
+ <title id="plot-title">Reference-current sweep at fixed bias</title>
+ <desc id="plot-desc">The upper pair remains saturated and output current equals the reference current. The plots mark the lower-pair transition and supply compliance.</desc>
+ <rect width="730" height="846" fill="#ffffff"/>
+ <g fill="#223b4b" font-family="Segoe UI, Microsoft YaHei, sans-serif">
+ 
+ <text x="113" y="43" font-size="17">Reference-current sweep at fixed bias</text>
+ <rect x="483.512" y="80" width="149.551" height="233" fill="#edf5f9"/>
+<rect x="633.063" y="80" width="46.937" height="233" fill="#e5ebef"/>
+ <text x="166.061" y="70" font-size="13" text-anchor="middle">Lower pair saturated</text>
+<text x="344.955" y="70" font-size="13" text-anchor="middle">Lower pair in triode</text>
+ <line x1="113" x2="680" y1="301" y2="301" stroke="#dce7ee"/><line x1="107" x2="113" y1="301" y2="301" stroke="#3d596d"/><text x="100" y="306" font-size="14" text-anchor="end">0</text>
+<line x1="113" x2="680" y1="243.192" y2="243.192" stroke="#dce7ee"/><line x1="107" x2="113" y1="243.192" y2="243.192" stroke="#3d596d"/><text x="100" y="248.192" font-size="14" text-anchor="end">1</text>
+<line x1="113" x2="680" y1="185.384" y2="185.384" stroke="#dce7ee"/><line x1="107" x2="113" y1="185.384" y2="185.384" stroke="#3d596d"/><text x="100" y="190.384" font-size="14" text-anchor="end">2</text>
+<line x1="113" x2="680" y1="127.575" y2="127.575" stroke="#dce7ee"/><line x1="107" x2="113" y1="127.575" y2="127.575" stroke="#3d596d"/><text x="100" y="132.575" font-size="14" text-anchor="end">3</text>
+<line x1="113" x2="680" y1="90" y2="90" stroke="#dce7ee"/><line x1="107" x2="113" y1="90" y2="90" stroke="#3d596d"/><text x="100" y="95" font-size="14" text-anchor="end">3.65</text>
+ <line x1="218.788" x2="218.788" y1="80" y2="313" stroke="#99afbe" stroke-dasharray="4 4"/>
+<line x1="483.512" x2="483.512" y1="80" y2="313" stroke="#99afbe" stroke-dasharray="4 4"/>
+<line x1="633.063" x2="633.063" y1="80" y2="313" stroke="#99afbe" stroke-dasharray="4 4"/>
+ <path d="M 113 80 V 313 H 680" fill="none" stroke="#3d596d" stroke-width="1.5"/>
+ <line x1="113" x2="113" y1="313" y2="319" stroke="#3d596d"/><text x="113" y="337" font-size="14" text-anchor="middle">0</text>
+<line x1="218.788" x2="218.788" y1="313" y2="319" stroke="#3d596d"/><text x="218.788" y="337" font-size="14" text-anchor="middle">0.349</text>
+<line x1="340.406" x2="340.406" y1="313" y2="319" stroke="#3d596d"/><text x="340.406" y="337" font-size="14" text-anchor="middle">0.75</text>
+<line x1="483.512" x2="483.512" y1="313" y2="319" stroke="#3d596d"/><text x="483.512" y="337" font-size="14" text-anchor="middle">1.222</text>
+<line x1="633.063" x2="633.063" y1="313" y2="319" stroke="#3d596d"/><text x="633.063" y="337" font-size="14" text-anchor="middle">1.715</text>
+ <path d="M 113 260.534 L 113.103 259.882 L 113.413 259.231 L 113.93 258.579 L 114.653 257.927 L 115.583 257.275 L 116.719 256.623 L 118.062 255.972 L 119.612 255.32 L 121.368 254.668 L 123.331 254.016 L 125.5 253.364 L 127.876 252.713 L 130.459 252.061 L 133.248 251.409 L 136.244 250.757 L 139.447 250.105 L 142.856 249.454 L 146.472 248.802 L 150.294 248.15 L 154.323 247.498 L 158.559 246.846 L 163.001 246.194 L 167.65 245.543 L 172.506 244.891 L 177.568 244.239 L 182.836 243.587 L 188.312 242.935 L 193.994 242.284 L 199.882 241.632 L 205.977 240.98 L 212.279 240.328 L 218.788 239.676" stroke="#086c9a" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 218.788 239.676 L 226.351 238.899 L 233.915 238.057 L 241.478 237.15 L 249.042 236.174 L 256.605 235.127 L 264.169 234.006 L 271.733 232.808 L 279.296 231.53 L 286.86 230.166 L 294.423 228.712 L 301.987 227.164 L 309.55 225.514 L 317.114 223.758 L 324.678 221.887 L 332.241 219.894 L 339.805 217.771 L 347.368 215.507 L 354.932 213.092 L 362.495 210.513 L 370.059 207.758 L 377.622 204.811 L 385.186 201.655 L 392.75 198.271 L 400.313 194.638 L 407.877 190.73 L 415.44 186.52 L 423.004 181.976 L 430.567 177.06 L 438.131 171.73 L 445.695 165.937 L 453.258 159.622 L 460.822 152.718 L 468.385 145.142 L 475.949 136.8 L 483.512 127.575" stroke="#086c9a" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 483.512 127.575 L 484.571 126.206 L 485.63 124.816 L 486.688 123.406 L 487.747 121.974 L 488.806 120.52 L 489.864 119.044 L 490.923 117.546 L 491.982 116.024 L 493.04 114.478 L 494.099 112.908 L 495.158 111.313 L 496.216 109.692 L 497.275 108.046 L 498.334 106.372 L 499.392 104.672 L 500.451 102.943 L 501.51 101.186 L 502.568 99.399 L 503.627 97.583 L 504.686 95.735 L 505.744 93.856 L 506.803 91.945 L 507.862 90" stroke="#086c9a" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<path d="M 113 262.609 L 113.086 263.114 L 113.345 263.618 L 113.777 264.123 L 114.382 264.627 L 115.159 265.131 L 116.109 265.635 L 117.232 266.139 L 118.527 266.642 L 119.995 267.145 L 121.636 267.648 L 123.449 268.151 L 125.435 268.654 L 127.594 269.156 L 129.926 269.658 L 132.43 270.16 L 135.107 270.661 L 137.957 271.162 L 140.98 271.663 L 144.175 272.164 L 147.543 272.665 L 151.084 273.165 L 154.797 273.665 L 158.683 274.165 L 162.742 274.665 L 166.973 275.164 L 171.378 275.663 L 175.954 276.162 L 180.704 276.66 L 185.626 277.158 L 190.722 277.656 L 195.989 278.154 L 201.43 278.652 L 207.043 279.149 L 212.829 279.646 L 218.788 280.142" stroke="#a44d25" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 218.788 280.142 L 228.242 280.902 L 237.697 281.63 L 247.151 282.331 L 256.605 283.006 L 266.06 283.66 L 275.514 284.293 L 284.969 284.907 L 294.423 285.504 L 303.878 286.086 L 313.332 286.652 L 322.787 287.205 L 332.241 287.746 L 341.696 288.274 L 351.15 288.792 L 360.604 289.298 L 370.059 289.795 L 379.513 290.283 L 388.968 290.761 L 398.422 291.231 L 407.877 291.693 L 417.331 292.148 L 426.786 292.595 L 436.24 293.035 L 445.695 293.468 L 455.149 293.896 L 464.603 294.316 L 474.058 294.731 L 483.512 295.141" stroke="#a44d25" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 483.512 295.141 L 488.497 295.354 L 493.482 295.567 L 498.467 295.777 L 503.452 295.987 L 508.437 296.194 L 513.423 296.401 L 518.408 296.606 L 523.393 296.81 L 528.378 297.012 L 533.363 297.214 L 538.348 297.414 L 543.333 297.612 L 548.318 297.81 L 553.303 298.006 L 558.288 298.201 L 563.273 298.395 L 568.258 298.588 L 573.243 298.78 L 578.228 298.971 L 583.213 299.16 L 588.198 299.349 L 593.183 299.536 L 598.168 299.723 L 603.153 299.908 L 608.138 300.092 L 613.123 300.276 L 618.108 300.458 L 623.093 300.64 L 628.078 300.82 L 633.063 301" stroke="#a44d25" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<path d="M 113 262.609 L 113.086 263.114 L 113.345 263.618 L 113.777 264.123 L 114.382 264.627 L 115.159 265.131 L 116.109 265.635 L 117.232 266.139 L 118.527 266.642 L 119.995 267.145 L 121.636 267.648 L 123.449 268.151 L 125.435 268.654 L 127.594 269.156 L 129.926 269.658 L 132.43 270.16 L 135.107 270.661 L 137.957 271.162 L 140.98 271.663 L 144.175 272.164 L 147.543 272.665 L 151.084 273.165 L 154.797 273.665 L 158.683 274.165 L 162.742 274.665 L 166.973 275.164 L 171.378 275.663 L 175.954 276.162 L 180.704 276.66 L 185.626 277.158 L 190.722 277.656 L 195.989 278.154 L 201.43 278.652 L 207.043 279.149 L 212.829 279.646 L 218.788 280.142" stroke="#25816c" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<path d="M 218.788 280.142 L 228.242 280.902 L 237.697 281.63 L 247.151 282.331 L 256.605 283.006 L 266.06 283.66 L 275.514 284.293 L 284.969 284.907 L 294.423 285.504 L 303.878 286.086 L 313.332 286.652 L 322.787 287.205 L 332.241 287.746 L 341.696 288.274 L 351.15 288.792 L 360.604 289.298 L 370.059 289.795 L 379.513 290.283 L 388.968 290.761 L 398.422 291.231 L 407.877 291.693 L 417.331 292.148 L 426.786 292.595 L 436.24 293.035 L 445.695 293.468 L 455.149 293.896 L 464.603 294.316 L 474.058 294.731 L 483.512 295.141" stroke="#25816c" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<path d="M 483.512 295.141 L 488.497 295.354 L 493.482 295.567 L 498.467 295.777 L 503.452 295.987 L 508.437 296.194 L 513.423 296.401 L 518.408 296.606 L 523.393 296.81 L 528.378 297.012 L 533.363 297.214 L 538.348 297.414 L 543.333 297.612 L 548.318 297.81 L 553.303 298.006 L 558.288 298.201 L 563.273 298.395 L 568.258 298.588 L 573.243 298.78 L 578.228 298.971 L 583.213 299.16 L 588.198 299.349 L 593.183 299.536 L 598.168 299.723 L 603.153 299.908 L 608.138 300.092 L 613.123 300.276 L 618.108 300.458 L 623.093 300.64 L 628.078 300.82 L 633.063 301" stroke="#25816c" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+ <circle cx="633.063" cy="301" r="3.7" fill="#ffffff" stroke="#a44d25" stroke-width="1.8"/>
+ <text x="302.495" y="365" font-size="16">Reference current I<tspan y="369" font-size="70%">REF</tspan><tspan y="365"> (mA)</tspan></text>
+ <text x="35" y="196.5" font-size="16" text-anchor="middle" transform="rotate(-90 35 196.5)">Node voltage (V)</text>
+ <text x="113" y="414" font-size="17">Output current</text>
+ <rect x="483.512" y="451" width="149.551" height="175" fill="#edf5f9"/>
+<rect x="633.063" y="451" width="46.937" height="175" fill="#e5ebef"/>
+ 
+ <line x1="113" x2="680" y1="614" y2="614" stroke="#dce7ee"/><line x1="107" x2="113" y1="614" y2="614" stroke="#3d596d"/><text x="100" y="619" font-size="14" text-anchor="end">0</text>
+<line x1="113" x2="680" y1="571.5" y2="571.5" stroke="#dce7ee"/><line x1="107" x2="113" y1="571.5" y2="571.5" stroke="#3d596d"/><text x="100" y="576.5" font-size="14" text-anchor="end">0.5</text>
+<line x1="113" x2="680" y1="529" y2="529" stroke="#dce7ee"/><line x1="107" x2="113" y1="529" y2="529" stroke="#3d596d"/><text x="100" y="534" font-size="14" text-anchor="end">1</text>
+<line x1="113" x2="680" y1="486.5" y2="486.5" stroke="#dce7ee"/><line x1="107" x2="113" y1="486.5" y2="486.5" stroke="#3d596d"/><text x="100" y="491.5" font-size="14" text-anchor="end">1.5</text>
+ <line x1="218.788" x2="218.788" y1="451" y2="626" stroke="#99afbe" stroke-dasharray="4 4"/>
+<line x1="483.512" x2="483.512" y1="451" y2="626" stroke="#99afbe" stroke-dasharray="4 4"/>
+<line x1="633.063" x2="633.063" y1="451" y2="626" stroke="#99afbe" stroke-dasharray="4 4"/>
+ <path d="M 113 451 V 626 H 680" fill="none" stroke="#3d596d" stroke-width="1.5"/>
+ <line x1="113" x2="113" y1="626" y2="632" stroke="#3d596d"/><text x="113" y="650" font-size="14" text-anchor="middle">0</text>
+<line x1="218.788" x2="218.788" y1="626" y2="632" stroke="#3d596d"/><text x="218.788" y="650" font-size="14" text-anchor="middle">0.349</text>
+<line x1="340.406" x2="340.406" y1="626" y2="632" stroke="#3d596d"/><text x="340.406" y="650" font-size="14" text-anchor="middle">0.75</text>
+<line x1="483.512" x2="483.512" y1="626" y2="632" stroke="#3d596d"/><text x="483.512" y="650" font-size="14" text-anchor="middle">1.222</text>
+<line x1="633.063" x2="633.063" y1="626" y2="632" stroke="#3d596d"/><text x="633.063" y="650" font-size="14" text-anchor="middle">1.715</text>
+ <path d="M 113 614 L 483.512 510.132" stroke="#086c9a" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 483.512 510.132 L 633.063 468.208" stroke="#086c9a" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+ <circle cx="633.063" cy="468.208" r="3.7" fill="#ffffff" stroke="#086c9a" stroke-width="1.8"/>
+ <text x="302.495" y="678" font-size="16">Reference current I<tspan y="682" font-size="70%">REF</tspan><tspan y="678"> (mA)</tspan></text>
+ <text x="-49.349" y="538.5" font-size="16" transform="rotate(-90 35 538.5)">Output current I<tspan y="542.5" font-size="70%">out</tspan><tspan y="538.5"> (mA)</tspan></text>
+ <line x1="113" x2="144" y1="709" y2="709" stroke="#086c9a" stroke-width="2.7"/><text x="155" y="714" font-size="15">V<tspan y="718" font-size="70%">X</tspan></text><line x1="218" x2="249" y1="709" y2="709" stroke="#a44d25" stroke-width="2.7"/><text x="260" y="714" font-size="15">V<tspan y="718" font-size="70%">A</tspan></text><line x1="323" x2="354" y1="709" y2="709" stroke="#25816c" stroke-width="2.7" stroke-dasharray="5 4"/><text x="365" y="714" font-size="15">V<tspan y="718" font-size="70%">B</tspan></text><g font-size="14">
+  <text x="113" y="741">Example · V<tspan y="745" font-size="70%">b</tspan><tspan y="741"> = 1.50 V</tspan></text><text x="355" y="741">β<tspan y="745" font-size="70%">12</tspan><tspan y="741"> = β</tspan><tspan y="745" font-size="70%">34</tspan><tspan y="741"> = 5.36 mA/V²</tspan></text>
+  <text x="113" y="766">Lower-pair transition 0.349 mA · X reaches supply 1.222 mA</text>
+  <text x="113" y="791">Light blue: ideal continuation with X above the supply</text>
+  <text x="113" y="816">Gray region: no finite solution from 1.715 mA</text></g>
+ </g>
+ </svg>
