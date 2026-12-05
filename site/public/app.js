@@ -158,6 +158,10 @@ const STRINGS = {
     exercise: (e) => `Problem ${e}`,
     chapterNeedsBook: "Pick one book (Razavi, Gray or Allen) to step by chapter",
     detailed: "Detailed solution",
+    studyMode: "Study mode",
+    solutionHidden: "Solution hidden.",
+    revealSolution: "Reveal solution",
+    hideSolution: "Hide solution",
     export: "Export",
     exportPrint: "Print / save PDF",
     exportMarkdown: "Copy Markdown",
@@ -347,6 +351,10 @@ const STRINGS = {
     exercise: (e) => `习题 ${e}`,
     chapterNeedsBook: "先选一本书（Razavi、Gray 或 Allen）才能按章跳转",
     detailed: "详细步骤",
+    studyMode: "自学模式",
+    solutionHidden: "答案已隐藏。",
+    revealSolution: "揭晓答案",
+    hideSolution: "隐藏答案",
     export: "导出",
     exportPrint: "打印 / 保存 PDF",
     exportMarkdown: "复制 Markdown",
@@ -467,6 +475,9 @@ const state = {
   // scrolling list of cards is the alternative, ?view=list.
   focus: mode === "browse" && params.get("view") !== "list",
   distractionFree: false,
+  studyMode: mode === "browse" && store.get("ab.studyMode") === "1",
+  studyQuestionId: null,
+  revealedSolutions: new Set(),
   sidebarClosed: store.get("ab.sidebarClosed") === "1",
   cards: [],
   index: 0,
@@ -498,6 +509,7 @@ function applyLanguage() {
   const home = $("homepage-link");
   if (home) home.href = lang === "zh" ? "https://www.tokenzhang.com/zh/" : "https://www.tokenzhang.com/";
   applyTheme();
+  $("study-mode").setAttribute("aria-pressed", String(state.studyMode));
   applySidebar();
   showVisitStats();
 }
@@ -1026,6 +1038,8 @@ function renderProgress() {
 
 function syncUrl() {
   const q = state.cards[state.index];
+  if (state.studyMode && state.focus && state.studyQuestionId !== q?.id) state.revealedSolutions.clear();
+  state.studyQuestionId = q?.id;
   updateSearchCurrent();
   if (state.chapter) $("chapter-question").value = q?.id || "";
   const parts = [`scope=${state.scope}`];
@@ -1077,6 +1091,32 @@ function toggleReaderFocus() {
 
 $('reader-focus').addEventListener('click', toggleReaderFocus);
 
+function solutionHidden(card) {
+  return state.studyMode && !state.revealedSolutions.has(card.dataset.qid);
+}
+
+function updateSolutionVisibility(card) {
+  const hidden = solutionHidden(card);
+  card.toggleAttribute("data-solution-hidden", hidden);
+  card.querySelector(".study-prompt").hidden = !hidden;
+  card.querySelector("[data-hide-solution]").hidden = !state.studyMode || hidden;
+  if (hidden) {
+    card.querySelector(".export-menu").open = false;
+    closeAnswerZoom(card);
+  }
+}
+
+function toggleStudyMode() {
+  if (mode !== "browse") return;
+  state.studyMode = !state.studyMode;
+  state.revealedSolutions.clear();
+  store.set("ab.studyMode", state.studyMode ? "1" : "0");
+  $("study-mode").setAttribute("aria-pressed", String(state.studyMode));
+  document.querySelectorAll("#item[data-qid], #cards > [data-qid]").forEach(updateSolutionVisibility);
+  refreshReaderExperience();
+  scheduleSolutionNavigation();
+}
+
 // ---------- the question ----------
 
 let shownId = null;
@@ -1085,6 +1125,7 @@ let shownId = null;
 // the reasons picked and the note typed.
 async function renderItem(keepFlags = false) {
   saveReaderPosition();
+  if (state.studyMode) closeAnswerZoom();
   document.querySelector('.question-peek[open]')?.close();
   disposeSolutionNavigation($("item"));
   disposeImageViews($("item"));
@@ -1102,6 +1143,7 @@ async function renderItem(keepFlags = false) {
   if (!q) {
     shownId = null;
     delete item.dataset.qid;
+    item.removeAttribute("data-solution-hidden");
     item.innerHTML = `<p class="empty">${searchMessage()}</p>`;
     return;
   }
@@ -1117,6 +1159,7 @@ async function renderItem(keepFlags = false) {
       <span class="stats">${t("stats", num(s[0]), num(s[1]), num(s[2]))}</span>` : "")}
     ${reviewing ? reviewControls(mine) : ""}
     ${cardBody(q, reviewing)}`;
+  if (!reviewing) updateSolutionVisibility(item);
   if ($("note")) $("note").value = note;
   if (reviewing) renderFlags();
   if (await fillCard(item, q) && reviewing) loadOthers(q.id);
@@ -1154,11 +1197,16 @@ function cardBody(q, reviewing = false) {
       </section>
       <div class="pane-resizer" role="separator" tabindex="0" aria-label="${esc(t("solution"))}" aria-orientation="vertical" aria-valuemin="25" aria-valuemax="70" aria-valuenow="40"></div>
       <section class="panel solution-panel" tabindex="-1" role="region" aria-label="${esc(t("solution"))}">
+        ${!reviewing ? `<div class="study-prompt" hidden>
+          <p>${t("solutionHidden")}</p>
+          <button type="button" class="btn" data-reveal-solution>${t("revealSolution")}</button>
+        </div>` : ""}
         <div class="solution-tabs">
           <div class="solution-tablist" role="tablist" aria-label="${esc(t("solution"))}">
             ${["answer", "detailed", "grading"].map((key) => `<button type="button" role="tab" id="${q.id}-tab-${key}" aria-controls="${q.id}-panel-${key}" aria-selected="${key === "answer"}" tabindex="${key === "answer" ? 0 : -1}" data-solution-tab="${key}"${key !== "answer" ? " hidden" : ""}><span class="tab-label">${t(key)}</span>${key === "detailed" ? '<span class="tab-steps"></span>' : ""}</button>`).join("")}
           </div>
         ${!reviewing ? `<button type="button" class="btn feedback-open" aria-haspopup="dialog" aria-controls="feedback-dialog" disabled>${t("feedback")}</button>` : ""}
+        ${!reviewing ? `<button type="button" class="btn" data-hide-solution hidden>${t("hideSolution")}</button>` : ""}
         </div>
         <div class="solution-content" role="tabpanel" id="${q.id}-panel-answer" aria-labelledby="${q.id}-tab-answer" tabindex="-1" data-solution-content="answer" data-print-label="${esc(t("answer"))}">
         <div class="md q-answer"><p class="empty">${t("loading")}</p></div>
@@ -1192,6 +1240,9 @@ function cardBody(q, reviewing = false) {
 // reader asked for the English original on this card. Use localized grading
 // notes when present, with the original rubric as a fallback.
 async function fillCard(el, q) {
+  const questionBox = el.querySelector(".q-question");
+  const request = el.cardRequest = Symbol();
+  el.exportContent = null;
   const exportButtons = el.querySelectorAll('[data-export="markdown"], [data-export="zip"]');
   for (const button of exportButtons) button.disabled = true;
   const zh = lang === "zh" && q.zh && el.dataset.orig !== "en";
@@ -1212,11 +1263,11 @@ async function fillCard(el, q) {
     zh ? get("golden_solution.zh.md").catch(() => "") : "",
     q.sol ? pick("detailed_solution") : "",
   ]).catch(() => [t("loadFailed"), t("loadFailed"), "", q.sol ? t("loadFailed") : ""]);
-  if (!el.isConnected || el.dataset.qid !== q.id) return false;
+  if (!questionBox.isConnected || el.cardRequest !== request) return false;
   disposeSolutionNavigation(el);
   disposeImageViews(el);
-  el.querySelector(".q-question").lang = contentLang.instruction || lang;
-  el.querySelector(".q-question").innerHTML = renderMarkdown(question);
+  questionBox.lang = contentLang.instruction || lang;
+  questionBox.innerHTML = renderMarkdown(question);
   const original = splitSolution(solution);
   const translated = answerZh ? splitSolution(answerZh) : null;
   const answer = (translated || original).body;
@@ -1386,7 +1437,7 @@ function scheduleSolutionNavigation() {
 
 function updateSolutionPosition(panel, navigation) {
   const { box, tools, tabs, steps, sections } = navigation;
-  if (!panel.isConnected || box.closest("[role=tabpanel]").hidden) return;
+  if (!panel.isConnected || panel.closest("[data-solution-hidden]") || box.closest("[role=tabpanel]").hidden) return;
   const rect = panel.getBoundingClientRect();
   if (rect.bottom < 0 || rect.top > innerHeight) return;
   const bounded = ["auto", "scroll"].includes(getComputedStyle(panel).overflowY);
@@ -1474,6 +1525,7 @@ function readingLine() {
 // Lays the list out again from the card at `from` (an index into cards).
 function renderFeed(from = 0) {
   saveReaderPosition();
+  if (state.studyMode) closeAnswerZoom();
   disposeSolutionNavigation($("item"));
   disposeImageViews($("item"));
   document.body.classList.remove("single-reading");
@@ -1484,6 +1536,7 @@ function renderFeed(from = 0) {
   const item = $("item");
   item.className = "feed";
   delete item.dataset.qid;
+  item.removeAttribute("data-solution-hidden");
   if (!state.cards.length) {
     item.innerHTML = `<p class="empty">${searchMessage()}</p>`;
     state.index = 0;
@@ -1581,6 +1634,7 @@ function feedCard(at) {
   el.dataset.at = String(at);
   el.id = `card-${q.id}`;
   el.innerHTML = cardHead(q) + cardBody(q);
+  updateSolutionVisibility(el);
   // Its text arrives later and makes it taller: look again for the list's end.
   fillCard(el, q).then(onFeedScroll);
   cardSizes.observe(el);
@@ -1616,6 +1670,13 @@ function prependCards() {
 function scrollToCard(at) {
   if (!state.cards.length) return;
   at = Math.max(0, Math.min(state.cards.length - 1, at));
+  if (state.studyMode && at !== state.index) {
+    closeAnswerZoom();
+    if (state.revealedSolutions.delete(state.cards[at].id)) {
+      const card = $(`card-${state.cards[at].id}`);
+      if (card) updateSolutionVisibility(card);
+    }
+  }
   if (at < feed.start || at > feed.end + BATCH) {
     renderFeed(at);
     window.scrollTo({ top: 0 });
@@ -1634,6 +1695,8 @@ function renderPosition() {
 // Browse shows one question unless the reader switches to the list of cards.
 function render(from) {
   if (mode === "browse" && !state.focus) {
+    const id = state.cards[from ?? 0]?.id;
+    if (id !== state.studyQuestionId) state.revealedSolutions.delete(id);
     renderFeed(from ?? 0);
     window.scrollTo({ top: 0 });
   } else {
@@ -1760,10 +1823,21 @@ function paintImage(view) {
   controls.querySelector(".image-scale").textContent = `${Math.round(scale * 100)}%`;
 }
 
-function openZoom(src) {
+let zoomSource;
+function openZoom(src, source) {
+  if (source.closest("[data-solution-hidden] .solution-content")) return;
   const overlay = $("zoom");
+  zoomSource = source;
   overlay.querySelector("img").src = src;
   overlay.hidden = false;
+}
+
+function closeAnswerZoom(card = $("item")) {
+  if (zoomSource?.closest(".solution-content") && card.contains(zoomSource)) {
+    $("zoom").hidden = true;
+    $("zoom").querySelector("img").removeAttribute("src");
+    zoomSource = null;
+  }
 }
 
 function fitImage(view, keepTouch = false) {
@@ -1951,7 +2025,7 @@ document.addEventListener("touchend", (event) => {
   if (remaining.length) beginImageTouch(view, remaining);
   else {
     if (gesture.mode === "scroll" && !gesture.moved && !gesture.hadMultiple) {
-      openZoom(view.img.currentSrc || view.img.src);
+      openZoom(view.img.currentSrc || view.img.src, view.frame);
     }
     cancelImageTouchGesture();
     if (gesture.mode === "scroll" && gesture.moved) coastImageScroll(gesture);
@@ -2064,7 +2138,7 @@ document.addEventListener("click", (event) => {
   event.stopImmediatePropagation();
   if (fit) { fitImage(view); frame.focus({ preventScroll: true }); }
   else if (view.scale === 1 && performance.now() >= view.suppressUntil && !event.shiftKey) {
-    openZoom(view.img.currentSrc || view.img.src);
+    openZoom(view.img.currentSrc || view.img.src, frame);
   }
 }, true);
 
@@ -2176,7 +2250,7 @@ async function copyQuestionMarkdown(content) {
   }
 }
 
-async function downloadQuestionZip(content) {
+async function downloadQuestionZip(content, canDownload) {
   const { q } = content;
   const images = new Map();
   const addImage = (id, file) => {
@@ -2219,6 +2293,7 @@ async function downloadQuestionZip(content) {
       return { name, bytes: new Uint8Array(await response.arrayBuffer()) };
     })),
   ]);
+  if (!canDownload()) return false;
   const zip = createZip([{ name: `${q.id}.md`, bytes: new TextEncoder().encode(markdown) }, ...imageEntries]);
   const url = URL.createObjectURL(zip);
   try {
@@ -2226,6 +2301,7 @@ async function downloadQuestionZip(content) {
   } finally {
     setTimeout(() => URL.revokeObjectURL(url), 30_000);
   }
+  return true;
 }
 
 function downloadFile(url, filename) {
@@ -2248,6 +2324,7 @@ function downloadImage(url) {
 }
 
 function printQuestion(card) {
+  if (solutionHidden(card)) return;
   const printable = [];
   for (const content of card.querySelectorAll(".solution-content")) {
     const markdown = content.querySelector(".md");
@@ -2456,7 +2533,23 @@ document.addEventListener("click", async (event) => {
     }
     return;
   }
-  if (target.matches("button[data-formula-tex]")) {
+  if (target.closest("[data-solution-hidden] :is(.solution-tabs, .solution-content, .export-menu)")) {
+    event.preventDefault();
+    return;
+  }
+  if (target.id === "study-mode") {
+    toggleStudyMode();
+  } else if (target.matches("[data-reveal-solution], [data-hide-solution]")) {
+    const card = target.closest("[data-qid]");
+    if (!state.studyMode) return;
+    const reveal = target.hasAttribute("data-reveal-solution");
+    if (reveal) state.revealedSolutions.add(card.dataset.qid);
+    else state.revealedSolutions.delete(card.dataset.qid);
+    updateSolutionVisibility(card);
+    const control = card.querySelector(reveal ? "[data-hide-solution]" : "[data-reveal-solution]");
+    control.focus();
+    scheduleSolutionNavigation();
+  } else if (target.matches("button[data-formula-tex]")) {
     event.preventDefault();
     await copyFormula(target);
   } else if (target.hasAttribute("data-current-step-toggle")) {
@@ -2479,14 +2572,17 @@ document.addEventListener("click", async (event) => {
     target.closest(".export-menu")?.removeAttribute("open");
     await copyQuestionMarkdown(target.closest("[data-qid]").exportContent);
   } else if (target.dataset.export === "zip") {
+    const card = target.closest("[data-qid]");
+    const content = card.exportContent;
     const menu = target.closest(".export-menu");
     menu.open = false;
     menu.querySelector("summary").focus({ preventScroll: true });
     target.disabled = true;
     notify(t("exportZipPending"));
     try {
-      await downloadQuestionZip(target.closest("[data-qid]").exportContent);
-      notify(t("exportZipReady"), false, 6500);
+      const downloaded = await downloadQuestionZip(content, () =>
+        !state.studyMode || (card.isConnected && !solutionHidden(card) && card.exportContent === content));
+      if (downloaded) notify(t("exportZipReady"), false, 6500);
     } catch {
       notify(t("exportZipFailed"), true);
     } finally {
@@ -2535,7 +2631,7 @@ document.addEventListener("click", async (event) => {
     if (target.id === "mobile-random") closeNavigation();
   } else if (target.dataset.zoom) {
     event.preventDefault();
-    openZoom(target.dataset.zoom);
+    openZoom(target.dataset.zoom, target);
   } else if (target.dataset.del) {
     const id = Number(target.dataset.del);
     const r = await fetch(`/api/reviews/${id}?client=${encodeURIComponent(client)}`, { method: "DELETE", headers: apiHeaders() });
@@ -2851,7 +2947,7 @@ function prepareReaderExperience(card, q) {
   const key = `${q.id}:${q.v || ''}:${lang}:${card.dataset.orig || ''}`;
   const saved = readerBookmarks()[key];
   const r = activeReader = { card, panel, question, context, dialog, key, ready: false };
-  if (saved && ['answer', 'detailed', 'grading'].includes(saved.tab)) {
+  if (saved && !solutionHidden(card) && ['answer', 'detailed', 'grading'].includes(saved.tab)) {
     const tab = panel.querySelector(`[data-solution-tab="${saved.tab}"]`);
     if (tab && !tab.hidden) selectSolutionTab(tab);
     if (Array.isArray(saved.folds)) card.querySelectorAll('.q-steps > details.step').forEach((fold, i) => {
@@ -2863,8 +2959,13 @@ function prepareReaderExperience(card, q) {
     if (saved && saved.bounded === readerBounded(panel)) {
       const position = n => Number.isFinite(n) && n >= 0 ? n : 0;
       question.scrollTop = position(saved.left);
-      panel.scrollTop = position(saved.right);
-      if (!saved.bounded) window.scrollTo(0, position(saved.page));
+      if (!solutionHidden(card)) {
+        panel.scrollTop = position(saved.right);
+        if (!saved.bounded) window.scrollTo(0, position(saved.page));
+      } else if (!saved.bounded) {
+        const solutionTop = panel.getBoundingClientRect().top + scrollY - headerBottom();
+        window.scrollTo(0, Math.min(position(saved.page), solutionTop));
+      }
     }
     r.ready = true;
     refreshReaderExperience();

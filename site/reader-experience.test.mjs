@@ -2,6 +2,165 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { startBrowser } from './test-browser.mjs';
 
+test('Study mode keeps solutions hidden until each question is revealed', { timeout: 120000 }, async t => {
+  const b = await startBrowser();
+  t.after(() => b.close());
+  const click = selector => b.evaluate(`document.querySelector(${JSON.stringify(selector)}).click()`);
+  const visible = selector => b.evaluate(`Boolean(document.querySelector(${JSON.stringify(selector)})?.getClientRects().length)`);
+  const waitForQuestion = id => b.waitFor(`activeReader?.ready && activeReader.card.dataset.qid === '${id}'`);
+  const reveal = '[data-reveal-solution]';
+  const hide = '[data-hide-solution]';
+  const answers = '.solution-tabs, .solution-content, .export-menu';
+  const hidden = (card = '#item') => b.evaluate(`(() => {
+    const card = document.querySelector(${JSON.stringify(card)});
+    return card.hasAttribute('data-solution-hidden') &&
+      [...card.querySelectorAll('${answers}')].every(el => !el.getClientRects().length);
+  })()`);
+
+  await t.test('single-question reading, steps, images, print and exports', async () => {
+    await b.viewport(1440, 960);
+    await b.open('/browse?id=R006&lang=en');
+    await waitForQuestion('R006');
+    assert.equal(await b.evaluate('document.getElementById("study-mode").getAttribute("aria-pressed")'), 'false');
+    assert.equal(await visible('.q-answer'), true);
+    const original = await b.evaluate('document.querySelector(".question-panel").innerHTML');
+    await click('#study-mode');
+    assert.equal(await hidden(), true);
+    assert.equal(await b.evaluate('document.querySelector(".question-panel").innerHTML'), original);
+    await b.evaluate(`document.querySelector('${reveal}').focus()`);
+    assert.equal(await b.evaluate(`document.activeElement.matches('${reveal}')`), true);
+    await b.cdp('Page.bringToFront');
+    for (const type of ['rawKeyDown', 'keyUp']) {
+      await b.cdp('Input.dispatchKeyEvent', { type, key: ' ', code: 'Space', windowsVirtualKeyCode: 32, nativeVirtualKeyCode: 32 });
+    }
+    await b.waitFor('!document.querySelector("#item").hasAttribute("data-solution-hidden")');
+    assert.equal(await b.evaluate(`document.activeElement.matches('${hide}')`), true);
+    for (const tab of ['answer', 'detailed', 'grading']) {
+      assert.equal(await visible(`[data-solution-tab=${tab}]`), true);
+    }
+    assert.equal(await visible('.q-answer .katex'), true);
+    await click('[data-solution-tab=detailed]');
+    await b.evaluate(`const s = document.querySelector('.step-jump');
+      s.value = '1'; s.dispatchEvent(new Event('change'));`);
+    assert.equal(await b.evaluate('document.querySelector("[data-step-number=\\"2\\"]").open'), true);
+    await click('[data-steps-open=true]');
+    assert.equal(await b.evaluate("[...document.querySelectorAll('.q-steps details.step')].every(s => s.open)"), true);
+    await b.evaluate('document.querySelector(".q-steps img").scrollIntoView({ block: "center" })');
+    await b.waitFor('document.querySelector(".q-steps img")?.naturalWidth > 0');
+    await click('.q-steps .pic');
+    assert.equal(await visible('#zoom'), true);
+    await click(hide);
+    assert.equal(await hidden(), true);
+    assert.equal(await visible('#zoom'), false);
+    assert.equal(await b.evaluate(`document.activeElement.matches('${reveal}')`), true);
+    await click('.question-panel .pic');
+    assert.equal(await visible('#zoom'), true);
+    await click('#zoom');
+
+    await b.evaluate(`window.studyExports = [];
+      window.print = () => studyExports.push('print');
+      Object.defineProperty(navigator, 'clipboard', {value:{writeText: async () => studyExports.push('copy')}});
+      downloadFile = () => studyExports.push('download');`);
+    for (const type of ['print', 'markdown', 'zip']) await click(`[data-export=${type}]`);
+    assert.deepEqual(await b.evaluate('studyExports'), []);
+    await b.cdp('Emulation.setEmulatedMedia', { media: 'print' });
+    assert.equal(await hidden(), true);
+    assert.equal(await visible(reveal), false);
+    assert.equal(await visible('.q-question'), true);
+    await b.cdp('Emulation.setEmulatedMedia', { media: '' });
+
+    await click(reveal);
+    await click('[data-export=markdown]');
+    await b.waitFor('studyExports.includes("copy")');
+    await b.evaluate(`const fetchOriginal = window.fetch;
+      const gate = new Promise(resolve => { window.releaseImageFetches = resolve; });
+      window.fetch = async (...args) => {
+        if (String(args[0]).startsWith('/q/R006/')) {
+          window.imageFetchStarted = true;
+          await gate;
+        }
+        return fetchOriginal(...args);
+      };
+      document.querySelector('[data-export=zip]').click();`);
+    await b.waitFor('window.imageFetchStarted');
+    await click(hide);
+    await b.evaluate('releaseImageFetches()');
+    await b.waitFor('!document.querySelector("[data-export=zip]").disabled');
+    assert.deepEqual(await b.evaluate('studyExports'), ['copy']);
+    await click(reveal);
+    await click('[data-export=zip]');
+    await b.waitFor('studyExports.includes("download")');
+    await click('[data-export=print]');
+    assert.deepEqual(await b.evaluate('studyExports'), ['copy', 'download', 'print']);
+    await b.evaluate('window.dispatchEvent(new Event("afterprint"))');
+    await click(hide);
+  });
+
+  await t.test('navigation, Focus mode, language changes and reload', async () => {
+    await click(reveal);
+    await click('#next');
+    await waitForQuestion('R007');
+    assert.equal(await hidden(), true);
+    await click('#prev');
+    await waitForQuestion('R006');
+    assert.equal(await hidden(), true);
+    await click('#reader-focus');
+    assert.equal(await b.evaluate('document.body.classList.contains("distraction-free")'), true);
+    assert.equal(await hidden(), true);
+    assert.equal(await visible(reveal), true);
+    await click(reveal);
+    assert.equal(await visible(hide), true);
+    await click(hide);
+    await b.cdp('Input.dispatchKeyEvent', { type: 'keyDown', key: 'f', code: 'KeyF' });
+    await click('#lang-switch');
+    await waitForQuestion('R006');
+    assert.equal(await hidden(), true);
+    assert.equal(await b.evaluate(`document.querySelector('${reveal}').textContent`), '揭晓答案');
+    await b.evaluate('const original = document.querySelector(".orig-toggle"); original.click(); original.click()');
+    await b.waitFor('document.querySelector(".q-question").lang === "zh" && activeReader?.ready');
+    assert.equal(await hidden(), true);
+    await click(reveal);
+    await click('[data-solution-tab=detailed]');
+    await b.cdp('Page.reload');
+    await waitForQuestion('R006');
+    assert.equal(await hidden(), true);
+    assert.equal(await b.evaluate('localStorage.getItem("ab.studyMode")'), '1');
+    await click('#study-mode');
+    assert.equal(await visible('.q-answer'), true);
+    assert.equal(await visible('.export-menu'), true);
+    assert.equal(await visible(hide), false);
+  });
+
+  await t.test('Gray and Allen list cards reveal independently on narrow screens', async () => {
+    await b.viewport(390, 844);
+    for (const [book, first, second, language, color] of [
+      ['gray', 'G001', 'G002', 'en', 'rgb(31, 127, 108)'],
+      ['allen', 'A001', 'A002', 'zh', 'rgb(168, 90, 58)'],
+    ]) {
+      await b.open(`/browse?scope=${book}&id=${first}&view=list&lang=${language}`);
+      await click('#study-mode');
+      await b.waitFor(`document.querySelector('#card-${second} .q-answer')?.textContent.length > 20`);
+      assert.equal(await b.evaluate('getComputedStyle(document.getElementById("study-mode")).color'), color);
+      assert.equal(await hidden(`#card-${first}`), true);
+      assert.equal(await hidden(`#card-${second}`), true);
+      await click(`#card-${first} ${reveal}`);
+      assert.equal(await visible(`#card-${first} .q-answer`), true);
+      assert.equal(await hidden(`#card-${second}`), true);
+      await click(`#card-${second} ${reveal}`);
+      await click(`#card-${first} ${hide}`);
+      assert.equal(await hidden(`#card-${first}`), true);
+      assert.equal(await visible(`#card-${second} .q-answer`), true);
+      assert.equal(await b.evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
+      if (book === 'gray') await click('#study-mode');
+    }
+    await b.open('/review?id=A001&lang=zh');
+    assert.equal(await visible('#study-mode'), false);
+    assert.equal(await visible('.q-answer'), true);
+    assert.equal(await visible('.export-menu'), true);
+  });
+  assert.deepEqual(b.errors, []);
+});
+
 test('responsive reading context, navigation and bookmarks', { timeout: 120000 }, async t => {
   const b = await startBrowser();
   t.after(() => b.close());
