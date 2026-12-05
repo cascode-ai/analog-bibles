@@ -1571,3 +1571,17 @@ body:not(.distraction-free) .toolbar :is(#prev, #next):enabled:hover {
 .site-foot { border-top-color: var(--border); }
 @media print { .book-bar { display: none; } }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+
+/* Study mode uses the same answer pane and keeps hidden content out of print. */
+[data-solution-hidden] > .cols > .solution-panel > :is(.solution-tabs, .solution-content),
+[data-solution-hidden] > .head > .export-menu,
+.study-prompt[hidden], .solution-tabs [data-hide-solution][hidden] { display: none !important; }
+.study-prompt { color: var(--muted); }
+.study-prompt p { margin: 0 0 8px; }
+.solution-tabs [data-hide-solution] { align-self: center; }
+.distraction-free .reader :is([data-reveal-solution], [data-hide-solution]:not([hidden])) {
+  display: inline-flex !important;
+}
+@media print {
+  .solution-panel .study-prompt, .solution-tabs [data-hide-solution] { display: none !important; }
+}
