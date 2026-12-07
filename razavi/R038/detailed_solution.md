@@ -1,133 +1,130 @@
 # Detailed solution - R038
 
-**Approach:** Call the source of $M_1$ (driven by $V_{in}$) S and its gate G. $C_1$ sits across gate and source and $C_2$ across drain and gate, so the gate floats between two capacitors. At the step every node moves up by 3 V. Afterwards $M_1$ draws current out of X, and since the gate draws none, that current flows through $C_2$ *and* $C_1$ in series, so both capacitors lose the same charge. The discharge stops when the voltage on $C_1$ (which is $V_{GS}$) falls to the threshold, raised here by the body effect.
+**Approach:** Discharge the initially charged series capacitors while the input is low. After that state settles, apply the rising edge at $t=t_1$. The floating gate makes both capacitors lose equal charge; their ratio determines the pre-edge endpoint.
 
-![R038 $V_X(t)$ waveform for the equal-capacitor example](/q/R038/solution-vx.svg)
+### 1. Model, initial voltages and equal-charge loss
 
-### Step 1 — The state before the step
+Call the input terminal S and the floating gate G. Define the indicated voltages
 
-$V_G = V_S + V_{C1}$ and $V_X = V_G + V_{C2} = V_S + V_{C1} + V_{C2}$, so just before the step ($V_S = 0$):
+$$V_{C1}=V_G-V_S,\qquad V_{C2}=V_X-V_G,\qquad r=\frac{C_1}{C_2}>0.$$
 
-$$V_S = 0, \qquad V_G = 3\ \mathrm{V}, \qquad V_X = 6\ \mathrm{V}.$$
+Use the ideal long-channel square law with $\lambda=0$, negligible leakage, no gate current and no capacitance beyond $C_1,C_2$. Define channel strength $\mu_nC_{ox}(W/L)$ in $\mathrm{A/V^2}$, where $\mu_n$ is mobility, $C_{ox}$ is oxide capacitance per area and $W/L$ is device width-to-length ratio, and set
 
-(With $V_{GS} = 3$ V the device would already be conducting for $t < 0$, so the given capacitor voltages are a snapshot at the instant of the step; we take them as the initial condition.)
+$$\tau_1=\frac{C_1}{(2.3\,\mathrm V)\mu_nC_{ox}(W/L)}.$$
 
-### Step 2 — The jump at $t = 0$
+The table's nonzero $\lambda$ changes time dependence; the plotted analytic curves omit it explicitly. The pre-edge source is held at $V_S=V_{in}=0$, so with grounded bulk $V_{SB}=0$ and $V_{TH}=0.7\,\mathrm V$ even when body effect is retained. Assume the low-input interval is long enough for the chosen ratio to settle.
 
-Neither capacitor can change its voltage instantly, so G and X move up by exactly 3 V with S:
+At the initial time, both capacitor voltages are 3 V, so
 
-$$V_S(0^+) = 3\ \mathrm{V}, \qquad V_G(0^+) = 6\ \mathrm{V}, \qquad V_X(0^+) = 9\ \mathrm{V}.$$
+$$V_G(0)=3\,\mathrm V,\qquad V_X(0)=6\,\mathrm V.$$
 
-$V_X$ jumps from 6 V to 9 V.
+Let $I_D$ flow from X to S. X-node KCL gives $C_2\dot V_{C2}=-I_D$. Gate-charge conservation gives $C_1\dot V_{C1}-C_2\dot V_{C2}=0$. Thus
 
-### Step 3 — Operating point just after the step
+$$C_1\dot V_{C1}=C_2\dot V_{C2}=-I_D.$$
+
+Both capacitors lose the same charge $\Delta q(t)=\int_0^t I_D\,dt$, not the same voltage unless they are equal:
+
+$$V_{GS}=3\,\mathrm V-\frac{\Delta q}{C_1},\quad
+V_{DG}=3\,\mathrm V-\frac{\Delta q}{C_2},\quad
+V_X=6\,\mathrm V-\Delta q\left(\frac1{C_1}+\frac1{C_2}\right).$$
+
+### 2. Low input: saturation discharge and its boundary
+
+Define $u=V_{GS}-0.7\,\mathrm V$ and $d=V_{DS}=V_X$ during the low interval. Initially $u=2.3\,\mathrm V$, $d=6\,\mathrm V>u$, so the channel is saturated:
+
+$$I_D=\frac{\mu_nC_{ox}(W/L)}2u^2,\qquad
+\frac{du}{dt}=-\frac{\mu_nC_{ox}(W/L)}{2C_1}u^2.$$
+
+Integration gives
+
+$$u(t)=\frac{(2.3\,\mathrm V)\,2\tau_1}{t+2\tau_1},\qquad
+V_X(t)=6\,\mathrm V-(2.3\,\mathrm V)(1+r)\frac{t}{t+2\tau_1}.$$
+
+This expression is valid only as long as $d\ge u$. Equal-charge loss makes that inequality
+
+$$3.7\,\mathrm V-r\frac{\Delta q}{C_1}\ge0.$$
+
+If saturation persists to zero overdrive, $\Delta q/C_1\to2.3\,\mathrm V$, so the ratio boundary is
+
+$$r_c=\frac{3.7}{2.3}=\frac{37}{23}=1.60869565.$$
+
+For $r\le r_c$ the channel stays saturated during its finite-time discharge and approaches
+
+$$V_X(t_1^-)\simeq(3.7-2.3r)\,\mathrm V,\quad
+V_{C1}\to0.7\,\mathrm V,\quad V_{C2}\to(3-2.3r)\,\mathrm V.$$
+
+The error falls as $1/t$. Equality gives a zero pre-edge X limit: with $r=r_c$, $d=(1+r_c)u>u$ whenever $u>0$, so the critical case still has an algebraic saturation tail.
+
+### 3. Large ratio: triode discharge to zero
+
+For $r>r_c$, the device reaches $d=u$ before cutoff. The boundary charge, voltage and time are
+
+$$\frac{\Delta q_b}{C_1}=\frac{3.7\,\mathrm V}{r},\qquad
+d_b=V_{X,b}=\left(2.3-\frac{3.7}{r}\right)\mathrm V,$$
+
+$$t_b=2\tau_1
+\frac{(3.7\,\mathrm V)/r}{2.3\,\mathrm V-(3.7\,\mathrm V)/r}.$$
+
+Afterward use the full triode law and the same charge balance:
+
+$$I_D=\mu_nC_{ox}(W/L)(ud-d^2/2),\qquad
+\dot d=-I_D\left(\frac1{C_1}+\frac1{C_2}\right).$$
+
+Eliminating the charge gives $u=u_f+d/(1+r)$, where
+
+$$u_f=2.3\,\mathrm V-\frac{6\,\mathrm V}{1+r}>0.$$
+
+Consequently
+
+$$\dot d=-\frac{\mu_nC_{ox}(W/L)}{C_1}
+\left[(1+r)u_f d+\frac{1-r}{2}d^2\right].$$
+
+An explicit continuation, starting at $d_b$ and $t_b$, is
+
+$$T_{\mathrm{tri}}=\frac{C_1}{\mu_nC_{ox}(W/L)(1+r)u_f},$$
 
 $$
-\begin{aligned}
-V_{GS} &= V_{C1} = 3\ \mathrm{V},\\
-V_{DS} &= V_{C1} + V_{C2} = 6\ \mathrm{V},\\
-V_{SB} &= 3 - 0 = 3\ \mathrm{V}.
-\end{aligned}
+d(t)=\frac{d_b e^{-(t-t_b)/T_{\mathrm{tri}}}}
+{1+\dfrac{(1-r)d_b}{2(1+r)u_f}
+[1-e^{-(t-t_b)/T_{\mathrm{tri}}}]}.
 $$
 
-With the source 3 V above the grounded bulk,
+It approaches $V_X=0$ exponentially with positive final overdrive. For example, $r=2$ gives $t_b/\tau_1=8.222222$, $d_b=0.45\,\mathrm V$, $u_f=0.3\,\mathrm V$ and $T_{\mathrm{tri}}/\tau_1=2.555556$. Both current laws agree at $d=u$, as do their first partial derivatives for this $\lambda=0$ model.
 
-$$V_{TH} = 0.7 + 0.45\left(\sqrt{0.9 + 3} - \sqrt{0.9}\right) = 0.7 + 0.45\,(1.9748 - 0.9487) = 0.7 + 0.4618 = 1.162\ \mathrm{V},$$
+### 4. Rising edge and post-edge hold
 
-constant for $t > 0$, since $V_S$ is held at 3 V by $V_{in}$. The overdrive $3 - 1.162 = 1.838$ V is below $V_{DS} = 6$ V, so $M_1$ is saturated:
+At the ideal edge, X-node impulse KCL gives $C_2\Delta V_{C2}=0$ because channel current is finite. Gate impulse KCL then gives $C_1\Delta V_{C1}=C_2\Delta V_{C2}=0$. Since S rises by 3 V,
 
-$$I_D(0^+) = \tfrac12\beta\,(1.838\ \mathrm{V})^2 = 1.69\,\beta\ \mathrm{V^2}.$$
+$$\Delta V_G=\Delta V_X=\Delta V_S=+3\,\mathrm V.$$
 
-### Step 4 — Where the drain current comes from: charge balance
+After the pre-edge state has settled,
 
-At X, only the drain ($I_D$ leaving) and the top plate of $C_2$ are connected:
+$$V_X(t_1^+)\simeq
+\begin{cases}
+(6.7-2.3r)\,\mathrm V,&r\le37/23,\\
+3\,\mathrm V,&r>37/23.
+\end{cases}$$
 
-$$C_2\frac{dV_{C2}}{dt} = -I_D .$$
+For $r\le r_c$, $V_{GS}\simeq0.7\,\mathrm V$, hence the fixed-threshold model carries zero channel current. Restoring the table's reverse body bias at $V_S=3\,\mathrm V$ raises $V_{TH}$ to about 1.16177 V and turns it off more firmly.
 
-At G, the gate draws no current, so whatever leaves $C_2$ enters $C_1$:
+For $r>r_c$, $V_X=V_S=3\,\mathrm V$, so $V_{DS}=0$ and $I_D=0$ regardless of whether the channel is on. Under fixed threshold, $V_{GS}=3\,\mathrm V-6\,\mathrm V/(1+r)>0.7\,\mathrm V$. Thus this branch is not universally cutoff: the hold can result from equal drain/source potentials. For example, $r=3$ gives $V_{GS}=1.5\,\mathrm V$, still above even the body-shifted threshold, but $V_{DS}=0$.
 
-$$C_1\frac{dV_{C1}}{dt} = C_2\frac{dV_{C2}}{dt} = -I_D .$$
+All capacitor voltages therefore remain constant after the settled rising edge in the ideal leakage-free model.
 
-So the drain current is drawn through the series combination of $C_2$ and $C_1$, from the $V_{in}$ node, and both capacitors lose the same charge $\Delta Q(t) = \int_0^t I_D\,dt$. With $V_S$ fixed,
+![Series-capacitor discharge, bootstrap and hold](/q/R038/solution-vx.svg)
 
-$$\frac{dV_X}{dt} = \frac{dV_{C1}}{dt} + \frac{dV_{C2}}{dt} = -I_D\left(\frac{1}{C_1} + \frac{1}{C_2}\right).$$
+The graph compares $r=1$ and $r=2$, explicitly illustrative ratios. Equal capacitors give $6\to1.4\to4.4\,\mathrm V$, then a flat 4.4 V hold. The large-ratio example gives $6\to0\to3\,\mathrm V$, then a flat 3 V hold. Independent panels distinguish the finite discharge curve from the later settled-edge approximation; no finite pulse width is invented.
 
-The crucial consequence: $V_{GS} = V_{C1}$ falls as the discharge proceeds; the gate is pulled down along with X.
+### 5. Parameter and model limits
 
-### Step 5 — End of the discharge and the final value
+The initial 3 V capacitor voltages evolve during the low interval. They cannot be reapplied at $t_1$ to predict a 9 V peak. Finite waiting times leave residual current; the exact flat hold assumes H1's settled pre-edge state.
 
-In saturation the discharge continues until
+Using the table's $\lambda=0.1\,\mathrm{V^{-1}}$ multiplies each conducting-branch current by $1+\lambda d$. For example, the initial current changes from $(2.645\,\mathrm{V^2})\mu_nC_{ox}(W/L)$ to $(4.232\,\mathrm{V^2})\mu_nC_{ox}(W/L)$. This positive factor changes the timing but not the ideal ratio boundary or zero-current limits. The plot uses $\lambda=0$.
 
-$$V_{C1}(\infty) = V_{TH} = 1.162\ \mathrm{V}.$$
+Actual gate/body and drain/body capacitances provide extra capacitive paths and generally change the +3 V bootstrap. Leakage changes the long-term hold. The device dimensions, junction geometry, capacitor values and edge slew needed for a full numerical transient are not specified.
 
-The charge removed from $C_1$, and therefore from $C_2$, is
+**Common mistake:** Treat the floating gate as fixed at 3 V during discharge.
 
-$$\Delta Q = C_1\,(3 - 1.162)\ \mathrm{V} = 1.838\,C_1\ \mathrm{V},$$
+**Common mistake:** Use the post-edge body threshold to calculate a discharge that has already occurred while the source was grounded.
 
-$$V_{C2}(\infty) = 3 - \frac{\Delta Q}{C_2} = 3 - 1.838\,\frac{C_1}{C_2}\ \mathrm{V},$$
-
-and
-
-$$
-\begin{aligned}
-V_X(\infty) &= V_S + V_{C1}(\infty) + V_{C2}(\infty)\\
-&= 3 + V_{TH} + 3 - \frac{C_1}{C_2}\,(3 - V_{TH})\\
-&= 6\ \mathrm{V} + V_{TH} - \frac{C_1}{C_2}\,(3\ \mathrm{V} - V_{TH}).
-\end{aligned}
-$$
-
-For $C_1 = C_2$: $V_X(\infty) = 6 + 1.162 - 1.838 = 5.32$ V. (Ignoring the body effect, $V_{TH} = 0.7$ V would give $6 + 0.7 - 2.3 = 4.4$ V.)
-
-Does $M_1$ stay saturated? $V_{DS} \ge V_{GS} - V_{TH}$ means $V_{C1} + V_{C2} \ge V_{C1} - V_{TH}$, i.e. $V_{C2} \ge -V_{TH}$. $V_{C2}$ is smallest at the end, so
-
-$$
-\begin{aligned}
-3 - 1.838\,\frac{C_1}{C_2} &\ge -1.162\\
-\frac{C_1}{C_2} &\le \frac{4.162}{1.838} \approx 2.26 .
-\end{aligned}
-$$
-
-If $C_1/C_2 > (3\ \mathrm{V}+V_{TH})/(3\ \mathrm{V}-V_{TH})$, the smaller $C_2$ is drained so fast that $V_{DS}$ falls below the overdrive before $V_{GS}$ reaches $V_{TH}$. $M_1$ enters triode. At $V_X\to3$ V, charge balance gives $V_{GS}-V_{TH}\to u_0-6\ \mathrm{V}/(1+C_1/C_2)>0$, where $u_0=3\ \mathrm{V}-V_{TH}$. The triode current is then proportional to $V_{DS}=V_X-3\ \mathrm{V}$ to first order, giving an exponential tail.
-
-### Step 6 — Time dependence (saturated case)
-
-With the overdrive $u = V_{C1} - V_{TH}$, starting at $u_0 = 1.838$ V, $C_1\,dV_{C1}/dt = -\tfrac12\beta u^2$ gives
-
-$$\frac{du}{dt} = -\frac{\beta}{2C_1}u^2 \quad\Longrightarrow\quad u(t) = \frac{u_0}{1 + t/T}, \qquad T = \frac{2C_1}{\beta u_0} .$$
-
-With $V_{C2} = 3 - (C_1/C_2)(u_0 - u)$ (equal charges removed):
-
-$$V_X(t) = 3 + (V_{TH} + u) + 3 - \frac{C_1}{C_2}(u_0 - u) = V_X(\infty) + \left(1 + \frac{C_1}{C_2}\right)u(t).$$
-
-So $V_X$ falls from 9 V with decreasing slope, approaching $V_X(\infty)$ asymptotically as $1/t$ (a square-law tail).
-
-Example: $C_1 = C_2 = 1$ pF, $\beta = 1\ \mathrm{mA/V^2}$, so $T = 2\ \mathrm{pF}/(1.838\ \mathrm{mS}) = 1.09$ ns and $V_X(t) = 5.32 + 2u(t)$:
-
-| $t$ (ns) | $u$ (V) | $V_X$ (V) | $I_D$ (mA) |
-|---|---|---|---|
-| $0^-$ | — | 6.00 | — |
-| $0^+$ | 1.838 | 9.00 | 1.69 |
-| 0.5 | 1.26 | 7.84 | 0.79 |
-| 1 | 0.96 | 7.24 | 0.46 |
-| 2 | 0.65 | 6.62 | 0.21 |
-| 5 | 0.33 | 5.98 | 0.054 |
-| 10 | 0.18 | 5.68 | 0.016 |
-| ∞ | 0 | 5.32 | 0 |
-
-The initial slope is $-1.69\ \mathrm{mA}\times(1/1\ \mathrm{pF} + 1/1\ \mathrm{pF}) = -3.4$ V/ns.
-
-### Result
-
-- $V_X = 6$ V just before the step (source 0, gate 3 V, X 6 V; the given charges are taken at that instant).
-- At $t = 0$ all nodes move up by 3 V: source 3 V, gate 6 V, $V_X = 9$ V.
-- Then $M_1$ ($V_{GS} = 3$ V, $V_{DS} = 6$ V, saturated) draws current from X. This current can only come through the series combination of $C_2$ and $C_1$, so both capacitors discharge by the same charge: $C_1\,dV_{C1}/dt = C_2\,dV_{C2}/dt = -I_D$ and $dV_X/dt = -I_D(1/C_1 + 1/C_2)$. The initial current is $\tfrac12\beta(3 - 1.16)^2 \approx 1.69\beta$.
-- $V_{GS}$ (= voltage of $C_1$) falls until $M_1$ turns off at $V_{GS} = V_{TH}(V_{SB} = 3\ \mathrm{V}) \approx 1.16$ V. $V_X$ falls from 9 V with decreasing slope to
-$$V_X(\infty) = 6\ \mathrm{V} + V_{TH} - \frac{C_1}{C_2}(3\ \mathrm{V} - V_{TH}),$$
-e.g. ≈ 5.3 V for $C_1 = C_2$ (4.4 V if the body effect is ignored), approached asymptotically. At the end $V_{C1} = 1.16$ V and $V_{C2} = 3 - (C_1/C_2)(3 - 1.16)$.
-- At or below the capacitance-ratio boundary, the channel stays saturated during discharge. Above it, $V_{DS}$ falls below the overdrive while $M_1$ is still on. The channel enters triode and $V_X$ approaches 3 V with an exponential tail.
-
-**Common mistake:** Treating the gate as fixed at 6 V (or 3 V) after the step. The gate floats between $C_1$ and $C_2$; the drain current pulls charge through both, so the gate falls along with X, which is what eventually turns $M_1$ off.
-
-**Common mistake:** Letting $V_X$ discharge to $V_{in} = 3$ V (or to 0) for equal capacitors. For equal capacitors the channel current vanishes as $V_{C1}$ approaches $V_{TH}$, with $V_{DS}$ still about 2.32 V.
-
-**Common mistake:** Using $V_{TH} = 0.7$ V. With the source 3 V above the grounded bulk the threshold is about 1.16 V, which moves the final value from 4.4 V to about 5.3 V.
+**Common mistake:** Call every zero-current held state “cutoff”; the large-ratio branch may have an on channel with zero drain–source voltage.

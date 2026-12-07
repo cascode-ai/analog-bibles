@@ -1,5 +1,16 @@
 # Detailed solution - R054
 
+### Bias domain and illustration
+
+Use the stated $\lambda=\gamma=0$. The main formulas below take $V_X\ge0$ and $V_G\ge0$. The plotted $0\le V_X\le3\ \mathrm{V}$ window is an example based on $V_{DD}$, not a limit imposed by the restored question; equal $\beta_n,\beta_p$ is a size choice. PMOS turn-on, a transconductance zero or a crossing between curves need not occur inside a particular window. For example, $V_G=1.5\ \mathrm{V}$ gives boundaries $0.8$ and $2.3\ \mathrm{V}$ and a zero at $3.1\ \mathrm{V}$, outside the graph; $V_G=1\ \mathrm{V}$ gives a zero at $2.1\ \mathrm{V}$. At $V_G=2.2\ \mathrm{V}$ the PMOS only reaches threshold at the endpoint $V_X=3\ \mathrm{V}$.
+
+For a wider gate sweep, the PMOS saturation expressions extend to $V_G\ge-0.8\ \mathrm{V}$. If $V_G<-0.8\ \mathrm{V}$ and $V_X>0$, the NMOS is off and the PMOS is in triode:
+
+$$I_X=\beta_p[(V_X-V_G-0.8\ \mathrm{V})V_X-V_X^2/2],\qquad g_{m,eq}=-\beta_pV_X.$$
+
+At $V_G=-0.8\ \mathrm{V}$ these match the saturation expressions. Negative $V_X$ requires reassignment of effective terminals and is outside the illustrated sweep.
+
+
 Approach. The two transistors are connected in parallel between node X and ground, with their gates tied to $V_G$, so $I_X$ is the sum of the NMOS and PMOS currents. Analyse each device with the square law (region boundaries, currents), add the currents to get the $I_X$–$V_X$ curves, and differentiate with respect to $V_G$ to get the equivalent transconductance.
 
 The plotted examples use $\beta_n=\beta_p=1\ \mathrm{mA/V^2}$ only to show the curve shapes. The plotted $I_X$ and $g_{m,eq}$ curves are shown below.
@@ -48,11 +59,11 @@ Case $V_G > 0.7$ V (NMOS on). Three segments as $V_X$ increases from 0:
 2. $V_G - 0.7 \le V_X \le V_G + 0.8$: NMOS saturated, PMOS still off. Flat plateau at $I_X = \tfrac12\beta_n(V_G - 0.7)^2$, 1.5 V wide.
 3. $V_X > V_G + 0.8$: PMOS on and saturated. $I_X = \tfrac12\beta_n(V_G - 0.7)^2 + \tfrac12\beta_p(V_X - V_G - 0.8)^2$, a second, upward-curving parabolic rise.
 
-For $V_G \ge 2.2$ V the PMOS turn-on point $V_G + 0.8$ is beyond 3 V, so only segments 1 and 2 appear in the range.
+For $V_G \ge 2.2$ V the PMOS turn-on point $V_G + 0.8$ is at or beyond 3 V, so only segments 1 and 2 appear in the range.
 
 Case $V_G \le 0.7$ V (NMOS off). $I_X = 0$ until $V_X = V_G + 0.8$, then $I_X = \tfrac12\beta_p(V_X - V_G - 0.8)^2$.
 
-Trends with $V_G$. A larger $V_G$ extends the triode region, raises the plateau as $(V_G - 0.7)^2$ and pushes the PMOS turn-on to the right. A lower $V_G$ gives a lower plateau but an earlier, larger PMOS current, so curves for different $V_G$ cross at high $V_X$.
+Trends with $V_G$. A larger $V_G$ extends the triode region, raises the plateau as $(V_G - 0.7)^2$ and pushes the PMOS turn-on to the right. A lower $V_G$ gives a lower plateau but an earlier, larger PMOS current, so curves for different $V_G$ may cross if the sweep extends far enough.
 
 Illustration with $\beta_n = \beta_p = 1\ \mathrm{mA/V^2}$ (the sizes are not specified, so this is only an example). For $V_G = 1.5$ V: $V_{ovN} = 0.8$ V, the plateau is $\tfrac12(1)(0.8)^2 = 0.32$ mA from $V_X = 0.8$ V to 2.3 V, and at $V_X = 3$ V, $I_X = 0.32 + \tfrac12(1)(3 - 2.3)^2 = 0.32 + 0.245 = 0.565$ mA. Values of $I_X$ in mA:
 

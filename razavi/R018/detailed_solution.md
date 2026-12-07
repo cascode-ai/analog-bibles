@@ -1,6 +1,6 @@
 # Detailed solution - R018
 
-**Approach:** Identify the output as the source, apply the complete triode load equation at low input, then find the saturation plateau and its body-effect upper limit. Because $R_1$ and transistor size are unspecified, keep the dependence on $\beta R_1$.
+**Approach:** Identify the output as the source, apply the complete triode load equation at low input, then find the saturation branch and its body-effect upper limit. Because $R_1$ and transistor size are unspecified, keep the dependence on $\beta R_1$.
 
 ### 1. Source voltage, body effect, and load
 
@@ -12,58 +12,58 @@ The threshold law is
 
 $$V_{TH}=V_{TH0}+\gamma\left(\sqrt{2|\phi_F|+V_{out}}-\sqrt{2|\phi_F|}\right),$$
 
-with $V_{TH0}=0.7\ \mathrm{V}$, $\gamma=0.45\ \mathrm{V^{1/2}}$, and $2|\phi_F|=0.9\ \mathrm{V}$. Neglect gate current and channel-length modulation. At the output, $I_D=V_{out}/R_1$.
+with $V_{TH0}=0.7\ \mathrm{V}$, $\gamma=0.45\ \mathrm{V^{1/2}}$, and $2|\phi_F|=0.9\ \mathrm{V}$. Define $\beta=\mu_n C_{ox}(W/L)$ and $k=\beta R_1$. Neglect gate current and use the given $\lambda=0.1\,\mathrm{V^{-1}}$. At the output, $I_D=V_{out}/R_1$.
 
 ### 2. Triode segment and initial slope
 
 The triode square law and output-node KCL give
 
-$$\frac{V_{out}}{R_1}=I_D=\beta\left[(V_{GS}-V_{TH})V_{DS}-\frac{V_{DS}^2}{2}\right].$$
+$$\frac{V_{out}}{R_1}=I_D=\beta\left[(V_{GS}-V_{TH})V_{DS}-\frac{V_{DS}^2}{2}\right](1+\lambda V_{DS}).$$
 
 The condition $V_{DS}<V_{GS}-V_{TH}$ reduces to $V_{in}<3\ \mathrm{V}-V_{TH}(V_{out})$. Using the complete triode current,
 
-$$\frac{V_{out}}{R_1}=\beta\left[(3\ \mathrm{V}-V_{out}-V_{TH})(V_{in}-V_{out})-\frac{(V_{in}-V_{out})^2}{2}\right].$$
+$$\frac{V_{out}}{R_1}=\beta\left[(3\ \mathrm{V}-V_{out}-V_{TH})(V_{in}-V_{out})-\frac{(V_{in}-V_{out})^2}{2}\right][1+\lambda(V_{in}-V_{out})].$$
 
 At the origin $V_{out}=0$. For $V_{DS}\ll V_{GS}-V_{TH}$, $R_{on}\approx[\beta(3\ \mathrm{V}-V_{out}-V_{TH})]^{-1}$ and $V_{out}\approx V_{in}R_1/(R_1+R_{on})$. Differentiating at the origin gives
 
 $$\left.\frac{dV_{out}}{dV_{in}}\right|_0=\frac{\beta R_1(3\ \mathrm{V}-V_{TH0})}{1+\beta R_1(3\ \mathrm{V}-V_{TH0})}.$$
 
-It is close to one only for large $\beta R_1(2.3\ \mathrm{V})$. As output rises, its overdrive falls and its threshold rises; the output remains below input and bends toward a plateau. Use the full equation near the boundary, where the small-$V_{DS}$ resistor approximation fails.
+It is close to one only for large $\beta R_1(2.3\ \mathrm{V})$. As output rises, its overdrive falls and its threshold rises; the output remains below input and bends toward a gently rising saturation branch. Use the full equation near the boundary, where the small-$V_{DS}$ resistor approximation fails.
 
-### 3. Saturation plateau and upper limit
 
-For $V_{in}\ge3\ \mathrm{V}-V_{TH}(V_{out})$, load KCL gives
+### 3. Saturation, smooth boundary, and upper limit
 
-$$\frac{V_{out,s}}{R_1}=\frac{\beta}{2}[3\ \mathrm{V}-V_{out,s}-V_{TH}(V_{out,s})]^2.$$
+Write $x=V_{in}$, $y=V_{out}$, $u=3\,\mathrm V-y-V_{TH}(y)$ and $d=x-y$. For $d\ge u>0$, the load equation is
 
-Choose the root with positive overdrive:
+$$y=\frac{k}{2}u^2(1+\lambda d),\qquad
+u=\sqrt{\frac{2y}{k[1+\lambda(x-y)]}}>0.$$
 
-$$3\ \mathrm{V}-V_{out,s}-V_{TH}(V_{out,s})=\sqrt{\frac{2V_{out,s}}{\beta R_1}}>0.$$
+The boundary obeys $d_k=u_k$, hence $x_k=3\,\mathrm V-V_{TH}(y_k)$ and $y_k=ku_k^2(1+\lambda u_k)/2$. The triode and saturation current laws have matching first partial derivatives there, so the finite-$k$ transfer has continuous slope. In saturation, with $\eta=dV_{TH}/dy$,
 
-Since no $V_{in}$ remains, this is a constant output under $\lambda=0$. The boundary is $V_{in,s}=3\ \mathrm{V}-V_{TH}(V_{out,s})$. At that point the two region equations and their first slopes agree; the slope of the finite-parameter curve tends to zero, rather than forming a sharp corner.
+$$\frac{dy}{dx}=
+\frac{k\lambda u^2/2}{1+ku(1+\eta)(1+\lambda d)+k\lambda u^2/2}>0.$$
 
-Only as $\beta R_1\to\infty$ does the required overdrive tend to zero. The upper limit then satisfies
+Thus the slope at the boundary is nonzero. A flat plateau would require $\lambda=0$, contrary to the specified model.
 
-$$3\ \mathrm{V}-V_{out}=0.7\ \mathrm{V}+(0.45\ \mathrm{V^{1/2}})\left[\sqrt{0.9\ \mathrm{V}+V_{out}}-\sqrt{0.9\ \mathrm{V}}\right].$$
+Only as $k\to\infty$ does the overdrive tend to zero. The limiting output $y_*$ satisfies
 
-Set $u=\sqrt{2|\phi_F|+V_{out}}$ and rearrange the upper-limit equation.
+$$3\,\mathrm V-y_*=0.7\,\mathrm V+
+(0.45\,\mathrm{V^{1/2}})\left[\sqrt{0.9\,\mathrm V+y_*}-\sqrt{0.9\,\mathrm V}\right].$$
 
-$$u^2+\gamma u=3\,\mathrm V+2|\phi_F|-V_{TH0}+\gamma\sqrt{2|\phi_F|},\qquad V_{out}=u^2-2|\phi_F|.$$
+Setting $z=\sqrt{0.9\,\mathrm V+y_*}$ turns this into a quadratic; its positive root gives $y_*=1.965197\,\mathrm V$. Finite-load outputs stay below this bound. The transition input lies between $1.965197$ and $2.3\,\mathrm V$. Without body effect the limiting bound would be $2.3\,\mathrm V$.
 
-The positive root gives $V_{out}\approx 1.9652\ \mathrm{V}$, with $V_{TH}\approx 1.0348\ \mathrm{V}$. Every finite plateau lies below this limiting solution. As $\beta R_1\to0$, the plateau tends to zero and the boundary tends to $3\ \mathrm{V}-V_{TH0}=2.3\ \mathrm{V}$. Without body effect the upper plateau limit would itself be 2.3 V.
+### 4. Numerical check and sketch
 
-### 4. Numerical values and sketch
+The following are examples, since neither $R_1$ nor $W/L$ is given.
 
-Unrounded threshold values give:
-
-| $\beta R_1$ (V⁻¹) | $V_{out,s}$ (V) | $V_{TH}$ (V) | $V_{in,s}$ (V) |
+| k (V⁻¹) | V_in,k (V) | V_out,k (V) | V_out(3 V) (V) |
 |---|---|---|---|
-| 1 | 0.8385 | 0.8664 | 2.1336 |
-| 10 | 1.4865 | 0.9683 | 2.0317 |
-| 100 | 1.7981 | 1.0123 | 1.9877 |
+| 1 | 2.12692 | 0.87772 | 0.90184 |
+| 10 | 2.03020 | 1.49705 | 1.51422 |
+| 100 | 1.98754 | 1.79958 | 1.80686 |
 
-For $\beta R_1=10\ \mathrm{V^{-1}}$, $V_{out,s}=1.4865\ \mathrm{V}$ gives $V_{TH}=0.9683\ \mathrm{V}$ and overdrive $0.5452\ \mathrm{V}$. Thus $\tfrac12(10\ \mathrm{V^{-1}})(0.5452\ \mathrm{V})^2\approx 1.4865\ \mathrm{V}$, and $V_{in,s}=2.0317\ \mathrm{V}$.
+For $k=10\,\mathrm{V^{-1}}$, the full triode equation at $x=1\,\mathrm V$ gives $y=0.92115\,\mathrm V$. At the boundary $u_k=0.53315\,\mathrm V$, so $ku_k^2(1+0.1u_k)/2=1.49705\,\mathrm V$. The boundary slope is $0.01876\,\mathrm{V/V}$, and $y(3\,\mathrm V)=1.51422\,\mathrm V$.
 
 ![Output versus input voltage](/q/R018/solution-transfer.svg)
 
-The dashed limiting trace $V_{out}=\min(V_{in},1.9652\ \mathrm{V})$ has an ideal corner; the finite-size curves do not. All curves remain below the input and reach their plateau before the sweep ends at 3 V. Nonzero channel-length modulation would make the plateau slope nonzero; no such parameter is supplied.
+The dashed strong-device limit $\min(x,y_*)$ retains an ideal corner. The finite curves start with the derived load-dependent slope, turn smoothly, and continue rising slightly in saturation.

@@ -4,7 +4,7 @@
 
 ### Model and source selection
 
-Use $\beta=\mu_nC_{ox}W/L$ and neglect channel-length modulation. The lower-potential channel terminal is the source. With the bulk grounded:
+Use $\beta=\mu_nC_{ox}W/L$ and start with the unmodulated triode law. The saturation model below includes first-order channel-length modulation. The lower-potential channel terminal is the source. With the bulk grounded:
 
 $$V_{TH}=V_{TH0}+\gamma\left(\sqrt{2|\phi_F|+V_{SB}}-\sqrt{2|\phi_F|}\right).$$
 
@@ -36,26 +36,14 @@ $$\frac{dI_X}{dV_X}=\beta\left[V_{GS}-V_{TH}+\frac{\gamma V_{DS}}{2\sqrt{2|\phi_
 
 Both terms decrease over this interval, so current rises toward zero with decreasing slope. Gate transconductance decreases linearly; it is distinct from this sweep slope.
 
-### Above 1 V: short triode interval and saturation
+### Above 1 V — Triode interval and saturation
 
-The 1-V terminal becomes the source, and current now follows the arrow:
+The 1 V terminal is now the source. The gate-to-source voltage is 0.9 V, the source-to-bulk voltage is 1 V and $d=V_{DS}=V_X-1$ V. The threshold is therefore 0.8933747 V and the overdrive $u$ is fixed at about 0.0066253 V. The condition $d=u$ places the triode-to-saturation boundary at $V_X=1.0066253$ V.
 
-$$V_{GS}=0.9\ \mathrm V,\quad V_{SB}=1\ \mathrm V,\quad V_{DS}=V_X-1\ \mathrm V,\quad I_X=I_D.$$
+In saturation the first-order CLM factor is $F=1+\lambda d$ with $\lambda=0.1\ \mathrm{V^{-1}}$. For the short upper triode interval the sketch uses the same drain-voltage factor as an interpolation. Multiplying the triode square law $\beta(ud-d^2/2)$ by $F$ gives the same current as $\beta u^2F/2$ at $d=u$. The gate derivatives at fixed drain and body voltages also match there and equal $\beta uF$. The low-$V_X$ triode branch uses the earlier unmodulated expression. At the source swap, $d=0$ on each side and $F=1$.
 
-Substituting $V_{SB}=1$ V in the threshold formula gives $V_{TH}=0.893375$ V. Define the fixed overdrive $V_{ov}=V_{GS}-V_{TH}\approx0.006625$ V. For $0<V_{DS}<V_{ov}$:
+At 3 V, $d=2$ V and $F=1.20$. Then $I_X/\beta=2.634\times10^{-5}\ \mathrm{V^2}$ and $g_m/\beta=0.007950$ V. The slight upward slope in saturation comes from $F$ growing with $V_X$. An overdrive near 6.63 mV is too small for a quantitative strong-inversion prediction. The lower plot panels enlarge the short triode interval beside the source swap.
 
-$$I_X=\beta\left[V_{ov}(V_X-1)-\tfrac12(V_X-1)^2\right],\qquad g_m=\beta(V_X-1).$$
+Without body effect, the unmodulated square law would give a 1.2 V boundary, $I_X/\beta=0.020\ \mathrm{V^2}$ and $g_m/\beta=0.200$ V. This comparison illustrates why the body-effect result is much smaller.
 
-At $V_{DS}=V_{ov}$, or $V_X\approx1.006625$ V, saturation starts. Thereafter:
-
-$$\frac{I_X}{\beta}=\tfrac12V_{ov}^2\approx2.195\times10^{-5}\ \mathrm{V^2},\qquad \frac{g_m}{\beta}=V_{ov}\approx0.006625\ \mathrm V.$$
-
-Both quantities vanish at $V_X=1$ V and join continuously to these small positive plateaus. The tiny overdrive lies outside reliable strong-inversion square-law accuracy; weak-inversion current requires a more complete model.
-
-### Required plots and conclusion
-
-The current and gate transconductance each have their own axes; the lower panels resolve the short triode interval. For display only, $\beta=1\ \mathrm{mA/V^2}$; all current and transconductance ordinates scale linearly with $\beta$.
-
-![R007: current and gate transconductance, full sweep and enlarged transition](/q/R007/solution-curves.svg)
-
-Without body effect, the same region test gives $V_{ov}=0.200$ V, saturation from $V_X=1.2$ V, $I_X/\beta=0.020$ V² and $g_m/\beta=0.200$ V. This explains the alternative result allowed in the grading notes.
+![Current and gate transconductance curves](/q/R007/solution-curves.svg)

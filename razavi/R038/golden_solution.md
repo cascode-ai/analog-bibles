@@ -2,27 +2,24 @@
 
 ## Reference answer
 
-### Voltage jump
+Let $r=C_1/C_2$ and let $t_1$ be the rising edge after settling. Neglect leakage, parasitics and $\lambda$ for the analytic sketch; $\mu_nC_{ox}(W/L)$ denotes channel strength. Initially $V_G=3\,\mathrm V$, $V_X=6\,\mathrm V$. Equal-charge loss gives
 
-The given capacitor voltages set $V_X(0^-)=6\ \mathrm{V}$. The source rises by 3 V while both capacitor voltages are continuous, so $V_X(0^+)=9\ \mathrm{V}$.
+$$V_X=6\,\mathrm V-\Delta q(1/C_1+1/C_2),\qquad
+V_{GS}=3\,\mathrm V-\Delta q/C_1.$$
 
-### Discharge
+Before the edge $V_{SB}=0$, so $V_{TH}=0.7\,\mathrm V$. For $r\le37/23$, saturation persists to the pre-edge limit $(3.7-2.3r)\,\mathrm V$. For $r>37/23$, triode begins at $(2.3-3.7/r)\,\mathrm V$ and X tends to 0 V.
 
-The grounded bulk gives $V_{SB}=3\ \mathrm{V}$ and $V_{TH}\approx1.162\ \mathrm{V}$ after the step. The initial $V_{GS}=3\ \mathrm{V}$ and $V_{DS}=6\ \mathrm{V}$ put $M_1$ in saturation, with $I_D(0^+)\approx1.69\,\beta\,\mathrm{V^2}$. The floating gate gives
+Both capacitor voltages remain continuous at the edge, giving $\Delta V_X=+3\,\mathrm V$. The settled post-edge level is
 
-$$C_1\frac{dV_{C1}}{dt}=C_2\frac{dV_{C2}}{dt}=-I_D.$$
+$$V_X=\begin{cases}(6.7-2.3r)\,\mathrm V,&r\le37/23,\\3\,\mathrm V,&r>37/23.\end{cases}$$
 
-For $C_1/C_2\le (3\ \mathrm{V}+V_{TH})/(3\ \mathrm{V}-V_{TH})\approx2.26$, the saturation model gives a $1/t$ tail to
+It stays flat: the small-ratio branch has zero overdrive, while the large-ratio branch has $V_{DS}=0$. Equal capacitors give $6\to1.4\to4.4\,\mathrm V$. The table's $\lambda$ changes timing; parasitics/leakage can change bootstrap/hold.
 
-$$V_X(\infty)=6\ \mathrm{V}+V_{TH}-\frac{C_1}{C_2}(3\ \mathrm{V}-V_{TH}).$$
-
-At this limit $V_{GS}=V_{TH}$. The equal-capacitor result is 5.32 V (4.4 V if body effect is neglected). Above the ratio boundary, $M_1$ enters triode when $V_{DS}=V_{GS}-V_{TH}$. The tail then approaches 3 V exponentially.
-
-![R038 voltage at X for the equal-capacitor example](/q/R038/solution-vx.svg)
+![Discharge, bootstrap and hold](/q/R038/solution-vx.svg)
 
 ## Grading notes
 
-- +2: Correct 6 V to 9 V jump, equal-charge discharge, body-effect threshold and final voltage. Accept an explicit equal-capacitor assumption. The triode branch completes the general case. Either description at the exact boundary is accepted if the 3 V limit is correct.
-- +1: Correct jump and mechanism with a missing or incorrect final voltage, or omission of body effect.
-- 0: Correct jump only.
-- −2: Asserts $V_X$ stays at 9 V, decays to 0 V, decays to 3 V below the ratio boundary, or treats the gate as fixed at 3 V after the step.
+- +2: pre-edge equal-charge discharge, correct ratio-dependent limit, +3 V bootstrap and zero-current hold; an explicitly stated equal-capacitor sketch is acceptable.
+- +1: correct mechanism with one omitted condition.
+- 0: levels without consistent charge balance.
+- −2: reuse initial charges at the edge to obtain 9 V, or assign 5.32 V as the equal-capacitor result under these timing assumptions. Zero current need not mean cutoff.

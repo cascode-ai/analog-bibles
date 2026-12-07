@@ -1,1 +1,7 @@
-对于 [图 1] 所示电路，画出 $V_X$ 和 $I_X$ 随时间变化的曲线草图。在 $t = 0$ 时，$C_1$ 充电到 3 V，$C_2$ 完全放电（0 V）。NMOS 参数：$V_{TH0} = 0.7$ V；$M_1$ 的衬底（bulk）接地。题中未给出 $C_1$、$C_2$ 以及 $M_1$ 的尺寸（$\beta = \mu_nC_{ox}W/L$）。
+对于图 2.52(c) 所示的电路，画出 $V_X$ 和 $I_X$ 随时间变化的示意曲线。$C_1$和$C_2$的初始电压分别是1 V，3 V。
+
+### 教材共用条件
+
+按教材约定，若无另行说明，NMOS 体端接最低电位的电源，在本图中为地。
+
+表 2.1 的一级 SPICE 模型（LEVEL = 1）中，本题相关的 NMOS 参数为 $\mathrm{VTO}=0.7\,\mathrm{V}$、$\mathrm{GAMMA}=0.45\,\mathrm{V}^{1/2}$、$\mathrm{PHI}=0.9\,\mathrm{V}$、$\mathrm{LAMBDA}=0.1\,\mathrm{V}^{-1}$、$\mathrm{UO}=350\,\mathrm{cm^2/(V\cdot s)}$、$\mathrm{TOX}=9\times10^{-9}\,\mathrm{m}$。

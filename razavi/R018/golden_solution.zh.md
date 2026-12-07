@@ -1,33 +1,21 @@
-输出端为电学源极，输入端为漏极。曲线从原点上升，随后在 $\lambda=0$ 模型下进入水平平台。
+# 参考答案 - R018
 
-$$V_{GS}=3\,\mathrm{V}-V_{out},\qquad V_{DS}=V_{in}-V_{out},\qquad V_{SB}=V_{out}.$$
+## 参考答案
 
-$$V_{TH}=V_{TH0}+\gamma\left(\sqrt{2|\phi_F|+V_{out}}-\sqrt{2|\phi_F|}\right).$$
 
-### 线性区
+输出为电学源极，输入为漏极。定义 $\beta=\mu_nC_{ox}(W/L)$、$k=\beta R_1$、$x=V_{in}$、$y=V_{out}$、$u=3\,\mathrm V-y-V_{TH}(y)$、$d=x-y$，其中
 
-线性区满足 $V_{in}<3\,\mathrm{V}-V_{TH}(V_{out})$，输出由负载方程确定。
+$$V_{TH}(y)=0.7\,\mathrm V+
+(0.45\,\mathrm{V^{1/2}})\left[\sqrt{0.9\,\mathrm V+y}-\sqrt{0.9\,\mathrm V}\right].$$
 
-$$\frac{V_{out}}{R_1}=\beta\left[(V_{GS}-V_{TH})V_{DS}-\frac{V_{DS}^2}{2}\right].$$
+采用题给 $\lambda=0.1\,\mathrm{V^{-1}}$：
 
-当 $V_{DS}$ 远小于过驱动时，只有 $\beta R_1(V_{GS}-V_{TH})\gg1$ 才能近似跟随输入。
+$$y=\begin{cases}k(ud-d^2/2)(1+\lambda d),&0\le d<u,\\ku^2(1+\lambda d)/2,&d\ge u>0.\end{cases}$$
 
-### 饱和平台
+曲线从原点以斜率 $k(2.3\,\mathrm V)/[1+k(2.3\,\mathrm V)]$ 上升，在 $x_k=3\,\mathrm V-V_{TH}(y_k)$ 平滑转折，饱和段具有小的正斜率。强器件极限为 $\min(x,1.965197\,\mathrm V)$，有限 $k$ 的输出更低。未给电阻与器件尺寸，不能指定唯一数值曲线。
 
-饱和平台满足
-
-$$3\,\mathrm{V}-V_{out,s}-V_{TH}(V_{out,s})=\sqrt{\frac{2V_{out,s}}{\beta R_1}}>0.$$
-
-平台始于 $V_{in,s}=3\,\mathrm{V}-V_{TH}(V_{out,s})$，延伸至 3 V。有限 $\beta R_1$ 下，平台低于 1.9652 V，转折输入介于 1.9652 V 和 2.3 V 之间。平台上界等于栅压减去该上界处的阈值电压。
-
-![随输入电压变化的传输曲线](/q/R018/solution-transfer.zh.svg)
+![传输曲线](/q/R018/solution-transfer.zh.svg)
 
 ## 评分说明
 
-+2：识别输出端为源极且 $V_{SB}=V_{out}$，正确写出低输入时的线性区负载方程，给出分界 $V_{in}=3\ \mathrm{V}-V_{TH}(V_{out,s})$、$\lambda=0$ 时由负载决定的饱和平台，以及含体效应的上限约 $1.965\,\mathrm{V}$。输出紧跟输入且平台接近 $1.97\,\mathrm{V}$ 需要较大的 $\beta R_1$。给出其他明确参数时，更低的平台和更小的初始斜率也正确。有限 $\beta R_1$ 的曲线应平滑接入平台，理想的 $\beta R_1\to\infty$ 极限可出现尖角。
-
-+1：曲线基本正确，但省略体效应（上限为 $2.3\,\mathrm{V}$），或转折有小误差。
-
-0：只画出先升后平的形状，缺少决定平台的方程或物理依据。
-
-−2（明确作为结论）：断言输出跟随 $V_{in}$ 一直到 $3\,\mathrm{V}$、因端子极性错误得到反相曲线，或输出恒为零。有限负载的平台无需满足 $V_{GS}=V_{TH}$，因为负载电流要求过驱动电压为正。
++2：端子、含题给 λ 的两区负载方程、平滑转折和体效应上界正确。+1：趋势正确但遗漏体效应或有小的边界误差。0：只有形状而无决定方程。−2：断言跟随至 3 V、反相或恒零。有限负载需要正过驱动，不要求转折斜率为零。

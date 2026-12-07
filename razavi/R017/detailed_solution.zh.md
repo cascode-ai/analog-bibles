@@ -1,6 +1,6 @@
 # 详细步骤 - R017
 
-**思路：** 以电位较低的输出端作为电学源极，低输入时联立线性区沟道方程与负载 KCL，再用饱和区负载方程求恒定输出。将负载决定的平台与阈值决定的平台上界区分开。
+**思路：** 以电位较低的输出端作为电学源极，低输入时联立线性区沟道方程与负载 KCL，再用含 λ 的饱和区负载方程求输出，区分负载决定的输出和阈值决定的上界。
 
 ### 1. 端电压方向与模型
 
@@ -12,17 +12,15 @@ $$V_{GS}=2\ \mathrm{V}-V_{out},\qquad V_{DS}=V_{in}-V_{out},\qquad V_{SB}=V_{out
 
 $$V_{TH}=V_{TH0}+\gamma\left(\sqrt{2|\phi_F|+V_{out}}-\sqrt{2|\phi_F|}\right),$$
 
-再代入 $V_{TH0}=0.7\ \mathrm{V}$、$\gamma=0.45\ \mathrm{V^{1/2}}$、$2|\phi_F|=0.9\ \mathrm{V}$。忽略沟道长度调制与栅极电流。负载 KCL 为 $I_D=V_{out}/R_1$。
+再代入 $V_{TH0}=0.7\ \mathrm{V}$、$\gamma=0.45\ \mathrm{V^{1/2}}$、$2|\phi_F|=0.9\ \mathrm{V}$。计入题给 λ，忽略栅极电流。负载 KCL 为 $I_D=V_{out}/R_1$。
 
-### 2. 低输入的线性区段
+### 2. 线性区与初始斜率
 
-线性区平方律与输出节点 KCL 给出
+$$x=V_{in},\quad y=V_{out},\quad d=x-y,\quad u=2\,\mathrm V-y-V_{TH}(y),\quad F=1+\lambda d,$$
+$$\lambda=0.1\,\mathrm{V}^{-1},\quad k=\beta R_1,\quad\beta=\mu_nC_{ox}W/L,\quad
+y=\begin{cases}k(ud-d^2/2)F,&0\le d<u,\\ku^2F/2,&d\ge u>0.\end{cases}$$
 
-$$\frac{V_{out}}{R_1}=I_D=\beta\left[(V_{GS}-V_{TH})V_{DS}-\frac{V_{DS}^2}{2}\right].$$
-
-由 $V_{DS}<V_{GS}-V_{TH}$，得 $V_{in}<2\ \mathrm{V}-V_{TH}(V_{out})$，因此
-
-$$\frac{V_{out}}{R_1}=\beta\left[(2\ \mathrm{V}-V_{out}-V_{TH})(V_{in}-V_{out})-\frac{(V_{in}-V_{out})^2}{2}\right].$$
+由输出 KCL $I_D=y/R_1$ 代入沟道方程。逐点求根并核实 $d<u$。
 
 曲线从 $V_{in}=0$、$V_{out}=0$ 出发。当漏源电压远小于过驱动电压时，沟道可近似为电阻 $R_{on}=1/[\beta(2\ \mathrm{V}-V_{out}-V_{TH})]$，给出 $V_{out}\approx V_{in}R_1/(R_1+R_{on})$。在原点，完整方程中乘以 $V_{DS}$ 的微分项均为零，因此
 
@@ -32,42 +30,34 @@ $$\frac{dV_{out}}{R_1}=\beta(2\,\mathrm V-V_{TH0})(dV_{in}-dV_{out}).$$
 
 $$\left.\frac{dV_{out}}{dV_{in}}\right|_0=\frac{\beta R_1(2\ \mathrm{V}-V_{TH0})}{1+\beta R_1(2\ \mathrm{V}-V_{TH0})}.$$
 
-斜率小于一，且可能很小。输出上升时，栅极过驱动减小、阈值增大，曲线逐渐弯向平台。接近线性区/饱和区边界时，线性沟道电阻近似已不充分，应使用完整负载方程。
+斜率小于一，且可能很小。输出上升时，栅极过驱动减小、阈值增大，曲线逐渐弯向饱和支路。接近线性区/饱和区边界时，线性沟道电阻近似已不充分，应使用完整负载方程。
 
-### 3. 饱和区平台与转折点
 
-当 $V_{in}\ge2\ \mathrm{V}-V_{TH}(V_{out})$ 时，饱和区方程为
 
-$$\frac{V_{out,s}}{R_1}=\frac{\beta}{2}[2\ \mathrm{V}-V_{out,s}-V_{TH}(V_{out,s})]^2.$$
+### 3. 饱和支路、转折及上界
 
-应取过驱动为正的根：
+饱和时 $d\ge u>0$，方程 $y=ku^2[1+\lambda(x-y)]/2$ 含输入，输出不恒定。在边界同时要求 $d=u$：
 
-$$2\ \mathrm{V}-V_{out,s}-V_{TH}(V_{out,s})=\sqrt{\frac{2V_{out,s}}{\beta R_1}}>0.$$
+$$y_k=\frac{k}{2}u_k^2(1+\lambda u_k),\quad
+u_k=2\,\mathrm V-y_k-V_{TH}(y_k),\quad x_k=2\,\mathrm V-V_{TH}(y_k).$$
 
-右侧是维持负载电流所需的过驱动电压。方程不含输入电压，所以在 $\lambda=0$ 下输出恒定，平台起点为
+对 KCL 微分，使用 $dV_{GS}=-dy$、$dV_{DS}=dx-dy$，得到：
 
-$$V_{in,s}=2\ \mathrm{V}-V_{TH}(V_{out,s}).$$
+$$\frac{dy}{dx}=\frac{g_{ds}}{1/R_1+(1+\eta)g_m+g_{ds}},\quad
+\eta=\frac{dV_{TH}}{dy}>0,\quad g_{ds,\mathrm{sat}}=\frac{\beta\lambda u^2}{2}>0.$$
 
-两区电流公式在边界处相等，对 $V_{in}$ 的斜率也趋于零，因此上升段与平台光滑相接。
+线性区 $g_m=\beta dF$、$g_{ds}=\beta[(u-d)F+\lambda(ud-d^2/2)]$；在 $d=u$ 时与饱和值 $g_m=\beta uF$、$g_{ds}=\beta\lambda u^2/2$ 相同，所以两侧斜率连续且非零。只有 λ=0 才有水平平台。
 
-平台上界满足 $2\,\mathrm V-V_{out}=V_{TH}(V_{out})$。令 $u=\sqrt{2|\phi_F|+V_{out}}$，代入得
+上界解 $2\,\mathrm V-y=V_{TH}(y)$。令 $t=\sqrt{0.9\,\mathrm V+y}$，得到 $t^2+\gamma t=2\,\mathrm V+0.9\,\mathrm V-V_{TH0}+\gamma\sqrt{0.9\,\mathrm V}$。取正根得 1.091815 V；有限 $k$ 需要正过驱动供给负载，故输出低于此界。$k\to\infty$ 时极限为 $\min(x,1.091815\,\mathrm V)$，$k\to0$ 时转折输入趋向 1.3 V。忽略体效应的上界为 1.3 V。
 
-$$u^2+\gamma u=2\,\mathrm V+2|\phi_F|-V_{TH0}+\gamma\sqrt{2|\phi_F|},\qquad V_{out}=u^2-2|\phi_F|.$$
+### 4. 计算示例
 
-取正根，得到 $V_{out}=1.0918\ \mathrm{V}$，仅在 $\beta R_1\to\infty$ 时趋近。有限正负载与器件尺寸下，平台较低，且可能低很多；当 $\beta R_1\to0$ 时，$V_{out,s}\to0$，$V_{in,s}\to1.3\ \mathrm{V}$。不计体效应时，平台上界为 1.3 V。
+| $k$ (V⁻¹) | $x_k$ (V) | $y_k$ (V) | $y(3\,\mathrm V)$ (V) |
+|---:|---:|---:|---:|
+| 1 | 1.21776 | 0.38016 | 0.40766 |
+| 10 | 1.14657 | 0.76317 | 0.78448 |
+| 100 | 1.11111 | 0.97260 | 0.98178 |
 
-### 4. 数值示例与传输曲线
+取 $k=10\,\mathrm{V}^{-1}$，$u_k=x_k-y_k=0.38340\,\mathrm V$，$y_k=(10/2)(0.38340)^2(1+0.1\times0.38340)\approx0.76317\,\mathrm V$。转折两侧斜率约 0.01278 V/V，到 3 V 输出为 0.78448 V。$k$ 未给，图中取值仅作示例。
 
-使用未舍入的平方根阈值公式求解：
-
-| $\beta R_1$（V⁻¹） | $V_{out,s}$（V） | $V_{in,s}$（V） |
-|---|---|---|
-| 1 | 0.3656 | 1.2207 |
-| 10 | 0.7581 | 1.1475 |
-| 100 | 0.9718 | 1.1112 |
-
-对 $\beta R_1=10\ \mathrm{V^{-1}}$，代入 $V_{out,s}=0.7581\ \mathrm{V}$，得 $V_{TH}=0.8525\ \mathrm{V}$，过驱动为 $0.3894\ \mathrm{V}$。归一化负载方程给出 $\tfrac12(10\ \mathrm{V^{-1}})(0.3894\ \mathrm{V})^2\approx 0.7581\ \mathrm{V}$，与平台数值及单位一致。
-
-![随输入电压变化的传输曲线](/q/R017/solution-transfer.zh.svg)
-
-有限参数曲线均由完整线性区/饱和区方程求出。虚线极限为 $\beta R_1\to\infty$ 时的 $V_{out}=\min(V_{in},1.0918\ \mathrm{V})$，不代表另一只有限尺寸器件。非零沟道长度调制会使平台带有斜率；题给数据不足以计算其大小。
+![答案曲线](/q/R017/solution-transfer.zh.svg)

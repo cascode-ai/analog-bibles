@@ -2,20 +2,35 @@
 
 ## Reference answer
 
-### Device dimensions
+Using Table 2.1, $C_{ox}\simeq3.837\,\mathrm{fF/\mu m^2}$ and $\mu_nC_{ox}\simeq134.29\,\mathrm{\mu A/V^2}$. The conducting saturation constraint and first-order sizing bound are
 
-$r_O=1/(\lambda I_D)\ge20\ \mathrm{k}\Omega$ requires $\lambda\le0.1\ \mathrm{V^{-1}}$. Since $\lambda\propto1/L$, the minimum length is $L=0.5\ \mu\mathrm{m}$.
+$$0<V_{ov}\le0.4\,\mathrm V,\qquad
+W/L_{\mathrm{eff}}\ge46.54,\qquad
+\lambda\le0.1\,\mathrm{V^{-1}}.$$
 
-At the minimum $V_{DS}$, choose the largest allowed overdrive, $V_{ov}=0.4\ \mathrm{V}$. The square law gives $W/L=2I_D/(\mu_n C_{ox}V_{ov}^2)\approx46.64$, so $W\approx23.3\ \mu\mathrm{m}$. Including $1+\lambda V_{DS}=1.04$ at $V_{DS}=0.4\ \mathrm{V}$ gives $W\approx22.4\ \mu\mathrm{m}$.
+At $V_{DS}=0.4\,\mathrm V$, retaining CLM gives $W/L_{\mathrm{eff}}\ge44.75$ and $r_O=20.8\,\mathrm{k\Omega}$ instead of the first-order $20\,\mathrm{k\Omega}$. With symmetric overlap $C_{ov}=0.4\,\mathrm{fF/\mu m}$ and four drain edges counted,
 
-### Capacitances
+$$C_{GS}=\tfrac23WL_{\mathrm{eff}}C_{ox}+WC_{ov},\quad
+C_{GD}=WC_{ov},\quad A_D=WE/2,\quad P_D=W+2E,$$
 
-Using the first-order width and the shared drain of size $W/2$ by $E$:
+$$C_{DB}(V_{DB})=
+\frac{A_DC_j}{(1+V_{DB}/V_j)^{m_j}}+
+\frac{P_DC_{jsw}}{(1+V_{DB}/V_j)^{m_{jsw}}},$$
 
-- $C_{GS}=\tfrac23 WLC_{ox}+WC_{ov}\approx39.2\ \mathrm{fF}$.
-- $C_{GD}=WC_{ov}\approx9.3\ \mathrm{fF}$.
-- $C_{DB}=\tfrac W2 EC_j+2(\tfrac W2+E)C_{jsw}\approx19.7\ \mathrm{fF}$.
+where $C_j=0.56\,\mathrm{fF/\mu m^2}$, $C_{jsw}=0.0035\,\mathrm{fF/\mu m}$, $V_j=0.9\,\mathrm V$, $m_j=0.45$ and $m_{jsw}=0.2$.
+
+The textbook 0.5-μm length convention gives $L_{\mathrm{eff}}=0.5\,\mathrm{\mu m}$ and the first-order minimum-area design below. The CLM column keeps that length. The table alone does not print its $\lambda(L_{\mathrm{eff}})$ reference calibration.
+
+| Quantity | First order | CLM at the same length |
+|---|---|---|
+| $W$ ($\mathrm{\mu m}$) | 23.27 | 22.38 |
+| $C_{GS},C_{GD}$ (fF) | 39.1, 9.31 | 37.6, 8.95 |
+| $C_{DB}(0)$ (fF) | 19.7 | 18.9 |
+| $C_{DB}(0.4\,\mathrm V)$ (fF) | 16.7 | 16.0 |
 
 ## Grading notes
 
-+2: L = 0.5 µm from the $r_O$ requirement with $\lambda \propto 1/L$, overdrive = 0.4 V from the minimum $V_{DS}$, W ≈ 22–23.5 µm, and $C_{GS}$ ≈ 37–40 fF, $C_{GD}$ ≈ 9 fF, $C_{DB}$ ≈ 19–20 fF consistent with that W (±5%). +1: a design with explicitly stated extra margin (e.g., longer L or smaller overdrive) that meets both constraints, with capacitances computed consistently; or one capacitance wrong by a slip. 0: correct W and L with the capacitances mostly wrong, or the reverse. -2 (asserted as fact): L or W determined from a wrong constraint (e.g., overdrive set to $V_{DS} - V_{TH}$, $r_O = \lambda/I_D$), or the unfolded drain area used for $C_{DB}$ along with other errors.
+- +2: Either (A) use the textbook $L_{\mathrm{eff}}=0.5\,\mathrm{\mu m}$ convention, $V_{ov}=0.4\,\mathrm V$ and $W\simeq22.3$–$23.4\,\mathrm{\mu m}$ with consistent capacitances; accept zero-bias $C_{DB}=18.8$–$19.8\,\mathrm{fF}$ or 0.4 V reverse-bias $16.0$–$16.8\,\mathrm{fF}$; or (B) identify the unprinted length calibration and derive the correct overdrive, aspect-ratio and resistance constraints with folded-capacitance formulas or a justified feasible design with margin. Neither route is compulsory. Rounded $134\,\mathrm{\mu A/V^2}$ and $3.84\,\mathrm{fF/\mu m^2}$ are acceptable.
+- +1: Overall correct sizing/constraints and capacitance method, with one arithmetic, unit or capacitance-term error.
+- 0: Only the sizing constraints or only the capacitance formulas are correct.
+- −2: Substantive physical/geometry errors, such as $V_{DS}\ge V_{GS}$ as the saturation test, $r_O=\lambda/I_D$, or shared-drain area $WE$. Do not penalize a justified length, bias, perimeter or margin convention merely for different numbers.

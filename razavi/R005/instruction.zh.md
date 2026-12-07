@@ -1,1 +1,10 @@
-以衬底（bulk）与源极之间的电压 $V_{BS}$ 为参变量，画出 NMOS 晶体管的 $I_D$ 随 $V_{GS}$ 变化的曲线，并指出特性曲线上的转折点。保持 $V_{DS}$ 不变，采用平方律（square law）模型，取 $V_{TH0} = 0.7$ V，$\gamma = 0.45\ \mathrm{V^{1/2}}$，$2|\phi_F| = 0.9$ V。
+以 $V_{BS}$ 为参变量，画出 MOS 晶体管的 $I_D$ 随 $V_{GS}$ 变化的曲线。指出特性曲线上的转折点。
+
+### 教材共用条件
+
+除非另有说明，采用表 2.1 中适用的器件参数，并在需要时取 $V_{DD} = 3$ V。
+
+- **NMOS** — VTO $= 0.7\,\mathrm{V}$、GAMMA $= 0.45\,\mathrm{V}^{1/2}$、PHI $= 0.9\,\mathrm{V}$、UO $= 350\,\mathrm{cm^2/(V\,s)}$、TOX $= 9\times 10^{-9}\,\mathrm{m}$、LAMBDA $= 0.1\,\mathrm{V}^{-1}$。
+- **PMOS** — VTO $= -0.8\,\mathrm{V}$、GAMMA $= 0.4\,\mathrm{V}^{1/2}$、PHI $= 0.8\,\mathrm{V}$、UO $= 100\,\mathrm{cm^2/(V\,s)}$、TOX $= 9\times 10^{-9}\,\mathrm{m}$、LAMBDA $= 0.2\,\mathrm{V}^{-1}$。
+
+教材通常将 NFET 的体端接最低电源电位，将 PFET 的体端接最高电源电位。本小题按题设以 $V_{BS}$ 为参变量。

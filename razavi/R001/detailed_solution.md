@@ -4,7 +4,7 @@ Use the saturation square law after checking the operating region. Plot current 
 
 ### Step 1 — Thresholds and operating region
 
-$W/L=(50\ \mu\mathrm m)/(0.5\ \mu\mathrm m)=100$. Source and bulk are tied, so $V_{SB}=0$ and there is no body-effect shift: $V_{TH,n}=0.7$ V and $|V_{TH,p}|=0.8$ V. Neglect subthreshold conduction.
+$W/L=(50\ \mu\mathrm m)/(0.5\ \mu\mathrm m)=100$. For the plotted example, take both diffusion terminals to lie within the 0–3 V supply rails. Since $|V_{DS}|=3$ V, the terminals must lie at opposite rails. The NFET source is at 0 V and the PFET source at 3 V. With the default bulk connections, both have zero body bias, so $V_{TH,n}=0.7$ V and $|V_{TH,p}|=0.8$ V. If the terminals can lie outside the rails, the specified $|V_{DS}|$ alone leaves the source-to-bulk bias and threshold undetermined. Neglect subthreshold conduction.
 
 For a conducting device, saturation requires $|V_{DS}|\ge V_{ov}=|V_{GS}|-|V_{TH}|$. At the largest gate voltage,
 $$

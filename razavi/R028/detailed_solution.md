@@ -1,62 +1,73 @@
+
 # Detailed solution - R028
 
-**Approach:** Write the two capacitor KCL equations first. The given circuit leaves the floating two-node ideal model incomplete, so the waveform is conditional on an explicit junction and parasitic-capacitance model.
+**Approach:** Both capacitors and the MOS source return to ground. The current source transfers charge from X to the gate, while the MOS provides an additional path from X to ground.
 
-### Ideal KCL and the missing path
+### Topology, signs and initial conditions
 
-Let $i_C=C_1\,d(V_X-V_S)/dt$ flow from X to S. A channel-only model gives
-$$I_X+i_C=0\quad\text{at X},\qquad I_X+i_C=I_1\quad\text{at S}.$$
-For $I_1\ne0$ these equations conflict. Grounded-body junctions, ground parasitic capacitors, or current-source compliance must supply the missing path. Their parameters are not specified, so the question does not determine one unique pair of waveforms.
+Let $V_G$ be the upper plate voltage of $C_2$. The figure's $I_X$ arrow includes both $I_1$ and MOS drain current $I_D$. For ideal capacitors, negligible gate current and a compliant positive current source,
 
-### One explicit physical completion
+$$C_2\frac{dV_G}{dt}=I_1,\qquad
+C_1\frac{dV_X}{dt}=-(I_1+I_D),\qquad
+I_X=I_1+I_D=-C_1\frac{dV_X}{dt}.$$
 
-For a reproducible illustration, let $I_{ch}$ be channel current from X to S, and let $j_X,j_S$ be body-junction currents injected into X and S. With $C_{px}$ and $C_{ps}$ to ground,
+The capacitor initial voltages give
+
+$$V_X(0)=1\,\mathrm V,\qquad V_G(0)=3\,\mathrm V,\qquad
+V_G(t)=3\,\mathrm V+\frac{I_1}{C_2}t.$$
+
+Define $\beta=\mu_nC_{ox}(W/L)$ and use $V_{TH}=0.7\,\mathrm V$ and $\lambda=0.1\,\mathrm{V^{-1}}$. The grounded source and body have zero body bias. The tabulated mobility and oxide thickness give $\mu_n C_{ox}\approx134.3\,\mu\mathrm{A/V^2}$ from $C_{ox}\simeq3.9\varepsilon_0/\mathrm{TOX}$. The transistor dimensions are unspecified.
+
+### Region selection and governing equation
+
+Initially $V_{DS}=1\,\mathrm V$ and $V_{OV}=V_{GS}-V_{TH}=2.3\,\mathrm V$. Since $0<V_{DS}<V_{OV}$, the NMOS conducts in triode from the start.
+
+While $V_X\ge0$, positive $I_1$ makes $V_X$ decrease and $V_G$ increase. Hence $V_X<V_{OV}$ continues to hold until the zero crossing. Use the square-law triode expression with the Level 1 modulation factor.
+
+$$I_D=\beta\left[\left(2.3\,\mathrm V+\frac{I_1t}{C_2}\right)V_X-\frac{V_X^2}{2}\right](1+\lambda V_X).$$
+
+Substitution into X-node KCL gives
+
+$$C_1\dot V_X=-I_1-
+\beta\left[\left(2.3\,\mathrm V+\frac{I_1t}{C_2}\right)V_X-\frac{V_X^2}{2}\right](1+\lambda V_X).$$
+
+The initial channel and measured branch currents are
+
+$$I_D(0)=\beta\left[(2.3\,\mathrm V)(1.0\,\mathrm V)-\frac{(1.0\,\mathrm V)^2}{2}\right](1.10)
+ =(1.98\,\mathrm{V^2})\beta,\qquad
+I_X(0)=I_1+(1.98\,\mathrm{V^2})\beta.$$
+
+For fixed parameters, the ODE and initial condition determine the transient. Since $I_D\ge0$ before the zero crossing, $\dot V_X\le-I_1/C_1$. A compliant current source therefore takes $V_X$ to zero by $C_1V_X(0)/I_1$.
+
+### Reproducible example and boundary
+
+Take $I_1=0.1\,\mathrm{mA}$, $\beta=1\,\mathrm{mA/V^2}$, $C_1=C_2=1\,\mathrm{pF}$; with ns, mA and pF, $1\,\mathrm{mA}/1\,\mathrm{pF}=1\,\mathrm{V/ns}$. Then $I_X(0)=2.08\,\mathrm{mA}$ and $\dot V_X(0)=-2.08\,\mathrm{V/ns}$. RK4 integration gives the first zero at $t_0=1.402916\,\mathrm{ns}$. At this point $I_D=0$, $I_X=I_1=0.1\,\mathrm{mA}$ and $\dot V_X=-0.1\,\mathrm{V/ns}$.
+
+![V_X positive-voltage transient](/q/R028/solution-voltage.svg)
+
+![Total X branch current](/q/R028/solution-current.svg)
+
+![Current near the zero crossing](/q/R028/solution-current-tail.svg)
+
+### How the current shape depends on the parameters
+
+While the source delivers constant $I_1$, the gate ramp raises the channel current at a fixed $V_X$, and the falling $V_X$ lowers it at a fixed gate voltage. Applying the chain rule to the triode law gives
+
 $$
-\begin{pmatrix}C_1+C_{px}&-C_1\\-C_1&C_1+C_{ps}\end{pmatrix}
-\begin{pmatrix}\dot V_X\\\dot V_S\end{pmatrix}
-=
-\begin{pmatrix}j_X-I_{ch}\\j_S+I_{ch}-I_1\end{pmatrix}.
+\frac{d I_X}{dt}
+ =\frac{\partial I_D}{\partial V_G}\frac{I_1}{C_2}
+ +\frac{\partial I_D}{\partial V_X}\dot V_X,\qquad
+\frac{\partial I_D}{\partial V_G}=\beta V_X(1+\lambda V_X),
 $$
-Use, for this example only,
-$$j_X=I_S(e^{-V_X/V_T}-1),\qquad j_S=I_S(e^{-V_S/V_T}-1),$$
-a constant threshold $V_{TH}=0.7\,\mathrm V$, $\lambda=0$, $\beta=1\,\mathrm{mA/V^2}$, $V_b=1.5\,\mathrm V$, $I_1=0.1\,\mathrm{mA}$, $C_1=1\,\mathrm{pF}$, $C_{px}=C_{ps}=20\,\mathrm{fF}$, $I_S=10^{-14}\,\mathrm A$, and $V_T=25.85\,\mathrm{mV}$. The current $I_X$ in the plots is the conductive current entering the drain terminal,
-$$I_X=I_{ch}-j_X.$$
-If a drain-body capacitance $C_{DB}$ is included at the measurement port, its displacement term $C_{DB}\dot V_X$ must be added with the chosen sign. The plotted definition excludes that unprovided element.
 
-### Three physical stages in the example
+$$
+\frac{\partial I_D}{\partial V_X}
+ =\beta\left[(V_{OV}-V_X)(1+\lambda V_X)
+       +\lambda(V_{OV}V_X-V_X^2/2)\right].
+$$
 
-Before turn-on, $I_{ch}\approx0$ and the current source is supplied mainly by the parasitic capacitors. The common-mode slope is approximately
-$$\dot V_X\approx\dot V_S\approx-\frac{I_1}{C_{px}+C_{ps}},$$
-until the source-body path begins to conduct. This is an approximation for the fast initial movement.
+The gate term is nonnegative, while the drain term is negative in the conducting interval. For the plotted values the initial slope is $-3.2388\,\mathrm{mA/ns}$ and the numerical solution decreases to $I_1$. Setting $C_2=0.02\,\mathrm{pF}$ with the other example parameters fixed gives an initial slope of $+2.1512\,\mathrm{mA/ns}$. At the zero crossing the gate term vanishes and the slope is $-\beta V_{OV} I_1/C_1<0$. Thus the sign of the initial current slope can change even though the voltage always falls.
 
-When $V_S$ is still positive and the channel is saturated, the source estimate is
-$$V_S\approx V_b-V_{TH}-\sqrt{\frac{2I_1}{\beta}}=0.3528\,\mathrm V.$$
-The channel current then gives the X-node slope
-$$\dot V_X\approx-\frac{I_{ch}}{C_1},$$
-while the small parasitic capacitances carry the common-mode adjustment. As $V_S$ falls, $I_{ch}$ grows and the waveform develops a current pulse.
+### Beyond the displayed model
 
-After triode entry, use
-$$I_{ch}=\beta(Ud-d^2/2),\qquad U=V_b-\min(V_X,V_S)-V_{TH},\quad d=|V_X-V_S|,$$
-with the sign set by the lower-potential source terminal. The characteristic local time scale is
-$$\tau_{\mathrm{tri}}\sim R_{\mathrm{on}}C_1,\qquad R_{\mathrm{on}}\approx[\beta U]^{-1},$$
-but its value changes as $V_S$, $U$ and the junction currents change.
-
-For the stated example, numerical integration gives $V_X=2.203\,\mathrm V$, $V_S=-0.589\,\mathrm V$, and $I_X=0.964\,\mathrm{mA}$ at $0.45\,\mathrm{ns}$. In the DC solution,
-$$V_X=-0.564\,\mathrm V,\quad V_S=-0.586\,\mathrm V,\quad I_X=0,\quad I_{ch}=j_X\approx0.0300\,\mathrm{mA},$$
-so $C_1$ retains about $21.85\,\mathrm{mV}$. A zero terminal current can coexist with nonzero internal channel current because the drain-body junction supplies it.
-
-### Low-gate and current-source limits
-
-If $3C_1\le V_{TH}C_2$, X reaches $V_X=0$ before or at channel turn-on. The initial trace is then the source-current ramp
-$$V_X=3\,\mathrm V-\frac{I_1}{C_1}t,\qquad I_X\approx I_1,$$
-with no positive-drain saturation plateau. Turn-on and body-junction conduction can occur after the zero crossing, and the later pulse depends on the added model.
-
-If the current source loses compliance while $V_S$ is near 0 V, it can stop the downward motion earlier. A positive final capacitor voltage is then possible. Neither this endpoint nor a universal diode clamp follows from the supplied data.
-
-![V_X and V_S versus time](/q/R028/solution-voltage.svg)
-
-![I_X versus time](/q/R028/solution-current.svg)
-
-![Negative-extension current tail](/q/R028/solution-current-tail.svg)
-
-The figures are one explicit model completion. They are conditional examples rather than unique waveforms implied by the problem statement.
+The ideal gate ramp requires source compliance at the evolving voltage $V_X-V_G$. The example assumes it throughout $0\le t\le t_0$; a real source can depart sooner. At $V_X<0$, the grounded-body drain junction becomes forward biased and the effective source/drain assignment changes. The shaded interval after $t_0$ requires a junction model and the source's compliance characteristic to determine the waveforms.

@@ -1,51 +1,47 @@
 # Detailed solution - R020
 
-**Approach:** Solve the source-node current balance together with the body-effect law. Use the source–bulk bias to determine where the resulting transfer curve applies.
+**Approach:** Solve source-node KCL and the body-effect law together. The plotted output is the differential gate–source voltage, not source voltage to ground.
 
-### Source-node equation and saturation
+### Model and current balance
 
-Let $V_S$ be the source voltage, $I_D$ the channel current and $I_{BS}$ the source–bulk junction current flowing from the bulk into the source. Neglect gate current. The source-node current balance is
+The gate and drain are at $V_{DD}=3\,\mathrm V$, and the dashed connection drives the body with $x=V_{in}$. Let $y=V_{out}=V_{GS}=V_{DS}$, $V_S=3\,\mathrm V-y$ and $b=V_{SB}=3\,\mathrm V-y-x$. Define $\beta=\mu_nC_{ox}(W/L)$ and the constant $C=2I_1/\beta$ (in $\mathrm{V^2}$). Neglect gate current and reverse junction leakage.
 
-$$I_D+I_{BS}=I_1.$$
+The source KCL is $I_D+I_{BS}=I_1$, with $I_{BS}$ positive from body to source. For $b\ge0$, $I_{BS}$ is negligible, and the conducting diode-connected NMOS is saturated. With $\lambda=0.1\,\mathrm{V^{-1}}$,
 
-The gate and drain are at $V_{DD}$, so $V_{DS}=V_{GS}$. The body is driven by $V_{in}$, giving
+$$I_1=\frac{\beta}{2}[y-V_{TH}(b)]^2(1+\lambda y),\qquad
+V_{TH}(b)=0.7\,\mathrm V+(0.45\,\mathrm{V^{1/2}})[\sqrt{0.9\,\mathrm V+b}-\sqrt{0.9\,\mathrm V}].$$
 
-$$V_{out}=V_{GS}=V_{DD}-V_S,\qquad V_{SB}=V_{DD}-V_{out}-V_{in}.$$
+Select the positive-overdrive root:
 
-For $V_{SB}\ge0$, neglect junction leakage. If the sink can maintain $I_1$ at the computed $V_S$, the conducting channel is saturated since $V_{DS}=V_{GS}\ge V_{GS}-V_{TH}$. The long-channel square law with $\lambda=0$ gives
+$$u=y-V_{TH}(b)=\sqrt{\frac{C}{1+\lambda y}}>0.$$
 
-$$I_1=\frac{\beta}{2}(V_{GS}-V_{TH})^2,\qquad
-V_{ov}=\sqrt{\frac{2I_1}{\beta}},\qquad V_{out}=V_{TH}(V_{SB})+V_{ov},$$
+Thus $\sqrt C$ is a fixed bias parameter; the actual overdrive $u$ varies with output. Every solution also requires current-sink compliance at $V_S=3\,\mathrm V-y$, whose minimum voltage is not specified.
 
-where $V_{ov}=V_{GS}-V_{TH}$ is the positive overdrive. Use the body-effect law
+### Derivative and zero body bias
 
-$$V_{TH}(V_{SB})=V_{TH0}+\gamma\left(\sqrt{2|\phi_F|+V_{SB}}-\sqrt{2|\phi_F|}\right).$$
+Let $\eta=dV_{TH}/db=\gamma/(2\sqrt{0.9\,\mathrm V+b})$. Differentiate $y=V_{TH}(3\,\mathrm V-y-x)+u(y)$:
 
-with $V_{TH0}=0.7\,\mathrm{V}$, $\gamma=0.45\,\mathrm{V}^{1/2}$ and $2|\phi_F|=0.9\,\mathrm{V}$. An assumed physical sink requires $V_S$ above its minimum compliance voltage, which the problem does not specify.
+$$u_y=-\frac{\lambda u}{2(1+\lambda y)},\qquad
+\frac{dy}{dx}=-\frac{\eta}{1+\eta+\lambda u/[2(1+\lambda y)]}.$$
 
-### Slope and the zero-bias point
+The curve falls as input increases. Since $b$ decreases, $\eta$ increases; on this branch the slope becomes more negative. At zero body bias, solve
 
-With $V_{ov}$ fixed, $dV_{out}=\eta\,dV_{SB}$ for $\eta=dV_{TH}/dV_{SB}=\gamma/(2\sqrt{2|\phi_F|+V_{SB}})$. Combining this relation with $dV_{SB}=-dV_{out}-dV_{in}$ gives
+$$(y_0-0.7\,\mathrm V)^2(1+\lambda y_0)=C,\quad y_0>0.7\,\mathrm V,\qquad x_0=3\,\mathrm V-y_0.$$
 
-$$\frac{dV_{out}}{dV_{in}}=-\frac{\eta}{1+\eta},\qquad
-\frac{dV_{SB}}{dV_{in}}=-\frac{1}{1+\eta}.$$
+The zero-bias point lies in the sweep only if $y_0\le3\,\mathrm V$, equivalently $C\le6.877\,\mathrm{V^2}$, before considering compliance.
 
-As $V_{in}$ increases, $V_{SB}$ decreases, $\eta$ increases, and $d^2V_{out}/dV_{in}^2<0$. This branch falls with a progressively steeper slope. At $V_{SB}=0$ the body and source are at the same potential, so the output and input at this point are
+### Example and model boundary
 
-$$V_{out,0}=V_{TH0}+V_{ov},\qquad V_{in,0}=V_{DD}-V_{TH0}-V_{ov}.$$
+Keep the original bias ratio $C=0.04\,\mathrm{V^2}$, rather than a constant 0.2 V overdrive. Numerical roots give:
 
-For fixed $I_1$ and $\beta$, this branch applies up to that input when it lies in the sweep and the sink remains compliant.
+| $x$ (V) | $y$ (V) | $dy/dx$ (V/V) |
+|---|---|---|
+| 0 | 1.20131 | −0.11958 |
+| 1 | 1.07164 | −0.14162 |
+| 2.10836 | 0.89164 | −0.19035 |
 
-### Source–bulk forward bias
+For example, at zero bias, $(0.89164-0.7)^2(1+0.1\times0.89164)\,\mathrm{V^2}\approx0.04\,\mathrm{V^2}$. The figure samples the implicit equation only through this point.
 
-Above the zero-bias input, the source–bulk junction is forward biased on the branch connected to the zero-bias point. Once $I_{BS}$ matters, the channel carries $I_D=I_1-I_{BS}$, so its overdrive is no longer fixed by $I_1$. There is no specified junction current law from which to compute the high-input curve or the magnitude of current diversion. The drain–bulk junction remains at zero or reverse bias because $V_{in}\le V_{DD}$.
+![Gate–source output versus bulk input](/q/R020/solution-r020.svg)
 
-If the junction supplies nearly all of a fixed $I_1$, the source can track the bulk with an approximately constant drop $V_F=V_{in}-V_S$ set by the junction at that current. In that limit, $V_{out}\approx V_{DD}-V_{in}+V_F$ and the slope is near $-1$. The location and extent of this regime depend on device and bias data.
-
-### Computed curve
-
-Take $V_{ov}=0.2\,\mathrm{V}$ for illustration. At $V_{in}=0$, solve $V_{SB}+V_{TH}(V_{SB})=V_{DD}-V_{ov}$ to obtain $V_{SB}\approx1.7890\,\mathrm{V}$ and $V_{out}\approx1.2110\,\mathrm{V}$. At the zero-bias point, $V_{in,0}=2.100\,\mathrm{V}$ and $V_{out,0}=0.900\,\mathrm{V}$. The plot solves the same equation with $V_{DD}-V_{ov}-V_{in}$ on the right for each point on the non-forward-biased branch.
-
-![Gate–source voltage versus bulk voltage with the zero-bias point and the forward-bias region](/q/R020/solution-r020.svg)
-
-For this example, formally continuing the fixed-channel-current equation to $V_{in}=3\,\mathrm{V}$ gives $V_{SB}\approx-0.683\,\mathrm{V}$. The magnitude $0.683\,\mathrm{V}$ is the implied forward voltage $V_{in}-V_S$ in that extrapolation. Since $V_{in}=V_{DD}$ at the endpoint, it also equals the extrapolated $V_{out}$. The shaded interval indicates where the forward-bias model is needed.
+For $x>x_0$ the connected branch forward biases the source–body junction. Once $I_{BS}$ matters, $I_D=I_1-I_{BS}$ and the equation with constant channel current no longer applies. The drain–body junction remains non-forward-biased because $x\le3\,\mathrm V$. Junction parameters and current-source compliance are missing, so the shaded region is not quantitatively predicted. If the junction supplies nearly all $I_1$ at approximately fixed forward drop $V_F$, then conditionally $y\approx3\,\mathrm V-x+V_F$, with slope near −1; neither its onset nor $V_F$ follows from the supplied data.

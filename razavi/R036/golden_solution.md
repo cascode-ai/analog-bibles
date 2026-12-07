@@ -2,40 +2,21 @@
 
 ## Reference answer
 
-### Voltage jump
+Let $t_1$ be the rising edge after the low-input state settles. For the analytic sketch, use $V_{TH}=0.7\,\mathrm V$, omit body effect, $\lambda$, junction currents and parasitics, and define
 
-With $V_{C1}=V_{in}-V_X$ continuous at the step, $V_X(0^-)=-3\ \mathrm{V}$ and $V_X(0^+)=0\ \mathrm{V}$.
+$$\tau=\frac{C_1}{(2.3\,\mathrm V)\mu_nC_{ox}(W/L)},$$
 
-### Saturation charging
+where $\mu_nC_{ox}(W/L)$ is channel strength in $\mathrm{A/V^2}$. With $V_{in}=0$ initially, $V_X(0)=-3\,\mathrm V$. Saturation charging gives
 
-Ignore parasitic capacitance and take $\lambda=0$. After the step, $V_{DS}=V_{GS}=3\ \mathrm{V}-V_X$. The condition $V_{DS}\ge V_{GS}-V_{TH}$ holds while $M_1$ conducts. The charging law and initial current are
+$$V_X(t)=-3\,\mathrm V+(2.3\,\mathrm V)\frac{t}{t+2\tau}\to-0.7\,\mathrm V.$$
 
-$$
-C_1\frac{dV_X}{dt}=I_D,\qquad
-I_D=\frac{\beta}{2}(V_{GS}-V_{TH})^2,\qquad
-I_D(0^+)=\frac{\beta}{2}(2.3\ \mathrm{V})^2=(2.645\ \mathrm{V^2})\beta.
-$$
+Thus $V_{C1}(t_1^-)\simeq0.7\,\mathrm V$. Continuity gives a +3 V bootstrap to $V_X(t_1^+)\simeq2.3\,\mathrm V$. Then $V_{GS}=0.7\,\mathrm V$ and $I_D=0$: X holds at 2.3 V in the settled ideal limit. The negative pre-edge interval requires additional junction data in a full device model.
 
-The initial slope is $I_D(0^+)/C_1$.
-
-### Final voltage
-
-The current approaches zero at $V_{GS}=V_{TH}$. Using $V_{SB}=V_X$ in the body-effect law gives the final-voltage equation
-
-$$
-V_{DD}-V_{X,\infty}
-=V_{TH0}+\gamma\left(
-\sqrt{2|\phi_F|+V_{X,\infty}}-\sqrt{2|\phi_F|}
-\right).
-$$
-
-With the given parameters, $V_X$ rises toward $V_{X,\infty}\approx1.97\ \mathrm{V}$ with decreasing slope. Setting $\gamma=0$ gives $V_{DD}-V_{TH0}=2.30\ \mathrm{V}$.
-
-![R036 source-follower waveform](/q/R036/solution-vx.svg)
+![Charging, bootstrap and hold](/q/R036/solution-vx.svg)
 
 ## Grading notes
 
-- +2 for a jump from −3 V to 0 V followed by a source-follower rise toward 1.97 V (±0.05 V), with body effect and a decreasing slope.
-- +1 for the 2.3 V result with body effect omitted, or for an otherwise correct answer that omits the jump.
-- 0 for the correct direction with an arithmetic error in the final voltage.
-- −2 for asserting that $V_X$ rises to 3 V, falls after the step, or settles at 0 V.
+- +2: saturation charging from −3 toward −0.7 V, a settled +3 V jump to 2.3 V, then zero-current hold, with explicit model assumptions.
+- +1: correct mechanism with one missing phase or condition.
+- 0: isolated correct levels without a consistent argument.
+- −2: reapply the initial capacitor voltage at the edge, or impose the old 0 V to 1.965 V post-edge rise under the settled ideal assumptions. Accept a consistent fuller model.

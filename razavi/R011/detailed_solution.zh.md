@@ -18,24 +18,24 @@ $$V_{X,\mathrm{off}}=V_{DD}-\frac{|V_{TH}|}{k}.$$
 
 若 $kV_{DD}\le|V_{TH}|$，整个扫描范围均截止；否则在 $0\le V_X<V_{X,\mathrm{off}}$ 内导通。达到截止点及其后，理想模型给出 $I_X=g_m=0$。
 
-### 3. 电流与本征跨导
+### 电流、跨导与曲率
 
-在导通区间内，忽略沟道长度调制。由饱和区平方律对栅源电压求偏导，保持 $V_{SD}$ 和体偏压不变。
+采用题给 Level 1 模型，定义 $\beta_p=\mu C_{ox}W/L$，$\lambda=0.2\,\mathrm{V}^{-1}$。$V_T=|V_{TH}|=0.8\,\mathrm V$ 为阈值大小，$u$ 为正过驱动，仅在 $u>0$ 使用导通公式：
 
-$$I_X=\frac{\beta_p}{2}(V_{SG}-|V_{TH}|)^2,\qquad
-g_m=\left.\frac{\partial I_X}{\partial V_{SG}}\right|_{V_{SD},V_{SB}}
-=\beta_p(V_{SG}-|V_{TH}|).$$
+$$u=k(V_{DD}-V_X)-V_T,\quad d=V_{DD}-V_X,\quad F=1+\lambda d,\quad
+I_X=\frac{\beta_p}{2}u^2F,\quad g_m=\beta_p uF.$$
 
-代入分压关系，过驱动为 $V_{SG}-|V_{TH}|=k(V_{DD}-V_X)-|V_{TH}|$。因此 $g_m$ 取正值，两条曲线的斜率分别为
+$$\frac{dI_X}{dV_X}=-kg_m-\frac{\beta_p\lambda u^2}{2},\quad
+\frac{dg_m}{dV_X}=-\beta_p(kF+\lambda u),$$
+$$\frac{d^2I_X}{dV_X^2}=\beta_p(k^2F+2\lambda ku)>0,\quad
+\frac{d^2g_m}{dV_X^2}=2\beta_pk\lambda>0.$$
 
-$$\frac{dg_m}{dV_X}=-\beta_p k,\qquad \frac{dI_X}{dV_X}=-k g_m.$$
+$g_m$ 是固定漏源和体偏压时对栅源电压的偏导，取正值，与负的扫描斜率不同。两条曲线均下降且二阶导数为正。电流以零斜率接入零值段，跨导连续但在截止处斜率折变。题给 λ 下，电流不严格为输入的二次函数，跨导也不是直线。
 
-电流下降时二阶导数为正，即 $d^2I_X/dV_X^2=\beta_p k^2$，并与零电流段相切。跨导在线性下降段与零值段相接时改变斜率。
+### 示例与曲线
 
-### 4. 示例与曲线
+图取 $R_1=R_2$、$\beta_p=1\,\mathrm{mA/V^2}$。在 $V_X=0$，$u=0.7\,\mathrm V$，$F=1.6$，故 $I_X=(1/2)(0.7)^2(1.6)=0.392\,\mathrm{mA}$、$g_m=1(0.7)(1.6)=1.120\,\mathrm{mS}$；截止为 1.400 V。
 
-取 $R_1=R_2$ 与 $\beta_p=1\,\mathrm{mA/V^2}$ 绘图。截止点为 $1.4\,\mathrm{V}$。在 $V_X=0$ 时，过驱动为 $1.5\,\mathrm{V}-0.8\,\mathrm{V}=0.7\,\mathrm{V}$，故 $I_X=0.245\,\mathrm{mA}$，$g_m=0.700\,\mathrm{mS}$。
+![答案曲线](/q/R011/solution-curves.zh.svg)
 
-![漏极电流与本征跨导](/q/R011/solution-curves.zh.svg)
-
-图中器件尺寸仅作示例。对同一分压比，电流和跨导均与器件参数 $\beta_p$ 成正比。平方律模型忽略亚阈值漏电。
+尺寸仅作示例；同一分压比下两者随 β 缩放。忽略亚阈值漏电。

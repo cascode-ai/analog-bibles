@@ -1,6 +1,6 @@
 # Detailed solution - R009
 
-**Approach:** For a PMOS the higher-potential diffusion terminal is the source, so split the sweep at $V_X = 1.9$ V. In each range compute $|V_{TH}|$ with the body effect (the n-well is at $V_{DD} = 3$ V, above both channel terminals), decide whether $M_1$ is on and in which region, and evaluate the square-law current and $g_m$, working with positive quantities $V_{SG}$, $V_{SD}$, $V_{BS} \ge 0$ and $V_{ov} = V_{SG} - |V_{TH}|$. The square-law model here neglects channel-length modulation ($\lambda=0$); $g_m$ is defined as $g_m=\partial |I_D|/\partial V_{SG}$ at fixed $V_{SD}$ and body bias.
+**Approach:** For a PMOS the higher-potential diffusion terminal is the source, so split the sweep at $V_X = 1.9$ V. In each range compute $|V_{TH}|$ with the body effect (the n-well is at $V_{DD} = 3$ V, above both channel terminals), decide whether $M_1$ is on and in which region, and evaluate the square-law current and $g_m$, working with positive quantities $V_{SG}$, $V_{SD}$, $V_{BS} \ge 0$ and $V_{ov} = V_{SG} - |V_{TH}|$. The square-law model below includes first-order channel-length modulation. $g_m$ is defined as $g_m=\partial |I_D|/\partial V_{SG}$ at fixed $V_{SD}$ and body bias.
 
 ### Step 1 — $V_X < 1.9$ V: off because of the body effect
 
@@ -74,47 +74,25 @@ Hence:
 - $1.98\ \mathrm{V} < V_X < 2.49$ V: saturation;
 - $2.49\ \mathrm{V} < V_X \le 3$ V: triode ($|V_{TH}|$ has fallen below 0.9 V as the source approaches the well potential).
 
-### Step 4 — Current in each region
+### Step 4 — Current across the saturation-to-triode boundary
 
-After turn-on, current flows from the $V_X$ source through the channel to the 1.9-V drain, along the arrow, so $I_X>0$.
+After turn-on, current flows from $V_X$ through the PMOS toward the 1.9 V terminal, along the $I_X$ arrow. Let $u=V_{SG}-|V_{TH}|$, $d=V_{SD}$, and $\beta_p=\mu_p C_{ox}W/L$. The unmodulated current is $\beta_p u^2/2$ in saturation and $\beta_p(ud-d^2/2)$ in triode. The saturation branch uses the Table 2.1 correction $F=1+\lambda d$ with $\lambda=0.2\ \mathrm{V^{-1}}$.
 
-Saturation:
+The plotted first-order approximation uses the same factor in triode to match the branches. At $d=u$ both expressions give $\beta_p u^2F/2$. The unmodulated triode law can also be quoted as a separate approximation. Joining it abruptly to a modulated saturation formula would introduce a mismatch from the model splice.
 
-$$I_X=\frac12\beta_p(V_{SG}-|V_{TH}|)^2
-=\frac12\beta_p(V_X-1-|V_{TH}|)^2.$$
+### Step 5 — Gate derivative and plotted values
 
-Triode:
+At fixed $V_{SD}$ and body bias, $F$ is constant with respect to $V_{SG}$. Differentiating gives $g_m/\beta_p=uF$ in saturation and $g_m/\beta_p=dF$ in the matched triode approximation. Both give $uF$ at the boundary. For example, at $V_X=2.3$ V, $|V_{TH}|=0.9321$ V, $u=0.3679$ V and $F=1.08$, so $I_X/\beta_p=0.07308\ \mathrm{V^2}$ and $g_m/\beta_p=0.3973$ V.
 
-$$I_X=\beta_p\left[(V_{SG}-|V_{TH}|)V_{SD}-\frac12V_{SD}^2\right].$$
+| $V_X$ (V) | Region | $I_X/\beta_p$ (V²) | $g_m/\beta_p$ (V) |
+|---|---|---|---|
+| 1.9816 | onset | 0 | 0 |
+| 2.3 | saturation | 0.07308 | 0.3973 |
+| 2.4903 | boundary | 0.1948 | 0.6600 |
+| 3.0 | triode, matched approximation | 0.8723 | 1.342 |
 
-Substituting the terminal voltages and threshold from Step 2 gives the key points in the Step 6 table; at the sweep endpoint $I_X/\beta_p=0.715\ \mathrm{V^2}. Both branches give the same current at $V_{SD}=V_{SG}-|V_{TH}|$, so the curve is continuous.
+At 3 V, $d=1.1$ V and $u=1.2$ V. The unmodulated triode comparison gives $I_X/\beta_p=0.715\ \mathrm{V^2}$ and $g_m/\beta_p=1.10$ V. The displayed curves rise from cutoff into saturation and then follow the triode expressions.
 
-### Step 5 — Transconductance
+Without body effect and CLM, the 1.9 V terminal would act as source below 1.9 V. The reverse saturation current would be $-0.005\,\beta_p\,\mathrm{V^2}$ below 1.8 V. The device would traverse reverse triode from 1.8 to 1.9 V, cross zero at 1.9 V and then conduct in forward triode.
 
-- Off ($V_X < 1.98$ V): $g_m = 0$.
-- Saturation: $g_m = \beta_pV_{ov} = \beta_p(V_X - 1 - |V_{TH}|)$, rising from 0 at 1.98 V through $g_m/\beta_p=0.136\ \mathrm{V}$ (2.1 V) and $0.368\ \mathrm{V}$ (2.3 V) to $g_m/\beta_p=0.59\ \mathrm{V}$ at 2.49 V.
-- Triode: $g_m = \beta_pV_{SD} = \beta_p(V_X - 1.9)$, a straight line from $g_m/\beta_p=0.59\ \mathrm{V}$ at 2.49 V to $g_m/\beta_p=1.10\ \mathrm{V}$ at 3 V.
-
-At the boundary $V_{ov} = V_{SD}$, so both expressions give $g_m/\beta_p=0.59\ \mathrm{V}$ and $g_m$ is continuous.
-
-### Step 6 — Summary of the sketches
-
-| $V_X$ (V) | Source | Region | $\lvert V_{TH}\rvert$ (V) | $I_X/\beta_p$ (V²) | $g_m/\beta_p$ (V) |
-|---|---|---|---|---|---|
-| 0 – 1.9 | 1.9-V node | off | 0.994 | 0 | 0 |
-| 1.9 – 1.98 | $V_X$ node | off | 0.994 → 0.98 | 0 | 0 |
-| 2.1 | $V_X$ node | saturation | 0.964 | 0.0093 | 0.136 |
-| 2.3 | $V_X$ node | saturation | 0.932 | 0.068 | 0.368 |
-| 2.49 | $V_X$ node | sat./triode edge | 0.900 | 0.174 | 0.59 |
-| 2.7 | $V_X$ node | triode | 0.862 | 0.351 | 0.80 |
-| 3.0 | $V_X$ node | triode | 0.800 | 0.715 | 1.10 |
-
-- $I_X$: zero up to about 1.98 V, then a rising parabola (saturation) up to about 2.49 V, then a rising, nearly straight triode curve to $I_X/\beta_p=0.715\ \mathrm{V^2}$ at 3 V.
-- $g_m$: zero up to 1.98 V, then rising (slightly faster than linearly, because $|V_{TH}|$ also falls) to $g_m/\beta_p=0.59\ \mathrm{V}$ at 2.49 V, then a straight line of slope $\beta_p$ up to $g_m/\beta_p=1.10\ \mathrm{V}$ at 3 V.
-
-Without body effect ($|V_{TH}| = 0.8$ V always), for $V_X < 1.8$ V the device would be on and saturated with the 1.9-V node as source, giving a small *reverse* current $I_X = -\tfrac12\beta_p(0.1\ \mathrm{V})^2 = -0.005\,\beta_p\,\mathrm{V^2}$; it would cross zero at 1.9 V and then conduct in triode with the $V_X$ node as source, reaching the same $I_X/\beta_p=0.715\ \mathrm{V^2} at 3 V (where $V_{BS} = 0$ anyway).
-
-Without body effect, the interval $1.8<V_X<1.9$ V is reverse triode; 1.9 V is a current zero crossing, not turn-on.
-
-
-![R009 answer curves](/q/R009/solution-curves.svg)
+![Current and gate transconductance curves](/q/R009/solution-curves.svg)

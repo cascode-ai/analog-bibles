@@ -10,22 +10,29 @@ $$V_{GS}=k(V_{DD}-V_X),\qquad V_{DS}=V_{DD}-V_X,\qquad V_{SB}=V_X,$$
 
 $$V_{TH}(V_X)=V_{TH0}+\gamma\left(\sqrt{2|\phi_F|+V_X}-\sqrt{2|\phi_F|}\right).$$
 
-Since $V_{DS}\ge V_{GS}$, $M_1$ is saturated whenever it conducts. For $V_{GS}>V_{TH}$ and negligible channel-length modulation,
+Drain voltage exceeds overdrive whenever on, so conduction is always saturated.
 
-$$I_X=\frac{\beta}{2}(V_{GS}-V_{TH})^2,\qquad g_m=\beta(V_{GS}-V_{TH}).$$
+Use the stated Level 1 model. Define $\beta=\mu C_{ox}W/L$ and $\lambda=0.1\,\mathrm{V}^{-1}$. Here $V_T=V_{TH}(V_X)$ is the positive threshold magnitude and $u$ the overdrive. Use the conducting equations only for $u>0$:
 
-### Cutoff and intercepts
+$$u=k(V_{DD}-V_X)-V_T,\quad d=V_{DD}-V_X,\quad F=1+\lambda d,\quad
+I_X=\frac{\beta}{2}u^2F,\quad g_m=\beta uF.$$
 
-If $kV_{DD}\le V_{TH0}$, both are zero throughout. Otherwise both reach zero at the unique root $k(V_{DD}-V_{X,\mathrm{off}})=V_{TH}(V_{X,\mathrm{off}})$ and stay zero.
+$$k(3\,\mathrm V-V_{X,\mathrm{off}})=V_T(V_{X,\mathrm{off}}),\qquad k=\frac{R_2}{R_1+R_2}.$$
 
-Body effect moves cutoff earlier and makes both curves nonlinear in $V_X$. $I_X$ reaches cutoff with zero slope and excludes divider current.
+If $kV_{DD}\le V_T(0)$, the whole sweep is off. Otherwise use the unique cutoff above and set $I_X=g_m=0$ thereafter. Cutoff is independent of λ. $I_X$ excludes divider current.
 
-When on at the origin, the intercepts are given below. With body effect omitted, cutoff occurs at $V_{DD}-V_{TH0}/k$.
+Both decrease with upward curvature; current joins zero tangentially, while transconductance is continuous with a slope change.
 
-$$I_X(0)=\frac{\beta}{2}(kV_{DD}-V_{TH0})^2,\qquad g_m(0)=\beta(kV_{DD}-V_{TH0}).$$
+The plot uses $R_1=R_2$ and $\beta=1\,\mathrm{mA/V^2}$. At $V_X=0$, $u=0.8\,\mathrm V$, $F=1.3$, so $I_X=(1/2)(0.8)^2(1.3)=0.416\,\mathrm{mA}$ and $g_m=1.040\,\mathrm{mS}$. Body-effect cutoff is 1.16158 V. The fixed-threshold dashed comparison isolates body effect, uses the same λ, and cuts off at 1.600 V.
 
-![Drain current and intrinsic transconductance](/q/R012/solution-curves.svg)
+![Solution curves](/q/R012/solution-curves.svg)
 
 ## Grading notes
 
-+2: divider ratio $R_2/(R_1+R_2)$; $V_{SB}=V_X$ and increasing threshold; saturation whenever on; decreasing current and intrinsic $g_m$ to the body-effect cutoff, followed by zero. A qualitative parabola-like current sketch and nearly straight $g_m$ sketch are acceptable approximations when identified as such; do not require an exact quadratic or exact straight line. Include the all-off case for a divider fraction at or below $0.7/3$. For equal resistors, cutoff approximately 1.16 V (1.60 V with body effect explicitly omitted). +1: correct divider and curves with body effect omitted or a minor cutoff slip. 0: qualitative trend only with an unsupported region claim. -2 (asserted as fact): increasing $I_X$, triode while on, grounded source, PMOS interpretation, or divider current included in $I_X$. Do not substitute the negative sweep derivative for intrinsic $g_m$.
++2: Correct divider, source/body relations, saturation whenever on, current and intrinsic transconductance with the stated λ, cutoff and all-off branch. Equivalent normalized plots retain units. An identified λ=0 approximation supports a qualitative sketch but does not replace quantitative amplitudes and curvature of the stated model.
+
++1: Main relations correct with a minor cutoff, body-effect or condition omission.
+
+0: Unsupported qualitative curves only.
+
+-2: Increasing current, triode when on, inverted divider, wrong device polarity, or resistor current included in $I_X$. Do not replace intrinsic transconductance by the sweep slope.

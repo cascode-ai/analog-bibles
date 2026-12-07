@@ -4,7 +4,7 @@ Hold $V_{DS}$ fixed and use the saturation condition to locate where each gate-v
 
 ### Step 1 — Piecewise current and operating regions
 
-Source and bulk are grounded, so $V_{TH}=0.7$ V without body-effect shift. Use the strong-inversion square-law model, neglecting CLM and subthreshold current. Let $u=V_{GS}-V_{TH}$ and $\beta=\mu_nC_{ox}(W/L)$, in A/V². Since $\beta$ is unspecified, plot $I_D/\beta$, in V².
+For an NMOS at a chosen body bias, use the strong-inversion square-law model, neglecting CLM and subthreshold current. Let $u=V_{GS}-V_{TH}$ and $\beta=\mu_nC_{ox}(W/L)$, in A/V². Since $\beta$ is unspecified, plot $I_D/\beta$, in V².
 
 For $V_{DS}>0$, a device is off for $u\le0$, saturated for $0<u\le V_{DS}$, and in triode for $u>V_{DS}$. The model currents are
 
@@ -16,9 +16,9 @@ uV_{DS}-V_{DS}^2/2,&u>V_{DS}.
 \end{cases}
 $$
 
-At fixed $V_{DS}$, saturation requires $V_{DS}\ge V_{GS}-V_{TH}$, or $V_{GS}\le V_{TH}+V_{DS}$. Hence increasing $V_{GS}$ gives **cutoff → saturation → triode**, with boundaries
+At fixed $V_{DS}$, saturation requires $V_{DS}\ge V_{GS}-V_{TH}$, or $V_{GS}\le V_{TH}+V_{DS}$. Hence increasing $V_{GS}$ gives cutoff → saturation → triode, with boundaries
 $$
-V_{GS,1}=0.7\ \mathrm V,\qquad V_{GS,2}=0.7\ \mathrm V+V_{DS}.
+V_{GS,1}=V_{TH},\qquad V_{GS,2}=V_{TH}+V_{DS}.
 $$
 
 ### Step 2 — Shape and continuity at the boundary
@@ -38,13 +38,15 @@ Thus each triode branch is a straight tangent to the parabola, with slope $\beta
 
 ### Step 3 — Plot the family and verify key values
 
-For the three fixed drain voltages, the boundary coordinates follow from $V_{GS,2}=0.7\ \mathrm V+V_{DS}$ and $I_D/\beta=V_{DS}^2/2$:
+The plotted 0–3 V gate sweep uses an NMOS with source and bulk grounded, giving $V_{TH}=0.7$ V. For the three example drain voltages, the boundary coordinates follow from $V_{GS,2}=0.7\ \mathrm V+V_{DS}$ and $I_D/\beta=V_{DS}^2/2$:
 
 | $V_{DS}$ (V) | $V_{GS,2}$ (V) | $I_D/\beta$ at boundary (V²) |
 |---|---|---|
 | 0.2 | 0.9 | 0.020 |
 | 0.5 | 1.2 | 0.125 |
 | 1.0 | 1.7 | 0.500 |
+
+For a PMOS, use $V_{SG}$, $V_{SD}>0$ and $|V_{TH}|$ in the same magnitude relations. The signed PMOS drain current is negative when current entering the drain is positive. The plotted NMOS family uses $\lambda=0$. A nonzero Table 2.1 $\lambda$ changes the saturation magnitude and may separate the saturation branches.
 
 ![Transfer characteristics, normalized current and smooth region boundaries](/q/R004/solution-curves.svg)
 

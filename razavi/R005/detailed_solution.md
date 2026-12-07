@@ -63,4 +63,6 @@ This sensitivity decreases with reverse bias, explaining the shrinking threshold
 
 For $V_{DS}=3$ V and $V_{GS}\le3$ V, the maximum overdrive is 2.3 V, so all conducting segments are saturated. For $V_{DS}=0.5$ V, the second-boundary coordinates are listed above. For example at $V_{BS}=-2$ V and $V_{GS}=2$ V, the 3-V curve gives $I_D/\beta=\tfrac12(2-1.039)^2\ \mathrm{V^2}=0.461\ \mathrm{V^2}$.
 
+The chosen $V_{DS}$ and $V_{BS}$ values illustrate one NMOS family. For a PMOS, reverse source–body bias means $V_{BS}=V_B-V_S>0$. It raises $|V_{TH}|$, so an $|I_D|$ versus $V_{SG}$ magnitude plot shifts toward larger $V_{SG}$. The two boundaries in that convention are $V_{SG}=|V_{TH}|$ and $V_{SG}=|V_{TH}|+V_{SD}$. The NMOS example uses $\lambda=0$ and the resulting horizontal translations apply to that model.
+
 ![Solution curves with axes, regions, boundaries and key values](/q/R005/solution-curves.svg)

@@ -1,5 +1,10 @@
 # Detailed solution - R050
 
+### Comparison assumptions
+
+Use the same effective channel length, the leading approximation $W_{eq}\approx4W$, the same drain–bulk reverse bias $V_R$, and one consistent sidewall convention in all layouts. At zero bias, $C_j=CJ=0.56\ \mathrm{fF/\mu m^2}$ and $C_{jsw}=CJSW=0.0035\ \mathrm{fF/\mu m}$. At a common $V_R$, replace them by $CJ/(1+V_R/PB)^{MJ}$ and $CJSW/(1+V_R/PB)^{MJSW}$; their ratio and crossover widths can change with bias. The total-ratio intervals below use the full-perimeter convention. Removing the same gate-facing contribution preserves differences and ordering, but changes total ratios. If corner corrections are used for equal-drive normalization, recompute the straight/folded widths accordingly.
+
+
 Approach: Treat the ring transistor as four ordinary transistors in parallel that share one drain, which gives its equivalent $W/L$. Then compute the drain-junction capacitance of each layout from its drain area and perimeter, at the same channel length $L$ and the same total (equivalent) width.
 
 ### Step 1 — How the ring transistor works
@@ -106,7 +111,12 @@ Both differences are nonnegative for $W \le 2E$. At $W=2E$, the ring ties the fo
 
 $$W^2 - 2EW - \frac{2EC_{jsw}}{C_j} = 0 \;\Rightarrow\; W_c = E + \sqrt{E^2 + \frac{2EC_{jsw}}{C_j}} \;(\ge 2E).$$
 
-Against the straight device the crossover is near $W \approx 4E$, or somewhat above it once sidewalls are counted.
+For the straight-device crossover, let $s=C_{jsw}/C_j$ (a length) and $B=4E+4s$. Solving $C_{DB,straight}-C_{DB,ring}=0$ gives
+
+$$W_{c,straight}=\frac{B+\sqrt{B^2+8Es}}{2}.$$
+
+It is only slightly above $4E$ when $s\ll E$. These expressions assume the leading equal-width normalization; the square-equipotential result is a model bound, not an exact corner solution.
+
 
 Per unit of effective width: Dividing each capacitance by $W_{eq} = 4W$:
 

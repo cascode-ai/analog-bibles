@@ -2,7 +2,7 @@
 
 ## Reference answer
 
-With source and bulk tied, $V_{SB}=0$ and there is no body-effect threshold shift. In saturation, the drain-current magnitude is
+For the 0–3 V rail example, $|V_{DS}|=3$ V places the NFET source at 0 V and the PFET source at 3 V. With the default bulk connections, both devices have zero body bias. If terminal voltages can extend outside the rails, $|V_{DS}|$ alone does not fix body bias. In saturation, the drain-current magnitude is
 
 $$
 |I_D|=\frac12\mu C_{ox}\frac WL
@@ -30,11 +30,10 @@ The NFET/PFET endpoint magnitude ratio is 3.10 with CLM and 3.81 without it. The
 
 ## Grading notes
 
-
-+2: actual curves start at the correct gate-voltage magnitudes ($|V_{GS}|=0.7$ V for NFET and 0.8 V for PFET), rise parabolically and remain saturated wherever conducting. Endpoint current magnitudes at $|V_{GS}|=3$ V are within ±5% of either consistent convention: 35.4 mA and 9.29 mA without CLM, or 46.1 mA and 14.9 mA with the factor $(1+\lambda|V_{DS}|)$. State which convention is used.
-
-+1: correct shapes and thresholds with one numerical slip, or correct endpoint values with only a verbal shape description instead of the required curves.
-
-0: only one device is correct, or correct shapes with no numerical values.
-
--2 (asserted as fact): conducting devices treated as in triode, linear curves, wrong threshold magnitudes, PFET current magnitude exceeding NFET current, or formula errors such as a missing $1/2$, NMOS mobility used for PFET, or CLM applied as a divisor.
++2: Plot both devices with a stated rail or body-bias convention and a clear current sign. For the zero-body-bias rail example the thresholds are 0.7 and 0.8 V, and the conducting branches stay saturated and rise quadratically in magnitude. At 3 V the magnitudes are 46.1 and 14.9 mA including CLM, or 35.4 and 9.29 mA for a stated no-CLM approximation (±5%). A signed negative PFET curve is valid. For another admissible body bias, grade the threshold, region check and curve against that bias.
+ 
++1: Correct regions and shapes with one numerical error or one missing plot detail.
+ 
+0: One device only, or formulas without the requested curves.
+ 
+−2: Incorrect current model or inconsistent region or sign.

@@ -1,1 +1,15 @@
-Sketch $V_X$ as a function of time for the circuit shown in [Fig. 1]. $V_{in}$ steps from 3 V to 0 at $t = 0$; just before the step $C_1$ holds 3 V with the polarity shown (node X positive). $V_{DD} = 3$ V. NMOS data: $V_{TH0} = 0.7$ V; the bulk of $M_1$ is grounded. $C_1$ and the size of $M_1$ are not specified ($\beta = \mu_nC_{ox}W/L$).
+Sketch $V_X$ as a function of time for the circuit in Fig. 2.53(d). The initial voltage of each capacitor is shown.
+
+### Textbook defaults
+
+Unless otherwise stated, use the device data shown in Table 2.1 and assume $V_{DD}=3\ \mathrm{V}$ where necessary.
+
+| Parameter | NMOS (Table 2.1) | Meaning |
+| --- | --- | --- |
+| LEVEL | 1 | SPICE model level |
+| VTO | $0.7\ \mathrm{V}$ | Threshold voltage with zero $V_{SB}$ |
+| GAMMA | $0.45\ \mathrm{V}^{1/2}$ | Body-effect coefficient |
+| PHI | $0.9\ \mathrm{V}$ | $2\Phi_F$ |
+| UO | $350\ \mathrm{cm}^2/(\mathrm{V}\cdot\mathrm{s})$ | Channel mobility |
+| TOX | $9\times10^{-9}\ \mathrm{m}$ | Gate-oxide thickness |
+| LAMBDA | $0.1\ \mathrm{V}^{-1}$ | Channel-length modulation coefficient |

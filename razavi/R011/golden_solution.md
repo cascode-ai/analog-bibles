@@ -8,32 +8,29 @@ $$
 k=\frac{R_1}{R_1+R_2},\quad V_{SG}=k(V_{DD}-V_X),\quad V_{SD}=V_{DD}-V_X.
 $$
 
-Since $V_{SD}\ge V_{SG}$, $M_1$ is saturated whenever it conducts. For $V_{SG}>|V_{TH}|=0.8\,\mathrm{V}$, the square-law model with $\lambda=0$ gives the transistor current $I_X$ and positive intrinsic transconductance $g_m$.
+Drain voltage exceeds overdrive whenever on, so conduction is always saturated.
 
-$$I_X=\frac{\beta_p}{2}(V_{SG}-|V_{TH}|)^2,\qquad
-g_m=\beta_p(V_{SG}-|V_{TH}|).$$
+Use the stated Level 1 model. Define $\beta_p=\mu C_{ox}W/L$ and $\lambda=0.2\,\mathrm{V}^{-1}$. Here $V_T=|V_{TH}|=0.8\,\mathrm V$ is the positive threshold magnitude and $u$ the overdrive. Use the conducting equations only for $u>0$:
 
-If $kV_{DD}>|V_{TH}|$, the initial values, the conducting $g_m$ slope and the cutoff voltage are
+$$u=k(V_{DD}-V_X)-V_T,\quad d=V_{DD}-V_X,\quad F=1+\lambda d,\quad
+I_X=\frac{\beta_p}{2}u^2F,\quad g_m=\beta_p uF.$$
 
-$$
-\begin{aligned}
-I_X(0)&=\frac{\beta_p}{2}\left[(3\,\mathrm{V})\frac{R_1}{R_1+R_2}-0.8\,\mathrm{V}\right]^2,\\
-g_m(0)&=\beta_p\left[(3\,\mathrm{V})\frac{R_1}{R_1+R_2}-0.8\,\mathrm{V}\right],\\
-\frac{dg_m}{dV_X}&=-\beta_p\frac{R_1}{R_1+R_2},\\
-V_{X,\mathrm{off}}&=3\,\mathrm{V}-(0.8\,\mathrm{V})\frac{R_1+R_2}{R_1}.
-\end{aligned}
-$$
+$$V_{X,\mathrm{off}}=3\,\mathrm V-\frac{0.8\,\mathrm V}{k},\qquad k=\frac{R_1}{R_1+R_2}.$$
 
-The current falls quadratically and reaches zero with zero slope. The transconductance falls linearly. Both remain zero at and above cutoff. If $kV_{DD}\le |V_{TH}|$, both are zero throughout the sweep. $I_X$ excludes the divider current.
+If $kV_{DD}\le V_T(0)$, the whole sweep is off. Otherwise use the unique cutoff above and set $I_X=g_m=0$ thereafter. Cutoff is independent of λ. $I_X$ excludes divider current.
 
-![Drain current and intrinsic transconductance versus input voltage](/q/R011/solution-curves.svg)
+Both decrease with upward curvature; current joins zero tangentially, while transconductance is continuous with a slope change.
+
+The plot uses $R_1=R_2$ and $\beta_p=1\,\mathrm{mA/V^2}$. At $V_X=0$, $u=0.7\,\mathrm V$ and $F=1.6$, so $I_X=(1/2)(0.7)^2(1.6)=0.392\,\mathrm{mA}$ and $g_m=1(0.7)(1.6)=1.120\,\mathrm{mS}$. Cutoff is 1.400 V.
+
+![Solution curves](/q/R011/solution-curves.svg)
 
 ## Grading notes
 
-+2: correct divider ratio $R_1/(R_1+R_2)$; saturation whenever on; quadratic decrease of transistor current and linear decrease of positive intrinsic $g_m$; correct cutoff and zero continuation. The all-off branch is correct when $(3\ \mathrm{V})R_1/(R_1+R_2)\le0.8\ \mathrm{V}$ is stated. Equivalent normalized plots are acceptable; axes must retain units.
++2: Correct divider, source/body relations, saturation whenever on, current and intrinsic transconductance with the stated λ, cutoff and all-off branch. Equivalent normalized plots retain units. An identified λ=0 approximation supports a qualitative sketch but does not replace quantitative amplitudes and curvature of the stated model.
 
-+1: correct shapes with a minor cutoff error or missing saturation justification.
++1: Main relations correct with a minor cutoff, body-effect or condition omission.
 
-0: only qualitative shapes, without the necessary terminal-voltage relations or region argument.
+0: Unsupported qualitative curves only.
 
--2 (asserted as fact): increasing $I_X$, triode while on, inverted divider ratio, NMOS interpretation, or divider current included in the transistor $I_X$. Do not confuse $g_m$ with the negative sweep derivative $dI_X/dV_X$.
+-2: Increasing current, triode when on, inverted divider, wrong device polarity, or resistor current included in $I_X$. Do not replace intrinsic transconductance by the sweep slope.

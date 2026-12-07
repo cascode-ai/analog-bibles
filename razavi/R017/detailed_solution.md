@@ -1,6 +1,6 @@
 # Detailed solution - R017
 
-**Approach:** Use the lower-potential output terminal as the electrical source. Apply the triode channel equation and load KCL at low input, then solve the saturation load equation for the constant output. Keep the load-dependent plateau distinct from its threshold-limited upper bound.
+**Approach:** Use the lower-potential output terminal as the electrical source. Apply the triode channel equation and load KCL at low input, then solve the λ-dependent saturation load equation. Distinguish load-dependent output from its threshold-limited upper bound.
 
 ### 1. Terminal polarity and model
 
@@ -12,17 +12,15 @@ Use the body-effect law before substituting the data:
 
 $$V_{TH}=V_{TH0}+\gamma\left(\sqrt{2|\phi_F|+V_{out}}-\sqrt{2|\phi_F|}\right),$$
 
-with $V_{TH0}=0.7\ \mathrm{V}$, $\gamma=0.45\ \mathrm{V^{1/2}}$, and $2|\phi_F|=0.9\ \mathrm{V}$. Neglect channel-length modulation and gate current. Load KCL is $I_D=V_{out}/R_1$.
+with $V_{TH0}=0.7\ \mathrm{V}$, $\gamma=0.45\ \mathrm{V^{1/2}}$, and $2|\phi_F|=0.9\ \mathrm{V}$. Include the stated λ and neglect gate current. Load KCL is $I_D=V_{out}/R_1$.
 
-### 2. Low-input triode segment
+### 2. Triode and initial slope
 
-The triode square law and output-node KCL give
+$$x=V_{in},\quad y=V_{out},\quad d=x-y,\quad u=2\,\mathrm V-y-V_{TH}(y),\quad F=1+\lambda d,$$
+$$\lambda=0.1\,\mathrm{V}^{-1},\quad k=\beta R_1,\quad\beta=\mu_nC_{ox}W/L,\quad
+y=\begin{cases}k(ud-d^2/2)F,&0\le d<u,\\ku^2F/2,&d\ge u>0.\end{cases}$$
 
-$$\frac{V_{out}}{R_1}=I_D=\beta\left[(V_{GS}-V_{TH})V_{DS}-\frac{V_{DS}^2}{2}\right].$$
-
-The condition $V_{DS}<V_{GS}-V_{TH}$ becomes $V_{in}<2\ \mathrm{V}-V_{TH}(V_{out})$. Thus
-
-$$\frac{V_{out}}{R_1}=\beta\left[(2\ \mathrm{V}-V_{out}-V_{TH})(V_{in}-V_{out})-\frac{(V_{in}-V_{out})^2}{2}\right].$$
+Insert output KCL $I_D=y/R_1$ into the channel equation. Solve pointwise and verify $d<u$.
 
 It starts at $V_{out}=0$ for $V_{in}=0$. When the drain-to-source voltage is small compared with overdrive, the channel is approximately $R_{on}=1/[\beta(2\ \mathrm{V}-V_{out}-V_{TH})]$, giving $V_{out}\approx V_{in}R_1/(R_1+R_{on})$. At the origin $V_{DS}=0$, so the differential terms multiplied by $V_{DS}$ vanish and
 
@@ -32,42 +30,34 @@ Rearrange to obtain the initial slope.
 
 $$\left.\frac{dV_{out}}{dV_{in}}\right|_0=\frac{\beta R_1(2\ \mathrm{V}-V_{TH0})}{1+\beta R_1(2\ \mathrm{V}-V_{TH0})}.$$
 
-This slope is below one and may be small. As output rises, the gate overdrive decreases and the threshold increases; the curve bends toward the plateau. Near the triode/saturation boundary the approximation by a linear channel resistor is insufficient, so use the full load equation.
+This slope is below one and may be small. As output rises, the gate overdrive decreases and the threshold increases; the curve bends toward the saturation branch. Near the triode/saturation boundary the approximation by a linear channel resistor is insufficient, so use the full load equation.
 
-### 3. Saturation plateau and transition
 
-For $V_{in}\ge2\ \mathrm{V}-V_{TH}(V_{out})$, the saturation equation is
 
-$$\frac{V_{out,s}}{R_1}=\frac{\beta}{2}[2\ \mathrm{V}-V_{out,s}-V_{TH}(V_{out,s})]^2.$$
+### 3. Saturation, transition and upper bound
 
-Use the positive overdrive root,
+In saturation $d\ge u>0$. The equation $y=ku^2[1+\lambda(x-y)]/2$ contains input, so output is not constant. At transition also require $d=u$:
 
-$$2\ \mathrm{V}-V_{out,s}-V_{TH}(V_{out,s})=\sqrt{\frac{2V_{out,s}}{\beta R_1}}>0.$$
+$$y_k=\frac{k}{2}u_k^2(1+\lambda u_k),\quad
+u_k=2\,\mathrm V-y_k-V_{TH}(y_k),\quad x_k=2\,\mathrm V-V_{TH}(y_k).$$
 
-The right side is the overdrive needed to carry the load current. The equation contains no input voltage; the output is therefore constant under $\lambda=0$, beginning at
+Differentiate KCL using $dV_{GS}=-dy$ and $dV_{DS}=dx-dy$:
 
-$$V_{in,s}=2\ \mathrm{V}-V_{TH}(V_{out,s}).$$
+$$\frac{dy}{dx}=\frac{g_{ds}}{1/R_1+(1+\eta)g_m+g_{ds}},\quad
+\eta=\frac{dV_{TH}}{dy}>0,\quad g_{ds,\mathrm{sat}}=\frac{\beta\lambda u^2}{2}>0.$$
 
-The two current expressions agree at the boundary. Their slope with respect to $V_{in}$ also goes to zero there, so the rising segment joins the plateau smoothly.
+Triode has $g_m=\beta dF$, $g_{ds}=\beta[(u-d)F+\lambda(ud-d^2/2)]$. At $d=u$ these match saturation $g_m=\beta uF$, $g_{ds}=\beta\lambda u^2/2$, so both slopes are continuous and nonzero. Only λ=0 gives a horizontal plateau.
 
-At the upper bound $2\,\mathrm V-V_{out}=V_{TH}(V_{out})$. Substitute $u=\sqrt{2|\phi_F|+V_{out}}$ to obtain
+The bound solves $2\,\mathrm V-y=V_{TH}(y)$. Substitute $t=\sqrt{0.9\,\mathrm V+y}$ to get $t^2+\gamma t=2\,\mathrm V+0.9\,\mathrm V-V_{TH0}+\gamma\sqrt{0.9\,\mathrm V}$. Its positive root gives 1.091815 V. Finite $k$ needs positive overdrive to supply the load, so output is lower. As $k\to\infty$ the limit is $\min(x,1.091815\,\mathrm V)$; as $k\to0$ transition input tends to 1.3 V. Omitting body effect gives a 1.3 V upper bound.
 
-$$u^2+\gamma u=2\,\mathrm V+2|\phi_F|-V_{TH0}+\gamma\sqrt{2|\phi_F|},\qquad V_{out}=u^2-2|\phi_F|.$$
+### 4. Computed examples
 
-The positive root gives $V_{out}=1.0918\ \mathrm{V}$. This bound is approached only as $\beta R_1\to\infty$. For finite positive load and size, the plateau is lower, potentially much lower; as $\beta R_1\to0$, $V_{out,s}\to0$ and $V_{in,s}\to1.3\ \mathrm{V}$. Without body effect the upper bound would be 1.3 V.
+| $k$ (V⁻¹) | $x_k$ (V) | $y_k$ (V) | $y(3\,\mathrm V)$ (V) |
+|---:|---:|---:|---:|
+| 1 | 1.21776 | 0.38016 | 0.40766 |
+| 10 | 1.14657 | 0.76317 | 0.78448 |
+| 100 | 1.11111 | 0.97260 | 0.98178 |
 
-### 4. Computed examples and transfer curves
+For $k=10\,\mathrm{V}^{-1}$, $u_k=x_k-y_k=0.38340\,\mathrm V$, giving $y_k=(10/2)(0.38340)^2(1+0.1\times0.38340)\approx0.76317\,\mathrm V$. Both slopes at transition are about 0.01278 V/V; output at 3 V is 0.78448 V. Since $k$ is unspecified, plotted values are illustrative.
 
-The numerical solutions use the unrounded square-root threshold law:
-
-| $\beta R_1$ (V⁻¹) | $V_{out,s}$ (V) | $V_{in,s}$ (V) |
-|---|---|---|
-| 1 | 0.3656 | 1.2207 |
-| 10 | 0.7581 | 1.1475 |
-| 100 | 0.9718 | 1.1112 |
-
-For $\beta R_1=10\ \mathrm{V^{-1}}$, substituting $V_{out,s}=0.7581\ \mathrm{V}$ gives $V_{TH}=0.8525\ \mathrm{V}$ and overdrive $0.3894\ \mathrm{V}$. The normalized load equation then yields $\tfrac12(10\ \mathrm{V^{-1}})(0.3894\ \mathrm{V})^2\approx 0.7581\ \mathrm{V}$, confirming the plateau and its units.
-
-![Output versus input voltage](/q/R017/solution-transfer.svg)
-
-Finite curves use the full triode/saturation equations. The dashed limiting curve is $V_{out}=\min(V_{in},1.0918\ \mathrm{V})$ for $\beta R_1\to\infty$, not an additional finite device. Nonzero channel-length modulation would give the plateau a slope; its value cannot be computed from the supplied data.
+![Solution curves](/q/R017/solution-transfer.svg)

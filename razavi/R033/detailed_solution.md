@@ -80,14 +80,14 @@ $$
 \tau=\frac{C_1}{\beta V_{ov}}=\frac{C_1}{\beta(2.3\ \mathrm{V})}.
 $$
 
-Let $E=e^{-(t-t_1)/\tau}$. Exponentiating and rearranging gives $V_X(1+E)=2V_{ov}E$, so
+Exponentiate both sides and solve for $V_X(t)$.
 
 $$
-V_X(t)=\frac{(4.6\ \mathrm{V})E}{1+E},
+V_X(t)=\frac{2V_{ov}}{1+e^{(t-t_1)/\tau}},
 \qquad t\ge t_1.
 $$
 
-At $t_1$, $E=1$ and $V_X=2.3\ \mathrm{V}$. For later times, $0<E<1$ so $0<V_X<2.3\ \mathrm{V}$, consistent with the triode assumption. As $E$ becomes small, $V_X\simeq(4.6\ \mathrm{V})e^{-(t-t_1)/\tau}$. In this tail the quadratic term is negligible and the channel behaves like a resistance $R_{on}=1/(\beta V_{ov})$, giving the time constant $R_{on}C_1=\tau$.
+At $t=t_1$, the denominator is 2, so $V_X=V_{ov}=2.3\ \mathrm{V}$. For later times, the denominator exceeds 2 and $0<V_X<V_{ov}$, as required in triode. In the tail, $t-t_1\gg\tau$ and $V_X\simeq(4.6\ \mathrm{V})e^{-(t-t_1)/\tau}$. In this tail the quadratic term is negligible and the channel behaves like a resistance $R_{on}=1/(\beta V_{ov})$, giving the time constant $R_{on}C_1=\tau$.
 
 As $V_X$ approaches 0 V, the other plate remains at 3 V, so $V_{C1}=V_X-V_{in}\to-3\ \mathrm{V}$. The X-side plate drops from $C_1(2\ \mathrm{V})$ to $C_1(-3\ \mathrm{V})$, so $M_1$ removes a total charge of $C_1(5\ \mathrm{V})$.
 
@@ -106,13 +106,28 @@ With $\beta = 1\ \mathrm{mA/V^2}$ and $C_1 = 1$ pF: $I_D = 2.65$ mA, the ramp sl
 | $t_1 + 4\tau$ = 2.76 ns | 0.08 | triode |
 | ∞ | 0 | triode, no current |
 
-(Triode values from $V_X = (4.6\ \mathrm{V})E/(1 + E)$: $E = e^{-1} = 0.368$ gives $1.69/1.368 = 1.24$ V, and so on.)
+For example, at $t=t_1+\tau$, $V_X=(4.6\ \mathrm{V})/(1+e)\approx1.24\ \mathrm{V}$.
 
-### Result
+### Discharge with the Table 2.1 value of $\lambda$
+
+The plotted example above uses $\lambda=0$. To use the Level 1 value $\lambda=0.1\ \mathrm{V^{-1}}$, multiply the current in each conducting region by $1+\lambda V_X$. The same KCL gives a curved saturation segment. Integrating $C_1\dot V_X=-(\beta V_{ov}^2/2)(1+\lambda V_X)$ from $V_X(0^+)=5\ \mathrm V$ gives
+
+$$
+1+\lambda V_X(t)=\bigl[1+\lambda V_X(0^+)\bigr]\exp\left(-\frac{\lambda\beta V_{ov}^2t}{2C_1}\right).
+$$
+
+Set $V_X(t_1)=V_{ov}$ for the transition. Below that voltage, separate variables in the triode equation. The two results are
+
+$$t_1=\frac{2C_1}{\lambda\beta V_{ov}^2}\ln\!\frac{1+\lambda V_X(0^+)}{1+\lambda V_{ov}},\qquad
+t-t_1=\frac{C_1}{\beta}\int_{V_X(t)}^{V_{ov}}\frac{dv}{v(V_{ov}-v/2)(1+\lambda v)}.$$
+
+For the same example, the normalized initial current is $I_D(0^+)/\beta=3.9675\ \mathrm{V^2}$. The transition occurs at 0.75029 ns instead of 1.02079 ns. At the transition, the common current is $(3.25335\ \mathrm{V^2})\beta$, so voltage and slope are continuous. As $V_X\to0$, the new factor tends to one and the tail still has $\tau=C_1/(\beta V_{ov})$.
+
+### Result for $\lambda=0$
 
 - $t < 0$: $V_X = 2$ V ($M_1$ off, $V_{in} = 0$).
 - $t = 0$: the step couples through $C_1$ and $V_X$ jumps to 3 + 2 = 5 V. Node X sees only $C_1$ (whose other plate is held by $V_{in}$) and the drain of $M_1$, so the jump is the full 3 V.
-- Phase 1: $M_1$ (now $V_{GS} = 3$ V) is saturated and discharges X with a constant current $\tfrac12\beta(2.3\ \mathrm{V})^2 = 2.645\,\beta\,\mathrm{V^2}$. $V_X$ ramps down linearly at $(2.65\,\beta\,\mathrm{V^2})/C_1$ until it reaches 2.3 V, at $t_1 \approx (1.02\,\mathrm{V^{-1}})C_1/\beta$.
+- Phase 1: $M_1$ (now $V_{GS} = 3$ V) is saturated and discharges X with a constant current $\tfrac12\beta(2.3\ \mathrm{V})^2 = 2.645\,\beta\,\mathrm{V^2}$. $V_X$ ramps down with slope $-(2.645\ \mathrm{V^2})\beta/C_1$ until it reaches 2.3 V, at $t_1 \approx (1.02\,\mathrm{V^{-1}})C_1/\beta$.
 - Phase 2: $M_1$ is in triode and $V_X$ decays roughly exponentially to 0 (time constant ≈ $C_1/((2.3\ \mathrm{V})\beta)$).
 - Final $C_1$ voltage: −3 V (X at 0, the other plate at 3 V).
 
