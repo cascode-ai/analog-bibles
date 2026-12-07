@@ -1,32 +1,27 @@
-# Golden Solution - R029
+# Reference answer - R029
 
 ## Reference answer
 
-$M_1$ (gate at 2 V) transfers charge from $C_1$ to $C_2$. Use the long-channel square-law model with $\lambda=0$. The initial current is
 
-$$I_X(0^+)=\tfrac12\beta(2-0.7)^2=(0.845\ \mathrm{V^2})\beta,$$
+With $V_X(0)=1\,\mathrm V$ and the original lower node $V_S(0)=3\,\mathrm V$, X is the effective source. Charge moves from $C_2$ to $C_1$: $V_X$ rises, $V_S$ falls, and the figure's $I_X<0$ tends upward to zero. For $\beta=\mu_nC_{ox}(W/L)$ and the specified body effect and $\lambda=0.1\,\mathrm{V^{-1}}$,
 
-and $I_X$ decreases to zero while $V_X$ falls and $V_S$ rises. Charge conservation gives $C_1(3-V_X)=C_2V_S$.
+$$I_X(0)=-(0.00682137\,\mathrm{V^2})\beta,\qquad
+C_1(V_X-1\,\mathrm V)=C_2(3\,\mathrm V-V_S).$$
 
-- Case 1, $C_2/C_1<r_{\mathrm{crit}}\approx1.748$: $M_1$ stays saturated and turns off as $V_S\to V_{S,\mathrm{off}}\approx1.092$ V. Final $V_X=3-1.092(C_2/C_1)$ V; the limiting threshold condition is $V_{GS}=V_{TH}$.
-- Case 2, $C_2/C_1>r_{\mathrm{crit}}$: $V_X$ reaches $V_S$ first, $M_1$ enters triode, and both nodes settle at $V_f=3C_1/(C_1+C_2)$.
+Let $c+V_{TH}(c)=2\,\mathrm V$, giving $c=1.09181495\,\mathrm V$. With $r=C_2/C_1$,
 
-At $C_2/C_1=r_{\mathrm{crit}}$, cut-off and node equalization coincide at $V_X=V_S=V_{S,\mathrm{off}}$. The normalized figures use $\beta=1\ \mathrm{mA/V^2}$ and $C_1=1$ pF.
+$$r_{crit}=\frac{c-1\,\mathrm V}{3\,\mathrm V-c}=0.04811638.$$
 
-## Answer figures
+- $r<r_{crit}$: triode equalization at $V_X=V_S\to(1+3r)/(1+r)\,\mathrm V$.
+- $r>r_{crit}$: reverse saturation until $V_X\to c$, $V_S\to3\,\mathrm V-(c-1\,\mathrm V)/r$.
+- Equality: both limits coincide at $c$.
 
-![V_X versus time](/q/R029/solution-vx.svg)
+These are ideal channel-model limits, neglecting subthreshold and junction leakage. The figures use $\beta=1\,\mathrm{mA/V^2}$ and $C_1=1\,\mathrm{pF}$.
 
-![I_X versus time](/q/R029/solution-ix.svg)
+![V_X waveform](/q/R029/solution-vx.svg)
 
-The curves use the stated MOS model with $\lambda=0$ and show $V_X$ in volts and $I_X$ in milliamperes.
+![I_X waveform](/q/R029/solution-ix.svg)
 
 ## Grading notes
 
-+2: charge transfer from $C_1$ to $C_2$ through $M_1$, initial $I_X=\tfrac12\beta(1.3\ \mathrm{V})^2$, $V_X$ falling and $V_S$ rising, and a correct stopping mechanism with charge-consistent final voltages.
-
-+1: correct mechanism and final-value logic but no explicit charge-conservation expression.
-
-0: final value wrong through an arithmetic slip, but the mechanism is right.
-
--2 (asserted as fact): $V_X$ discharged to 0 V, $C_2$ ignored (source treated as grounded), or $I_X$ increasing.
++2: source/drain interchange, negative initial current with given λ, new charge conservation, rising X and correct ratio-dependent limits. +1: correct direction and mechanism but missing conservation or a branch. 0: arithmetic error with valid mechanism. −2: asserts the old positive-current discharge, a grounded source, or the old ratio boundary. Signed current increasing from a negative value toward zero is correct.

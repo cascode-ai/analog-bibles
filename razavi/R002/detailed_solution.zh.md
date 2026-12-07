@@ -4,20 +4,18 @@
 
 ### 第 1 步 — 模型与近似
 
-题目已说明两个器件均处于饱和区。令 $I=|I_D|$、$V_{ov}=|V_{GS}|-|V_{TH}|>0$。包含一阶 CLM 的平方律模型为
+为求常用数值，先假设两个器件均在强反型饱和区。仅凭给定的电流和尺寸比，无法确定工作区和精确的小信号参数。令 $I=|I_D|$、$V_{ov}=|V_{GS}|-|V_{TH}|>0$。包含一阶 CLM 的平方律模型为
 
 $$
-I_0=\tfrac12\beta V_{ov}^2,\quad \beta=\mu C_{ox}(W/L),\quad
-I=|I_D|=I_0(1+\lambda|V_{DS}|).
+F=1+\lambda|V_{DS}|,\quad \beta=\mu C_{ox}(W/L),\quad I=\tfrac12\beta V_{ov}^2F.
 $$
 $$
-\begin{aligned}
-g_m&\approx\frac{\partial I_0}{\partial V_{ov}}=\beta V_{ov}, & V_{ov}&\approx\sqrt{2I/\beta},\\
-g_m&\approx\sqrt{2\beta I}, &
-g_o&=\frac{\partial I}{\partial |V_{DS}|}=\lambda I_0=\frac{\lambda I}{1+\lambda|V_{DS}|},\\
-r_O&=\frac{1}{g_o}=\frac{1+\lambda|V_{DS}|}{\lambda I}\approx\frac{1}{\lambda I}.
-\end{aligned}
+V_{ov}=\sqrt{\frac{2I}{\beta F}},\qquad
+g_m=\beta V_{ov}F=\sqrt{2\beta I F},\qquad
+g_o=\frac{\lambda I}{F},\qquad r_O=\frac{F}{\lambda I}.
 $$
+
+固定漏源电压和体偏，对过驱动电压求导得到栅跨导。在固定栅偏和体偏时对漏源电压求导，得到 $g_o=\lambda\beta V_{ov}^2/2=\lambda I/F$。
 
 数值答案采用通常的 $\lambda|V_{DS}|\ll1$ 近似：求 $V_{ov}$ 和 $g_m$ 时忽略 CLM 对直流电流的修正，但保留其一阶导数以得到有限的 $r_O$。题目未给出 $V_{DS}$，因此无法计算修正因子，也无法定量判断此近似的精度。
 
@@ -38,7 +36,7 @@ r_{O,p}&\approx\frac{1}{(0.2\ \mathrm{V^{-1}})(0.5\ \mathrm{mA})}=10\ \mathrm{k\
 \end{aligned}
 $$
 
-由 $V_{ov}=2I/g_m$ 得 NMOS、PMOS 的过驱动电压分别为 0.273 V、0.510 V。饱和条件要求 $|V_{DS}|\ge V_{ov}$，题设的工作状态意味着这些条件满足。由于 $\mathrm S\cdot\Omega=1$，本征增益无量纲。
+由 $V_{ov}=2I/g_m$ 得 NMOS、PMOS 的过驱动电压分别为 0.273 V、0.510 V。饱和条件要求 $|V_{DS}|\ge V_{ov}$，表中数值以满足上述近似下限为条件。题目未给漏源电压，无法检验这个假设。由于 $\mathrm S\cdot\Omega=1$，本征增益无量纲。
 
 ### 第 3 步 — 本征增益的含义
 

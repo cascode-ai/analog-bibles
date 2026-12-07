@@ -2,45 +2,28 @@
 
 ## Reference answer
 
-Use $\beta=\mu_nC_{ox}W/L$, neglect channel-length modulation, and take $g_m$ as the positive magnitude of gate transconductance. Numerical voltage expressions below use volts.
+For $0\le V_X<1$ V the $V_X$ terminal is the source, the channel is in triode, and $I_X<0$ by the arrow. Let $d=1-V_X$, $u=1.9-V_X-V_{TH}(V_X)$, with
+$$V_{TH}(V_{SB})=0.7+0.45\bigl(\sqrt{0.9+V_{SB}}-\sqrt{0.9}\bigr).$$
+The triode expressions are $I_X/\beta=-(ud-d^2/2)$ and $g_m/\beta=d$, where $\beta=\mu_n C_{ox}W/L$. Both quantities pass through zero at 1 V.
 
-### $0\le V_X<1$ V: reverse current, triode
+Above 1 V the 1 V node becomes the source. Write $d=V_X-1$, $u=0.9-V_{TH}(1)\approx0.006625$ V and $F=1+0.1d$. Use the same factor on both upper branches as a continuous first-order interpolation at $d=u$:
+$$
+(I_X/\beta,g_m/\beta)=
+\begin{cases}
+\bigl((ud-d^2/2)F,dF\bigr),&0<d<u,\\
+\bigl(\tfrac12u^2F,uF\bigr),&d\ge u.
+\end{cases}
+$$
+Saturation starts at 1.006625 V. At 3 V, $I_X/\beta\approx2.634\times10^{-5}\ \mathrm{V^2}$ and $g_m/\beta\approx0.007950$ V. The tiny overdrive limits the accuracy of this square-law estimate.
 
-The $V_X$ terminal is the source; $I_X=-I_D$. Body effect gives:
-
-$$V_{TH}=0.7+0.45\left(\sqrt{0.9+V_X}-\sqrt{0.9}\right).$$
-
-Since $0.700\le V_{TH}<0.893375<0.9$ V, the device stays in triode:
-
-$$I_X=-\beta\left[(1.9-V_X-V_{TH})(1-V_X)-\frac12(1-V_X)^2\right],\qquad g_m=\beta(1-V_X).$$
-
-| $V_X$ (V) | $I_X/\beta$ (V²) | $g_m/\beta$ (V) |
-|---|---|---|
-| 0 | −0.70000 | 1.00 |
-| 0.5 | −0.17223 | 0.50 |
-| 1 | 0 | 0 |
-
-### $1<V_X<1.006625$ V: source swap, short triode interval
-
-The 1-V terminal becomes the source. The threshold is $0.893375$ V and the overdrive $V_{ov}=V_{GS}-V_{TH}=0.006625$ V, approximately:
-
-$$I_X=\beta\left[V_{ov}(V_X-1)-\frac12(V_X-1)^2\right],\qquad g_m=\beta(V_X-1).$$
-
-### $1.006625\lesssim V_X\le3$ V: saturation
-
-$$I_X=\frac12\beta V_{ov}^2\approx\beta(2.195\times10^{-5}\ \mathrm{V^2}),\qquad g_m=\beta V_{ov}\approx\beta(0.006625\ \mathrm V).$$
-
-Current rises from negative values to zero at 1 V, then to a tiny positive plateau. Transconductance falls linearly to zero at 1 V, then rises to its small plateau. The 6.6-mV overdrive makes the plateau a formal square-law estimate; weak-inversion behavior is not accurately modeled.
-
-The two required quantities have separate axes below, with enlarged views of the short interval. Only the plotted scale uses $\beta=1\ \mathrm{mA/V^2}$; multiply both vertical scales by $\beta/(1\ \mathrm{mA/V^2})$ for another size.
-
-![R007: current and gate transconductance, full sweep and enlarged transition](/q/R007/solution-curves.svg)
+![Current and gate transconductance curves](/q/R007/solution-curves.svg)
 
 ## Grading notes
 
-- +2: correct source swap, negative triode current below 1 V, zero crossing, body-effect threshold and near-zero upper plateaus; identify $g_m$ separately from $dI_X/dV_X$.
-- +1: correct qualitative analysis without numbers, or consistent omission of body effect (saturation starts at 1.2 V, $I_X/\beta=0.020$ V² and $g_m/\beta=0.200$ V).
-- 0: omits the negative-current interval while the upper interval is correct.
-- −2: asserts positive current below 1 V, a large upper plateau, or a fixed source at the 1-V terminal throughout.
++2: Correct source swap, signed reverse triode current, zero crossing, body effect and short upper triode segment. Include the slight CLM rise in saturation, or show a nearly zero segment and explain the weak-overdrive limitation. Distinguish gate transconductance from the sweep derivative.
 
-Approximately zero upper plateaus are acceptable when the near-threshold model limitation is stated.
++1: Main regions and trends correct with one numerical or model error.
+
+0: Only one curve or part of the operating range.
+
+−2: Incorrect essential region, direction or trend.

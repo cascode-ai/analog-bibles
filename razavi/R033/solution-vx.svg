@@ -30,7 +30,9 @@
 <line x1="700.000" y1="382.000" x2="700.000" y2="389.000" stroke="#253a4b" stroke-width="1"/>
 <text x="700.000" y="409.000" font-size="13" text-anchor="middle" >4</text>
 <text x="395.000" y="438.000" font-size="16" text-anchor="middle" >t (ns)</text>
-<text x="29.000" y="257.000" font-size="16" text-anchor="middle" transform="rotate(-90 29 257)">V_X (V)</text>
+<text x="12.000" y="257.000" font-size="16" text-anchor="middle" transform="rotate(-90 29 257)">V</text>
+<text x="22.000" y="261.000" font-size="11" text-anchor="middle" transform="rotate(-90 29 257)">X</text>
+<text x="41.000" y="257.000" font-size="16" text-anchor="middle" transform="rotate(-90 29 257)">(V)</text>
 <line x1="90.000" y1="277.455" x2="700.000" y2="277.455" stroke="#ad4d32" stroke-width="1.3" stroke-dasharray="6 5"/>
 <line x1="90.000" y1="291.091" x2="169.565" y2="291.091" stroke="#253a4b" stroke-width="2"/>
 <polyline points="169.565,154.727 304.931,277.455" fill="none" stroke="#1769aa" stroke-width="3"/>

@@ -127,3 +127,16 @@ With $\beta = 1\ \mathrm{mA/V^2}$ and $C_1 = 1$ pF: $I_D = 2.65$ mA, ramp slope 
 **Common mistake:** Claiming $M_1$ is off after the step. Before the step its source was at 3 V (equal to its gate); after it the source is at 0 V, so $V_{GS} = 3$ V.
 
 **Common mistake:** Ending at a nonzero voltage such as 2.3 V. That only marks the change from saturation to triode; with the gate 3 V above the source, the channel conducts until $V_{DS} = 0$.
+
+### Discharge with the Table 2.1 value of $\lambda$
+
+The plotted example above uses $\lambda=0$. To use the Level 1 value $\lambda=0.1\ \mathrm{V^{-1}}$, multiply the current in each conducting region by $1+\lambda V_X$. The same KCL gives a curved saturation segment. Integrating $C_1\dot V_X=-K(1+\lambda V_X)$ from $V_X(0^+)=3\ \mathrm V$ gives
+
+$$V_X(t)+\frac1{\lambda}=\left(V_X(0^+)+\frac1{\lambda}\right)e^{-\lambda Kt/C_1},\qquad K=\tfrac12\beta(2.3\ \mathrm V)^2.$$
+
+Set $V_X(t_1)=2.3\ \mathrm V$ for the transition. Below that voltage, separate variables in the triode equation. The two results are
+
+$$t_1=\frac{C_1}{\lambda K}\ln\!\frac{1+\lambda V_X(0^+)}{1+\lambda(2.3\ \mathrm V)},\qquad
+t-t_1=\frac{C_1}{\beta}\int_{V_X(t)}^{2.3\ \mathrm V}\frac{dv}{v(2.3\ \mathrm V-v/2)(1+\lambda v)}.$$
+
+For the same example, the normalized initial current is $I_D(0^+)/\beta=3.4385\ \mathrm{V^2}$. The transition occurs at 0.20926 ns instead of 0.26465 ns. At the transition, the common current is $(3.25335\ \mathrm{V^2})\beta$, so voltage and slope are continuous. As $V_X\to0$, the new factor tends to one and the tail still has $\tau=C_1/[\beta(2.3\ \mathrm V)]$.

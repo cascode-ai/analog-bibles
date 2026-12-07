@@ -1,48 +1,60 @@
 # Detailed solution - R021
 
-**Approach:** Treat the bulk as the input. First solve the MOS-only operating point with a stated load, then mark the range where the source–bulk junction makes that model incomplete.
+**Approach:** Find the source and the body-dependent threshold, solve the resistor load equation, and sketch the part of the sweep covered by the channel-only model.
 
-### Model and terminal voltages
+### Terminal voltages and model
 
-The gate and the physical source are fixed at 2 V and 1 V, respectively:
-$$V_{GS}=1\,\mathrm V,\qquad V_{SB}=1\,\mathrm V-V_{in},\qquad V_{out}=3\,\mathrm V-R_1I_D.$$
-Define $\beta=\mu_nC_{ox}W/L$ in $\mathrm{A/V^2}$ and take $\lambda=0$. With junction current omitted,
-$$V_{TH}=0.7\,\mathrm V+0.45\,\mathrm{V^{1/2}}\left(\sqrt{1.9\,\mathrm V-V_{in}}-\sqrt{0.9\,\mathrm V}\right).$$
+The gate is fixed at 2 V, one channel terminal is fixed at 1 V, and the body is driven by $V_{in}$. First neglect junction currents. If $V_{out}$ approaches 1 V from above, $V_{DS}$ and the channel current approach zero, while $R_1$ still supplies $(3\,\mathrm V-V_{out})/R_1>0$. Below 1 V the channel current from the fixed terminal would also flow into the output. Thus the channel-only operating point is above 1 V and the fixed terminal is the operating source.
 
-### Saturation branch and load boundary
+The Level 1 threshold equation is
 
-For saturation,
-$$I_D=\frac{\beta}{2}(1\,\mathrm V-V_{TH})^2,\qquad V_{out}=3\,\mathrm V-R_1I_D,$$
-and
-$$V_{out}\ge2\,\mathrm V-V_{TH}.$$
+$$V_{TH}=V_{TH0}+\gamma\left[\sqrt{2\Phi_F+V_{SB}}-\sqrt{2\Phi_F}\right].$$
 
-At $V_{in}=0$, $V_{TH}=0.8934\,\mathrm V$ and $V_{ov}=1-V_{TH}=0.1066\,\mathrm V$. Substitution into the saturation condition gives
-$$\beta R_1\le\frac{2(1+V_{TH})}{V_{ov}^2}=333.1\,\mathrm{V^{-1}}.$$
-At $V_{in}=1.0\,\mathrm V$, the corresponding limit is $37.8\,\mathrm{V^{-1}}$. At $V_{in}=1.5\,\mathrm V$, $V_{TH}=0.5577\,\mathrm V$, $V_{ov}=0.4423\,\mathrm V$, and the limit is $15.9\,\mathrm{V^{-1}}$. Thus a load with $\beta R_1=10\,\mathrm{V^{-1}}$ stays saturated through 1.5 V, while $\beta R_1=30\,\mathrm{V^{-1}}$ can enter triode as $V_{in}$ rises.
+Substitute $V_{TH0}=0.7\,\mathrm V$, $\gamma=0.45\,\mathrm{V^{1/2}}$, $2\Phi_F=0.9\,\mathrm V$ and $V_{SB}=1\,\mathrm V-V_{in}$. On $0\le V_{in}\le1\,\mathrm V$, $V_{TH}$ decreases from 0.8934 to 0.7000 V. With $V_{GS}=1\,\mathrm V$, the overdrive $V_{OV}=V_{GS}-V_{TH}$ is already positive at the start and grows from 0.1066 to 0.3000 V. The source–body junction is reverse-biased or at zero bias in this interval.
 
-For the light-load example $\beta R_1=10\,\mathrm{V^{-1}}$,
-$$V_{out}(0)=3-\frac{10}{2}(0.1066\,\mathrm V)^2=2.943\,\mathrm V,$$
-and at $V_{in}=1.5\,\mathrm V$,
-$$V_{out}=3-\frac{10}{2}(0.4423\,\mathrm V)^2=2.022\,\mathrm V.$$
+### Load equation and region test
 
-### Triode branch
+Define $\beta=\mu_n C_{ox}W/L$ (in $\mathrm{A/V^2}$) and $V_{DS}=V_{out}-1\,\mathrm V$. With $\lambda=0.1\,\mathrm{V^{-1}}$, use the continuous Level 1 channel model. KCL equates the resistor and channel currents.
 
-When the saturation inequality fails, use
-$$I_D=\beta\left[(1\,\mathrm V-V_{TH})(V_{out}-1\,\mathrm V)-\frac{(V_{out}-1\,\mathrm V)^2}{2}\right],$$
-together with
-$$V_{out}=3\,\mathrm V-R_1I_D.$$
-This branch keeps $V_{out}$ above the 1 V source and flattens the transfer curve for heavier loads. For example, $\beta R_1=30\,\mathrm{V^{-1}}$ gives $V_{out}=1.65\,\mathrm V$ at $V_{in}=1\,\mathrm V$ and about $1.17\,\mathrm V$ at $1.5\,\mathrm V$. A very heavy load such as $\beta R_1=1000\,\mathrm{V^{-1}}$ starts close to 1 V.
+$$\frac{3\,\mathrm V-V_{out}}{R_1}=
+\begin{cases}
+\dfrac{\beta}{2}V_{OV}^2(1+\lambda V_{DS}), & V_{DS}\ge V_{OV},\\
+\beta\left(V_{OV}V_{DS}-\dfrac{V_{DS}^2}{2}\right)(1+\lambda V_{DS}), & 0<V_{DS}<V_{OV}.
+\end{cases}$$
 
-### Slope, forward bias and conclusion
+In saturation, substitute $V_{out}=1\,\mathrm V+V_{DS}$ and solve the linear equation for $V_{DS}$.
 
-On a saturated MOS branch,
-$$\frac{dV_{out}}{dV_{in}}=-R_1g_{mb},\qquad g_{mb}=\eta g_m,$$
-where
-$$g_m=\beta(1\,\mathrm V-V_{TH}),\qquad \eta=\frac{0.45\,\mathrm{V^{1/2}}}{2\sqrt{1.9\,\mathrm V-V_{in}}}.$$
-As $V_{in}$ increases, $V_{TH}$ decreases, so $g_m$ and $\eta$ increase. The negative slope becomes steeper and the saturated curve is concave down. In the triode branch the load limits the current and the curve flattens toward 1 V.
+$$V_{DS}=\frac{2\,\mathrm V-\beta R_1 V_{OV}^2/2}{1+\lambda\beta R_1 V_{OV}^2/2},\qquad V_{out}=1\,\mathrm V+V_{DS}.$$
 
-For $V_{in}>1\,\mathrm V$, the source–bulk junction is forward biased. A weakly forward-biased junction may have a small current over part of the 1–1.5 V interval, while stronger forward bias can activate the parasitic lateral npn and pull $V_{out}$ lower. The current scale depends on junction, temperature and device parameters that are not supplied. The shaded 1.5–3 V region in the figure is therefore left unquantified.
+Set $V_{DS}=V_{OV}$ to find the upper limit on $\beta R_1$ for saturation at a given input.
 
-![V_out versus V_in](/q/R021/solution-vout.svg)
+$$(\beta R_1)_{\mathrm{sat,max}}=\frac{2(2\,\mathrm V-V_{OV})}{V_{OV}^2(1+\lambda V_{OV})}.$$
 
-The figure shows dense MOS-only samples for $\beta R_1=10$, $30$ and $1000\,\mathrm{V^{-1}}$. The curves are illustrative through 1.5 V, with the 1 V source shown as the lower bound.
+At $V_{in}=0$ the limit is about $329.6\,\mathrm{V^{-1}}$. At 1 V it is $36.68\,\mathrm{V^{-1}}$. For example, with $\beta R_1=10\,\mathrm{V^{-1}}$ and $V_{in}=1\,\mathrm V$, the term $\beta R_1 V_{OV}^2/2$ is 0.450 V. Then $V_{DS}=1.550\,\mathrm V/1.045=1.483\,\mathrm V$ and $V_{out}=2.483\,\mathrm V$. The computed $V_{DS}$ exceeds 0.300 V, as saturation requires.
+
+### Triode and slope
+
+If the saturation test fails, solve the triode load equation with $0<V_{DS}<V_{OV}$. Its load current decreases with $V_{DS}$, and its channel current increases, giving a unique root. For $\beta R_1=100\,\mathrm{V^{-1}}$, the equality in the region test occurs at $V_{in}\approx0.4688\,\mathrm V$ and $V_{out}\approx1.189\,\mathrm V$. The two current laws and their first partial derivatives agree at $V_{DS}=V_{OV}$, so the slope is continuous there. For $\beta R_1=1000\,\mathrm{V^{-1}}$, solving the triode equation gives the following low output levels.
+
+| $\beta R_1$ (units $\mathrm{V^{-1}}$) | $V_{out}$ at $V_{in}=0$ (V) | $V_{out}$ at $V_{in}=1\,\mathrm V$ (V) | Region over the sweep |
+| --- | --- | --- | --- |
+| 10 | 2.932 | 2.483 | Saturation |
+| 100 | 2.355 | 1.073 | Saturation to triode |
+| 1000 | 1.0205 | 1.0067 | Triode |
+
+For the slope, $dV_{GS}=0$, $dV_{BS}=dV_{in}$, and $dV_{DS}=dV_{out}$. Equate the incremental resistor current to the incremental channel current and rearrange.
+
+$$-\frac{dV_{out}}{R_1}=g_{mb}\,dV_{in}+g_{ds}\,dV_{out},\qquad
+\frac{dV_{out}}{dV_{in}}=-\frac{R_1g_{mb}}{1+R_1g_{ds}}<0.$$
+
+Here $g_{mb}=\eta g_m$ with $\eta=\gamma/[2\sqrt{2\Phi_F+V_{SB}}]$, and $g_{ds}$ is the channel output conductance. In saturation $g_m=\beta V_{OV}(1+\lambda V_{DS})$ and $g_{ds}=\lambda\beta V_{OV}^2/2$. Substituting the saturation solution shows that $g_{mb}$ increases as $V_{in}$ rises. Its factor $V_{OV}/(1+\lambda\beta R_1 V_{OV}^2/2)$ increases over the saturation range. The magnitude of the slope is proportional to $\eta V_{OV}/(1+\lambda\beta R_1 V_{OV}^2/2)^2$. As $V_{in}$ increases, $\eta$ and $V_{OV}$ increase. The $V_{OV}$-dependent factor also increases because $\lambda\beta R_1 V_{OV}^2/2<0.2$ in saturation by the region test. Thus the curve bends downward in saturation.
+
+### Forward-biased junctions
+
+At $V_{in}=1\,\mathrm V$ the source–body junction is at zero bias. Above this input it is forward-biased. While $1\,\mathrm V<V_{in}<V_{out}$, the drain–body junction remains reverse-biased. With significant injection at the source, the drain can collect electrons through the lateral npn, drawing additional current from the output. When $V_{in}>V_{out}$ the drain–body junction becomes forward-biased and supplies current to the output. That contribution limits the downward excursion and can turn the output upward if it dominates. The load, junction parameters and bipolar collection determine the actual continuation.
+
+### Result
+
+The illustrated channel-only branches fall up to $V_{in}=1\,\mathrm V$ with load-dependent levels. The shaded region extends to 3 V and needs a junction model for a quantitative curve.
+
+![Output versus bulk input](/q/R021/solution-vout.svg)

@@ -2,41 +2,29 @@
 
 ## Reference answer
 
-Use $\beta_p=\mu_pC_{ox}W/L$ and neglect CLM. The PMOS body-effect threshold is: The square-law model neglects channel-length modulation ($\lambda=0$), and $g_m=\partial |I_D|/\partial V_{SG}$ at fixed $V_{SD}$ and body bias.
+The PMOS is off up to $V_X\approx1.9816$ V. During conduction the $V_X$ terminal is the source. With voltages in volts let
+$$
+d=V_X-1.9,\qquad u=V_X-1-\bigl[0.8+0.4(\sqrt{3.8-V_X}-\sqrt{0.8})\bigr],\qquad
+F=1+0.2d.
+$$
+The saturation-to-triode boundary is $d=u$ at $V_X\approx2.4903$ V. The arrow gives positive $I_X$. With $\beta_p=\mu_p C_{ox}W/L$, the plotted continuous approximation gives
+$$
+(I_X/\beta_p,g_m/\beta_p)=
+\begin{cases}
+\bigl(\tfrac12u^2F,uF\bigr),&0<u\le d,\\
+\bigl((ud-d^2/2)F,dF\bigr),&u>d .
+\end{cases}
+$$
+The factor $F$ implements first-order CLM in saturation. The sketch also uses it on the triode branch to match the boundary. At 2.3 V the normalized values are 0.07308 V² and 0.3973 V. At 3 V this interpolation gives 0.8723 V² and 1.342 V. The unmodulated triode formula gives 0.715 V² and 1.10 V at 3 V.
 
-$$|V_{TH}|=|V_{TH0}|+\gamma\left(\sqrt{2|\phi_F|+V_{BS}}-\sqrt{2|\phi_F|}\right).$$
-
-While conducting, the general drain-current magnitude and gate-transconductance relations are:
-
-Saturation:
-
-$$|I_D|=\frac12\beta_p(V_{SG}-|V_{TH}|)^2,\qquad g_m=\beta_p(V_{SG}-|V_{TH}|).$$
-
-Triode:
-
-$$|I_D|=\beta_p\left[(V_{SG}-|V_{TH}|)V_{SD}-\frac12V_{SD}^2\right],\qquad g_m=\beta_pV_{SD}.$$
-
-Both quantities are zero in cutoff within the square-law model. On the conducting branch with body effect included, current follows the given arrow, so $I_X=|I_D|$.
-
-Substituting the given parameters gives:
-
-For $V_X\le1.9$ V the source is the 1.9-V terminal: $V_{SG}=0.9$ V but $|V_{TH}|=0.994$ V, so the PMOS is off.
-
-For $V_X>1.9$ V the source is the $V_X$ terminal. With voltages in V,
-$$|V_{TH}|=0.8+0.4(\sqrt{3.8-V_X}-\sqrt{0.8}),\quad V_{SG}=V_X-1,\quad V_{SD}=V_X-1.9.$$
-Turn-on solves $V_X-1=|V_{TH}|$ at about 1.982 V; the saturation/triode boundary solves $|V_{TH}|=0.9$ V at about 2.490 V.
-
-| Range (V) | $I_X/\beta_p$ (V²) | $g_m/\beta_p$ (V) |
-|---|---|---|
-| $V_X\le1.982$ | 0 | 0 |
-| $1.982<V_X\le2.490$ | $\tfrac12(V_X-1-|V_{TH}|)^2$ | $V_X-1-|V_{TH}|$ |
-| $2.490<V_X\le3$ | $(V_X-1-|V_{TH}|)(V_X-1.9)-\tfrac12(V_X-1.9)^2$ | $V_X-1.9$ |
-
-Current is positive along the arrow. At 3 V, $I_X/\beta_p=0.715\ \mathrm{V^2}$ and $g_m/\beta_p=1.10\ \mathrm{V}$. Without body effect there is reverse saturation below 1.8 V, reverse triode from 1.8 to 1.9 V, a zero crossing at 1.9 V, and forward triode above 1.9 V.
-
-
-![R009 answer curves](/q/R009/solution-curves.svg)
+![Current and gate transconductance curves](/q/R009/solution-curves.svg)
 
 ## Grading notes
 
-+2: PMOS recognized with source = higher-potential terminal; body effect (bulk at 3 V) keeps $M_1$ off up to ≈ 1.98 V (±0.05 V); conduction above with $I_X > 0$, saturation then triode (transition ≈ 2.5 V), $I_X$ ≈ $0.7\beta_p$ at 3 V; $g_m$ rising from 0 to ≈ $1.1\beta_p$. +1: body effect neglected (small $-0.005\beta_p\,\mathrm{V^2}$ region below 1.8 V, zero crossing at 1.9 V) with an otherwise correct analysis, or correct regions without values. 0: correct turn-on but the region of operation above it wrong. -2 (asserted as fact): $M_1$ treated as an NMOS, source fixed at the 1.9-V node for all $V_X$, or large conduction for small $V_X$.
++2: Identify the PMOS source, current sign and both boundaries (about 1.982 and 2.490 V). Include saturation CLM and state the triode approximation or matching convention. Both curves and the numbers must agree with the chosen model.
+
++1: Main regions and trends correct with one numerical or model error.
+
+0: Only one curve or part of the operating range.
+
+−2: Incorrect essential region, direction or trend.

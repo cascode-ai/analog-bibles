@@ -18,24 +18,24 @@ $$V_{X,\mathrm{off}}=V_{DD}-\frac{|V_{TH}|}{k}.$$
 
 If $kV_{DD}\le|V_{TH}|$, the whole sweep is off. Otherwise the conducting interval is $0\le V_X<V_{X,\mathrm{off}}$; at and above cutoff, the ideal model gives $I_X=g_m=0$.
 
-### 3. Current and intrinsic transconductance
+### Current, transconductance and curvature
 
-For the conducting branch, neglect channel-length modulation. Apply the saturation square law and take its gate derivative at fixed $V_{SD}$ and fixed bulk bias.
+Use the stated Level 1 model. Define $\beta_p=\mu C_{ox}W/L$ and $\lambda=0.2\,\mathrm{V}^{-1}$. Here $V_T=|V_{TH}|=0.8\,\mathrm V$ is the positive threshold magnitude and $u$ the overdrive. Use the conducting equations only for $u>0$:
 
-$$I_X=\frac{\beta_p}{2}(V_{SG}-|V_{TH}|)^2,\qquad
-g_m=\left.\frac{\partial I_X}{\partial V_{SG}}\right|_{V_{SD},V_{SB}}
-=\beta_p(V_{SG}-|V_{TH}|).$$
+$$u=k(V_{DD}-V_X)-V_T,\quad d=V_{DD}-V_X,\quad F=1+\lambda d,\quad
+I_X=\frac{\beta_p}{2}u^2F,\quad g_m=\beta_p uF.$$
 
-Substituting the divider relation gives the overdrive $V_{SG}-|V_{TH}|=k(V_{DD}-V_X)-|V_{TH}|$. Thus $g_m$ is positive and the two curves have slopes
+$$\frac{dI_X}{dV_X}=-kg_m-\frac{\beta_p\lambda u^2}{2},\quad
+\frac{dg_m}{dV_X}=-\beta_p(kF+\lambda u),$$
+$$\frac{d^2I_X}{dV_X^2}=\beta_p(k^2F+2\lambda ku)>0,\quad
+\frac{d^2g_m}{dV_X^2}=2\beta_pk\lambda>0.$$
 
-$$\frac{dg_m}{dV_X}=-\beta_p k,\qquad \frac{dI_X}{dV_X}=-k g_m.$$
+The positive intrinsic $g_m$ is a gate-voltage partial derivative at fixed drain and body biases, distinct from the negative sweep slope. Both curves decrease with upward curvature. Current joins zero tangentially; $g_m$ is continuous with a slope change at cutoff. With the stated λ, current is not exactly quadratic in input and transconductance is not straight.
 
-The current falls with positive curvature $d^2I_X/dV_X^2=\beta_p k^2$ and joins the zero-current segment tangentially. The transconductance joins its zero segment with a change of slope.
+### Example and curves
 
-### 4. Example and sketch
+The plot uses $R_1=R_2$ and $\beta_p=1\,\mathrm{mA/V^2}$. At $V_X=0$, $u=0.7\,\mathrm V$ and $F=1.6$, so $I_X=(1/2)(0.7)^2(1.6)=0.392\,\mathrm{mA}$ and $g_m=1(0.7)(1.6)=1.120\,\mathrm{mS}$. Cutoff is 1.400 V.
 
-For the plot, take $R_1=R_2$ and $\beta_p=1\,\mathrm{mA/V^2}$. Cutoff is at $1.4\,\mathrm{V}$. At $V_X=0$, the overdrive is $1.5\,\mathrm{V}-0.8\,\mathrm{V}=0.7\,\mathrm{V}$, so $I_X=0.245\,\mathrm{mA}$ and $g_m=0.700\,\mathrm{mS}$.
+![Solution curves](/q/R011/solution-curves.svg)
 
-![Drain current and intrinsic transconductance](/q/R011/solution-curves.svg)
-
-The device size is illustrative. At a fixed divider ratio both quantities scale with $\beta_p$. The square-law model omits subthreshold leakage.
+Size is illustrative; both quantities scale with β for the same divider ratio. Subthreshold leakage is neglected.

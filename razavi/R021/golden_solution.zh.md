@@ -1,27 +1,27 @@
-# Golden Solution - R021
+# 参考答案 - R021
 
 ## 参考答案
 
-栅极和源极使 $V_{GS}=1\,\mathrm V$ 固定，衬底输入给出
-$$V_{SB}=1\,\mathrm V-V_{in},\qquad V_{out}=3\,\mathrm V-R_1I_D.$$
+$0\le V_{in}\le1\,\mathrm V$ 时，源极为 1 V，栅极为 2 V。因此 $V_{GS}=1\,\mathrm V$、$V_{SB}=1\,\mathrm V-V_{in}$、$V_{DS}=V_{out}-1\,\mathrm V$。采用表 2.1，定义 $\beta=\mu_nC_{ox}W/L$，取 $\lambda=0.1\,\mathrm{V^{-1}}$。体效应使 $V_{TH}$ 从 0.893 V 降至 0.700 V，因而过驱动 $V_{OV}=V_{GS}-V_{TH}$ 增大。
 
-在饱和区，
-$$I_D=\frac{\beta}{2}(1\,\mathrm V-V_{TH})^2,\qquad V_{out}\ge2\,\mathrm V-V_{TH}.$$
-当 $V_{in}=0$ 时，$V_{TH}=0.8934\,\mathrm V$，饱和条件允许 $\beta R_1\le333.1\,\mathrm{V^{-1}}$。取 $\beta R_1=10\,\mathrm{V^{-1}}$，$V_{in}=0$ 时 $V_{out}=2.943\,\mathrm V$，在 1.5 V 时为 2.022 V。中等负载可能进入线性区，曲线在 1 V 源极电位之上变平。
+$$\frac{3\,\mathrm V-V_{out}}{R_1}=
+\begin{cases}
+\dfrac{\beta}{2}V_{OV}^2(1+\lambda V_{DS}), & V_{DS}\ge V_{OV},\\
+\beta\left(V_{OV}V_{DS}-\dfrac{V_{DS}^2}{2}\right)(1+\lambda V_{DS}), & 0<V_{DS}<V_{OV}.
+\end{cases}$$
 
-线性区方程为
-$$I_D=\beta\left[(1\,\mathrm V-V_{TH})(V_{out}-1\,\mathrm V)-\frac{(V_{out}-1\,\mathrm V)^2}{2}\right].$$
+输出随输入下降。在 $V_{in}=0$ 和 1 V 处，保持饱和的 $\beta R_1$ 上限分别为 329.6 和 $36.68\,\mathrm{V^{-1}}$。取 $\beta R_1=10\,\mathrm{V^{-1}}$ 时，对应输出为 2.932 和 2.483 V。
 
-当 $V_{in}>1\,\mathrm V$ 时，源-衬底结正向偏置。弱正偏和强正偏的影响取决于题目未给出的结参数和温度，因此 1.5–3 V 的延续曲线不能唯一确定。
+$V_{in}>1\,\mathrm V$ 时源体结正偏。$V_{in}<V_{out}$ 时漏体结仍反偏，$V_{in}>V_{out}$ 时漏体结也正偏。双极收集电流可下拉输出，流入输出端的正向结电流可抬高输出。这一区间的定量曲线需要结参数。
 
-## 答案图
-
-![V_out 随 V_in 变化](/q/R021/solution-vout.zh.svg)
-
-图中比较了三种 MOS-only 负载在 1.5 V 以内的曲线，并用阴影标出结正偏导致的未定量区。
+![传输曲线](/q/R021/solution-vout.zh.svg)
 
 ## 评分说明
 
-+2：端电压、体效应方向、负载相关的饱和或线性区条件、所求曲线以及正偏结延拓限制均正确。
-+1：体驱动方向正确，但缺少负载条件或模型边界。
-−2：把 $V_{in}$ 当作栅极输入，声称输出与负载无关，或在缺少结模型时断言完整范围的唯一曲线。
++2：端电压、体效应、负载方程、工作区判据、下降曲线和结偏置边界正确。接受明确采用 $\lambda=0$ 或在线性区沿用无调制因子的常规公式且自洽的手算草图。
+
++1：趋势正确，但遗漏一项条件、方程或作图要素。
+
+0：对端电压或结偏置有部分正确判断，未得到自洽的传输草图。
+
+−2：误把 $V_{in}$ 当作栅输入、断言输出与负载无关，或无条件画出全区间曲线。

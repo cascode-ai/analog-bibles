@@ -2,18 +2,20 @@
 
 $$V_{GS}=V_{in}-V_{out},\quad V_{DS}=1\,\mathrm{V}-V_{out},\quad V_{SB}=V_{out}.$$
 
-按题给体效应参数计算阈值。令过驱动 $V_{ov}=V_{GS}-V_{TH}(V_{out})$。忽略沟道长度调制，由 KCL 得
+按题给体效应参数计算阈值。令过驱动 $V_{ov}=V_{GS}-V_{TH}(V_{out})$。计入题给沟道长度调制，由 KCL 得
+
+定义 $\beta=\mu_nC_{ox}W/L$、$F=1+\lambda V_{DS}$，$\lambda=0.1\,\mathrm{V}^{-1}$；尺寸未给，故无唯一数值曲线。
 
 | 工作区 | 条件 | 输出方程 |
 |---|---|---|
 | 截止区 | $V_{ov}\le0$ | $V_{out}=0$ |
-| 饱和区 | $0<V_{ov}\le V_{DS}$ | $V_{out}=\beta R_1 V_{ov}^2/2$ |
-| 线性区 | $V_{ov}>V_{DS}$ | $V_{out}=\beta R_1(V_{ov}V_{DS}-V_{DS}^2/2)$ |
+| 饱和区 | $0<V_{ov}\le V_{DS}$ | $V_{out}=\beta R_1 V_{ov}^2F/2$ |
+| 线性区 | $V_{ov}>V_{DS}$ | $V_{out}=\beta R_1(V_{ov}V_{DS}-V_{DS}^2/2)F$ |
 
 在工作区交界处，$V_{ov}=V_{DS}$。记该点的输入和输出为 $V_{in,k}$ 和 $V_{out,k}$。
 
-$$V_{out,k}=V_D\left(1-\frac{2}{1+\sqrt{1+2\beta R_1 V_D}}\right),\qquad
-V_{in,k}=V_D+V_{TH}(V_{out,k}),\quad V_D=1\,\mathrm{V}.$$
+$$V_{out,k}=\frac{\beta R_1}{2}(V_D-V_{out,k})^2[1+\lambda(V_D-V_{out,k})],\quad
+V_{in,k}=V_D+V_{TH}(V_{out,k}),\quad V_D=1\,\mathrm V.$$
 
 转折输入的两个极限为 $1.700$ 和 $1.893\,\mathrm{V}$。曲线以零斜率离开零输出，在进入线性区后继续向 $1\,\mathrm{V}$ 上限上升。$V_{in}=3\,\mathrm{V}$ 时接近上限的程度取决于 $\beta R_1$。
 
@@ -28,3 +30,5 @@ V_{in,k}=V_D+V_{TH}(V_{out,k}),\quad V_D=1\,\mathrm{V}.$$
 0：低输入段跟随趋势正确，但缺少 $1\,\mathrm{V}$ 的输出上限。
 
 −2：因端子极性错误而断言反相或下降的传输曲线，或明确给出该模型下输出超过 $1\,\mathrm{V}$。
+
+定量评分以含题给 λ 的负载和边界式为准；λ=0 结果只作注明条件的近似。

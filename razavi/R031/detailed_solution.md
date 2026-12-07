@@ -53,3 +53,11 @@ The graph integrates that equation with example parameters $\beta=1\ \mathrm{mA/
 ![R031: calculated source-follower charging waveform and asymptote](/q/R031/solution-waveform.svg)
 
 **Common mistake:** A gate step does not directly add 3 V to the voltage of this grounded capacitor. The output has no jump, remains in saturation while charging, and approaches the body-effect limit rather than 3 V. Real subthreshold conduction can continue beyond the square-law cutoff limit.
+
+### Using the Table 2.1 value of $\lambda$
+
+The graph and numerical values above use $\lambda=0$. With the NMOS bulk tied to ground and the table value $\lambda=0.1\ \mathrm{V^{-1}}$, the saturation current and the same node equation give
+
+$$I_D=\frac{\beta}{2}[3\ \mathrm{V}-V_X-V_{TH}(V_X)]^2[1+\lambda(3\ \mathrm{V}-V_X)],\qquad C_1\dot V_X=I_D.$$
+
+At the initial voltage, the change is the factor $1+\lambda V_{DS}(0^+)$. Thus for the plotted $C_1$ and $\beta$, the initial slope rises from 0.6123 to 0.73477 V/ns. Numerical integration gives 1.41070 V at 1 ns and 1.84536 V at 10 ns. The multiplicative factor remains finite and positive at the threshold limit, so the limit is still 1.96520 V and the voltage error is still proportional to $1/t$.

@@ -2,33 +2,20 @@
 
 ## Reference answer
 
-Use $\beta=\mu_nC_{ox}W/L$ and neglect CLM. The general body-effect threshold and saturation relations are:
+For $V_X<1.9$ V the $V_X$ terminal is the source. Set $\beta=\mu_n C_{ox}W/L$ and
+$$u=1-V_X-0.7-0.45\bigl(\sqrt{0.9+V_X}-\sqrt{0.9}\bigr).$$
+The channel conducts only in saturation for $0\le V_X<0.245319$ V. Its current is opposite to the arrow. With $F=1+0.1(1.9-V_X)$,
+$$I_X/\beta=-\tfrac12u^2F,\qquad g_m/\beta=uF.$$
+At $V_X=0$ these values are −0.05355 V² and 0.3570 V. Both reach zero at cutoff and remain zero in the square-law model.
 
-$$V_{TH}=V_{TH0}+\gamma\left(\sqrt{2|\phi_F|+V_{SB}}-\sqrt{2|\phi_F|}\right).$$
-$$I_D=\frac12\beta(V_{GS}-V_{TH})^2,\qquad g_m=\left.\frac{\partial I_D}{\partial V_{GS}}\right|_{V_{DS},V_{SB}}=\beta(V_{GS}-V_{TH}).$$
-
-While on, the $V_X$ terminal is the source and current opposes the arrow, so $I_X=-I_D$. Substituting the given parameters gives:
-
-Numerical expressions use voltages in V:
-$$V_{TH}=0.7+0.45(\sqrt{0.9+V_X}-\sqrt{0.9}).$$
-The cutoff boundary solves $1-V_X=V_{TH}$: $V_X=0.2453$ V. For $0\le V_X<0.2453$ V the device is saturated because $V_{DS}=1.9-V_X$ exceeds the overdrive:
-$$I_X=-\tfrac12\beta(1-V_X-V_{TH})^2,\qquad g_m=\beta(1-V_X-V_{TH}).$$
-The current is negative because it flows out of the $V_X$ terminal, opposite the arrow. Both quantities are zero beyond cutoff in the square-law model.
-
-Zero beyond cutoff neglects subthreshold current; $g_m$ denotes the positive device magnitude.
-
-| $V_X$ (V) | $I_X/\beta$ (V²) | $g_m/\beta$ (V) |
-|---|---|---|
-| 0 | −0.0450 | 0.300 |
-| 0.1 | −0.01565 | 0.177 |
-| 0.2 | −0.00151 | 0.0549 |
-| 0.2453 | 0 | 0 |
-
-$I_X$ rises to zero while $g_m$ decreases to zero. Ignoring body effect would move cutoff to 0.3 V.
-
-
-![R008 answer curves](/q/R008/solution-curves.svg)
+![Current and gate transconductance curves](/q/R008/solution-curves.svg)
 
 ## Grading notes
 
-+2: conduction only for small $V_X$ (cutoff ≈ 0.25 V with body effect), with the $V_X$ node as source, negative saturated $I_X$ of magnitude $\tfrac12\beta(0.3\ \mathrm{V})^2 = 0.045\beta$ at $V_X = 0$, zero elsewhere; $g_m$ from 0.3β to 0. +1: cutoff placed at 0.3 V (body effect neglected) or the sign convention of $I_X$ unclear, otherwise correct. 0: "M1 is always off" with otherwise sound reasoning (misses the small-$V_X$ conduction). -2 (asserted as fact): positive $I_X$ with the 1.9-V node as source, conduction over a wide range of $V_X$, or $M_1$ treated as a PMOS.
++2: Preserve the negative current sign and the narrow saturated interval. The cutoff is near 0.2453 V. With CLM the starting values are −0.05355 V² and 0.357 V after normalization. Accept equivalent scaling and a clear approximate sketch.
+
++1: Main regions and trends correct with one numerical or model error.
+
+0: Only one curve or part of the operating range.
+
+−2: Incorrect essential region, direction or trend.

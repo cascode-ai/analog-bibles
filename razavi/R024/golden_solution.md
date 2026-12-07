@@ -2,15 +2,11 @@
 
 ## Reference answer
 
-With the source and gate tied to $V_X$, $V_{GS}=V_{DS}=V_X$; the device is saturated whenever it conducts. Taking $\lambda=0$ and $V_{TH}=0.7\,\mathrm V$,
+The gate and drain are tied to $V_X$, and the source is grounded. Thus $V_{GS}=V_{DS}=V_X$ and the device remains saturated while $V_X>0.7\,\mathrm V$. Use $\lambda=0.1\,\mathrm{V^{-1}}$ and $\beta=\mu_n C_{ox}W/L$ in $\mathrm{A/V^2}$.
 
-$$C_1\dot V_X=-\frac{\beta}{2}(V_X-0.7\,\mathrm V)^2.$$
+$$C_1\frac{dV_X}{dt}=-I_X,\qquad I_X=\frac{\beta}{2}(V_X-0.7\,\mathrm V)^2(1+\lambda V_X).$$
 
-Let $T=2C_1/[\beta(2.3\,\mathrm V)]$. Then
-
-$$V_X=0.7\,\mathrm V+\frac{2.3\,\mathrm V}{1+t/T},\qquad I_X=\frac{(2.645\,\mathrm V^2)\beta}{(1+t/T)^2}.$$
-
-Thus $V_X$ approaches 0.7 V as $1/t$ and $I_X\to0$ as $1/t^2$, slower than an RC exponential. The 0.7-V endpoint is an ideal strong-inversion result; subthreshold and leakage currents are outside the supplied model.
+From $V_X(0)=3\,\mathrm V$, $I_X(0)/\beta=3.4385\,\mathrm V^2$. Both waveforms decrease. In the ideal model $V_X-0.7\,\mathrm V$ decays as $1/t$ and $I_X$ as $1/t^2$ at late times. The voltage approaches 0.7 V and the current approaches zero. The normalized time is $t/T$, where $T=2C_1/[\beta(2.3\,\mathrm V)]$. Subthreshold conduction and leakage are outside the model.
 
 ![Answer plot: voltage](/q/R024/solution-voltage.svg)
 
@@ -18,4 +14,8 @@ Thus $V_X$ approaches 0.7 V as $1/t$ and $I_X\to0$ as $1/t^2$, slower than an RC
 
 ## Grading notes
 
-+2: diode-connected saturation, correct hyperbolic VX and IX curves with units, initial current and ideal-model endpoint. +1: correct shapes but misses the slower-than-exponential condition or a requested quantity. −2: asserts triode behavior or VX→0 in the ideal square-law model.
++2: Identify diode-connected saturation, use the Table 2.1 current law, and draw both curves with units, the initial current, and the ideal limiting values. Give the late-time behavior of the voltage above threshold and of the current.
+
++1: Give the correct shapes but omit a requested quantity or a key feature such as the initial current, the late-time behavior, or the channel-length modulation correction.
+
+−2: Claim a transition to triode or a zero-voltage limit in the ideal strong-inversion model.

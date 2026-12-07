@@ -22,37 +22,15 @@ As the source rises, source–bulk reverse bias increases and the threshold rise
 
 ### Step 3 — Current and gate transconductance
 
-Neglect CLM and use $\beta=\mu_nC_{ox}W/L$:
+Let $\beta=\mu_n C_{ox}W/L$ and $u=V_{GS}-V_{TH}$. The first-order CLM model in saturation gives
+$$I_D=\tfrac12\beta u^2(1+\lambda V_{DS}),\qquad
+g_m=\left.\frac{\partial I_D}{\partial V_{GS}}\right|_{V_{DS},\,V_{SB}}=\beta u(1+\lambda V_{DS}).$$
+The arrow gives $I_X=I_D$. Use $\lambda=0.1\ \mathrm{V^{-1}}$ and the terminal voltages above. At $V_X=1.5$ V, $V_{TH}=0.9702$ V, $u=0.5298$ V and $1+\lambda V_{DS}=1.15$. This gives $I_X/\beta=0.1614\ \mathrm{V^2}$ and $g_m/\beta=0.6092$ V. Since $u$ decreases and is still positive at 1.5 V, the transistor conducts in saturation throughout.
 
-$$I_D=\frac12\beta(V_{GS}-V_{TH})^2,\qquad g_m=\left.\frac{\partial I_D}{\partial V_{GS}}\right|_{V_{DS},V_{SB}}=\beta(V_{GS}-V_{TH}).$$
+### Step 4 — Sweep slope and endpoints
 
-Substituting the terminal voltages gives:
+As the source voltage rises, both $V_{GS}$ and $V_{DS}$ fall and $V_{SB}$ rises. Write $F=1+\lambda(3-V_X)$ with voltages in volts. Differentiating the sweep gives
+$$-\frac{d I_X}{dV_X}=\beta u F\left(1+\frac{\gamma}{2\sqrt{2|\phi_F|+V_X}}\right)+\tfrac12\beta\lambda u^2=g_m+g_{mb}+g_{ds}.$$
+Here $g_{mb}$ is the derivative with respect to $V_{BS}$ at fixed $V_{GS},V_{DS}$, and $g_{ds}$ is the derivative with respect to $V_{DS}$ at fixed $V_{GS},V_{SB}$. Both $u$ and $F$ decrease, so both plotted quantities decrease. At $V_X=0$, $u=2.3$ V and $F=1.30$, giving $I_X/\beta=3.4385\ \mathrm{V^2}$ and $g_m/\beta=2.990$ V. Setting $u=0$ gives cutoff near 1.9652 V, beyond the requested sweep.
 
-$$\frac{I_X}{\beta}=\frac12[V_{DD}-V_X-V_{TH}(V_X)]^2,\qquad
-\frac{g_m}{\beta}=V_{DD}-V_X-V_{TH}(V_X).$$
-
-The overdrive decreases monotonically and reaches its minimum, 0.530 V, at the sweep endpoint. It stays positive, confirming conduction and saturation throughout. Normalized current falls from 2.645 V² to 0.140 V², and normalized transconductance from 2.300 V to 0.530 V. No device dimensions need to be assumed.
-
-### Step 4 — Sweep slope versus gate transconductance
-
-Sweeping the source changes both $V_{GS}$ and $V_{SB}$. The threshold equation and chain rule give:
-
-$$\frac{dV_{TH}}{dV_X}=\frac{\gamma}{2\sqrt{2|\phi_F|+V_X}},$$
-$$\frac{dI_X}{dV_X}=-g_m\left(1+\frac{\gamma}{2\sqrt{2|\phi_F|+V_X}}\right)<0,$$
-$$\frac{dg_m}{dV_X}=-\beta\left(1+\frac{\gamma}{2\sqrt{2|\phi_F|+V_X}}\right)<0.$$
-
-Both curves decrease. The slope of $g_m$ varies little, so it is nearly linear; the current decreases progressively less steeply and is convex. The negative sweep slope $dI_X/dV_X$ is distinct from the positive gate transconductance $g_m$.
-
-### Step 5 — Curves and key points
-
-![R006 answer curves](/q/R006/solution-curves.svg)
-
-The vertical axes are $I_X/\beta$ (V²) and $g_m/\beta$ (V); endpoints and decreasing trends agree with the equations above.
-
-### Step 6 — Cutoff beyond the sweep
-
-The cutoff condition $V_{GS}=V_{TH}$ is:
-
-$$V_{DD}-V_X=V_{TH0}+\gamma\left(\sqrt{2|\phi_F|+V_X}-\sqrt{2|\phi_F|}\right).$$
-
-Substituting the given parameters and solving gives $V_X\approx1.965$ V, beyond the 1.5-V sweep endpoint. Without body effect, cutoff would occur at $V_X=V_{DD}-V_{TH0}=2.3$ V; at 1.5 V, $I_X/\beta=0.320$ V² and $g_m/\beta=0.800$ V. Body effect reduces the endpoint current by more than half.
+![Current and gate transconductance curves](/q/R006/solution-curves.svg)

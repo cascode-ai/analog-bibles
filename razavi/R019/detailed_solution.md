@@ -12,40 +12,54 @@ For $0\le V_{in}\le V_{DD}$, a negative output would make both the channel and t
 
 $$V_{SG}=V_{in}-1\,\mathrm{V},\qquad V_{SD}=V_{in}-V_{out},\qquad V_{BS}=V_{DD}-V_{in}.$$
 
-The source and drain junctions to the well have zero or reverse bias. Use the long-channel square-law model with $\lambda=0$ and the threshold magnitude
+The source and drain junctions to the well have zero or reverse bias. Use the long-channel square-law model with $\lambda=0.2\,\mathrm{V^{-1}}$ and the threshold magnitude
 
 $$|V_{TH}|=|V_{TH0}|+\gamma\left(\sqrt{2|\phi_F|+V_{BS}}-\sqrt{2|\phi_F|}\right).$$
 
 Here $|V_{TH0}|=0.8\,\mathrm{V}$, $\gamma=0.4\,\mathrm{V}^{1/2}$ and $2|\phi_F|=0.8\,\mathrm{V}$. As $V_{in}$ rises, $V_{BS}$ falls and $|V_{TH}|$ decreases.
 
+Define $\beta_p=\mu_pC_{ox}(W/L)$ and $k=\beta_pR_1$, in $\mathrm{A/V^2}$ and $\mathrm{V^{-1}}$, respectively.
+
+
 ### Cutoff and saturation
 
-Define the overdrive $V_{ov}=V_{SG}-|V_{TH}|$. The turn-on input $V_{in,on}$ is the unique root of $V_{ov}=0$, since $V_{SG}$ increases and $|V_{TH}|$ decreases with input. Substitution into the threshold law yields $V_{in,on}=1.98162\,\mathrm{V}$ (compared with $1.8\,\mathrm{V}$ at fixed threshold). For $V_{in}\le V_{in,on}$, $I_{SD}=0$ and KCL gives $V_{out}=0$.
+Write $x=V_{in}$, $y=V_{out}$, $t(x)=|V_{TH}(x)|$, $u=x-1\,\mathrm V-t(x)$ and $d=x-y$. Since $u$ increases with input, the unique turn-on point solves $u=0$: $x_{on}=1.9816186\,\mathrm V$. Below it, $y=0$. Channel-length modulation does not change this zero-current point.
 
-Just above turn-on, $V_{SD}\ge V_{ov}>0$, so the channel is saturated. The saturation current and KCL give
+Just above turn-on the device is saturated, $d\ge u>0$. Output KCL gives
 
-$$V_{out}=\frac{\beta_p R_1}{2}V_{ov}^2,\qquad V_{out}\le 1\,\mathrm{V}+|V_{TH}|.$$
+$$y=\frac{k}{2}u^2[1+\lambda(x-y)]
+=\frac{A(1+\lambda x)}{1+\lambda A},\qquad A=\frac{k u^2}{2}.$$
 
-The inequality follows by substituting the terminal voltages into $V_{SD}\ge V_{ov}$. Along this branch, $dV_{out}/dV_{in}=\beta_p R_1 V_{ov}\,dV_{ov}/dV_{in}$. The slope is zero at turn-on and increases in saturation, since $V_{ov}$ and its positive derivative increase with input. The square law applies to overdrive, whose input dependence includes the body effect.
+This branch is valid while $y\le1\,\mathrm V+t(x)$. Differentiating before selecting the region gives
 
-### Transition and triode
+$$\frac{dy}{dx}=\frac{ku u'(1+\lambda d)+\lambda A}{1+\lambda A}.$$
 
-The saturation solution increases while the boundary level $1\,\mathrm{V}+|V_{TH}|$ decreases. At $V_{in}=3\,\mathrm{V}$, $V_{BS}=0$, $V_{ov}=1.2\,\mathrm{V}$ and the boundary level is $1.8\,\mathrm{V}$. Therefore a transition occurs before 3 V exactly when
+It is zero at turn-on and positive above it. The square-law factor is in overdrive; the extra factor depends on drain–source voltage.
 
-$$ (0.72\,\mathrm{V}^2)\beta_p R_1>1.8\,\mathrm{V}
-\qquad\Longleftrightarrow\qquad
-\beta_p R_1>2.5\,\mathrm{V}^{-1}.$$
+### Boundary and triode
 
-At equality the boundary lies at 3 V. For smaller $\beta_p R_1$, the conducting branch remains saturated and $V_{out}(3\,\mathrm{V})=(0.72\,\mathrm{V}^2)\beta_p R_1$.
+At $d=u$, $y=1\,\mathrm V+t$ and
 
-In triode, $0<V_{SD}<V_{ov}$ and the current law gives
+$$k=\frac{2(1\,\mathrm V+t)}{u^2(1+\lambda u)}.$$
 
-$$\frac{V_{out}}{R_1}=\beta_p\left(V_{ov}V_{SD}-\frac{V_{SD}^2}{2}\right).$$
+This boundary value of $k$ falls with input. At $x=3\,\mathrm V$, $t=0.8\,\mathrm V$, $u=1.2\,\mathrm V$, so
 
-At $V_{SD}=V_{ov}$ the current matches the saturation value and its partial derivative with respect to $V_{SD}$ vanishes. The two transfer branches therefore join with continuous slope. At fixed input above turn-on, increasing $\beta_pR_1$ reduces the drop $V_{in}-V_{out}$ on the triode branch. When $V_{SD}\ll V_{ov}$, the channel resistance is approximately $1/(\beta_p V_{ov})$ and the output approaches $V_{in}$ from below as $\beta_p R_1$ grows.
+$$k_{crit}=\frac{1.8\,\mathrm V}{(0.72\,\mathrm{V^2})(1+0.2\times1.2)}
+=2.016129\,\mathrm{V^{-1}}.$$
 
-### Computed curves
+For $k<k_{crit}$ the conducting part stays saturated; equality places the boundary at 3 V. Its endpoint is
 
-For $\beta_p R_1=1\,\mathrm{V}^{-1}$ the 3 V output is $(0.72\,\mathrm{V}^2)(1\,\mathrm{V}^{-1})=0.720\,\mathrm{V}$ in saturation. For $\beta_p R_1=10\,\mathrm{V}^{-1}$, solving $V_{out}=1\,\mathrm{V}+|V_{TH}|$ on the saturation branch gives the boundary at $V_{in}=2.5120\,\mathrm{V}$ and $V_{out}=1.8962\,\mathrm{V}$. The triode equation gives $V_{out}=2.7440\,\mathrm{V}$ at 3 V. The plot shows both parameter choices over the full input sweep.
+$$y(3\,\mathrm V)=\frac{(0.72\,\mathrm{V^2})k(1+0.2\times3)}
+{1+(0.2\,\mathrm{V^{-1}})(0.72\,\mathrm{V^2})k}.$$
 
-![Computed PMOS transfer curves for two values of beta p R1](/q/R019/solution-r019.svg)
+For $k>k_{crit}$, solve the triode load equation after crossing the boundary:
+
+$$y=k(ud-d^2/2)(1+\lambda d),\qquad 0<d<u.$$
+
+At $d=u$, both current laws give $ku^2(1+\lambda u)/2$, and both have the same $d$ derivative $k\lambda u^2/2$, which is nonzero. Their $u$ derivatives also agree; hence the transfer slope is continuous. For large $k$, the small-$d$ resistance $1/(\beta_pu)$ makes $y$ approach $x$ from below.
+
+### Numerical check and sketch
+
+With $k=1\,\mathrm{V^{-1}}$, $y(3\,\mathrm V)=1.00699\,\mathrm V$ and the device remains saturated. With $k=10\,\mathrm{V^{-1}}$, $y(2.25\,\mathrm V)=0.63480\,\mathrm V$ in saturation; the boundary is $(x_k,y_k)=(2.48451,1.90101)\,\mathrm V$. The triode solution gives $y(2.75\,\mathrm V)=2.44075\,\mathrm V$ and $y(3\,\mathrm V)=2.75623\,\mathrm V$. Each point satisfies its region inequality.
+
+![Computed PMOS transfer curves](/q/R019/solution-r019.svg)

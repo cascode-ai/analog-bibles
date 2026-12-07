@@ -1,16 +1,30 @@
-$C_{GS} \approx 84.0$ fF，$C_{GD} = 20$ fF，$C_{GB} \approx 0$，$C_{DB} \approx 21.2$ fF，$C_{SB} \approx 42.4$ fF；$f_T \approx 7.9$ GHz。
-- $WLC_{ox} = 50 \times 0.5 \times 3.84 = 96.0$ fF；$WC_{ov} = 50 \times 0.4 = 20$ fF。
-- 饱和区：$C_{GS} = \tfrac23WLC_{ox} + WC_{ov} = 64.0 + 20 = 84.0$ fF；$C_{GD} = WC_{ov} = 20$ fF；忽略 $C_{GB}$，因为反型层（inversion layer）屏蔽了衬底（bulk）。
-- $C_{jsw} = 0.35\times10^{-11}$ F/m = 0.0035 fF/µm（此处可以忽略）。
-- 漏极（一个 $W/2 \times E$ 的区域）：$C_{DB} = \tfrac{W}{2}EC_j + 2(\tfrac{W}{2} + E)C_{jsw} = 25 \times 1.5 \times 0.56 + 2(26.5)(0.0035) = 21.0 + 0.19 = 21.2$ fF。
-- 源极（两个 $W/2 \times E$ 的区域）：$C_{SB} = WEC_j + 2(W + 2E)C_{jsw} = 42.0 + 0.37 = 42.4$ fF。
-- $g_m = \sqrt{2(134\ \mu\mathrm{A/V^2})(100)(1\ \mathrm{mA})} = 5.18$ mS，对应的过驱动电压（overdrive voltage）为 0.39 V；$f_T = g_m/[2\pi(C_{GS} + C_{GD})] = 5.18\ \mathrm{mS}/(2\pi \times 104.0\ \mathrm{fF}) \approx 7.9$ GHz。
+# 参考答案 - R043
+
+## 参考答案
+
+取 $C_{ox}=3.84\,\mathrm{fF/\mu m^2}$、$\mu_n C_{ox}\approx134.3\,\mathrm{\mu A/V^2}$，栅源、栅漏交叠对称，每侧单位宽度的交叠电容为 $C_{\mathrm{ov}}=0.4\,\mathrm{fF/\mu m}$。若 $0.50\,\mu\mathrm m$ 为绘制长度，按 $L_D=0.08\,\mu\mathrm m$ 得 $L_{\mathrm{eff}}=L-2L_D=0.34\,\mu\mathrm m$。另一种约定直接取 $0.50\,\mu\mathrm m$ 为有效长度。表中用 $I_D=1\,\mathrm{mA}$ 的一阶平方律跨导和短路电流增益估算 $f_T$。源、漏接交流地时，$C_{GS}$ 和 $C_{GD}$ 都产生输入电流。
+
+令 $E=1.5\,\mu\mathrm m$ 为源／漏区的最小横向尺寸。共用漏区面积为 $A_D=WE/2=37.5\,\mu\mathrm m^2$，两个源区总面积为 $A_S=WE=75\,\mu\mathrm m^2$。扣除临栅边后，$P_D=2E=3\,\mu\mathrm m$，$P_S=W+4E=56\,\mu\mathrm m$。结电容以零偏值为基准。
+
+| 量 | 模型 | 计入侧向扩散，$L_{\mathrm{eff}}=0.34\,\mu\mathrm m$ | 直接采用给定长度，$L_{\mathrm{eff}}=0.50\,\mu\mathrm m$ |
+| --- | --- | --- | --- |
+| $C_{GS}$ | $\tfrac23 WL_{\mathrm{eff}}C_{ox}+WC_{\mathrm{ov}}$ | 63.5 fF | 84.0 fF |
+| $C_{GD}$ | $WC_{\mathrm{ov}}$ | 20.0 fF | 20.0 fF |
+| $C_{GB}$ | 反型层屏蔽 | $\approx 0$ fF | $\approx 0$ fF |
+| $C_{DB0}$ | $A_DC_j+P_DC_{jsw}$ | 21.0 fF | 21.0 fF |
+| $C_{SB0}$ | $A_SC_j+P_SC_{jsw}$ | 42.2 fF | 42.2 fF |
+| $g_m$ | $\sqrt{2\,\mu_nC_{ox}(W/L_{\mathrm{eff}})I_D}$ | 6.28 mS | 5.18 mS |
+| $f_T$ | $\frac{g_m}{2\pi(C_{GS}+C_{GD})}$ | $\approx 12.0$ GHz | $\approx 7.94$ GHz |
+| 反偏结电容 $C_J(V_R)$ | $\frac{A\,C_j}{(1+V_R/P_B)^{M_J}}+\frac{P\,C_{jsw}}{(1+V_R/P_B)^{M_{JSW}}}$ | $V_R=V_{DB}$ 或 $V_{SB}$ | $V_R=V_{DB}$ 或 $V_{SB}$ |
+
+其中 $C_j=0.56\,\mathrm{fF/\mu m^2}$、$C_{jsw}=0.0035\,\mathrm{fF/\mu m}$、$P_B=0.9\,\mathrm V$、$M_J=0.45$、$M_{JSW}=0.2$。折算反偏结电容时，$A$ 和 $P$ 取对应结的面积和周长。若各扩散区四边全计，则 $C_{DB0}=21.2\,\mathrm{fF}$、$C_{SB0}=42.4\,\mathrm{fF}$。
 
 ## 评分说明
 
-分项检查 $C_{GS}$、$C_{GD}$、$C_{DB}$、$C_{SB}$（以及 $C_{GB}\approx 0$）和 $f_T$，数值容差为 ±5%。
++2：始终采用两种有效长度约定中的同一种，正确求出栅电容与折叠结电容，并在 $f_T$ 分母中计入 $C_{GD}$。相应结果容差为 ±5%，接受两种侧壁计法，也接受略去很小的侧壁项。明确给出物理合理的反偏并一致折算，也可得满分。
 
-- +2 分：各项正确。侧壁电容可因影响很小而忽略。
-- +1 分：因疏漏算错一项电容，或各电容正确但计算 $f_T$ 时只用 $C_{GS}$，得到约 $9.8\ \mathrm{GHz}$。
-- 0 分：约一半结果正确。例如把折叠结构错误地同时用于漏端和源端，将漏端电容算成 $42\ \mathrm{fF}$。
-- −2 分（作为正确结论明确断言）：错误的电容模型导致大部分结果出错，例如完全忽略重叠电容（得到 $C_{GD}=0$、$f_T\approx 13\ \mathrm{GHz}$），或把结电容计入 $f_T$ 的计算。
++1：有一项小算术错误，或电容各项正确，但只用 $C_{GS}$ 求 $f_T$，两种长度分别得到约 15.8 或 9.8 GHz。
+
+0：颠倒折叠版图的源漏几何，例如把外侧两个区域计入漏区而得到约 42 fF 的 $C_{DB0}$。
+
+−2：完全漏掉交叠电容，得到 $C_{GD}=0$，或把结电容计入 $f_T$ 分母。

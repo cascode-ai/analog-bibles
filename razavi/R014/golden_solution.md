@@ -6,14 +6,16 @@ In the channel model, $I_X$ and intrinsic $g_m$ decrease as $V_X$ rises while $M
 
 $$I_X=I_1-\frac{V_{GS}}{R_1},\quad V_{GS}=V_X-V_S,\quad V_{DS}=2\,\mathrm V-V_S,\quad V_{SB}=V_S.$$
 
-Use the body-dependent threshold $V_{TH}(V_S)$ and define $V_{ov}=V_{GS}-V_{TH}$. For $V_{ov}>0$ and $V_{DS}>0$, the square-law model with $\lambda=0$ gives
+Use the body-dependent threshold $V_{TH}(V_S)$ and define $V_{ov}=V_{GS}-V_{TH}$. For $V_{ov}>0$ and $V_{DS}>0$, the square-law model with $\lambda=0.1\,\mathrm{V}^{-1}$ gives
+
+Define $\beta=\mu_nC_{ox}W/L$ and $F=1+\lambda V_{DS}$.
 
 | Region | $I_X$ | $g_m$ |
 |---|---|---|
-| Saturation, $V_X\le2\,\mathrm V+V_{TH}$ | $\beta V_{ov}^2/2$ | $\beta V_{ov}$ |
-| Triode, $V_X>2\,\mathrm V+V_{TH}$ | $\beta(V_{ov}V_{DS}-V_{DS}^2/2)$ | $\beta V_{DS}$ |
+| Saturation, $V_X\le2\,\mathrm V+V_{TH}$ | $\beta V_{ov}^2F/2$ | $\beta V_{ov}F$ |
+| Triode, $V_X>2\,\mathrm V+V_{TH}$ | $\beta(V_{ov}V_{DS}-V_{DS}^2/2)F$ | $\beta V_{DS}F$ |
 
-The saturation segment is flat at fixed threshold and nearly flat when the overdrive changes little relative to its value. Entry into triode requires the channel still to be on at the region boundary.
+Both curves decrease. A strictly flat saturation segment requires fixed threshold and λ=0; triode entry requires conduction at its boundary.
 
 If $I_1R_1\le V_{TH0}$, the channel is off throughout the portion with $V_S\ge0$. Otherwise, cutoff in that portion occurs if the sweep reaches
 
@@ -34,3 +36,5 @@ Both curves stay zero after cutoff. The gray low-input ranges require junction a
 0: A correct qualitative trend from an incorrect current balance, such as $I_X=I_1$.
 
 -2: A rising square-law curve from grounding the source, a strong increase in $I_X$ asserted for the channel model, or identifying $R_1$ as connected from the gate to ground.
+
+Quantitative formulas, plots and grading include the stated λ; an identified approximation omitting body effect and setting λ=0 can support qualitative sketches.

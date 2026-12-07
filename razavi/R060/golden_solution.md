@@ -4,19 +4,21 @@
 
 ### Negative $V_D$
 
-The labeled drain becomes the effective source. Current through the channel reverses and grows in magnitude in triode. The effective gate drive is $1.5\ \mathrm{V}-V_D$, and the negative $V_{SB}$ reduces $V_{TH}$ while the weak-forward-bias body-effect approximation applies.
+The labeled drain becomes the effective source. The triode channel current reverses and grows as the gate drive $1.5\,\mathrm V-V_D$ increases and weak forward body bias lowers $V_{TH}$.
 
-The drain–bulk junction is forward biased as soon as $V_D<0$. It typically conducts heavily when $|V_D|$ reaches roughly 0.5–0.7 V. Minority-carrier injection can trigger latch-up in CMOS.
+The drain–bulk junction is forward-biased for $V_D<0$. Its current grows exponentially, and whether it dominates depends on geometry and temperature. Strong injection can trigger CMOS latch-up if a parasitic path exists.
 
-### Positive $V_{sub}$ with $V_D>0$
+### Positive $V_{sub}$
 
-With $V_{SB}=-V_{sub}$, the threshold falls and channel current increases. The source–bulk junction is forward biased, as is the drain–bulk junction when $V_D<V_{sub}$. With significant forward conduction, the lateral npn can add drain current independently of the gate when the drain collects carriers. Latch-up is possible in CMOS.
+For ordinary fixed $V_D>0$, weak forward body bias lowers $V_{TH}$ and increases channel current. If $0.8\,\mathrm V<V_D<1.5\,\mathrm V-V_{TH}(V_{sub})$, saturation gives way to triode. At $V_D=0$, channel current stays zero. For $V_D<0$, the labeled drain remains the effective source.
+
+The source–bulk junction is forward-biased for $V_{sub}>0$, and the drain–bulk junction is forward-biased for $V_{sub}>V_D$. When $V_D=0$, both become forward-biased together. With suitable bias, injected carriers can add a lateral bipolar current.
 
 ## Grading notes
 
 The two cases have equal weight.
 
-- +2 — Explains source–drain role reversal, increasing reverse triode current, and substantial drain–bulk forward conduction around $V_D=-0.6\ \mathrm{V}$. Also explains the lower threshold and increased current for positive $V_{sub}$, followed by source/drain junction conduction and parasitic bipolar action and latch-up risk around 0.6 V.
-- +1 — Both cases are otherwise correct with one junction effect missing.
-- 0 — One case is correct and the other is missing or wrong.
-- −2 (asserted as fact) — Claiming cutoff at negative $V_D$, an increased threshold at positive $V_{sub}$, or junctions remaining reverse biased.
+- +2: Explains effective source–drain reversal, the direction and growth of reverse channel current, the threshold trend under weak forward body bias, and the exact junction-polarity conditions. Distinguishes junction current from channel current and describes bipolar collection/latch-up conditionally. No particular empirical turn-on voltage is required.
+- +1: Both experiments substantially correct with one junction or current-direction effect missing.
+- 0: Only one experiment is correct.
+- −2 (asserted as fact): Negative $V_D$ necessarily cuts the channel off, positive body bias increases threshold, or the relevant junction remains reverse biased. A justified $\lambda=0$ illustration is acceptable; do not treat an empirical 0.6 V as exact or mandatory.

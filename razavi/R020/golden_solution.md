@@ -1,25 +1,20 @@
-# Golden Solution - R020
+# Reference answer - R020
 
 ## Reference answer
 
-With negligible junction current and a compliant current sink, the diode-connected NMOS conducts in saturation. The overdrive $V_{ov}=\sqrt{2I_1/\beta}$ is fixed. In the non-forward-biased portion, $V_{out}=V_{GS}$ decreases with increasingly negative slope as the bulk voltage rises.
 
-$$V_{out}=V_{TH}(V_{SB})+V_{ov},\qquad V_{SB}=V_{DD}-V_{out}-V_{in}.$$
+The body is driven by $x=V_{in}$ and $y=V_{out}=V_{GS}=3\,\mathrm V-V_S$. With $\beta=\mu_nC_{ox}(W/L)$, $C=2I_1/\beta$, $b=3\,\mathrm V-y-x$, and $\lambda=0.1\,\mathrm{V^{-1}}$, the non-forward-biased, compliant branch satisfies
 
-The slope is $-\eta/(1+\eta)$, where $\eta=dV_{TH}/dV_{SB}=\gamma/(2\sqrt{2|\phi_F|+V_{SB}})$. At the source–bulk zero-bias point, the input and output are
+$$[y-V_{TH}(b)]^2(1+\lambda y)=C,\quad y>V_{TH}(b),\quad b\ge0,$$
 
-$$V_{out,0}=V_{TH0}+V_{ov},\qquad V_{in,0}=V_{DD}-V_{TH0}-V_{ov}.$$
+where $V_{TH}(b)=0.7\,\mathrm V+\gamma[\sqrt{0.9\,\mathrm V+b}-\sqrt{0.9\,\mathrm V}]$, $\gamma=0.45\,\mathrm{V^{1/2}}$. Its overdrive is not constant. With $u=y-V_{TH}$ and $\eta=dV_{TH}/db$,
 
-Above $V_{in,0}$ the source–bulk junction is forward biased. Its current can supply part of $I_1$, so this part of the curve requires a junction model. The drain–bulk junction is never forward biased in the specified sweep.
+$$\frac{dy}{dx}=-\frac{\eta}{1+\eta+\lambda u/[2(1+\lambda y)]}.$$
 
-![Gate–source voltage versus bulk voltage with the zero-bias point and the forward-bias region](/q/R020/solution-r020.svg)
+At zero bias, $(y_0-0.7\,\mathrm V)^2(1+\lambda y_0)=C$ and $x_0=3\,\mathrm V-y_0$. For $C=0.04\,\mathrm{V^2}$, $(x_0,y_0)=(2.10836,0.89164)\,\mathrm V$. Output falls with increasing slope magnitude. Above the reachable zero-bias point a source–body junction model is needed; the drain–body junction stays non-forward-biased.
+
+![Transfer curve](/q/R020/solution-r020.svg)
 
 ## Grading notes
 
-+2: Correctly identifies $V_{out}$ as $V_{GS}$ and $V_{in}$ as the bulk voltage. Shows a decreasing curve with increasing slope magnitude on the non-forward-biased branch, gives the zero-bias level, and recognizes the limit imposed by source–bulk forward bias. Specific example values are optional.
-
-+1: Correct decreasing branch and explanation with the steepening or the source–bulk bias limit omitted.
-
-0: Identifies the body-effect mechanism but gives an incorrect local slope or only a starting value.
-
--2 (asserted as fact): Constant or increasing $V_{out}$ on the non-forward-biased branch, or treatment of $V_{in}$ as a gate voltage.
+ +2: correct differential output and body input, given-λ current balance, decreasing branch, zero-bias condition and compliance/junction limits. +1: correct trend but one limit or slope detail omitted. 0: mechanism only or incorrect local slope. −2: constant/increasing non-forward-biased output or gate-input interpretation.

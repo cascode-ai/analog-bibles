@@ -1,109 +1,133 @@
 # Detailed solution - R035
 
-First use a fixed threshold and omit body junction current.
+**Approach:** Separate the initial high-input charging interval, the falling edge at $t=t_1$, and recovery. Assume the high-input state has settled before the edge, as requested in the review; do not impose the initial 3 V capacitor voltage again at $t_1$.
 
-Approach: $C_1$ connects the input node (top) to node X, and $M_1$, with its gate at $V_{DD}$, connects the same two nodes. At the step the capacitor carries X down by the full 3 V, to −3 V. Then X is the source of $M_1$, which is in triode and discharges $C_1$, bringing X back to 0 V.
+### Model and time convention
 
-### Step 1 — The state before the step
+Let $t=0$ mark the initial capacitor condition while $V_{in}=3\,\mathrm V$, and let $t_1$ be the later falling-edge time. The gate stays at $V_{DD}=3\,\mathrm V$. The capacitor voltage is $V_{C1}=V_{in}-V_X$, with the indicated top-positive polarity.
 
-With the top node positive, $V_X = V_{in} - V_{C1}$, so just before the step
+For the analytic waveform, use the ideal long-channel square-law approximation with $V_{TH}=V_{TH0}=0.7\,\mathrm V$. Neglect body effect ($\gamma=0$ in this approximation), channel-length modulation ($\lambda=0$), parasitic capacitances, gate current and body-junction current throughout both intervals. This is an explicit simplification of the nonzero parameters in Table 2.1, not a statement that the table sets them to zero.
 
-$$V_X(0^-) = 3 - 3 = 0\ \mathrm{V}.$$
+The channel-strength factor is $\mu_nC_{ox}(W/L)$ in $\mathrm{A/V^2}$, where $\mu_n$ is mobility, $C_{ox}$ is oxide capacitance per area, and $W/L$ is transistor width-to-length ratio. Define the recovery time scale
 
-(The problem specifies the capacitor voltage at that instant; we take it as the initial condition.)
+$$\tau=\frac{C_1}{(2.3\,\mathrm V)\mu_nC_{ox}(W/L)}.$$
 
-### Step 2 — The jump at $t = 0$
+The settled-edge approximation requires a sufficiently long high interval, $t_1\gg\tau$. Exact square-law charging has an algebraic tail and reaches its limiting value only asymptotically. The finite-$t_1$ correction is given below; no numerical pulse width is assumed.
 
-When $V_{in}$ falls to 0, the capacitor voltage cannot change instantly (only a finite current can flow), so
+### 1. High input: saturation charging
 
-$$V_X(0^+) = V_{in}(0^+) - V_{C1}(0^+) = 0 - 3 = -3\ \mathrm{V}.$$
+Initially $V_{C1}(0)=3\,\mathrm V$ and $V_{in}(0)=3\,\mathrm V$, so
 
-$V_X$ jumps down to −3 V.
+$$V_X(0)=3\,\mathrm V-3\,\mathrm V=0.$$
 
-### Step 3 — Source terminal and region
+While input stays high, the gate and drain are both at 3 V and X is the source:
 
-For $t > 0$ the channel terminals are at 0 V (top node) and $V_X < 0$, so the lower-potential terminal, X, is the source and the top node is the drain:
+$$V_{GS}=V_{DS}=3\,\mathrm V-V_X,\qquad V_{GD}=0.$$
 
-$$
-\begin{aligned}
-V_{GS} &= 3\ \mathrm{V} - V_X \quad (= 6\ \mathrm{V}\ \text{at}\ t = 0^+),\\
-V_{DS} &= 0 - V_X = -V_X \quad (= 3\ \mathrm{V}\ \text{at}\ t = 0^+).
-\end{aligned}
-$$
+The saturation test $V_{DS}\ge V_{GS}-V_{TH}$ holds whenever the channel conducts. The source current raises $V_X$ and reduces the top-positive capacitor voltage. Since input is constant, X-node KCL is
 
-With $V_{TH} = 0.7$ V (no body-effect data given), the overdrive is $2.3\ \mathrm{V} - V_X$, and the triode condition $V_{DS} < V_{GS} - V_{TH}$ reads
+$$C_1\frac{dV_X}{dt}
+=\frac{\mu_nC_{ox}(W/L)}{2}(2.3\,\mathrm V-V_X)^2.$$
 
-$$-V_X < 2.3\ \mathrm{V} - V_X \quad\Longleftrightarrow\quad 0 < 2.3\ \mathrm{V},$$
-
-always true: $M_1$ is in triode throughout, its gate always more than one threshold above both channel terminals.
-
-### Step 4 — The recovery equation
-
-The channel current flows from the top node to X, whose only other connection is $C_1$, so it discharges $C_1$ and raises $V_X$:
-
-$$C_1\frac{dV_X}{dt} = I_D = \beta\left[(V_{GS} - V_{TH})V_{DS} - \tfrac12V_{DS}^2\right].$$
-
-With $y = -V_X = V_{DS} > 0$, the remaining capacitor voltage, $V_{GS} - V_{TH} = (2.3\ \mathrm{V}) + y$ and
+Integrating from $V_X(0)=0$ gives
 
 $$
-\begin{aligned}
-I_D &= \beta\left[((2.3\ \mathrm{V}) + y)y - \tfrac12y^2\right] = \beta\left[(2.3\ \mathrm{V})y + \tfrac12y^2\right],\\
-C_1\frac{dy}{dt} &= -\beta\left[(2.3\ \mathrm{V})y + \tfrac12y^2\right].
-\end{aligned}
+\frac{1}{2.3\,\mathrm V-V_X(t)}-\frac{1}{2.3\,\mathrm V}
+=\frac{\mu_nC_{ox}(W/L)}{2C_1}t,
 $$
 
-Initial rate: At $y = 3$ V:
+and therefore
 
-$$I_D(0^+) = \beta[(2.3\ \mathrm{V})(3\ \mathrm{V}) + (3\ \mathrm{V})^2/2] = 11.4\,\beta\,\mathrm{V^2}.$$
+$$V_X(t)=(2.3\,\mathrm V)\frac{t}{t+2\tau},\qquad 0\le t<t_1.$$
 
-larger than the $6.9\,\beta\,\mathrm{V^2}$ that a fixed resistor $R_{on} = 1/((2.3\ \mathrm{V})\beta)$ would give: the initial $V_{GS}$ of 6 V makes the channel very conductive, so the recovery is fast at first.
+For example, $V_X(2\tau)=1.15\,\mathrm V$ and $V_X(20\tau)=2.09091\,\mathrm V$, illustrating the slow approach. Under the specified settled-before-edge approximation,
 
-### Step 5 — Exact solution
+$$V_X(t_1^-)\simeq2.3\,\mathrm V,\qquad V_{C1}(t_1^-)\simeq0.7\,\mathrm V.$$
 
-Partial fractions with $a = 2.3$ V:
+This is the pre-edge state, not the final state after the input falls.
 
-$$\frac{1}{y\,(a + y/2)} = \frac{1}{a}\left(\frac{1}{y} - \frac{1}{2a + y}\right).$$
+### 2. Falling edge: capacitor voltage continuity
 
-Integrating $\dfrac{dy}{y(a + y/2)} = -\dfrac{\beta}{C_1}dt$:
+For an ideal zero-duration input edge, finite channel current cannot transfer an impulse of charge. With no other capacitive paths, $V_{C1}$ is continuous, hence $\Delta V_X=\Delta V_{in}=-3\,\mathrm V$:
 
-$$\ln\frac{y}{2a + y} = -\frac{t}{\tau} + K, \qquad \tau = \frac{C_1}{(2.3\ \mathrm{V})\beta} = R_{on}C_1,\quad R_{on} = \frac{1}{\beta(2.3\ \mathrm{V})} .$$
+$$V_X(t_1^+)=V_X(t_1^-)-3\,\mathrm V\simeq-0.7\,\mathrm V.$$
 
-At $t = 0$, $y = 3$: $K = \ln\dfrac{3}{4.6 + 3} = \ln 0.395$. So, with $F = \frac{3}{7.6}e^{-t/\tau}$,
+The −0.7 V value here follows from stored capacitor voltage and the settled ideal threshold; it is not an assumed body-diode clamp. If the high interval is finite, the exact ideal jump starts instead from
 
-$$\frac{y}{4.6\ \mathrm{V} + y} = F \quad\Longrightarrow\quad y = \frac{4.6\ \mathrm{V}\,F}{1 - F}, \qquad V_X(t) = -\frac{4.6F}{1 - F}\ \mathrm{V}.$$
+$$V_X(t_1^-)=
+(2.3\,\mathrm V)\frac{t_1}{t_1+2\tau},\qquad
+V_X(t_1^+)=
+-0.7\,\mathrm V-\frac{(4.6\,\mathrm V)\tau}{t_1+2\tau}.$$
 
-Checks: at $t = 0$, $y = 4.6(0.395)/0.605 = 3.0$ V ✓. For $t \gg \tau$, $y \approx 4.6\times0.395\,e^{-t/\tau} = 1.82\,e^{-t/\tau}$ V: an exponential tail with time constant $C_1/((2.3\ \mathrm{V})\beta)$, as $V_{GS} \to 3$ V and $M_1$ becomes the resistor $R_{on}$.
+Thus the ideal edge is always a 3 V drop, while the −0.7 V endpoint is its settled-high limit.
 
-Final state: $V_X = 0$, $C_1$ fully discharged (both plates at 0 V), $I_D = 0$.
+### 3. Low input: triode recovery
 
-| $t/\tau$ | $V_X$ (V) | $I_D/\beta$ (V²) | Pure exponential $-3e^{-t/\tau}$ (V) |
-|---|---|---|---|
-| $0^-$ | 0 | — | — |
-| $0^+$ | −3.00 | 11.4 | −3.00 |
-| 0.25 | −2.04 | 6.8 | −2.34 |
-| 0.5 | −1.45 | 4.4 | −1.82 |
-| 1 | −0.78 | 2.1 | −1.10 |
-| 2 | −0.26 | 0.63 | −0.41 |
-| 4 | −0.03 | 0.08 | −0.05 |
+After the edge, the top channel terminal is at 0 V and X is negative, so X remains the electrical source:
 
-The recovery is faster than a pure exponential at first and then follows the exponential rate.
+$$V_{GS}=3\,\mathrm V-V_X,\qquad V_{DS}=-V_X.$$
 
-### Step 6 — Practical caveat: the junction clamp
+For every negative $V_X$,
 
-Node X is an n+ diffusion of $M_1$ in a grounded p-type bulk, so driving it to −3 V forward-biases this junction by 3 V. In a real circuit the junction would conduct heavily as soon as X fell below about −0.6 to −0.7 V, supplying current from the substrate and quickly clamping $V_X$ there (and partly discharging $C_1$ through the junction). The ideal analysis above ignores this; with a fast clamp approximation, the excursion is limited near −0.7 V and the node then recovers to 0 V. The actual minimum and recovery depend on junction current and input edge shape.
+$$V_{DS}=-V_X<2.3\,\mathrm V-V_X=V_{GS}-V_{TH}.$$
 
-![Node X voltage waveform](/q/R035/solution-vx.svg)
+The channel therefore stays in triode. In the settled-edge approximation, at $t_1^+$ its terminal voltages are $V_{GS}=3.7\,\mathrm V$, $V_{DS}=0.7\,\mathrm V$ and
 
-### Result
+$$I_D(t_1^+)=\mu_nC_{ox}(W/L)
+[(3.0\,\mathrm V)(0.7\,\mathrm V)-(0.7\,\mathrm V)^2/2]
+=(1.855\,\mathrm{V^2})\mu_nC_{ox}(W/L).$$
 
-- Before the step: $V_X = 3 - 3 = 0$ V.
-- At $t = 0$: the top node falls to 0 and $V_X$ jumps to −3 V.
-- Recovery: $M_1$ (gate at 3 V) now has its source at X ($V_{GS} = 6$ V, $V_{DS} = 3$ V at $t = 0^+$) and is in triode throughout ($V_{DS} = -V_X < V_{GS} - V_{TH} = 2.3\ \mathrm{V} - V_X$). It discharges $C_1$, so $V_X$ rises back toward 0 V, roughly exponentially. It is fast at first ($R_{on}$ is small because $V_{GS}$ is large), with time constant ≈ $C_1/((2.3\ \mathrm{V})\beta)$ near the end.
-- Final: $V_X = 0$, $C_1$ fully discharged.
-- Practical caveat: a node at −3 V forward-biases the n+/substrate junction of $M_1$ (bulk at 0 V), which would quickly clamp $V_X$ near −0.6 to −0.7 V; the ideal analysis ignores it.
+The channel current flows into X, discharging $C_1$ and raising $V_X$. Its full triode equation is
 
-**Common mistake:** Leaving $V_X$ at −3 V. After the step $M_1$ is strongly on, with its gate 6 V above X, and connects X to the 0-V input node, so the capacitor is discharged.
+$$C_1\frac{dV_X}{dt}
+=\mu_nC_{ox}(W/L)\left[-(2.3\,\mathrm V)V_X+\frac{V_X^2}{2}\right].$$
 
-**Common mistake:** Letting $V_X$ settle at $V_{DD} - V_{TH} = 2.3$ V by treating $M_1$ as a source follower charging X. The only voltage on the other side of the channel is the input node at 0 V, so X can only be pulled back to 0 V.
+### 4. Exact recovery and late-time limit
 
-**Common mistake:** Making the jump go upward, or assuming X stays at 0. The capacitor's top plate drops by 3 V, and X must drop by the same amount at that instant.
+Separate variables directly in $V_X$. A dimensionless logarithmic ratio, including its initial value, is
+
+$$
+\ln\left[
+\frac{-V_X(t)}{4.6\,\mathrm V-V_X(t)}
+\frac{5.3\,\mathrm V}{0.7\,\mathrm V}
+\right]
+=-\frac{t-t_1}{\tau}.
+$$
+
+Solving for the original node voltage gives
+
+$$
+V_X(t)=
+-\frac{(3.22\,\mathrm{V^2})e^{-(t-t_1)/\tau}}
+{5.3\,\mathrm V-(0.7\,\mathrm V)e^{-(t-t_1)/\tau}},
+\qquad t\ge t_1.
+$$
+
+At $t=t_1^+$ this is $-3.22/4.6\,\mathrm V=-0.7\,\mathrm V$, and its initial slope is $0.806522\,\mathrm V/\tau$, consistent with $I_D(t_1^+)/C_1$. The slope stays positive and decreases as X approaches zero. At late times,
+
+$$V_X(t)\simeq-(0.607547\,\mathrm V)e^{-(t-t_1)/\tau},\qquad
+R_{on}\simeq\frac{1}{(2.3\,\mathrm V)\mu_nC_{ox}(W/L)},\quad \tau=R_{on}C_1.$$
+
+Ultimately both capacitor plates are at 0 V, so $V_X\to0$, $V_{C1}\to0$ and $I_D\to0$.
+
+![High-input charging, settled falling edge and triode recovery](/q/R035/solution-vx.svg)
+
+The left panel shows the exact algebraic charging law; the right panel uses the settled-high limit at the later edge. The two panels have separate time scales, so the faster recovery remains visible. The limiting 2.3 V pre-edge plateau is not assigned to a finite point on the charging curve.
+
+### 5. What changes with the full device data
+
+Table 2.1 gives $\gamma=0.45\,\mathrm{V^{1/2}}$ and $\lambda=0.1\,\mathrm{V^{-1}}$. With grounded bulk, body effect is already relevant during the nonnegative high-input interval. Retaining it changes the ideal channel cutoff level to the root of
+
+$$3\,\mathrm V-V_X=
+0.7\,\mathrm V+(0.45\,\mathrm{V^{1/2}})
+[\sqrt{0.9\,\mathrm V+V_X}-\sqrt{0.9\,\mathrm V}],$$
+
+namely $V_X\simeq1.965197\,\mathrm V$. With only the explicit $C_1$ coupling, the corresponding ideal drop ends at about −1.034803 V, rather than −0.7 V. Channel-length modulation also changes the transient charging law.
+
+Once X is negative, its junction to the grounded p-type bulk is forward biased. For a finite edge, junction current and unshown capacitances can limit the negative excursion and change recovery. The table gives junction quantities per unit area or length, but junction geometry, transistor size, $C_1$ and input slew are not specified. A unique physical minimum or recovery time cannot be calculated from the listed data. Do not extend the reverse-bias body-effect formula into strong forward bias. The plotted analytic waveform deliberately excludes these effects.
+
+**Common mistake:** Applying the initial 3 V capacitor voltage again at $t_1$. It has changed during the high-input charging interval.
+
+**Common mistake:** Confusing the 2.3 V pre-edge limiting level with the final 0 V level after recovery.
+
+**Common mistake:** Treating the ideal −0.7 V coupling result as proof of a universal diode clamp.

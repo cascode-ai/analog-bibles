@@ -1,30 +1,36 @@
 # Detailed solution - R060
 
-Approach: Treat the two experiments separately. For a negative drain voltage, use the symmetry of the MOSFET: the terminal at the lower potential acts as the source. For a positive substrate voltage, use the body-effect equation with a negative $V_{SB}$. In both cases also check the pn junctions between the n+ regions and the p-type substrate, which become forward biased and eventually dominate.
+**Approach:** Identify the effective source in each experiment, then check channel conduction and each junction bias.
+
+### Bias and current conventions
+
+Use $V_B=V_S=0$ while lowering $V_D$. For the separate body-bias experiment, hold $V_D$ fixed. Analyze the usual active bias $V_D>0$ first and then consider the other drain voltages. Conventional channel current flows from the higher-potential diffusion toward the lower one; conventional forward junction current flows from p-type bulk into n+ diffusion. Electron injection is in the opposite direction.
+
+All channel-current formulas and numerical tables below are illustrative $\lambda=0$ comparisons, not total terminal currents. The table actually gives $\lambda=0.1\ \mathrm{V^{-1}}$; retaining a model factor $1+\lambda V_{DS}$ changes the absolute channel currents but not these polarity conclusions. Forward-body-bias square-root values are only weak-bias model extrapolations and cannot predict a strongly conducting pn junction.
 
 ### Step 1 — Decreasing $V_D$ below zero: source and drain exchange roles
 
 In normal operation ($V_D > 0$) $V_{GS} = 1.5$ V and $V_{GS} - V_{TH} = 0.8$ V, so the device is in triode for $V_D < 0.8$ V and saturated above. As $V_D$ goes through zero the current passes through zero, and for $V_D < 0$ the lower-potential terminal, the drain terminal, acts as the source, while the grounded terminal acts as the drain. The current reverses: it now flows from the grounded terminal, through the channel, out of the "drain" terminal.
 
-Write $V_D = -x$ with $x > 0$. For the reversed device:
+Use primes for the terminal voltages after the effective source and drain swap.
 
-$$V_{GS}' = V_G - V_D = 1.5 + x, \qquad V_{DS}' = 0 - V_D = x, \qquad V_{SB}' = V_D - 0 = -x .$$
+$V_{GS}'=1.5\,\mathrm V-V_D=1.5\,\mathrm V+|V_D|,\qquad V_{DS}'=|V_D|,\qquad V_{SB}'=V_D.$
 
-Region. Triode requires $V_{DS}' < V_{GS}' - V_{TH}$:
+**Region:** Triode requires $V_{DS}'<V_{GS}'-V_{TH}$. Substituting gives
 
-$$x < 1.5 + x - V_{TH} \quad\Longleftrightarrow\quad V_{TH} < 1.5\ \mathrm{V},$$
+$|V_D|<1.5\,\mathrm V+|V_D|-V_{TH}\quad\Longleftrightarrow\quad V_{TH}<1.5\,\mathrm V.$
 
-The inequality holds over the range where the channel model applies because the threshold starts at 0.7 V and falls as the body bias becomes more forward.
+The threshold starts at 0.7 V and decreases with forward body bias while the channel model applies, so this condition holds.
 
-Current magnitude (square law, triode, $\beta = \mu_nC_{ox}W/L$):
+**Current magnitude:** The triode square law with $\beta=\mu_n C_{ox}W/L$ gives
 
-$$|I_D| = \beta\left[(1.5 + x - V_{TH})\,x - \frac{x^2}{2}\right] = \beta\left[(1.5 - V_{TH})\,x + \frac{x^2}{2}\right].$$
+$|I_D|=\beta\left[(1.5\,\mathrm V-V_{TH})|V_D|+\frac{|V_D|^2}{2}\right].$
 
-The $x^2/2$ term is positive, so $|I_D|$ rises faster than linearly with $|V_D|$, because the gate drive keeps growing.
+The growing gate drive gives the positive quadratic term.
 
-Body effect. The effective source is now *below* the grounded bulk, $V_{SB}' = -x < 0$, so the threshold *decreases*, adding further current. At $V_D = -0.4$ V, for example:
+**Body effect:** The effective source is below the grounded body, so $V_{SB}'=V_D<0$. This lowers the threshold further. For $V_D=-0.4\,\mathrm V$,
 
-$$V_{TH} = V_{TH0} + \gamma\left(\sqrt{2|\phi_F| + V_{SB}'} - \sqrt{2|\phi_F|}\right) = 0.7 + 0.45\left(\sqrt{0.9 - 0.4} - \sqrt{0.9}\right) = 0.7 + 0.45(0.7071 - 0.9487) = 0.591\ \mathrm{V},$$
+$$V_{TH} = V_{TH0} + \gamma\left(\sqrt{2\Phi_F + V_{SB}'} - \sqrt{2\Phi_F}\right) = 0.7 + 0.45\left(\sqrt{0.9 - 0.4} - \sqrt{0.9}\right) = 0.7 + 0.45(0.7071 - 0.9487) = 0.591\ \mathrm{V},$$
 
 $$\frac{|I_D|}{\beta}\approx(1.9-0.59129)(0.4)\ \mathrm{V^2}-\frac{(0.4\ \mathrm{V})^2}{2}=0.4435\ \mathrm{V^2}.$$
 
@@ -33,14 +39,11 @@ $$\frac{|I_D|}{\beta}\approx(1.9-0.59129)(0.4)\ \mathrm{V^2}-\frac{(0.4\ \mathrm
 | $V_{TH}$ of reversed device (V) | 0.676 | 0.650 | 0.591 | 0.520 |
 | $\lvert I_D\rvert/\beta$ (V²) | 0.087 | 0.190 | 0.443 | 0.768 |
 
-### Step 2 — Decreasing $V_D$ further: the drain–substrate junction turns on
+### Step 2 — Forward bias of the drain–bulk junction
 
-The n+ "drain" region now sits at $V_D < 0$ while the p-substrate is at 0 V, so the drain–substrate junction is forward biased by $|V_D|$, with a current growing roughly as $I_s\exp(|V_D|/V_T)$:
+The p bulk is at 0 V and the n+ drain at $V_D<0$, so the junction is forward biased as soon as $V_D$ becomes negative. In a simple diode model, $I_J=I_s[\exp(|V_D|/(nV_T))-1]$, where $n$ is the ideality factor and $V_T=kT/q$ is thermal voltage. Conventional junction current flows from the bulk to the negative drain; electrons are injected from the n+ drain into the p bulk.
 
-- for $|V_D|$ up to a few hundred millivolts it is negligible next to the channel current;
-- once $V_D$ falls below about $-0.5$ to $-0.7$ V, the junction conducts heavily, and this current (from the substrate contact into the drain terminal), which the gate does not control, soon dominates.
-
-The forward-biased junction injects electrons into the substrate as minority carriers, which can be collected by other n-type regions on the chip, and the substrate current can trigger latch-up of the parasitic thyristor in CMOS. The body-effect formula also stops being meaningful once $|V_{SB}'|$ approaches $2|\phi_F| = 0.9$ V. In practice, an NMOS drain (or source) must never be driven more than a few hundred millivolts below the substrate.
+A voltage such as 0.5–0.7 V is only a rough silicon-junction rule of thumb, not a fixed turn-on or dominance threshold. Whether $I_J$ exceeds channel current requires junction area, temperature, diode parameters and the channel dimensions. Table 2.1 gives the leakage current density $J_S$ (JS), so junction area $A$ contributes $J_S A$ to $I_s$. The built-in potential is $P_B=0.9\,\mathrm V$ (PB). The external voltage for a given forward current depends on the diode parameters. Strong forward injection invalidates the simple body-effect extrapolation even before the square-root argument vanishes. Injected carriers can excite a CMOS parasitic latch-up path if the surrounding structure and bias support it.
 
 ### Step 3 — Raising the substrate voltage $V_{sub}$ above zero: lower threshold
 
@@ -65,27 +68,26 @@ The saturation current $\tfrac12\beta(1.5 - V_{TH})^2$ therefore increases:
 | $I_D/\beta$ (V²), saturation | 0.320 | 0.373 | 0.444 | 0.526 |
 | relative to $V_{sub} = 0$ | 1 | 1.17 | 1.39 | 1.64 |
 
-(The value at 0.7 V is only indicative, because there the junction current of Step 4 already dominates.)
+(The 0.7 V entry is a formal channel-model extrapolation, not a reliable prediction under strong junction injection. The current comparison does not determine when junction current dominates.)
 
-### Step 4 — Raising $V_{sub}$ further: junction conduction and bipolar action
+At fixed $V_D>0$, the saturation boundary $V_{DS,\mathrm{sat}}=1.5\,\mathrm V-V_{TH}$ rises as the threshold falls. A device initially in saturation enters triode once
 
-The p-substrate at $V_{sub}$ and the n+ source at 0 V form a junction forward biased by $V_{sub}$ (and if $V_D < V_{sub}$, the drain junction is forward biased too).
+$0.8\,\mathrm V<V_D<1.5\,\mathrm V-V_{TH}(V_{sub}).$
 
-- Below about 0.4–0.5 V the junction current is small, and the main effect is the lower threshold of Step 3.
-- Beyond roughly 0.6–0.7 V the source–substrate junction conducts heavily: a large current flows from the substrate terminal into the source.
-- The n+ source / p substrate / n+ drain structure is a lateral npn bipolar transistor (emitter = source, base = substrate, collector = drain). With its base–emitter junction forward biased, electrons injected from the source are collected by the higher-voltage drain, giving a drain current that the gate no longer controls.
-- The large substrate current can also trigger latch-up of the parasitic pnpn structures of a CMOS chip.
+For example, $V_D=0.85\,\mathrm V$ starts above the 0.8 V boundary. At $V_{sub}=0.25\,\mathrm V$, the boundary is about 0.864 V, so the channel is in triode. If $V_D=0$, the channel has zero drain-to-source voltage and zero current, and both junctions become forward-biased together as $V_{sub}$ rises above zero. For fixed $V_D<0$, the effective source remains at $V_D$, and positive $V_{sub}$ forward-biases both junctions.
 
-For these reasons the substrate is always tied to the most negative supply. Small, controlled forward body bias (a few hundred millivolts) is sometimes used deliberately to lower $V_{TH}$, but never to the point of junction conduction.
+### Step 4 — Source-junction injection and conditional bipolar action
+
+For $V_{sub}>0$, the p bulk is above the n+ source at 0 V, so the source–bulk junction is forward biased immediately. The drain–bulk junction is forward biased only when $V_{sub}>V_D$. Conventional junction currents flow from the bulk toward the corresponding diffusion. The significance of these currents cannot be determined from voltage alone.
+
+The n+ source, p bulk and n+ drain can form a lateral npn. If the source injects electrons and a higher-voltage drain can collect them (for example $V_D>V_{sub}$), bipolar action adds a drain-current component that is not controlled by the MOS gate. The channel component itself remains gate controlled. Latch-up additionally requires the appropriate surrounding CMOS parasitic feedback path; it is not an inevitable consequence of any positive body voltage. Forward body bias may be used within a defined injection-current budget; there is no exact zero-current junction threshold.
 
 ### Result
 
-$V_D$ decreasing below 0: the drain becomes the lower-potential terminal and acts as the source. The current reverses (flowing from the grounded terminal into the drain terminal); the device stays in triode with an effective $V_{GS} = 1.5 - V_D$ that grows as $V_D$ falls, so $|I_D| = \beta[(1.5 - V_{TH})|V_D| + V_D^2/2]$ rises faster than linearly, helped by a threshold lowered by the negative $V_{SB}$ (0.59 V at $V_D = -0.4$ V). Meanwhile the drain–substrate junction is forward biased, and below about $-0.6$ V it conducts heavily, injecting current into the substrate (latch-up risk).
-
-$V_{sub}$ increasing above 0: $V_{SB} = -V_{sub} < 0$, so the threshold decreases (≈ 0.64 V at 0.25 V, ≈ 0.56 V at 0.5 V) and $I_D$ increases. The source–substrate junction (and the drain–substrate junction if $V_D < V_{sub}$) is forward biased; beyond about 0.6 V a large substrate current flows, the parasitic lateral npn (source–substrate–drain) turns on so the gate loses control of the current, and latch-up becomes possible.
+Negative $V_D$ interchanges the effective source and drain and increases reverse triode channel current while the channel approximation applies. The bulk-to-drain junction is forward biased for every $V_D<0$, with conventional junction current into the drain and electron injection into the bulk. Positive $V_{sub}$ lowers threshold in the weak-forward-bias model and can move a marginally saturated device into triode at fixed positive $V_D$. At $V_D=0$ the channel current is zero and both junctions are forward-biased. In general, the source junction is forward biased for $V_{sub}>0$ and the drain junction only for $V_{sub}>V_D$. Significant injection can add a gate-independent bipolar component when collection conditions hold, and can lead to latch-up if the parasitic circuit permits it. Neither a fixed 0.6 V dominance threshold nor inevitable loss of channel gate control follows from the supplied data.
 
 **Common mistake:** Saying the device "turns off" when $V_D$ becomes negative. The lower terminal simply becomes the source, the effective $V_{GS}$ increases, and a growing reverse current flows.
 
 **Common mistake:** Claiming that a positive substrate voltage raises $V_{TH}$. It is a *forward* body bias ($V_{SB} < 0$), which narrows the depletion region and lowers the threshold, so the current increases.
 
-**Common mistake:** Assuming the junctions stay reverse biased. In both experiments an n+/p-substrate junction becomes forward biased, and beyond about 0.6 V its exponential current, not the MOS equations, dominates the behaviour.
+**Common mistake:** Assuming the junctions stay reverse biased. In both experiments an n+/p-substrate junction becomes forward biased, and its exponential current must be assessed separately from the MOS channel current.

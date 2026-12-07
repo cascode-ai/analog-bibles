@@ -2,19 +2,18 @@
 
 ## Reference answer
 
-Let $U=V_b-V_{TH}$, with $V_{TH}=0.7\,\mathrm V$, $\beta=\mu_nC_{ox}W/L$ and $\lambda=0$. KCL is $I_X=-C_1\,dV_X/dt$.
+Use $V_0=3\,\mathrm V$, $U=V_b-0.7\,\mathrm V$, $\beta=\mu_nC_{ox}W/L$, and $\lambda=0.1\,\mathrm{V^{-1}}$. The current arrow gives $I_X=-C_1\,dV_X/dt$.
 
-| Bias | Voltage and current |
-|---|---|
-| $U\le0$ | $V_X=3\,\mathrm V$, $I_X=0$. |
-| $0<U<3\,\mathrm V$ | Initially saturated: $I_X=\beta U^2/2$, $V_X=3\,\mathrm V-I_Xt/C_1$. At $t_1=2C_1(3\,\mathrm V-U)/(\beta U^2)$, $V_X=U$ and triode decay begins. |
-| $U\ge3\,\mathrm V$ | Triode from $t=0$; no finite constant-current interval. |
+- $U\le0$. The ideal device is off, so $V_X=V_0$ and $I_X=0$.
+- $0<U<V_0$. The device starts in saturation with $I_X=I_0(1+\lambda V_X)$, where $I_0=\beta U^2/2$. Both quantities decrease. The transition to triode occurs at $V_X=U$ and
+  $t_1=(C_1/\lambda I_0)\ln[(1+\lambda V_0)/(1+\lambda U)]$.
+- $U\ge V_0$. The discharge is in triode for $t>0$, starting at the boundary if $U=V_0$.
 
 In triode,
 
-$$I_X=\beta(UV_X-V_X^2/2),\qquad V_X\to0,\quad I_X\to0.$$
+$$I_X=\beta(UV_X-V_X^2/2)(1+\lambda V_X).$$
 
-For $U>0$, the late-time constant is $C_1/(\beta U)$; the full triode decay is not a pure exponential. Both quantities and the voltage slope are continuous at the saturation/triode boundary. The graphs use explicitly chosen parameters because $V_b$, $C_1$ and $\beta$ are unspecified.
+For every conducting case, $V_X$ and $I_X$ approach zero, with late time constant $C_1/(\beta U)$. The waveforms and their slopes join continuously at a saturation-to-triode transition. The figures use example bias, capacitance, and device size.
 
 ![Answer plot: voltage](/q/R023/solution-voltage.svg)
 
@@ -22,4 +21,10 @@ For $U>0$, the late-time constant is $C_1/(\beta U)$; the full triode decay is n
 
 ## Grading notes
 
-+2: correct KCL and voltage/current sketches for clearly stated gate-bias conditions, including the applicable initial region and final values. A parameterized answer covers cutoff, initial saturation followed by triode, and initial triode; a correctly stated particular bias case is acceptable as a conditional sketch. At V_b=3.7 V the saturation interval has zero duration. +1: correct discharge mechanism but one requested quantity or the region condition is missing. 0: an unconditional waveform despite unspecified V_b, or an incorrect tail with otherwise sound KCL. −2: asserts a nonzero stopping voltage for an on channel, rising discharge voltage, or increasing current in this fixed-gate discharge. Do not require a constant-current stage when V_b≥3.7 V or any discharge when V_b≤0.7 V.
++2: Use the current-arrow sign and Table 2.1 model, identify the relevant regions for the stated gate bias, and sketch both waveforms with their limiting values. A correctly labeled conditional sketch is acceptable. For an initial saturation interval, show decreasing current. A clearly labeled $\lambda=0$ sketch can support the answer if it also explains the nonzero-$\lambda$ correction.
+
++1: Identify the discharge mechanism but omit a waveform, a region condition, or the correction to an ideal constant-current approximation.
+
+0: Give an unconditional waveform despite the unspecified $V_b$, or give an incorrect tail with otherwise sound KCL.
+
+−2: Claim a nonzero stopping voltage for an on channel, a rising discharge voltage, or increasing current during discharge.

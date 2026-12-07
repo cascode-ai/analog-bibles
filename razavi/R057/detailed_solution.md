@@ -1,5 +1,33 @@
 # Detailed solution - R057
 
+### General initial condition and KCL
+
+The restored question specifies $V_X(0^-)=V_{DD}$, not a pre-step dc equilibrium or $V_Y(0^-)$. Define the unknown preserved voltage $K=V_{DD}-V_Y(0^-)$, $\beta=\mu_nC_{ox}W/L$ and $[v]_+=\max(v,0)$. KCL at the floating gate and capacitor-voltage continuity give
+
+$$C_1\frac{d(V_X-V_Y)}{dt}=0,\qquad V_X-V_Y=K,\qquad\Delta V_X=\Delta V_Y=\Delta V_{in}.$$
+
+For a constant input after the step, define $z=V_X-V_{DD}-V_{TH}$ and $I_{sat}=\beta[K-V_{TH}]_+^2/2$. In the ideal long-channel model with the specified $\lambda=\gamma=0$, the signed current from $V_{DD}$ to Y and the node equation are
+
+$$I_M=\frac{\beta}{2}\left([K-V_{TH}]_+^2-[z]_+^2\right),\qquad C_2\frac{dz}{dt}=I_{sat}-I_1-\frac{\beta}{2}[z]_+^2.$$
+
+This uses the overdrive at each channel end, so it includes source–drain reversal; the current is not an odd function of $V_{DS}$ with the originally defined $V_{GS}$ held fixed. Once $z(t)$ is found, $V_X=V_{DD}+V_{TH}+z$ and $V_Y=V_X-K$. The model assumes a compliant current sink and negligible junction current; stop any trajectory at a compliance, forward-junction or other device-model boundary rather than extrapolating it indefinitely.
+### Positive-step response without assuming equilibrium
+
+$$V_X(0^+)=V_{DD}+V_0,\qquad V_Y(0^+)=V_{DD}-K+V_0,\qquad z_0=V_0-V_{TH}>0.$$
+
+The common initial slope is $[I_{sat}-I_1-\beta z_0^2/2]/C_2$. Put $A=I_{sat}-I_1$.
+
+- $A>0$: the stable value is $z_*=\sqrt{2A/\beta}$. Both voltages rise if $z_0<z_*$, fall if $z_0>z_*$, and stay fixed if equal. The final values are $V_X=V_{DD}+V_{TH}+z_*$ and $V_Y=V_X-K$ within model limits.
+- $A=0$: $z=z_0/[1+\beta z_0t/(2C_2)]$ decreases to zero with a $1/t$ tail.
+- $A<0$: both voltages decrease; after crossing $z=0$, their common slope is the constant $A/C_2$ until a physical model boundary intervenes.
+
+For example, $V_{DD}=3\ \mathrm{V}$, $V_{TH}=0.7\ \mathrm{V}$, $V_0=1\ \mathrm{V}$, $\beta=1\ \mathrm{mA/V^2}$, $I_1=0.1\ \mathrm{mA}$, $C_2=1\ \mathrm{pF}$ and $K=1.3\ \mathrm{V}$ give $I_{sat}=0.18\ \mathrm{mA}$, initial slope $+0.035\ \mathrm{V/ns}$, and $(V_X,V_Y):(4.0,2.7)\to(4.1,2.8)\ \mathrm{V}$. Thus a downward relaxation is not implied by the supplied X initial voltage alone.
+
+## Conditional example: pre-step dc equilibrium
+
+Only this example assumes that the circuit was at a compliant dc equilibrium before the step. Then $I_{sat}=I_1$ and $K=V_{TH}+\sqrt{2I_1/\beta}$. All constant pre-step traces, numerical waveforms and final values in this section use that extra condition. The figures use $V_{DD}=3\ \mathrm{V}$, $V_{TH}=0.7\ \mathrm{V}$, $I_1=0.1\ \mathrm{mA}$, $\beta=1\ \mathrm{mA/V^2}$ and $C_2=1\ \mathrm{pF}$; the positive-step example additionally uses $V_0=1\ \mathrm{V}$.
+
+
 Approach. Node X has no dc path anywhere (it touches only the gate of $M_1$ and capacitor $C_1$), so the charge on $C_1$ is frozen and $V_X - V_Y = V_{GS1}$ never changes. The input step is coupled to Y through $C_2$, which pushes $M_1$ out of saturation; the current deficit then discharges $C_2$ until $M_1$ can again carry $I_1$. KCL at node Y gives a differential equation that can be solved exactly.
 
 ### Step 1 — The initial state
@@ -75,7 +103,7 @@ Final values ($t \to \infty$, $u \to 0$):
 
 $$V_X(\infty) = V_{DD} + V_{TH}, \qquad V_Y(\infty) = V_{DD} - \sqrt{2I_1/\beta} .$$
 
-The discharge stops when $u = 0$, i.e. when $M_1$ reaches the edge of saturation, $V_{DS1} = V_{GS1} - V_{TH} = V_{ov}$, the only state in which it carries $I_1$ with its fixed $V_{GS1}$. Both nodes end exactly $V_{TH}$ above their initial values, not $V_0$ above. The approach is hyperbolic ($\propto 1/t$), not exponential: the current deficit $\tfrac{\beta}{2}u^2$ shrinks quadratically near the edge of saturation, so the last part of the settling is slow.
+The discharge stops when $u = 0$, i.e. when $M_1$ reaches the edge of saturation, $V_{DS1} = V_{GS1} - V_{TH} = V_{ov}$, the boundary approached by this trajectory; other saturated states with the same fixed $V_{GS1}$ also carry $I_1$. Both nodes end exactly $V_{TH}$ above their initial values, not $V_0$ above. The approach is hyperbolic ($\propto 1/t$), not exponential: the current deficit $\tfrac{\beta}{2}u^2$ shrinks quadratically near the edge of saturation, so the last part of the settling is slow.
 
 ### Step 7 — The waveforms
 

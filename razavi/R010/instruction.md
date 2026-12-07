@@ -1,1 +1,9 @@
-Sketch $I_X$ and the transconductance of the transistor as a function of $V_X$ for the circuit shown in [Fig. 1] as $V_X$ varies from 0 to $V_{DD} = 3$ V. In this circuit the bulk of $M_1$ is driven by $V_X$ (dashed connection). NMOS data: $V_{TH0} = 0.7$ V, $\gamma = 0.45\ \mathrm{V^{1/2}}$, $2|\phi_F| = 0.9$ V. The size of $M_1$ is not specified; express currents in terms of $\beta = \mu_nC_{ox}W/L$.
+Sketch $I_X$ and the transconductance of the transistor as a function of $V_X$ for the circuit in Fig. 2.47(e) as $V_X$ varies from 0 to $V_{DD}$.
+
+### Textbook defaults
+
+Unless otherwise stated, use the applicable device data from Table 2.1 and assume $V_{DD} = 3$ V where necessary.
+
+- **NMOS** — VTO $= 0.7\,\mathrm{V}$, GAMMA $= 0.45\,\mathrm{V}^{1/2}$, PHI $= 0.9\,\mathrm{V}$, UO $= 350\,\mathrm{cm^2/(V\,s)}$, TOX $= 9\times 10^{-9}\,\mathrm{m}$, LAMBDA $= 0.1\,\mathrm{V}^{-1}$, PB $= 0.9\,\mathrm{V}$, JS $= 1.0 \times 10^{-8}\,\mathrm{A/m^2}$.
+
+Fig. 2.47(e) specifies the bulk connection of $M_1$ with a dashed line to $V_X$.

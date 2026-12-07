@@ -14,25 +14,20 @@ $$V_{TH}(V_X)=V_{TH0}+\gamma\left(\sqrt{2|\phi_F|+V_X}-\sqrt{2|\phi_F|}\right),$
 
 with $V_{TH0}=0.7\ \mathrm{V}$, $\gamma=0.45\ \mathrm{V^{1/2}}$, and $2|\phi_F|=0.9\ \mathrm{V}$. The threshold grows from 0.700 V at $V_X=0$ to 0.893 V at 1 V. Since $0<k<1$, $V_{DS}\ge V_{GS}>V_{GS}-V_{TH}$ when on: there is no triode segment. $I_X$ denotes the transistor drain current, excluding the divider current.
 
-### 2. Current and intrinsic transconductance
+### Current, transconductance and curvature
 
-With channel-length modulation neglected, the saturation model gives, only for $V_{GS}>V_{TH}$,
+Use the stated Level 1 model. Define $\beta=\mu C_{ox}W/L$ and $\lambda=0.1\,\mathrm{V}^{-1}$. Here $V_T=V_{TH}(V_X)$ is the positive threshold magnitude and $u$ the overdrive. Use the conducting equations only for $u>0$:
 
-$$I_X=\frac{\beta}{2}[k(V_{DD}-V_X)-V_{TH}(V_X)]^2,\qquad g_m=\left.\frac{\partial I_X}{\partial V_{GS}}\right|_{V_{DS},V_{SB}}=\beta[k(V_{DD}-V_X)-V_{TH}(V_X)].$$
+$$u=k(V_{DD}-V_X)-V_T,\quad d=V_{DD}-V_X,\quad F=1+\lambda d,\quad
+I_X=\frac{\beta}{2}u^2F,\quad g_m=\beta uF.$$
 
-The intrinsic $g_m$ is positive. Define the dimensionless threshold sensitivity
+$$\eta=\frac{dV_T}{dV_X}=\frac{\gamma}{2\sqrt{0.9\,\mathrm V+V_X}}>0,\quad
+\eta'=-\frac{\gamma}{4(0.9\,\mathrm V+V_X)^{3/2}}<0,$$
+$$\frac{dI_X}{dV_X}=-(k+\eta)g_m-\frac{\beta\lambda u^2}{2}<0,\quad
+\frac{dg_m}{dV_X}=-\beta[(k+\eta)F+\lambda u]<0,$$
+$$\frac{d^2g_m}{dV_X^2}=\beta[2\lambda(k+\eta)-F\eta']>0.$$
 
-$$\eta=\frac{dV_{TH}}{dV_X}=\frac{\gamma}{2\sqrt{2|\phi_F|+V_X}}>0.$$
-
-Differentiating along the sweep,
-
-$$\frac{dI_X}{dV_X}=-(k+\eta)g_m<0,\qquad \frac{dg_m}{dV_X}=-\beta(k+\eta)<0.$$
-
-The threshold sensitivity $\eta$ decreases with $V_X$, so
-
-$$\frac{d^2g_m}{dV_X^2}=\frac{\beta\gamma}{4(2|\phi_F|+V_X)^{3/2}}>0.$$
-
-Thus $g_m$ has upward curvature while decreasing; it is only approximately linear. The current is square-law in overdrive, not exactly quadratic in $V_X$. Its slope vanishes at cutoff as $g_m\to0$.
+The positive intrinsic $g_m$ is a gate-voltage partial derivative at fixed drain and body biases, distinct from the negative sweep slope. Both curves decrease with upward curvature. Current joins zero tangentially; $g_m$ is continuous with a slope change at cutoff. With the stated λ, current is not exactly quadratic in input and transconductance is not straight.
 
 ### 3. Cutoff and the all-off case
 
@@ -40,18 +35,18 @@ If $kV_{DD}\le V_{TH0}$, the transistor is off throughout. Otherwise the decreas
 
 $$k(V_{DD}-V_{X,\mathrm{off}})=V_{TH}(V_{X,\mathrm{off}}).$$
 
-Set $u=\sqrt{2|\phi_F|+V_{X,\mathrm{off}}}$ and take the positive root of the resulting quadratic.
+Set $t=\sqrt{2|\phi_F|+V_{X,\mathrm{off}}}$ and take the positive root of the resulting quadratic.
 
-$$ku^2+\gamma u=k(V_{DD}+2|\phi_F|)-V_{TH0}+\gamma\sqrt{2|\phi_F|}\equiv C.$$
+$$kt^2+\gamma t=k(V_{DD}+2|\phi_F|)-V_{TH0}+\gamma\sqrt{2|\phi_F|}\equiv C.$$
 
-$$u=\frac{\sqrt{\gamma^2+4kC}-\gamma}{2k},\qquad V_{X,\mathrm{off}}=u^2-2|\phi_F|.$$
+$$t=\frac{\sqrt{\gamma^2+4kC}-\gamma}{2k},\qquad V_{X,\mathrm{off}}=t^2-2|\phi_F|.$$
 
 For $V_X\ge V_{X,\mathrm{off}}$, set $I_X=g_m=0$; do not extend the squared conducting expression beyond its domain. Without body effect the root would be $V_{DD}-V_{TH0}/k$. At any positive source voltage the threshold is larger than $V_{TH0}$, so body effect brings cutoff earlier.
 
-### 4. Equal-resistor example and plot
+### Example and curves
 
-For the plot, take $R_1=R_2$ and $\beta=1\,\mathrm{mA/V^2}$. Inserting $k=1/2$ in the cutoff equation gives $V_{X,\mathrm{off}}=1.16\,\mathrm{V}$. Omitting body effect gives $1.60\,\mathrm{V}$. At $V_X=0$, the overdrive is $1.5\,\mathrm{V}-0.7\,\mathrm{V}=0.8\,\mathrm{V}$, so $I_X=0.320\,\mathrm{mA}$ and $g_m=0.800\,\mathrm{mS}$.
+The plot uses $R_1=R_2$ and $\beta=1\,\mathrm{mA/V^2}$. At $V_X=0$, $u=0.8\,\mathrm V$, $F=1.3$, so $I_X=(1/2)(0.8)^2(1.3)=0.416\,\mathrm{mA}$ and $g_m=1.040\,\mathrm{mS}$. Body-effect cutoff is 1.16158 V. The fixed-threshold dashed comparison isolates body effect, uses the same λ, and cuts off at 1.600 V.
 
-![Drain current and intrinsic transconductance](/q/R012/solution-curves.svg)
+![Solution curves](/q/R012/solution-curves.svg)
 
-The device size is illustrative. At a fixed divider ratio both quantities scale with $\beta$. The square-law model omits subthreshold leakage.
+Size is illustrative; both quantities scale with β for the same divider ratio. Subthreshold leakage is neglected.

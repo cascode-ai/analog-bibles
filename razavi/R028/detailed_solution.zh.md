@@ -1,63 +1,73 @@
+
 # 详细步骤 - R028
 
-**思路：** 先列两个电容的节点方程。题给电路的两个节点构成浮置孤岛，因此必须明确结电流、寄生电容和电流源顺从范围后才能得到具体波形。
+**思路：** 两个电容和 MOS 源极均有接地回路。电流源把电荷从 X 转移到栅节点，MOS 另提供 X 到地的电流通路。
 
-### 理想 KCL 与缺失通路
+### 拓扑、符号与初始条件
 
-令 $i_C=C_1\,d(V_X-V_S)/dt$ 从 X 流向 S。仅含沟道的模型给出
-$$I_X+i_C=0\quad\text{（X 节点）},\qquad I_X+i_C=I_1\quad\text{（S 节点）}.$$
-当 $I_1\ne0$ 时两式矛盾。接地衬底结、对地寄生电容或电流源顺从性必须提供缺失通路。题目没有给出这些参数，因此不能唯一确定两条波形。
+令 $V_G$ 为 $C_2$ 上极板电压。图中 $I_X$ 箭头包含 $I_1$ 和 MOS 漏电流 $I_D$。理想电容、忽略栅电流且正电流源满足顺从时：
 
-### 一个明确的物理补充模型
+$$C_2\frac{dV_G}{dt}=I_1,\qquad
+C_1\frac{dV_X}{dt}=-(I_1+I_D),\qquad
+I_X=I_1+I_D=-C_1\frac{dV_X}{dt}.$$
 
-为给出可复现示例，令 $I_{ch}$ 为从 X 流向 S 的沟道电流，$j_X,j_S$ 为接地衬底注入 X、S 的结电流。加入 $C_{px}$、$C_{ps}$ 对地电容后，
+由电容的初始电压得到
+
+$$V_X(0)=1\,\mathrm V,\qquad V_G(0)=3\,\mathrm V,\qquad
+V_G(t)=3\,\mathrm V+\frac{I_1}{C_2}t.$$
+
+定义 $\beta=\mu_nC_{ox}(W/L)$，采用 $V_{TH}=0.7\,\mathrm V$、$\lambda=0.1\,\mathrm{V^{-1}}$。源体均接地，体偏压为零。由表中迁移率和氧化层厚度，取 $C_{ox}\simeq3.9\varepsilon_0/\mathrm{TOX}$ 得 $\mu_nC_{ox}\approx134.3\,\mu\mathrm{A/V^2}$。题目未给晶体管尺寸。
+
+### 工作区与控制方程
+
+初始 $V_{DS}=1\,\mathrm V$、$V_{OV}=V_{GS}-V_{TH}=2.3\,\mathrm V$。由于 $0<V_{DS}<V_{OV}$，NMOS 从一开始就在线性区导通。
+
+在 $V_X\ge0$ 内，正 $I_1$ 使 $V_X$ 下降、$V_G$ 上升，所以直到过零始终满足 $V_X<V_{OV}$。采用带一级模型调制因子的线性区平方律。
+
+$$I_D=\beta\left[\left(2.3\,\mathrm V+\frac{I_1t}{C_2}\right)V_X-\frac{V_X^2}{2}\right](1+\lambda V_X).$$
+
+代入 X 节点 KCL：
+
+$$C_1\dot V_X=-I_1-
+\beta\left[\left(2.3\,\mathrm V+\frac{I_1t}{C_2}\right)V_X-\frac{V_X^2}{2}\right](1+\lambda V_X).$$
+
+初始沟道电流和测量支路电流为
+
+$$I_D(0)=\beta\left[(2.3\,\mathrm V)(1.0\,\mathrm V)-\frac{(1.0\,\mathrm V)^2}{2}\right](1.10)
+ =(1.98\,\mathrm{V^2})\beta,\qquad
+I_X(0)=I_1+(1.98\,\mathrm{V^2})\beta.$$
+
+给定参数后，微分方程和初值确定瞬态。过零前 $I_D\ge0$，因此 $\dot V_X\le-I_1/C_1$。若电流源维持恒流，$V_X$ 最迟在 $C_1V_X(0)/I_1$ 时降到零。
+
+### 可复算示例与边界
+
+取 $I_1=0.1\,\mathrm{mA}$、$\beta=1\,\mathrm{mA/V^2}$、$C_1=C_2=1\,\mathrm{pF}$。采用 ns、mA、pF 时，$1\,\mathrm{mA}/1\,\mathrm{pF}=1\,\mathrm{V/ns}$。于是 $I_X(0)=2.08\,\mathrm{mA}$、$\dot V_X(0)=-2.08\,\mathrm{V/ns}$。RK4 积分给出首次过零 $t_0=1.402916\,\mathrm{ns}$，此时 $I_D=0$、$I_X=I_1=0.1\,\mathrm{mA}$、$\dot V_X=-0.1\,\mathrm{V/ns}$。
+
+![V_X 正电位瞬态](/q/R028/solution-voltage.zh.svg)
+
+![X 总支路电流](/q/R028/solution-current.zh.svg)
+
+![过零附近电流](/q/R028/solution-current-tail.zh.svg)
+
+### 电流曲线对参数的依赖
+
+电流源维持恒流时，栅压上升会在固定 $V_X$ 下增大沟道电流，$V_X$ 下降会在固定栅压下减小沟道电流。对线性区电流用链式法则求导，得到
+
 $$
-\begin{pmatrix}C_1+C_{px}&-C_1\\-C_1&C_1+C_{ps}\end{pmatrix}
-\begin{pmatrix}\dot V_X\\\dot V_S\end{pmatrix}
-=
-\begin{pmatrix}j_X-I_{ch}\\j_S+I_{ch}-I_1\end{pmatrix}.
+\frac{d I_X}{dt}
+ =\frac{\partial I_D}{\partial V_G}\frac{I_1}{C_2}
+ +\frac{\partial I_D}{\partial V_X}\dot V_X,\qquad
+\frac{\partial I_D}{\partial V_G}=\beta V_X(1+\lambda V_X),
 $$
-本示例取
-$$j_X=I_S(e^{-V_X/V_T}-1),\qquad j_S=I_S(e^{-V_S/V_T}-1),$$
-并取恒定 $V_{TH}=0.7\,\mathrm V$、$\lambda=0$、$\beta=1\,\mathrm{mA/V^2}$、$V_b=1.5\,\mathrm V$、$I_1=0.1\,\mathrm{mA}$、$C_1=1\,\mathrm{pF}$、$C_{px}=C_{ps}=20\,\mathrm{fF}$、$I_S=10^{-14}\,\mathrm A$、$V_T=25.85\,\mathrm{mV}$。图中的 $I_X$ 定义为进入漏极端的传导电流，
-$$I_X=I_{ch}-j_X.$$
-若把漏体结电容 $C_{DB}$ 也接入测量端口，则还要按所选符号加入位移电流 $C_{DB}\dot V_X$；题目未给该元件，图中不含此项。
 
-### 示例中的三个物理阶段
+$$
+\frac{\partial I_D}{\partial V_X}
+ =\beta\left[(V_{OV}-V_X)(1+\lambda V_X)
+       +\lambda(V_{OV}V_X-V_X^2/2)\right].
+$$
 
-开启前 $I_{ch}\approx0$，电流源主要由寄生电容供给，共模快速下降的近似斜率为
-$$\dot V_X\approx\dot V_S\approx-\frac{I_1}{C_{px}+C_{ps}}.$$
-这是快速初始运动的近似，直到源体通路开始导通。
+栅压变化项非负，导通区间内漏压变化项为负。图示参数下，初始斜率为 $-3.2388\,\mathrm{mA/ns}$，数值解下降至 $I_1$。其余参数固定、取 $C_2=0.02\,\mathrm{pF}$ 时，初始斜率为 $+2.1512\,\mathrm{mA/ns}$。过零时栅压变化项为零，斜率为 $-\beta V_{OV} I_1/C_1<0$。因此，电压始终下降，而电流的初始斜率可随参数改变。
 
-当 $V_S$ 仍为正且沟道处于饱和区时，
-$$V_S\approx V_b-V_{TH}-\sqrt{\frac{2I_1}{\beta}}=0.3528\,\mathrm V,$$
-而沟道电流给出
-$$\dot V_X\approx-\frac{I_{ch}}{C_1}.$$
-随着 $V_S$ 下降，$I_{ch}$ 增大并形成电流脉冲。
+### 所画模型之外
 
-进入线性区后，使用
-$$I_{ch}=\beta(Ud-d^2/2),\qquad U=V_b-\min(V_X,V_S)-V_{TH},\quad d=|V_X-V_S|,$$
-并按较低电位端确定电流方向。局部时间尺度可写为
-$$\tau_{\mathrm{tri}}\sim R_{\mathrm{on}}C_1,\qquad R_{\mathrm{on}}\approx[\beta U]^{-1},$$
-但它会随 $V_S$、$U$ 和结电流变化。
-
-在上述示例中，$0.45\,\mathrm{ns}$ 时
-$V_X=2.203\,\mathrm V$、$V_S=-0.589\,\mathrm V$、$I_X=0.964\,\mathrm{mA}$。直流稳态为
-$$V_X=-0.564\,\mathrm V,\quad V_S=-0.586\,\mathrm V,\quad I_X=0,\quad I_{ch}=j_X\approx0.0300\,\mathrm{mA},$$
-因此 $C_1$ 保留约 $21.85\,\mathrm{mV}$ 的电压差。漏端总电流为零时，内部沟道电流仍可由漏体结提供。
-
-### 低栅压与电流源限制
-
-若 $3C_1\le V_{TH}C_2$，X 会在沟道开启之前或同时达到 $V_X=0$。此时初始波形为
-$$V_X=3\,\mathrm V-\frac{I_1}{C_1}t,\qquad I_X\approx I_1,$$
-没有正漏压饱和平台。过零后才可能开启沟道或体结，后续脉冲取决于补充模型。
-
-如果电流源在 $V_S$ 接近 0 V 时失去顺从性，下降过程可能提前停止，电容也可能保留正电压。题给数据不能推出统一终值或二极管钳位。
-
-![V_X 与 V_S 随时间变化](/q/R028/solution-voltage.zh.svg)
-
-![I_X 随时间变化](/q/R028/solution-current.zh.svg)
-
-![负压延拓电流尾部](/q/R028/solution-current-tail.zh.svg)
-
-这些图是一个明确补充模型下的条件示例，不是题目数据唯一决定的波形。
+理想栅压斜坡要求电流源在变化的 $V_X-V_G$ 两端电压下满足顺从。示例假定其在 $0\le t\le t_0$ 内成立，实际电流源可能更早失去顺从。$V_X<0$ 后，接地体端的漏体结正偏，有效源漏定义也改变。$t_0$ 之后的灰色区间需要结模型和电流源的顺从特性才能确定波形。

@@ -1,5 +1,16 @@
 # Detailed solution - R055
 
+### Domain and transition node
+
+Use $V_X\ge0$, $V_G\ge0$ and the stated $\lambda=\gamma=0$. The $0$–$3\ \mathrm{V}$ scan is an illustrative window based on $V_{DD}$; the region formulas apply beyond it while the device model remains valid. All nonzero-current branch formulas below require both $V_G>0.7\ \mathrm{V}$ and $V_X>V_G+0.8\ \mathrm{V}$.
+
+At the nondegenerate transition $V_X=V_k$, the equal saturation currents do not determine a unique internal voltage. Both saturation inequalities allow
+
+$$V_G-0.7\ \mathrm{V}\le V_Y\le V_G+0.8\ \mathrm{V}.$$
+
+The limiting KCL solutions on either side can approach different endpoints of this interval, while $I_X$ is continuous. At fixed $V_X=V_k$, raising $V_G$ selects PMOS limiting and lowering it selects NMOS limiting, giving unequal one-sided derivatives. For equal $\beta$ and $V_G=1.2\ \mathrm{V}$, $V_k=2.5\ \mathrm{V}$, $I_X=0.125\ \mathrm{mA}$ and $0.5\le V_Y\le2.0\ \mathrm{V}$; the plotted transconductance limits are $-0.5$ and $+0.5\ \mathrm{mS}$.
+
+
 Approach. The PMOS and NMOS are in series between X and ground with their gates tied to $V_G$, so the same current flows through both and *both* must be on. Introduce the middle node Y, find which device is saturated in each range of $V_X$, and show that $I_X$ equals the smaller of the two saturation currents. Then differentiate with respect to $V_G$ to obtain the equivalent transconductance.
 
 The four gate-voltage examples use $\beta_n=\beta_p=1\ \mathrm{mA/V^2}$ and the same axis scales. Dashed guides mark turn-on and transitions within the plotted range.

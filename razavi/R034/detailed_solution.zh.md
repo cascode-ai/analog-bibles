@@ -127,3 +127,16 @@ $$
 **常见错误：** 认为阶跃后 $M_1$ 截止。阶跃之前其源极处于 3 V（等于栅极电压）；阶跃之后源极处于 0 V，因此 $V_{GS} = 3$ V。
 
 **常见错误：** 最终停在一个非零电压上，例如 2.3 V。这只标志着从饱和区到线性区的转变；栅极比源极高 3 V，沟道会一直导通到 $V_{DS} = 0$。
+
+### 采用表 2.1 的 $\lambda$ 时的放电
+
+上图及前面的计算取 $\lambda=0$。按一级模型采用表 2.1 的 $\lambda=0.1\ \mathrm{V^{-1}}$ 时，两个导通区的电流均乘 $1+\lambda V_X$。仍用原节点方程，饱和段不再是直线。从 $V_X(0^+)=3\ \mathrm V$ 积分 $C_1\dot V_X=-K(1+\lambda V_X)$，得到
+
+$$V_X(t)+\frac1{\lambda}=\left(V_X(0^+)+\frac1{\lambda}\right)e^{-\lambda Kt/C_1},\qquad K=\tfrac12\beta(2.3\ \mathrm V)^2.$$
+
+取 $V_X(t_1)=2.3\ \mathrm V$ 求转折时刻。低于该电压后，在线性区方程中分离变量，两段的时间关系为
+
+$$t_1=\frac{C_1}{\lambda K}\ln\!\frac{1+\lambda V_X(0^+)}{1+\lambda(2.3\ \mathrm V)},\qquad
+t-t_1=\frac{C_1}{\beta}\int_{V_X(t)}^{2.3\ \mathrm V}\frac{dv}{v(2.3\ \mathrm V-v/2)(1+\lambda v)}.$$
+
+沿用原示例，初始电流为 $I_D(0^+)/\beta=3.4385\ \mathrm{V^2}$，转折时刻由 0.26465 ns 提前至 0.20926 ns。边界两侧电流均为 $(3.25335\ \mathrm{V^2})\beta$，故电压和斜率均连续。随着 $V_X\to0$，新增乘数趋于一，尾段时间常数仍为 $\tau=C_1/[\beta(2.3\ \mathrm V)]$。

@@ -1,1 +1,24 @@
-Sketch $V_X$ as a function of time for the circuit shown in [Fig. 1]. $V_{in}$ steps from 0 to 3 V at $t = 0$; at that instant $C_1$ and $C_2$ each hold 3 V with the polarities shown. NMOS data: $V_{TH0} = 0.7$ V, $\gamma = 0.45\ \mathrm{V^{1/2}}$, $2|\phi_F| = 0.9$ V; the bulk of $M_1$ is grounded. $C_1$, $C_2$ and the size of $M_1$ are not specified ($\beta = \mu_nC_{ox}W/L$).
+Sketch $V_X$ as a function of time for the circuit in Fig. 2.54(d). The initial voltage of each capacitor is shown.
+
+### Textbook defaults
+
+Unless otherwise stated, use the device data shown in Table 2.1 and assume $V_{DD}=3\ \mathrm{V}$ where necessary.
+
+| Parameter | NMOS (Table 2.1) | Meaning |
+| --- | --- | --- |
+| LEVEL | 1 | SPICE model level |
+| VTO | $0.7\ \mathrm{V}$ | Threshold voltage with zero $V_{SB}$ |
+| GAMMA | $0.45\ \mathrm{V}^{1/2}$ | Body-effect coefficient |
+| PHI | $0.9\ \mathrm{V}$ | $2\Phi_F$ |
+| NSUB | $9\times10^{14}\ \mathrm{cm}^{-3}$ | Substrate doping |
+| LD | $0.08\times10^{-6}\ \mathrm{m}$ | Source/drain side diffusion |
+| UO | $350\ \mathrm{cm}^2/(\mathrm{V}\cdot\mathrm{s})$ | Channel mobility |
+| LAMBDA | $0.1\ \mathrm{V}^{-1}$ | Channel-length modulation coefficient |
+| TOX | $9\times10^{-9}\ \mathrm{m}$ | Gate-oxide thickness |
+| PB | $0.9\ \mathrm{V}$ | Source/drain junction built-in potential |
+| CJ | $0.56\times10^{-3}\ \mathrm{F/m}^2$ | Source/drain bottom-plate junction capacitance per unit area |
+| CJSW | $0.35\times10^{-11}\ \mathrm{F/m}$ | Source/drain sidewall junction capacitance per unit length |
+| MJ | $0.45$ | Exponent in CJ equation |
+| MJSW | $0.2$ | Exponent in CJSW equation |
+| CGDO | $0.4\times10^{-9}\ \mathrm{F/m}$ | Gate-drain overlap capacitance per unit width |
+| JS | $1.0\times10^{-8}\ \mathrm{A/m}^2$ | Source/drain leakage current per unit area |

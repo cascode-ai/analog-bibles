@@ -2,18 +2,26 @@
 
 ## Reference answer
 
-For the symmetric NMOS, the resistor pulls the output below 2 V: the output terminal is the source, and the gate and drain are both at 2 V. With $\lambda=0$ and negligible junction currents,
+With negligible junction currents the output is below 2 V, so the output terminal is the operating source. The gate and drain are both at 2 V. Set $\lambda=0.1\,\mathrm{V^{-1}}$, $\beta=\mu_nC_{ox}W/L$, and $V_{SB}=V_{out}-V_{in}$.
 
-$$\frac{V_{out}}{R_1}=\frac{\beta}{2}[2\,\mathrm V-V_{out}-V_{TH}(V_{out}-V_{in})]^2,$$
+$$V_{TH}=0.7\,\mathrm V+(0.45\,\mathrm{V^{1/2}})\left[\sqrt{0.9\,\mathrm V+V_{SB}}-\sqrt{0.9\,\mathrm V}\right].$$
 
-$$V_{TH}(V_{SB})=0.7\,\mathrm V+\gamma[\sqrt{0.9\,\mathrm V+V_{SB}}-\sqrt{0.9\,\mathrm V}],\quad \beta=\mu_n C_{ox}W/L.$$
+Use the positive-overdrive solution of the saturated-channel KCL, since $V_{DS}=V_{GS}=2\,\mathrm V-V_{out}$.
 
-The positive-overdrive root is saturated because $V_{DS}=V_{GS}$. Raising the body lowers the threshold, so $V_{out}$ rises with slope $g_{mb}/(g_m+g_{mb}+1/R_1)$ between 0 and 1. The starting output depends on $\beta R_1$: 0.758 V for $10\,\mathrm{V^{-1}}$, 0.972 V for $100\,\mathrm{V^{-1}}$, and 1.092 V in the light-load limit.
+$$\frac{V_{out}}{R_1}=\frac{\beta}{2}(2\,\mathrm V-V_{out}-V_{TH})^2\left[1+\lambda(2\,\mathrm V-V_{out})\right].$$
 
-For $V_{in}>V_{out}$ the source–body junction is forward biased. Its current, and eventually that of the junction to the 2-V terminal, require additional data; no unique continuation to $V_{in}=3$ V or fixed 0.7-V clamp follows from the question.
+The incremental gate, bulk, and drain coefficients give a positive slope $g_{mb}/(g_m+g_{mb}+g_{ds}+1/R_1)<1$.
 
-![Answer plot: transfer](/q/R022/solution-transfer.svg)
+Beyond $V_{in}=V_{out}$, the forward-biased body junction feeds $R_1$ and raises $V_{out}$. If $V_{out}>2\,\mathrm V$, the effective source is the fixed terminal, with $V_{GS}=0$ and the channel off in the enhancement model. For $V_{in}>2\,\mathrm V$, the other body junction also draws current from the input. A quantitative continuation requires junction parameters.
+
+![Answer plot: transfer characteristic](/q/R022/solution-transfer.svg)
 
 ## Grading notes
 
-+2: correct source identification, saturated MOS KCL with stated assumptions, rising output with load-dependent level, the requested sketch, and the source–body forward-bias limitation. A clearly stated load example or light-load limit is acceptable; no particular junction-region voltage is required. +1: correct rising MOS response but an essential level, equation, sketch or limitation is missing. 0: internally inconsistent model or an unexplained mixture of the channel-off and follower interpretations. −2: asserts that the channel never conducts solely because the marked source is at 2 V, or predicts a decreasing MOS response. Do not penalize an explicit statement that the junction-dominated continuation is undetermined.
++2: Identify the operating source, use saturated-channel KCL with body effect, and sketch the rising, load-dependent response with its junction limit. Accept a stated load example or the light-load limit. A consistent hand sketch with $\lambda=0$ explicitly stated earns full credit.
+
++1: Give the rising response but omit a required equation, sketch, or model limit.
+
+0: Use an internally inconsistent model or combine channel-off and follower behavior without explaining the operating conditions.
+
+−2: Rule out channel conduction solely because the marked source is tied to 2 V, or predict a decreasing output in the valid channel region. The undetermined junction-region continuation carries no penalty.

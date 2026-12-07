@@ -2,7 +2,7 @@
 
 ## Reference answer
 
-Body effect changes the transfer curve through threshold, not $\beta=\mu_nC_{ox}W/L$. Substituting the given parameters gives
+In the square-law approximation, body bias shifts the curve through the threshold. In the plotted NMOS example, take $\beta=\mu_nC_{ox}W/L$ and neglect CLM. Table 2.1 then gives
 
 $$
 V_{TH}(V_{BS})=0.7\ \mathrm V+(0.45\ \mathrm{V^{1/2}})
@@ -29,14 +29,16 @@ Thus the break points are $V_{GS}=V_{TH}(V_{BS})$ (cutoff → saturation) and $V
 
 More negative $V_{BS}$ translates each curve to the right; equal 1-V body-bias steps give shrinking shifts of about 0.193, 0.146 and 0.122 V. Above the second boundary the slope of the actual current $I_D$ is $\beta V_{DS}$. The plots choose fixed $V_{DS}=3$ V and 0.5 V; the former has no triode segment over the plotted gate range. Positive $V_{BS}$ lowers threshold but forward-biases the source–bulk junction, limiting this model.
 
+The chosen $V_{DS}$ and $V_{BS}$ values illustrate one NMOS family. For a PMOS, reverse source–body bias means $V_{BS}=V_B-V_S>0$. It raises $|V_{TH}|$, so an $|I_D|$ versus $V_{SG}$ magnitude plot shifts toward larger $V_{SG}$. The two boundaries in that convention are $V_{SG}=|V_{TH}|$ and $V_{SG}=|V_{TH}|+V_{SD}$. The NMOS example uses $\lambda=0$ and the resulting horizontal translations apply to that model.
+
 ![Solution curves with axes, regions, boundaries and key values](/q/R005/solution-curves.svg)
 
 ## Grading notes
 
-+2: curves translate right as $V_{BS}$ becomes more negative, with turn-on at $V_{TH}(V_{BS})$. Give approximately correct thresholds (±0.03 V: 0.700, 0.893, 1.039, 1.162 V for $V_{BS}=0,-1,-2,-3$ V), or explicitly identify the shrinking square-root spacing. Identify the second boundary symbolically as $V_{GS}=V_{TH}(V_{BS})+V_{DS}$, or mark it when it falls inside the chosen gate-voltage sweep. A finite $V_{DS}$ alone does not guarantee that the second boundary is visible. A large fixed $V_{DS}$ may leave only saturated conducting segments in the plotted interval. An isolated threshold-argument typo contradicted by correct values is trivial.
++2: Show the threshold and saturation-to-triode boundaries for the stated polarity and biases and sketch the appropriate curve family. Show how the threshold changes with reverse body bias. The latter boundary may lie outside the plotted sweep. Accept consistent magnitude or signed conventions and a clearly stated approximation or first-order CLM model. Example bias values and numerical thresholds are optional.
+ 
++1: Correct main trend with one missing boundary or unclear model convention.
 
-+1: correct right shift and boundaries, but neither numerical thresholds nor the sublinear spacing are supplied.
+0: One correct boundary with an incomplete curve family.
 
-0: correct shift direction, but no boundaries identified.
-
--2 (asserted as fact): reverse body bias shifting curves left, body effect changing the square-law gain factor instead of threshold, or a wrong threshold formula giving clearly wrong values.
+−2: Incorrect working regions, threshold dependence or branch shapes.
