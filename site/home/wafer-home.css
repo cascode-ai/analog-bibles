@@ -142,3 +142,8 @@ h1,p{margin:0}
 .brand svg{width:24px;height:24px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Entry points to reader features below the textbook filters. */
+.features{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px}
+.features a{font-size:12px;color:var(--muted);text-decoration:none;border-bottom:1px solid transparent;transition:color .15s,border-color .15s}
+.features a:hover,.features a:focus-visible{color:#f7e4be;border-bottom-color:currentColor}

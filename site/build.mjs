@@ -195,6 +195,9 @@ for (const book of books) {
   });
   waferData.push(...entries);
 }
+// Approved (human-reviewed) problems per book, shown under the homepage count.
+const reviewedCounts = Object.fromEntries(books.map((b) => [b, 0]));
+for (const q of index) if (q.reviewStatus === "APPROVED") reviewedCounts[q.book] += 1;
 const homeCss = fs.readFileSync(path.join(homeDir, "wafer-home.css"));
 const homeCssHashed = `/assets/wafer-home.${hash(homeCss)}.css`;
 fs.writeFileSync(path.join(dist, homeCssHashed.slice(1)), homeCss);
@@ -202,7 +205,8 @@ fs.writeFileSync(path.join(dist, homeCssHashed.slice(1)), homeCss);
 const homeJs = Buffer.from(
   fs.readFileSync(path.join(homeDir, "wafer-home.js"), "utf8")
     .replace(/^const DATA=\[\[.*?\]\];$/m, `const DATA=${JSON.stringify(waferData)};`)
-    .replace("const chapterTitles={};", () => `const chapterTitles=${chapterTitlesJson};`),
+    .replace("const chapterTitles={};", () => `const chapterTitles=${chapterTitlesJson};`)
+    .replace("const reviewedCounts={};", () => `const reviewedCounts=${JSON.stringify(reviewedCounts)};`),
   "utf8",
 );
 const homeJsHashed = `/assets/wafer-home.${hash(homeJs)}.js`;

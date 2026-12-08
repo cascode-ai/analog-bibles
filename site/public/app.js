@@ -475,7 +475,7 @@ const state = {
   // scrolling list of cards is the alternative, ?view=list.
   focus: mode === "browse" && params.get("view") !== "list",
   distractionFree: false,
-  studyMode: mode === "browse" && store.get("ab.studyMode") === "1",
+  studyMode: mode === "browse" && (params.get("study") === "1" || store.get("ab.studyMode") === "1"),
   studyQuestionId: null,
   revealedSolutions: new Set(),
   sidebarClosed: store.get("ab.sidebarClosed") === "1",

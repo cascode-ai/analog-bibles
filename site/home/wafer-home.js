@@ -7,6 +7,7 @@ const tr=(zh,en)=>lang==='zh'?zh:en;
 
 const bookShort={razavi:'Razavi',gray:'Gray',allen:'Allen'};
 const bookNames={razavi:'Razavi',gray:'Gray & Meyer',allen:'Allen & Holberg'};
+const reviewedCounts={};
 const names={
   razavi:'Design of Analog CMOS Integrated Circuits',
   gray:'Analysis and Design of Analog Integrated Circuits',
@@ -450,7 +451,9 @@ function refreshFilters(){
   const ml=$('metricsLink');
   if(ml)ml.href=filter==='all'?`${base}?lang=${lang}`:url(filter);
   const note=$('metricsNote');
-  if(note)note.textContent=filter==='all'?tr('道习题 · 3 部教材','problems · 3 textbooks'):tr('道习题 · ','problems · ')+bookNames[filter];
+  const reviewed=filter==='all'?Object.values(reviewedCounts).reduce((a,b)=>a+b,0):(reviewedCounts[filter]||0);
+  const reviewedNote=Object.keys(reviewedCounts).length?tr(` · 已审核 ${format(reviewed)}`,` · ${format(reviewed)} reviewed`):'';
+  if(note)note.textContent=(filter==='all'?tr('道习题 · 3 部教材','problems · 3 textbooks'):tr('道习题 · ','problems · ')+bookNames[filter])+reviewedNote;
 }
 
 function updateFilter(){
