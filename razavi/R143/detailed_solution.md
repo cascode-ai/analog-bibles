@@ -1,6 +1,6 @@
 # Detailed solution - R143
 
-Both resistors in Fig. 3.86 are labelled $R_D$. Denote the lower, source-side resistor by $R_S$ as in Eq. (3.148). Use the low-frequency small-signal model with the supply and bulk at AC ground, unloaded outputs, and zero signal current at the gate and reverse-biased bulk.
+Both resistors in Fig. 3.86 are labelled $R_D$. Denote the lower, source-side resistor by $R_S$ as in the ratio to be proved. Use the low-frequency small-signal model with the supply and bulk at AC ground, unloaded outputs, and zero signal current at the gate and reverse-biased bulk.
 
 The gate draws no current, so whatever small-signal current enters the drain leaves through the source, and that single current flows through both $R_D$ and $R_S$. Each output is Ohm's law on its resistor, so the ratio cannot depend on $g_m$, $g_{mb}$ or $r_O$, which only set *how large* the current is. The explicit gain expressions confirm the result.
 

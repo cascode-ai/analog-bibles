@@ -62,7 +62,7 @@ and dividing numerator and denominator by $R_D$:
 
 $$\frac{v_{out}}{v_{in}} = \frac{1 + (g_m + g_{mb})r_O}{2\left(1 + \dfrac{r_O}{R_D}\right)}. \qquad\blacksquare$$
 
-Equation (3.149) prints $2+(1+r_O/R_D)$ in the denominator. Matching gives $2(1+r_O/R_D)$, as required by Eq. (3.150). Equating the two denominators gives $r_O=R_D$, the only case where the printed expression agrees.
+The first expression to be proved prints $2+(1+r_O/R_D)$ in the denominator. Matching gives $2(1+r_O/R_D)$, as required by the second result to be proved. Equating the two denominators gives $r_O=R_D$, the only case where the printed expression agrees.
 
 *Cross-check.* Matching means $[1 + (g_m + g_{mb})r_O]R_S = R_D + r_O$, so the denominator of the Step 4 expression becomes $r_O + (R_D + r_O) + R_D = 2(r_O + R_D)$, giving the same result ✓.
 

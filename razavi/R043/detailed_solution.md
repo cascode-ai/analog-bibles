@@ -44,7 +44,7 @@ $$g_m=\sqrt{2\,\mu_nC_{ox}(W/L_{\mathrm{eff}})I_D}\approx\sqrt{2(134.3\times10^{
 
 The overdrive $2I_D/g_m\approx0.318\,\mathrm V$ is the saturation-boundary value of $V_{DS}$ in this approximation.
 
-Use the short-circuit current-gain definition from Exercise 2.13(a). With the source, drain, and body at AC ground, $C_{GS}$ and $C_{GD}$ both draw gate current. The junction capacitors have zero AC voltage across them. At angular frequency $\omega$, retaining the transconductance term in the drain current gives
+Use the short-circuit current-gain definition of the transit frequency: the frequency at which the small-signal drain current, with the drain shorted to AC ground, equals the gate current in magnitude. With the source, drain, and body at AC ground, $C_{GS}$ and $C_{GD}$ both draw gate current. The junction capacitors have zero AC voltage across them. At angular frequency $\omega$, retaining the transconductance term in the drain current gives
 
 $$i_g=j\omega(C_{GS}+C_{GD})v_{gs},\qquad i_d\approx g_m v_{gs}.$$
 

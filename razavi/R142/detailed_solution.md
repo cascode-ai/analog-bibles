@@ -2,7 +2,7 @@
 
 Treat the supply variation as the small-signal input $v_{dd}$, with the fixed bias $V_B$ at ac ground. $M_1$ then reduces to $r_{O1}$, and the PMOS $M_2$, whose *source* moves with $v_{dd}$ while its gate stays fixed, injects $g_{m2}v_{dd}$ into the output. One KCL equation at the output gives the result.
 
-Equation (3.147) prints $V_{in}$ in the denominator. In Fig. 3.21 the excitation is the supply perturbation $v_{dd}$, consistent with the $V_{DD}$ denominator in Eq. (3.49). The shared gate bias $V_B$ is fixed and is an AC ground. Assume both transistors are saturated and the output is unloaded.
+The stated gain expression prints $V_{in}$ in the denominator. In Fig. 3.21 the excitation is the supply perturbation $v_{dd}$, consistent with the $V_{DD}$ denominator used in the textbook's own supply-sensitivity analysis of this stage. The shared gate bias $V_B$ is fixed and is an AC ground. Assume both transistors are saturated and the output is unloaded.
 
 ### Step 1 — Small-signal model
 

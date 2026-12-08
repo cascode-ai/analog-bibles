@@ -2,7 +2,7 @@
 
 Use the Norton equivalent at the output, $A_v = -G_mR_{out}$. For the common-gate (CG) stage, compute $G_m$ by shorting the drain and writing KCL at the source node $X$, and $R_{out}$ as the degenerated drain resistance in parallel with $R_D$; then multiply.
 
-Use the resistively loaded common-gate model of Fig. 3.51(a). The NMOS is saturated, the input drives its source through $R_S$, and the drain load $R_D$ connects to AC ground. The problem leaves this load resistance unspecified.
+Use the resistively loaded common-gate model with finite transistor output resistance. The NMOS is saturated, the input drives its source through $R_S$, and the drain load $R_D$ connects to AC ground. The problem leaves this load resistance unspecified.
 
 ### Step 1 — Transistor model and the sign convention
 
