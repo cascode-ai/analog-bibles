@@ -509,7 +509,7 @@ function applyLanguage() {
   const home = $("homepage-link");
   if (home) home.href = lang === "zh" ? "https://www.tokenzhang.com/zh/" : "https://www.tokenzhang.com/";
   applyTheme();
-  $("study-mode").setAttribute("aria-pressed", String(state.studyMode));
+  for (const id of ["study-mode", "mobile-study-mode"]) $(id).setAttribute("aria-pressed", String(state.studyMode));
   applySidebar();
   showVisitStats();
 }
@@ -1054,6 +1054,7 @@ function syncUrl() {
   readingView.textContent = t(state.focus ? "multipleQuestions" : "singleQuestion");
   readingView.title = t("readingViewTitle", state.focus);
   readingView.setAttribute("aria-label", readingView.title);
+  $("mobile-reading-view").textContent = readingView.textContent;
   updateReaderFocus();
   // The mode switch keeps the question, filters and language (status is review's own).
   $("mode-browse").href = `/browse?${parts.filter((p) => !p.startsWith("status=")).join("&")}${mode === "review" ? "" : focusPart}`;
@@ -1120,7 +1121,7 @@ function toggleStudyMode() {
   state.studyMode = !state.studyMode;
   state.revealedSolutions.clear();
   store.set("ab.studyMode", state.studyMode ? "1" : "0");
-  $("study-mode").setAttribute("aria-pressed", String(state.studyMode));
+  for (const id of ["study-mode", "mobile-study-mode"]) $(id).setAttribute("aria-pressed", String(state.studyMode));
   document.querySelectorAll("#item[data-qid], #cards > [data-qid]").forEach(updateSolutionVisibility);
   refreshReaderExperience();
   scheduleSolutionNavigation();
@@ -1751,7 +1752,7 @@ function askForKey(wrong) {
 
 function picture(q, file, label) {
   const src = asset(q, file);
-  return `<div><a class="pic" href="${src}" data-zoom="${src}"><img src="${src}" alt="${esc(label)}" loading="lazy"></a><div class="pic-label-row"><span class="pic-label">${esc(label)}</span>${imageDownloadButton(src)}</div></div>`;
+  return `<div><a class="pic" href="${src}" data-zoom="${src}"><img src="${src}" alt="${esc(label)}" ${state.focus && /^figure-0*1\./.test(file) ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'}></a><div class="pic-label-row"><span class="pic-label">${esc(label)}</span>${imageDownloadButton(src)}</div></div>`;
 }
 
 function imageDownloadButton(src) {
@@ -2547,6 +2548,12 @@ document.addEventListener("click", async (event) => {
     event.preventDefault();
     return;
   }
+  if (target.dataset.proxy) {
+    // Phone menu: the same action as the toolbar button it stands in for.
+    closeNavigation();
+    $(target.dataset.proxy).click();
+    return;
+  }
   if (target.id === "study-mode") {
     toggleStudyMode();
   } else if (target.matches("[data-reveal-solution], [data-hide-solution]")) {
@@ -2867,6 +2874,7 @@ function refreshReaderExperience() {
       if (!box.clientWidth) continue;
       const wide = box.scrollWidth > box.clientWidth + 2;
       box.toggleAttribute('data-reader-overflow', wide);
+      box.toggleAttribute('data-scroll-end', !wide || box.scrollLeft + box.clientWidth >= box.scrollWidth - 2);
       if (wide) {
         box.tabIndex = 0;
         box.setAttribute('aria-label', readerText('Scroll horizontally to read the full formula or table', '左右滚动查看完整公式或表格'));
@@ -2877,6 +2885,12 @@ function refreshReaderExperience() {
     }
   });
 }
+document.addEventListener('scroll', (event) => {
+  const box = event.target;
+  if (box instanceof Element && box.hasAttribute('data-reader-overflow')) {
+    box.toggleAttribute('data-scroll-end', box.scrollLeft + box.clientWidth >= box.scrollWidth - 2);
+  }
+}, { capture: true, passive: true });
 function prepareReaderExperience(card, q) {
   if (mode !== 'browse' || !card.classList.contains('reader')) return;
   card.querySelectorAll('.reader-context, .question-peek').forEach(el => el.remove());

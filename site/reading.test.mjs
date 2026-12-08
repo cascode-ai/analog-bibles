@@ -880,8 +880,16 @@ test("reading layout and existing browser behavior", { timeout: 180000 }, async 
       assert.ok(await b.evaluate('Math.abs(scrollY-positionBeforeDrawer)<2'));
       assert.equal(await b.evaluate('document.body.classList.contains("overlay-open")'),false);
       assert.ok(await b.evaluate('document.documentElement.scrollWidth<=document.documentElement.clientWidth'));
-      if (width<=600) for (const id of ["prev-ch","prev","next","next-ch"]) {
-        assert.ok(await b.evaluate(`(() => {const r=document.getElementById('${id}').getBoundingClientRect();return r.width>=44&&r.height>=44;})()`));
+      if (width<=600) {
+        // Phones keep one row: menu, previous, position, next; chapter jumps move into the menu.
+        for (const id of ["navigation-trigger","prev","next"]) {
+          assert.ok(await b.evaluate(`(() => {const r=document.getElementById('${id}').getBoundingClientRect();return r.width>=44&&r.height>=44;})()`));
+        }
+        for (const id of ["prev-ch","next-ch","study-mode"]) {
+          assert.equal(await b.evaluate(`document.getElementById('${id}').getClientRects().length`),0);
+        }
+        assert.equal(await b.evaluate('document.querySelectorAll(\'.navigation-quick-actions [data-proxy="prev-ch"], .navigation-quick-actions [data-proxy="next-ch"]\').length'),2);
+        assert.ok(await b.evaluate('(() => {const t=document.querySelector(".toolbar").getBoundingClientRect();return t.height<70;})()'));
       }
     }
   });
