@@ -909,12 +909,12 @@
       "humanApproval": {
         "kind": "human",
         "decision": "APPROVED",
-        "reviewer": "local-admin@example.invalid (local-developer)",
-        "approvedAt": "2026-12-07T06:33:09.187Z"
+        "reviewer": "Zhishuai Zhang",
+        "approvedAt": "2026-12-08T22:53:09.288Z"
       },
       "hashes": {
-        "detailed_solution.md": "167e3c7952df6be1691fe445d8cc75e46c4d747d986c3f2f80d7a411391b588d",
-        "detailed_solution.zh.md": "7368b0bbd517cb05aba16432f8a6f5d96f8d9fe84adb2d3b5fdc018b2e9ec218",
+        "detailed_solution.md": "88788c527f5c9c2e97e2cef24b422347308db48fb4d7e64d43aa55b8c6856f61",
+        "detailed_solution.zh.md": "901523e09c504fbe9898c4c10ce6269eee34c54ca4fc75f1bcb69507cf05a42f",
         "figure-01.png": "ca8655914ceb95ff22e8fef1a4aa85a984dfd63d20f5c474a5f4ee1e9f809d9f",
         "golden_solution.md": "21442b204eaf872f2e3bc0c415111ab7073af8cf0ae936f0475ba744a6745594",
         "golden_solution.zh.md": "117780f9358cb287df7fa4cf4423df59fbea36298b8ba13567192252a1f080cf",
@@ -1707,12 +1707,12 @@
       "humanApproval": {
         "kind": "human",
         "decision": "APPROVED",
-        "reviewer": "local-admin@example.invalid (local-developer)",
-        "approvedAt": "2026-12-08T13:33:28.858Z"
+        "reviewer": "Zhishuai Zhang",
+        "approvedAt": "2026-12-08T22:53:09.288Z"
       },
       "hashes": {
         "detailed_solution.md": "6859e671443c7bed1730caee4e08411cf7e661ed8499aead018cc6159b68d5d1",
-        "detailed_solution.zh.md": "438e9b539f8733e960f407f8b89338fa05a57bbc231dd5f4e27976bc990d0ce1",
+        "detailed_solution.zh.md": "458a503e18d3be35714598ed78705c644089f0f0c6867601b5e2ae407d8e20ef",
         "diagram-01.cir": "23e6b44e3c54b77451631c22c4f438f10a2be13bf77ceac6cda3211bc482a77a",
         "diagram-01.svg": "7f57f573c68867e96209d00cb67778d56c0e8eedd8401b712c8391cfbd1d77ef",
         "figure-01.png": "6b707ecd02486fffb633bc76f3db22e1678c20c136dabf0d078433cf1f5870c4",
@@ -3006,12 +3006,12 @@
       "humanApproval": {
         "kind": "human",
         "decision": "APPROVED",
-        "reviewer": "local-admin@example.invalid (local-developer)",
-        "approvedAt": "2026-12-08T13:38:31.551Z"
+        "reviewer": "Zhishuai Zhang",
+        "approvedAt": "2026-12-08T22:53:09.288Z"
       },
       "hashes": {
-        "detailed_solution.md": "c3507bb97f316d0264e5c2d8031db5c44545bd2c91036225c162677232197253",
-        "detailed_solution.zh.md": "eee41f6be63e169aa0536322a4fc67c9d43c5d9fb9133e49370c1cd5a03e4e94",
+        "detailed_solution.md": "210480ed0335f85d8b67eec7bf78f676da10b9fa54869a1b04cb8274a9cd5deb",
+        "detailed_solution.zh.md": "e1f7d09debab4b02177fcf6c7c555935ca9632c97449214a4e0ab384538db6af",
         "diagram-01.cir": "dfd0d3d926b6c5c63a0a0afef6ca4e1a8c66379ea2aa3eab8a6f220353b38cfb",
         "diagram-01.svg": "99912ca38f791bca6587dc026f03fe30d4cb0ff7a9e8864379a92ec903f5d206",
         "figure-01.png": "146c0632964cfb9db44df64ef42aed1f011f8ff0ab73dbe5ba12b7b8cb9bfab5",
@@ -3027,12 +3027,12 @@
       "humanApproval": {
         "kind": "human",
         "decision": "APPROVED",
-        "reviewer": "local-admin@example.invalid (local-developer)",
-        "approvedAt": "2026-12-08T14:10:39.776Z"
+        "reviewer": "Zhishuai Zhang",
+        "approvedAt": "2026-12-08T22:53:09.288Z"
       },
       "hashes": {
-        "detailed_solution.md": "97d6e9a3c51f8f7edefc9fa997748f79a994959c8e2d847c49dab1daa8239faa",
-        "detailed_solution.zh.md": "5a1a8a7ecbb54f387618590c40dca49822ade28b8bd04bdc1ecdf8944bba92d1",
+        "detailed_solution.md": "d06c46fff9c20e8a3de3fd58790244af5abb43d994f0e1cceab0a3fba7d1a716",
+        "detailed_solution.zh.md": "a5fe9d54b7e6f955eebb489f824d8e8317396fef936bdcffee186f03c8d73bd8",
         "figure-01.png": "7b0aa38f2660d9499990ccb5745eed19cb16773bce09ec7edcbd6051ffef02b3",
         "golden_solution.md": "d7d889ea5765979178cb448eb698db42b4816537dbc63bb43606c18ad7a819ff",
         "golden_solution.zh.md": "f8d02a9a14fef9b08ea46094a5b5a94bd35ecfa1638ca354fe80cb20d166c63a",
@@ -3046,12 +3046,12 @@
       "humanApproval": {
         "kind": "human",
         "decision": "APPROVED",
-        "reviewer": "local-admin@example.invalid (local-developer)",
-        "approvedAt": "2026-12-08T14:10:39.776Z"
+        "reviewer": "Zhishuai Zhang",
+        "approvedAt": "2026-12-08T22:53:09.288Z"
       },
       "hashes": {
-        "detailed_solution.md": "344939b2002d3ce4f4c9b2fe6380c6659d500c0d40f02aa4c980ffb514680acc",
-        "detailed_solution.zh.md": "fb34705ed803abc34d65906de5ff9424891e063f1b74e114e734918a5f884620",
+        "detailed_solution.md": "c614a8fe41fa90dda7c8360c291c1982c5d0741aa51e32af4bc99663d05c36d1",
+        "detailed_solution.zh.md": "3a16a8a1a3b2dd80ef96809823037f66ad579d57438e54c2b03f84b974df9a28",
         "diagram-01.cir": "88a99632b840722efcbef707dcae3a2f3995d207d71a557975fa46f94d9cc2cf",
         "diagram-01.svg": "89c70ed68b7653a6dba7301938bcb89c074b5d2d93eac9251a19db32a9292446",
         "figure-01.png": "cdde6f78fac5e3e1ba037c56c71455e2292cf566fd0fccf0d23c27def7375f55",
@@ -3089,12 +3089,12 @@
       "humanApproval": {
         "kind": "human",
         "decision": "APPROVED",
-        "reviewer": "local-admin@example.invalid (local-developer)",
-        "approvedAt": "2026-12-08T14:10:39.776Z"
+        "reviewer": "Zhishuai Zhang",
+        "approvedAt": "2026-12-08T22:53:09.288Z"
       },
       "hashes": {
-        "detailed_solution.md": "fae2d1184c9f411d1e577b4c63c63372b7c4dc1530260f8f90ef3a1f27783f6d",
-        "detailed_solution.zh.md": "e21794599cd78ed597e740d94ed5970c29fe5bd533f934b21a32c06b6d5776c3",
+        "detailed_solution.md": "c02d8b534e46dbc6e1665b3f755fe863759fcc2d1121512e13c48761781dac98",
+        "detailed_solution.zh.md": "bd9394b11af285ea674f157c30c13047c6fd021a04a4ee908a8b3caebba55477",
         "diagram-01.cir": "9a840ef835363cf46d7e29ef6f6453adfeb167f53cf38c32671be7502c04b670",
         "diagram-01.svg": "413b3c1d5e026fc1b16a33ba4865690a715bf84320557adb24a0d4419056eaff",
         "diagram-02.cir": "1997f9e91a42f76409ad3eff5bf1d9e83b20707d4c6fb6f58a3edb2eb4bea94b",
