@@ -1,0 +1,15 @@
+grsim-07-01 AC experiment
+.param CMU = 3e-13
+.include "circuit.cir"
+.options reltol=1e-7 abstol=1e-15 vntol=1e-8
+.control
+set wr_vecnames
+set wr_singlescale
+set numdgt=15
+ac dec 200 1k 100G
+let out_real = real(v(c))
+let out_imag = imag(v(c))
+wrdata plot-0.dat out_real out_imag
+quit
+.endc
+.end

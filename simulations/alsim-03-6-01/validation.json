@@ -1,0 +1,73 @@
+{
+  "engine": "ngspice-46",
+  "automated": "passed",
+  "review": "pending",
+  "assumptions": "The textbook level-1 cards, a 5 V supply and the worked solution’s 1 V input are used. A multiplicity of two models two parallel unit devices.",
+  "inputHashes": {
+    "allen/alsim-03-6-01/instruction.md": "ab996e846d3f689aa487f1b697cb5e7d123c8c1410aa48421f1687cb0c69a8b4",
+    "allen/alsim-03-6-01/detailed_solution.md": "514fa1a8aefd55035d03098bf8023f79c7d6e4927325499e1211faaec19da1db",
+    "allen/alsim-03-6-01/figure-01.png": "df0c77427a43d55890338563af14db90b8f23d94e43bc7065ec0ae295d86fcb5"
+  },
+  "deckSha256": "88cabd11b041ba3d606a8000a96e66bd884ec0b36df07ab963319fcfe2934f80",
+  "checks": [
+    {
+      "label": "V(3)",
+      "measure": "scalar",
+      "trace": 0,
+      "expected": 2.862,
+      "tolerance": 0.003,
+      "actual": 2.861827897834677
+    },
+    {
+      "label": "Iref (A)",
+      "measure": "scalar",
+      "trace": 1,
+      "expected": 0.0000572,
+      "tolerance": 3e-7,
+      "actual": 0.00005723655795669354
+    },
+    {
+      "label": "Vout (V)",
+      "measure": "scalar",
+      "trace": 2,
+      "expected": 4.915,
+      "tolerance": 0.005,
+      "actual": 4.915491457085076
+    },
+    {
+      "label": "Id1 (A)",
+      "measure": "scalar",
+      "trace": 3,
+      "expected": 0.00000592,
+      "tolerance": 5e-8,
+      "actual": 0.000005923272233994298
+    }
+  ],
+  "variants": [
+    {
+      "label": "M2 ×2",
+      "parameters": {
+        "MIRROR": 2
+      },
+      "deckSha256": "fb787c97e50a39d63b0bc02324827e83eff73acc4c0e674f2b03487cacfac9df",
+      "checks": [
+        {
+          "label": "Vout (V)",
+          "measure": "scalar",
+          "trace": 2,
+          "expected": 4.958,
+          "tolerance": 0.005,
+          "actual": 4.958234541269223
+        },
+        {
+          "label": "Iref (A)",
+          "measure": "scalar",
+          "trace": 1,
+          "expected": 0.0000572,
+          "tolerance": 3e-7,
+          "actual": 0.00005723655795669354
+        }
+      ]
+    }
+  ]
+}

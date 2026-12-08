@@ -1,0 +1,19 @@
+Vendor versions and source
+
+ngspice 46 WASM, Emscripten loader and spinit
+Distributed under the terms in ngspice-COPYING.txt. This includes the
+ngspice Modified BSD license and the LGPL v2 or later terms for KLU
+and numparam. The WASM can be replaced alongside its loader in this directory.
+
+Exact upstream binaries and reproducible Emscripten build script:
+https://github.com/cascode-ai/analog-canvas/tree/15a28c9a005752096348a1e1b03ece6adf70bf85/apps/editor/src/features/simulation/browser-ngspice/vendor
+https://github.com/cascode-ai/analog-canvas/blob/15a28c9a005752096348a1e1b03ece6adf70bf85/scripts/build-ngspice-wasm.sh
+Complete upstream source:
+https://downloads.sourceforge.net/project/ngspice/ng-spice-rework/old-releases/46/ngspice-46.tar.gz
+ngspice.wasm SHA-256:
+5545508b187d879f57aa45a55c93d8ca92ad1e131f20789cad366a7ab2d7de21
+
+uPlot 1.6.32
+License: uPlot-LICENSE.txt
+https://github.com/leeoniya/uPlot
+https://registry.npmjs.org/uplot/-/uplot-1.6.32.tgz

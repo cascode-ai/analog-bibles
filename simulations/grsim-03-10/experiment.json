@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "grsim-03-10",
+  "book": "gray",
+  "title": "Darlington emitter follower",
+  "zh": "达林顿射极跟随器",
+  "analysis": "OP",
+  "parameters": [
+    {
+      "id": "RB",
+      "label": "Base resistance",
+      "zh": "基极电阻",
+      "unit": "Ω",
+      "value": 200,
+      "min": 0,
+      "max": 500,
+      "step": 10,
+      "scale": 1
+    },
+    {
+      "id": "VAF",
+      "label": "Early voltage (0 disables)",
+      "zh": "厄利电压（0 表示禁用）",
+      "unit": "V",
+      "value": 130,
+      "min": 0,
+      "max": 300,
+      "step": 1,
+      "scale": 1
+    }
+  ],
+  "plots": [
+    {
+      "table": true,
+      "columns": [
+        {
+          "label": "Vout",
+          "zh": "输出电压",
+          "unit": "V",
+          "scale": 1
+        },
+        {
+          "label": "Q1 collector current",
+          "zh": "Q1 集电极电流",
+          "unit": "mA",
+          "scale": 1000
+        },
+        {
+          "label": "Q2 collector current",
+          "zh": "Q2 集电极电流",
+          "unit": "mA",
+          "scale": 1000
+        },
+        {
+          "label": "Input resistance",
+          "zh": "输入电阻",
+          "unit": "MΩ",
+          "scale": 1e-06
+        },
+        {
+          "label": "Small-signal voltage gain",
+          "zh": "小信号电压增益",
+          "unit": "V/V",
+          "scale": 1
+        },
+        {
+          "label": "Output resistance",
+          "zh": "输出电阻",
+          "unit": "Ω",
+          "scale": 1
+        }
+      ],
+      "raw": {
+        "axis": [],
+        "vectors": [
+          "v(vo)",
+          "i(@q1[ic])",
+          "i(@q2[ic])",
+          "v(rin)",
+          "v(gain)",
+          "v(rout)"
+        ]
+      }
+    }
+  ],
+  "schematic": "schematic.svg",
+  "review": "pending",
+  "project": "project.icproj.json",
+  "canvasVersion": "0.17.137"
+}

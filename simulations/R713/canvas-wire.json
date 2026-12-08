@@ -1,0 +1,289 @@
+{
+  "actions": [
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "VSTEP",
+        "pin": "+"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "RS1",
+        "pin": "1"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "VSTEP",
+        "pin": "-"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "GV",
+        "pin": "0"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "RS1",
+        "pin": "2"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "R1",
+        "pin": "1"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "R1",
+        "pin": "2"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "R2",
+        "pin": "1"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "R2",
+        "pin": "2"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "R3",
+        "pin": "1"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "R3",
+        "pin": "2"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "R4",
+        "pin": "1"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "R4",
+        "pin": "2"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "out",
+        "pin": "P"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "wire-at",
+        "point": {
+          "x": 190,
+          "y": 60
+        }
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "C0",
+        "pin": "1"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "wire-at",
+        "point": {
+          "x": 320,
+          "y": 60
+        }
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "C1",
+        "pin": "1"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "wire-at",
+        "point": {
+          "x": 450,
+          "y": 60
+        }
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "C2",
+        "pin": "1"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "wire-at",
+        "point": {
+          "x": 580,
+          "y": 60
+        }
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "C3",
+        "pin": "1"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "wire-at",
+        "point": {
+          "x": 710,
+          "y": 60
+        }
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "C4",
+        "pin": "1"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "C0",
+        "pin": "2"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "GC0",
+        "pin": "0"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "C1",
+        "pin": "2"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "GC1",
+        "pin": "0"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "C2",
+        "pin": "2"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "GC2",
+        "pin": "0"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "C3",
+        "pin": "2"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "GC3",
+        "pin": "0"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "C4",
+        "pin": "2"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "GC4",
+        "pin": "0"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "VSTEP",
+        "pin": "+"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "RS2",
+        "pin": "1"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "RS2",
+        "pin": "2"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "lumped",
+        "pin": "P"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "wire-at",
+        "point": {
+          "x": 320,
+          "y": 300
+        }
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "CLUMP",
+        "pin": "1"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "CLUMP",
+        "pin": "2"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "GL",
+        "pin": "0"
+      }
+    }
+  ]
+}

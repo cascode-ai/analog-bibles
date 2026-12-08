@@ -1,0 +1,138 @@
+{
+  "actions": [
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "M1",
+        "pin": "D"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "M2",
+        "pin": "D"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "wire-at",
+        "point": {
+          "x": 170,
+          "y": 180
+        }
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "vo",
+        "pin": "P"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "vi",
+        "pin": "P"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "M1",
+        "pin": "G"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "vdd1",
+        "pin": "P"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "M2",
+        "pin": "S"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "vdd2",
+        "pin": "P"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "M3",
+        "pin": "S"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "gnd1",
+        "pin": "0"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "M1",
+        "pin": "S"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "gnd2",
+        "pin": "0"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "R1",
+        "pin": "2"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "M3",
+        "pin": "D"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "R1",
+        "pin": "1"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "M3",
+        "pin": "G"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "M2",
+        "pin": "G"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "wire-at",
+        "point": {
+          "x": 320,
+          "y": 170
+        }
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "M3",
+        "pin": "G"
+      }
+    }
+  ]
+}

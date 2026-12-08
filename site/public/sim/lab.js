@@ -1,0 +1,412 @@
+import uPlot from "./vendor/uPlot.esm.js";
+import { alignForDisplay, composeDeck, composeTestbench, maxRawBytes, readCanvasRaw } from "./experiment.js";
+
+const $ = (id) => document.getElementById(id);
+const query = new URLSearchParams(location.search);
+const getStored = (key) => {
+  try { return localStorage.getItem(key); } catch { return null; }
+};
+const language = query.get("lang") || getStored("ab.lang");
+const zh = language === "zh";
+const label = (english, chinese) => zh ? chinese : english;
+const words = {
+  back: ["Back to problem", "返回题目"],
+  "circuit-title": ["Circuit", "原理图"],
+  run: ["Run", "运行"],
+  reset: ["Reset", "重置"],
+  cancel: ["Cancel", "取消"],
+  "results-title": ["Waveforms", "波形"],
+  "import-raw": ["Import Canvas RAW", "导入 Canvas 波形"],
+  "show-default": ["Reveal reference", "显示参考波形"],
+  "files-title": ["SPICE files", "SPICE 文件"],
+  "deck-title": ["Executable deck", "可执行网表"],
+  "netlist-download": ["Download netlist", "下载网表"],
+  "bench-download": ["Download testbench", "下载 Testbench"],
+  "deck-download": ["Download executable deck", "下载可执行网表"],
+  "project-download": ["Download Canvas project", "下载 Canvas 工程"],
+  copy: ["Copy deck", "复制网表"],
+};
+for (const [id, text] of Object.entries(words)) $(id).textContent = label(...text);
+document.documentElement.lang = zh ? "zh" : "en";
+$("load-state").textContent = label("Loading simulation…", "正在加载实验…");
+
+const timeoutMs = 20_000;
+const plots = [];
+let baseline = null;
+let current = null;
+let imported = null;
+let active = null;
+let downloadURLs = [];
+
+function setDownload(id, source, filename) {
+  const url = URL.createObjectURL(new Blob([source], { type: "text/plain" }));
+  downloadURLs.push(url);
+  const link = $(id);
+  link.href = url;
+  link.download = filename;
+}
+
+function showTable(container, spec, reference, result, resultLabel) {
+  const table = document.createElement("table");
+  table.className = "sim-table";
+  const head = table.createTHead().insertRow();
+  const headers = [label("Quantity", "测量量"), ...(reference ? [label("Reference", "参考工况")] : []),
+    ...(result ? [resultLabel] : [])];
+  for (const text of headers) {
+    const cell = document.createElement("th");
+    cell.scope = "col";
+    cell.textContent = text;
+    head.append(cell);
+  }
+  const body = table.createTBody();
+  const format = new Intl.NumberFormat(zh ? "zh" : "en", { maximumSignificantDigits: 5 });
+  spec.columns.forEach((column, index) => {
+    const row = body.insertRow();
+    const name = document.createElement("th");
+    name.scope = "row";
+    name.textContent = zh ? column.zh ?? column.label : column.label;
+    row.append(name);
+    for (const run of [reference, result].filter(Boolean)) {
+      row.insertCell().textContent = format.format(run.values[index] * (column.scale ?? 1)) + " " + column.unit;
+    }
+  });
+  container.append(table);
+}
+
+function scaleSamples(values, scale = 1) {
+  return scale === 1 ? values : values.map((value) => value === null ? null : value * scale);
+}
+
+function redraw(config) {
+  const displayed = imported ?? current;
+  const resultLabel = imported ? label("Canvas result", "Canvas 结果") : label("Last run", "上次运行");
+  for (const plot of plots.splice(0)) plot.destroy();
+  $("plots").replaceChildren();
+  $("plot-key").replaceChildren();
+  $("plot-key").hidden = !baseline && !displayed;
+  $("plot-empty").hidden = Boolean(baseline || displayed);
+  if (!baseline && !displayed) {
+    $("plot-empty").textContent = label("Run the testbench to see your results.", "运行 Testbench 后查看结果。");
+    return;
+  }
+
+  if (baseline && (!displayed || !config.plots.every((spec) => spec.group))) {
+    const item = document.createElement("span");
+    item.textContent = label("Reference", "参考工况");
+    $("plot-key").append(item);
+  }
+  if (displayed) {
+    const item = document.createElement("span");
+    item.className = "sim-key-current";
+    item.textContent = imported ? resultLabel + " · " + imported.filename
+      : resultLabel + " · " + config.parameters.map((parameter) =>
+        parameter.id + " " + current.values[parameter.id] + (parameter.unit ? " " + parameter.unit : "")).join(", ");
+    $("plot-key").append(item);
+  }
+
+  const css = getComputedStyle(document.body);
+  const muted = css.getPropertyValue("--muted").trim();
+  const grid = css.getPropertyValue("--border").trim();
+  const live = css.getPropertyValue("--accent").trim();
+  config.plots.forEach((spec, index) => {
+    const reference = baseline?.[index];
+    const result = displayed?.waveforms[index];
+    if (spec.table) {
+      if (reference || result) showTable($("plots"), spec, reference, result, resultLabel);
+      return;
+    }
+    if (spec.group) {
+      const colors = Array.from({ length: spec.columns.length }, (_, i) =>
+        css.getPropertyValue("--sim-series-" + i).trim() || live);
+      const data = result ?? reference;
+      const names = spec.columns.map((column) => zh ? column.zh ?? column.label : column.label);
+      const figure = document.createElement("div");
+      $("plots").append(figure);
+      const axis = { stroke: muted, grid: { stroke: grid } };
+      const chart = new uPlot({
+        width: Math.max(220, figure.clientWidth),
+        height: 310,
+        scales: { x: { time: false } },
+        axes: [{ ...axis, label: spec.x + " (" + spec.xUnit + ")" },
+          { ...axis, label: (spec.y ?? "") + " (" + spec.columns[0].unit + ")", size: 50 }],
+        series: [
+          { label: spec.x },
+          ...names.map((name, i) => ({ label: name, stroke: colors[i], width: 2,
+            dash: [[6, 4], [], [2, 4], [10, 4], [10, 4, 2, 4]][i] ?? [], points: { show: false } })),
+        ],
+      }, [
+        scaleSamples(data.axis, spec.scale),
+        ...data.traces.map((values, trace) => scaleSamples(values, spec.columns[trace].scale)),
+      ], figure);
+      figure.className = "sim-group-plot";
+      plots.push(chart);
+      return;
+    }
+    spec.columns.forEach((column, trace) => {
+      const section = document.createElement("section");
+      section.className = "sim-plot";
+      const heading = document.createElement("h3");
+      heading.textContent = (zh ? column.zh ?? column.label : column.label) + " (" + column.unit + ")";
+      const figure = document.createElement("div");
+      const output = document.createElement("output");
+      section.append(heading, figure, output);
+      $("plots").append(section);
+      const [axis, ...series] = alignForDisplay(baseline?.[index], displayed?.waveforms[index], trace);
+      const line = (stroke, dash = []) => ({
+        stroke, dash, width: 2, spanGaps: true, points: { show: false },
+      });
+      const format = (number) => Number(number.toPrecision(5)).toString();
+      const plot = new uPlot({
+        width: Math.max(220, figure.clientWidth),
+        height: 218,
+        scales: { x: { time: false, distr: spec.log ? 3 : 1 } },
+        axes: [
+          {
+            label: spec.x + " (" + spec.xUnit + ")",
+            stroke: muted,
+            grid: { stroke: grid },
+            ...(spec.log ? {
+              space: 68,
+              values: (_chart, ticks) => ticks.map((value) =>
+                value == null ? "" : new Intl.NumberFormat(zh ? "zh" : "en", {
+                  notation: "compact", maximumSignificantDigits: 2,
+                }).format(value)),
+            } : {}),
+          },
+          { stroke: muted, grid: { stroke: grid }, size: 51 },
+        ],
+        legend: { show: false },
+        series: [{}, ...(baseline ? [line(muted, [5, 4])] : []), ...(displayed ? [line(live)] : [])],
+        hooks: { setCursor: [(chart) => {
+          const i = chart.cursor.idx;
+          output.textContent = i == null ? "" : [
+            spec.x + " " + format(chart.data[0][i]) + " " + spec.xUnit,
+            ...chart.data.slice(1).flatMap((values, run) => values[i] == null ? [] : [
+              (baseline && run === 0 ? label("Reference", "参考")
+                : imported ? label("Canvas", "Canvas") : label("Last run", "上次运行")) +
+                " " + format(values[i]) + " " + column.unit,
+            ]),
+          ].join(" · ");
+        }] },
+      }, [scaleSamples(axis, spec.scale), ...series.map((values) => scaleSamples(values, column.scale))], figure);
+      plots.push(plot);
+    });
+  });
+}
+
+new ResizeObserver(() => {
+  for (const plot of plots) {
+    const width = Math.max(220, plot.root.parentElement.clientWidth);
+    if (width !== plot.width) plot.setSize({ width, height: plot.height });
+  }
+}).observe($("plots"));
+
+async function read(url, json = false) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(label("Simulation files are unavailable.", "暂时无法读取实验文件。"));
+  return json ? response.json() : response.text();
+}
+
+async function loadExperiment() {
+  const id = query.get("q");
+  const catalog = await read("/sim/experiments.json", true);
+  if (!Object.hasOwn(catalog, id)) throw new Error(label("Choose a simulation from a problem.", "请通过题目进入仿真。"));
+
+  const base = "/sim/data/" + encodeURIComponent(id) + "/";
+  const [config, circuit, template] = await Promise.all([
+    read(base + "experiment.json", true), read(base + "circuit.cir"), read(base + "testbench.cir"),
+  ]);
+  const { book, ex } = catalog[id];
+  const bookName = book === "gray" ? "Gray" : book === "razavi" ? "Razavi" : "Allen";
+  $("problem").textContent = bookName + " · " + label("Problem ", "习题 ") + ex;
+  $("title").textContent = zh ? config.zh : config.title;
+  document.title = $("title").textContent + " · Analog Bibles";
+  $("analysis").textContent = config.analysis;
+  if (config.plots.every((plot) => plot.table)) {
+    $("results-title").textContent = label("Operating point and measurements", "工作点与测量值");
+    $("show-default").textContent = label("Reveal reference", "显示参考结果");
+    $("import-raw").textContent = label("Import Canvas result", "导入 Canvas 结果");
+  }
+  const diagram = document.createElement("img");
+  diagram.src = config.schematic.startsWith("/") ? config.schematic : base + config.schematic;
+  diagram.alt = label("Circuit schematic", "电路原理图") + " · " + $("title").textContent;
+  $("schematic").append(diagram);
+  $("back").href = "/browse?" + new URLSearchParams({ scope: book, id, lang: zh ? "zh" : "en" });
+  if (config.project) {
+    $("project-download").href = base + config.project;
+    $("project-download").hidden = false;
+  }
+
+  const parameters = config.parameters.map((parameter) => {
+    const row = document.createElement("div");
+    row.className = "sim-parameter";
+    const caption = document.createElement("label");
+    const group = document.createElement("span");
+    const input = document.createElement("input");
+    input.type = "number";
+    input.id = "parameter-" + parameter.id;
+    caption.htmlFor = input.id;
+    caption.textContent = (zh ? parameter.zh : parameter.label) + " (" + parameter.id + ")";
+    input.defaultValue = parameter.value;
+    input.min = parameter.min;
+    input.max = parameter.max;
+    input.step = parameter.step;
+    input.required = true;
+    group.append(input, parameter.unit);
+    row.append(caption, group);
+    $("parameters").append(row);
+    return { id: parameter.id, input };
+  });
+
+  function inputs() {
+    const values = Object.fromEntries(parameters.map(({ id, input }) => [id, input.value]));
+    const testbench = composeTestbench(template, config.parameters, values);
+    return { values, testbench, deck: composeDeck(testbench, circuit) };
+  }
+
+  const defaultInputs = inputs();
+
+  function showFiles(snapshot) {
+    downloadURLs.forEach(URL.revokeObjectURL);
+    downloadURLs = [];
+    setDownload("netlist-download", circuit, "circuit.cir");
+    setDownload("bench-download", snapshot.testbench, "testbench.cir");
+    setDownload("deck-download", snapshot.deck, id + ".cir");
+    $("deck").textContent = snapshot.deck;
+    $("deck-title").textContent = current ? label("Last run’s executable deck", "上次运行的可执行网表")
+      : active ? label("Running deck", "正在执行的网表") : label("Executable deck", "可执行网表");
+  }
+
+  function finish(run, message) {
+    if (active !== run) return false;
+    run.worker.terminate();
+    clearTimeout(run.timer);
+    active = null;
+    rawButton.disabled = false;
+    $("run").disabled = false;
+    $("cancel").disabled = true;
+    $("run-state").textContent = message;
+    return true;
+  }
+
+  function restoreFiles() {
+    if (current) showFiles(current);
+    else if ($("controls").checkValidity()) showFiles(inputs());
+    else showFiles(defaultInputs);
+  }
+
+  const loadReference = async () => {
+    baseline = await read(base + "result.json", true);
+    $("show-default").hidden = true;
+    redraw(config);
+  };
+
+  const study = query.get("study") === "1" || getStored("ab.studyMode") === "1";
+  if (!study || query.get("reference") === "1") await loadReference();
+  else $("show-default").hidden = false;
+  $("show-default").onclick = () => loadReference().catch((error) => { $("run-state").textContent = error.message; });
+
+  const rawStatus = $("raw-status");
+  const rawButton = $("import-raw");
+  const rawInput = $("raw-file");
+  rawButton.hidden = !config.plots[0]?.raw;
+  rawButton.onclick = () => rawInput.click();
+  rawInput.onchange = async () => {
+    const file = rawInput.files[0];
+    rawInput.value = "";
+    if (!file || active) return;
+    rawButton.disabled = true;
+    $("run").disabled = true;
+    $("reset").disabled = true;
+    try {
+      if (file.size > maxRawBytes) {
+        throw new Error(label("The RAW file exceeds 4 MB.", "RAW 文件超过 4 MB。"));
+      }
+      let waveforms;
+      try {
+        waveforms = readCanvasRaw(await file.text(), config);
+      } catch {
+        throw new Error(label("Choose the ASCII out.raw from this experiment’s Canvas Testbench.",
+          "请选择此题 Canvas Testbench 导出的 ASCII out.raw。"));
+      }
+      imported = { waveforms, filename: file.name };
+      rawStatus.hidden = true;
+      redraw(config);
+    } catch (error) {
+      rawStatus.textContent = error.message;
+      rawStatus.hidden = false;
+    } finally {
+      rawButton.disabled = false;
+      $("run").disabled = false;
+      $("reset").disabled = false;
+    }
+  };
+
+  $("controls").onsubmit = (event) => {
+    event.preventDefault();
+    if (active || rawButton.disabled) return;
+    const run = inputs();
+    try {
+      run.worker = new Worker(new URL("./worker.js", import.meta.url), { type: "module" });
+    } catch (error) {
+      $("run-state").textContent = error.message;
+      return;
+    }
+    active = run;
+    rawButton.disabled = true;
+    $("run").disabled = true;
+    $("cancel").disabled = false;
+    $("run-state").textContent = label("Running ngspice…", "ngspice 正在运行…");
+    if (!current) showFiles(run);
+    run.timer = setTimeout(() => {
+      if (finish(run, label("Simulation timed out.", "仿真超时。"))) restoreFiles();
+    }, timeoutMs);
+    run.worker.onmessage = ({ data }) => {
+      if (data.error) {
+        if (finish(run, data.error)) restoreFiles();
+        return;
+      }
+      const changed = parameters.some(({ id, input }) => input.value !== run.values[id]);
+      if (!finish(run, label("Completed in ", "仿真完成，用时 ") + (data.duration / 1000).toFixed(2) + " s" +
+        (changed ? label(" · Parameters changed. Run again to update.", " · 参数已修改，重新运行以更新波形。") : ""))) return;
+      imported = null;
+      rawStatus.hidden = true;
+      current = { ...run, waveforms: data.waveforms };
+      showFiles(current);
+      redraw(config);
+    };
+    run.worker.onerror = () => {
+      if (finish(run, label("Could not start the simulator.", "无法启动仿真器。"))) restoreFiles();
+    };
+    run.worker.postMessage({ deck: run.deck, plots: config.plots });
+  };
+
+  $("cancel").onclick = () => {
+    if (active && finish(active, label("Cancelled.", "已取消。"))) restoreFiles();
+  };
+  $("reset").onclick = () => {
+    if (active) finish(active, "");
+    parameters.forEach(({ input }) => { input.value = input.defaultValue; });
+    current = null;
+    imported = null;
+    rawStatus.hidden = true;
+    $("run-state").textContent = "";
+    showFiles(inputs());
+    redraw(config);
+  };
+  $("controls").oninput = () => {
+    if (active) return;
+    if (!current && $("controls").checkValidity()) showFiles(inputs());
+    if (current) $("run-state").textContent = label("Run to update the waveforms.", "运行后更新波形。");
+  };
+  $("copy").onclick = () => navigator.clipboard.writeText($("deck").textContent).then(
+    () => { $("run-state").textContent = label("Deck copied.", "网表已复制。"); },
+    () => { $("run-state").textContent = label("Could not copy. Select the source or download it.", "无法复制，可手动选择源码或下载。"); },
+  );
+  $("load-state").hidden = true;
+  $("lab").hidden = false;
+  showFiles(inputs());
+  redraw(config);
+}
+
+loadExperiment().catch((error) => { $("load-state").textContent = error.message; });

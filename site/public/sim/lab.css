@@ -1,0 +1,63 @@
+/* Hallmark · v2.0.0 · Analog Bibles · app screen
+   critique: put the circuit controls and measured curves at the same level. */
+html, body { overflow-x: clip; }
+.sim-lab {
+  --sim-default: var(--muted);
+  --sim-live: var(--accent);
+  --sim-grid: var(--border);
+  --sim-series-0: var(--muted);
+  --sim-series-1: var(--accent);
+  --sim-series-2: var(--oxide);
+  --sim-series-3: #087c62;
+  --sim-series-4: #8055a1;
+  --sim-mono: ui-monospace, "Consolas", monospace;
+}
+.sim-lab [hidden] { display: none !important; }
+.sim-lab :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.sim-header { align-items: center; justify-content: space-between; }
+.sim-header .brand { display: flex; align-items: center; gap: 8px; }
+.sim-lab .btn { text-decoration: none; cursor: pointer; }
+.sim-lab .btn:active:not(:disabled) { transform: translateY(1px); }
+.sim-lab .btn:disabled { background: var(--surface-muted); color: var(--muted); cursor: default; }
+.sim-main { max-width: 1344px; margin: 0 auto; padding: 24px clamp(12px, 3vw, 36px) 36px; }
+.sim-title { display: flex; gap: 16px; align-items: center; justify-content: space-between; margin-block-end: 18px; }
+.sim-title p { color: var(--muted); margin: 0; }
+.sim-title h1 { overflow-wrap: break-word; min-width: 0; text-wrap: balance; font-size: clamp(22px, 3.2vw, 34px); line-height: 1.2; margin: 4px 0 0; }
+.sim-analysis { color: var(--accent); border: 1px solid var(--border); border-radius: var(--radius); padding: 4px 12px; }
+.sim-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.35fr); gap: 16px; align-items: start; }
+.sim-panel { min-width: 0; background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+.sim-panel h2 { margin: 0 0 12px; font-size: 16px; }
+.sim-results-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+.sim-diagram { min-height: 175px; padding: 8px; display: grid; place-items: center; margin: 0 0 16px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.sim-diagram img { display: block; max-width: 100%; width: auto; height: auto; max-height: 295px; }
+.sim-parameter { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-block-end: 12px; }
+.sim-parameter label { font-weight: 600; }
+.sim-parameter input { width: 76px; padding: 4px 8px; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--control-border); border-radius: var(--radius); margin-inline-end: 6px; }
+.sim-actions, .sim-file-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.sim-lab .sim-primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.sim-status, #plot-empty, .sim-key { color: var(--muted); }
+.sim-status { margin: 12px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.sim-key { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
+.sim-key span::before { display: inline-block; width: 18px; margin-inline-end: 6px; vertical-align: middle; border-top: 2px dashed var(--sim-default); content: ""; }
+.sim-key span:last-child:not(:first-child)::before, .sim-key .sim-key-current::before { border-top: 2px solid var(--sim-live); }
+.sim-plot { min-width: 0; }
+.sim-plot h3 { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+.sim-plot output { display: block; min-height: 1.6em; font-size: 12px; color: var(--muted); }
+.sim-plot + .sim-plot { border-top: 1px solid var(--border); margin-top: 4px; }
+.sim-group-plot .u-legend { font-size: 12px; }
+.sim-table { border-collapse: collapse; width: 100%; margin-top: 8px; }
+.sim-table th, .sim-table td { padding: 8px; border-bottom: 1px solid var(--border); }
+.sim-table th { text-align: start; }
+.sim-table td { text-align: end; font-variant-numeric: tabular-nums; }
+.sim-files { margin-top: 16px; }
+.sim-files summary { cursor: pointer; font-weight: 600; }
+.sim-file-actions { margin-top: 12px; }
+.sim-files pre { max-height: 330px; overflow: auto; padding: 12px; background: var(--code-surface); font: 13px/1.6 var(--sim-mono); }
+@media (max-width: 780px) {
+  .sim-grid { grid-template-columns: minmax(0, 1fr); }
+  .sim-diagram img { max-height: 200px; }
+  .sim-main { padding-top: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sim-lab, .sim-lab * { transition: none; }
+}

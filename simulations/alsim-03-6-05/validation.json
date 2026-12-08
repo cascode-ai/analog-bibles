@@ -1,0 +1,61 @@
+{
+  "engine": "ngspice-46",
+  "automated": "passed",
+  "review": "pending",
+  "assumptions": "Textbook level-1 model and nested DC sweep. The plotted quantities use positive magnitudes for the PMOS.",
+  "inputHashes": {
+    "allen/alsim-03-6-05/instruction.md": "c95b1f21cca26fc9ac46f27870f7164d7726d865e75f2a2e96ccf9ec4e7c8273",
+    "allen/alsim-03-6-05/detailed_solution.md": "a43f5c11ba79576666d60a1e1e24dbda66997655e015b27f72d40ea46dd781a9",
+    "allen/alsim-03-6-05/figure-01.png": "bfe5f84f3264e4621eb75482b1dd86f6ab27f79a65dbbbdee8d5a51ee89f7444"
+  },
+  "deckSha256": "b52572d278507f3e4109a4eea339d358b387ed52308105111bdabdb757d9baba",
+  "checks": [
+    {
+      "label": "VGS=-3 V, |VDS|=5 V",
+      "measure": "at",
+      "trace": 2,
+      "expected": 0.0008265625,
+      "tolerance": 2e-9,
+      "x": 5,
+      "actual": 0.0008265625050099999
+    },
+    {
+      "label": "VGS=-5 V, |VDS|=2 V",
+      "measure": "at",
+      "trace": 4,
+      "expected": 0.001815,
+      "tolerance": 2e-9,
+      "x": 2,
+      "actual": 0.001815000002009999
+    },
+    {
+      "label": "VGS=-5 V, |VDS|=5 V",
+      "measure": "at",
+      "trace": 4,
+      "expected": 0.0028890625,
+      "tolerance": 2e-9,
+      "x": 5,
+      "actual": 0.00288906250501
+    }
+  ],
+  "variants": [
+    {
+      "label": "No channel-length modulation",
+      "parameters": {
+        "LAMBDA": 0
+      },
+      "deckSha256": "ffd5a077425e289b934b81384ebea027b7d4640f2798ec9692042c2c20b1c9b7",
+      "checks": [
+        {
+          "label": "Maximum gate bias, |VDS|=5 V",
+          "measure": "at",
+          "trace": 4,
+          "expected": 0.00231125,
+          "tolerance": 2e-9,
+          "x": 5,
+          "actual": 0.002311250005009999
+        }
+      ]
+    }
+  ]
+}

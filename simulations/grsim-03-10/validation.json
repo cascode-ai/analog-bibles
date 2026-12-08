@@ -1,0 +1,98 @@
+{
+  "engine": "ngspice-46",
+  "automated": "passed",
+  "review": "pending",
+  "assumptions": "The specified BJT model and bias are used. Setting both RB and VAF to zero reproduces the idealized transistor model used for the worked SPICE comparison.",
+  "inputHashes": {
+    "gray/grsim-03-10/instruction.md": "38c17a6ade8622aee790ee65df2eb5c1d2e34ce76c32fee92b8169e651ba017e",
+    "gray/grsim-03-10/detailed_solution.md": "d3e34e7c3c3b83876b08eec8824b928e05090326ee05a55e1a67b1881360f84c",
+    "gray/grsim-03-10/figure-01.png": "2c6c92fd741188eaf7def3aeaf58689d3aecea298f7893f4b2d672f71e7c8710"
+  },
+  "deckSha256": "10b46a473980349bb071aba8b3138485573c7d3a4904f540442793933d0f2396",
+  "checks": [
+    {
+      "label": "Vout (V)",
+      "measure": "scalar",
+      "trace": 0,
+      "expected": 3.48,
+      "tolerance": 0.015,
+      "actual": 3.476127051088064
+    },
+    {
+      "label": "Ic1 (A)",
+      "measure": "scalar",
+      "trace": 1,
+      "expected": 0.00117,
+      "tolerance": 0.00002,
+      "actual": 0.001168314773492878
+    },
+    {
+      "label": "Ic2 (A)",
+      "measure": "scalar",
+      "trace": 2,
+      "expected": 0.0683,
+      "tolerance": 0.0006,
+      "actual": 0.06834860108022052
+    },
+    {
+      "label": "Rin (ohm)",
+      "measure": "scalar",
+      "trace": 3,
+      "expected": 1610000,
+      "tolerance": 40000,
+      "actual": 1607615.584204669
+    },
+    {
+      "label": "Gain",
+      "measure": "scalar",
+      "trace": 4,
+      "expected": 0.971,
+      "tolerance": 0.004,
+      "actual": 0.9705829797698533
+    },
+    {
+      "label": "Rout (ohm)",
+      "measure": "scalar",
+      "trace": 5,
+      "expected": 1.43,
+      "tolerance": 0.08,
+      "actual": 1.425310182414701
+    }
+  ],
+  "variants": [
+    {
+      "label": "RB = 0, Early effect disabled",
+      "parameters": {
+        "RB": 0,
+        "VAF": 0
+      },
+      "deckSha256": "81f85a84921ce2451fe248c2473f4d503823573957f1e0264c5c11ec86a68566",
+      "checks": [
+        {
+          "label": "Rin (ohm)",
+          "measure": "scalar",
+          "trace": 3,
+          "expected": 1900000,
+          "tolerance": 50000,
+          "actual": 1899641.594875236
+        },
+        {
+          "label": "Gain",
+          "measure": "scalar",
+          "trace": 4,
+          "expected": 0.99,
+          "tolerance": 0.003,
+          "actual": 0.9902694900725318
+        },
+        {
+          "label": "Rout (ohm)",
+          "measure": "scalar",
+          "trace": 5,
+          "expected": 0.486,
+          "tolerance": 0.03,
+          "actual": 0.4865254952413529
+        }
+      ]
+    }
+  ]
+}

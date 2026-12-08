@@ -20,7 +20,7 @@ export async function startBrowser() {
   const requests = [], reviews = [], errors = [];
   const vendorCache = path.join(os.tmpdir(), "analog-bibles-test-cdn");
   fs.mkdirSync(vendorCache, { recursive: true });
-  const mime = { ".html": "text/html", ".js": "application/javascript", ".json": "application/json",
+  const mime = { ".html": "text/html", ".js": "application/javascript", ".mjs": "application/javascript", ".wasm": "application/wasm", ".json": "application/json",
     ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".woff2": "font/woff2" };
   const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, "http://localhost");

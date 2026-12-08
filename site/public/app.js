@@ -1100,6 +1100,15 @@ function updateSolutionVisibility(card) {
   card.toggleAttribute("data-solution-hidden", hidden);
   card.querySelector(".study-prompt").hidden = !hidden;
   card.querySelector("[data-hide-solution]").hidden = !state.studyMode || hidden;
+  const simulation = card.querySelector("[data-simulation]");
+  if (simulation) {
+    const search = new URLSearchParams({ q: card.dataset.qid, lang });
+    if (state.studyMode) {
+      search.set("study", "1");
+      if (!hidden) search.set("reference", "1");
+    }
+    simulation.href = "/sim/?" + search;
+  }
   if (hidden) {
     card.querySelector(".export-menu").open = false;
     closeAnswerZoom(card);
@@ -1194,6 +1203,7 @@ function cardBody(q, reviewing = false) {
         <h4>${t("question")}${lang === "zh" && q.zh ? ` <button type="button" class="orig-toggle">${t("showOriginal")}</button>` : ""}</h4>
         <div class="md q-question"><p class="empty">${t("loading")}</p></div>
         <div class="pics">${q.figs.map((f, i) => picture(q, f, t("fig", i + 1))).join("")}</div>
+        ${q.sim && !reviewing ? `<a class="btn simulation-link" data-simulation href="/sim/?q=${encodeURIComponent(q.id)}">${lang === "zh" ? "打开仿真" : "Open simulation"}</a>` : ""}
       </section>
       <div class="pane-resizer" role="separator" tabindex="0" aria-label="${esc(t("solution"))}" aria-orientation="vertical" aria-valuemin="25" aria-valuemax="70" aria-valuenow="40"></div>
       <section class="panel solution-panel" tabindex="-1" role="region" aria-label="${esc(t("solution"))}">

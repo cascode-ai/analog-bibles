@@ -1,0 +1,52 @@
+{
+  "engine": "ngspice-46",
+  "automated": "passed",
+  "review": "pending",
+  "assumptions": "Uses the worked hybrid-pi small-signal circuit. The interactive plot measures gain, phase and bandwidth with AC analysis.",
+  "inputHashes": {
+    "gray/grsim-07-01/instruction.md": "64bb8efd839679accbbd13bd173c972eb48a8a30fd7487cf7e3fbb9817e6b9fb",
+    "gray/grsim-07-01/detailed_solution.md": "e40205212d519dc32b1957a035c77ef50d57ad9eeb05ee0612f1ac55ad1abe40",
+    "gray/grsim-07-01/figure-01.png": "9dc2e31d8975405f9bfb217013f11de1bc3117ff0886255d3fcc5620fd42a029"
+  },
+  "deckSha256": "79258562250faeefea24529dc78b9a9679039e5018d5e8003a7d6cf5b48fc087",
+  "checks": [
+    {
+      "label": "Low-frequency gain (dB)",
+      "measure": "at",
+      "trace": 0,
+      "expected": 31.6,
+      "tolerance": 0.05,
+      "x": 1000,
+      "actual": 31.645044677677845
+    },
+    {
+      "label": "−3 dB bandwidth (Hz)",
+      "measure": "dbDrop",
+      "trace": 0,
+      "expected": 1915000,
+      "tolerance": 15000,
+      "drop": 3,
+      "actual": 1914496.5879868492
+    }
+  ],
+  "variants": [
+    {
+      "label": "Larger feedback capacitance",
+      "parameters": {
+        "CMU": 0.6
+      },
+      "deckSha256": "a4b50ac1c27332e756d1475d9a2a3d7a3c8cd8c7869d6545cc508ae7e3991431",
+      "checks": [
+        {
+          "label": "−3 dB bandwidth from the exact hybrid-pi transfer function (Hz)",
+          "measure": "dbDrop",
+          "trace": 0,
+          "expected": 1092000,
+          "tolerance": 25000,
+          "drop": 3,
+          "actual": 1090339.9911207627
+        }
+      ]
+    }
+  ]
+}

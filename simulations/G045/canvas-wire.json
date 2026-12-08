@@ -1,0 +1,182 @@
+{
+  "actions": [
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "M1",
+        "pin": "D"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "CD",
+        "pin": "1"
+      },
+      "via": [
+        {
+          "x": 270,
+          "y": 70
+        },
+        {
+          "x": 100,
+          "y": 70
+        }
+      ]
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "CD",
+        "pin": "2"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "GD",
+        "pin": "0"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "M1",
+        "pin": "G"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "GG",
+        "pin": "0"
+      },
+      "via": [
+        {
+          "x": 190,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "M1",
+        "pin": "B"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "Vb",
+        "pin": "+"
+      },
+      "via": [
+        {
+          "x": 330,
+          "y": 160
+        },
+        {
+          "x": 330,
+          "y": 110
+        },
+        {
+          "x": 520,
+          "y": 110
+        }
+      ]
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "Vb",
+        "pin": "-"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "GB",
+        "pin": "0"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "M1",
+        "pin": "S"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "CS",
+        "pin": "1"
+      },
+      "via": [
+        {
+          "x": 270,
+          "y": 240
+        },
+        {
+          "x": 100,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "wire-at",
+        "point": {
+          "x": 270,
+          "y": 240
+        }
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "I1",
+        "pin": "+"
+      },
+      "via": [
+        {
+          "x": 420,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "I1",
+        "pin": "-"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "Vm",
+        "pin": "+"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "Vm",
+        "pin": "-"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "GM",
+        "pin": "0"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "CS",
+        "pin": "2"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "GS",
+        "pin": "0"
+      }
+    }
+  ]
+}

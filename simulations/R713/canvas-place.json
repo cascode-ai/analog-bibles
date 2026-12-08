@@ -1,0 +1,282 @@
+{
+  "actions": [
+    {
+      "kind": "place-component",
+      "symbol": "voltage-source",
+      "reference": "VSTEP",
+      "id": "VSTEP",
+      "position": {
+        "x": 50,
+        "y": 150
+      },
+      "parameters": {
+        "waveform": "pulse",
+        "low": "0",
+        "high": "1",
+        "delay": "1p",
+        "rise": "0.02p",
+        "fall": "0.02p",
+        "width": "500p",
+        "period": "1n",
+        "dc": "0"
+      }
+    },
+    {
+      "kind": "place-component",
+      "symbol": "resistor",
+      "reference": "RS1",
+      "id": "RS1",
+      "position": {
+        "x": 130,
+        "y": 60
+      },
+      "rotation": 270,
+      "parameters": {
+        "value": "500"
+      }
+    },
+    {
+      "kind": "place-component",
+      "symbol": "resistor",
+      "reference": "R1",
+      "id": "R1",
+      "position": {
+        "x": 250,
+        "y": 60
+      },
+      "rotation": 270,
+      "parameters": {
+        "value": "10"
+      },
+      "showValue": true
+    },
+    {
+      "kind": "place-component",
+      "symbol": "resistor",
+      "reference": "R2",
+      "id": "R2",
+      "position": {
+        "x": 380,
+        "y": 60
+      },
+      "rotation": 270,
+      "parameters": {
+        "value": "10"
+      },
+      "showValue": true
+    },
+    {
+      "kind": "place-component",
+      "symbol": "resistor",
+      "reference": "R3",
+      "id": "R3",
+      "position": {
+        "x": 510,
+        "y": 60
+      },
+      "rotation": 270,
+      "parameters": {
+        "value": "10"
+      },
+      "showValue": true
+    },
+    {
+      "kind": "place-component",
+      "symbol": "resistor",
+      "reference": "R4",
+      "id": "R4",
+      "position": {
+        "x": 640,
+        "y": 60
+      },
+      "rotation": 270,
+      "parameters": {
+        "value": "10"
+      },
+      "showValue": true
+    },
+    {
+      "kind": "place-component",
+      "symbol": "capacitor",
+      "reference": "C0",
+      "id": "C0",
+      "position": {
+        "x": 190,
+        "y": 140
+      },
+      "parameters": {
+        "value": "4.625f"
+      },
+      "showValue": true
+    },
+    {
+      "kind": "place-component",
+      "symbol": "capacitor",
+      "reference": "C1",
+      "id": "C1",
+      "position": {
+        "x": 320,
+        "y": 140
+      },
+      "parameters": {
+        "value": "9.25f"
+      },
+      "showValue": true
+    },
+    {
+      "kind": "place-component",
+      "symbol": "capacitor",
+      "reference": "C2",
+      "id": "C2",
+      "position": {
+        "x": 450,
+        "y": 140
+      },
+      "parameters": {
+        "value": "9.25f"
+      },
+      "showValue": true
+    },
+    {
+      "kind": "place-component",
+      "symbol": "capacitor",
+      "reference": "C3",
+      "id": "C3",
+      "position": {
+        "x": 580,
+        "y": 140
+      },
+      "parameters": {
+        "value": "9.25f"
+      },
+      "showValue": true
+    },
+    {
+      "kind": "place-component",
+      "symbol": "capacitor",
+      "reference": "C4",
+      "id": "C4",
+      "position": {
+        "x": 710,
+        "y": 140
+      },
+      "parameters": {
+        "value": "4.625f"
+      },
+      "showValue": true
+    },
+    {
+      "kind": "place-component",
+      "symbol": "ground",
+      "id": "GC0",
+      "position": {
+        "x": 190,
+        "y": 190
+      }
+    },
+    {
+      "kind": "place-component",
+      "symbol": "ground",
+      "id": "GC1",
+      "position": {
+        "x": 320,
+        "y": 190
+      }
+    },
+    {
+      "kind": "place-component",
+      "symbol": "ground",
+      "id": "GC2",
+      "position": {
+        "x": 450,
+        "y": 190
+      }
+    },
+    {
+      "kind": "place-component",
+      "symbol": "ground",
+      "id": "GC3",
+      "position": {
+        "x": 580,
+        "y": 190
+      }
+    },
+    {
+      "kind": "place-component",
+      "symbol": "ground",
+      "id": "GC4",
+      "position": {
+        "x": 710,
+        "y": 190
+      }
+    },
+    {
+      "kind": "place-component",
+      "symbol": "ground",
+      "id": "GV",
+      "position": {
+        "x": 50,
+        "y": 210
+      }
+    },
+    {
+      "kind": "place-component",
+      "symbol": "port",
+      "reference": "out",
+      "id": "out",
+      "position": {
+        "x": 760,
+        "y": 60
+      },
+      "rotation": 180
+    },
+    {
+      "kind": "place-component",
+      "symbol": "resistor",
+      "reference": "RS2",
+      "id": "RS2",
+      "position": {
+        "x": 130,
+        "y": 300
+      },
+      "rotation": 270,
+      "parameters": {
+        "value": "500"
+      }
+    },
+    {
+      "kind": "place-component",
+      "symbol": "capacitor",
+      "reference": "CLUMP",
+      "id": "CLUMP",
+      "position": {
+        "x": 320,
+        "y": 360
+      },
+      "parameters": {
+        "value": "37f"
+      },
+      "showValue": true
+    },
+    {
+      "kind": "place-component",
+      "symbol": "ground",
+      "id": "GL",
+      "position": {
+        "x": 320,
+        "y": 410
+      }
+    },
+    {
+      "kind": "place-component",
+      "symbol": "port",
+      "reference": "lumped",
+      "id": "lumped",
+      "position": {
+        "x": 410,
+        "y": 300
+      },
+      "rotation": 180
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+R713 TRAN experiment
+.param RS = 500
+.include "circuit.cir"
+.options reltol=1e-7 abstol=1e-15 vntol=1e-8
+.control
+set wr_vecnames
+set wr_singlescale
+set numdgt=15
+tran 0.25p 150p 0 0.25p
+wrdata plot-0.dat v(in) v(out) v(lumped)
+quit
+.endc
+.end

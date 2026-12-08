@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "id": "alsim-03-6-05",
+  "book": "allen",
+  "title": "PMOS output characteristics",
+  "zh": "PMOS 输出特性",
+  "analysis": "DC",
+  "parameters": [
+    {
+      "id": "LAMBDA",
+      "label": "Channel-length modulation",
+      "zh": "沟道长度调制",
+      "unit": "1/V",
+      "scale": 1,
+      "value": 0.05,
+      "min": 0,
+      "max": 0.1,
+      "step": 0.005
+    }
+  ],
+  "plots": [
+    {
+      "group": true,
+      "x": "|VDS|",
+      "xUnit": "V",
+      "y": "|ID|",
+      "columns": [
+        {
+          "label": "VGS -1 V",
+          "zh": "VGS -1 V",
+          "unit": "mA",
+          "scale": 1000
+        },
+        {
+          "label": "VGS -2 V",
+          "zh": "VGS -2 V",
+          "unit": "mA",
+          "scale": 1000
+        },
+        {
+          "label": "VGS -3 V",
+          "zh": "VGS -3 V",
+          "unit": "mA",
+          "scale": 1000
+        },
+        {
+          "label": "VGS -4 V",
+          "zh": "VGS -4 V",
+          "unit": "mA",
+          "scale": 1000
+        },
+        {
+          "label": "VGS -5 V",
+          "zh": "VGS -5 V",
+          "unit": "mA",
+          "scale": 1000
+        }
+      ],
+      "raw": {
+        "axis": [
+          "v(vd)",
+          "vd"
+        ],
+        "vectors": [
+          "i(id_1)",
+          "i(id_2)",
+          "i(id_3)",
+          "i(id_4)",
+          "i(id_5)"
+        ],
+        "capture": [
+          "id_1",
+          "id_2",
+          "id_3",
+          "id_4",
+          "id_5"
+        ]
+      }
+    }
+  ],
+  "schematic": "schematic.svg",
+  "review": "pending",
+  "project": "project.icproj.json",
+  "canvasVersion": "0.17.137"
+}

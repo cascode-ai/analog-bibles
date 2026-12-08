@@ -1,0 +1,38 @@
+alsim-03-6-02 DC experiment
+.param MULTIPLIER = 1.1
+.include "circuit.cir"
+.options reltol=1e-7 abstol=1e-15 vntol=1e-8
+.control
+set wr_vecnames
+set wr_singlescale
+set numdgt=15
+dc VIN 0 5 1m
+let nominal = v(2)
+let changed = const.change * 110u
+altermod NCH kp = $&changed
+dc VIN 0 5 1m
+let kp_n = v(2)
+altermod NCH kp = 110u
+let changed = const.change * 50u
+altermod PCH kp = $&changed
+dc VIN 0 5 1m
+let kp_p = v(2)
+altermod PCH kp = 50u
+let changed = const.change * 0.7
+altermod NCH vto = $&changed
+dc VIN 0 5 1m
+let vt_n = v(2)
+altermod NCH vto = 0.7
+let changed = const.change * -0.7
+altermod PCH vto = $&changed
+dc VIN 0 5 1m
+let vt_p = v(2)
+altermod PCH vto = -0.7
+let nominal = dc1.nominal
+let kp_n = dc2.kp_n
+let kp_p = dc3.kp_p
+let vt_n = dc4.vt_n
+wrdata plot-0.dat nominal kp_n kp_p vt_n vt_p
+quit
+.endc
+.end

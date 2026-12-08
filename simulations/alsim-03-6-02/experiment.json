@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "id": "alsim-03-6-02",
+  "book": "allen",
+  "title": "Current-mirror transfer curves",
+  "zh": "电流镜负载传输特性",
+  "analysis": "DC",
+  "parameters": [
+    {
+      "id": "MULTIPLIER",
+      "label": "One-at-a-time model change",
+      "zh": "单项模型参数倍率",
+      "unit": "×",
+      "value": 1.1,
+      "min": 1,
+      "max": 1.25,
+      "step": 0.01,
+      "scale": 1
+    }
+  ],
+  "plots": [
+    {
+      "group": true,
+      "x": "Vin",
+      "xUnit": "V",
+      "columns": [
+        {
+          "label": "Nominal",
+          "zh": "标称",
+          "unit": "V",
+          "scale": 1
+        },
+        {
+          "label": "NMOS KP",
+          "zh": "NMOS KP",
+          "unit": "V",
+          "scale": 1
+        },
+        {
+          "label": "PMOS KP",
+          "zh": "PMOS KP",
+          "unit": "V",
+          "scale": 1
+        },
+        {
+          "label": "NMOS VTO",
+          "zh": "NMOS VTO",
+          "unit": "V",
+          "scale": 1
+        },
+        {
+          "label": "PMOS |VTO|",
+          "zh": "PMOS |VTO|",
+          "unit": "V",
+          "scale": 1
+        }
+      ],
+      "y": "Vout",
+      "raw": {
+        "axis": [
+          "v(v-sweep)",
+          "v-sweep"
+        ],
+        "vectors": [
+          "v(nominal)",
+          "v(kp_n)",
+          "v(kp_p)",
+          "v(vt_n)",
+          "v(vt_p)"
+        ]
+      }
+    }
+  ],
+  "schematic": "schematic.svg",
+  "review": "pending",
+  "project": "project.icproj.json",
+  "canvasVersion": "0.17.137"
+}

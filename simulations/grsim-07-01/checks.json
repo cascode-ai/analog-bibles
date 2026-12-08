@@ -1,0 +1,44 @@
+{
+  "references": [
+    "gray/grsim-07-01/instruction.md",
+    "gray/grsim-07-01/detailed_solution.md",
+    "gray/grsim-07-01/figure-01.png"
+  ],
+  "assumptions": "Uses the worked hybrid-pi small-signal circuit. The interactive plot measures gain, phase and bandwidth with AC analysis.",
+  "checks": [
+    {
+      "label": "Low-frequency gain (dB)",
+      "measure": "at",
+      "trace": 0,
+      "expected": 31.6,
+      "tolerance": 0.05,
+      "x": 1000
+    },
+    {
+      "label": "−3 dB bandwidth (Hz)",
+      "measure": "dbDrop",
+      "trace": 0,
+      "expected": 1915000.0,
+      "tolerance": 15000,
+      "drop": 3
+    }
+  ],
+  "variants": [
+    {
+      "label": "Larger feedback capacitance",
+      "parameters": {
+        "CMU": 0.6
+      },
+      "checks": [
+        {
+          "label": "−3 dB bandwidth from the exact hybrid-pi transfer function (Hz)",
+          "measure": "dbDrop",
+          "trace": 0,
+          "expected": 1092000.0,
+          "tolerance": 25000,
+          "drop": 3
+        }
+      ]
+    }
+  ]
+}

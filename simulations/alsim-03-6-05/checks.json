@@ -1,0 +1,52 @@
+{
+  "references": [
+    "allen/alsim-03-6-05/instruction.md",
+    "allen/alsim-03-6-05/detailed_solution.md",
+    "allen/alsim-03-6-05/figure-01.png"
+  ],
+  "assumptions": "Textbook level-1 model and nested DC sweep. The plotted quantities use positive magnitudes for the PMOS.",
+  "checks": [
+    {
+      "label": "VGS=-3 V, |VDS|=5 V",
+      "measure": "at",
+      "trace": 2,
+      "expected": 0.0008265625,
+      "tolerance": 2e-09,
+      "x": 5
+    },
+    {
+      "label": "VGS=-5 V, |VDS|=2 V",
+      "measure": "at",
+      "trace": 4,
+      "expected": 0.001815,
+      "tolerance": 2e-09,
+      "x": 2
+    },
+    {
+      "label": "VGS=-5 V, |VDS|=5 V",
+      "measure": "at",
+      "trace": 4,
+      "expected": 0.0028890625,
+      "tolerance": 2e-09,
+      "x": 5
+    }
+  ],
+  "variants": [
+    {
+      "label": "No channel-length modulation",
+      "parameters": {
+        "LAMBDA": 0
+      },
+      "checks": [
+        {
+          "label": "Maximum gate bias, |VDS|=5 V",
+          "measure": "at",
+          "trace": 4,
+          "expected": 0.00231125,
+          "tolerance": 2e-09,
+          "x": 5
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "references": [
+    "gray/grsim-03-10/instruction.md",
+    "gray/grsim-03-10/detailed_solution.md",
+    "gray/grsim-03-10/figure-01.png"
+  ],
+  "assumptions": "The specified BJT model and bias are used. Setting both RB and VAF to zero reproduces the idealized transistor model used for the worked SPICE comparison.",
+  "checks": [
+    {
+      "label": "Vout (V)",
+      "measure": "scalar",
+      "trace": 0,
+      "expected": 3.48,
+      "tolerance": 0.015
+    },
+    {
+      "label": "Ic1 (A)",
+      "measure": "scalar",
+      "trace": 1,
+      "expected": 0.00117,
+      "tolerance": 0.00002
+    },
+    {
+      "label": "Ic2 (A)",
+      "measure": "scalar",
+      "trace": 2,
+      "expected": 0.0683,
+      "tolerance": 0.0006
+    },
+    {
+      "label": "Rin (ohm)",
+      "measure": "scalar",
+      "trace": 3,
+      "expected": 1610000,
+      "tolerance": 40000
+    },
+    {
+      "label": "Gain",
+      "measure": "scalar",
+      "trace": 4,
+      "expected": 0.971,
+      "tolerance": 0.004
+    },
+    {
+      "label": "Rout (ohm)",
+      "measure": "scalar",
+      "trace": 5,
+      "expected": 1.43,
+      "tolerance": 0.08
+    }
+  ],
+  "variants": [
+    {
+      "label": "RB = 0, Early effect disabled",
+      "parameters": {
+        "RB": 0,
+        "VAF": 0
+      },
+      "checks": [
+        {
+          "label": "Rin (ohm)",
+          "measure": "scalar",
+          "trace": 3,
+          "expected": 1900000,
+          "tolerance": 50000
+        },
+        {
+          "label": "Gain",
+          "measure": "scalar",
+          "trace": 4,
+          "expected": 0.99,
+          "tolerance": 0.003
+        },
+        {
+          "label": "Rout (ohm)",
+          "measure": "scalar",
+          "trace": 5,
+          "expected": 0.486,
+          "tolerance": 0.03
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "actions": [
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "vcc1",
+        "pin": "P"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "Q1",
+        "pin": "C"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "vcc2",
+        "pin": "P"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "Q2",
+        "pin": "C"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "vi",
+        "pin": "P"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "Q1",
+        "pin": "B"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "Q1",
+        "pin": "E"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "Q2",
+        "pin": "B"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "Q1",
+        "pin": "E"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "R1",
+        "pin": "1"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "Q2",
+        "pin": "E"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "RL",
+        "pin": "1"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "wire-at",
+        "point": {
+          "x": 240,
+          "y": 260
+        }
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "vo",
+        "pin": "P"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "R1",
+        "pin": "2"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "RL",
+        "pin": "1"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "RL",
+        "pin": "2"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "gnd",
+        "pin": "0"
+      }
+    }
+  ]
+}

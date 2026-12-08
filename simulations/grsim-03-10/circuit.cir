@@ -1,0 +1,7 @@
+VCC vcc 0 10
+VI vi 0 5
+Q1 vcc vi e1 QMODEL
+Q2 vcc e1 vo QMODEL
+R1 e1 vo 1k
+RL vo 0 50
+.model QMODEL NPN IS=5e-15 BF=200 VAF={VAF} RB={RB}

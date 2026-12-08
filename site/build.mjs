@@ -9,6 +9,7 @@ import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { scanReviews } from "./review-status.mjs";
 import { chapterTitles } from "./chapter-titles.mjs";
+import { copySimulations } from "./simulation-assets.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
@@ -21,6 +22,7 @@ for (const error of reviews.errors) console.warn(`Review invalidated: ${error}`)
 
 fs.rmSync(dist, { recursive: true, force: true });
 fs.cpSync(path.join(root, "site/public"), dist, { recursive: true });
+const simulations = copySimulations(root, dist, exercises, difficulty);
 
 const diagrams = (dir, files) => {
   const out = {};
@@ -59,6 +61,7 @@ for (const book of books) {
         id,
         reviewStatus: reviews.questions.get(id)?.status ?? "UNREVIEWED",
         book,
+        ...(Object.hasOwn(simulations, id) ? { sim: 1 } : {}),
         level,
         ex: exercises[id].ex,
         ch: exercises[id].ch,

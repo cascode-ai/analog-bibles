@@ -1,0 +1,115 @@
+{
+  "engine": "ngspice-46",
+  "automated": "passed",
+  "review": "pending",
+  "assumptions": "These are the five textbook sweeps. The n-channel and p-channel KP and threshold magnitudes are changed one at a time.",
+  "inputHashes": {
+    "allen/alsim-03-6-02/instruction.md": "74d4e10e8349a9c8924c9ab2c85390aace7fa32e54d473e74e234f23cc856c3d",
+    "allen/alsim-03-6-02/detailed_solution.md": "2dd0930f38762d8dc76d391a8184904b70bd1ff3ea1ac1db4edd553177b5c0f4",
+    "allen/alsim-03-6-02/figure-01.png": "df0c77427a43d55890338563af14db90b8f23d94e43bc7065ec0ae295d86fcb5"
+  },
+  "deckSha256": "a420c2f8ebda0551d6c1ecde73b635f66683012096e9cd8535db3bce087d91ef",
+  "checks": [
+    {
+      "label": "2.5 V crossing, case 0",
+      "measure": "fallCrossing",
+      "trace": 0,
+      "expected": 1.681,
+      "tolerance": 0.006,
+      "level": 2.5,
+      "actual": 1.6805719877039336
+    },
+    {
+      "label": "2.5 V crossing, case 1",
+      "measure": "fallCrossing",
+      "trace": 1,
+      "expected": 1.635,
+      "tolerance": 0.006,
+      "level": 2.5,
+      "actual": 1.6349386357588784
+    },
+    {
+      "label": "2.5 V crossing, case 2",
+      "measure": "fallCrossing",
+      "trace": 2,
+      "expected": 1.691,
+      "tolerance": 0.006,
+      "level": 2.5,
+      "actual": 1.6907408657059986
+    },
+    {
+      "label": "2.5 V crossing, case 3",
+      "measure": "fallCrossing",
+      "trace": 3,
+      "expected": 1.751,
+      "tolerance": 0.006,
+      "level": 2.5,
+      "actual": 1.7505719877039336
+    },
+    {
+      "label": "2.5 V crossing, case 4",
+      "measure": "fallCrossing",
+      "trace": 4,
+      "expected": 1.67,
+      "tolerance": 0.006,
+      "level": 2.5,
+      "actual": 1.6699983897886468
+    }
+  ],
+  "variants": [
+    {
+      "label": "No model variation",
+      "parameters": {
+        "MULTIPLIER": 1
+      },
+      "deckSha256": "cc7c3fce301125ecc9f732290f9a1d0201a1df73c8742ae63b57c7360d98198f",
+      "checks": [
+        {
+          "label": "2.5 V crossing, case 0",
+          "measure": "fallCrossing",
+          "trace": 0,
+          "expected": 1.681,
+          "tolerance": 0.006,
+          "level": 2.5,
+          "actual": 1.6805719877039336
+        },
+        {
+          "label": "2.5 V crossing, case 1",
+          "measure": "fallCrossing",
+          "trace": 1,
+          "expected": 1.681,
+          "tolerance": 0.006,
+          "level": 2.5,
+          "actual": 1.6805719877039336
+        },
+        {
+          "label": "2.5 V crossing, case 2",
+          "measure": "fallCrossing",
+          "trace": 2,
+          "expected": 1.681,
+          "tolerance": 0.006,
+          "level": 2.5,
+          "actual": 1.6805719877039342
+        },
+        {
+          "label": "2.5 V crossing, case 3",
+          "measure": "fallCrossing",
+          "trace": 3,
+          "expected": 1.681,
+          "tolerance": 0.006,
+          "level": 2.5,
+          "actual": 1.6805719877039336
+        },
+        {
+          "label": "2.5 V crossing, case 4",
+          "measure": "fallCrossing",
+          "trace": 4,
+          "expected": 1.681,
+          "tolerance": 0.006,
+          "level": 2.5,
+          "actual": 1.6805719877039336
+        }
+      ]
+    }
+  ]
+}

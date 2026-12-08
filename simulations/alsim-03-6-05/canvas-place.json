@@ -1,0 +1,81 @@
+{
+  "actions": [
+    {
+      "kind": "place-component",
+      "id": "M1",
+      "reference": "M1",
+      "symbol": "pmos",
+      "position": {
+        "x": 240,
+        "y": 150
+      },
+      "parameters": {
+        "w": "5u",
+        "l": "1u"
+      },
+      "mirror": "vertical"
+    },
+    {
+      "kind": "place-component",
+      "id": "VGS",
+      "reference": "VGS",
+      "symbol": "voltage-source",
+      "position": {
+        "x": 70,
+        "y": 220
+      },
+      "parameters": {
+        "dc": "0"
+      }
+    },
+    {
+      "kind": "place-component",
+      "id": "VDS",
+      "reference": "VDS",
+      "symbol": "voltage-source",
+      "position": {
+        "x": 390,
+        "y": 220
+      },
+      "parameters": {
+        "dc": "0"
+      }
+    },
+    {
+      "kind": "place-component",
+      "id": "G1",
+      "symbol": "ground",
+      "position": {
+        "x": 70,
+        "y": 280
+      }
+    },
+    {
+      "kind": "place-component",
+      "id": "G2",
+      "symbol": "ground",
+      "position": {
+        "x": 250,
+        "y": 250
+      }
+    },
+    {
+      "kind": "place-component",
+      "id": "G3",
+      "symbol": "ground",
+      "position": {
+        "x": 390,
+        "y": 280
+      }
+    },
+    {
+      "kind": "place-component",
+      "id": "GB",
+      "symbol": "ground",
+      "position": {
+        "x": 310,
+        "y": 230
+      }
+    }
+  ]
+}

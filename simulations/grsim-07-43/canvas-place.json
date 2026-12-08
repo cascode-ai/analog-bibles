@@ -1,0 +1,192 @@
+{
+  "actions": [
+    {
+      "kind": "place-component",
+      "symbol": "voltage-source",
+      "reference": "VI",
+      "id": "VI",
+      "position": {
+        "x": 40,
+        "y": 230
+      },
+      "parameters": {
+        "dc": "0",
+        "acMagnitude": "1"
+      }
+    },
+    {
+      "kind": "place-component",
+      "symbol": "ground",
+      "id": "GI",
+      "position": {
+        "x": 40,
+        "y": 290
+      }
+    },
+    {
+      "kind": "place-component",
+      "symbol": "resistor",
+      "reference": "RS",
+      "id": "RS",
+      "position": {
+        "x": 130,
+        "y": 40
+      },
+      "rotation": 270,
+      "parameters": {
+        "value": "1k"
+      },
+      "showValue": true
+    },
+    {
+      "kind": "place-component",
+      "symbol": "port",
+      "reference": "g1",
+      "id": "g1",
+      "position": {
+        "x": 210,
+        "y": 40
+      },
+      "rotation": 180
+    },
+    {
+      "kind": "place-component",
+      "symbol": "port",
+      "reference": "o",
+      "id": "o",
+      "position": {
+        "x": 680,
+        "y": 40
+      },
+      "rotation": 180
+    },
+    {
+      "kind": "place-component",
+      "symbol": "vccs",
+      "reference": "G2",
+      "id": "G2",
+      "position": {
+        "x": 460,
+        "y": 100
+      },
+      "parameters": {
+        "gm": "1.2m"
+      }
+    },
+    {
+      "kind": "place-component",
+      "symbol": "resistor",
+      "reference": "RO2",
+      "id": "RO2",
+      "position": {
+        "x": 560,
+        "y": 100
+      },
+      "parameters": {
+        "value": "250k"
+      },
+      "showValue": true
+    },
+    {
+      "kind": "place-component",
+      "symbol": "port",
+      "reference": "x",
+      "id": "x",
+      "position": {
+        "x": 680,
+        "y": 170
+      },
+      "rotation": 180
+    },
+    {
+      "kind": "place-component",
+      "symbol": "vccs",
+      "reference": "G1",
+      "id": "G1",
+      "position": {
+        "x": 260,
+        "y": 230
+      },
+      "parameters": {
+        "gm": "1.2m"
+      }
+    },
+    {
+      "kind": "place-component",
+      "symbol": "resistor",
+      "reference": "RO1",
+      "id": "RO1",
+      "position": {
+        "x": 340,
+        "y": 230
+      },
+      "parameters": {
+        "value": "250k"
+      },
+      "showValue": true
+    },
+    {
+      "kind": "place-component",
+      "symbol": "capacitor",
+      "reference": "CP",
+      "id": "CP",
+      "position": {
+        "x": 410,
+        "y": 230
+      },
+      "parameters": {
+        "value": "0.2p"
+      },
+      "showValue": true
+    },
+    {
+      "kind": "place-component",
+      "symbol": "capacitor",
+      "reference": "CL",
+      "id": "CL",
+      "position": {
+        "x": 620,
+        "y": 100
+      },
+      "parameters": {
+        "value": "2p"
+      }
+    },
+    {
+      "kind": "place-component",
+      "symbol": "ground",
+      "id": "GG",
+      "position": {
+        "x": 260,
+        "y": 290
+      }
+    },
+    {
+      "kind": "place-component",
+      "symbol": "ground",
+      "id": "GR",
+      "position": {
+        "x": 340,
+        "y": 290
+      }
+    },
+    {
+      "kind": "place-component",
+      "symbol": "ground",
+      "id": "GP",
+      "position": {
+        "x": 410,
+        "y": 290
+      }
+    },
+    {
+      "kind": "place-component",
+      "symbol": "ground",
+      "id": "GL",
+      "position": {
+        "x": 620,
+        "y": 150
+      }
+    }
+  ]
+}

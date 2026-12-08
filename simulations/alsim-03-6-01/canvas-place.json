@@ -1,0 +1,117 @@
+{
+  "actions": [
+    {
+      "kind": "place-component",
+      "symbol": "nmos",
+      "id": "M1",
+      "reference": "M1",
+      "position": {
+        "x": 160,
+        "y": 220
+      },
+      "parameters": {
+        "w": "1u",
+        "l": "1u"
+      }
+    },
+    {
+      "kind": "place-component",
+      "symbol": "pmos",
+      "id": "M2",
+      "reference": "M2",
+      "position": {
+        "x": 160,
+        "y": 130
+      },
+      "parameters": {
+        "w": "1u",
+        "l": "1u"
+      }
+    },
+    {
+      "kind": "place-component",
+      "symbol": "pmos",
+      "id": "M3",
+      "reference": "M3",
+      "position": {
+        "x": 310,
+        "y": 130
+      },
+      "parameters": {
+        "w": "1u",
+        "l": "1u"
+      }
+    },
+    {
+      "kind": "place-component",
+      "symbol": "resistor",
+      "id": "R1",
+      "reference": "R1",
+      "position": {
+        "x": 320,
+        "y": 220
+      },
+      "parameters": {
+        "value": "50k"
+      },
+      "showValue": true
+    },
+    {
+      "kind": "place-component",
+      "symbol": "port",
+      "id": "vi",
+      "reference": "vi",
+      "position": {
+        "x": 90,
+        "y": 220
+      }
+    },
+    {
+      "kind": "place-component",
+      "symbol": "port",
+      "id": "vo",
+      "reference": "vo",
+      "position": {
+        "x": 240,
+        "y": 180
+      },
+      "rotation": 180
+    },
+    {
+      "kind": "place-component",
+      "symbol": "vdd-port",
+      "id": "vdd1",
+      "position": {
+        "x": 170,
+        "y": 50
+      }
+    },
+    {
+      "kind": "place-component",
+      "symbol": "vdd-port",
+      "id": "vdd2",
+      "position": {
+        "x": 320,
+        "y": 50
+      }
+    },
+    {
+      "kind": "place-component",
+      "symbol": "ground",
+      "id": "gnd1",
+      "position": {
+        "x": 170,
+        "y": 280
+      }
+    },
+    {
+      "kind": "place-component",
+      "symbol": "ground",
+      "id": "gnd2",
+      "position": {
+        "x": 320,
+        "y": 280
+      }
+    }
+  ]
+}

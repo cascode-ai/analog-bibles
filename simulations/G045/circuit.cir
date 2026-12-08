@@ -1,0 +1,8 @@
+M1 d 0 s b nch W=10u L=0.82u
+Vb b 0 -1.5
+CS s 0 19.9f
+CD d 0 19.9f
+I1 s nm 0 PWL(0 0 1p {IDIS})
+Vm nm 0 -1.5
+.model nch nmos level=1 vto=0.6 kp=194u gamma=0 lambda=0
+.ic v(s)=1.5 v(d)=1.5

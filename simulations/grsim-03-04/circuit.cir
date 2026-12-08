@@ -1,0 +1,5 @@
+VDD vdd 0 3
+VI vi 0 0
+RD vdd vo {RD}
+M1 vo vi 0 0 nch W=10u L=1u
+.model nch nmos level=1 kp=200u vto=0.6 lambda=0

@@ -1,0 +1,1431 @@
+{
+  "schemaVersion": 90,
+  "id": "project-b53447c5-3bfc-4912-a06c-ffbd51d88181",
+  "name": "alsim-03-6-05",
+  "topDocumentId": "main",
+  "defaults": {
+    "instance": {
+      "mirror": "none",
+      "rotation": 0
+    },
+    "instancesByType": {
+      "voltage-source": {
+        "parameters": {
+          "amplitude": "1",
+          "damping": "0",
+          "dc": "0",
+          "delay": "0",
+          "fall": "1ps",
+          "frequency": "1k",
+          "high": "1",
+          "low": "0",
+          "offset": "0",
+          "period": "10ns",
+          "phase": "0",
+          "rise": "1ps",
+          "waveform": "dc",
+          "width": "5ns"
+        },
+        "target": {
+          "deviceClass": "voltage-source",
+          "kind": "primitive"
+        }
+      }
+    },
+    "label": {
+      "alignment": "middle",
+      "locked": false,
+      "rotation": 0
+    },
+    "routeLeg": {
+      "mode": "manual"
+    }
+  },
+  "documents": [
+    {
+      "id": "main",
+      "name": "dut",
+      "netlist": {
+        "formalParameters": [],
+        "name": "dut",
+        "terminals": []
+      },
+      "presentation": {
+        "compactness": "normal",
+        "grid": 10,
+        "labelSubscriptAfterFirst": false,
+        "labelSubscriptItalic": false,
+        "styleProfileId": "razavi-textbook-v1"
+      },
+      "instances": [
+        {
+          "type": "pmos",
+          "name": "M1",
+          "id": "M1",
+          "variant": "textbook-3terminal",
+          "coordinate": [
+            240,
+            150
+          ],
+          "mirror": "vertical",
+          "parameters": {
+            "l": "1u",
+            "w": "5u"
+          },
+          "target": {
+            "deviceClass": "mos",
+            "kind": "model",
+            "name": "MDEV"
+          },
+          "labels": [
+            {
+              "alignment": "start",
+              "anchor": {
+                "fallback": [
+                  259,
+                  138
+                ],
+                "offset": [
+                  19,
+                  -12
+                ]
+              },
+              "bind": "name",
+              "format": {
+                "runs": [
+                  {
+                    "children": [
+                      "M"
+                    ],
+                    "styles": [
+                      "italic",
+                      "bold"
+                    ]
+                  },
+                  {
+                    "children": [
+                      "1"
+                    ],
+                    "styles": [
+                      "subscript",
+                      "bold"
+                    ]
+                  }
+                ]
+              },
+              "id": "instance-label-M1",
+              "kind": "instance-label",
+              "order": 0
+            }
+          ],
+          "placementDefaults": {
+            "m": "1",
+            "nf": "1"
+          }
+        },
+        {
+          "type": "voltage-source",
+          "name": "VGS",
+          "id": "VGS",
+          "coordinate": [
+            70,
+            220
+          ],
+          "labels": [
+            {
+              "alignment": "start",
+              "anchor": {
+                "fallback": [
+                  85,
+                  225
+                ],
+                "offset": [
+                  15,
+                  5
+                ]
+              },
+              "bind": "name",
+              "format": {
+                "runs": [
+                  {
+                    "children": [
+                      "V"
+                    ],
+                    "styles": [
+                      "italic",
+                      "bold"
+                    ]
+                  },
+                  {
+                    "children": [
+                      "GS"
+                    ],
+                    "styles": [
+                      "subscript",
+                      "bold"
+                    ]
+                  }
+                ]
+              },
+              "id": "instance-label-VGS",
+              "kind": "instance-label",
+              "order": 1
+            }
+          ]
+        },
+        {
+          "type": "voltage-source",
+          "name": "VDS",
+          "id": "VDS",
+          "coordinate": [
+            390,
+            220
+          ],
+          "labels": [
+            {
+              "alignment": "start",
+              "anchor": {
+                "fallback": [
+                  405,
+                  225
+                ],
+                "offset": [
+                  15,
+                  5
+                ]
+              },
+              "bind": "name",
+              "format": {
+                "runs": [
+                  {
+                    "children": [
+                      "V"
+                    ],
+                    "styles": [
+                      "italic",
+                      "bold"
+                    ]
+                  },
+                  {
+                    "children": [
+                      "DS"
+                    ],
+                    "styles": [
+                      "subscript",
+                      "bold"
+                    ]
+                  }
+                ]
+              },
+              "id": "instance-label-VDS",
+              "kind": "instance-label",
+              "order": 2
+            }
+          ]
+        },
+        {
+          "type": "ground",
+          "id": "G1",
+          "coordinate": [
+            70,
+            280
+          ]
+        },
+        {
+          "type": "ground",
+          "id": "G2",
+          "coordinate": [
+            250,
+            250
+          ]
+        },
+        {
+          "type": "ground",
+          "id": "G3",
+          "coordinate": [
+            390,
+            280
+          ]
+        },
+        {
+          "type": "ground",
+          "id": "GB",
+          "coordinate": [
+            310,
+            230
+          ]
+        }
+      ],
+      "routes": [
+        {
+          "id": "wire-84161ee6-9b91-406e-9a71-c1ac6927e07a-route",
+          "legs": [
+            {
+              "bend": "route-bend-c0b27b336e010122",
+              "coordinate": [
+                70,
+                150
+              ],
+              "id": "route-leg-c0b27b336e010122"
+            },
+            {
+              "id": "route-leg-c0b27c336e0102d5",
+              "terminal": [
+                "M1",
+                "G"
+              ]
+            }
+          ],
+          "start": {
+            "terminal": [
+              "VGS",
+              "+"
+            ]
+          }
+        },
+        {
+          "id": "wire-269acdbe-4554-4192-929c-1f1615a039bc-route",
+          "legs": [
+            {
+              "bend": "route-bend-d7482f7db6187710",
+              "coordinate": [
+                250,
+                100
+              ],
+              "id": "route-leg-d7482f7db6187710"
+            },
+            {
+              "bend": "route-bend-d748307db61878c3",
+              "coordinate": [
+                390,
+                100
+              ],
+              "id": "route-leg-d748307db61878c3"
+            },
+            {
+              "id": "route-leg-d748317db6187a76",
+              "terminal": [
+                "VDS",
+                "+"
+              ]
+            }
+          ],
+          "start": {
+            "terminal": [
+              "M1",
+              "D"
+            ]
+          }
+        },
+        {
+          "end": {
+            "terminal": [
+              "G2",
+              "0"
+            ]
+          },
+          "id": "wire-1ba67288-8a1e-4cb7-a7c9-7c2c47aeaa9d-route",
+          "legId": "route-leg-4efde83f9aad787e",
+          "start": {
+            "terminal": [
+              "M1",
+              "S"
+            ]
+          }
+        },
+        {
+          "end": {
+            "terminal": [
+              "G1",
+              "0"
+            ]
+          },
+          "id": "wire-da0200fc-6ed2-42c2-8cf8-62472e80aa3f-route",
+          "legId": "route-leg-c02fb9015752e995",
+          "start": {
+            "terminal": [
+              "VGS",
+              "-"
+            ]
+          }
+        },
+        {
+          "end": {
+            "terminal": [
+              "G3",
+              "0"
+            ]
+          },
+          "id": "wire-2d7fb81e-0074-48ba-be2f-34f77dbd3604-route",
+          "legId": "route-leg-ce0156a9bb9dcf37",
+          "start": {
+            "terminal": [
+              "VDS",
+              "-"
+            ]
+          }
+        },
+        {
+          "id": "wire-321f6fa0-3bcd-4321-bde8-f02e3a3725d7-route",
+          "legs": [
+            {
+              "bend": "route-bend-44040960022060d5",
+              "coordinate": [
+                310,
+                150
+              ],
+              "id": "route-leg-4404086002205f22"
+            },
+            {
+              "id": "route-leg-4404066002205bbc",
+              "terminal": [
+                "GB",
+                "0"
+              ]
+            }
+          ],
+          "presentation": "bulk-dashed",
+          "start": {
+            "terminal": [
+              "M1",
+              "B"
+            ]
+          }
+        }
+      ],
+      "connections": {
+        "contacts": [],
+        "unrouted": []
+      },
+      "nets": [
+        {
+          "at": {
+            "terminal": [
+              "G1",
+              "0"
+            ]
+          },
+          "id": "net-power-g1"
+        },
+        {
+          "at": {
+            "terminal": [
+              "G2",
+              "0"
+            ]
+          },
+          "id": "net-power-g2"
+        },
+        {
+          "at": {
+            "terminal": [
+              "G3",
+              "0"
+            ]
+          },
+          "id": "net-power-g3"
+        },
+        {
+          "at": {
+            "terminal": [
+              "GB",
+              "0"
+            ]
+          },
+          "id": "net-power-gb"
+        },
+        {
+          "at": {
+            "terminal": [
+              "M1",
+              "G"
+            ]
+          },
+          "id": "wire-84161ee6-9b91-406e-9a71-c1ac6927e07a-net"
+        },
+        {
+          "at": {
+            "terminal": [
+              "M1",
+              "D"
+            ]
+          },
+          "id": "wire-269acdbe-4554-4192-929c-1f1615a039bc-net"
+        }
+      ],
+      "junctions": [],
+      "annotations": [],
+      "drafting": {
+        "objects": []
+      },
+      "mosBulkDefaults": {
+        "nmosNetId": "net-power-g1"
+      },
+      "connectivityEvidence": [
+        {
+          "id": "connectivity-evidence-89d38f1130b55ac4",
+          "kind": "name-claim",
+          "name": "0",
+          "netId": "net-power-g1",
+          "owner": {
+            "kind": "power-marker",
+            "objectId": "G1"
+          },
+          "powerDomain": "ground",
+          "scope": "global"
+        },
+        {
+          "id": "connectivity-evidence-7073d7f952189ea0",
+          "kind": "name-claim",
+          "name": "0",
+          "netId": "net-power-g2",
+          "owner": {
+            "kind": "power-marker",
+            "objectId": "G2"
+          },
+          "powerDomain": "ground",
+          "scope": "global"
+        },
+        {
+          "id": "connectivity-evidence-bbed4c1e7a37cf84",
+          "kind": "name-claim",
+          "name": "0",
+          "netId": "net-power-g3",
+          "owner": {
+            "kind": "power-marker",
+            "objectId": "G3"
+          },
+          "powerDomain": "ground",
+          "scope": "global"
+        },
+        {
+          "id": "connectivity-evidence-372d15cb67ea5600",
+          "kind": "name-claim",
+          "name": "0",
+          "netId": "net-power-gb",
+          "owner": {
+            "kind": "power-marker",
+            "objectId": "GB"
+          },
+          "powerDomain": "ground",
+          "scope": "global"
+        }
+      ],
+      "sourceStatus": "connectivity-modified",
+      "revision": 2
+    }
+  ],
+  "componentDefinitions": [
+    {
+      "electrical": {
+        "capabilities": {
+          "supportsBulkBinding": false,
+          "supportsModel": false,
+          "supportsValueAnnotation": false
+        },
+        "deviceClass": "net-marker",
+        "dialects": [
+          "spice",
+          "spectre"
+        ],
+        "id": "ground",
+        "parameters": [],
+        "pinOrder": [
+          "0"
+        ],
+        "referencePrefix": null,
+        "symbolId": "ground",
+        "targetPolicy": "none"
+      },
+      "symbol": {
+        "id": "ground",
+        "labelVisibility": "hidden",
+        "name": "Ground",
+        "pins": [
+          {
+            "at": [
+              0,
+              -10
+            ],
+            "direction": "north",
+            "name": "0",
+            "presentation": {
+              "leadLength": 10,
+              "visibility": "visible"
+            },
+            "role": "ground"
+          }
+        ],
+        "primitives": [
+          {
+            "from": [
+              0,
+              -10
+            ],
+            "kind": "line",
+            "style": {
+              "lineCap": "butt",
+              "lineJoin": "miter",
+              "strokeRole": "normal"
+            },
+            "to": [
+              0,
+              0
+            ]
+          },
+          {
+            "from": [
+              -6.395349,
+              0
+            ],
+            "kind": "line",
+            "style": {
+              "lineCap": "butt",
+              "lineJoin": "miter",
+              "strokeRole": "ground"
+            },
+            "to": [
+              6.395349,
+              0
+            ]
+          },
+          {
+            "from": [
+              -4.069767,
+              5.813953
+            ],
+            "kind": "line",
+            "style": {
+              "lineCap": "butt",
+              "lineJoin": "miter",
+              "strokeRole": "ground"
+            },
+            "to": [
+              4.069767,
+              5.813953
+            ]
+          },
+          {
+            "from": [
+              -2.325581,
+              11.046512
+            ],
+            "kind": "line",
+            "style": {
+              "lineCap": "butt",
+              "lineJoin": "miter",
+              "strokeRole": "ground"
+            },
+            "to": [
+              2.325581,
+              11.046512
+            ]
+          }
+        ],
+        "schemaVersion": 1,
+        "variants": [],
+        "viewBox": {
+          "height": 31,
+          "width": 24,
+          "x": -12,
+          "y": -14
+        }
+      }
+    },
+    {
+      "electrical": {
+        "capabilities": {
+          "supportsBulkBinding": true,
+          "supportsModel": true,
+          "supportsValueAnnotation": true
+        },
+        "deviceClass": "mos",
+        "dialects": [
+          "spice",
+          "spectre"
+        ],
+        "id": "pmos",
+        "mosBulkClass": "pmos",
+        "parameters": [
+          {
+            "defaultValue": "1u",
+            "displayRole": "width",
+            "editor": "text",
+            "help": "Total channel width",
+            "label": "W",
+            "name": "w",
+            "placeholder": "1u",
+            "required": true,
+            "unitHint": "m"
+          },
+          {
+            "defaultValue": "150n",
+            "displayRole": "length",
+            "editor": "text",
+            "help": "Channel length",
+            "label": "L",
+            "name": "l",
+            "placeholder": "150n",
+            "required": true,
+            "unitHint": "m"
+          },
+          {
+            "defaultValue": "1",
+            "displayRole": "finger-count",
+            "editor": "decimal",
+            "help": "Finger count, so finger width is W / NF",
+            "label": "NF",
+            "name": "nf",
+            "placeholder": "1",
+            "required": false
+          },
+          {
+            "defaultValue": "1",
+            "displayRole": "multiplier",
+            "editor": "decimal",
+            "help": "Parallel multiplier",
+            "label": "M",
+            "name": "m",
+            "placeholder": "1",
+            "required": false
+          }
+        ],
+        "pinOrder": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ],
+        "referencePrefix": "M",
+        "seriesInsertionPinPair": [
+          "D",
+          "S"
+        ],
+        "symbolId": "pmos",
+        "targetPolicy": "required-model"
+      },
+      "symbol": {
+        "defaultVariantId": "textbook-3terminal",
+        "id": "pmos",
+        "name": "PMOS",
+        "pins": [
+          {
+            "at": [
+              10,
+              20
+            ],
+            "direction": "south",
+            "name": "D",
+            "presentation": {
+              "leadLength": 10,
+              "visibility": "visible"
+            },
+            "role": "drain"
+          },
+          {
+            "at": [
+              -20,
+              0
+            ],
+            "direction": "west",
+            "name": "G",
+            "presentation": {
+              "leadLength": 10,
+              "visibility": "visible"
+            },
+            "role": "gate"
+          },
+          {
+            "at": [
+              10,
+              -20
+            ],
+            "direction": "north",
+            "name": "S",
+            "presentation": {
+              "leadLength": 10,
+              "visibility": "visible"
+            },
+            "role": "source"
+          },
+          {
+            "at": [
+              20,
+              0
+            ],
+            "direction": "east",
+            "name": "B",
+            "presentation": {
+              "leadLength": 10,
+              "visibility": "visible"
+            },
+            "role": "bulk"
+          }
+        ],
+        "primitives": [
+          {
+            "kind": "polyline",
+            "points": [
+              [
+                -4.244186,
+                6.976744
+              ],
+              [
+                10,
+                6.976744
+              ],
+              [
+                10,
+                20
+              ]
+            ],
+            "style": {
+              "lineCap": "butt",
+              "lineJoin": "miter",
+              "strokeRole": "normal"
+            }
+          },
+          {
+            "kind": "polyline",
+            "part": "source-arrow-host",
+            "points": [
+              [
+                -4.244186,
+                -6.976744
+              ],
+              [
+                10,
+                -6.976744
+              ],
+              [
+                10,
+                -20
+              ]
+            ],
+            "style": {
+              "lineCap": "butt",
+              "lineJoin": "miter",
+              "strokeRole": "normal"
+            }
+          },
+          {
+            "fill": "foreground",
+            "kind": "polygon",
+            "part": "gate-bar",
+            "points": [
+              [
+                -11.802326,
+                -9.593023
+              ],
+              [
+                -11.802326,
+                9.593023
+              ],
+              [
+                -8.895349,
+                9.593023
+              ],
+              [
+                -8.895349,
+                -9.593023
+              ]
+            ],
+            "stroke": "none"
+          },
+          {
+            "fill": "foreground",
+            "kind": "polygon",
+            "part": "gate-bar",
+            "points": [
+              [
+                -6.569767,
+                -12.5
+              ],
+              [
+                -6.569767,
+                12.5
+              ],
+              [
+                -3.662791,
+                12.5
+              ],
+              [
+                -3.662791,
+                -12.5
+              ]
+            ],
+            "stroke": "none"
+          },
+          {
+            "from": [
+              -8.895349,
+              0
+            ],
+            "kind": "line",
+            "style": {
+              "lineCap": "butt",
+              "lineJoin": "miter",
+              "strokeRole": "normal"
+            },
+            "to": [
+              -20,
+              0
+            ]
+          },
+          {
+            "from": [
+              -3.662791,
+              0
+            ],
+            "kind": "line",
+            "part": "bulk-lead",
+            "style": {
+              "lineCap": "butt",
+              "lineJoin": "miter",
+              "strokeRole": "normal"
+            },
+            "to": [
+              13.604651,
+              0
+            ]
+          },
+          {
+            "fill": "foreground",
+            "kind": "polygon",
+            "part": "bulk-lead",
+            "points": [
+              [
+                20,
+                0
+              ],
+              [
+                13.604651,
+                -3.77907
+              ],
+              [
+                13.604651,
+                3.77907
+              ]
+            ],
+            "stroke": "none"
+          }
+        ],
+        "schemaVersion": 1,
+        "variants": [
+          {
+            "additionalPrimitives": [
+              {
+                "kind": "polyline",
+                "part": "source-arrow",
+                "points": [
+                  [
+                    5.639535,
+                    -7.122093
+                  ],
+                  [
+                    10,
+                    -7.122093
+                  ],
+                  [
+                    10,
+                    -20
+                  ]
+                ],
+                "style": {
+                  "lineCap": "butt",
+                  "lineJoin": "miter",
+                  "strokeRole": "normal"
+                }
+              },
+              {
+                "fill": "foreground",
+                "kind": "polygon",
+                "part": "source-arrow",
+                "points": [
+                  [
+                    -3.662791,
+                    -7.122093
+                  ],
+                  [
+                    5.639535,
+                    -11.19186
+                  ],
+                  [
+                    5.639535,
+                    -3.052326
+                  ]
+                ],
+                "stroke": "none"
+              }
+            ],
+            "auxiliaryPins": [
+              {
+                "at": [
+                  -4,
+                  0
+                ],
+                "direction": "east",
+                "name": "B",
+                "routing": {
+                  "escape": "outward",
+                  "preferredLanding": [
+                    0,
+                    0
+                  ]
+                }
+              }
+            ],
+            "hiddenPinNames": [
+              "B"
+            ],
+            "hiddenPrimitiveParts": [
+              "bulk-lead",
+              "source-arrow-host"
+            ],
+            "id": "textbook-3terminal"
+          }
+        ],
+        "viewBox": {
+          "height": 48,
+          "width": 48,
+          "x": -24,
+          "y": -24
+        }
+      }
+    },
+    {
+      "electrical": {
+        "capabilities": {
+          "supportsBulkBinding": false,
+          "supportsModel": false,
+          "supportsValueAnnotation": true
+        },
+        "deviceClass": "voltage-source",
+        "dialects": [
+          "spice",
+          "spectre"
+        ],
+        "id": "voltage-source",
+        "parameters": [
+          {
+            "defaultValue": "1",
+            "displayRole": "value",
+            "editor": "text",
+            "help": "DC value and operating-point bias",
+            "label": "DC value",
+            "name": "dc",
+            "placeholder": "1.8",
+            "required": true,
+            "unitHint": "V"
+          },
+          {
+            "defaultValue": "dc",
+            "displayRole": "none",
+            "editor": "select",
+            "help": "Transient waveform emitted by this source",
+            "label": "Transient",
+            "name": "waveform",
+            "options": [
+              {
+                "label": "None",
+                "value": "dc"
+              },
+              {
+                "label": "PULSE",
+                "value": "pulse"
+              },
+              {
+                "label": "SIN",
+                "value": "sin"
+              },
+              {
+                "label": "PWL",
+                "value": "pwl"
+              }
+            ],
+            "placeholder": "dc",
+            "required": false
+          },
+          {
+            "displayRole": "none",
+            "editor": "text",
+            "help": "Comma-separated time/value pairs",
+            "label": "PWL points",
+            "name": "pwlPoints",
+            "placeholder": "0s 0, 1ns 0, 2ns 1",
+            "required": false,
+            "unitHint": "s / V",
+            "visibleForSourceWaveforms": [
+              "pwl"
+            ]
+          },
+          {
+            "displayRole": "none",
+            "editor": "text",
+            "help": "Small-signal magnitude for AC analysis; leave empty for no AC excitation",
+            "label": "AC magnitude",
+            "name": "acMagnitude",
+            "placeholder": "1",
+            "required": false,
+            "unitHint": "V"
+          },
+          {
+            "displayRole": "none",
+            "editor": "text",
+            "help": "Small-signal phase in degrees; used only with an AC magnitude",
+            "label": "AC phase",
+            "name": "acPhase",
+            "placeholder": "0",
+            "required": false,
+            "unitHint": "deg"
+          },
+          {
+            "defaultValue": "0",
+            "displayRole": "none",
+            "editor": "text",
+            "help": "PULSE value before and between active pulses",
+            "label": "Low",
+            "name": "low",
+            "placeholder": "0",
+            "required": false,
+            "unitHint": "V",
+            "visibleForSourceWaveforms": [
+              "pulse"
+            ]
+          },
+          {
+            "defaultValue": "1",
+            "displayRole": "none",
+            "editor": "text",
+            "help": "PULSE active value",
+            "label": "High",
+            "name": "high",
+            "placeholder": "1",
+            "required": false,
+            "unitHint": "V",
+            "visibleForSourceWaveforms": [
+              "pulse"
+            ]
+          },
+          {
+            "defaultValue": "0",
+            "displayRole": "none",
+            "editor": "text",
+            "help": "Time before the transient waveform begins",
+            "label": "Delay",
+            "name": "delay",
+            "placeholder": "0",
+            "required": false,
+            "unitHint": "s",
+            "visibleForSourceWaveforms": [
+              "pulse",
+              "sin"
+            ]
+          },
+          {
+            "defaultValue": "1ps",
+            "displayRole": "none",
+            "editor": "text",
+            "help": "PULSE rising-edge duration",
+            "label": "Rise time",
+            "name": "rise",
+            "placeholder": "1ps",
+            "required": false,
+            "unitHint": "s",
+            "visibleForSourceWaveforms": [
+              "pulse"
+            ]
+          },
+          {
+            "defaultValue": "1ps",
+            "displayRole": "none",
+            "editor": "text",
+            "help": "PULSE falling-edge duration",
+            "label": "Fall time",
+            "name": "fall",
+            "placeholder": "1ps",
+            "required": false,
+            "unitHint": "s",
+            "visibleForSourceWaveforms": [
+              "pulse"
+            ]
+          },
+          {
+            "defaultValue": "5ns",
+            "displayRole": "none",
+            "editor": "text",
+            "help": "Time the PULSE source remains at its high value",
+            "label": "Pulse width",
+            "name": "width",
+            "placeholder": "5ns",
+            "required": false,
+            "unitHint": "s",
+            "visibleForSourceWaveforms": [
+              "pulse"
+            ]
+          },
+          {
+            "defaultValue": "10ns",
+            "displayRole": "none",
+            "editor": "text",
+            "help": "Time between PULSE rising edges",
+            "label": "Period",
+            "name": "period",
+            "placeholder": "10ns",
+            "required": false,
+            "unitHint": "s",
+            "visibleForSourceWaveforms": [
+              "pulse"
+            ]
+          },
+          {
+            "defaultValue": "0",
+            "displayRole": "none",
+            "editor": "text",
+            "help": "SIN waveform offset",
+            "label": "Offset",
+            "name": "offset",
+            "placeholder": "0",
+            "required": false,
+            "unitHint": "V",
+            "visibleForSourceWaveforms": [
+              "sin"
+            ]
+          },
+          {
+            "defaultValue": "1",
+            "displayRole": "none",
+            "editor": "text",
+            "help": "SIN peak amplitude",
+            "label": "Amplitude",
+            "name": "amplitude",
+            "placeholder": "1",
+            "required": false,
+            "unitHint": "V",
+            "visibleForSourceWaveforms": [
+              "sin"
+            ]
+          },
+          {
+            "defaultValue": "1k",
+            "displayRole": "none",
+            "editor": "text",
+            "help": "SIN frequency",
+            "label": "Frequency",
+            "name": "frequency",
+            "placeholder": "1k",
+            "required": false,
+            "unitHint": "Hz",
+            "visibleForSourceWaveforms": [
+              "sin"
+            ]
+          },
+          {
+            "defaultValue": "0",
+            "displayRole": "none",
+            "editor": "text",
+            "help": "SIN exponential damping factor",
+            "label": "Damping",
+            "name": "damping",
+            "placeholder": "0",
+            "required": false,
+            "unitHint": "1/s",
+            "visibleForSourceWaveforms": [
+              "sin"
+            ]
+          },
+          {
+            "defaultValue": "0",
+            "displayRole": "none",
+            "editor": "text",
+            "help": "SIN phase in degrees",
+            "label": "SIN phase",
+            "name": "phase",
+            "placeholder": "0",
+            "required": false,
+            "unitHint": "deg",
+            "visibleForSourceWaveforms": [
+              "sin"
+            ]
+          }
+        ],
+        "pinOrder": [
+          "+",
+          "-"
+        ],
+        "referencePrefix": "V",
+        "sourceWaveformDefault": "dc",
+        "symbolId": "voltage-source",
+        "targetPolicy": "builtin"
+      },
+      "symbol": {
+        "id": "voltage-source",
+        "name": "Independent Voltage Source",
+        "pins": [
+          {
+            "at": [
+              0,
+              -20
+            ],
+            "direction": "north",
+            "name": "+",
+            "presentation": {
+              "leadLength": 10,
+              "visibility": "visible"
+            },
+            "role": "positive"
+          },
+          {
+            "at": [
+              0,
+              20
+            ],
+            "direction": "south",
+            "name": "-",
+            "presentation": {
+              "leadLength": 10,
+              "visibility": "visible"
+            },
+            "role": "negative"
+          }
+        ],
+        "primitives": [
+          {
+            "center": [
+              0,
+              0
+            ],
+            "fillableBody": true,
+            "kind": "circle",
+            "radius": 10.755814,
+            "style": {
+              "lineCap": "butt",
+              "lineJoin": "miter",
+              "strokeRole": "normal"
+            }
+          },
+          {
+            "from": [
+              -20.058139,
+              -14.534884
+            ],
+            "kind": "line",
+            "part": "upright-polarity-positive-horizontal",
+            "style": {
+              "lineCap": "butt",
+              "lineJoin": "miter",
+              "strokeRole": "normal"
+            },
+            "to": [
+              -11.918605,
+              -14.534884
+            ]
+          },
+          {
+            "from": [
+              -15.988372,
+              -18.604651
+            ],
+            "kind": "line",
+            "part": "upright-polarity-positive-vertical",
+            "style": {
+              "lineCap": "butt",
+              "lineJoin": "miter",
+              "strokeRole": "normal"
+            },
+            "to": [
+              -15.988372,
+              -10.465117
+            ]
+          },
+          {
+            "from": [
+              -20.058139,
+              13.372093
+            ],
+            "kind": "line",
+            "part": "upright-polarity-negative",
+            "style": {
+              "lineCap": "butt",
+              "lineJoin": "miter",
+              "strokeRole": "normal"
+            },
+            "to": [
+              -11.918605,
+              13.372093
+            ]
+          },
+          {
+            "from": [
+              0,
+              -10.755814
+            ],
+            "kind": "line",
+            "style": {
+              "lineCap": "butt",
+              "lineJoin": "miter",
+              "strokeRole": "normal"
+            },
+            "to": [
+              0,
+              -20
+            ]
+          },
+          {
+            "from": [
+              0,
+              10.755814
+            ],
+            "kind": "line",
+            "style": {
+              "lineCap": "butt",
+              "lineJoin": "miter",
+              "strokeRole": "normal"
+            },
+            "to": [
+              0,
+              20
+            ]
+          }
+        ],
+        "schemaVersion": 1,
+        "variants": [],
+        "viewBox": {
+          "height": 48,
+          "width": 39,
+          "x": -24,
+          "y": -24
+        }
+      }
+    }
+  ],
+  "externalSubcircuitDefinitions": [],
+  "simulationFolders": [],
+  "source": {
+    "dialect": "none",
+    "entry": null,
+    "files": [],
+    "sourcePolicy": "copy"
+  },
+  "symbolLibrary": {
+    "hash": "razavi-reference-v1",
+    "id": "razavi-symbols",
+    "version": "1"
+  },
+  "structureRevision": 0,
+  "modelSources": [
+    {
+      "id": "textbook-model",
+      "language": "spice",
+      "entry": "textbook-model.cir",
+      "files": [
+        {
+          "path": "textbook-model.cir",
+          "text": ".model MDEV PMOS LEVEL=1 VTO=-0.7 KP=50u LAMBDA=0.05 GAMMA=0.57 PHI=0.8\n"
+        }
+      ],
+      "dependencies": [],
+      "revision": 0
+    }
+  ]
+}

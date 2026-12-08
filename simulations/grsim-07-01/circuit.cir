@@ -1,0 +1,8 @@
+Vs s 0 AC 1
+RS s b 5k
+Rb b bi 300
+Rpi bi 0 10.4k
+Cpi bi 0 5.821p
+Cmu bi c {CMU}
+Gm c 0 bi 0 19.2308m
+RL c 0 3k

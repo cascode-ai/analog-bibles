@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "id": "grsim-07-43",
+  "book": "gray",
+  "title": "Two-pole cascode response",
+  "zh": "共源共栅双极点响应",
+  "analysis": "AC",
+  "parameters": [
+    {
+      "id": "CL",
+      "label": "Load capacitance",
+      "zh": "负载电容",
+      "unit": "pF",
+      "value": 2,
+      "min": 0.5,
+      "max": 8,
+      "scale": 1e-12,
+      "step": 0.1
+    }
+  ],
+  "plots": [
+    {
+      "x": "f",
+      "xUnit": "Hz",
+      "log": true,
+      "complex": true,
+      "columns": [
+        {
+          "label": "|Av|",
+          "unit": "dB"
+        },
+        {
+          "label": "Phase",
+          "unit": "°"
+        }
+      ],
+      "raw": {
+        "axis": [
+          "frequency"
+        ],
+        "vectors": [
+          "v(o)"
+        ]
+      }
+    }
+  ],
+  "schematic": "schematic.svg",
+  "review": "pending",
+  "project": "project.icproj.json",
+  "canvasVersion": "0.17.137"
+}
