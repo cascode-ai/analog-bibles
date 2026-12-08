@@ -22,7 +22,7 @@ $$g_mr_O = \beta V_{ov}\cdot\frac{2}{\lambda\beta V_{ov}^2} = \frac{2}{\lambda V
 
 ### 第 3 步 — 曲线随 $V_{GS}$ 变化的形状
 
-图中各点满足 $V_{ov}>0$，并假设 $V_{DS}\geq V_{ov}$。示例取 $V_{TH}=0.7$ V。实线从 $V_{GS}=0.8$ V（$V_{ov}=0.1$ V）起画，浅色区的过渡特性需要另外的模型。
+图中各点满足 $V_{ov}>0$，并假设 $V_{DS}\geq V_{ov}$。示例取 $V_{TH}=0.7$ V。增益实线从 $V_{GS}=0.8$ V（$V_{ov}=0.1$ V）起画，浅色区的过渡特性需要另外的模型。
 
 ![本征增益 g_m r_O](/q/R075/solution-gain.zh.svg)
 
@@ -52,11 +52,7 @@ $$
 
 ### 第 4 步 — 阈值电压（threshold voltage）附近的特性
 
-在 $V_{TH}$ 附近，器件脱离强反型（strong inversion）。在弱反型区，$g_m = I_D/(\zeta V_T)$，其中 $\zeta \approx 1.5$ 为亚阈值斜率因子（subthreshold slope factor），$V_T \approx 26$ mV 为热电压（thermal voltage）。因此，结合 $r_O = 1/(\lambda I_D)$ 可得：
-
-$$g_mr_O \approx \frac{1}{\lambda\zeta V_T} \approx \frac{1}{(0.1)(1.5)(0.026)} \approx 256 .$$
-
-这是沿用同一个 $\lambda$ 时的弱反型估计。平方律双曲线在 $V_{ov}=2\zeta V_T\approx78$ mV 处达到相同增益。过渡区需要另外的模型。
+过驱动电压很小时，器件偏离强反型。浅色区的增益需要由过渡区或弱反型模型计算。
 
 ### 结果
 
@@ -64,7 +60,7 @@ $W$ 和 $L$ 固定时，$g_m = \beta(V_{GS} - V_{TH})$ 线性增大，而 $r_O =
 
 $$g_mr_O = \frac{2}{\lambda\,(V_{GS} - V_{TH})},$$
 
-它随 $V_{GS}$ 变化的曲线是一条单调下降的双曲线，在 $V_{GS} = V_{TH}$ 处有竖直渐近线，与漏极电流恒定时的曲线相同（例如，当 $\lambda = 0.1\ \mathrm{V^{-1}}$ 时，过驱动电压为 0.2、0.5 和 1 V 时增益分别为 100、40 和 20）。实际上，在阈值附近，弱反型效应将其限制在 $1/(\lambda\zeta V_T)$ 左右。
+它随 $V_{GS}$ 变化的曲线是一条单调下降的双曲线，在 $V_{GS} = V_{TH}$ 处有竖直渐近线，与漏极电流恒定时的曲线相同（例如，当 $\lambda = 0.1\ \mathrm{V^{-1}}$ 时，过驱动电压为 0.2、0.5 和 1 V 时增益分别为 100、40 和 20）。
 
 常见错误： 因为 $g_m$ 增大，就断定本征增益随 $V_{GS}$ 增大。实际上电流增大得更快（按 $V_{ov}^2$ 增大），$r_O = 1/(\lambda I_D)$ 相应减小，因此二者之积是减小的。
 

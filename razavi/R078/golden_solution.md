@@ -18,7 +18,7 @@ The dashed curve omits channel-length modulation in triode and uses the leading-
 
 ## Grading notes
 
-- +2 for a boundary at 0.5 V, small and rising triode values consistent with $V_{DS}/(V_{ov}-V_{DS})$ or an equivalent model, and a saturation gain around 40–52 depending on the model convention.
+- +2 for a boundary at 0.5 V and two branches consistent with the chosen model. In the leading-order model, triode gain rises from zero and diverges on approach from below, and saturation gain is 40 V/V. With modulation in both regions, the branches join at 42 V/V and the gain reaches 52 V/V at 3 V.
 - +1 for the correct saturation gain and boundary with only a vague description of triode.
 - 0 for getting only one region right.
-- −2 for asserting a large gain in triode and a small gain in saturation, choosing 1.2 V or 0.7 V as the boundary, or making a saturation formula error that yields a value such as 20 or 80.
+- −2 for putting the boundary at 1.2 V or 0.7 V, showing triode gain falling from zero as drain–source voltage increases, or deriving a saturation gain such as 20 or 80 from a formula error.

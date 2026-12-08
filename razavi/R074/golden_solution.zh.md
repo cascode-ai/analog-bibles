@@ -2,7 +2,7 @@
 
 ## 参考答案
 
-令 $V_{ov}=V_{GS}-V_{TH}$。图示以 NMOS 为例，$V_{GS}>V_{TH}>0$，并假设 $V_{DS}\geq V_{ov}$。
+令 $V_{ov}=V_{GS}-V_{TH}$。图示以 NMOS 为例，$V_{GS}>V_{TH}>0$，并假设 $V_{DS}\geq V_{ov}$。若整个图示扫描采用同一个 $V_{DS}$，须有 $V_{DS}\geq1.0\ \mathrm V$，才能覆盖到 $V_{GS}=1.7\ \mathrm V$。
 
 $I_D$ 和 $L$ 固定时，$g_m=2I_D/V_{ov}$，而 $r_O=1/(\lambda I_D)$ 为常数。保持电流恒定需要 $W\propto V_{ov}^{-2}$。
 

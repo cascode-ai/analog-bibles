@@ -4,6 +4,8 @@ Approach. The small-signal gain magnitude of the saturated CS stage with $\lambd
 
 ### Step 1 — Gain as a function of the output voltage
 
+From Table 2.1, $\mu_n=350\ \mathrm{cm^2/(V\cdot s)}=0.035\ \mathrm{m^2/(V\cdot s)}$ and $t_{ox}=9\ \mathrm{nm}$. Using $C_{ox}=\epsilon_{ox}/t_{ox}$ with $\epsilon_{ox}\approx3.9\epsilon_0$ gives $\mu_nC_{ox}\approx134.3\ \mathrm{\mu A/V^2}$, rounded to $134\ \mathrm{\mu A/V^2}$ below.
+
 With $M_1$ saturated and $\lambda = 0$, $A_v = -g_mR_D$, with magnitude $g_mR_D$, and
 
 $$\beta = \mu_nC_{ox}\frac{W}{L} = (134\ \mu\mathrm{A/V^2})\times100 = 13.4\ \mathrm{mA/V^2}.$$

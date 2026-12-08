@@ -4,7 +4,11 @@
 
 ### 第 1 步 — 器件参数与边缘条件
 
-$M_2$ 为二极管连接，其源极接输出端，因此 $V_{GS2} = V_{DD} - V_{out}$，且两个晶体管流过相同的电流。由于 $\lambda = \gamma = 0$，二者都有 $V_{TH} = 0.7$ V；令 $\beta = \mu_nC_{ox}(W/L)$，则：
+$M_2$ 为二极管连接，其源极接输出端，因此 $V_{GS2} = V_{DD} - V_{out}$，且两个晶体管流过相同的电流。由于 $\lambda = \gamma = 0$，二者都有 $V_{TH} = 0.7$ V。
+
+由表 2.1，$\mu_n=350\ \mathrm{cm^2/(V\cdot s)}=0.035\ \mathrm{m^2/(V\cdot s)}$，栅氧厚度 $t_{ox}=9\ \mathrm{nm}$。用 $C_{ox}\simeq 3.9\varepsilon_0/t_{ox}\simeq 3.84\times10^{-3}\ \mathrm{F/m^2}$，得到 $\mu_nC_{ox}\simeq134\ \mu\mathrm{A/V^2}$。
+
+令 $\beta=\mu_nC_{ox}(W/L)$，得到两管的系数。
 
 $$
 \begin{aligned}

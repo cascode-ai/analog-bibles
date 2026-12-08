@@ -1,93 +1,46 @@
 # 详细步骤 - R133
 
-**思路。** 随着 $V_{in}$ 升高，电流增大，$V_{out}$ 下降，并跨越两个工作区边界：PMOS 负载 $M_2$ 离开线性区（当 $V_{out}$ 降到 0.8 V 时进入饱和区），以及 $M_1$ 到达线性区边缘（$V_{out} = V_{in} - V_{TH}$）。先判断哪个边界先被跨越，再求 $M_1$ 到达其边缘时的输入电压，并在两管均饱和的条件下、用 $r_O$ 表示输出电阻，计算该点的增益。
+### 沿用 (a) 的设计
 
-### 第 1 步 — 器件常数与 $M_2$ 的固定过驱动电压
+采用表 2.1 的 Level 1 平方律。NMOS 电流乘以 $1+\lambda V_{DS}$，PMOS 电流乘以 $1+\lambda V_{SD}$，饱和区和线性区均保留该因子。用同一电流式求偏导得到小信号参数。两管源极各与其衬底同电位。
 
-两个器件都没有体效应（body effect），因为它们的源极都与各自的衬底相连。记 $\beta = \mu C_{ox}W/L$：
+氧化层电容为 $C_{ox}=3.9\epsilon_0/t_{ox}$，其中 $t_{ox}=9$ nm。代入表中 350 和 100 $\mathrm{cm^2/(V\,s)}$ 的迁移率，得 $\mu_nC_{ox}\approx134.29$ 和 $\mu_pC_{ox}\approx38.37$，单位均为 $\mathrm{\mu A/V^2}$。因此 $\beta_1=\mu_nC_{ox}(W/L)_1\approx5.3715\ \mathrm{mA/V^2}$。调制系数为 $\lambda_n=0.1\ \mathrm{V^{-1}}$ 和 $\lambda_p=0.2\ \mathrm{V^{-1}}$。
 
-$$\beta_1 = (134\ \mu\mathrm{A/V^2})(40) = 5.36\ \mathrm{mA/V^2},\qquad \beta_2 = (38.4\ \mu\mathrm{A/V^2})(8.8) = 0.338\ \mathrm{mA/V^2}.$$
+沿用 (a) 按同一表 2.1 Level 1 模型得到的尺寸 $(W/L)_2=6.703$。此处 $\beta_2=\mu_p C_{ox}(W/L)_2\approx0.25718\ \mathrm{mA/V^2}$，$\beta_1\approx5.3715\ \mathrm{mA/V^2}$。PMOS 过驱动为 $V_{DD}-V_b-|V_{THP}|=2.2$ V。
 
-$M_2$ 的 $V_{SG2} = 3$ V，因此其过驱动电压固定为
+### 确定两个工作区边界
 
-$$V_{ov2} = V_{SG2} - |V_{THP}| = 3 - 0.8 = 2.2\ \mathrm{V}.$$
+设计偏置处 $V_{out}\approx2.053$ V，$M_1$ 饱和，$M_2$ 在线性区。若保持输出不动，升高 $V_{in}$ 会使 NMOS 电流增大。两管输出电导之和为正，因此输出下降使电流重新平衡。令 $x=V_{out}$、$u=V_{in}-0.7\ \mathrm V$。NMOS 的边界为 $x=u$。PMOS 在 $3\ \mathrm V-x=2.2\ \mathrm V$ 时进入饱和，即 $x=0.8$ V。
 
-### 第 2 步 — 两个工作区边界
-
-**$M_2$** 在 $V_{SD2} \ge V_{ov2}$ 时处于饱和区：
-
-$$V_{DD} - V_{out} \ge 2.2\ \mathrm{V}\quad\Longleftrightarrow\quad V_{out} \le V_b + |V_{THP}| = 0.8\ \mathrm{V}.$$
-
-高于 0.8 V 时，它处于线性区，电路正是按这一状态设计的（在 0.5 mA 时，$V_{out} = 2.17$ V，增益为 5）。在偏置计算中忽略 $\lambda$，其饱和电流为
-
-$$I_{D2,sat} = \tfrac12\beta_2V_{ov2}^2 = \tfrac12(0.338\ \mathrm{mA/V^2})(2.2\ \mathrm{V})^2 = 0.818\ \mathrm{mA}.$$
-
-**$M_1$** 在 $V_{out} \ge V_{ov1} = V_{in} - V_{TH}$ 时处于饱和区，在 $V_{out} = V_{ov1} = V_{in} - 0.7$ V 时到达**线性区边缘**。
-
-### 第 3 步 — 哪个边界先被跨越？
-
-当 $V_{out}$ 降到 0.8 V 时，$M_2$ 处于饱和区边缘，电流为 0.818 mA，因此 $M_1$ 的过驱动电压为
-
-$$V_{ov1} = \sqrt{\frac{2I_D}{\beta_1}} = \sqrt{\frac{2(0.818\ \mathrm{mA})}{5.36\ \mathrm{mA/V^2}}} = \sqrt{0.3051\ \mathrm{V^2}} = 0.552\ \mathrm{V}.$$
-
-$V_{DS1} = 0.8$ V $> 0.552$ V，因此 $M_1$ 仍处于饱和区：**$M_2$ 先进入饱和区**，此时
-
-$$V_{in} = V_{TH} + V_{ov1} = 0.7 + 0.552 = 1.252\ \mathrm{V}.$$
-
-### 第 4 步 — $M_1$ 到达线性区边缘的位置
-
-两管都饱和时（偏置计算取 $\lambda = 0$），无论 $V_{out}$ 为多少，$M_2$ 都把电流钳定在 0.818 mA，这就把 $M_1$ 的过驱动电压固定在 0.552 V，把输入固定在 1.252 V。因此传输曲线在这一输入处有一段**垂直线段**：$V_{out}$ 从 0.8 V 一直下降到 $M_1$ 退出饱和区的点，
-
-$$V_{out} = V_{ov1} = 0.552\ \mathrm{V}.$$
-
-所以 $M_1$ 在以下条件下到达线性区边缘：
-
-$$V_{in} \approx 1.25\ \mathrm{V},\qquad V_{out} = V_{in} - V_{TH} \approx 0.55\ \mathrm{V},\qquad I_D \approx 0.82\ \mathrm{mA}.$$
-
-**若 $\lambda$ 为有限值**，垂直线段会倾斜成一条陡峭的直线，其斜率就是下面求得的增益（约 −12），因此从 0.8 V 降到 0.55 V 的 0.25 V 压降只需约 $0.25/12 \approx 20$ mV 的输入变化：两个边缘都非常接近 $V_{in} \approx 1.25$ V。
-
-工作区检查：$V_{SD2} = 3 - 0.552 = 2.448$ V $> 2.2$ V，因此 $M_2$ 处于饱和区 ✓；$M_1$ 处于其边缘（$V_{DS1} = V_{ov1}$）✓。
-
-### 第 5 步 — 该点的小信号增益
-
-两个器件都处于饱和区；$M_2$ 的栅极和源极都接交流地，因此它只贡献 $r_{O2}$。在输出端列基尔霍夫电流定律（KCL）方程 $g_{m1}v_{in} + v_{out}/r_{O1} + v_{out}/r_{O2} = 0$，得
-
-$$A_v = -g_{m1}\,(r_{O1}\parallel r_{O2}).$$
-
-在 $I_D = 0.818$ mA 时：
+先检验 PMOS 边界。该处 PMOS 电流为 $(\beta_2/2)(2.2\ \mathrm V)^2[1+\lambda_p(2.2\ \mathrm V)]\approx0.89621$ mA。暂按 NMOS 饱和电流式计算，得
 
 $$
-\begin{aligned}
-g_{m1} &= \sqrt{2\beta_1I_D} = \sqrt{2(5.36\ \mathrm{mA/V^2})(0.818\ \mathrm{mA})} = 2.96\ \mathrm{mS}\quad(= \beta_1V_{ov1} = 5.36\times0.552),\\
-r_{O1} &= \frac{1}{\lambda_nI_D} = \frac{1}{(0.1\ \mathrm{V^{-1}})(0.818\ \mathrm{mA})} = 12.2\ \mathrm{k\Omega},\\
-r_{O2} &= \frac{1}{\lambda_pI_D} = \frac{1}{(0.2\ \mathrm{V^{-1}})(0.818\ \mathrm{mA})} = 6.11\ \mathrm{k\Omega},\\
-r_{O1}\parallel r_{O2} &= \frac{12.2\times6.11}{12.2 + 6.11}\ \mathrm{k\Omega} = 4.08\ \mathrm{k\Omega},\\
-A_v &= -(2.96\ \mathrm{mS})(4.08\ \mathrm{k\Omega}) \approx -12.1 .
-\end{aligned}
+u=\sqrt{\frac{2(0.89621\ \mathrm{mA})}{(5.3715\ \mathrm{mA/V^2})(1+0.1\times0.8)}}\approx0.55585\ \mathrm V.
 $$
 
-在边缘处，$M_1$ 的线性区电导 $\beta_1(V_{ov1} - V_{DS1})$ 已减小到零，因此饱和区模型（含 $r_{O1}$）是正确的描述。若 $\lambda = 0$，增益将为无穷大。
+由于 $u<0.8$ V，$V_{in}=1.25585$ V 时 NMOS 确实仍在饱和区。从设计点到 PMOS 边界，输出随 $u$ 增大而下降，所以 NMOS 在这段范围内始终处于饱和区。
 
-### 第 6 步 — 完整的传输曲线（供参考）
+### 求 NMOS 的线性区边缘
 
-由平方律（square law）方程（$\lambda = 0$）得：
+下一个边界处取 $x=u$，并使用 PMOS 饱和电流式。NMOS 的饱和区与线性区电流式在 $V_{DS1}=u$ 处相等。令两管电流幅值相等，得到
 
-| $V_{in}$ (V) | 0.7 | 0.9 | 1.0 | 1.132 | 1.2 | 1.25 | 1.252 | 1.30 | 1.5 |
-|---|---|---|---|---|---|---|---|---|---|
-| $V_{out}$ (V) | 3.00 | 2.85 | 2.65 | 2.17 | 1.74 | 1.00 | 0.80 → 0.55 | 0.37 | 0.22 |
-| $M_1$ | 截止边缘 | 饱和 | 饱和 | 饱和 | 饱和 | 饱和 | 饱和 → 边缘 | 线性区 | 线性区 |
-| $M_2$ | 线性区 | 线性区 | 线性区 | 线性区 | 线性区 | 线性区 | 边缘 → 饱和 | 饱和 | 饱和 |
+$$
+\frac12\beta_1x^2(1+\lambda_n x)
+=\frac12\beta_2(2.2\ \mathrm V)^2[1+\lambda_p(3\ \mathrm V-x)],\qquad
+V_{in}=0.7\ \mathrm V+x.
+$$
 
-设计点（增益 −5）位于 $V_{in} = 1.132$ V。随着 $M_2$ 的线性区电阻在趋近饱和的过程中增大，曲线变陡；在 $V_{in} \approx 1.25$ V 处，两管均饱和，曲线陡降（$\lambda = 0$ 时为垂直下降）；一旦 $M_1$ 进入线性区，曲线又变平缓。
+在 $0<x<0.8$ V 内取正根，得 $x=0.57072$ V、$V_{in}=1.27072$ V、$I_D=0.92475$ mA。因 $V_{SD2}=2.42928$ V 大于 2.2 V，PMOS 仍在饱和区。两个边界所对应的输入电压相差约 14.9 mV。
 
-### 结果
+### 求边缘处的增益
 
-$M_1$ 在以下输入下到达线性区边缘：
+在直流工作点对同一电流式求偏导。在线性区电流式中，平方律因子对 $V_{DS1}$ 的导数在 $V_{DS1}=u$ 处为零，所以从线性区或饱和区求出的导数相同。PMOS 栅极和源极都为交流地，输出端 KCL 为 $g_{m1}v_{in}+(g_{ds1}+g_{ds2})v_{out}=0$。
 
-$$V_{in} \approx 1.25\ \mathrm{V}\quad(V_{out} = V_{in} - V_{TH} \approx 0.55\ \mathrm{V},\ I_D \approx 0.82\ \mathrm{mA}).$$
+$$
+g_{m1}=\beta_1x(1+\lambda_n x),\quad
+g_{ds1}=\frac12\lambda_n\beta_1x^2,\quad
+g_{ds2}=\frac12\lambda_p\beta_2(2.2\ \mathrm V)^2,\qquad
+A_v=-\frac{g_{m1}}{g_{ds1}+g_{ds2}}.
+$$
 
-此时 $M_2$ 已处于饱和区，因为它在 $V_{out}$ 降到 0.8 V 时就已饱和。小信号增益为
-
-$$A_v = -g_{m1}(r_{O1}\parallel r_{O2}) = -(2.96\ \mathrm{mS})(4.08\ \mathrm{k\Omega}) \approx -12,$$
-
-远大于设计值 5；若 $\lambda = 0$，则为无穷大。
+代入得 $g_{m1}=3.24062$ mS、$g_{ds1}=0.08748$ mS、$g_{ds2}=0.12447$ mS。所以在 $V_{in}\approx1.271$ V 时，$A_v\approx-3.24062/(0.08748+0.12447)=-15.29\ \mathrm{V/V}$。

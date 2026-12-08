@@ -2,7 +2,7 @@
 
 ## Reference answer
 
-Let $V_{ov}=V_{GS}-V_{TH}$. The example uses an NMOS with $V_{GS}>V_{TH}>0$ and assumes $V_{DS}\geq V_{ov}$.
+Let $V_{ov}=V_{GS}-V_{TH}$. The example uses an NMOS with $V_{GS}>V_{TH}>0$ and assumes $V_{DS}\geq V_{ov}$. A single fixed $V_{DS}$ must be at least $1.0\ \mathrm V$ to keep the sweep in saturation through $V_{GS}=1.7\ \mathrm V$.
 
 With $I_D$ and $L$ fixed, $g_m=2I_D/V_{ov}$ and $r_O=1/(\lambda I_D)$ is constant. Keeping the current fixed requires $W\propto V_{ov}^{-2}$.
 

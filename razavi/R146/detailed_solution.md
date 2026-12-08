@@ -1,6 +1,8 @@
 # Detailed solution - R146
 
-**Approach.** Use the Norton equivalent at the output, $A_v = -G_mR_{out}$. For the common-gate (CG) stage, compute $G_m$ by shorting the drain and writing KCL at the source node $X$, and $R_{out}$ as the degenerated drain resistance in parallel with $R_D$; then multiply.
+Use the Norton equivalent at the output, $A_v = -G_mR_{out}$. For the common-gate (CG) stage, compute $G_m$ by shorting the drain and writing KCL at the source node $X$, and $R_{out}$ as the degenerated drain resistance in parallel with $R_D$; then multiply.
+
+Use the resistively loaded common-gate model of Fig. 3.51(a). The NMOS is saturated, the input drives its source through $R_S$, and the drain load $R_D$ connects to AC ground. The problem leaves this load resistance unspecified.
 
 ### Step 1 — Transistor model and the sign convention
 
@@ -20,13 +22,13 @@ With $v_{out} = 0$, $R_D$ carries no signal current, and the transistor's drain-
 
 $$i_{ds} = -(g_m + g_{mb})v_X + \frac{0 - v_X}{r_O} = -\left(g_m + g_{mb} + \frac{1}{r_O}\right)v_X .$$
 
-**KCL at $X$** (current from $R_S$ plus current from the transistor into $X$):
+KCL at $X$ (current from $R_S$ plus current from the transistor into $X$):
 
 $$\frac{v_{in} - v_X}{R_S} + i_{ds} = 0\quad\Longrightarrow\quad \frac{v_{in} - v_X}{R_S} = \left(g_m + g_{mb} + \frac{1}{r_O}\right)v_X ,$$
 
 $$v_{in} = v_X\left[1 + \left(g_m + g_{mb} + \frac{1}{r_O}\right)R_S\right]\quad\Longrightarrow\quad v_X = \frac{v_{in}}{1 + \left(g_m + g_{mb} + \dfrac{1}{r_O}\right)R_S}.$$
 
-**Short-circuit current.** All the current the short supplies into the drain node goes into the transistor, $i_{sc} = i_{ds}$:
+Short-circuit current. All the current the short supplies into the drain node goes into the transistor, $i_{sc} = i_{ds}$:
 
 $$G_m = \frac{i_{ds}}{v_{in}} = -\frac{g_m + g_{mb} + 1/r_O}{1 + (g_m + g_{mb} + 1/r_O)R_S},$$
 
@@ -34,7 +36,7 @@ and multiplying numerator and denominator by $r_O$:
 
 $$G_m = -\frac{1 + (g_m + g_{mb})r_O}{r_O + \left[1 + (g_m + g_{mb})r_O\right]R_S}.$$
 
-$G_m$ is **negative**: raising the source voltage reduces $v_{gs}$ (and $v_{bs}$), so the transistor draws *less* current from the output.
+$G_m$ is negative: raising the source voltage reduces $v_{gs}$ (and $v_{bs}$), so the transistor draws *less* current from the output.
 
 ### Step 3 — $R_{out}$: input set to zero
 
@@ -42,7 +44,7 @@ $G_m$ is **negative**: raising the source voltage reduces $v_{gs}$ (and $v_{bs}$
 
 With $v_{in} = 0$, $R_S$ connects $X$ to ac ground. Apply a test voltage $v_x$ at the drain; the output resistance is $R_D$ in parallel with the resistance $R_x$ looking into the drain of the degenerated transistor.
 
-**Resistance looking into the drain.** Let $i_x$ be the part of the test current that flows down into the transistor's drain (the rest flows through $R_D$). It continues through $R_S$, so $v_X = i_xR_S$, and as the transistor's drain-to-source current it satisfies
+Resistance looking into the drain. Let $i_x$ be the part of the test current that flows down into the transistor's drain (the rest flows through $R_D$). It continues through $R_S$, so $v_X = i_xR_S$, and as the transistor's drain-to-source current it satisfies
 
 $$i_x = -(g_m + g_{mb})v_X + \frac{v_x - v_X}{r_O} = -(g_m + g_{mb})R_S\,i_x + \frac{v_x - i_xR_S}{r_O}.$$
 
@@ -66,15 +68,15 @@ $R_x = r_O + [1 + (g_m + g_{mb})r_O]R_S$, the denominator of $|G_m|$, cancels:
 
 $$A_v = \frac{\left[1 + (g_m + g_{mb})r_O\right]R_D}{R_D + R_x} = \frac{\left[1 + (g_m + g_{mb})r_O\right]R_D}{r_O + \left[1 + (g_m + g_{mb})r_O\right]R_S + R_D}.$$
 
-The gain is **positive**: the CG stage is non-inverting.
+The gain is positive: the CG stage is non-inverting.
 
 ### Step 5 — Checks
 
-- **Large $r_O$.** Dividing numerator and denominator by $r_O$ and letting $r_O \to \infty$,
+- Large $r_O$. Dividing numerator and denominator by $r_O$ and letting $r_O \to \infty$,
 $$A_v \to \frac{(g_m + g_{mb})R_D}{1 + (g_m + g_{mb})R_S},$$
 the familiar CG result: the input current $v_{in}/[R_S + 1/(g_m + g_{mb})]$ flows entirely through $R_D$.
-- **$R_S = 0$** (ideal voltage drive): $A_v = [1 + (g_m + g_{mb})r_O]R_D/(r_O + R_D)$, the standard CG gain with finite $r_O$.
-- **Consistency.** Equivalently $A_v = R_D/(R_S + R_{in})$ with $R_{in} = (R_D + r_O)/[1 + (g_m + g_{mb})r_O]$: the current entering the source leaves the drain, since the gate draws none.
+- $R_S = 0$ (ideal voltage drive): $A_v = [1 + (g_m + g_{mb})r_O]R_D/(r_O + R_D)$, the standard CG gain with finite $r_O$.
+- Consistency. Equivalently $A_v = R_D/(R_S + R_{in})$ with $R_{in} = (R_D + r_O)/[1 + (g_m + g_{mb})r_O]$: the current entering the source leaves the drain, since the gate draws none.
 
 ### Result
 

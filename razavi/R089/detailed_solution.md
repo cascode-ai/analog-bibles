@@ -2,7 +2,7 @@
 
 **Approach:** $M_1$ is a common-source device with its source grounded, and $R_F$ connects the input source directly to the output. Write KCL at the output and follow $M_1$ from cutoff through saturation into triode, giving for each region the equation for $V_{out}$, its slope (from a small-signal model) and its boundary. A numerical example makes the shape concrete.
 
-Use the square-law model with $\beta=\mu_nC_{ox}W/L$ and neglect channel-length modulation as specified.
+Use a first-order square-law model with $\beta=\mu_nC_{ox}W/L$, neglecting channel-length modulation.
 
 ### Step 1 — The output-node equation
 

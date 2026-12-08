@@ -1,6 +1,7 @@
 # 参考答案 - R091
 
 ## 参考答案
+采用一阶平方律模型，令 $\beta=\mu_nC_{ox}W/L$，并忽略沟道长度调制。
 
 源极跟随器在 $V_{in}\le V_{TH0}=0.7\ \mathrm V$ 时输出为零。令 $I=V_{out}/R_S$、$D=V_{DD}-(R_D+R_S)I$、$U=V_{in}-V_{out}-V_{TH}(V_{out})$，其中 $V_{TH}(v)=V_{TH0}+\gamma(\sqrt{2|\phi_F|+v}-\sqrt{2|\phi_F|})$。
 
@@ -9,8 +10,6 @@
 - 线性区（$0<D<U$）。解 $I=\beta(UD-D^2/2)$。随着沟道电阻降低，输出逐渐平缓，趋近 $V_{DD}R_S/(R_D+R_S)$。
 
 ![R091 输出传输特性](/q/R091/solution-vout.zh.svg)
-
-线性区入口电流可显式写成：令 $z=\sqrt{I_*}$，则 $\frac{R_D+R_S}{\sqrt{\beta/2}}z^2+z-V_{DD}=0$，取正根得到 $I_*=z^2$。
 
 ## 评分说明
 

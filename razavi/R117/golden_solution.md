@@ -12,6 +12,6 @@ When $R_D+R_S \ll r_{O2}(1+g_{m2}R_S)$ and $g_{m1}r_{O1}\gg1$ hold, $A_v \approx
 ## Grading notes
 
 - +2 points for the exact expression or an equivalent form. It retains the effect of $M_3$ and gives $0<A_v<1$.
-- +1 point for explicitly identifying $g_{m2}/(g_{m1}+g_{m2})$ as the large-$r_O$ approximation, or for a single algebra slip in an otherwise correct derivation.
-- 0 points if the answer omits the effect of $M_3$ at the drain of $M_2$ without stating that this is an approximation and is otherwise correct.
+- +1 point for $g_{m2}/(g_{m1}+g_{m2})$ with the conditions above, for dropping only $R_D$ with $R_D\ll r_{O2}+R_S+g_{m2}r_{O2}R_S$, or for one local algebra slip in otherwise correct work.
+- 0 points if the method is otherwise correct but drops the drain contribution without justifying the approximation.
 - −2 points for explicitly asserting an inverting gain, a gain above 1, or that the output is taken at the drain of $M_2$.

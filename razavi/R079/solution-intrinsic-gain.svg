@@ -54,9 +54,9 @@
 <text x="132" y="60" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14" text-anchor="start" fill="#23364b">Modulation in both regions</text>
 <line x1="346" y1="55" x2="371" y2="55" stroke="#ad4c22" stroke-width="2.5" stroke-dasharray="6 4"/>
 <text x="379" y="60" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14" text-anchor="start" fill="#23364b">Leading-order approximation</text>
-<text x="126.239" y="77" font-family="Arial, Microsoft YaHei, sans-serif" font-size="13" text-anchor="middle" fill="#41576b">Triode</text>
-<text x="392.739" y="77" font-family="Arial, Microsoft YaHei, sans-serif" font-size="13" text-anchor="middle" fill="#41576b">Saturation</text>
+
+
 <text x="29" y="178" font-family="Arial, Microsoft YaHei, sans-serif" font-size="15" text-anchor="middle" fill="#23364b" transform="rotate(-90 29 178)">g_m r_ds (V/V)</text>
 <text x="365.5" y="318" font-family="Arial, Microsoft YaHei, sans-serif" font-size="15" text-anchor="middle" fill="#23364b">V_DS (V)</text>
 <text x="99" y="350" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14" text-anchor="start" fill="#41576b">Boundary at 0.306625 V. The dashed triode curve goes off scale near it.</text>
-</svg>
+<text x="99" y="372" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14" text-anchor="start" fill="#41576b">Triode below 0.306625 V. Saturation at and above it.</text></svg>

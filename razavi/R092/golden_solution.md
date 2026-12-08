@@ -1,6 +1,7 @@
 # Golden Solution - R092
 
 ## Reference answer
+Use a first-order square-law model with $\beta=\mu_nC_{ox}W/L$, neglecting channel-length modulation.
 
 Let $k=R_S/(R_F+R_S)$ and $V_{TH}(v)=V_{TH0}+\gamma(\sqrt{2|\phi_F|+v}-\sqrt{2|\phi_F|})$.
 
@@ -15,7 +16,7 @@ The slope starts at $k$ and approaches $1/(1+\eta)$ when $g_m$ dominates both re
 
 ## Grading notes
 
-- +2 for divider line $V_{out} = V_{in}R_S/(R_S+R_F)$ below turn-on, turn-on at $V_{in} \approx V_{TH}(1 + R_S/R_F)$, saturated follower above it with slope rising toward ≈ $1/(1+\eta)$ < 1.
+- +2 for the correct divider line and body-effect turn-on test. If turn-on occurs within the sweep, show the saturated follower with slope starting at $k$ and remaining below 1. A divider line over the whole sweep earns full credit if the test supports it.
 - +1 for one feature missing or the body effect ignored.
 - 0 for $V_{out} = 0$ assumed below turn-on (ignoring $R_F$) with an otherwise correct follower region.
 - −2 for asserting inverting characteristic, slope above 1, $M_1$ claimed to enter triode, or $R_F$ read as connected to $V_{DD}$ or ground.

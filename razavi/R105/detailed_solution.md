@@ -1,117 +1,52 @@
 # Detailed solution - R105
 
-Approach: Node $X$ is the drain of the bottom device $M_1$ and the *source* of $M_2$, which sits under the PMOS current source $M_3$. KCL at $X$ gives $I_X = I_{D1} - I_{D2}$. $M_1$'s current follows its ordinary output characteristic in $V_X$; the current down the $M_3$–$M_2$ branch is limited by the weaker of the two: $M_3$ (a fixed maximum $I_3$) or $M_2$ (whose gate–source voltage shrinks as $V_X$ rises, until it cuts off).
+### Device model
 
-### Step 1 — KCL at node $X$
+Use the Table 2.1 model with $V_{DD}=3\,\mathrm V$ and $\lambda_n=0.1\,\mathrm{V^{-1}}$ and $\lambda_p=0.2\,\mathrm{V^{-1}}$.
 
-Call the common drain of $M_3$ and $M_2$ node $Y$. $I_X$ and the branch current $I_{D2}$ (down through $M_3$ and $M_2$) flow into $X$, and $M_1$'s drain current flows out:
-
-$$I_X + I_{D2} = I_{D1} \quad\Longrightarrow\quad I_X = I_{D1} - I_{D2} .$$
-
-### Step 2 — The bottom device $M_1$
-
-With $V_{GS1} = V_{b2}$ fixed and $V_{DS1} = V_X$:
-
-- Triode, $V_X < V_{b2} - 0.7$ V: $I_{D1} = \beta_1[(V_{b2} - 0.7)V_X - \frac12V_X^2]$, rising from 0.
-- Saturation, $V_X \ge V_{b2} - 0.7$ V: $I_{D1} = I_1 = \frac12\beta_1(V_{b2} - 0.7)^2$.
-
-### Step 3 — The upper branch $M_3$–$M_2$
-
-$M_3$ has the fixed gate drive $V_{SG3} = 3 - V_{b3}$, so it can supply at most
-
-$$I_3 = \frac12\beta_3(V_{DD} - V_{b3} - 0.8)^2 .$$
-
-$M_2$ has $V_{GS2} = V_{b1} - V_X$ and, with $V_{SB2} = V_X$, $V_{TH2} = 0.7 + 0.45(\sqrt{0.9 + V_X} - \sqrt{0.9})$ V, so it can pass at most $\frac12\beta_2(V_{b1} - V_X - V_{TH2})^2$, which shrinks as $V_X$ rises.
-
-In series, the weaker device is saturated and sets the current, while the stronger one is pushed into triode with a small drain–source voltage at $Y$:
-
-Before using this limiting-current model, check the saturation margin at node $Y$. At the handoff point $V_{X,a}$, both devices can be saturated only if
-
-$$V_{b1}-V_{TH2}(V_{X,a})\le V_{b3}+0.8\ \mathrm V.$$
-
-If this condition fails, $M_3$ reaches its boundary $V_Y=V_{b3}+0.8$ V first, and a transition segment with both $M_2$ and $M_3$ in triode must be solved from the two device equations. The minimum-current expression below is the correct limiting envelope, while this voltage-margin condition determines whether the simple two-segment picture applies.
-
-$$I_{D2} = \min\left\{I_3,\ \tfrac12\beta_2\left(V_{b1} - V_X - V_{TH2}(V_X)\right)^2\right\}.$$
-
-- Small $V_X$ (typically): $M_2$ has a large $V_{GS}$, so $M_3$ limits: $I_{D2} = I_3$, $M_3$ saturated, $M_2$ in triode ($Y$ just above $X$).
-- $M_2$ takes over when its capability drops to $I_3$:
-$$\tfrac12\beta_2\left(V_{b1} - V_{X,a} - V_{TH2}(V_{X,a})\right)^2 = I_3 \quad\Longrightarrow\quad V_{X,a} = V_{b1} - V_{TH2}(V_{X,a}) - \sqrt{\frac{2I_3}{\beta_2}} .$$
-Beyond it $M_2$ is saturated, $M_3$ in triode ($Y$ near $V_{DD}$), and $I_{D2} = \frac12\beta_2(V_{b1} - V_X - V_{TH2})^2$ falls quadratically.
-- $M_2$ cuts off at $V_{X,off}$, where $V_{b1} - V_{X,off} = V_{TH2}(V_{X,off})$, slightly below $V_{b1} - 0.7$ V; above it $I_{D2} = 0$.
-
-(If $\frac12\beta_2(V_{b1} - 0.7)^2 < I_3$, $M_2$ is already the weaker device at $V_X = 0$ and the $I_3$ segment is absent.)
-
-### Step 4 — Combine: $I_X = I_{D1} - I_{D2}$
-
-- Start: at $V_X = 0$, $I_{D1} = 0$, so
-$$I_X(0) = -\min\left\{I_3,\ \tfrac12\beta_2(V_{b1} - 0.7)^2\right\} \;(= -I_3\ \text{when } M_3 \text{ is the limiting device}).$$
-- $M_1$ in triode: $I_X$ rises as $I_{D1}$ grows.
-- Possible flat part: if $M_1$ saturates before $M_2$ starts limiting ($V_{b2} - 0.7 < V_{X,a}$), $I_X = I_1 - I_3$ is constant between those two points.
-- $M_2$ limiting: $I_X$ rises again as $I_{D2}$ falls, crossing zero where $I_{D2} = I_{D1}$.
-- Final plateau: for $V_X \ge V_{X,off}$, $I_X = I_{D1}$; once $V_X$ also exceeds $V_{b2} - 0.7$ V, this is the constant $I_1$, flat up to 3 V.
-
-The transition points are $V_X = V_{b2} - 0.7$ V, $V_X = V_{X,a}$ and $V_X = V_{X,off}$; their order depends on the bias voltages.
-
-### Step 5 — A numerical example
-
-For illustration take $V_{b3} = 1.5$ V, $V_{b1} = 2.0$ V, $V_{b2} = 1.0$ V, $\beta_1 = \beta_2 = 2\ \mathrm{mA/V^2}$, $\beta_3 = 1\ \mathrm{mA/V^2}$:
-
+Use the Table 2.1 Level 1 current magnitude. For overdrive $u$, drain-voltage magnitude $d\ge0$ and $\beta=\mu C_{ox}W/L$,
 $$
-\begin{aligned}
-I_3 &= \tfrac12(1\ \mathrm{mA/V^2})(3 - 1.5 - 0.8)^2\ \mathrm{V^2} = 0.245\ \mathrm{mA},\\
-I_1 &= \tfrac12(2\ \mathrm{mA/V^2})(1.0 - 0.7)^2\ \mathrm{V^2} = 0.090\ \mathrm{mA}\quad(M_1\ \text{saturates at } V_X = 0.3\ \mathrm{V}).
-\end{aligned}
+F(u,d;\beta,\lambda)=
+\begin{cases}
+0,&u\le0,\\
+\beta(ud-d^2/2)(1+\lambda d),&0\le d<u,\\
+\tfrac12\beta u^2(1+\lambda d),&d\ge u>0.
+\end{cases}
 $$
 
-At $V_X = 0$, $M_2$ could pass $\frac12(2\ \mathrm{mA/V^2})(1.3\ \mathrm{V})^2 = 1.69$ mA $> I_3$, so $M_3$ limits and $I_X(0) = -0.245$ mA.
+For an NMOS with grounded bulk and source at $s$, use $V_{TH}(s)=0.7+0.45(\sqrt{0.9+s}-\sqrt{0.9})$ with voltages in volts.
 
-$V_{X,a}$: $V_{X,a} + V_{TH2}(V_{X,a}) = 2.0 - \sqrt{2I_3/\beta_2} = 2.0 - \sqrt{0.245} = 1.505$ V. Define $u=\sqrt{0.9+V_{X,a}}$. Substituting the body-effect law gives
+Let $x=V_X$.
 
-$$u^2+0.45u-2.132=0,$$
+### Solve the current balance at the internal node
 
-whose positive root gives $V_{X,a}=u^2-0.9=0.668$ V and $V_{TH2}(V_{X,a})=0.837$ V. The saturation-margin condition above is then checked with this value.
+The upward test voltage fixes the source of $M_2$ at $x$. Its bulk is grounded, so its threshold is $V_{TH}(x)$. The PMOS source and bulk are at 3 V. With $Y$ at their joined drains, solve
+$$
+F(V_{b1}-x-V_{TH}(x),Y-x;\beta_2,\lambda_n)
+=F(2.2\,\mathrm V-V_{b3},3\,\mathrm V-Y;\beta_3,\lambda_p)=J.
+$$
+For positive overdrives and $x<3$ V, the left side increases with $Y$ and the right side decreases. Find the root on $x\le Y\le3$ V, then use $I_X=F(V_{b2}-0.7\,\mathrm V,x;\beta_1,\lambda_n)-J$. If an upper device is off, set $J=0$. If the lower device is off, the curve follows $-J$ and can reach a zero interval.
 
-The zero crossing occurs after $M_1$ has saturated, so $I_{D2}=I_1=0.090$ mA. Hence
+### Determine the regions
 
-$$V_X+V_{TH2}(V_X)=V_{b1}-\sqrt{2I_1/\beta_2}=2.0-0.3=1.7\ \mathrm V.$$
+For $M_2$ compare $Y$ to $V_{b1}-V_{TH}(x)$, with saturation on the high-$Y$ side. For $M_3$ compare $Y$ to $V_{b3}+0.8$ V, with saturation on the low-$Y$ side. For conducting devices, impose each equality in the balance to find the actual boundary. Then test $x+V_{TH}(x)=V_{b1}$ for $M_2$ cutoff and $x=V_{b2}-0.7$ V for $M_1$ saturation. Under the illustrated bias, the upper current decreases as $x$ increases, and $I_X$ rises. The adjacent laws have equal values and first derivatives at each crossed boundary.
 
-With $u=\sqrt{0.9+V_X}$ this becomes $u^2+0.45u-2.327=0$, giving $V_X=0.834$ V.
+In the $\lambda=0$ approximation, taking the smaller nominal saturation current works only when the smaller-current device can in fact saturate and the other can supply that current at the same feasible $Y$. For example, with $(\beta_2,\beta_3)=(2,1)\,\mathrm{mA/V^2}$, $V_{b1}=2.8$ V, $V_{b3}=0.9$ V and $x=0.99$ V, solving the two triode laws gives $Y=1.828$ V and $J=0.8368$ mA. Both devices are in triode because $1.70<Y<V_{b1}-V_{TH}(x)\approx1.908$ V. The smaller nominal saturation current is 0.8432 mA.
 
-$V_{X,off}$: setting $V_{b1}-V_X=V_{TH2}(V_X)$ and defining $u=\sqrt{0.9+V_X}$ gives
+### Worked sketch
 
-$$u^2+0.45u-2.627=0,$$
+Use $(V_{b1},V_{b2},V_{b3})=(2,1,1.5)$ V and $(\beta_1,\beta_2,\beta_3)=(2,2,1)\,\mathrm{mA/V^2}$. At the $M_3$ boundary, $Y=2.300$ V and $J=\tfrac12(1)(0.7)^2(1+0.2\times0.7)=0.2793$ mA. Solving the $M_2$ equation gives $x=0.67250$ V, with $Y-x=1.62750$ V greater than its overdrive. $M_2$ first enters saturation at $0.61102$ V, leaving a finite interval with both upper devices saturated. $M_2$ cuts off at 1.09181 V. Beyond that point $M_1$ is saturated, so the example follows $I_X=0.090\,\mathrm{mA}(1+\lambda_n x)$.
 
-so $u=1.411$ and $V_{X,off}=u^2-0.9=1.092$ V.
+| $V_X$ (V) | $I_X$ (mA) |
+|---:|---:|
+| 0 | −0.3844 |
+| 0.3 | −0.2739 |
+| 0.61102 | −0.239 |
+| 0.65 | −0.204 |
+| 0.6725 | −0.1832 |
+| 0.84693 | 0 |
+| 0.9 | 0.0383 |
+| 1.09181 | 0.0998 |
+| 3 | 0.117 |
 
-| $V_X$ (V) | $I_{D1}$ (mA) | Branch current $I_{D2}$ (mA) | Limiting device | $I_X$ (mA) |
-|---|---|---|---|---|
-| 0 | 0 | 0.245 | $M_3$ | −0.245 |
-| 0.1 | 0.050 | 0.245 | $M_3$ | −0.195 |
-| 0.3 | 0.090 | 0.245 | $M_3$ | −0.155 |
-| 0.668 | 0.090 | 0.245 | → $M_2$ | −0.155 |
-| 0.8 | 0.090 | 0.116 | $M_2$ | −0.026 |
-| 0.834 | 0.090 | 0.090 | $M_2$ | 0 |
-| 1.0 | 0.090 | 0.011 | $M_2$ | 0.079 |
-| 1.092 | 0.090 | 0 | ($M_2$ off) | 0.090 |
-| 3.0 | 0.090 | 0 | — | 0.090 |
-
-Here $M_1$ saturates (0.3 V) before $M_2$ starts limiting (0.668 V), so there is a flat segment at $I_1 - I_3 = -0.155$ mA.
-
-![Illustrative I_X versus V_X curve](/q/R105/solution-r105.svg)
-
-### Result
-
-$$I_X = I_{D1} - I_{D2},$$
-
-where $I_{D2}$ is the current coming down through $M_3$–$M_2$. $I_X$ starts at $-I_3$ (or at $-\tfrac12\beta_2(V_{b1} - 0.7)^2$ if $M_2$ is the weaker device), rises as $M_1$'s triode current grows and later as $M_2$'s current falls, and ends flat at $I_1 = \tfrac12\beta_1(V_{b2} - 0.7)^2$ once $M_2$ is off.
-
-- $M_1$: triode for $V_X < V_{b2} - 0.7$ V (current rising from 0), then saturated at $I_1$.
-- $M_3$–$M_2$ branch: $M_3$ can supply at most $I_3 = \tfrac12\beta_3(V_{DD} - V_{b3} - 0.8)^2$; $M_2$ (gate $V_{b1}$, source $X$, body effect $V_{SB} = V_X$) can pass at most $\tfrac12\beta_2(V_{b1} - V_X - V_{TH2})^2$. The branch current is the smaller of the two: typically $I_3$ at small $V_X$ ($M_3$ saturated, $M_2$ in triode); once $V_X > V_{b1} - V_{TH2}(V_X) - \sqrt{2I_3/\beta_2}$ it is $M_2$'s saturation current ($M_3$ now in triode), which falls quadratically to zero at $V_X = V_{b1} - V_{TH2}(V_X)$.
-- Hence: $I_X(0) = -\min\{I_3, \tfrac12\beta_2(V_{b1} - 0.7)^2\}$. $I_X$ rises while $M_1$ is in triode, may be flat at $I_1 - I_3$ if $M_1$ saturates before $M_2$ starts limiting, rises again as $I_{D2}$ falls, and equals $I_{D1}$ for $V_X \ge V_{b1} - V_{TH2}(V_X)$, i.e. the plateau $I_1$ (flat to 3 V) once $V_X$ also exceeds $V_{b2} - 0.7$ V.
-- Transition points: $V_X = V_{b2} - 0.7$ V; $V_X = V_{b1} - V_{TH2}(V_X) - \sqrt{2I_3/\beta_2}$; $V_X = V_{b1} - V_{TH2}(V_X)$. Their order depends on the bias voltages.
-
-**Common mistake:** Treating the upper branch as a constant $I_3$ for all $V_X$, so that $I_X$ ends at $I_1 - I_3$. $X$ is the *source* of $M_2$: as $V_X$ rises, $M_2$ eventually limits the current and then cuts off, so the final plateau is $I_1$.
-
-**Common mistake:** Taking the branch current as always set by $M_2$. At small $V_X$, $M_2$ could pass far more than $M_3$ supplies; the series current is the *smaller* capability, so it starts at $I_3$.
-
-**Common mistake:** Reading $X$ as the drain of $M_2$, or forgetting $M_2$'s body effect. $V_{SB2} = V_X$ raises $V_{TH2}$, which moves both $V_{X,a}$ and the cutoff below the values computed with $V_{TH} = 0.7$ V.
+![Illustrative test current](/q/R105/solution-r105.svg)

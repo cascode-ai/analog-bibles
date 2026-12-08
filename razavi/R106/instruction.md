@@ -1,1 +1,19 @@
-Sketch $I_X$ versus $V_X$ for the circuit shown in [Fig. 1] as $V_X$ varies from 0 to $V_{DD} = 3$ V ($I_X$ flows from the voltage source into the drain of $M_2$). Identify important transition points. Both transistors are NMOS with $V_{TH0} = 0.7$ V, $\gamma = 0.45\ \mathrm{V^{1/2}}$, $2|\phi_F| = 0.9$ V, bulk at ground; $I_1$ is an ideal current source. $V_{b1}$, $V_{b2}$ and the sizes are not specified; assume that $M_1$, when saturated, sinks more current than $I_1$, i.e. $I_B = \tfrac12\beta_1(V_{b2} - 0.7)^2 > I_1$. Neglect channel-length modulation.
+Sketch $I_X$ versus $V_X$ for the circuit of Fig. 3.82(c) as $V_X$ varies from 0 to $V_{DD}$. Identify important transition points.
+
+### Textbook defaults
+
+Unless otherwise stated, in the following problems, use the device data shown in Table 2.1 and assume that $V_{DD}=3\,\mathrm V$ where necessary. All device dimensions are effective values and in microns.
+
+Unless otherwise stated, in this book we assume that the bulk of all NFETs is tied to the most negative supply (usually the ground).
+
+Table 2.1. Level 1 SPICE models for NMOS and PMOS devices.
+
+| Parameter | NMOS (Table 2.1) | Meaning |
+| --- | --- | --- |
+| LEVEL | 1 | SPICE model level |
+| VTO | $0.7\,\mathrm V$ | Threshold voltage with zero $V_{SB}$ |
+| GAMMA | $0.45\,\mathrm{V^{1/2}}$ | Body-effect coefficient |
+| PHI | $0.9\,\mathrm V$ | $2\Phi_F$ |
+| UO | $350\,\mathrm{cm^2/(V\cdot s)}$ | Channel mobility |
+| TOX | $9\times10^{-9}\,\mathrm m$ | Gate-oxide thickness |
+| LAMBDA | $0.1\,\mathrm{V^{-1}}$ | Channel-length modulation coefficient |

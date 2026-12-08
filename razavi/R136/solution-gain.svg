@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 502">
-<title>R136  Small-signal gain |Av| vs. Vb</title>
+<title>R136  Inverting gain magnitude |Av| vs. Vb</title>
 <desc>Small-signal voltage gain magnitude |Av| versus PMOS gate bias Vb when M2 saturates before M1 enters triode. Gain rises in Region I, hits a tall narrow intrinsic-gain peak gm1(rO1||rO2) in Region II, collapses in Region III, and reaches zero at Vb = 2.2 V.</desc>
 <rect width="1010" height="502" fill="white"/>
 <g font-family="Arial, Microsoft YaHei, sans-serif" fill="#17243a">
-<text x="94" y="37" font-size="24" text-anchor="start" font-weight="600">R136  Small-signal gain |Av| vs. Vb</text>
+<text x="94" y="37" font-size="24" text-anchor="start" font-weight="600">R136  Inverting gain magnitude |Av| vs. Vb</text>
 <text x="94" y="66" font-size="15" text-anchor="start" fill="#43536b">Example (M2 saturates before M1 enters triode) · Vin = 1.7 V, β1 = β2 = 2 mA/V², λn = 0.1, λp = 0.2 V⁻¹</text>
 <path d="M94.0 416.00H648.0" fill="none" stroke="#dde5eb" stroke-width="1"/>
 <text x="82" y="421.00" font-size="15" text-anchor="end">0</text>

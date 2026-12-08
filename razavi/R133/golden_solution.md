@@ -2,12 +2,23 @@
 
 ## Reference answer
 
-$V_{in} \approx 1.25$ V ($V_{out} = V_{in} - V_{TH} \approx 0.55$ V, $I_D \approx 0.82$ mA); $A_v \approx -g_{m1}(r_{O1}\|r_{O2}) \approx -12$.
+$V_{in}\approx1.271$ V and $A_v\approx-15.29$ at the $M_1$ triode boundary.
 
-- As $V_{in}$ rises, $V_{out}$ falls. $M_2$ ($V_{SG2} = 3$ V, overdrive $2.2$ V) saturates when $V_{out} \le 0.8$ V; at that point $M_1$'s overdrive is only $\approx 0.55$ V, so $M_2$ saturates before $M_1$ reaches the triode edge.
-- With both saturated ($\lambda = 0$ for bias), the current is pinned at $M_2$'s saturation current $\tfrac12(38.4\ \mu\mathrm{A/V^2})(8.8)(2.2\ \mathrm{V})^2 = 0.818$ mA, which fixes $V_{in} = 0.7 + \sqrt{2(0.818\ \mathrm{mA})/(5.36\ \mathrm{mA/V^2})} = 1.252$ V; at this input $V_{out}$ drops (vertically, for $\lambda = 0$) from $0.8$ V to $V_{ov1} = 0.552$ V, where $M_1$ reaches the triode edge. (With finite $\lambda$ the two points are only $\approx 20$ mV of input apart.)
-- Gain there, both saturated: $g_{m1} = \sqrt{2(5.36\ \mathrm{mA/V^2})(0.818\ \mathrm{mA})} = 2.96$ mS, $r_{O1} = 12.2\ \mathrm{k\Omega}$, $r_{O2} = 6.11\ \mathrm{k\Omega} \implies A_v = -(2.96\ \mathrm{mS})(4.08\ \mathrm{k\Omega}) \approx -12.1$ (unbounded if $\lambda = 0$).
+Use the part (a) design $(W/L)_2=6.703$ from the same Table 2.1 Level 1 model. Here $\beta_2=\mu_p C_{ox}(W/L)_2\approx0.25718\ \mathrm{mA/V^2}$ and $\beta_1\approx5.3715\ \mathrm{mA/V^2}$. The PMOS overdrive is $V_{DD}-V_b-|V_{THP}|=2.2$ V.
+
+As the output falls, $M_2$ reaches saturation at $V_{out}=0.8$ V, $V_{in}\approx1.256$ V. There $M_1$ is still saturated because $V_{out}>V_{in}-0.7\ \mathrm V\approx0.556$ V. At the subsequent $M_1$ boundary, set $x=V_{out}=V_{in}-0.7\ \mathrm V$ and equate the currents.
+
+$$
+\frac12\beta_1x^2(1+\lambda_n x)
+=\frac12\beta_2(2.2\ \mathrm V)^2[1+\lambda_p(3\ \mathrm V-x)],\qquad
+V_{in}=0.7\ \mathrm V+x.
+$$
+
+This gives $x=0.57072$ V, $I_D=0.92475$ mA and $V_{SD2}=2.42928$ V, so $M_2$ is saturated. At the boundary, $g_{m1}\approx3.241$ mS, $g_{ds1}\approx0.08748$ mS and $g_{ds2}\approx0.12447$ mS. The gain is $-g_{m1}/(g_{ds1}+g_{ds2})$.
 
 ## Grading notes
 
-+2: recognizes that $M_2$ is already saturated at $M_1$'s triode edge; $V_{in}$ ≈ 1.25 V (±0.03 V), $V_{out}$ ≈ 0.55 V, gain ≈ −12 (±10%) from $-g_{m1}(r_{O1}\|r_{O2})$. +1: correct operating point with the gain only described as "very large / unbounded for λ = 0". 0: correct $V_{in}$ but the gain computed with $M_2$ as a triode resistor. -2 (asserted as fact): an operating point found by forcing $M_2$ into the triode equation with $V_{SD2} > 2.2$ V, or a gain near 5 claimed unchanged from the design point.
+- +2 for $V_{in}\approx1.271$ V (±0.01 V) and $A_v\approx-15.29$ (±5%) using the dimensions from part (a) and confirming that $M_2$ is saturated at the $M_1$ boundary. Accept equivalent small-signal derivations.
+- +1 for a correct boundary and region check with one local gain error, or for a consistent and explicitly stated approximation with both outputs derived from the same model and device size.
+- 0 for a reasonable boundary setup followed by a substantive operating-point or gain error.
+- −2 for forcing $M_2$ into triode when $V_{SD2}>2.2$ V or claiming the gain remains −5 at the new bias.

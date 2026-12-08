@@ -10,4 +10,4 @@ $A_v = -g_mR_D \approx -10.35$.
 
 ## Grading notes
 
-+2: −10.35 within ±3%. +1: magnitude right but the sign (inversion) omitted, or one slip. 0: right formula with a wrong $g_m$ value from a slip. -2 (asserted as fact): $g_m$ from a wrong formula (e.g., $\mu_nC_{ox}(W/L)I_D$ or $2I_D/V_{GS}$), or the gain taken as $R_D/r_O$-type expressions.
++2: −10.35 within ±3%. +1: correct magnitude with the inversion sign omitted, or a minor arithmetic slip in an otherwise correct solution. 0: correct formula with a substantial numerical error in $g_m$ or gain. -2 (asserted as fact): $g_m$ from a wrong formula (e.g., $\mu_nC_{ox}(W/L)I_D$ or $2I_D/V_{GS}$), or the gain taken as $R_D/r_O$-type expressions.

@@ -4,6 +4,8 @@
 
 ### DC bias
 
+A bias 50 mV into triode has $V_{ov}-V_{DS}=0.050\ \mathrm V$.
+
 With $V_{ov}=V_{in}-V_{TH}$ and $\beta=\mu_nC_{ox}(W/L)=13.4\ \mathrm{mA/V^2}$, solve the load line and triode current together:
 
 $$V_{out}=V_{ov}-0.050\ \mathrm{V},\qquad

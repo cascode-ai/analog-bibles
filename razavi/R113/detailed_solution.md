@@ -28,53 +28,20 @@ $$g_{m1}v_{in} + g_{m2}v_A + \frac{v_A}{r_{O1}} + \frac{v_{out}}{r_{O2}} = 0. \t
 
 ### Step 3 — Solve for the gain
 
-$v_A$ from (1). Collecting the $v_{out}$ and $v_A$ terms:
-
-$$v_{out}\left(\frac{1}{R_D} + \frac{1}{r_{O2}}\right) = v_A\left(\frac{1}{R_D} - g_{m2}\right).$$
-
-Multiplying both sides by $R_Dr_{O2}$:
-
-$$v_{out}\,(r_{O2} + R_D) = v_A\,r_{O2}\,(1 - g_{m2}R_D),$$
-
-$$v_A = \frac{(r_{O2} + R_D)}{r_{O2}(1 - g_{m2}R_D)}\,v_{out}. \tag{4}$$
-
-Substitute (4) into (3). Writing (3) as
-
-$$g_{m1}v_{in} + v_A\,\frac{1 + g_{m2}r_{O1}}{r_{O1}} + \frac{v_{out}}{r_{O2}} = 0$$
-
-and inserting $v_A$:
-
-$$g_{m1}v_{in} + \frac{(r_{O2} + R_D)(1 + g_{m2}r_{O1})}{r_{O1}r_{O2}(1 - g_{m2}R_D)}\,v_{out} + \frac{v_{out}}{r_{O2}} = 0.$$
-
-Multiplying every term by $r_{O1}r_{O2}(1 - g_{m2}R_D)$:
-
-$$g_{m1}r_{O1}r_{O2}(1 - g_{m2}R_D)\,v_{in} + (r_{O2} + R_D)(1 + g_{m2}r_{O1})\,v_{out} + r_{O1}(1 - g_{m2}R_D)\,v_{out} = 0.$$
-
-Coefficient of $v_{out}$. Expanding both products,
-
-$$
-\begin{aligned}
-(r_{O2} + R_D)(1 + g_{m2}r_{O1}) &= r_{O2} + g_{m2}r_{O1}r_{O2} + R_D + g_{m2}r_{O1}R_D,\\
-r_{O1}(1 - g_{m2}R_D) &= r_{O1} - g_{m2}r_{O1}R_D ,
-\end{aligned}
-$$
-
-and adding them, the $g_{m2}r_{O1}R_D$ terms cancel:
-
-$$\text{coefficient of } v_{out} = R_D + r_{O1} + r_{O2} + g_{m2}r_{O1}r_{O2}.$$
-
-So
-
-$$(R_D + r_{O1} + r_{O2} + g_{m2}r_{O1}r_{O2})\,v_{out} = -g_{m1}r_{O1}r_{O2}(1 - g_{m2}R_D)\,v_{in} = g_{m1}r_{O1}r_{O2}(g_{m2}R_D - 1)\,v_{in},$$
-
-$$A_v = \frac{v_{out}}{v_{in}} = \frac{g_{m1}r_{O1}r_{O2}\,(g_{m2}R_D - 1)}{R_D + r_{O1} + r_{O2} + g_{m2}r_{O1}r_{O2}}.$$
+Equation (1) gives
+$$v_{out}=Kv_A,\qquad K=\frac{r_{O2}(1-g_{m2}R_D)}{r_{O2}+R_D}.$$
+Insert this into (3):
+$$g_{m1}v_{in}+\left(g_{m2}+\frac1{r_{O1}}+\frac{K}{r_{O2}}\right)v_A=0.$$
+Writing the coefficient over $r_{O1}(r_{O2}+R_D)$ cancels the two $g_{m2}r_{O1}R_D$ terms. Multiplying the resulting $v_A/v_{in}$ by $K$ gives
+$$A_v=\frac{g_{m1}r_{O1}r_{O2}(g_{m2}R_D-1)}{R_D+r_{O1}+r_{O2}+g_{m2}r_{O1}r_{O2}}.$$
+At $g_{m2}R_D=1$, $K=0$ and $v_{out}=0$. Equation (3) still gives $v_A/v_{in}=-g_{m1}/(g_{m2}+1/r_{O1})$.
 
 ### Step 4 — Checks with limiting cases
 
 - $R_D = 0$. $A$ and the output merge and $M_2$ is a diode-connected load:
 $$A_v = \frac{-g_{m1}r_{O1}r_{O2}}{r_{O1} + r_{O2} + g_{m2}r_{O1}r_{O2}} = -g_{m1}\left(\frac{1}{g_{m2}}\,\Big\|\,r_{O1}\,\Big\|\,r_{O2}\right),$$
 the familiar CS gain with a diode-connected load. ✓
-- $R_D \to \infty$. No signal current flows in $R_D$: $v_A = -g_{m1}r_{O1}v_{in}$ and $v_{out} = -g_{m2}r_{O2}v_A$. The formula gives $A_v \to g_{m1}r_{O1}r_{O2}g_{m2}R_D/R_D = g_{m1}g_{m2}r_{O1}r_{O2}$, two cascaded CS stages. ✓
+- With the small-signal parameters held fixed, the formal limit $R_D\to\infty$ gives $v_A=-g_{m1}r_{O1}v_{in}$ and $v_{out}=-g_{m2}r_{O2}v_A$, hence $A_v\to g_{m1}g_{m2}r_{O1}r_{O2}$. In the physical circuit, changing $R_D$ also changes the DC bias and can invalidate the assumed saturation conditions.
 
 ### Step 5 — Large-$r_O$ approximation and intuition
 

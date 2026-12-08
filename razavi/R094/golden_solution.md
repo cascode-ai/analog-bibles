@@ -2,23 +2,17 @@
 
 ## Reference answer
 
-Let $a=V_b-0.7\ \mathrm V>0$, $y=2.2\ \mathrm V-V_{in}$, and $v=V_{out}$. The output solves
+Use $\lambda_n=0.1\,\mathrm{V^{-1}}$ and $\lambda_p=0.2\,\mathrm{V^{-1}}$ from Table 2.1 and $V_{DD}=3\,\mathrm V$.
 
-$$I_{D1}(v)=\frac{V_{DD}-v}{R_D}+|I_{D2}(y,V_{DD}-v)|.$$
+Let $v=V_{out}$, $d=3-v$, $a=V_b-0.7\,\mathrm V$ and $u=2.2\,\mathrm V-V_{in}$. KCL gives $I_{D1}(a,v)=d/R_D+|I_{D2}(u,d)|$. If $a\le0$, $V_{out}=3$ V throughout. For $a>0$, the curve decreases until $M_2$ cuts off at $2.2$ V, then is flat.
 
-The NMOS uses $\beta_1(av-v^2/2)$ for $v<a$ and $I_1=\beta_1a^2/2$ for $v\ge a$. The PMOS uses its triode law for $0\le V_{DD}-v<y$, the saturation law $\beta_2y^2/2$ for $V_{DD}-v\ge y>0$, and zero for $y\le0$.
+- With both devices on, test $d=u$ for the $M_2$ region boundary and $v=a$ for the $M_1$ boundary. Only mark boundaries actually crossed. The slope is $-g_{m2}/(1/R_D+g_{ds1}+g_{ds2})$.
+- On the plateau, the resistor alone supplies $M_1$. If $M_1$ is saturated, $v=(3\,\mathrm V-R_DI_1)/(1+\lambda_nR_DI_1)$, where $I_1=\beta_1a^2/2$. If this falls below $a$, solve $I_{D1}(a,v)=(3-v)/R_D$ using the triode law.
 
-### Transitions
+For overdrive $u>0$ and drain-voltage magnitude $d$, use $\beta(ud-d^2/2)(1+\lambda d)$ in triode and $\tfrac12\beta u^2(1+\lambda d)$ in saturation. For $u\le0$ the device is off.
 
-- PMOS triode to saturation: solve $I_{D1}(V_{DD}-y_*)=y_*/R_D+\beta_2y_*^2/2$ for $0<y_*\le2.2\ \mathrm V$. The input is $2.2\ \mathrm V-y_*$. When both devices saturate the slope is $-g_{m2}R_D$.
-- If the output crosses $v=a$, the NMOS enters triode. Substitute $v=a$ into KCL to locate that input. Use the actual PMOS region.
-- At $V_{in}=2.2\ \mathrm V$ the PMOS cuts off. The plateau solves $I_{D1}(v)=(V_{DD}-v)/R_D$ and equals $V_{DD}-R_DI_1$ if that value is at least $a$. When the NMOS is in triode, use the physical root in $0<v<a$.
-
-![R094 output transfer characteristic](/q/R094/solution-vout.svg)
+![Illustrative characteristic](/q/R094/solution-vout.svg)
 
 ## Grading notes
 
-- +2 for inverting curve with $M_2$ as the input device: high $V_{out}$ (M2 triode) at small $V_{in}$, a falling region with gain ≈ $g_{m2}R_D$ when $M_2$ is saturated, cutoff of $M_2$ at $V_{in} = V_{DD} - |V_{THP}| = 2.2$ V with a flat floor ≈ $V_{DD} - I_1R_D$ beyond.
-- +1 for one of these features missing (e.g., the floor level or the $M_1$ triode caveat).
-- 0 for correct trend but the cutoff at 2.2 V missing or misplaced.
-- −2 for asserting non-inverting, $V_{out}$ falling to 0 V when $M_2$ is off (ignoring $R_D$), or $M_1$ treated as the input device.
++2 for KCL, the actual region sequence, the 2.2 V cutoff and the resulting plateau, or the justified 3 V line for $a\le0$. +1 for the correct characteristic with a relevant boundary or the plateau level missing. 0 for a decreasing sketch with no PMOS cutoff or a missing load branch. −2 for claiming a rising transfer or identifying $M_1$ as the input. An explicit $\lambda=0$ approximation may use $-g_{m2}R_D$ when both devices saturate and $3\,\mathrm V-R_DI_1$ when $M_1$ remains saturated on the plateau.

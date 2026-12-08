@@ -1,1 +1,20 @@
-考虑 [图 1] 所示的带源极负反馈（source degeneration）的共源级（common-source stage），其中 $(W/L)_1 = 50/0.5$，$R_D = 2$ kΩ，$R_S = 200$ Ω；$V_{DD} = 3$ V。假设 $\lambda = \gamma = 0$，计算使 $M_1$ 处于线性区（triode region）边缘的输入电压。此时的增益是多少？NMOS 参数：$\mu_nC_{ox} = 134\ \mu\mathrm{A/V^2}$，$V_{TH} = 0.7$ V。
+考虑图 3.23 所示的电路，其中 $(W/L)_1 = 50/0.5$，$R_D = 2\,\mathrm{k\Omega}$，$R_S = 200\,\mathrm{\Omega}$。
+
+(b) 假设 $\lambda = \gamma = 0$，计算使 $M_1$ 处于线性区边缘的输入电压。此条件下的增益是多少？
+
+图 3.23　带源极退化的共源级。
+
+### 教材共用条件
+
+除非另有说明，以下习题采用表 2.1 所列器件数据，必要时假设 $V_{DD}=3\,\mathrm V$。所有器件尺寸均为有效值，单位为微米。
+
+除非另有说明，本书假定所有 NFET 的衬底接最低电源电位（通常为地）。
+
+表 2.1　NMOS 和 PMOS 器件的 Level 1 SPICE 模型。
+
+| 参数 | NMOS（表 2.1） | 含义 |
+| --- | --- | --- |
+| LEVEL | 1 | SPICE 模型级别 |
+| VTO | $0.7\,\mathrm V$ | $V_{SB}$ 为零时的阈值电压 |
+| UO | $350\,\mathrm{cm^2/(V\cdot s)}$ | 沟道迁移率 |
+| TOX | $9\times10^{-9}\,\mathrm m$ | 栅氧化层厚度 |

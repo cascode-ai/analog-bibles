@@ -1,5 +1,16 @@
-$V_{in} \approx 1.25$ V（$V_{out} = V_b + |V_{THP}| = 0.8$ V，$I_D \approx 0.82$ mA）；$A_v \approx -g_{m1}(r_{O1}\|r_{O2}) \approx -12$。
+# 参考答案 - R134
 
-- $M_2$ 的饱和边缘：$V_{SD2} = V_{SG2} - |V_{THP}| = 2.2$ V $\implies V_{out} = 0.8$ V；电流为 $\tfrac12(38.4\ \mu\mathrm{A/V^2})(8.8)(2.2\ \mathrm{V})^2 = 0.818$ mA。
-- $M_1$ 流过相同的电流：过驱动电压（overdrive voltage）$\sqrt{2(0.818\ \mathrm{mA})/(5.36\ \mathrm{mA/V^2})} = 0.552\ \mathrm{V} < 0.8\ \mathrm{V}$，因此 $M_1$ 处于饱和区；$V_{in} = 1.252$ V。
-- 两个器件都饱和：$A_v = -g_{m1}(r_{O1}\|r_{O2})$，其中 $g_{m1} = 2.96$ mS，$r_{O1} = 1/[(0.1\ \mathrm{V^{-1}})(0.818\ \mathrm{mA})] = 12.2\ \mathrm{k\Omega}$，$r_{O2} = 6.11\ \mathrm{k\Omega} \implies A_v \approx -12.1$（若 $\lambda = 0$ 则为无穷大；远高于 $0.5$ mA 设计点处的增益 $5$）。
+## 参考答案
+
+偏置和小信号均采用表 2.1 的沟道长度调制系数，得到 $V_{in}\approx1.256\ \mathrm V$、$A_v\approx-15.54\ \mathrm{V/V}$。
+
+- $M_2$ 在饱和边缘满足 $V_{SD2}=V_{SG2}-|V_{TP}|=2.2\ \mathrm V$，所以 $V_{out}=V_b+|V_{TP}|=0.800\ \mathrm V$。
+- 增益幅值为 5、偏置电流为 $0.5\ \mathrm{mA}$ 的设计给出 $\beta_2\approx0.25718\ \mathrm{mA/V^2}$。边缘处 $I_D=\tfrac12\beta_2(2.2\ \mathrm V)^2(1+\lambda_p V_{SD2})\approx0.8962\ \mathrm{mA}$。
+- 由电流平衡得 $V_{ov1}=0.55585\ \mathrm V<0.800\ \mathrm V$，故 $M_1$ 饱和，且 $V_{in}=0.7\ \mathrm V+V_{ov1}$。局部导数为 $g_{m1}=3.225\ \mathrm{mS}$、$g_{ds1}=0.08298\ \mathrm{mS}$、$g_{ds2}=0.12447\ \mathrm{mS}$，从而 $A_v=-g_{m1}/(g_{ds1}+g_{ds2})$。
+
+## 评分说明
+
+- +2 分。边界、输入与反相增益正确，设计模型和局部导数一致。接受舍入差异，或条件明确且在设计点与边缘均自洽的等效模型。
+- +1 分。边界正确，方法基本正确，有一处计算失误。
+- 0 分。仅边界正确。
+- −2 分。断言 PMOS 边界的符号相反，或把设计点的增益幅值 5 当作边缘增益。

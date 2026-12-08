@@ -2,7 +2,7 @@
 
 **Approach:** $V_{in}$ drives the *source* of $M_1$, whose gate sits at $V_b$, so this is a common-gate (non-inverting) stage, with $R_F$ tying the output back to the input source. Write KCL at the output, find where $M_1$ turns off (with the body effect, since $V_{SB} = V_{in}$), and describe the off, saturation and triode regions with their equations, slopes and boundaries. A numerical example shows the shape.
 
-Use the square-law model with $\beta=\mu_nC_{ox}W/L$ and neglect channel-length modulation as specified.
+Use a first-order square-law model with $\beta=\mu_nC_{ox}W/L$, neglecting channel-length modulation.
 
 ### Step 1 — Terminal voltages and KCL at the output
 
@@ -26,9 +26,9 @@ The device meets the turn-on condition while $V_b-V_{in}>V_{TH}(V_{in})$. As inp
 
 $$V_b - V_{in,off} = 0.7 + 0.45\left(\sqrt{0.9 + V_{in,off}} - 0.9487\right).$$
 
-The overdrive decreases strictly with input. The cutoff crossing lies within the sweep if $V_b\le V_{DD}+V_{TH}(V_{DD})$, with equality putting it at the endpoint.
+Since $V_{in}+V_{TH}(V_{in})$ increases strictly, the threshold equality has a solution in the sweep exactly when $V_{TH0}\le V_b\le V_{DD}+V_{TH}(V_{DD})$. Equality at either bound places the solution at that endpoint. For $V_b\le V_{TH0}$ the device is cut off over the sweep. For $V_b>V_{DD}+V_{TH}(V_{DD})$ the overdrive stays positive, and the device is in triode up to the endpoint, where $V_{DS}=0$. At the upper equality it reaches the cutoff boundary just at the endpoint.
 
-With $u = \sqrt{0.9 + V_{in,off}}$, so that $V_{in,off} = u^2 - 0.9$:
+When the threshold equality is in the sweep, let $u = \sqrt{0.9 + V_{in,off}}$, so that $V_{in,off} = u^2 - 0.9$:
 
 $$
 \begin{aligned}
@@ -51,7 +51,7 @@ $$
 
 Check: $V_{TH}(0.664) = 0.7 + 0.45(1.2507 - 0.9487) = 0.836$ V and $V_b - V_{in} = 1.5 - 0.664 = 0.836$ V. Without the body effect the cutoff would be at $V_b - 0.7 = 0.8$ V; the body effect moves it lower.
 
-### Step 3 — $M_1$ off ($V_{in} \ge V_{in,off}$): the divider line
+### Step 3 — $M_1$ in cutoff and the divider line
 
 With $I_{D1} = 0$, KCL becomes a divider between $V_{DD}$ and $V_{in}$:
 
@@ -62,7 +62,7 @@ V_{out} &= \frac{R_FV_{DD} + R_DV_{in}}{R_D + R_F} .
 \end{aligned}
 $$
 
-This is a straight line of slope $R_D/(R_D + R_F)$. At $V_{in} = V_{DD}$ it gives $V_{out} = V_{DD}(R_F + R_D)/(R_D + R_F) = V_{DD}$, so the curve ends at $(3\ \mathrm{V}, 3\ \mathrm{V})$. At cutoff it passes through
+This is a straight line of slope $R_D/(R_D + R_F)$ throughout any cutoff interval. The transfer always ends at $(V_{DD},V_{DD})$ because the available drain–source voltage is zero at $V_{in}=V_{DD}$. When there is a cutoff crossing, the divider passes through
 
 $$V_{out,off} = \frac{R_FV_{DD} + R_DV_{in,off}}{R_D + R_F} .$$
 
@@ -94,9 +94,9 @@ $$
 
 The slope is positive (non-inverting) and larger than the divider slope $R_D/(R_D + R_F) = (1/R_F)(R_D\|R_F)$. As $V_{in}$ rises toward $V_{in,off}$, $g_m$ shrinks to zero and the slope falls to exactly $R_D/(R_D + R_F)$: the curve joins the divider line tangentially at cutoff, approaching it from below.
 
-### Step 5 — $M_1$ in triode: the beginning of the sweep
+### Step 5 — Triode and the saturation boundary
 
-At $V_{in} = 0$ the source is grounded and the gate is at $V_b$. If $\beta$ (or $R_D$) is large, $M_1$ pulls the output below $V_b - V_{TH}$ and starts in triode:
+At $V_{in}=0$ the source is grounded and the gate is at $V_b$. For positive overdrive, use the following equation if $V_{out}<V_b-V_{TH}$:
 
 $$\frac{V_{DD} - V_{out}}{R_D} = \frac{V_{out} - V_{in}}{R_F} + \beta\left[(V_b - V_{in} - V_{TH})(V_{out} - V_{in}) - \tfrac12(V_{out} - V_{in})^2\right].$$
 
@@ -104,7 +104,7 @@ At $V_{in} = 0$ ($V_{TH} = 0.7$ V) this gives the starting value:
 
 $$\frac{V_{DD} - V_{out}}{R_D} = \frac{V_{out}}{R_F} + \beta\left[(V_b - 0.7)V_{out} - \tfrac12V_{out}^2\right].$$
 
-$M_1$ starts in saturation instead (no triode segment) if the saturation solution at $V_{in} = 0$, $V_{out}(0) = (R_D\|R_F)\left[V_{DD}/R_D - \tfrac12\beta(V_b - 0.7)^2\right]$, is at least $V_b - 0.7$.
+For $V_b>V_{TH0}$, $M_1$ starts in saturation if the saturation solution at $V_{in}=0$, $V_{out}(0) = (R_D\|R_F)\left[V_{DD}/R_D - \tfrac12\beta(V_b - 0.7)^2\right]$, is at least $V_b - 0.7$.
 
 Slope in triode: The drain current now also depends on $v_{ds}$ through $g_{ds} = \beta(V_{GS} - V_{TH} - V_{DS})$, with $g_m = \beta V_{DS}$. Adding $g_{ds}(v_{out} - v_{in})$ to the device current in the KCL of Step 4:
 
@@ -116,7 +116,7 @@ Let $u=V_b-V_{in}-V_{TH}(V_{in})$ be the overdrive. At the triode–saturation b
 
 $$\frac{V_{DD}-V_{in}-u}{R_D}=\frac{u}{R_F}+\frac{\beta u^2}{2},\qquad u>0.$$
 
-Check for a root in the sweep while the device is on. The left side increases with input because $V_{in}+u=V_b-V_{TH}(V_{in})$ decreases, and the right side decreases with $u$. A negative left-minus-right residual at the start means triode.
+Check for a root in the sweep while $u>0$. The left side increases with input because $V_{in}+u=V_b-V_{TH}(V_{in})$ decreases, and the right side decreases with $u$. The left-minus-right residual is negative in triode and nonnegative in saturation. If it stays negative up to the end of conduction in the sweep, there is no saturation segment.
 
 ### Step 6 — A numerical example
 
@@ -158,12 +158,12 @@ The curve rises gently, then very steeply around the triode/saturation boundary,
 
 The common-gate transfer rises monotonically to $(V_{DD},V_{DD})$. Use the boundary equations in Steps 2 and 5 to determine which regions occur in the sweep.
 
-- Cutoff at $V_{in,off}$, where $V_b - V_{in,off} = V_{TH}(V_{in,off})$ with $V_{TH}(V) = 0.7 + 0.45(\sqrt{0.9 + V} - \sqrt{0.9})$ (body effect, $V_{SB} = V_{in}$). It lies slightly below $V_b - 0.7$ V (0.664 V for $V_b = 1.5$ V).
-- Off ($V_{in} \ge V_{in,off}$): the straight divider line $V_{out} = (R_FV_{DD} + R_DV_{in})/(R_D + R_F)$, slope $R_D/(R_D + R_F)$, ending at $(V_{DD}, V_{DD})$.
+- Cutoff boundary: solve $V_b - V_{in,off} = V_{TH}(V_{in,off})$ when $V_{TH0}\le V_b\le V_{DD}+V_{TH}(V_{DD})$. It is at 0.664 V for the illustrated bias $V_b=1.5$ V.
+- Cutoff: the straight divider line $V_{out} = (R_FV_{DD} + R_DV_{in})/(R_D + R_F)$, with slope $R_D/(R_D + R_F)$. It spans the entire sweep when $V_b\le V_{TH0}$.
 - On: $(V_{DD} - V_{out})/R_D = (V_{out} - V_{in})/R_F + I_{D1}$, so $V_{out}$ lies below that line, with $V_{in} \le V_{out}$.
 - Saturation for $V_{out} \ge V_b - V_{TH}(V_{in})$, with $I_{D1} = \tfrac12\beta(V_b - V_{in} - V_{TH})^2$ and slope $(g_m + g_{mb} + 1/R_F)(R_D\|R_F)$, larger than $R_D/(R_D + R_F)$ and falling to it at cutoff, where the curve joins the line tangentially.
-- Triode for $V_{out} < V_b - V_{TH}(V_{in})$, near $V_{in} = 0$ if $\beta$ is large. $V_{out}(0)$ follows from $(V_{DD} - V_{out})/R_D = V_{out}/R_F + \beta[(V_b - 0.7)V_{out} - V_{out}^2/2]$. In the example, the slope increases to about 5.67 at the triode–saturation boundary.
-- Transition points: $V_{out} = V_b - V_{TH}(V_{in})$ (triode → saturation); $V_{in} = V_{in,off}$ (cutoff, with $V_{out} = (R_FV_{DD} + R_DV_{in,off})/(R_D + R_F)$); end point $(V_{DD}, V_{DD})$.
+- Triode applies when the device is on and $V_{out}<V_b-V_{TH}(V_{in})$. If $V_b>V_{DD}+V_{TH}(V_{DD})$, triode spans the sweep. In the example the slope rises to about 5.67 at the triode–saturation boundary.
+- Mark the triode–saturation and cutoff boundaries when reached, and the endpoint $(V_{DD},V_{DD})$.
 
 **Common mistake:** Drawing an inverting curve, as if $V_{in}$ drove the gate. Here $V_{in}$ drives the *source*: raising it reduces $V_{GS}$, so $M_1$ draws *less* current and $V_{out}$ *rises*.
 

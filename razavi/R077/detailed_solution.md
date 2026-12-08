@@ -64,15 +64,15 @@ The plotted points have $V_{ov}>0$ and assume $V_{DS}\geq V_{ov}$. At each bias,
 
 - With $W/L$ on the horizontal axis, the curve is a square-root curve, $g_mr_O = k\sqrt{W/L}$ with $k = \lambda^{-1}\sqrt{2\mu C_{ox}/I_D}$. It rises monotonically and is concave down: its slope $k/(2\sqrt{W/L})$ falls as $W/L$ grows. Extrapolated, it passes through the origin; on log–log axes it is a straight line of slope $1/2$.
 - Small $W/L$. The overdrive becomes large (0.63 V at $W/L = 5$ in the example), so the device needs a large $V_{DS}$ to stay saturated ($V_{DS} \ge V_{ov}$), and in practice velocity saturation and mobility degradation also lower $g_m$.
-- Large $W/L$. The overdrive shrinks toward zero and the device enters weak inversion, where the square law no longer holds. $g_m$ approaches $I_D/(\zeta V_T)$ (thermal voltage $V_T = kT/q \approx 26$ mV, subthreshold slope factor $\zeta \approx 1.5$) and can no longer grow, so the real curve flattens toward $g_mr_O \approx 1/(\lambda\zeta V_T)$, about 256 in the example (equating the limiting expressions gives $V_{ov}=2\zeta V_T\approx78$ mV, corresponding to $W/L=2I_D/(\mu C_{ox}V_{ov}^2)\approx329$ in the square law).
+- At large $W/L$ the overdrive shrinks and the device can enter weak inversion. The gain near the transition requires a separate model for the current and output conductance.
 
-With the current fixed, the only route to more gain is a larger $g_m/I_D = 2/V_{ov}$, which a wider device provides at the price of more area and capacitance, i.e. a slower device.
+At fixed current and $\lambda$, widening improves $g_m/I_D$ in this model and increases device area and parasitic capacitance. The effect on speed depends on the circuit and its load.
 
 ### Result
 
 $$g_mr_O = \frac{1}{\lambda}\sqrt{\frac{2\mu C_{ox}(W/L)}{I_D}} \;\propto\; \sqrt{\frac{W}{L}} ,$$
 
-a square-root curve rising with $W/L$, which doubles for every fourfold increase of $W/L$. The reason: $g_m = \sqrt{2\mu C_{ox}(W/L)I_D}$ grows as $\sqrt{W/L}$, while $r_O = 1/(\lambda I_D)$ stays fixed (both $I_D$ and $\lambda$ are constant), and the overdrive falls as $1/\sqrt{W/L}$. At very large $W/L$ the device enters weak inversion and the real curve levels off.
+a square-root curve rising with $W/L$, which doubles for every fourfold increase of $W/L$. The reason: $g_m = \sqrt{2\mu C_{ox}(W/L)I_D}$ grows as $\sqrt{W/L}$, while $r_O = 1/(\lambda I_D)$ stays fixed (both $I_D$ and $\lambda$ are constant), and the overdrive falls as $1/\sqrt{W/L}$.
 
 Common mistake: Drawing a straight line, $g_mr_O \propto W/L$, from $g_m = \mu C_{ox}(W/L)V_{ov}$ with $V_{ov}$ treated as constant. At constant current the overdrive falls as $(W/L)^{-1/2}$, so $g_m$ grows only as $\sqrt{W/L}$.
 

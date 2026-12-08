@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 502">
-<title>R136  小信号增益 |Av| 随 Vb 的变化</title>
+<title>R136  反相增益幅值 |Av| 随 Vb 的变化</title>
 <desc>当 M2 先于 M1 进入线性区而饱和时，小信号电压增益幅值 |Av| 随 Vb 变化的曲线。区域 I 中增益上升，区域 II 中两管均饱和形成又高又窄的本征增益峰 gm1(rO1||rO2)，随后在区域 III 骤降并在 Vb = 2.2 V 处降为零。</desc>
 <rect width="1010" height="502" fill="white"/>
 <g font-family="Arial, Microsoft YaHei, sans-serif" fill="#17243a">
-<text x="94" y="37" font-size="24" text-anchor="start" font-weight="600">R136  小信号增益 |Av| 随 Vb 的变化</text>
+<text x="94" y="37" font-size="24" text-anchor="start" font-weight="600">R136  反相增益幅值 |Av| 随 Vb 的变化</text>
 <text x="94" y="66" font-size="15" text-anchor="start" fill="#43536b">示例（M2 先饱和，M1 后进入线性区）· Vin = 1.7 V，β1 = β2 = 2 mA/V²，λn = 0.1、λp = 0.2 V⁻¹</text>
 <path d="M94.0 416.00H648.0" fill="none" stroke="#dde5eb" stroke-width="1"/>
 <text x="82" y="421.00" font-size="15" text-anchor="end">0</text>

@@ -2,17 +2,16 @@
 
 ## Reference answer
 
-![V_out versus V_in](/q/R098/solution-transfer.svg)
+Use $\lambda_n=0.1\,\mathrm{V^{-1}}$ and $\lambda_p=0.2\,\mathrm{V^{-1}}$ from Table 2.1 and $V_{DD}=3\,\mathrm V$.
 
-An inverting characteristic with a very sharp transition (cascode gain): $V_{out} \approx V_{DD}$ until $M_1$'s current reaches the load current $I_3 = \tfrac12\beta_3(V_{DD} - V_{b2} - 0.8)^2$, then a nearly vertical drop, then a slow decline with $M_2$ and $M_1$ in triode.
+With $M_3$ biased on ($V_{b2}<2.2$ V), the output starts at 3 V for $V_{in}\le0.7$ V and falls once the NMOS stack draws current. Let $X$ be the $M_1$ drain voltage. Solve $I_{D1}=I_{D2}=|I_{D3}|$ with $V_{SB2}=X$.
 
-- $V_{in} \le 0.7$ V: no current, $V_{out} = V_{DD}$.
-- $0.7\ \mathrm{V} < V_{in} < V_{in}^*$: $M_1$ (saturated) sinks less than $I_3$, so $M_3$ is in triode and $V_{out}$ stays just below $V_{DD}$, falling slowly.
-- $V_{in} \approx V_{in}^* = 0.7 + \sqrt{2I_3/\beta_1}$: all three devices saturated; gain ≈ $g_{m1}[(g_{m2}r_{O2}r_{O1}) \| r_{O3}]$, very high, so $V_{out}$ drops almost vertically from ≈ $V_{DD} - |V_{ov3}| = V_{b2} + 0.8$ V ($M_3$ edge) down to ≈ $V_{b1} - V_{TH2}$ ($M_2$ edge). With $\lambda = 0$ the drop would be exactly vertical.
-- Below $V_{out} \approx V_{b1} - V_{TH2}$, $M_2$ is in triode, the gain falls to roughly $g_{m1}(r_{O1}\|r_{O3})$; as $V_{out}$ falls further node $X$ (drain of $M_1$) falls too, and $M_1$ enters triode when $V_X < V_{in} - 0.7$ V; thereafter the gain is small and $V_{out}$ declines slowly toward a low value ($M_1$ and $M_2$ in triode carrying $I_3$) at $V_{in} = 3$ V.
-- Transition points: $V_{in} = 0.7$ V; $V_{in}^*$; $V_{out} = V_{b2} + 0.8$ V, $V_{out} = V_{b1} - V_{TH2}$, and $V_X = V_{in} - 0.7$ V.
-- This ordering assumes $V_{b1}$ is chosen so that all three devices are saturated at $V_{in}^*$: $V_{b1} \ge V_{TH2} + V_{ov2} + V_{ov1}$ and $V_{b1} - V_{TH2} < V_{b2} + 0.8$ V ($V_{TH2}$ with body effect, $V_{SB2} = V_X$). For a lower $V_{b1}$, $M_1$ is already in triode in the transition region (lower peak gain); for a higher $V_{b1}$, $M_2$ enters triode before $M_3$ saturates.
+- For the illustrated bias, the output declines slowly with $M_3$ in triode, drops steeply when all three are saturated, then falls more slowly as $M_2$ and $M_1$ enter triode.
+- The finite-$\lambda$ boundaries are $V_{out}=V_{b2}+0.8$ V, $V_{out}=V_{b1}-V_{TH2}(X)$ and $X=V_{in}-0.7$ V. Solve the equal-current equations at each and check which boundaries exist. The ideal current match $0.7+(2.2-V_{b2})\sqrt{\beta_3/\beta_1}$, in V, is a $\lambda=0$ estimate with saturation headroom.
+- If $M_3$ is off, the output can be pulled to zero by an on NMOS stack and can float when neither path conducts. If the stack is disabled while $M_3$ is on, the output stays at 3 V.
+
+![Illustrative characteristic](/q/R098/solution-transfer.svg)
 
 ## Grading notes
 
-+2: inverting; $V_{out} \approx V_{DD}$ until $M_1$'s current matches $I_3$ (at $V_{in}^* \approx V_{TH} + \sqrt{2I_3/\beta_1}$); a very steep (cascode-gain) transition between the $M_3$ edge ($V_{b2} + |V_{THP}|$) and the $M_2$ edge ($V_{b1} - V_{TH2}$); then $M_2$ and later $M_1$ in triode with a slow decline. Stating that the order of devices leaving saturation depends on $V_{b1}$, $V_{b2}$ is correct. +1: correct overall shape and high-gain transition but the order of devices leaving saturation missing, or wrong for the normal bias. 0: inverting curve without the sharp transition or without any transition points; an answer that gives the correct boundary conditions (and especially $V_{in}^* \approx 0.7 + (2.2 - V_{b2})\sqrt{\beta_3/\beta_1}$) but draws the drop gradually scores 0. A region label written in the wrong direction (e.g., "saturation → triode" for $M_3$) with the correct boundary value is a minor slip. -2 (asserted as fact): non-inverting; $M_3$ treated as the input device; or a curve that falls with a moderate constant slope from 0.7 V while also asserting that there is no current-match point or high-gain region.
++2 for identifying the input device, the equal-current equations, the headroom and cutoff conditions, and a sketch with the boundaries actually reached. A justified curve without a three-saturation interval or an explicit self-consistent zero-modulation approximation earns the same credit. +1 for the correct shape with one applicable transition or bias check missing. 0 for a trend with no region or bias reasoning. −2 for asserting a rising transfer or interchanging the input and bias devices.

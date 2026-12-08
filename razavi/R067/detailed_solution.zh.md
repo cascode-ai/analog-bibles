@@ -4,6 +4,8 @@
 
 ### 第 1 步 — $I_D = 1$ mA 时的跨导（transconductance）
 
+表 2.1 给出 $\mu_n=350\ \mathrm{cm^2/(V\cdot s)}=0.035\ \mathrm{m^2/(V\cdot s)}$ 和 $t_{ox}=9\ \mathrm{nm}$。取 $\epsilon_{ox}\approx3.9\epsilon_0$，由 $C_{ox}=\epsilon_{ox}/t_{ox}$ 得 $\mu_nC_{ox}\approx134.3\ \mathrm{\mu A/V^2}$，下文取 $134\ \mathrm{\mu A/V^2}$。
+
 由 $(W/L)_1 = 50/0.5 = 100$：
 
 $$g_m = \sqrt{2\mu_nC_{ox}\frac{W}{L}I_D} = \sqrt{2\,(134\times10^{-6}\ \mathrm{A/V^2})(100)(1\times10^{-3}\ \mathrm{A})} = \sqrt{2.68\times10^{-5}}\ \mathrm{A/V} = 5.18\times10^{-3}\ \mathrm{S} = 5.18\ \mathrm{mS}.$$

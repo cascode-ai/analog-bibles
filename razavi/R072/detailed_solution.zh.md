@@ -4,6 +4,8 @@
 
 ### 第 1 步 — 增益与输出电压的函数关系
 
+表 2.1 给出 $\mu_n=350\ \mathrm{cm^2/(V\cdot s)}=0.035\ \mathrm{m^2/(V\cdot s)}$ 和 $t_{ox}=9\ \mathrm{nm}$。取 $\epsilon_{ox}\approx3.9\epsilon_0$，由 $C_{ox}=\epsilon_{ox}/t_{ox}$ 得 $\mu_nC_{ox}\approx134.3\ \mathrm{\mu A/V^2}$，下文取 $134\ \mathrm{\mu A/V^2}$。
+
 当 $M_1$ 饱和且 $\lambda = 0$ 时，$A_v = -g_mR_D$，其幅度为 $g_mR_D$，且
 
 $$\beta = \mu_nC_{ox}\frac{W}{L} = (134\ \mu\mathrm{A/V^2})\times100 = 13.4\ \mathrm{mA/V^2}.$$

@@ -1,21 +1,23 @@
 # Detailed solution - R127
 
-**Approach.** Compute $g_m$, $r_O$ and the body-effect transconductance $g_{mb}$ of $M_2$ (whose source is at $V_X$) at the given bias, derive the cascode gain with $R_D$ as the load, and evaluate it. Because $R_D$ is tiny compared with the cascode's output resistance, the result is close to $-g_{m1}R_D$.
+**Approach:** Compute $g_m$, $r_O$ and the body-effect transconductance $g_{mb}$ of $M_2$ (whose source voltage $V_X$ comes from part (a)'s bias) at $I_D = 0.5$ mA, derive the cascode gain with $R_D$ as the load, and evaluate it. Because $R_D$ is tiny compared with the cascode's output resistance, the result is close to $-g_{m1}R_D$.
 
 ### Step 1 — Small-signal parameters
 
-With $(W/L)_1 = 50/0.5 = 100$, $(W/L)_2 = 10/0.5 = 20$ and $g_m = \sqrt{2\mu_nC_{ox}(W/L)I_D}$:
+From Table 2.1 ($t_{ox} = 9\times10^{-9}$ m, $\mu_n = 350\ \mathrm{cm^2/(V\cdot s)}$), $\mu_nC_{ox} = \mu_n(3.9\varepsilon_0/t_{ox}) \approx 134\ \mu\mathrm{A/V^2}$ ($134.3\ \mu\mathrm{A/V^2}$ unrounded). With $(W/L)_1 = 50/0.5 = 100$, $(W/L)_2 = 10/0.5 = 20$, and the standard hand-calculation square-law transconductance $g_m = \sqrt{2\mu_nC_{ox}(W/L)I_D}$ at $I_D = 0.5$ mA:
 
 $$
 \begin{aligned}
 g_{m1} &= \sqrt{2\,(134\ \mu\mathrm{A/V^2})(100)(0.5\ \mathrm{mA})} = \sqrt{13.4\times10^{-6}}\ \mathrm{A/V} = 3.66\ \mathrm{mS},\\
-g_{m2} &= \sqrt{2\,(134\ \mu\mathrm{A/V^2})(20)(0.5\ \mathrm{mA})} = \sqrt{2.68\times10^{-6}}\ \mathrm{A/V} = 1.64\ \mathrm{mS},
+g_{m2} &= \sqrt{2\,(134\ \mu\mathrm{A/V^2})(20)(0.5\ \mathrm{mA})} = \sqrt{2.68\times10^{-6}}\ \mathrm{A/V} = 1.64\ \mathrm{mS}.
 \end{aligned}
 $$
 
+Channel-length modulation ($\lambda = 0.1\ \mathrm{V^{-1}}$ from Table 2.1) enters the hand calculation through the small-signal output resistances $r_O \approx 1/(\lambda I_D)$:
+
 $$r_{O1} = r_{O2} = \frac{1}{(0.1\ \mathrm{V^{-1}})(0.5\ \mathrm{mA})} = 20\ \mathrm{k\Omega}.$$
 
-**Body effect of $M_2$.** Its bulk is at ground and its source at $V_{SB2} = V_X = 0.323$ V, so it has a second source $g_{mb2}v_{bs2}$ with $g_{mb} = \eta g_m$, $\eta = \gamma/(2\sqrt{2|\phi_F| + V_{SB}})$:
+**Body effect of $M_2$:** From part (a), $M_1$ is biased 50 mV above the edge of triode with $V_{ov1} = \sqrt{2I_D/[\mu_nC_{ox}(W/L)_1]} \approx 0.273$ V, so $V_{SB2} = V_X = V_{ov1} + 0.05\ \mathrm{V} \approx 0.323$ V (bulk at ground). Thus $M_2$ has a second controlled source $g_{mb2}v_{bs2}$ with $g_{mb} = \eta g_m$, $\eta = \gamma/(2\sqrt{2|\phi_F| + V_{SB}})$:
 
 $$
 \begin{aligned}
@@ -78,8 +80,8 @@ $$A_v = -\frac{g_{m1}r_{O1}\left[1 + (g_{m2} + g_{mb2})r_{O2}\right]R_D}{R_D + r
 
 with $g_{m1} = 3.66$ mS, $g_{m2} = 1.64$ mS, $g_{mb2} = 0.333$ mS and $r_{O1} = r_{O2} = 20$ kΩ. This is essentially $-g_{m1}R_D = -3.66$, because the cascode output resistance (≈ 828 kΩ) is far larger than $R_D$.
 
-**Common mistake.** Quoting the intrinsic cascode gain, of order $g_{m1}(g_{m2} + g_{mb2})r_{O1}r_{O2}$ (about −2900 here), as if the load were an ideal current source. $R_D = 1$ kΩ in parallel with the 828-kΩ cascode resistance dominates it.
+**Common mistake:** Quoting the intrinsic cascode gain, of order $g_{m1}(g_{m2} + g_{mb2})r_{O1}r_{O2}$ (about −2900 here), as if the load were an ideal current source. $R_D = 1$ kΩ in parallel with the 828-kΩ cascode resistance dominates it.
 
-**Common mistake.** Using $g_{m2}$ instead of $g_{m1}$, e.g. $A_v \approx -g_{m2}R_D = -1.64$. The input drives $M_1$; the common-gate $M_2$ only passes $M_1$'s signal current to the output.
+**Common mistake:** Using $g_{m2}$ instead of $g_{m1}$, e.g. $A_v \approx -g_{m2}R_D = -1.64$. The input drives $M_1$; the common-gate $M_2$ only passes $M_1$'s signal current to the output.
 
-**Common mistake.** A positive gain. A rising $v_{in}$ increases the current through $R_D$, so $V_{out}$ falls.
+**Common mistake:** A positive gain. A rising $v_{in}$ increases the current through $R_D$, so $V_{out}$ falls.

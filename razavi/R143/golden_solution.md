@@ -2,9 +2,17 @@
 
 ## Reference answer
 
-Proof: the gate draws no current, so the small-signal current $i_d$ flowing down through $R_D$ into the drain is exactly the current leaving the source and flowing down through $R_S$ — whatever the transistor model ($g_m$, $g_{mb}$, $r_O$ only change how large $i_d$ is). Then $v_{out1} = -i_dR_D$ (with $V_{DD}$ at ac ground) and $v_{out2} = i_dR_S$, so $v_{out1}/v_{out2} = -R_D/R_S$, independent of $\lambda$ and $\gamma$.
-(Check with explicit gains: $v_{out1}/v_{in} = -g_mr_OR_D/[R_D + r_O + R_S + (g_m+g_{mb})R_Sr_O]$ and $v_{out2}/v_{in} = g_mr_OR_S/[\ldots]$ with the same denominator.)
+Both resistors in Fig. 3.86 are labelled $R_D$. Use $R_S$ for the lower, source-side resistor as in Eq. (3.148).
+
+In the low-frequency model, the supply and bulk are at AC ground, both outputs are unloaded, and the gate and reverse-biased bulk draw no signal current. The $g_{mb}$ source and $r_O$ connect drain to source. KCL therefore gives the same downward current $i_d$ through both resistors. Ohm’s law gives
+
+$$v_{out1}=-i_dR_D,\qquad v_{out2}=i_dR_S,\qquad \frac{v_{out1}}{v_{out2}}=-\frac{R_D}{R_S}.$$
+
+Equal resistance values give the special case $v_{out1}/v_{out2}=-1$.
 
 ## Grading notes
 
-+2: the KCL argument that the same small-signal current flows through both resistors (zero gate current), valid for any λ, γ, giving $-R_D/R_S$; or explicit gain expressions with a common denominator. +1: correct result with a minor gap (e.g., sign of one voltage argued loosely). 0: proof given only for λ = γ = 0. -2 (asserted as fact): ratio claimed to depend on $g_m$, $g_{mb}$ or $r_O$, or a ratio of −1 asserted because both resistors are labelled $R_D$ in the drawing while ignoring the stated $R_S$.
+- +2 for the current-continuity proof valid with $\lambda,\gamma>0$ or an equivalent proof using explicit gains. Accept the general ratio together with the equal-resistance special case and an explanation of the figure labels.
+- +1 for the correct result with a minor gap. 
+- 0 for a proof restricted to $\lambda=\gamma=0$.
+- −2 for asserting that the ratio depends on the MOS small-signal parameters or always equals $-1$.

@@ -2,17 +2,23 @@
 
 ## Reference answer
 
-$I_X = I_{D1} - I_{D2}$, where $I_{D2}$ is the current coming down through $M_3$–$M_2$: $I_X$ starts at $-I_3$ (or at $-\tfrac12\beta_2(V_{b1} - 0.7)^2$ if $M_2$ is the weaker device), rises as $M_1$'s triode current grows and later as $M_2$'s current falls, and ends flat at $I_1 = \tfrac12\beta_1(V_{b2} - 0.7)^2$ once $M_2$ is off.
+Use the Table 2.1 model with $V_{DD}=3\,\mathrm V$ and $\lambda_n=0.1\,\mathrm{V^{-1}}$ and $\lambda_p=0.2\,\mathrm{V^{-1}}$.
 
-- KCL at $X$: $I_X + I_{D2} = I_{D1}$.
-- $M_1$: triode for $V_X < V_{b2} - 0.7$ V (current rising from 0), then saturated at $I_1$.
-- $M_3$–$M_2$ branch: $M_3$ can supply at most $I_3 = \tfrac12\beta_3(V_{DD} - V_{b3} - 0.8)^2$; $M_2$ (gate $V_{b1}$, source $X$, body effect $V_{SB} = V_X$) can pass at most $\tfrac12\beta_2(V_{b1} - V_X - V_{TH2}(V_X))^2$. For small $V_X$ the branch current is $\min\{I_3, \tfrac12\beta_2(V_{b1} - V_X - V_{TH2}(V_X))^2\}$: typically $I_3$ ($M_3$ saturated, $M_2$ triode); once $V_X > V_{b1} - V_{TH2}(V_X) - \sqrt{2I_3/\beta_2}$ it is $M_2$'s saturation current ($M_3$ now in triode), which falls quadratically to zero at $V_X = V_{b1} - V_{TH2}(V_X)$.
-- The simple limiting-current picture requires the node-$Y$ saturation margin $V_{b1}-V_{TH2}(V_{X,a})\le V_{b3}+0.8$ V. If this fails, $M_3$ enters triode first at $V_Y=V_{b3}+0.8$ V and the two-triode transition must be solved explicitly.
-- Hence $I_X(0) = -\min\{I_3, \tfrac12\beta_2(V_{b1} - 0.7)^2\}$ ($= -I_3$ when $M_3$ is the limiting device); $I_X$ rises while $M_1$ is in triode, may be flat at $I_1 - I_3$ if $M_1$ saturates before $M_2$ starts limiting, rises again as $I_{D2}$ falls, and equals $I_{D1}$ for $V_X \ge V_{b1} - V_{TH2}(V_X)$, i.e. the plateau $I_1$ (flat to 3 V) once $V_X$ also exceeds $V_{b2} - 0.7$ V.
-- Transition points: $V_X = V_{b2} - 0.7$ V; $V_X = V_{b1} - V_{TH2}(V_X) - \sqrt{2I_3/\beta_2}$; $V_X = V_{b1} - V_{TH2}(V_X)$. Their order depends on the bias voltages.
+For a device with overdrive $u$ and drain-source voltage magnitude $d$, the current magnitude is zero when $u\le0$. For $u>0$ it is $\beta(ud-d^2/2)(1+\lambda d)$ when $d<u$ and $\beta u^2(1+\lambda d)/2$ otherwise. Here $\beta=\mu C_{ox}W/L$. The grounded-bulk NMOS threshold is $V_{TH}(s)=0.7+0.45(\sqrt{0.9+s}-\sqrt{0.9})$ for source voltage $s$, with voltages in volts.
 
-![Illustrative I_X versus V_X curve](/q/R105/solution-r105.svg)
+Let $x=V_X$, $Y$ be the voltage between $M_3$ and $M_2$, and $J$ be the upper branch current. Then $I_X=I_{D1}-J$. Find $J$ by equating $M_2$ and $M_3$ currents at $Y$, using the gate drives $V_{b1}-x$ and $3\,\mathrm V-V_{b3}$.
+
+- Check the boundaries $Y=V_{b1}-V_{TH}(x)$ and $Y=V_{b3}+0.8\,\mathrm V$ for the upper devices, $V_{b1}=x+V_{TH}(x)$ for $M_2$ cutoff, and $x=V_{b2}-0.7\,\mathrm V$ for lower-device saturation. Mark only those reached.
+- If either upper device has nonpositive overdrive, $J=0$. If $V_{b2}\le0.7$ V, only $-J$ contributes. Find any zero crossing by setting $I_{D1}=J$.
+
+![Illustrative test current](/q/R105/solution-r105.svg)
 
 ## Grading notes
 
-+2: $I_X = I_{D1} - I_{D2}$; $I_X(0) = -I_3$, or the equivalent $-\min\{I_3, M_2\text{'s saturation current}\}$ form; $M_1$ triode then constant $I_1$; the upper branch limited by $M_3$ ($I_3$) at low $V_X$ and by $M_2$'s shrinking $V_{GS}$ at higher $V_X$, vanishing at $V_X \approx V_{b1} - V_{TH2}(V_X)$ (body effect noted); final plateau $I_1$. +1: one transition missing (e.g., the $M_3$ limit). 0: only $M_1$'s current or only the upper branch handled. -2 (asserted as fact): upper branch current independent of $V_X$ for all $V_X$ (ignoring $M_2$ cutoff), $I_X$ ending at $I_1 - I_3$ asserted, or $X$ read as the drain of $M_2$.
++2 points for the indicated current direction, KCL, the curve and applicable transitions, with upper-branch current balance at $Y$, including cutoff and checked voltage headroom. An explicit, self-consistent zero-modulation approximation is graded by its own curve and transitions.
+
++1 point for the basic curve with one relevant boundary or criterion missing.
+
+0 points for a trend alone or an omitted active branch.
+
+−2 points for asserting the opposite current direction or deriving the curve from an incorrect device connection.

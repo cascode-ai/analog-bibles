@@ -1,114 +1,55 @@
 # Detailed solution - R099
 
-**Approach:** Here the *PMOS* $M_3$ is the input device (gate at $V_{in}$, source at $V_{DD}$), and the load is the cascoded NMOS current source $M_2$ (gate $V_{b1}$) over $M_1$ (gate $V_{b2}$). All three carry the same current, set by whichever side can carry less: the load (its fixed saturation current $I_1$) or $M_3$ (whose capability *falls* as $V_{in}$ rises). The two cross at $V_{in}^*$, where all three are saturated and the gain is very high. Then follow each device's region and the cutoff of $M_3$ at $V_{in} = V_{DD} - |V_{THP}|$.
+### Device model
 
-### Step 1 — Load current, input device and region boundaries
+Use $\lambda_n=0.1\,\mathrm{V^{-1}}$ and $\lambda_p=0.2\,\mathrm{V^{-1}}$ from Table 2.1 and $V_{DD}=3\,\mathrm V$.
 
-![V_out versus V_in](/q/R099/solution-transfer.svg)
-
-Call the drain of $M_1$ (source of $M_2$) node $X$; $M_2$ has $V_{SB2} = V_X$. $M_1$ has the fixed $V_{GS1} = V_{b2} > 0.7$ V, so while saturated the load carries (ignoring the small $1 + \lambda V_{DS}$ factor)
-
-$$I_1 = \frac12\beta_1(V_{b2} - 0.7)^2 .$$
-
-$M_3$ has $V_{SG3} = 3 - V_{in}$: it is on only for $V_{in} < V_{DD} - |V_{THP}| = 2.2$ V, with overdrive $|V_{ov3}| = 2.2 - V_{in}$ and saturation current $\frac12\beta_3(2.2 - V_{in})^2$, which falls as $V_{in}$ rises.
-
-| Device | Saturated when | In triode when |
-|---|---|---|
-| $M_3$ | $V_{SD3} \ge V_{SG3} - 0.8$, i.e. $V_{out} \le V_{in} + 0.8$ V | $V_{out}$ above that |
-| $M_2$ | $V_{out} \ge V_{b1} - V_{TH2}(V_X)$ | $V_{out}$ below that |
-| $M_1$ | $V_X \ge V_{b2} - 0.7$ V | $V_X$ below that |
-
-### Step 2 — Small $V_{in}$: $M_3$ in triode, $V_{out}$ just below $V_{DD}$
-
-At small $V_{in}$, $M_3$ could supply far more than $I_1$, so the load sets $I = I_1$ (with $M_2$ and $M_1$ saturated) and $M_3$ sits in triode with a small $V_{SD3}$, like a small resistor to $V_{DD}$:
-
-$$V_{out} \approx V_{DD} - I_1R_{on3}, \qquad R_{on3} \approx \frac{1}{\beta_3(2.2 - V_{in})},$$
-
-just below $V_{DD}$, falling slowly as $R_{on3}$ grows with $V_{in}$.
-
-### Step 3 — $V_{in} \approx V_{in}^*$: all saturated, a steep high-gain drop
-
-$M_3$ enters saturation when $V_{out}$ falls to $V_{in} + 0.8$ V, and its saturation current equals the load current when
-
-$$\frac12\beta_3(2.2 - V_{in}^*)^2 = I_1 \quad\Longrightarrow\quad V_{in}^* = 2.2 - \sqrt{\frac{2I_1}{\beta_3}} = V_{DD} - |V_{THP}| - \sqrt{\frac{2I_1}{\beta_3}} .$$
-
-In the current-match approximation with channel-length modulation omitted, the three devices can all saturate near $V_{in}^*$ under the conditions below. The first keeps enough voltage across $M_1$, the second gives $M_2$ and $M_3$ an overlapping saturation range, and the third puts the match at a positive input voltage.
-
-$V_{b1}\ge V_{TH2}(V_X)+\sqrt{2I_1/\beta_2}+V_{b2}-0.7\ \mathrm V,\qquad V_{b1}-V_{TH2}(V_X)<V_{in}^*+0.8\ \mathrm V,\qquad I_1<\tfrac12\beta_3(2.2\ \mathrm V)^2.$
-
-In the small-signal model, $M_3$ (source at ac ground, $v_{sg3} = -v_{in}$) injects $-g_{m3}v_{in}$ into $out$ with $r_{O3}$ to ground; $M_2$ (gate at ac ground, source at $X$) carries $-(g_{m2} + g_{mb2})v_X$ from $out$ to $X$ with $r_{O2}$ in parallel; $M_1$ reduces to $r_{O1}$ from $X$ to ground.
-
-<!-- diagram: diagram-01.cir -->
-
-Looking down into the cascode, $R_{down} = r_{O1} + r_{O2} + (g_{m2} + g_{mb2})r_{O1}r_{O2} \approx g_{m2}r_{O2}r_{O1}$ (the standard cascode result). KCL at $out$:
-
+For overdrive $u$, drain-source voltage magnitude $d\ge0$, and $\beta=\mu C_{ox}W/L$, use the Level 1 current magnitude
 $$
-\begin{aligned}
--g_{m3}v_{in} &= \frac{v_{out}}{r_{O3}\|R_{down}}\\
-A_v &= -g_{m3}\left[r_{O3}\|(g_{m2}r_{O2}r_{O1})\right] .
-\end{aligned}
+I(u,d)=
+\begin{cases}
+0 & u\le0,\\
+\beta(ud-d^2/2)(1+\lambda d) & 0\le d<u,\\
+\tfrac12\beta u^2(1+\lambda d) & d\ge u>0.
+\end{cases}
 $$
 
-This is very large, limited mainly by $r_{O3}$ since the input device is not cascoded. So $V_{out}$ drops steeply from about $V_{in}^* + 0.8$ V (the $M_3$ edge) to about $V_{b1} - V_{TH2}$, where $M_2$ enters triode.
+For the NMOS with a raised source $s=V_{SB}$, use
+$$V_{TH}(s)=0.7\,\mathrm V+0.45\,\mathrm{V^{1/2}}\big(\sqrt{0.9\,\mathrm V+s}-\sqrt{0.9\,\mathrm V}\big).$$
 
-### Step 4 — Below the drop: $M_2$, then $M_1$, leave saturation
+### Set up the equal-current equations
 
-Once $V_{out} < V_{b1} - V_{TH2}$, $M_2$ is in triode and no longer holds $X$ up. $X$ falls with $V_{out}$, and $M_1$ enters triode when $V_X < V_{b2} - 0.7$ V. The load can then no longer force $I_1$, so the saturated $M_3$ sets the current,
+The PMOS $M_3$ is driven by $V_{in}$. $M_2$ is the common-gate device above $M_1$, and its threshold depends on the internal voltage $X$ at its source. The NMOS bulks are grounded. The PMOS source and bulk are at 3 V. With $v=V_{out}$, the overdrive and drain-voltage magnitude for each device are
+$$M_1:(V_{b2}-0.7,X),\qquad M_2:(V_{b1}-X-V_{TH}(X),v-X),\qquad M_3:(2.2-V_{in},3-v)$$
+with voltages in volts. For a trial $v$, first find $X$ by equating $I_{D1}$ and $I_{D2}$. Adjust $v$ until $I_{D1}=I_{D2}=|I_{D3}|$. For a conducting stack take $0\le X\le v\le3$ V.
 
-$$I = \frac12\beta_3(2.2 - V_{in})^2 < I_1 ,$$
+When $V_{in}<2.2$ V and $M_3$ is strongly on, a small $3-v$ can supply all the pull-down current. In deep triode its resistance is approximately $1/[\beta_3(2.2-V_{in})]$, which grows as the input rises. With an active pull-down and $V_{in}\ge2.2$ V, zero current requires $v=X=0$. If $V_{b1}\le0.7$ V or $V_{b2}\le0.7$ V, the stack provides no pull-down. Then the on PMOS sets $v=3$ V, and the output floats when the PMOS cuts off.
 
-and $V_{out}$ is the small drop this current produces across $M_2$ and $M_1$ in triode. As $V_{in} \to 2.2$ V the current goes to zero, so $V_{out}$ falls toward 0.
+### Test the saturation window
 
-### Step 5 — $V_{in} \ge 2.2$ V: $M_3$ off
+The PMOS first saturates at $v=V_{in}+0.8$ V in the illustrated case. The lower edge of the three-saturation window is $v=V_{b1}-V_{TH}(X)$ if $M_2$ leaves saturation first and $M_1$ still satisfies $X\ge V_{b2}-0.7$ V. When $X$ subsequently reaches $V_{b2}-0.7$ V, both NMOS devices enter or remain in triode. As the PMOS overdrive tends to zero, the current and hence both NMOS voltage drops tend to zero. Find each boundary by including its equality in the equal-current equations. With different biases some of these transitions may change order or be absent.
 
-$M_3$ is off, and $M_2$ and $M_1$ (gates biased on) pull the output down with zero current, hence zero voltage:
+In the $\lambda=0$ approximation, $I_{10}=\beta_1(V_{b2}-0.7)^2/2$ is the saturated $M_1$ current for positive overdrive. Equating it to the saturated PMOS current gives $V_{in}^*=2.2-\sqrt{2I_{10}/\beta_3}$. An ideal three-saturation solution at this input needs a match in the sweep, $X\ge V_{b2}-0.7$ V at the required $M_2$ current, and $V_{b1}-V_{TH}(X)\le v\le V_{in}^*+0.8$ V. This estimates the neighborhood of the drop. With finite $\lambda$ the saturation currents also depend on the node voltages.
 
-$$V_{out} = 0\qquad (V_{in} \ge 2.2\ \mathrm{V}).$$
+With all three transistors saturated, let $\delta x$ be the signal voltage at $X$ and $\delta i$ the current flowing from the output into the cascode. Let $g_m$, $g_{mb}$ and $r_o$ denote the gate transconductance, bulk transconductance and output resistance. Hold both NMOS gates at AC ground and apply a test voltage $\delta v$ at the drain of $M_2$. KCL at $X$ gives
 
-### Step 6 — A numerical example
+$$\delta i=\frac{\delta x}{r_{o1}}=\frac{\delta v-\delta x}{r_{o2}}-(g_{m2}+g_{mb2})\delta x.$$
 
-For illustration take $V_{b2} = 1.0$ V, $V_{b1} = 1.6$ V, $\beta_1 = \beta_2 = 2\ \mathrm{mA/V^2}$, $\beta_3 = 1\ \mathrm{mA/V^2}$ (with the given $\lambda_n = 0.1\ \mathrm{V^{-1}}$, $\lambda_p = 0.2\ \mathrm{V^{-1}}$):
+Substituting $\delta x=r_{o1}\delta i$ gives
 
-$$
-\begin{aligned}
-I_1 &= \tfrac12(2\ \mathrm{mA/V^2})(1.0 - 0.7)^2\ \mathrm{V^2} = 90\ \mu\mathrm{A},\\
-V_{in}^* &\approx 2.2 - \sqrt{2(90\ \mu\mathrm{A})/(1\ \mathrm{mA/V^2})} = 2.2 - 0.424 = 1.776\ \mathrm{V},\\
-V_X &\approx V_{b1} - V_{TH2} - \sqrt{2I_1/\beta_2} \approx 1.6 - 0.80 - 0.30 \approx 0.50\ \mathrm{V}\ (> V_{b2} - 0.7 = 0.3\ \mathrm{V},\ M_1\ \text{saturated}),\\
-V_{b1} - V_{TH2} &\approx 1.6 - 0.80 = 0.80\ \mathrm{V}\quad(M_2\ \text{edge}).
-\end{aligned}
-$$
+$$R_{down}=\frac{\delta v}{\delta i}=r_{o1}+r_{o2}+(g_{m2}+g_{mb2})r_{o1}r_{o2}.$$
 
-The exact solution (with the $1 + \lambda V_{DS}$ factors) gives:
+The input $M_3$ injects $-g_{m3}\delta V_{in}$ into this load in parallel with its own $r_{o3}$, so $A_v=-g_{m3}(r_{o3}\parallel R_{down})$. Without the required saturation headroom, the three-saturation high-gain segment can disappear.
 
-| $V_{in}$ (V) | $V_{out}$ (V) | $V_X$ (V) | $M_3$ | $M_2$ | $M_1$ | Slope |
-|---|---|---|---|---|---|---|
-| 0 | 2.957 | 0.516 | triode | sat | sat | −0.02 |
-| 1.0 | 2.920 | 0.515 | triode | sat | sat | −0.07 |
-| 1.5 | 2.853 | 0.515 | triode | sat | sat | −0.26 |
-| 1.7 | 2.763 | 0.514 | triode | sat | sat | −0.8 |
-| 1.782 | 2.582 | 0.512 | → sat | sat | sat | −25 |
-| 1.80 | 2.090 | 0.507 | sat | sat | sat | −29 |
-| 1.82 | 1.455 | 0.501 | sat | sat | sat | −34 |
-| 1.838 | 0.796 | 0.493 | sat | → triode | sat | −39 |
-| 1.851 | 0.394 | 0.300 | sat | triode | → triode | −27 |
-| 2.0 | 0.078 | 0.058 | sat | triode | triode | −0.85 |
-| 2.1 | 0.018 | 0.014 | sat | triode | triode | −0.37 |
-| ≥ 2.2 | 0 | 0 | off | — | — | 0 |
+### Numerical sketch
 
-The output falls by about 2.2 V over about 70 mV of input near $V_{in}^*$ (slope 25 to 39), then slides to zero at 2.2 V.
+Take $(V_{b1},V_{b2})=(1.6,1.0)$ V and $(\beta_1,\beta_2,\beta_3)=(2,2,1)\,\mathrm{mA/V^2}$. The ideal match uses $I_{10}=0.090$ mA and gives $V_{in}^*=1.776$ V. For the finite-$\lambda$ PMOS boundary, set $v=V_{in}+0.8$ V. At the solution $V_{in}=1.7821$ V, $3-v=0.4179$ V and the PMOS current is $\tfrac12(1)(0.4179)^2(1+0.2\times0.4179)=0.0946$ mA. The NMOS equations give $X=0.512$ V, above the $M_1$ saturation boundary at 0.300 V.
 
-### Result
+| $V_{in}$ (V) | 0 | 1.782 | 1.800 | 1.838 | 1.851 | 2.100 | 2.200–3.000 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| $V_{out}$ (V) | 2.957 | 2.582 | 2.090 | 0.796 | 0.394 | 0.018 | 0 |
+| Event | | $M_3$ saturates | | $M_2$ enters triode | $M_1$ enters triode | | $M_3$ off |
 
-An inverting characteristic, with the PMOS $M_3$ as the input device and the cascoded current source $M_2$–$M_1$ as the load ($I_1 = \tfrac12\beta_1(V_{b2} - 0.7)^2$):
+The fall at $V_{in}=1.800$ V has a slope of about $-29$. The curve is continuous at the region boundaries and approaches the zero-output segment with zero slope.
 
-- Small $V_{in}$: $M_3$ (large $V_{SG}$) could supply more than $I_1$, so it is in triode and $V_{out}$ is just below $V_{DD}$; $M_2$ and $M_1$ are saturated, carrying $I_1$.
-- $M_3$ saturates when $V_{out} < V_{in} + 0.8$ V. At $V_{in}^* = 2.2 - \sqrt{2I_1/\beta_3}$ its saturation current equals $I_1$: all devices saturated, gain $\approx g_{m3}[r_{O3}\|(g_{m2}r_{O2}r_{O1})]$, very large, and $V_{out}$ drops steeply from $\approx V_{in}^* + 0.8$ V to $\approx V_{b1} - V_{TH2}$ ($M_2$ enters triode).
-- Further: node $X$ falls with $V_{out}$, and $M_1$ enters triode when $V_X < V_{b2} - 0.7$ V. The current is then set by $M_3$, $\tfrac12\beta_3(2.2 - V_{in})^2 < I_1$, and $V_{out}$ (the drop across $M_2$ and $M_1$ in triode) falls toward 0.
-- $V_{in} \ge 2.2$ V: $M_3$ off, $V_{out} = 0$ (pulled down by $M_2$ and $M_1$ with zero current).
-- Transition points: $V_{out} = V_{in} + 0.8$ V ($M_3$ triode/saturation); $V_{in}^*$; $V_{out} = V_{b1} - V_{TH2}$; $V_X = V_{b2} - 0.7$ V; $V_{in} = 2.2$ V.
-
-**Common mistake:** Treating $M_1$ (at the bottom, as in most CS stages) as the input device, or drawing a non-inverting curve. The input drives the PMOS at the top; raising $V_{in}$ reduces $V_{SG3}$, so $V_{out}$ falls.
-
-**Common mistake:** Leaving a nonzero output above $V_{in} = 2.2$ V. Once $M_3$ is off, the NMOS stack pulls the output to 0 V.
-
-**Common mistake:** Drawing a gradual decline over the whole range. While $M_3$ can supply more than $I_1$ the output is pinned near $V_{DD}$; the fall happens in a narrow window around $V_{in}^*$, where the output sees the very large resistance $r_{O3}\|(g_{m2}r_{O2}r_{O1})$.
+![Illustrative characteristic](/q/R099/solution-transfer.svg)

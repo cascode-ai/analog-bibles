@@ -1,71 +1,42 @@
 # Detailed solution - R134
 
-**Approach.** $M_2$ has a fixed gate–source voltage, so its edge of saturation corresponds to one output voltage, $V_{out} = V_b + |V_{THP}|$. Its current there is its saturation current, which $M_1$ must also carry; that fixes $M_1$'s overdrive and the input level. Check that $M_1$ is saturated there and compute the gain with both devices saturated, using $r_O$ for the output resistances.
+### Recover the design bias and load size
 
-### Step 1 — Device constants and the fixed overdrive of $M_2$
+Use $V_{DD}=3\ \mathrm V$, $V_{TN}=0.7\ \mathrm V$ and $|V_{TP}|=0.8\ \mathrm V$. The source and bulk voltages coincide for each transistor. Table 2.1 gives $C_{ox}\simeq3.9\varepsilon_0/(9\ \mathrm{nm})$ and mobilities of $350$ and $100\ \mathrm{cm^2/(V\cdot s)}$. Thus $\mu_n C_{ox}\simeq134.29\ \mu\mathrm{A/V^2}$, $\mu_p C_{ox}\simeq38.37\ \mu\mathrm{A/V^2}$, and $\beta_1=\mu_nC_{ox}(W/L)_1\simeq5.37154\ \mathrm{mA/V^2}$.
 
-Each source is tied to its own bulk, so there is no body effect. With $\beta = \mu C_{ox}W/L$:
+For an on device let $u$ be its positive overdrive, $d$ its positive drain–source voltage magnitude, and $\beta=\mu C_{ox}(W/L)$. Use $I=I_0(1+\lambda d)$, with $I_0=\beta(ud-d^2/2)$ in triode and $I_0=\beta u^2/2$ in saturation. The local derivatives at fixed gate or drain bias are
 
-$$\beta_1 = (134\ \mu\mathrm{A/V^2})(40) = 5.36\ \mathrm{mA/V^2},\qquad \beta_2 = (38.4\ \mu\mathrm{A/V^2})(8.8) = 0.338\ \mathrm{mA/V^2}.$$
+$$g_{ds}=(1+\lambda d)\frac{\partial I_0}{\partial d}+\lambda I_0,\qquad
+g_m=(1+\lambda d)\frac{\partial I_0}{\partial u}.$$
 
-$V_{SG2} = V_{DD} - V_b = 3$ V, so
+At the design current $I_\star=0.5\ \mathrm{mA}$, let $x=V_{out}$ and $d=3\ \mathrm V-x$ for $M_2$. With $M_1$ saturated and $M_2$ in triode, eliminate $u_1$ and $\beta_2$ using the current equations.
 
-$$V_{ov2} = V_{SG2} - |V_{THP}| = 3 - 0.8 = 2.2\ \mathrm{V}.$$
+$$u_1=\sqrt{\frac{2I_\star}{\beta_1(1+\lambda_n x)}},\qquad
+\beta_2=\frac{I_\star}{(2.2\ \mathrm V\cdot d-d^2/2)(1+\lambda_p d)}.$$
 
-### Step 2 — The edge-of-saturation condition for $M_2$
+With the load gate fixed, output KCL gives $A_v=-g_{m1}/(g_{ds1}+g_{ds2})$. Set its magnitude to 5 and solve for $x$ using $\lambda_n=0.1\ \mathrm{V^{-1}}$, $\lambda_p=0.2\ \mathrm{V^{-1}}$. The design solution is $x=2.05326\ \mathrm V$, $u_1\approx0.393\ \mathrm V$ and $d=0.94674\ \mathrm V$. These voltages satisfy $x>u_1$ and $d<2.2\ \mathrm V$. They give $\beta_2\approx0.257176\ \mathrm{mA/V^2}$, or $(W/L)_2\approx6.70$.
 
-At the edge, $V_{SD2} = V_{SG2} - |V_{THP}|$:
+### Find the input at the saturation edge
 
-$$V_{DD} - V_{out} = V_{DD} - V_b - |V_{THP}|\quad\Longrightarrow\quad V_{out} = V_b + |V_{THP}| = 0 + 0.8 = 0.8\ \mathrm{V}:$$
+$M_2$ has $V_{SG2}=3\ \mathrm V$ and $u_2=2.2\ \mathrm V$. At its edge, $d=V_{SD2}=u_2$, hence $V_{out}=V_b+|V_{TP}|=0.800\ \mathrm V$. The branch current becomes
 
-the drain is one threshold *above* the gate. For $V_{out} > 0.8$ V (the normal, gain-of-5 range) $M_2$ is in triode; below 0.8 V it is saturated.
+$$I_D=\frac{(0.257176\ \mathrm{mA/V^2})(2.2\ \mathrm V)^2}{2}
+       [1+(0.2\ \mathrm{V^{-1}})(2.2\ \mathrm V)]
+       =0.89621\ \mathrm{mA}.$$
 
-### Step 3 — Current at the edge
+For $M_1$, use the saturated current equation at $V_{DS1}=0.800\ \mathrm V$. It gives
 
-With $\lambda$ neglected for bias, the triode and saturation formulas agree at the edge:
+$$u_1=\sqrt{\frac{2(0.89621\ \mathrm{mA})}
+                   {(5.37154\ \mathrm{mA/V^2})(1.08)}}=0.55585\ \mathrm V,
+\qquad V_{in}=1.25585\ \mathrm V.$$
 
-$$I_D = \tfrac12\beta_2V_{ov2}^2 = \tfrac12(0.338\ \mathrm{mA/V^2})(2.2\ \mathrm{V})^2 = \tfrac12(0.338)(4.84)\ \mathrm{mA} = 0.818\ \mathrm{mA}.$$
+Since $0.800\ \mathrm V>u_1$, the saturation assumption for $M_1$ holds.
 
-### Step 4 — Input level, and the region of $M_1$
+### Evaluate the small-signal gain
 
-$M_1$ carries the same 0.818 mA; assuming it is saturated,
+At the PMOS boundary the triode derivative $\partial I_{02}/\partial d$ goes to zero, and $I_{02}$ matches its saturation value. The conductance therefore approaches the same $\lambda_p I_{02}$ from either side. Using the saturated derivatives gives
 
-$$V_{ov1} = \sqrt{\frac{2I_D}{\beta_1}} = \sqrt{\frac{2(0.818\ \mathrm{mA})}{5.36\ \mathrm{mA/V^2}}} = \sqrt{0.3051\ \mathrm{V^2}} = 0.552\ \mathrm{V},$$
+$$g_{m1}=\beta_1u_1(1+\lambda_nV_{out})=3.225\ \mathrm{mS},\qquad
+(g_{ds1},g_{ds2})=(0.08298,\ 0.12447)\ \mathrm{mS}.$$
 
-$$V_{in} = V_{TH} + V_{ov1} = 0.7 + 0.552 = 1.252\ \mathrm{V}.$$
-
-$V_{DS1} = V_{out} = 0.8$ V $\ge V_{ov1} = 0.552$ V, so $M_1$ is saturated, with a 0.25-V margin ✓.
-
-### Step 5 — Small-signal model and gain
-
-$M_1$ is $g_{m1}v_{in}$ from out to ground with $r_{O1}$. $M_2$'s gate and source are at ac ground, so only $r_{O2}$ remains. At the edge this is the right model: approaching from the triode side, $M_2$'s small-signal conductance $\beta_2(V_{ov2} - V_{SD2})$ shrinks to zero as $V_{SD2} \to 2.2$ V, leaving only $1/r_{O2}$. KCL at the output:
-
-$$g_{m1}v_{in} + \frac{v_{out}}{r_{O1}} + \frac{v_{out}}{r_{O2}} = 0\quad\Longrightarrow\quad A_v = -g_{m1}\,(r_{O1}\parallel r_{O2}).$$
-
-At $I_D = 0.818$ mA:
-
-$$
-\begin{aligned}
-g_{m1} &= \sqrt{2\beta_1I_D} = \sqrt{2(5.36\ \mathrm{mA/V^2})(0.818\ \mathrm{mA})} = \sqrt{8.77\times10^{-6}}\ \mathrm{A/V} = 2.96\ \mathrm{mS},\\
-r_{O1} &= \frac{1}{\lambda_nI_D} = \frac{1}{(0.1\ \mathrm{V^{-1}})(0.818\ \mathrm{mA})} = 12.2\ \mathrm{k\Omega},\\
-r_{O2} &= \frac{1}{\lambda_pI_D} = \frac{1}{(0.2\ \mathrm{V^{-1}})(0.818\ \mathrm{mA})} = 6.11\ \mathrm{k\Omega},\\
-r_{O1}\parallel r_{O2} &= \frac{(12.2)(6.11)}{12.2 + 6.11}\ \mathrm{k\Omega} = 4.08\ \mathrm{k\Omega},\\
-A_v &= -(2.96\ \mathrm{mS})(4.08\ \mathrm{k\Omega}) \approx -12.1 .
-\end{aligned}
-$$
-
-### Step 6 — Interpretation
-
-At the design point (0.5 mA, $V_{out} \approx 2.17$ V), $M_2$ is a 2.16-kΩ (small-signal) triode resistor, giving the gain of 5. As $V_{in}$ rises toward 1.25 V, $M_2$'s incremental resistance rises sharply, until only $r_{O2}$ remains, so the gain reaches about −12 (unbounded for $\lambda = 0$). With $\lambda$ neglected for the bias, both devices are saturated only along a vertical segment of the transfer curve at $V_{in} = 1.252$ V, from $V_{out} = 0.8$ V down to $V_{out} = V_{ov1} = 0.55$ V, where $M_1$ enters triode. The gain of this stage is thus very nonlinear: it is 5 only near the design point.
-
-### Result
-
-$M_2$ is at the edge of saturation when
-
-$$V_{out} = V_b + |V_{THP}| = 0.8\ \mathrm{V},\quad I_D = \tfrac12\beta_2(2.2\ \mathrm{V})^2 \approx 0.818\ \mathrm{mA},\quad V_{in} = 0.7 + 0.552 \approx 1.25\ \mathrm{V},$$
-
-with $M_1$ saturated ($V_{DS1} = 0.8$ V $> V_{ov1} = 0.55$ V). The small-signal gain there is
-
-$$A_v = -g_{m1}(r_{O1}\parallel r_{O2}) = -(2.96\ \mathrm{mS})(4.08\ \mathrm{k\Omega}) \approx -12,$$
-
-far above the design value of 5 (and unbounded for $\lambda = 0$).
+The PMOS gate and source are at AC ground. Applying output KCL gives $A_v=-3.225/(0.08298+0.12447)\approx-15.54\ \mathrm{V/V}$.

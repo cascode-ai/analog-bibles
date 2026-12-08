@@ -1,6 +1,6 @@
 # Detailed solution - R114
 
-Approach. Write KCL at the source node of $M_1$ (called $S$) and at the output of the small-signal circuit, and solve for $v_{out}/v_{in}$. Then check the answer as $A_v = -G_mR_{out}$, which also explains why the gain is high.
+Write KCL at the source node $S$ of $M_1$ and at the output to solve for $v_{out}/v_{in}$. The product $-G_mR_{out}$ provides an independent check and shows how the gate connection of $M_2$ affects both factors.
 
 ### Step 1 — Small-signal model
 
@@ -99,7 +99,7 @@ $$-|G_m|R_{out} = -\frac{g_{m1}r_{O1}r_{O2}(1 + g_{m2}R_S)}{r_{O1} + r_{O2} + R_
 
 identical to Step 3. ✓
 
-Intuition. When $v_{in}$ rises, $v_S$ rises with $M_1$'s current, which lifts the gate of the PMOS $M_2$ so that it conducts *less*. Both transistors thus pull the output down: $M_2$ acts as a second input device driven from $S$, multiplying the transconductance by $(1 + g_{m2}R_S)$. That is why the gain is far above the plain degenerated value $\approx R_{out}/R_S$.
+As $v_{in}$ rises, $v_S$ rises and reduces the pull-up current of $M_2$. Relative to the same circuit with the gate of $M_2$ at AC ground, this multiplies the short-circuit transconductance by $1+g_{m2}R_S$. It also reduces $R_{out}$ because an output perturbation now changes the pull-up current through $v_S$.
 
 ### Step 5 — Limiting cases
 
@@ -121,7 +121,7 @@ $$A_v = \frac{v_{out}}{v_{in}} = -\frac{g_{m1}r_{O1}r_{O2}\,(1 + g_{m2}R_S)}{r_{
 
 The gain is inverting. Step 5 gives the conditions under which its magnitude is of the same order as the device intrinsic gains.
 
-Common mistake. Treating $M_2$ as an ideal current source with resistance $r_{O2}$ (gate at a fixed bias). That gives the ordinary degenerated-CS result $-g_{m1}r_{O1}r_{O2}/[r_{O1} + r_{O2} + (1 + g_{m1}r_{O1})R_S]$, which misses the boost $(1 + g_{m2}R_S)$ and is much smaller when $g_{m2}R_S \gg 1$.
+With a fixed gate bias on $M_2$, the gain would be $A_{v,\mathrm{fixed}}=-g_{m1}r_{O1}r_{O2}/D_0$, where $D_0=r_{O1}+r_{O2}+(1+g_{m1}r_{O1})R_S$. The actual gain-magnitude ratio is $(1+g_{m2}R_S)/(1+g_{m2}r_{O2}R_S/D_0)$. For positive parameters and $R_S>0$ the ratio exceeds one since $D_0>r_{O2}$. Its size depends on both output resistances and $R_S$.
 
 Common mistake. Using the degeneration rule $A_v \approx -R_D/R_S$ (with $R_D \to r_{O2}$ or $R_{out}$). That rule assumes a fixed load; here $M_2$'s current changes with $v_S$, which changes both $G_m$ and $R_{out}$.
 

@@ -1,5 +1,18 @@
-$W/L \approx 203$；NMOS 过驱动电压为 0.192 V，PMOS 过驱动电压为 0.358 V；$V_{b1} \approx 1.08$ V，$V_{b2} \approx 1.48$ V（$M_3$ 的栅极），$V_{b3} \approx 1.84$ V（$M_4$ 的栅极）；$|A_v| \approx 1.3 \times 10^3$。
+# 参考答案 - R140
 
-- 摆幅 $= V_{DD} - 2V_{ov,n} - 2|V_{ov,p}| = 1.9\ \mathrm{V} \implies V_{ov,n} + |V_{ov,p}| = 0.55\ \mathrm{V}$。$W/L$ 和电流都相同：$|V_{ov,p}|/V_{ov,n} = \sqrt{134/38.4} = 1.868 \implies V_{ov,n} = 0.1918\ \mathrm{V}$，$|V_{ov,p}| = 0.3582\ \mathrm{V}$；$W/L = 2(0.5\ \mathrm{mA})/[134\ \mu\mathrm{A/V^2} \times (0.1918\ \mathrm{V})^2] \approx 203$。
-- $V_{b1} = V_{GS2} + V_{ov1} = 0.7 + 2(0.1918) = 1.084$ V（在最低输出处 $M_1$ 位于边缘）；$V_{b3} = V_{DD} - |V_{GS4}| = 3 - 1.158 = 1.842$ V；$V_{b2} = V_{DD} - |V_{ov4}| - |V_{GS3}| = 3 - 0.358 - 1.158 = 1.484$ V。
-- 增益：$g_{m,n} = 2I/V_{ov,n} = 5.21$ mS，$g_{m,p} = 2.79$ mS；$r_{O,n} = 20$ kΩ，$r_{O,p} = 10$ kΩ。$R_{out} \approx (g_{m2}r_{O2}r_{O1}) \| (g_{m3}r_{O3}r_{O4}) = 2.09\ \mathrm{M\Omega} \| 279\ \mathrm{k\Omega} = 246\ \mathrm{k\Omega} \implies |A_v| = g_{m1}R_{out} \approx 1280$（若采用完整表达式 $r_{O1} + r_{O2} + g_{m2}r_{O1}r_{O2}$ 及对应的 PMOS 表达式，并取 $G_m \approx 0.991\,g_{m1}$，则 $\approx 1350$）。
+## 参考答案
+
+采用平方律作直流设计，并用表值 $\lambda$ 估算小信号 $r_O$。主解把 1.9 V 作为最优偏置下的最大饱和摆幅，等价于取能达到该摆幅的最小公共 $W/L$。若 1.9 V 只是最低摆幅要求，较大的器件及有余量的偏置也可行，尺寸和偏置并不唯一。
+
+$W/L\approx203$、$V_{b1}\approx1.083\ \mathrm V$、$V_{b2}\approx1.483\ \mathrm V$，反相增益 $A_v\approx-1.3\times10^3\ \mathrm{V/V}$。
+
+- 摆幅条件给出 $V_{ov,n}+|V_{ov,p}|=0.55\ \mathrm V$。相同的电流和宽长比给 $|V_{ov,p}|/V_{ov,n}=\sqrt{350/100}$，所以过驱动分别为 0.1916 V 与 0.3584 V，平方律给出 $W/L\approx203$。
+- $V_{b1}=V_{TH,n}+2V_{ov,n}$，$V_{b2}=V_{DD}-|V_{TH,p}|-2|V_{ov,p}|$。
+- $r_{O,n}\approx20\ \mathrm{k\Omega}$，$r_{O,p}\approx10\ \mathrm{k\Omega}$。两共源共栅支路并联给 $R_{out}\approx246\ \mathrm{k\Omega}$，故 $-g_{m1}R_{out}\approx-1.28\times10^3$。保留支路中的小项和短路跨导修正得到约 $-1.36\times10^3$。
+
+## 评分说明
+
+- +2 分。在明确的最大摆幅或最小尺寸条件下，$W/L\approx203$、两项所问偏置和反相增益正确。若将 1.9 V 解释为最低要求，接受说明不唯一并给出满足摆幅的完整设计及其增益。$V_{b3}$ 为图中辅助偏置。
+- +1 分。方法正确，有一项遗漏或一处计算失误。
+- 0 分。仅宽长比正确。
+- −2 分。断言两种器件过驱动相同、把阈值计入摆幅预算，或把增益算错一个数量级。

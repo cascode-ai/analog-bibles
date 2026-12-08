@@ -1,8 +1,12 @@
 # 详细步骤 - R073
 
-思路： 本征增益 $g_mr_O$ 是单个晶体管所能提供的最大电压增益，即只以自身 $r_O$ 为负载的共源级（common-source stage）增益 $-g_mr_O$ 的幅度。对每个器件计算 $g_m = \sqrt{2\mu C_{ox}(W/L)|I_D|}$ 和 $r_O = 1/(\lambda|I_D|)$，对较长的器件按 $1/L$ 缩放 $\lambda$。
+思路： 本征增益 $g_mr_O$ 是单个晶体管所能提供的最大电压增益，即只以自身 $r_O$ 为负载的共源级（common-source stage）增益 $-g_mr_O$ 的幅度。采用饱和区的一阶估算 $g_m\approx\sqrt{2\mu C_{ox}(W/L)|I_D|}$ 和 $r_O\approx1/(\lambda|I_D|)$，其中 $\lambda(L)\approx\lambda(L_0)L_0/L$。
+
+若在饱和区电流式中保留 $1+\lambda |V_{DS}|$，还需要各器件的漏源偏置电压。
 
 ### 第 1 步 — $W/L = 50/0.5$：跨导（transconductance）
+
+表 2.1 给出 $t_{ox}=9\ \mathrm{nm}$，以及 $\mu_n=350$、$\mu_p=100$，迁移率单位为 $\mathrm{cm^2/(V\cdot s)}$。取 $\epsilon_{ox}\approx3.9\epsilon_0$，由 $C_{ox}=\epsilon_{ox}/t_{ox}\approx3.84\times10^{-3}\ \mathrm{F/m^2}$ 得 $\mu_nC_{ox}\approx134.3$、$\mu_pC_{ox}\approx38.37$，单位为 $\mathrm{\mu A/V^2}$。下文分别取 $134$ 和 $38.4$。
 
 两个器件都有 $W/L = 100$，$|I_D| = 0.5$ mA。
 
@@ -18,7 +22,7 @@ PMOS 的 $g_m$ 较低，因为其空穴迁移率（mobility）较低：$g_{m,p}/
 
 ### 第 2 步 — $W/L = 50/0.5$：输出电阻（output resistance）与本征增益
 
-在 $L = 0.5\ \mu$m 时，直接使用给定的 $\lambda$ 值。
+以 $L_0=0.5\ \mu\mathrm m$ 作为表 2.1 中 $\lambda$ 的参考长度。
 
 NMOS（$\lambda_n = 0.1\ \mathrm{V^{-1}}$）：
 
@@ -54,7 +58,7 @@ $$g_{m,n}r_{O,n} = (3.66\ \mathrm{mS})(40\ \mathrm{k}\Omega) = 146.4, \qquad g_{
 
 $$g_mr_O = \frac{\sqrt{2\mu C_{ox}(W/L)|I_D|}}{\lambda|I_D|} = \frac{L}{\lambda_0L_0}\sqrt{\frac{2\mu C_{ox}(W/L)}{|I_D|}} .$$
 
-在 $W/L$ 和电流固定时，本征增益与 $L$ 成正比，因此 $W$ 和 $L$ 同时加倍会使它加倍。代价是栅面积 $WL$ 增大为四倍（100 µm² 对 25 µm²），因此栅极电容也增大为四倍，速度降低。
+在 $W/L$ 和电流固定时，本征增益与 $L$ 成正比，因此 $W$ 和 $L$ 同时加倍会使它加倍。
 
 ### 结果
 

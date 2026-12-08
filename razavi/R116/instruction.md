@@ -1,1 +1,1 @@
-Assuming all MOSFETs are in saturation, calculate the small-signal voltage gain of the circuit shown in [Fig. 1] ($\lambda \ne 0$, $\gamma = 0$). Express the result in terms of the $g_{mi}$ and $r_{Oi}$.
+Assuming all MOSFETs are in saturation, calculate the small-signal voltage gain of the circuit in Fig. 3.84(b) ($\lambda \ne 0$, $\gamma = 0$).

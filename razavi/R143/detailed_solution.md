@@ -1,14 +1,16 @@
 # Detailed solution - R143
 
-**Approach.** The gate draws no current, so whatever small-signal current enters the drain leaves through the source, and that single current flows through both $R_D$ and $R_S$. Each output is Ohm's law on its resistor, so the ratio cannot depend on $g_m$, $g_{mb}$ or $r_O$, which only set *how large* the current is. The explicit gain expressions confirm the result.
+Both resistors in Fig. 3.86 are labelled $R_D$. Denote the lower, source-side resistor by $R_S$ as in Eq. (3.148). Use the low-frequency small-signal model with the supply and bulk at AC ground, unloaded outputs, and zero signal current at the gate and reverse-biased bulk.
+
+The gate draws no current, so whatever small-signal current enters the drain leaves through the source, and that single current flows through both $R_D$ and $R_S$. Each output is Ohm's law on its resistor, so the ratio cannot depend on $g_m$, $g_{mb}$ or $r_O$, which only set *how large* the current is. The explicit gain expressions confirm the result.
 
 ### Step 1 — The same current flows through $R_D$ and $R_S$
 
 With $V_{DD}$ at ac ground, let $i_d$ be the small-signal current flowing from the drain node down into the transistor.
 
-- **Drain node** ($v_{out1}$): only $R_D$ and the drain connect there (unloaded output), so the current coming down through $R_D$ is $i_d$.
-- **Transistor**: with $\lambda, \gamma > 0$ its model contains $g_mv_{gs}$, $g_{mb}v_{bs}$ and $r_O$, all between drain and source; the gate and bulk carry no current. So the current leaving the source is also $i_d$.
-- **Source node** ($v_{out2}$): only the source and $R_S$ connect there, so $i_d$ flows down through $R_S$.
+- Drain node ($v_{out1}$): only $R_D$ and the drain connect there (unloaded output), so the current coming down through $R_D$ is $i_d$.
+- Transistor: with $\lambda, \gamma > 0$ its model contains $g_mv_{gs}$, $g_{mb}v_{bs}$ and $r_O$, all between drain and source; the gate and bulk carry no current. So the current leaving the source is also $i_d$.
+- Source node ($v_{out2}$): only the source and $R_S$ connect there, so $i_d$ flows down through $R_S$.
 
 This holds for any values of $g_m$, $g_{mb}$ and $r_O$.
 
@@ -38,7 +40,7 @@ With $D \equiv R_D + r_O + R_S + (g_m + g_{mb})R_Sr_O$:
 
 $$\frac{v_{out1}}{v_{in}} = -\frac{g_mr_OR_D}{D},\qquad \frac{v_{out2}}{v_{in}} = +\frac{g_mr_OR_S}{D}.$$
 
-The common denominator cancels in the ratio, giving $-R_D/R_S$ ✓. With $R_D = R_S$ (both labelled $R_D$ in the drawing), the outputs are equal and opposite, which is why this circuit serves as a simple phase splitter.
+The common denominator cancels in the ratio, giving $-R_D/R_S$ ✓. If the two resistors have equal values, $R_D=R_S$, the outputs are equal and opposite, which is why this circuit serves as a simple phase splitter.
 
 ### Result
 

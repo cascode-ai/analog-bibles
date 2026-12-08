@@ -1,1 +1,21 @@
-在 [图 1] 所示电路中，$(W/L)_1 = 20/0.5$（NMOS），$(W/L)_2 = 8.8$（PMOS，栅极接 $V_b = 0$ V；该尺寸在 $I_{D1} = 0.5$ mA 时给出约为 5 的增益），$V_{DD} = 3$ V；$M_1$ 的衬底（bulk）接地，$M_2$ 的衬底接 $V_{DD}$。多大的输入电平使 $M_2$ 处于饱和区（saturation region）边缘？此时的小信号增益是多少？在大信号（large-signal）偏置计算中忽略沟道长度调制（channel-length modulation），但计算饱和器件的输出电阻（output resistance）时取 $\lambda_n = 0.1\ \mathrm{V^{-1}}$，$\lambda_p = 0.2\ \mathrm{V^{-1}}$。器件参数：NMOS $\mu_nC_{ox} = 134\ \mu\mathrm{A/V^2}$，$V_{TH0} = 0.7$ V；PMOS $\mu_pC_{ox} = 38.4\ \mu\mathrm{A/V^2}$，$V_{TH0} = -0.8$ V。
+假设图 3.22 所示的电路按电压增益为 5 设计。若 $(W/L)_1 = 20/0.5$、$I_{D1} = 0.5\,\mathrm{mA}$，且 $V_b = 0\,\mathrm V$：
+
+(c) 输入电平为多少时，$M_2$ 处于饱和区边缘？此条件下的小信号增益是多少？
+
+图 3.22　带线性区负载的共源级。
+
+### 教材共用条件
+
+除非另有说明，以下习题采用表 2.1 所列器件数据，必要时假设 $V_{DD}=3\,\mathrm V$。所有器件尺寸均为有效值，单位为微米。
+
+除非另有说明，本书假定所有 NFET 的衬底接最低电源电位（通常为地），所有 PFET 的衬底接最高电源电位（通常为 $V_{DD}$）。
+
+表 2.1　NMOS 和 PMOS 器件的 Level 1 SPICE 模型。
+
+| 参数 | NMOS（表 2.1） | PMOS（表 2.1） | 含义 |
+| --- | --- | --- | --- |
+| LEVEL | 1 | 1 | SPICE 模型级别 |
+| VTO | $0.7\,\mathrm V$ | $-0.8\,\mathrm V$ | $V_{SB}$ 为零时的阈值电压 |
+| UO | $350\,\mathrm{cm^2/(V\cdot s)}$ | $100\,\mathrm{cm^2/(V\cdot s)}$ | 沟道迁移率 |
+| TOX | $9\times10^{-9}\,\mathrm m$ | $9\times10^{-9}\,\mathrm m$ | 栅氧化层厚度 |
+| LAMBDA | $0.1\,\mathrm{V^{-1}}$ | $0.2\,\mathrm{V^{-1}}$ | 沟道长度调制系数 |

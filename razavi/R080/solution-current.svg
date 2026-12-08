@@ -47,6 +47,6 @@
 <text x="543.669" y="77" font-family="Arial, Microsoft YaHei, sans-serif" font-size="13" text-anchor="middle" fill="#41576b">Cutoff</text>
 <text x="29" y="178" font-family="Arial, Microsoft YaHei, sans-serif" font-size="15" text-anchor="middle" fill="#23364b" transform="rotate(-90 29 178)">I_D (mA)</text>
 <text x="365.5" y="318" font-family="Arial, Microsoft YaHei, sans-serif" font-size="15" text-anchor="middle" fill="#23364b">V_B (V)  →  more negative</text>
-<text x="99" y="350" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14" text-anchor="start" fill="#41576b">Cutoff at −3.343 V. The ideal cutoff region extends to more negative bias.</text>
+<text x="99" y="350" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14" text-anchor="start" fill="#41576b">Cutoff starts at −3.343 V and extends to the right.</text>
 <text x="99" y="372" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14" text-anchor="start" fill="#41576b">The curve remains at zero in cutoff.</text>
 </svg>

@@ -1,13 +1,15 @@
 # Detailed solution - R142
 
-**Approach.** Treat the supply variation as the small-signal input $v_{dd}$, with the fixed bias $V_B$ at ac ground. $M_1$ then reduces to $r_{O1}$, and the PMOS $M_2$, whose *source* moves with $v_{dd}$ while its gate stays fixed, injects $g_{m2}v_{dd}$ into the output. One KCL equation at the output gives the result.
+Treat the supply variation as the small-signal input $v_{dd}$, with the fixed bias $V_B$ at ac ground. $M_1$ then reduces to $r_{O1}$, and the PMOS $M_2$, whose *source* moves with $v_{dd}$ while its gate stays fixed, injects $g_{m2}v_{dd}$ into the output. One KCL equation at the output gives the result.
+
+Equation (3.147) prints $V_{in}$ in the denominator. In Fig. 3.21 the excitation is the supply perturbation $v_{dd}$, consistent with the $V_{DD}$ denominator in Eq. (3.49). The shared gate bias $V_B$ is fixed and is an AC ground. Assume both transistors are saturated and the output is unloaded.
 
 ### Step 1 — Small-signal model
 
-- **$M_1$**: gate ($V_B$) and source (ground) are at ac ground, so $v_{gs1} = 0$ and only $r_{O1}$ remains, from out to ground.
-- **$M_2$**: source at $v_{dd}$, gate at ac ground, so
+- $M_1$: gate ($V_B$) and source (ground) are at ac ground, so $v_{gs1} = 0$ and only $r_{O1}$ remains, from out to ground.
+- $M_2$: source at $v_{dd}$, gate at ac ground, so
 $$v_{sg2} = v_{dd} - 0 = v_{dd}.$$
-Its bulk moves with its source ($v_{sb2} = 0$), so there is **no body-effect current**. $M_2$ contributes $g_{m2}v_{sg2} = g_{m2}v_{dd}$ from the supply node into out, plus $r_{O2}$ between the supply node and out.
+Its bulk moves with its source ($v_{sb2} = 0$), so there is no body-effect current. $M_2$ contributes $g_{m2}v_{sg2} = g_{m2}v_{dd}$ from the supply node into out, plus $r_{O2}$ between the supply node and out.
 
 <!-- diagram: diagram-01.cir -->
 
@@ -45,12 +47,12 @@ the supply drives $(g_{m2} + 1/r_{O2})v_{dd}$ into the output, across the total 
 
 ### Step 4 — Interpretation and remarks
 
-- **Size of the effect.** For $g_{m2}r_{O2} \gg 1$, $v_{out}/v_{dd} \approx g_{m2}(r_{O1}\parallel r_{O2})$, of the order of the intrinsic gain. With $V_B$ as the signal input (both gates driven), the gain would be $-(g_{m1} + g_{m2})(r_{O1}\parallel r_{O2})$, so for $g_{m1} \approx g_{m2}$ the supply reaches the output with about half the signal gain: very poor supply rejection, because $V_B$ is referenced to ground and every change in $V_{DD}$ appears in $M_2$'s $V_{SG}$.
-- **Limit check.** With $g_{m2} = 0$ the result reduces to the resistive divider $r_{O1}/(r_{O1} + r_{O2})$, as expected.
-- **Body effect.** With the bulk at a fixed potential instead, the moving source would add $g_{mb2}v_{dd}$ in the same direction, replacing $g_{m2}$ by $g_{m2} + g_{mb2}$.
+- Size of the effect. For $g_{m2}r_{O2} \gg 1$, $v_{out}/v_{dd} \approx g_{m2}(r_{O1}\parallel r_{O2})$, of the order of the intrinsic gain. With $V_B$ driving both gates and the supply at AC ground, the gain would be $-(g_{m1} + g_{m2})(r_{O1}\parallel r_{O2})$, so when $g_{m2}r_{O2}\gg1$ and $g_{m1} \approx g_{m2}$ the supply reaches the output with about half the signal gain: very poor supply rejection, because $V_B$ is referenced to ground and every change in $V_{DD}$ appears in $M_2$'s $V_{SG}$.
+- Limit check. With $g_{m2} = 0$ the result reduces to the resistive divider $r_{O1}/(r_{O1} + r_{O2})$, as expected.
+- Body effect. With the bulk at a fixed potential instead, the moving source would add $g_{mb2}v_{dd}$ in the same direction, replacing $g_{m2}$ by $g_{m2} + g_{mb2}$.
 
 ### Result
 
 With $V_B$ at ac ground, $M_1$ acts as $r_{O1}$ to ground and $M_2$ sees $v_{sg2} = v_{dd}$, injecting $g_{m2}v_{dd} + (v_{dd} - v_{out})/r_{O2}$ into the output. KCL at the output gives
 
-$$\frac{V_{out}}{V_{DD}} = \frac{g_{m2}r_{O2} + 1}{r_{O2} + r_{O1}}\,r_{O1} = \left(g_{m2} + \frac{1}{r_{O2}}\right)(r_{O1}\parallel r_{O2}) \approx g_{m2}(r_{O1}\parallel r_{O2}).$$
+$$\frac{v_{out}}{v_{dd}} = \frac{g_{m2}r_{O2} + 1}{r_{O2} + r_{O1}}\,r_{O1} = \left(g_{m2} + \frac{1}{r_{O2}}\right)(r_{O1}\parallel r_{O2}).$$

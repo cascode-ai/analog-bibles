@@ -1,6 +1,6 @@
 # Detailed solution - R130
 
-**Approach.** Compute $g_m$, $r_O$ and $g_{mb}$ at $I_D = 0.5$ mA (the source sits $I_DR_S = 0.1$ V above the grounded bulk, so the body effect is present), derive the gain of a degenerated common-source (CS) stage with both $r_O$ and $g_{mb}$, and evaluate it. Comparing with the simplified formulas shows how much each effect matters.
+**Approach:** Compute $g_m$, $r_O$ and $g_{mb}$ at $I_D = 0.5$ mA (the source sits $I_DR_S = 0.1$ V above the grounded bulk, so the body effect is present), derive the gain of a degenerated common-source (CS) stage with both $r_O$ and $g_{mb}$, and evaluate it. Comparing with the simplified formulas shows how much each effect matters.
 
 ### Step 1 — Bias point and small-signal parameters
 
@@ -17,7 +17,7 @@ $$g_m = \sqrt{2\mu_nC_{ox}\frac{W}{L}I_D} = \sqrt{2\,(134\ \mu\mathrm{A/V^2})(10
 
 $$r_O = \frac{1}{\lambda I_D} = \frac{1}{(0.1\ \mathrm{V^{-1}})(0.5\ \mathrm{mA})} = 20\ \mathrm{k\Omega}.$$
 
-**Body effect**, $g_{mb} = \eta g_m$ with $\eta = \gamma/(2\sqrt{2|\phi_F| + V_{SB}})$:
+Body effect, $g_{mb} = \eta g_m$ with $\eta = \gamma/(2\sqrt{2|\phi_F| + V_{SB}})$:
 
 $$
 \begin{aligned}
@@ -27,7 +27,7 @@ g_m + g_{mb} &= 3.66 + 0.824 = 4.484\ \mathrm{mS}.
 \end{aligned}
 $$
 
-**Region check.** $V_{TH} = 0.7 + 0.45(\sqrt{1.0} - \sqrt{0.9}) = 0.7 + 0.45(1 - 0.9487) = 0.723$ V and $V_{ov} = \sqrt{2(0.5\ \mathrm{mA})/(13.4\ \mathrm{mA/V^2})} = 0.273$ V; $V_{DS} = 2 - 0.1 = 1.9$ V $> V_{ov}$, so $M_1$ is saturated ✓. (The input dc level is $V_{GS} + V_S = 0.723 + 0.273 + 0.1 = 1.10$ V.)
+**Region check:** $V_{TH} = 0.7 + 0.45(\sqrt{1.0} - \sqrt{0.9}) = 0.7 + 0.45(1 - 0.9487) = 0.723$ V and $V_{ov} = \sqrt{2(0.5\ \mathrm{mA})/(13.4\ \mathrm{mA/V^2})} = 0.273$ V; $V_{DS} = 2 - 0.1 = 1.9$ V $> V_{ov}$, so $M_1$ is saturated ✓. (The input dc level is $V_{GS} + V_S = 0.723 + 0.273 + 0.1 = 1.10$ V.)
 
 ### Step 2 — Small-signal model
 
@@ -53,7 +53,7 @@ $$i\left[r_O + (g_m + g_{mb})R_Sr_O + R_D + R_S\right] = g_mr_O\,v_{in},$$
 
 $$A_v = \frac{v_{out}}{v_{in}} = -\frac{g_mr_OR_D}{R_D + r_O + R_S + (g_m + g_{mb})R_Sr_O}.$$
 
-**Check.** For $r_O \to \infty$, $A_v \to -g_mR_D/[1 + (g_m + g_{mb})R_S]$, the familiar degenerated-CS result with body effect ✓.
+**Check:** For $r_O \to \infty$, $A_v \to -g_mR_D/[1 + (g_m + g_{mb})R_S]$, the familiar degenerated-CS result with body effect ✓.
 
 ### Step 4 — Numerical evaluation
 
@@ -78,11 +78,18 @@ $$A_v = -\frac{146.4\ \mathrm{k\Omega}}{40.14\ \mathrm{k\Omega}} \approx -3.65 .
 | $r_O$ only | $-g_mr_OR_D/(R_D + r_O + R_S + g_mR_Sr_O)$ | $-146.4/36.84 = -3.97$ |
 | both (this problem) | Step 3 | $-3.65$ |
 
-- **Body effect.** A rising $v_S$ also raises the threshold, so the degeneration factor becomes $1 + (g_m + g_{mb})R_S$ instead of $1 + g_mR_S$.
-- **Channel-length modulation.** $r_O$ connects drain and source rather than drain and ground, so the output swing feeds back to the source; with $R_D/r_O = 0.1$ it costs about 6 % (placing $r_O$ in parallel with $R_D$ instead gives $-3.51$).
+- **Body effect:** A rising $v_S$ also raises the threshold, so the degeneration factor becomes $1 + (g_m + g_{mb})R_S$ instead of $1 + g_mR_S$.
+- **Channel-length modulation:** $r_O$ connects drain and source rather than drain and ground, so the output swing feeds back to the source; with $R_D/r_O = 0.1$ it costs about 6 % (placing $r_O$ in parallel with $R_D$ instead gives $-3.51$).
 - Together they reduce the gain by about 14 % from $-4.23$. The ideal "$-R_D/R_S$" limit ($-10$) is far off, because $g_mR_S = 0.73$ is not much larger than 1.
 
-### Result
+### Differentiating the full saturation current
+
+With $I_D=\tfrac12\beta V_{ov}^2(1+\lambda V_{DS})$ evaluated at $V_{DS}=1.9$ V, the bias overdrive is $V_{ov}=\sqrt{2I_D/[\beta(1+\lambda V_{DS})]}\approx0.250$ V, which is below $V_{DS}$. Differentiating at that bias gives
+$$g_m=\frac{2I_D}{V_{ov}}=3.993\ \mathrm{mS},\qquad
+r_O=\frac{1+\lambda V_{DS}}{\lambda I_D}=23.8\ \mathrm{k\Omega}.$$
+The body-effect ratio still gives $g_{mb}=0.225g_m=0.898$ mS. The same node equations now give $A_v\approx-3.857$. A body-effect-only calculation can give a similar number, so the gain expression and the values of $g_{mb}$ and $r_O$ identify the model used.
+
+### Result (hand approximation)
 
 $$A_v = -\frac{g_mr_OR_D}{R_D + r_O + R_S + (g_m + g_{mb})R_Sr_O} \approx -3.65,$$
 

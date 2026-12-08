@@ -1,6 +1,7 @@
 # Golden Solution - R093
 
 ## Reference answer
+Use the first-order square-law model, neglecting channel-length modulation. For $i=1,2$, let $\beta_i=\mu_i C_{ox}(W/L)_i$, using NMOS mobility for $M_1$ and PMOS mobility for $M_2$.
 
 Let
 \[
@@ -39,12 +40,12 @@ Thus the output is obtained by solving this equation with the appropriate PMOS b
 \[
 \beta_1\!\left(xv-\frac{v^2}{2}\right)=J(v).
 \]
-These equations show why the curve is initially gentle, becomes steep after \(M_2\) saturates, and flattens when \(M_1\) enters triode. With \(\lambda=0\), the saturated-\(M_2\), saturated-\(M_1\) slope is approximately \(-g_{m1}R_D\).
+When both devices are saturated, the slope is $-g_{m1}R_D$. In the illustrated sequence the curve steepens as $M_2$ enters saturation, then flattens in triode as the channel conductance of $M_1$ grows.
 
 The transition points are found by substituting the boundary condition into the same KCL.
 
 - \(M_1\) turns on at \(V_{in}=0.7\ \mathrm V\).
-- \(M_2\) saturation is reached at \(v=v_P\). If \(M_1\) is still saturated there,
+- For \(b>0\) and \(0<v_P<V_{DD}\), \(M_2\) saturation is reached if the output falls to \(v=v_P\). If \(M_1\) is still saturated there,
   \[
   x_P=\sqrt{\frac{2J(v_P)}{\beta_1}},\qquad V_{in,P}=0.7+x_P.
   \]
@@ -52,7 +53,7 @@ The transition points are found by substituting the boundary condition into the 
   \[
   x_P=\frac{v_P}{2}+\frac{J(v_P)}{\beta_1v_P}.
   \]
-- \(M_1\) triode entry is found from \(v=x\). If \(M_2\) is saturated at that point,
+- \(M_1\) triode entry is found from \(v=x_T\) and \(\beta_1x_T^2/2=J(x_T)\), evaluating \(J\) with the actual \(M_2\) branch. If \(M_2\) is saturated at that point,
   \[
   \frac12\beta_1x_T^2=\frac{3-x_T}{R_D}+I_2,\qquad
   V_{in,T}=0.7+x_T.
@@ -64,7 +65,7 @@ Only boundaries inside \(0\le V_{in}\le3\ \mathrm V\) are retained. Their order 
 
 ## Grading notes
 
-- +2 for a correct KCL-based derivation, \(V_{out}=V_{DD}\) up to \(V_{in}=0.7\ \mathrm V\), the PMOS triode-to-saturation boundary \(V_{out}=V_b+0.8\ \mathrm V\), NMOS triode entry at \(V_{out}=V_{in}-0.7\ \mathrm V\), and the corresponding inverting curve. Equivalent symbolic rearrangements and numerical values within rounding are accepted.
+- +2 for a correct KCL-based curve, \(V_{out}=V_{DD}\) up to \(V_{in}=0.7\ \mathrm V\), and the region tests \(V_{out}=V_b+0.8\ \mathrm V\) for PMOS saturation and \(V_{out}=V_{in}-0.7\ \mathrm V\) for NMOS triode entry where applicable. Mark transitions reached in the scan. Equivalent symbolic rearrangements and numerical values within rounding are accepted.
 - +1 for the correct overall curve with one transition condition missing or one region mislabeled.
 - 0 for a correct inverting shape with transition points unsupported or omitted.
 - −2 for asserting a non-inverting characteristic, \(V_{out}<V_{DD}\) while \(M_1\) is off, or treating \(M_2\) as an NMOS or as the input device.

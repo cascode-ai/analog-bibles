@@ -1,6 +1,7 @@
 # Detailed solution - R093
 
 **Approach:** $M_1$ is the common-source input device; its load is $R_D$ in parallel with the PMOS $M_2$, whose gate is held at $V_b$. Write KCL at the output and follow both transistors as $V_{in}$ rises: $M_2$ goes from triode (a small resistor) to saturation (a constant current source), and $M_1$ from cutoff to saturation to triode. The slopes at the two device boundaries follow from the square-law currents.
+Use the first-order square-law model, neglecting channel-length modulation. For $i=1,2$, let $\beta_i=\mu_i C_{ox}(W/L)_i$, using NMOS mobility for $M_1$ and PMOS mobility for $M_2$.
 
 ### Step 1 — The bias of $M_2$ and KCL at the output
 

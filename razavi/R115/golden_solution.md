@@ -4,8 +4,8 @@
 
 $A_v = \dfrac{(1 + g_{m1}r_{O1})R_L}{r_{O1} + R_L}$ with $R_L = r_{O2} + r_{O3} + g_{m2}r_{O2}r_{O3}$ (the PMOS cascode load); when $R_L \gg r_{O1}$, $A_v \approx 1 + g_{m1}r_{O1}$ (non-inverting).
 
-- $M_1$ is an NMOS common-gate stage (gate at $V_{b1}$, source driven by $v_{in}$, drain at the output); $M_2$–$M_3$ form a PMOS cascode current source of output resistance $R_L$.
-- KCL at the output (zero source resistance): $(v_{out} - v_{in})/r_{O1} - g_{m1}v_{in} + v_{out}/R_L = 0$ → $v_{out}(1/R_L + 1/r_{O1}) = v_{in}(g_{m1} + 1/r_{O1})$.
+- $v_{in}$ is the small-signal voltage at the source port of the common-gate device $M_1$. Its gate is at AC ground and its drain is the output.
+- Output KCL gives $(v_{out}-v_{in})/r_{O1}-g_{m1}v_{in}+v_{out}/R_L=0$.
 
 ## Grading notes
 

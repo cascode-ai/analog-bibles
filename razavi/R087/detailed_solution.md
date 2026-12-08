@@ -1,6 +1,6 @@
 # Detailed solution - R087
 
-**Approach:** The output swing fixes the sum of the two overdrives. The gain $g_{m1}(r_{O1}\|r_{O2})$ reduces to $2/[(\lambda_1 + \lambda_2)V_{ov1}]$ and, because $\lambda \propto 1/L$, constrains the two channel lengths for a chosen $V_{ov1}$. The square law at 1 mA then gives the widths. There are more unknowns ($W_1$, $L_1$, $W_2$, $L_2$) than constraints, so we state the free choices and present one complete design.
+**Approach:** The output swing fixes the sum of the two overdrives. The small-signal gain constrains $V_{ov1}$ and the two channel-length modulation coefficients. Use a first-order model to choose one set of lengths and overdrives, then use the 1 mA bias current to calculate the widths.
 
 ### Step 1 — Swing constraint
 
@@ -44,7 +44,7 @@ r_{O1}\|r_{O2} &= \frac{1}{1/r_{O1} + 1/r_{O2}} = \frac{1}{\lambda_1I_D + \lambd
 \end{aligned}
 $$
 
-The bias current cancels: the gain depends only on $V_{ov1}$ and on the channel lengths through
+The bias current cancels. For the following example, assume $\lambda\propto 1/L$ and take the Table 2.1 coefficients at a reference length of $0.5\ \mu\mathrm m$. The exercise leaves the length dependence and reference length unspecified. Under this design assumption,
 
 $$\lambda_1 = (0.1\ \mathrm{V^{-1}})\frac{0.5\ \mu\mathrm{m}}{L_1} = \frac{0.05\ \mu\mathrm{m/V}}{L_1}, \qquad \lambda_2 = (0.2\ \mathrm{V^{-1}})\frac{0.5\ \mu\mathrm{m}}{L_2} = \frac{0.1\ \mu\mathrm{m/V}}{L_2} .$$
 
@@ -121,14 +121,16 @@ With $L_1 = L_2 = L = (7.5\ \mu\mathrm{m/V})V_{ov1}$, other splits of the 0.8-V 
 | 0.3 V | 0.5 V | 2.25 μm | 166, 373 μm | 208, 469 μm | 15 kΩ | 6.7 mS |
 | 0.2 V | 0.6 V | 1.5 μm | 373, 560 μm | 145, 217 μm | 10 kΩ | 10 mS |
 
-All three give $|A_v| = 100$ and a 2.2-V swing. A smaller $V_{ov1}$ allows shorter channels (larger $g_{m1}$) at the cost of a wider $M_1$, while the PMOS, with its larger overdrive, becomes smaller. Unequal lengths are also allowed, as long as $(\lambda_1 + \lambda_2)V_{ov1} = 0.02$, i.e. $V_{ov1}\,(0.05\ \mu\mathrm{m}/L_1 + 0.1\ \mu\mathrm{m}/L_2) = 0.02\ \mathrm{V}$.
+All three give $|A_v|=100$ and a 2.2-V swing under the stated scaling model. Unequal lengths also work provided $(\lambda_1+\lambda_2)V_{ov1}=0.02$.
+
+If the tabulated coefficients are used directly as fixed values, the same leading-order gain formula gives $V_{ov1}=2/[100(0.1+0.2)]\approx0.0667$ V and the swing gives $|V_{ov2}|\approx0.7333$ V. The square law then gives $(W/L)_1\approx3358$ and $(W/L)_2\approx96.8$. For instance, choosing both lengths as $0.5\ \mu\mathrm m$ gives widths of about $1679\ \mu\mathrm m$ and $48.4\ \mu\mathrm m$. At 1 mA, this model gives $g_{m1}\approx30$ mS, $r_{O1}\parallel r_{O2}\approx3.33$ kΩ, and a nominal swing from 0.0667 to 2.2667 V. This asymmetric solution uses the same first-order estimates for gain and sizing.
 
 ### Result
 
 Two constraints define the design:
 
 - Swing: $V_{DD} - V_{ov1} - |V_{ov2}| = 2.2$ V, so $V_{ov1} + |V_{ov2}| = 0.8$ V.
-- Gain: $g_{m1}(r_{O1}\|r_{O2}) = \dfrac{2}{(\lambda_1 + \lambda_2)V_{ov1}} = 100$, with $\lambda_1 = (0.05\ \mu\mathrm{m/V})/L_1$ and $\lambda_2 = (0.1\ \mu\mathrm{m/V})/L_2$. With $L_1 = L_2 = L$: $L = (7.5\ \mu\mathrm{m/V})\,V_{ov1}$.
+- Gain: $g_{m1}(r_{O1}\|r_{O2})=\dfrac{2}{(\lambda_1+\lambda_2)V_{ov1}}=100$. In the example with the $1/L$ model calibrated at $0.5\ \mu\mathrm m$, equal lengths give $L=(7.5\ \mu\mathrm{m/V})V_{ov1}$.
 
 One complete design (equal overdrives of 0.4 V, equal lengths):
 
@@ -136,7 +138,7 @@ $$M_1:\ W_1/L_1 \approx 280\ \mu\mathrm{m}/3\ \mu\mathrm{m}\ (93.3), \qquad M_2:
 
 giving $g_{m1} = 5$ mS, $r_{O1} = 60\ \mathrm{k}\Omega$, $r_{O2} = 30\ \mathrm{k}\Omega$ and a gain of $5\ \mathrm{mS}\times20\ \mathrm{k}\Omega = 100$. Another valid choice is $V_{ov1} = 0.2$ V, $|V_{ov2}| = 0.6$ V, $L = 1.5$ μm, $W_1 \approx 560$ μm, $W_2 \approx 217$ μm.
 
-**Common mistake:** Keeping $\lambda$ at its $L = 0.5$ μm values: then $\lambda_1 + \lambda_2 = 0.3\ \mathrm{V^{-1}}$ and the gain stays far below 100 (16.7 at $V_{ov1} = 0.4$ V). For a fixed overdrive, select the lengths using the gain constraint and determine the widths from the bias current.
+**Common mistake:** Changing the channel-length model without rechecking the gain. For instance, with the fixed tabulated coefficients, $V_{ov1}=0.4$ V gives a gain magnitude of 16.7. A different coefficient model requires rechecking the overdrives and dimensions together.
 
 **Common mistake:** Putting threshold voltages into the swing budget, e.g. taking the lowest output as $V_{TH}$ or $V_{in}$. The limits $V_{out} \ge V_{ov1}$ and $V_{DD} - V_{out} \ge |V_{ov2}|$ contain only overdrives.
 

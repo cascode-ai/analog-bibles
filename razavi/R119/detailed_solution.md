@@ -40,11 +40,11 @@ Dividing numerator and denominator by $g_{m2}r_{O1}r_{O2}$:
 
 $$A_v = \frac{1}{1 + \dfrac{1}{g_{m2}r_{O2}} + \dfrac{1}{g_{m2}r_{O1}} + \dfrac{r_{O3}}{g_{m2}r_{O1}r_{O2}}}.$$
 
-Each small term is of order $1/(g_mr_O) \ll 1$, so
+Let $\epsilon=(r_{O1}+r_{O2}+r_{O3})/(g_{m2}r_{O1}r_{O2})$, so $A_v=1/(1+\epsilon)$. For $\epsilon\ll1$, the first-order expansion is
 
-$$A_v \approx 1 - \frac{1}{g_{m2}r_{O2}} - \frac{1}{g_{m2}r_{O1}} - \frac{r_{O3}}{g_{m2}r_{O1}r_{O2}}:$$
+$$A_v\approx 1-\epsilon=1-\frac{1}{g_{m2}r_{O2}}-\frac{1}{g_{m2}r_{O1}}-\frac{r_{O3}}{g_{m2}r_{O1}r_{O2}}.$$
 
-slightly below 1. For example, with $r_{O1} = r_{O2} = r_{O3}$ and $g_{m2}r_{O2} = 50$, $A_v = 50/(3 + 50) \approx 0.94$.
+For example, with equal output resistances and $g_{m2}r_{O2}=50$, $\epsilon=0.06$ and the exact gain is $50/53\approx0.94$.
 
 Comparison with a grounded drain. With $r_{O3} \to 0$, dividing numerator and denominator by $r_{O1} + r_{O2}$,
 
@@ -56,10 +56,10 @@ the standard follower gain with load $r_{O1}\parallel r_{O2}$. The extra $r_{O3}
 
 $$A_v = \frac{g_{m2}r_{O1}r_{O2}}{r_{O1} + r_{O2} + r_{O3} + g_{m2}r_{O1}r_{O2}},$$
 
-a positive gain slightly below 1 (the shortfall is of order $1/(g_mr_O)$).
+For finite positive parameters, $0<A_v<1$. It is close to 1 when $\epsilon\ll1$.
 
 Common mistake. Reading the output at the drain of $M_2$, or giving an inverting gain. The output is the source of $M_2$ (and the drain of $M_1$), so $v_{out}$ moves with $v_{in}$.
 
-Common mistake. Treating the drain of $M_2$ as ac ground without saying so, which drops $r_{O3}$ and gives $g_{m2}r_{O1}r_{O2}/(r_{O1} + r_{O2} + g_{m2}r_{O1}r_{O2})$. That is a reasonable *approximation*, but the drain node moves and $r_{O3}$ belongs in the exact denominator.
+Omitting the drain resistance amounts to replacing the denominator by $r_{O1}+r_{O2}+g_{m2}r_{O1}r_{O2}$. This approximation requires $r_{O3}\ll r_{O1}+r_{O2}+g_{m2}r_{O1}r_{O2}$.
 
 Common mistake. A gain of exactly 1 or larger. With finite $r_O$'s, part of $v_{in}$ always appears across $v_{gs2}$, so $A_v < 1$.

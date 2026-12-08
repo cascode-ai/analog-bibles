@@ -4,7 +4,11 @@ Approach: Impose $V_{DS1} = V_{GS1} - V_{TH} - 50$ mV, equate the triode current
 
 ### Step 1 — Device parameters and the "50 mV into triode" condition
 
-$M_2$ is diode-connected with its source at the output, so $V_{GS2} = V_{DS2} = V_{DD} - V_{out}$, and both devices carry the same current. With $\lambda = \gamma = 0$, $V_{TH} = 0.7$ V for both, and
+$M_2$ is diode-connected with its source at the output, so $V_{GS2} = V_{DS2} = V_{DD} - V_{out}$, and both devices carry the same current. With $\lambda = \gamma = 0$, $V_{TH} = 0.7$ V for both.
+
+Table 2.1 gives $\mu_n=350\ \mathrm{cm^2/(V\cdot s)}=0.035\ \mathrm{m^2/(V\cdot s)}$ and an oxide thickness $t_{ox}=9\ \mathrm{nm}$. Then $C_{ox}\simeq 3.9\varepsilon_0/t_{ox}\simeq 3.84\times10^{-3}\ \mathrm{F/m^2}$, so $\mu_nC_{ox}\simeq134\ \mu\mathrm{A/V^2}$.
+
+The two device coefficients follow from $\beta=\mu_nC_{ox}(W/L)$.
 
 $$
 \begin{aligned}

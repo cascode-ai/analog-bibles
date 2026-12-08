@@ -22,7 +22,7 @@ This is exactly the expression found when $I_D$ is held constant and $W$ is adju
 
 ### Step 3 — Shape of the curve versus $V_{GS}$
 
-The plotted points have $V_{ov}>0$ and assume $V_{DS}\geq V_{ov}$. The example uses $V_{TH}=0.7$ V. The solid curves start at $V_{GS}=0.8$ V ($V_{ov}=0.1$ V). The shaded interval requires a separate transition model.
+The plotted points have $V_{ov}>0$ and assume $V_{DS}\geq V_{ov}$. The example uses $V_{TH}=0.7$ V. The solid gain curve starts at $V_{GS}=0.8$ V ($V_{ov}=0.1$ V). The shaded interval requires a separate transition model.
 
 ![Intrinsic gain g_m r_O](/q/R075/solution-gain.svg)
 - Decreasing hyperbola, with $g_mr_O\cdot(V_{GS} - V_{TH}) = 2/\lambda$ constant.
@@ -51,11 +51,7 @@ $g_m$ increases tenfold over this range while $r_O$ drops a hundredfold, so the 
 
 ### Step 4 — Behaviour near threshold
 
-Close to $V_{TH}$ the device leaves strong inversion. In weak inversion $g_m = I_D/(\zeta V_T)$ (subthreshold slope factor $\zeta \approx 1.5$, thermal voltage $V_T \approx 26$ mV), so with $r_O = 1/(\lambda I_D)$:
-
-$$g_mr_O \approx \frac{1}{\lambda\zeta V_T} \approx \frac{1}{(0.1)(1.5)(0.026)} \approx 256 .$$
-
-This is a weak-inversion estimate using the same $\lambda$. The square-law hyperbola reaches the same gain at $V_{ov}=2\zeta V_T\approx78$ mV. The transition requires a separate model.
+At very small overdrive the device leaves strong inversion. The gain in the shaded interval requires a transition or weak-inversion model.
 
 ### Result
 
@@ -63,7 +59,7 @@ With $W$ and $L$ fixed, $g_m = \beta(V_{GS} - V_{TH})$ rises linearly while $r_O
 
 $$g_mr_O = \frac{2}{\lambda\,(V_{GS} - V_{TH})},$$
 
-a decreasing hyperbola versus $V_{GS}$ with a vertical asymptote at $V_{GS} = V_{TH}$, the same curve as for constant drain current (e.g. 100, 40 and 20 at overdrives of 0.2, 0.5 and 1 V for $\lambda = 0.1\ \mathrm{V^{-1}}$). In practice weak inversion limits it near $1/(\lambda\zeta V_T)$ close to threshold.
+a decreasing hyperbola versus $V_{GS}$ with a vertical asymptote at $V_{GS} = V_{TH}$, the same curve as for constant drain current (e.g. 100, 40 and 20 at overdrives of 0.2, 0.5 and 1 V for $\lambda = 0.1\ \mathrm{V^{-1}}$).
 
 Common mistake: Concluding that the intrinsic gain rises with $V_{GS}$ because $g_m$ rises. The current rises faster (as $V_{ov}^2$), and $r_O = 1/(\lambda I_D)$ falls accordingly, so the product decreases.
 

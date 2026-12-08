@@ -28,53 +28,20 @@ $$g_{m1}v_{in} + g_{m2}v_A + \frac{v_A}{r_{O1}} + \frac{v_{out}}{r_{O2}} = 0. \t
 
 ### 第 3 步 — 求解增益
 
-由式 (1) 求 $v_A$：合并 $v_{out}$ 项和 $v_A$ 项：
-
-$$v_{out}\left(\frac{1}{R_D} + \frac{1}{r_{O2}}\right) = v_A\left(\frac{1}{R_D} - g_{m2}\right).$$
-
-两边同乘 $R_Dr_{O2}$：
-
-$$v_{out}\,(r_{O2} + R_D) = v_A\,r_{O2}\,(1 - g_{m2}R_D),$$
-
-$$v_A = \frac{(r_{O2} + R_D)}{r_{O2}(1 - g_{m2}R_D)}\,v_{out}. \tag{4}$$
-
-将式 (4) 代入式 (3)： 把式 (3) 写成
-
-$$g_{m1}v_{in} + v_A\,\frac{1 + g_{m2}r_{O1}}{r_{O1}} + \frac{v_{out}}{r_{O2}} = 0$$
-
-并代入 $v_A$：
-
-$$g_{m1}v_{in} + \frac{(r_{O2} + R_D)(1 + g_{m2}r_{O1})}{r_{O1}r_{O2}(1 - g_{m2}R_D)}\,v_{out} + \frac{v_{out}}{r_{O2}} = 0.$$
-
-每一项都乘以 $r_{O1}r_{O2}(1 - g_{m2}R_D)$：
-
-$$g_{m1}r_{O1}r_{O2}(1 - g_{m2}R_D)\,v_{in} + (r_{O2} + R_D)(1 + g_{m2}r_{O1})\,v_{out} + r_{O1}(1 - g_{m2}R_D)\,v_{out} = 0.$$
-
-$v_{out}$ 的系数： 展开两个乘积，
-
-$$
-\begin{aligned}
-(r_{O2} + R_D)(1 + g_{m2}r_{O1}) &= r_{O2} + g_{m2}r_{O1}r_{O2} + R_D + g_{m2}r_{O1}R_D,\\
-r_{O1}(1 - g_{m2}R_D) &= r_{O1} - g_{m2}r_{O1}R_D ,
-\end{aligned}
-$$
-
-两者相加，$g_{m2}r_{O1}R_D$ 项相互抵消：
-
-$$v_{out}\text{ 的系数} = R_D + r_{O1} + r_{O2} + g_{m2}r_{O1}r_{O2}.$$
-
-所以
-
-$$(R_D + r_{O1} + r_{O2} + g_{m2}r_{O1}r_{O2})\,v_{out} = -g_{m1}r_{O1}r_{O2}(1 - g_{m2}R_D)\,v_{in} = g_{m1}r_{O1}r_{O2}(g_{m2}R_D - 1)\,v_{in},$$
-
-$$A_v = \frac{v_{out}}{v_{in}} = \frac{g_{m1}r_{O1}r_{O2}\,(g_{m2}R_D - 1)}{R_D + r_{O1} + r_{O2} + g_{m2}r_{O1}r_{O2}}.$$
+由式 (1) 得
+$$v_{out}=Kv_A,\qquad K=\frac{r_{O2}(1-g_{m2}R_D)}{r_{O2}+R_D}.$$
+代入式 (3)：
+$$g_{m1}v_{in}+\left(g_{m2}+\frac1{r_{O1}}+\frac{K}{r_{O2}}\right)v_A=0.$$
+将括号内各项通分到 $r_{O1}(r_{O2}+R_D)$，两个 $g_{m2}r_{O1}R_D$ 项相消。把所得的 $v_A/v_{in}$ 乘以 $K$，得到
+$$A_v=\frac{g_{m1}r_{O1}r_{O2}(g_{m2}R_D-1)}{R_D+r_{O1}+r_{O2}+g_{m2}r_{O1}r_{O2}}.$$
+在 $g_{m2}R_D=1$ 时，$K=0$、$v_{out}=0$。式 (3) 仍给出 $v_A/v_{in}=-g_{m1}/(g_{m2}+1/r_{O1})$。
 
 ### 第 4 步 — 用极限情况验证
 
 - $R_D = 0$：$A$ 与输出端合并，$M_2$ 成为二极管连接负载：
 $$A_v = \frac{-g_{m1}r_{O1}r_{O2}}{r_{O1} + r_{O2} + g_{m2}r_{O1}r_{O2}} = -g_{m1}\left(\frac{1}{g_{m2}}\,\Big\|\,r_{O1}\,\Big\|\,r_{O2}\right),$$
 这正是熟悉的带二极管连接负载的共源级（common-source stage，CS）增益。✓
-- $R_D \to \infty$：$R_D$ 中没有信号电流：$v_A = -g_{m1}r_{O1}v_{in}$，$v_{out} = -g_{m2}r_{O2}v_A$。由公式得 $A_v \to g_{m1}r_{O1}r_{O2}g_{m2}R_D/R_D = g_{m1}g_{m2}r_{O1}r_{O2}$，即两个级联的共源级。✓
+- 固定小信号参数时，形式极限 $R_D\to\infty$ 给出 $v_A=-g_{m1}r_{O1}v_{in}$、$v_{out}=-g_{m2}r_{O2}v_A$，所以 $A_v\to g_{m1}g_{m2}r_{O1}r_{O2}$。实际电路中改变 $R_D$ 也会改变直流偏置，两管的饱和条件可能随之失效。
 
 ### 第 5 步 — 大 $r_O$ 近似与直观理解
 

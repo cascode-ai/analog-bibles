@@ -2,16 +2,14 @@
 
 ## Reference answer
 
-$I_X$ decreases monotonically to zero at $V_X = V_{DD}$: a quadratic-plus-linear part while $M_2$ conducts, then a straight line (resistors only) after $M_2$ turns off at $V_{X1} = V_{DD} - 0.8(R_1+R_2)/R_1$.
+Use $\lambda_p=0.2\,\mathrm{V^{-1}}$ from Table 2.1 and $V_{DD}=3\,\mathrm V$.
 
-- No gate current: the gate is at the $R_1$–$R_2$ tap between $V_{DD}$ and $V_X$, so $V_{SG2} = (V_{DD} - V_X)R_1/(R_1+R_2)$ and $V_{SD2} = V_{DD} - V_X \ge V_{SG2}$: $M_2$ is saturated whenever it is on.
-- $V_X < V_{X1}$: $I_X = \dfrac{V_{DD} - V_X}{R_1+R_2} + \tfrac12\beta_p\left[(V_{DD} - V_X)\dfrac{R_1}{R_1+R_2} - 0.8\right]^2$; at $V_X = 0$: $3/(R_1+R_2) + \tfrac12\beta_p[3R_1/(R_1+R_2) - 0.8]^2$.
-- $V_{X1} \le V_X \le 3$ V: $M_2$ off, $I_X = (3 - V_X)/(R_1+R_2)$, a straight line to zero at $V_X = 3$ V. The transistor current joins tangentially (square law).
-- If $3R_1/(R_1+R_2) < 0.8$ V, $M_2$ never turns on and $I_X$ is the resistor line throughout.
+Let $d=3\,\mathrm V-V_X$, $R=R_1+R_2$, $k=R_1/R$, $\beta_p=\mu_pC_{ox}(W/L)_2$, $|V_{THp}|=0.8\,\mathrm V$, and $[z]_+=\max(z,0)$. The divider sets $V_{SG2}=kd\le V_{SD2}=d$. Thus $M_2$ is saturated whenever it conducts, and the two branch currents flow in the indicated direction:
+$$I_X=\frac dR+\frac{\beta_p}{2}[kd-0.8\,\mathrm V]_+^2(1+\lambda_p d).$$
+The curve decreases to zero at 3 V. If $3\,\mathrm V\cdot k>0.8$ V, $M_2$ cuts off at $V_{X1}=3\,\mathrm V-(0.8\,\mathrm V)/k$ and the curve joins the line $d/R$ tangentially. If $3\,\mathrm V\cdot k\le0.8$ V, the resistor line applies throughout.
 
-
-![Answer plot](/q/R102/solution-01.svg)
+![Illustrative characteristic](/q/R102/solution-01.svg)
 
 ## Grading notes
 
-+2: correct $V_{SG2}$ (fraction $R_1/(R_1+R_2)$ of $V_{DD} - V_X$), $M_2$ saturated when on, cutoff at $V_X = V_{DD} - |V_{THP}|(R_1+R_2)/R_1$, the resistor current $(V_{DD} - V_X)/(R_1+R_2)$ included, decreasing to zero at $V_{DD}$. +1: the cutoff expression slipped, otherwise correct. 0: the resistor current $(V_{DD} - V_X)/(R_1+R_2)$ omitted from $I_X$ (a branch of the circuit missed, so that $I_X$ is claimed to be zero after $M_2$ turns off) with the divider ratio, saturation and cutoff point right; or shape right but regions or cutoff wrong. -2 (asserted as fact): $I_X$ increasing with $V_X$, divider ratio inverted so as to change the cutoff, $M_2$ claimed in triode, or body effect attributed to $M_2$.
++2 for the divider ratio, saturation argument, both branch currents and the applicable cutoff or justified all-resistor case, with the curve consistent with the stated model. +1 for one missing boundary or the tangent connection omitted from an otherwise correct sketch. 0 for omitting an active resistor or transistor branch, or giving the trend without correct region reasoning. −2 for asserting an increasing curve, a reversed divider that moves the cutoff, or triode operation of $M_2$ when on.

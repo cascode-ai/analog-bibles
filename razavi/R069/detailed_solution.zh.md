@@ -2,7 +2,9 @@
 
 ### 第 1 步 — 写出目标偏置下的漏极电流
 
-源极和衬底接地，所以 $V_{GS}=V_{in}$，$V_{DS}=V_{out}$。定义过驱动电压 $V_{ov}=V_{GS}-V_{TH}$，并令电压差 $\delta=V_{ov}-V_{DS}=0.050\ \mathrm{V}$。题目给定了这一电压差，所以 $V_{out}=V_{ov}-\delta$。
+源极和衬底接地，所以 $V_{GS}=V_{in}$，$V_{DS}=V_{out}$。定义过驱动电压 $V_{ov}=V_{GS}-V_{TH}$。饱和边界为 $V_{DS}=V_{ov}$。进入线性区 50 mV 表示在该偏置的 $V_{GS}$ 下，$V_{DS}$ 比饱和边界低 50 mV，因此取 $\delta=V_{ov}-V_{DS}=0.050\ \mathrm{V}$，$V_{out}=V_{ov}-\delta$。
+
+表 2.1 给出 $\mu_n=350\ \mathrm{cm^2/(V\cdot s)}=0.035\ \mathrm{m^2/(V\cdot s)}$ 和 $t_{ox}=9\ \mathrm{nm}$。取 $\epsilon_{ox}\approx3.9\epsilon_0$，由 $C_{ox}=\epsilon_{ox}/t_{ox}$ 得 $\mu_nC_{ox}\approx134.3\ \mathrm{\mu A/V^2}$，下文取 $134\ \mathrm{\mu A/V^2}$。
 
 当 $\lambda=0$ 且 $0<V_{DS}<V_{ov}$ 时，漏极电流满足线性区平方律模型：
 
@@ -10,7 +12,7 @@ $$I_D=\beta\left(V_{ov}V_{DS}-\frac{V_{DS}^2}{2}\right)
 =\frac{\beta}{2}\left[V_{ov}^2-(V_{ov}-V_{DS})^2\right]
 =\frac{\beta}{2}(V_{ov}^2-\delta^2),$$
 
-其中 $\beta=\mu_nC_{ox}(W/L)_1=(134\ \mu\mathrm{A/V^2})(50/0.5)=13.4\ \mathrm{mA/V^2}$。配方后，可以直接把题给电压差代入电流式。
+其中 $\beta=\mu_nC_{ox}(W/L)_1=(134\ \mu\mathrm{A/V^2})(50/0.5)=13.4\ \mathrm{mA/V^2}$。配方后，可以直接把该偏置电压差代入电流式。
 
 ### 第 2 步 — 用负载线求输入电压
 

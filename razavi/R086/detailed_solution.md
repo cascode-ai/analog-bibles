@@ -13,7 +13,7 @@ I_1 &= I_S + |I_{D2}|\\
 \end{aligned}
 $$
 
-As $I_S$ grows from 0 to $0.75I_1$, the current in $M_2$ falls from $I_1$ to $0.25I_1$. $M_1$ is saturated (given), and $M_2$ ($V_{SD2} = V_{SG2}$) is saturated while it conducts.
+As $I_S$ grows from 0 to $0.75I_1$, keep the DC input bias fixed. Because $M_1$ stays saturated and channel-length modulation is neglected, its drain current $I_1$ is independent of the output voltage. The current in $M_2$ falls from $I_1$ to $0.25I_1$, and the diode-connected $M_2$ is saturated while it conducts.
 
 In the small-signal model, $M_1$ draws $g_{m1}v_{in}$ from $out$, the diode-connected $M_2$ is a resistance $1/g_{m2}$ to ac ground, and $I_S$ is open. KCL at $out$:
 

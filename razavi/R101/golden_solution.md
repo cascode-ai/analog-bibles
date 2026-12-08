@@ -2,17 +2,15 @@
 
 ## Reference answer
 
-$I_X = I_{D1} - (V_{DD} - V_X)/R_D$: it starts at $-V_{DD}/R_D$, rises (steeply while $M_1$ is in triode), and above $V_X = V_b - 0.7$ V becomes a straight line of slope $1/R_D$ reaching $I_1 = \tfrac12\beta(V_b - 0.7)^2$ at $V_X = V_{DD}$.
+Use $\lambda_n=0.1\,\mathrm{V^{-1}}$ from Table 2.1 and $V_{DD}=3\,\mathrm V$.
 
-- KCL at the drain: $I_X + (V_{DD} - V_X)/R_D = I_{D1}$.
-- $V_X = 0$: $I_{D1} = 0$ ($V_{DS} = 0$), $I_X = -3\ \mathrm{V}/R_D$.
-- $0 < V_X < V_b - 0.7$ V: triode, $I_{D1} = \beta[(V_b - 0.7)V_X - V_X^2/2]$; slope $\beta(V_b - 0.7 - V_X) + 1/R_D$, decreasing to $1/R_D$ at the edge.
-- $V_X \ge V_b - 0.7$ V: saturation, $I_{D1} = I_1$; $I_X = I_1 - (3 - V_X)/R_D$ (slope $1/R_D$, plus $\lambda I_1$ if channel-length modulation is included).
-- Zero crossing where $I_{D1} = (3 - V_X)/R_D$. If $V_b \le 0.7$ V, $M_1$ is off and $I_X = (V_X - 3)/R_D$.
+For the current direction shown, $I_X=I_{D1}-(3\,\mathrm V-V_X)/R_D$. Let $a=V_b-0.7\,\mathrm V$ and $\beta=\mu_nC_{ox}(W/L)_1$. When $a>0$, use $I_{D1}=\beta(aV_X-V_X^2/2)(1+\lambda_n V_X)$ below $V_X=a$ and $I_{D1}=I_0(1+\lambda_n V_X)$ above it, with $I_0=\beta a^2/2$. Only mark this boundary if reached.
 
+- The curve rises from $-3\,\mathrm V/R_D$. In saturation it is a line of slope $1/R_D+\lambda_n I_0$. If the sweep ends in saturation, $I_X(3\,\mathrm V)=I_0(1+\lambda_n\,3\,\mathrm V)$. Find the zero where $I_{D1}=(3\,\mathrm V-V_X)/R_D$.
+- For $a\le0$, the whole curve is the resistor line up to $I_X=0$ at 3 V.
 
-![Answer plot](/q/R101/solution-01.svg)
+![Illustrative characteristic](/q/R101/solution-01.svg)
 
 ## Grading notes
 
-+2: correct KCL ($I_X = I_{D1} - (V_{DD} - V_X)/R_D$), $I_X(0) = -V_{DD}/R_D$, triode region up to $V_X = V_b - V_{TH}$ with decreasing slope, then a line of slope $1/R_D$ ending at $I_1$ at $V_X = V_{DD}$. +1: correct shape with one feature missing (e.g., the initial value or the slope after saturation). 0: only the transistor current or only the resistor current considered. -2 (asserted as fact): $I_X$ decreasing with $V_X$, sign convention reversed without statement so that the curve is mirrored, or $M_1$ claimed saturated at $V_X = 0$ with nonzero current.
++2 for the signed KCL, starting current, applicable regions and model-consistent slopes and endpoint, including the resistor-only branch when justified. +1 for the correct curve with one applicable feature missing. 0 for omitting an active branch. −2 for reversing the indicated current or claiming nonzero drain current at $V_X=0$. With explicit $\lambda=0$, the saturated slope and maximum-sweep endpoint in saturation are $1/R_D$ and $I_0$.
