@@ -64,15 +64,15 @@ $W/L$ 每增大到四倍（5 → 20 → 80），本征增益就翻一番（31.6 
 
 - 以 $W/L$ 为横轴，曲线是一条平方根曲线：$g_mr_O = k\sqrt{W/L}$，其中 $k = \lambda^{-1}\sqrt{2\mu C_{ox}/I_D}$。它单调上升且向下凹（concave down）：其斜率 $k/(2\sqrt{W/L})$ 随 $W/L$ 增大而减小。外推时它经过原点；在双对数坐标中，它是一条斜率为 $1/2$ 的直线。
 - $W/L$ 较小时：过驱动电压变大（示例中 $W/L = 5$ 时为 0.63 V），因此器件需要较大的 $V_{DS}$ 才能保持饱和（$V_{DS} \ge V_{ov}$）；而且在实际中，速度饱和（velocity saturation）与迁移率退化（mobility degradation）也会降低 $g_m$。
-- $W/L$ 较大时：过驱动电压缩小到接近零，器件进入弱反型区，平方律不再成立。$g_m$ 趋近于 $I_D/(\zeta V_T)$，不能再增大，其中 $V_T = kT/q \approx 26$ mV 为热电压（thermal voltage），$\zeta \approx 1.5$ 为亚阈值斜率因子（subthreshold slope factor）。因此实际曲线趋于平坦，逼近 $g_mr_O \approx 1/(\lambda\zeta V_T)$，在本例中约为 256（令两种极限表达式相等，得 $V_{ov}=2\zeta V_T\approx78$ mV，在平方律下对应 $W/L=2I_D/(\mu C_{ox}V_{ov}^2)\approx329$）。
+- $W/L$ 较大时，过驱动电压减小，器件可进入弱反型。接近过渡区时，增益的变化需要另外的电流与输出电导模型。
 
-电流固定时，提高增益的唯一途径是增大 $g_m/I_D = 2/V_{ov}$。加宽器件可以做到这一点，但代价是更大的面积和电容，即器件速度更慢。
+在上述固定电流和 $\lambda$ 的模型下，加宽可提高 $g_m/I_D$，同时增加器件面积和寄生电容。速度如何变化取决于具体电路和负载。
 
 ### 结果
 
 $$g_mr_O = \frac{1}{\lambda}\sqrt{\frac{2\mu C_{ox}(W/L)}{I_D}} \;\propto\; \sqrt{\frac{W}{L}} ,$$
 
-这是一条随 $W/L$ 上升的平方根曲线，$W/L$ 每增大到四倍，它就翻一番。原因是：$g_m = \sqrt{2\mu C_{ox}(W/L)I_D}$ 按 $\sqrt{W/L}$ 增大，而 $r_O = 1/(\lambda I_D)$ 保持不变（$I_D$ 和 $\lambda$ 都是常数），过驱动电压则按 $1/\sqrt{W/L}$ 减小。当 $W/L$ 非常大时，器件进入弱反型区，实际曲线趋于平缓。
+这是一条随 $W/L$ 上升的平方根曲线，$W/L$ 每增大到四倍，它就翻一番。原因是：$g_m = \sqrt{2\mu C_{ox}(W/L)I_D}$ 按 $\sqrt{W/L}$ 增大，而 $r_O = 1/(\lambda I_D)$ 保持不变（$I_D$ 和 $\lambda$ 都是常数），过驱动电压则按 $1/\sqrt{W/L}$ 减小。
 
 常见错误： 把 $V_{ov}$ 当作常数，由 $g_m = \mu C_{ox}(W/L)V_{ov}$ 画出一条直线 $g_mr_O \propto W/L$。在电流恒定时，过驱动电压按 $(W/L)^{-1/2}$ 减小，因此 $g_m$ 只按 $\sqrt{W/L}$ 增大。
 

@@ -4,13 +4,15 @@
 
 ### 第 1 步 — $M_1$ 的跨导（transconductance）
 
-由 $(W/L)_1 = 50/0.5 = 100$ 和 $I_D = 0.5$ mA：
+表 2.1 给出 $\mu_n=350\ \mathrm{cm^2/(V\cdot s)}=0.035\ \mathrm{m^2/(V\cdot s)}$ 和 $t_{ox}=9\ \mathrm{nm}$。二氧化硅的 $\epsilon_{ox}\approx3.9\epsilon_0$，由 $C_{ox}=\epsilon_{ox}/t_{ox}$ 得 $\mu_nC_{ox}\approx134.3\ \mathrm{\mu A/V^2}$。下文取 $134\ \mathrm{\mu A/V^2}$。
+
+用一阶平方律估计 $g_{m1}$，跨导计算中略去沟道长度调制因子。代入 $(W/L)_1=100$ 和 $I_D=0.5\ \mathrm{mA}$。
 
 $$g_{m1} = \sqrt{2\mu_nC_{ox}\left(\frac{W}{L}\right)_1I_D} = \sqrt{2(134\times10^{-6}\ \mathrm{A/V^2})(100)(0.5\times10^{-3}\ \mathrm{A})} = \sqrt{1.34\times10^{-5}}\ \mathrm{A/V} = 3.66\ \mathrm{mS}.$$
 
 ### 第 2 步 — 沟道长度调制系数
 
-由于 $\lambda \propto 1/L$，且给定值适用于 $L = 0.5\ \mu$m，
+以 $0.5\ \mu\mathrm m$ 为表 2.1 系数的参考长度，由题给 $\lambda\propto 1/L$ 得
 
 $$\lambda(L) = \lambda(0.5\ \mu\mathrm{m})\times\frac{0.5\ \mu\mathrm{m}}{L} .$$
 
@@ -24,10 +26,12 @@ $$\lambda_2 = 0.2\ \mathrm{V^{-1}}\times\frac{0.5\ \mu\mathrm{m}}{2\ \mu\mathrm{
 
 ### 第 3 步 — 输出电阻
 
+采用一阶近似 $r_{Oi}\approx1/(\lambda_i I_D)$。
+
 $$
 \begin{aligned}
-r_{O1} &= \frac{1}{\lambda_1I_D} = \frac{1}{(0.1\ \mathrm{V^{-1}})(0.5\times10^{-3}\ \mathrm{A})} = \frac{1}{5\times10^{-5}}\ \Omega = 20\ \mathrm{k}\Omega,\\
-r_{O2} &= \frac{1}{\lambda_2I_D} = \frac{1}{(0.05\ \mathrm{V^{-1}})(0.5\times10^{-3}\ \mathrm{A})} = \frac{1}{2.5\times10^{-5}}\ \Omega = 40\ \mathrm{k}\Omega,
+r_{O1} &\approx \frac{1}{\lambda_1I_D} = \frac{1}{(0.1\ \mathrm{V^{-1}})(0.5\times10^{-3}\ \mathrm{A})} = \frac{1}{5\times10^{-5}}\ \Omega = 20\ \mathrm{k}\Omega,\\
+r_{O2} &\approx \frac{1}{\lambda_2I_D} = \frac{1}{(0.05\ \mathrm{V^{-1}})(0.5\times10^{-3}\ \mathrm{A})} = \frac{1}{2.5\times10^{-5}}\ \Omega = 40\ \mathrm{k}\Omega,
 \end{aligned}
 $$
 
@@ -50,6 +54,16 @@ $$A_v = -(3.66\times10^{-3}\ \mathrm{S})(13.33\times10^{3}\ \Omega) \approx -48.
 增益是反相的：$V_{in}$ 升高时，$M_1$ 吸取的电流多于 $M_2$ 提供的电流，把 $V_{out}$ 拉低。
 
 加长 PMOS 负载的作用： 若 $\lambda_2 = 0.2\ \mathrm{V^{-1}}$ 不按长度缩放，$r_{O2}$ 只有 10 kΩ，$r_{O1}\parallel r_{O2} = 6.67\ \mathrm{k}\Omega$，$|A_v| = 24.4$。把负载器件加长到四倍，使 $r_{O2}$ 变为四倍，增益加倍。若固定 $M_1$ 并继续增大 $r_{O2}$，并联电阻会趋近 $r_{O1}$。
+
+### 静态输出电压对增益的影响
+
+若在饱和区电流式中保留 $1+\lambda |V_{DS}|$ 因子，记 $V_Q=V_{out,Q}$，$\beta_1=\mu_nC_{ox}(W/L)_1$。对电流式求偏导，并代入给定的 $I_D$，得
+
+$$g_{m1}=\sqrt{2\beta_1 I_D(1+\lambda_1V_Q)},\qquad
+g_{o1}=\frac{\lambda_1I_D}{1+\lambda_1V_Q},\qquad
+g_{o2}=\frac{\lambda_2I_D}{1+\lambda_2(V_{DD}-V_Q)}.$$
+
+在此模型下使用 $A_v=-g_{m1}/(g_{o1}+g_{o2})$。其数值取决于题目未给出的 $V_Q$。
 
 ### 结果
 

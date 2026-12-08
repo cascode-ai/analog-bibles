@@ -1,6 +1,6 @@
 # Detailed solution - R144
 
-**Approach.** The gate draws no current, so the small-signal current $i$ that $V_{in}$ pushes into node $X$ is exactly the current that flows out of the drain into $R_D$: $v_{out} = iR_D$. Seen from $X$, the transistor and $R_D$ act as an input resistance $R_{in}$, so $i = v_{in}/(R_S + R_{in})$ and $A_v = R_D/(R_S + R_{in})$. Derive $R_{in}$ with $r_O$ and the body effect, then impose $R_{in} = R_S$ to obtain both forms.
+The gate draws no current, so the small-signal current $i$ that $V_{in}$ pushes into node $X$ is exactly the current that flows out of the drain into $R_D$: $v_{out} = iR_D$. Seen from $X$, the transistor and $R_D$ act as an input resistance $R_{in}$, so $i = v_{in}/(R_S + R_{in})$ and $A_v = R_D/(R_S + R_{in})$. Derive $R_{in}$ with $r_O$ and the body effect, then impose $R_{in} = R_S$ to obtain both forms.
 
 ### Step 1 — Small-signal model
 
@@ -30,7 +30,7 @@ $$v_X\left[1 + (g_m + g_{mb})r_O\right] = i\,(R_D + r_O),$$
 
 $$R_{in} = \frac{v_X}{i} = \frac{R_D + r_O}{1 + (g_m + g_{mb})r_O}. \tag{2}$$
 
-For $r_O \to \infty$ this is the familiar $1/(g_m + g_{mb})$; with finite $r_O$, part of the drain load shows through: $R_{in} \approx 1/(g_m + g_{mb}) + R_D/[(g_m + g_{mb})r_O]$.
+For $r_O \to \infty$ this is the familiar $1/(g_m + g_{mb})$. For $(g_m+g_{mb})r_O\gg1$, dropping the 1 in the denominator gives $R_{in} \approx 1/(g_m + g_{mb}) + R_D/[(g_m + g_{mb})r_O]$.
 
 ### Step 4 — General gain
 
@@ -50,11 +50,11 @@ the general common-gate gain with source resistance.
 
 ### Step 5 — Impose the matching condition $R_{in} = R_S$
 
-**Second result first.** In (3):
+Second result first. In (3):
 
 $$\frac{v_{out}}{v_{in}} = \frac{R_D}{R_S + R_S} = \frac{R_D}{2R_S}. \qquad\blacksquare$$
 
-**First result.** With $R_S = R_{in} = (R_D + r_O)/[1 + (g_m + g_{mb})r_O]$ from (2):
+First result. With $R_S = R_{in} = (R_D + r_O)/[1 + (g_m + g_{mb})r_O]$ from (2):
 
 $$\frac{v_{out}}{v_{in}} = \frac{R_D}{2R_{in}} = \frac{R_D\left[1 + (g_m + g_{mb})r_O\right]}{2(R_D + r_O)},$$
 
@@ -62,11 +62,13 @@ and dividing numerator and denominator by $R_D$:
 
 $$\frac{v_{out}}{v_{in}} = \frac{1 + (g_m + g_{mb})r_O}{2\left(1 + \dfrac{r_O}{R_D}\right)}. \qquad\blacksquare$$
 
+Equation (3.149) prints $2+(1+r_O/R_D)$ in the denominator. Matching gives $2(1+r_O/R_D)$, as required by Eq. (3.150). Equating the two denominators gives $r_O=R_D$, the only case where the printed expression agrees.
+
 *Cross-check.* Matching means $[1 + (g_m + g_{mb})r_O]R_S = R_D + r_O$, so the denominator of the Step 4 expression becomes $r_O + (R_D + r_O) + R_D = 2(r_O + R_D)$, giving the same result ✓.
 
 ### Step 6 — Interpretation
 
-With matching, $R_S$ and $R_{in}$ form an equal divider, so **half of $v_{in}$ appears at $X$**, $v_X = v_{in}/2$, and $i = v_{in}/(2R_S)$ emerges entirely from the drain into $R_D$: $v_{out} = R_Dv_{in}/(2R_S)$.
+With matching, $R_S$ and $R_{in}$ form an equal divider, so half of $v_{in}$ appears at $X$, $v_X = v_{in}/2$, and $i = v_{in}/(2R_S)$ emerges entirely from the drain into $R_D$: $v_{out} = R_Dv_{in}/(2R_S)$.
 
 The first form shows the price of matching: $R_D$ also enters $R_{in}$ through $r_O$, so a larger $R_D$ needs a larger $(g_m + g_{mb})r_O$ to keep $R_{in} = R_S$. The matched gain can never exceed $[1 + (g_m + g_{mb})r_O]/2$ (essentially half the effective intrinsic gain), a limit approached when $R_D \gg r_O$.
 

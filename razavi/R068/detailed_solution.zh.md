@@ -4,6 +4,8 @@
 
 ### 第 1 步 — 线性区边缘的条件
 
+表 2.1 给出 $\mu_n=350\ \mathrm{cm^2/(V\cdot s)}=0.035\ \mathrm{m^2/(V\cdot s)}$ 和 $t_{ox}=9\ \mathrm{nm}$。取 $\epsilon_{ox}\approx3.9\epsilon_0$，由 $C_{ox}=\epsilon_{ox}/t_{ox}$ 得 $\mu_nC_{ox}\approx134.3\ \mathrm{\mu A/V^2}$，下文取 $134\ \mathrm{\mu A/V^2}$。
+
 由于 $V_{GS} = V_{in}$，过驱动电压为 $V_{ov} = V_{in} - V_{TH}$，且
 
 $$\beta = \mu_nC_{ox}\frac{W}{L} = (134\ \mu\mathrm{A/V^2})\times\frac{50}{0.5} = 13.4\ \mathrm{mA/V^2}.$$
@@ -36,15 +38,17 @@ $$13.4\,V_{ov}^2 + V_{ov} - 3 = 0 \qquad (V_{ov}\ \text{单位为 V}).$$
 
 取正根：
 
-$$V_{ov} = \frac{-1 + \sqrt{1^2 + 4(13.4)(3)}}{2(13.4)} = \frac{-1 + \sqrt{161.8}}{26.8} = \frac{-1 + 12.720}{26.8} = \frac{11.720}{26.8} = 0.437\ \mathrm{V},$$
+$$V_{ov} = \frac{-1 + \sqrt{1+4(13.4)(3)}}{2(13.4)}\ \mathrm{V} \approx 0.43732\ \mathrm{V},$$
 
 $$V_{in} = V_{TH} + V_{ov} = 0.7 + 0.437 = 1.137\ \mathrm{V}.$$
 
 验证：
 
-$$I_D = \frac12\beta V_{ov}^2 = \frac12(13.4\ \mathrm{mA/V^2})(0.437\ \mathrm{V})^2 = 6.7\times0.1912\ \mathrm{mA} = 1.281\ \mathrm{mA},$$
+$$I_D = \frac12\beta V_{ov}^2 \approx \frac12(13.4\ \mathrm{mA/V^2})(0.43732\ \mathrm{V})^2 \approx 1.28134\ \mathrm{mA},$$
 
-$$V_{out} = 3 - (2\ \mathrm{k}\Omega)(1.281\ \mathrm{mA}) = 3 - 2.563 = 0.437\ \mathrm{V} = V_{ov}.\ \checkmark$$
+$$V_{out} = V_{DD}-R_DI_D \approx 3\ \mathrm V-(2\ \mathrm{k}\Omega)(1.28134\ \mathrm{mA}) \approx 0.43732\ \mathrm{V},$$
+
+与 $V_{ov}$ 一致。
 
 ### 第 4 步 — 线性区边缘处的小信号增益
 

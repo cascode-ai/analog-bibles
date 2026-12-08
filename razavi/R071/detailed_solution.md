@@ -8,6 +8,8 @@ No current flows into the output terminal, so the whole drain current flows thro
 
 $$V_{out} = V_{DD} - R_DI_D \quad\Longrightarrow\quad I_D = \frac{V_{DD} - V_{out}}{R_D} .$$
 
+From Table 2.1, $\mu_n=350\ \mathrm{cm^2/(V\cdot s)}=0.035\ \mathrm{m^2/(V\cdot s)}$ and $t_{ox}=9\ \mathrm{nm}$. Using $C_{ox}=\epsilon_{ox}/t_{ox}$ with $\epsilon_{ox}\approx3.9\epsilon_0$ gives $\mu_nC_{ox}\approx134.3\ \mathrm{\mu A/V^2}$, rounded to $134\ \mathrm{\mu A/V^2}$ below.
+
 With $\lambda = 0$ and
 
 $$\beta = \mu_nC_{ox}\frac{W}{L} = (134\ \mu\mathrm{A/V^2})\times\frac{50}{0.5} = 13.4\ \mathrm{mA/V^2},$$
@@ -51,6 +53,6 @@ Since the small-signal gain is $-g_mR_D$, the gain also changes by a factor of 2
 
 $M_1$ is saturated in both cases.
 
-Common mistake. Using a $g_m$ formula linear in the current, such as $g_m = \beta I_D$ or $g_m = I_D/V_T$ (a bipolar/subthreshold formula). For a square-law MOSFET a 4× change in current gives only a 2× change in $g_m$.
+Common mistake. Using a $g_m$ formula linear in the current, such as $g_m=\beta I_D$. In MOS weak inversion one commonly uses $g_m=I_D/(nV_T)$, where $n$ is the subthreshold slope factor and $V_T$ is the thermal voltage. This bias uses the strong-inversion square-law model. For a square-law MOSFET a 4× change in current gives only a 2× change in $g_m$.
 
 Common mistake. Taking the current as $V_{out}/R_D$ instead of $(V_{DD} - V_{out})/R_D$. The resistor sits between $V_{DD}$ and the output, so its voltage is $V_{DD} - V_{out}$.

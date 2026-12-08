@@ -2,7 +2,7 @@
 
 ## Reference answer
 
-With $\beta=\mu_nC_{ox}(W/L)_1=13.4\ \mathrm{mA/V^2}$, the load line and saturation model give
+Using $\beta=\mu_nC_{ox}(W/L)_1\approx13.4\ \mathrm{mA/V^2}$ from Table 2.1 with $C_{ox}=\epsilon_{ox}/t_{ox}$, the load line and saturation model give
 
 $$I_D=\frac{V_{DD}-V_{out}}{R_D},\qquad
 V_{ov}=\sqrt{\frac{2I_D}{\beta}},\qquad

@@ -1,14 +1,14 @@
 # Detailed solution - R121
 
-**Approach.** The output is the drain of the common-source device $M_1$ (node $X$), which is also the source of $M_2$ and the gate of $M_3$. The only signal source acting on $X$ is $M_1$'s controlled current, so the gain is $-g_{m1}$ times the total resistance at $X$: compute the resistance $R_{up}$ looking up into $M_2$–$M_3$ (one KCL equation at their common drain $D$) and combine it with $r_{O1}$.
+**Approach:** The output is the drain of the common-source device $M_1$ (node $X$), which is also the source of $M_2$ and the gate of $M_3$. The only signal source acting on $X$ is $M_1$'s controlled current, so the gain is $-g_{m1}$ times the total resistance at $X$: compute the resistance $R_{up}$ looking up into $M_2$–$M_3$ (one KCL equation at their common drain $D$) and combine it with $r_{O1}$.
 
 ### Step 1 — Small-signal model
 
-$V_{b1}$ and $V_{DD}$ are ac grounds and $\gamma = 0$. Call the common drain of $M_2$ and $M_3$ node $D$. With the unknowns $v_X = v_{out}$ and $v_D$:
+The fixed dc bias $V_{b1}$ and supply $V_{DD}$ act as ac grounds, and $\gamma = 0$. Call the common drain of $M_2$ and $M_3$ node $D$. With the unknowns $v_X = v_{out}$ and $v_D$:
 
-- **$M_1$**: $v_{gs1} = v_{in}$; a controlled source $g_{m1}v_{in}$ from $X$ to ground, with $r_{O1}$ from $X$ to ground.
-- **$M_2$**: $v_{gs2} = -v_X$; a controlled source $-g_{m2}v_X$ from $D$ (drain) to $X$ (source), with $r_{O2}$ between $D$ and $X$.
-- **$M_3$**: $v_{gs3} = v_X$ (source at ac ground); a controlled source $g_{m3}v_X$ from $D$ (drain) to ac ground, with $r_{O3}$ from $D$ to ac ground.
+- $M_1$: $v_{gs1} = v_{in}$; a controlled source $g_{m1}v_{in}$ from $X$ to ground, with $r_{O1}$ from $X$ to ground.
+- $M_2$: $v_{gs2} = -v_X$; a controlled source $-g_{m2}v_X$ from $D$ (drain) to $X$ (source), with $r_{O2}$ between $D$ and $X$.
+- $M_3$: $v_{gs3} = v_X$ (source at ac ground); a controlled source $g_{m3}v_X$ from $D$ (drain) to ac ground, with $r_{O3}$ from $D$ to ac ground.
 
 <!-- diagram: diagram-01.cir -->
 
@@ -26,7 +26,7 @@ $$g_{m1}v_{in} + \frac{v_X}{r_{O1}} + \frac{v_X}{R_{up}} = 0\quad\Longrightarrow
 
 Apply a test voltage $v_X$ at $X$ (with $M_1$ disconnected); the test current flows up through $M_2$, i.e. it equals $-i_2$.
 
-**KCL at $D$** ($i_3 = i_2$):
+KCL at $D$ ($i_3 = i_2$):
 
 $$-g_{m3}v_X - \frac{v_D}{r_{O3}} = -g_{m2}v_X + \frac{v_D - v_X}{r_{O2}}.$$
 
@@ -38,7 +38,7 @@ $$v_X\,r_{O3}\left[1 + (g_{m2} - g_{m3})r_{O2}\right] = v_D\,(r_{O2} + r_{O3}),$
 
 $$v_D = \frac{r_{O3}\left[1 + (g_{m2} - g_{m3})r_{O2}\right]}{r_{O2} + r_{O3}}\,v_X.$$
 
-**Test current.** Since $i_2 = i_3$,
+**Test current:** Since $i_2 = i_3$,
 
 $$-i_2 = -i_3 = g_{m3}v_X + \frac{v_D}{r_{O3}} = v_X\left[g_{m3} + \frac{1 + (g_{m2} - g_{m3})r_{O2}}{r_{O2} + r_{O3}}\right].$$
 
@@ -50,7 +50,7 @@ so
 
 $$-i_2 = v_X\,\frac{1 + g_{m2}r_{O2} + g_{m3}r_{O3}}{r_{O2} + r_{O3}},\qquad R_{up} = \frac{v_X}{-i_2} = \frac{r_{O2} + r_{O3}}{1 + g_{m2}r_{O2} + g_{m3}r_{O3}}.$$
 
-**Check.** With $g_{m3} = 0$, $R_{up} = (r_{O2} + r_{O3})/(1 + g_{m2}r_{O2})$, the standard resistance looking into a source with drain load $r_{O3}$. ✓
+**Check:** With $g_{m3} = 0$, $R_{up} = (r_{O2} + r_{O3})/(1 + g_{m2}r_{O2})$, the standard resistance looking into a source with drain load $r_{O3}$. ✓
 
 ### Step 3 — The gain
 
@@ -73,7 +73,7 @@ $$A_v \approx -\frac{g_{m1}r_{O1}(r_{O2} + r_{O3})}{r_{O1}(g_{m2}r_{O2} + g_{m3}
 
 Equivalently, $R_{up} \approx (r_{O2} + r_{O3})/(g_{m2}r_{O2} + g_{m3}r_{O3})$, of order $1/g_m$ and much smaller than $r_{O1}$. For $r_{O2} = r_{O3}$, $R_{up} \approx 2/(g_{m2} + g_{m3})$ and $A_v \approx -2g_{m1}/(g_{m2} + g_{m3})$; for equal transconductances, $A_v \approx -1$.
 
-**Why $X$ is a low-impedance node.** If $v_X$ rises, $M_2$'s $v_{gs}$ falls and $M_3$'s gate rises, so both conduct less; $D$ moves until their current changes are equal. The loop $X \to$ gate of $M_3 \to D \to M_2 \to X$ is a local negative feedback that holds $X$ nearly fixed, so the gain is of order $g_{m1}/g_m$, not $g_mr_O$.
+**Why $X$ is a low-impedance node:** If $v_X$ rises, $M_2$'s $v_{gs}$ falls and $M_3$'s gate rises, so both conduct less; $D$ moves until their current changes are equal. The loop $X \to$ gate of $M_3 \to D \to M_2 \to X$ is a local negative feedback that holds $X$ nearly fixed, so the gain is of order $g_{m1}/g_m$, not $g_mr_O$.
 
 ### Result
 

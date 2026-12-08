@@ -1,62 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 425" role="img" aria-labelledby="plotTitle plotDesc">
-<title id="plotTitle">R094  输出传输特性</title>
-<desc id="plotDesc">V_in (V), V_out (V). M_1 保持饱和，M_2 在 1.823 V 从线性区进入饱和区。 M_2 在 2.200 V 截止，输出保持在 1.200 V。</desc>
-<rect x="0" y="0" width="680" height="425" fill="#ffffff"/>
-<text x="98" y="30" font-size="19" font-family="Arial, Microsoft YaHei, sans-serif" text-anchor="start" fill="#21364a">R094  输出传输特性</text>
-<text x="98" y="55" font-size="14" font-family="Arial, Microsoft YaHei, sans-serif" text-anchor="start" fill="#21364a">示例 V_b = 1.0 V，R_D = 20 kΩ，(β₁, β₂) = (2, 1) mA/V²</text>
-<line x1="98" y1="290" x2="624" y2="290" stroke="#dfe7ef" stroke-width="1"/>
-<line x1="94" y1="290" x2="98" y2="290" stroke="#21364a" stroke-width="1"/>
-<text x="87" y="295" font-size="14" font-family="Arial, Microsoft YaHei, sans-serif" text-anchor="end" fill="#21364a">0</text>
-<line x1="98" y1="82" x2="98" y2="290" stroke="#dfe7ef" stroke-width="1"/>
-<line x1="98" y1="290" x2="98" y2="294" stroke="#21364a" stroke-width="1"/>
-<text x="98" y="312" font-size="14" font-family="Arial, Microsoft YaHei, sans-serif" text-anchor="middle" fill="#21364a">0</text>
-<line x1="98" y1="256.984" x2="624" y2="256.984" stroke="#dfe7ef" stroke-width="1"/>
-<line x1="94" y1="256.984" x2="98" y2="256.984" stroke="#21364a" stroke-width="1"/>
-<text x="87" y="261.984" font-size="14" font-family="Arial, Microsoft YaHei, sans-serif" text-anchor="end" fill="#21364a">0.5</text>
-<line x1="185.667" y1="82" x2="185.667" y2="290" stroke="#dfe7ef" stroke-width="1"/>
-<line x1="185.667" y1="290" x2="185.667" y2="294" stroke="#21364a" stroke-width="1"/>
-<text x="185.667" y="312" font-size="14" font-family="Arial, Microsoft YaHei, sans-serif" text-anchor="middle" fill="#21364a">0.5</text>
-<line x1="98" y1="223.968" x2="624" y2="223.968" stroke="#dfe7ef" stroke-width="1"/>
-<line x1="94" y1="223.968" x2="98" y2="223.968" stroke="#21364a" stroke-width="1"/>
-<text x="87" y="228.968" font-size="14" font-family="Arial, Microsoft YaHei, sans-serif" text-anchor="end" fill="#21364a">1</text>
-<line x1="273.333" y1="82" x2="273.333" y2="290" stroke="#dfe7ef" stroke-width="1"/>
-<line x1="273.333" y1="290" x2="273.333" y2="294" stroke="#21364a" stroke-width="1"/>
-<text x="273.333" y="312" font-size="14" font-family="Arial, Microsoft YaHei, sans-serif" text-anchor="middle" fill="#21364a">1</text>
-<line x1="98" y1="190.952" x2="624" y2="190.952" stroke="#dfe7ef" stroke-width="1"/>
-<line x1="94" y1="190.952" x2="98" y2="190.952" stroke="#21364a" stroke-width="1"/>
-<text x="87" y="195.952" font-size="14" font-family="Arial, Microsoft YaHei, sans-serif" text-anchor="end" fill="#21364a">1.5</text>
-<line x1="361" y1="82" x2="361" y2="290" stroke="#dfe7ef" stroke-width="1"/>
-<line x1="361" y1="290" x2="361" y2="294" stroke="#21364a" stroke-width="1"/>
-<text x="361" y="312" font-size="14" font-family="Arial, Microsoft YaHei, sans-serif" text-anchor="middle" fill="#21364a">1.5</text>
-<line x1="98" y1="157.937" x2="624" y2="157.937" stroke="#dfe7ef" stroke-width="1"/>
-<line x1="94" y1="157.937" x2="98" y2="157.937" stroke="#21364a" stroke-width="1"/>
-<text x="87" y="162.937" font-size="14" font-family="Arial, Microsoft YaHei, sans-serif" text-anchor="end" fill="#21364a">2</text>
-<line x1="448.667" y1="82" x2="448.667" y2="290" stroke="#dfe7ef" stroke-width="1"/>
-<line x1="448.667" y1="290" x2="448.667" y2="294" stroke="#21364a" stroke-width="1"/>
-<text x="448.667" y="312" font-size="14" font-family="Arial, Microsoft YaHei, sans-serif" text-anchor="middle" fill="#21364a">2</text>
-<line x1="98" y1="124.921" x2="624" y2="124.921" stroke="#dfe7ef" stroke-width="1"/>
-<line x1="94" y1="124.921" x2="98" y2="124.921" stroke="#21364a" stroke-width="1"/>
-<text x="87" y="129.921" font-size="14" font-family="Arial, Microsoft YaHei, sans-serif" text-anchor="end" fill="#21364a">2.5</text>
-<line x1="536.333" y1="82" x2="536.333" y2="290" stroke="#dfe7ef" stroke-width="1"/>
-<line x1="536.333" y1="290" x2="536.333" y2="294" stroke="#21364a" stroke-width="1"/>
-<text x="536.333" y="312" font-size="14" font-family="Arial, Microsoft YaHei, sans-serif" text-anchor="middle" fill="#21364a">2.5</text>
-<line x1="98" y1="91.905" x2="624" y2="91.905" stroke="#dfe7ef" stroke-width="1"/>
-<line x1="94" y1="91.905" x2="98" y2="91.905" stroke="#21364a" stroke-width="1"/>
-<text x="87" y="96.905" font-size="14" font-family="Arial, Microsoft YaHei, sans-serif" text-anchor="end" fill="#21364a">3</text>
-<line x1="624" y1="82" x2="624" y2="290" stroke="#dfe7ef" stroke-width="1"/>
-<line x1="624" y1="290" x2="624" y2="294" stroke="#21364a" stroke-width="1"/>
-<text x="624" y="312" font-size="14" font-family="Arial, Microsoft YaHei, sans-serif" text-anchor="middle" fill="#21364a">3</text>
-<line x1="98" y1="82" x2="98" y2="290" stroke="#21364a" stroke-width="1.5"/>
-<line x1="98" y1="290" x2="624" y2="290" stroke="#21364a" stroke-width="1.5"/>
-<line x1="417.598" y1="116.812" x2="417.598" y2="290" stroke="#8496a7" stroke-width="1" stroke-dasharray="4 4"/>
-<line x1="483.733" y1="210.762" x2="483.733" y2="290" stroke="#8496a7" stroke-width="1" stroke-dasharray="4 4"/>
-<polyline points="98,94.57 107.987,94.64 117.975,94.715 127.962,94.794 137.95,94.877 147.937,94.965 157.925,95.059 167.912,95.158 177.899,95.264 187.887,95.378 197.874,95.5 207.862,95.63 217.849,95.771 227.837,95.923 237.824,96.087 247.811,96.266 257.799,96.462 267.786,96.676 277.774,96.912 287.761,97.174 297.748,97.466 307.736,97.793 317.723,98.164 327.711,98.588 337.698,99.077 347.686,99.65 357.673,100.332 367.66,101.163 377.648,102.203 382.642,102.833 387.635,103.562 392.629,104.42 397.623,105.457 402.616,106.754 405.113,107.545 407.61,108.472 410.107,109.592 411.355,110.256 412.604,111.015 413.852,111.908 415.101,113.002 415.725,113.664 416.349,114.448 416.973,115.427 417.285,116.042 417.598,116.812" fill="none" stroke="#145c9e" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="417.598,116.812 419.664,122.592 421.731,128.189 423.798,133.602 425.865,138.831 427.931,143.878 429.998,148.74 432.065,153.419 434.132,157.915 436.198,162.227 438.265,166.356 440.332,170.301 442.398,174.063 444.465,177.641 446.532,181.036 448.599,184.247 450.665,187.274 452.732,190.119 454.799,192.779 456.866,195.256 458.932,197.55 460.999,199.66 463.066,201.587 465.133,203.33 467.199,204.89 469.266,206.266 471.333,207.459 473.4,208.468 475.466,209.294 477.533,209.936 479.6,210.395 481.667,210.67 483.733,210.762" fill="none" stroke="#145c9e" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="483.733,210.762 492.5,210.762 501.267,210.762 510.033,210.762 518.8,210.762 527.567,210.762 536.333,210.762 545.1,210.762 553.867,210.762 562.633,210.762 571.4,210.762 580.167,210.762 588.933,210.762 597.7,210.762 606.467,210.762 615.233,210.762 624,210.762" fill="none" stroke="#145c9e" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="417.598" cy="116.812" r="3.8" fill="#145c9e" stroke="#ffffff" stroke-width="1"/>
-<circle cx="483.733" cy="210.762" r="3.8" fill="#145c9e" stroke="#ffffff" stroke-width="1"/>
-<text x="361" y="337" font-size="15" font-family="Arial, Microsoft YaHei, sans-serif" text-anchor="middle" fill="#21364a">V_in (V)</text>
-<text x="34" y="186" font-size="15" font-family="Arial, Microsoft YaHei, sans-serif" text-anchor="middle" fill="#21364a" transform="rotate(-90 34 186)">V_out (V)</text>
-<text x="98" y="383" font-size="14" font-family="Arial, Microsoft YaHei, sans-serif" text-anchor="start" fill="#21364a">M_1 保持饱和，M_2 在 1.823 V 从线性区进入饱和区。</text>
-<text x="98" y="404" font-size="14" font-family="Arial, Microsoft YaHei, sans-serif" text-anchor="start" fill="#21364a">M_2 在 2.200 V 截止，输出保持在 1.200 V。</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 670 455" role="img">
+<title>R094 电压传输曲线</title>
+<desc>M₂ 线性区 → 饱和区 → 截止. V_b = 1.0 V · R_D = 20 kΩ · β₁, β₂ = 2, 1 mA/V². λn = 0.1 V⁻¹ · λp = 0.2 V⁻¹</desc>
+<rect width="670" height="455" fill="#fff"/>
+<g font-family="Arial, Microsoft YaHei, sans-serif" font-size="15" fill="#233047">
+<text x="85" y="32" font-size="21" font-weight="600">电压传输曲线</text>
+<text x="85" y="56" font-size="14">示例参数　V_b = 1.0 V · R_D = 20 kΩ · β₁, β₂ = 2, 1 mA/V²</text>
+<text x="85" y="78" font-size="14" fill="#455772">λn = 0.1 V⁻¹ · λp = 0.2 V⁻¹</text>
+<line x1="85.00" y1="322.00" x2="625.00" y2="322.00" stroke="#a5b3c6" />
+<line x1="80.00" y1="322.00" x2="85.00" y2="322.00" stroke="#526783" />
+<text x="75" y="327.00" text-anchor="end" font-size="14">0</text>
+<line x1="85.00" y1="255.44" x2="625.00" y2="255.44" stroke="#e0e6ee" />
+<line x1="80.00" y1="255.44" x2="85.00" y2="255.44" stroke="#526783" />
+<text x="75" y="260.44" text-anchor="end" font-size="14">1</text>
+<line x1="85.00" y1="188.88" x2="625.00" y2="188.88" stroke="#e0e6ee" />
+<line x1="80.00" y1="188.88" x2="85.00" y2="188.88" stroke="#526783" />
+<text x="75" y="193.88" text-anchor="end" font-size="14">2</text>
+<line x1="85.00" y1="122.31" x2="625.00" y2="122.31" stroke="#e0e6ee" />
+<line x1="80.00" y1="122.31" x2="85.00" y2="122.31" stroke="#526783" />
+<text x="75" y="127.31" text-anchor="end" font-size="14">3</text>
+<line x1="85.00" y1="322.00" x2="85.00" y2="327.00" stroke="#526783" />
+<text x="85.00" y="343" text-anchor="middle" font-size="14">0</text>
+<line x1="175.00" y1="109.00" x2="175.00" y2="322.00" stroke="#edf1f5" />
+<line x1="175.00" y1="322.00" x2="175.00" y2="327.00" stroke="#526783" />
+<text x="175.00" y="343" text-anchor="middle" font-size="14">0.5</text>
+<line x1="265.00" y1="109.00" x2="265.00" y2="322.00" stroke="#edf1f5" />
+<line x1="265.00" y1="322.00" x2="265.00" y2="327.00" stroke="#526783" />
+<text x="265.00" y="343" text-anchor="middle" font-size="14">1</text>
+<line x1="355.00" y1="109.00" x2="355.00" y2="322.00" stroke="#edf1f5" />
+<line x1="355.00" y1="322.00" x2="355.00" y2="327.00" stroke="#526783" />
+<text x="355.00" y="343" text-anchor="middle" font-size="14">1.5</text>
+<line x1="445.00" y1="109.00" x2="445.00" y2="322.00" stroke="#edf1f5" />
+<line x1="445.00" y1="322.00" x2="445.00" y2="327.00" stroke="#526783" />
+<text x="445.00" y="343" text-anchor="middle" font-size="14">2</text>
+<line x1="535.00" y1="109.00" x2="535.00" y2="322.00" stroke="#edf1f5" />
+<line x1="535.00" y1="322.00" x2="535.00" y2="327.00" stroke="#526783" />
+<text x="535.00" y="343" text-anchor="middle" font-size="14">2.5</text>
+<line x1="625.00" y1="109.00" x2="625.00" y2="322.00" stroke="#edf1f5" />
+<line x1="625.00" y1="322.00" x2="625.00" y2="327.00" stroke="#526783" />
+<text x="625.00" y="343" text-anchor="middle" font-size="14">3</text>
+<line x1="85.00" y1="109.00" x2="85.00" y2="322.00" stroke="#526783" />
+<line x1="85.00" y1="322.00" x2="625.00" y2="322.00" stroke="#526783" />
+<text x="355" y="367" text-anchor="middle" font-size="16">Vᵢₙ (V)</text>
+<text x="30" y="215.5" text-anchor="middle" font-size="16" transform="rotate(-90 30 215.5)">Vₒᵤₜ (V)</text>
+<line x1="85.00" y1="122.31" x2="625.00" y2="122.31" stroke="#63768e" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="425" y="142.31" font-size="14" fill="#455772">虚线为 M₁ 截止情形</text>
+<line x1="406.56" y1="149.84" x2="406.56" y2="322.00" stroke="#884311" stroke-opacity=".62" stroke-dasharray="3 4"/>
+<line x1="481.00" y1="254.31" x2="481.00" y2="322.00" stroke="#6b42a0" stroke-opacity=".62" stroke-dasharray="3 4"/>
+<path fill="none" stroke="#145b95" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" d="M85.00 125.77 L88.74 125.80 L92.48 125.83 L96.22 125.86 L99.96 125.90 L103.70 125.93 L107.43 125.97 L111.17 126.01 L114.91 126.04 L118.65 126.08 L122.39 126.12 L126.13 126.16 L129.87 126.20 L133.61 126.24 L137.35 126.28 L141.09 126.33 L144.82 126.37 L148.56 126.42 L152.30 126.46 L156.04 126.51 L159.78 126.56 L163.52 126.61 L167.26 126.66 L171.00 126.71 L174.74 126.76 L178.48 126.82 L182.21 126.87 L185.95 126.93 L189.69 126.99 L193.43 127.05 L197.17 127.11 L200.91 127.18 L204.65 127.24 L208.39 127.31 L212.13 127.38 L215.87 127.45 L219.60 127.52 L223.34 127.60 L227.08 127.68 L230.82 127.76 L234.56 127.84 L238.30 127.93 L242.04 128.01 L245.78 128.11 L249.52 128.20 L253.26 128.30 L256.99 128.40 L260.73 128.50 L264.47 128.61 L268.21 128.72 L271.95 128.84 L275.69 128.96 L279.43 129.09 L283.17 129.22 L286.91 129.35 L290.65 129.50 L294.38 129.64 L298.12 129.80 L301.86 129.96 L305.60 130.13 L309.34 130.31 L313.08 130.49 L316.82 130.69 L320.56 130.90 L324.30 131.12 L328.04 131.35 L331.78 131.59 L335.51 131.85 L339.25 132.12 L342.99 132.42 L346.73 132.73 L350.47 133.07 L354.21 133.43 L357.95 133.82 L361.69 134.24 L365.43 134.71 L369.17 135.21 L372.90 135.77 L376.64 136.39 L380.38 137.09 L384.12 137.89 L387.86 138.81 L391.60 139.90 L395.34 141.22 L399.08 142.92 L402.82 145.30 L406.56 149.84 M406.56 149.84 L410.28 157.91 L414.00 165.92 L417.72 173.81 L421.44 181.56 L425.17 189.14 L428.89 196.49 L432.61 203.59 L436.33 210.38 L440.06 216.83 L443.78 222.90 L447.50 228.53 L451.22 233.70 L454.94 238.37 L458.67 242.49 L462.39 246.04 L466.11 248.98 L469.83 251.30 L473.56 252.97 L477.28 253.97 L481.00 254.31 M481.00 254.31 L484.69 254.31 L488.38 254.31 L492.08 254.31 L495.77 254.31 L499.46 254.31 L503.15 254.31 L506.85 254.31 L510.54 254.31 L514.23 254.31 L517.92 254.31 L521.62 254.31 L525.31 254.31 L529.00 254.31 L532.69 254.31 L536.38 254.31 L540.08 254.31 L543.77 254.31 L547.46 254.31 L551.15 254.31 L554.85 254.31 L558.54 254.31 L562.23 254.31 L565.92 254.31 L569.62 254.31 L573.31 254.31 L577.00 254.31 L580.69 254.31 L584.38 254.31 L588.08 254.31 L591.77 254.31 L595.46 254.31 L599.15 254.31 L602.85 254.31 L606.54 254.31 L610.23 254.31 L613.92 254.31 L617.62 254.31 L621.31 254.31 L625.00 254.31"/>
+<circle cx="406.56" cy="149.84" r="4" fill="#884311" stroke="#fff" stroke-width="1.15"/>
+<circle cx="86" cy="392" r="4" fill="#884311"/>
+<text x="98" y="396" font-size="14">1.786 V  M₂ 进入饱和区  (2.586 V)</text>
+<circle cx="481.00" cy="254.31" r="4" fill="#6b42a0" stroke="#fff" stroke-width="1.15"/>
+<circle cx="86" cy="419" r="4" fill="#6b42a0"/>
+<text x="98" y="423" font-size="14">2.2 V  M₂ 截止  (1.017 V)</text>
+</g>
 </svg>

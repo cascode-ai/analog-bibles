@@ -13,6 +13,8 @@ In the threshold equation, the square-root terms are $\sqrt{1.9\ \mathrm V}$ and
 
 At fixed gate, source, and bulk voltages, changing $V_{DS}$ leaves $V_{ov}$ fixed. The device operates in triode below $V_{ov}$ and in saturation at and above it. The square-law current with no modulation, denoted $I_{D0}$, uses
 
+Table 2.1 gives $\mu_n=350\ \mathrm{cm^2/(V\cdot s)}=0.035\ \mathrm{m^2/(V\cdot s)}$ and an oxide thickness $t_{ox}=9\ \mathrm{nm}$. Then $C_{ox}\simeq 3.9\varepsilon_0/t_{ox}\simeq 3.84\times10^{-3}\ \mathrm{F/m^2}$, so $\mu_nC_{ox}\simeq134\ \mu\mathrm{A/V^2}$.
+
 $$\beta=\mu_nC_{ox}\frac WL=(134\ \mu\mathrm{A/V^2})\frac{50}{0.5}=13.4\ \mathrm{mA/V^2}.$$
 
 $$I_{D0}=
@@ -69,7 +71,7 @@ $$A(V_{DS})=
 
 At $V_{DS}=V_{ov}$ the triode term $(V_{ov}-V_{DS})(1+\lambda V_{DS})$ vanishes, leaving $\lambda V_{ov}^2/2$ in the denominator. Thus the left limit equals the saturation value 67.2 V/V. The slope changes to $2/V_{ov}$ on the saturation line, which gives 84.8 V/V at 3 V. At 0.10 V the full triode expression gives 0.478 V/V.
 
-### Plot
+### Required gain plot for part (b)
 
 ![Intrinsic gain g_m r_ds versus V_DS](/q/R079/solution-intrinsic-gain.svg)
 

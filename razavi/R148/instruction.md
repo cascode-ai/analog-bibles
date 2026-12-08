@@ -1,1 +1,3 @@
-How many amplifier topologies can you create using the two-transistor structure shown in [Fig. 1] (a PMOS device $M_2$ above an NMOS device $M_1$, drains joined at the middle node; the dashed lines are the bulk connections, brought out as separate terminals) and no other transistors? The source and drain terminals can be swapped. List the topologies, stating for each the input terminal, the output terminal and the role of each transistor.
+How many amplifier topologies can you create using each of the structures shown in Fig. 3.87 and no other transistors? (The source and drain terminals can be swapped.)
+
+Figure 3.87(b)

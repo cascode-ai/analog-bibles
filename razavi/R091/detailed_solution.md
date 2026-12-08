@@ -1,6 +1,7 @@
 # Detailed solution - R091
 
 **Approach:** The output is the source of $M_1$, so the circuit is a source follower; $R_D$ only sets the drain voltage. Follow $M_1$ from cutoff through saturation (a follower with slope below 1, reduced further by the body effect) and, if $R_D$ is large enough, into triode, where the output levels off at a ceiling set by the $R_D$–$R_S$ divider. A numerical example shows both cases.
+Use a first-order square-law model with $\beta=\mu_nC_{ox}W/L$, neglecting channel-length modulation.
 
 ### Step 1 — Basic relations and cutoff
 

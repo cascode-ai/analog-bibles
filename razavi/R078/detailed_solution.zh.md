@@ -6,6 +6,8 @@
 
 栅极、源极和衬底电势固定，因此扫描 $V_{DS}$ 时 $V_{ov}$ 保持不变。低于 $V_{ov}$ 时工作在线性区，达到或超过 $V_{ov}$ 时工作在饱和区。将忽略沟道长度调制的平方律电流记为 $I_{D0}$，其系数和分段式为
 
+由表 2.1，$\mu_n=350\ \mathrm{cm^2/(V\cdot s)}=0.035\ \mathrm{m^2/(V\cdot s)}$，栅氧厚度 $t_{ox}=9\ \mathrm{nm}$。用 $C_{ox}\simeq 3.9\varepsilon_0/t_{ox}\simeq 3.84\times10^{-3}\ \mathrm{F/m^2}$，得到 $\mu_nC_{ox}\simeq134\ \mu\mathrm{A/V^2}$。
+
 $$\beta=\mu_nC_{ox}\frac WL=(134\ \mu\mathrm{A/V^2})\frac{50}{0.5}=13.4\ \mathrm{mA/V^2}.$$
 
 $$I_{D0}=

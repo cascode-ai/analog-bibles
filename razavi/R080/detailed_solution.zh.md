@@ -2,38 +2,38 @@
 
 ### 第 1 步 — 判断衬底偏置如何改变工作区
 
-源极接地，所以 $V_{SB}=-V_B$。代入体效应公式，得到
+源极保持在固定电位 $V_S$，故 $V_{SB}=V_S-V_B$。从 $V_B=0$ 起，在源体结零偏或反偏的范围内，采用体效应公式。
 
 $$V_{ov}=V_{GS}-V_{TH},\qquad
-V_{TH}=V_{TH0}+\gamma\left(\sqrt{2|\phi_F|-V_B}-\sqrt{2|\phi_F|}\right).$$
+V_{TH}=V_{TH0}+\gamma\left(\sqrt{2|\phi_F|+V_S-V_B}-\sqrt{2|\phi_F|}\right).$$
 
 阈值对反向偏置的导数为
 
 $$\frac{dV_{TH}}{dV_{SB}}=\frac{\gamma}{2\sqrt{2|\phi_F|+V_{SB}}}>0.$$
 
-该导数在 $V_{SB}=0$ 时最大，随后随反偏增大而减小，因此扫描刚开始时 $V_{ov}$ 下降最快。
+随着 $V_B$ 变得更负，$V_{SB}$ 增大，$V_{TH}$ 升高而 $V_{ov}$ 下降。阈值对反偏的导数逐渐减小，因此过驱动的下降逐渐放缓。
 
-令 $V_{ov0}=V_{GS}-V_{TH0}>0$。在 $V_B=0$ 时，饱和条件为 $V_{DS}\ge V_{ov0}$。固定 $V_{DS}$ 后，随着 $V_{ov}$ 减小并趋于零，$V_{DS}\ge V_{ov}$ 一直成立。令 $V_{TH}=V_{GS}$，移项得到 $\sqrt{2|\phi_F|-V_{B,\mathrm{off}}}=\sqrt{2|\phi_F|}+V_{ov0}/\gamma$。两边平方可得有限的截止电压
+令 $V_{ov0}=V_{GS}-V_{TH}(V_{SB}=V_S)$，即 $V_B=0$ 时的过驱动。题设的初始饱和要求 $V_{DS}\ge V_{ov0}>0$。随着 $V_{ov}$ 下降，只要 $V_{ov}>0$，固定的 $V_{DS}$ 就始终满足饱和条件。截止时令 $V_{TH}=V_{GS}$，移项得 $\sqrt{2|\phi_F|+V_S-V_{B,\mathrm{off}}}=\sqrt{2|\phi_F|}+(V_{GS}-V_{TH0})/\gamma$。平方可得截止电压。
 
 $$V_{B,\mathrm{off}}=
-2|\phi_F|-\left[\sqrt{2|\phi_F|}+\frac{V_{GS}-V_{TH0}}{\gamma}\right]^2.$$
+V_S+2|\phi_F|-\left[\sqrt{2|\phi_F|}+\frac{V_{GS}-V_{TH0}}{\gamma}\right]^2.$$
 
 ### 第 2 步 — 推导饱和区的三条曲线
 
-令 $\beta=\mu_nC_{ox}W/L$。过驱动电压为正时，饱和区平方律给出 $I_D=\tfrac12\beta V_{ov}^2$。固定漏极和衬底电压时，$\partial V_{ov}/\partial V_{GS}=1$，求导得 $g_m=\beta V_{ov}$。再用题给的电阻公式，得到
+令 $\beta=\mu_nC_{ox}W/L$。过驱动电压为正时，饱和区平方律给出 $I_D=\tfrac12\beta V_{ov}^2$。固定漏极和衬底电压时，$\partial V_{ov}/\partial V_{GS}=1$，求导得 $g_m=\beta V_{ov}$。undefined
 
-$$r_O=\frac{1}{\lambda I_D}=\frac{2}{\lambda\beta V_{ov}^2},\qquad
+$$r_O\simeq\frac{1}{\lambda I_D}=\frac{2}{\lambda\beta V_{ov}^2},\qquad
 g_mr_O=\frac{2}{\lambda V_{ov}}.$$
 
-利用 $V_{SB}=-V_B$，在 $V_{GS}$ 固定且器件仍导通时对 $g_m=\beta V_{ov}$ 求导。
+利用 $V_{SB}=V_S-V_B$，在 $V_{GS}$ 固定且器件仍导通时对 $g_m=\beta V_{ov}$ 求导。
 
-$$\frac{dg_m}{dV_B}=-\beta\frac{dV_{TH}}{dV_B}=\frac{\beta\gamma}{2\sqrt{2|\phi_F|-V_B}}>0.$$
+$$\frac{dg_m}{dV_B}=-\beta\frac{dV_{TH}}{dV_B}=\frac{\beta\gamma}{2\sqrt{2|\phi_F|+V_S-V_B}}>0.$$
 
 当 $V_B$ 向更负的方向扫描时，$g_m$ 下降且斜率幅值逐渐减小。截止边界处，导通侧的斜率有限且非零，截止侧的斜率为零，故曲线在 $g_m=0$ 处形成折角。电阻按过驱动电压的平方倒数增大，增益按过驱动电压的一次倒数增大。临近截止时，阈值导数有限，$V_{ov}$ 随到边界的电压差线性趋零。
 
 ### 第 3 步 — 代入示例偏置
 
-题目未指定 $\beta$ 和固定端电压的数值。图中示例取 $V_{GS}=1.2\ \mathrm V$、$V_{DS}=1.0\ \mathrm V$、$\beta=13.4\ \mathrm{mA/V^2}$，得到 $V_{ov0}=0.5\ \mathrm V$。由第 1 步可知，从 $V_B=0$ 扫到 $V_{B,\mathrm{off}}\approx-3.342753\ \mathrm V$ 之前一直满足饱和条件。
+图中示例取 $V_S=0$、$V_{GS}=1.2\ \mathrm V$、$V_{DS}=1.0\ \mathrm V$ 和 $\beta=13.4\ \mathrm{mA/V^2}$。此时 $V_{ov0}=0.5\ \mathrm V$，从 $V_B=0$ 到 $V_{B,\mathrm{off}}\approx-3.342753\ \mathrm V$ 之前均满足饱和条件。若保持示例的 $V_{GS}$ 和 $V_{DS}$，改取 $V_S=0.30\ \mathrm V$，则 $V_{ov0}\approx0.434\ \mathrm V$，初始仍饱和，截止点移至约 $-3.042753\ \mathrm V$。
 
 例如，取 $V_B=-1\ \mathrm V$，可得
 
@@ -62,5 +62,3 @@ $$V_{TH}=0.7\ \mathrm V +(0.45\ \mathrm{V}^{1/2})
 ![输出电阻 r_O](/q/R080/solution-output-resistance.zh.svg)
 
 ![本征增益 g_m r_O](/q/R080/solution-intrinsic-gain.zh.svg)
-
-![辅助图：漏极电流 I_D](/q/R080/solution-current.zh.svg)

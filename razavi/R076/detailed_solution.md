@@ -28,7 +28,7 @@ Check: With $g_m = 2I_D/V_{ov}$,
 
 $$g_mr_O = \frac{2I_D}{V_{ov}}\cdot\frac{1}{\lambda I_D} = \frac{2}{\lambda V_{ov}} ,$$
 
-which depends only on the overdrive and $\lambda$, both fixed here, so $W/L$ drops out completely. If the saturation current carries the factor $(1+\lambda V_{DS})$, that factor multiplies both $g_m$ and $I_D$ and cancels in the ratio, so the conclusion is unchanged.
+The plotted leading-order gain depends only on the fixed overdrive and $\lambda$. If $I_D=I_{D0}(1+\lambda V_{DS})$, where $I_{D0}$ is the unmodulated square-law current, the factor cancels in $g_m/I_D$. Using $r_O\simeq 1/(\lambda I_D)$ then gives the expression above. Differentiating the same current law directly gives $g_{ds}=\lambda I_{D0}$ and hence $g_mr_O=2(1+\lambda V_{DS})/(\lambda V_{ov})$. At fixed $V_{DS}$ the factor only changes the height of the horizontal line.
 
 ### Step 3 — Numerical illustration
 

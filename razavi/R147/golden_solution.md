@@ -2,20 +2,28 @@
 
 ## Reference answer
 
-There is no unique number; a reasonable enumeration gives about 12 distinct topologies. Representative list (signal applied to a gate, a source or a bulk; the other device used as load, bias source, cascode or degeneration):
-1. CS ($M_1$ input) with $M_2$ diode-connected as load (gate of $M_2$ to its drain at $V_{DD}$).
-2. CS ($M_1$) with $M_2$'s gate at a fixed bias: a follower-type load (≈ $1/(g_{m2}+g_{mb2})$) or, with a high gate bias, a triode resistor load.
-3. Cascode: $M_1$ CS, $M_2$ common gate (gate at bias), output at the top drain.
-4. Source follower: $M_2$ input at its gate, output at the middle node, $M_1$ as bias current source.
-5. Source follower $M_2$ with $M_1$ diode-connected (gate to the middle node) as load.
-6. Common gate: input at the middle node (source of $M_2$), output at the top drain, $M_1$ biasing the input node as a current source.
-7. Common gate with $M_1$: input at the bottom terminal (source of $M_1$), output at the middle node, $M_2$ as (diode or follower) load.
-8. Degenerated CS: $M_2$ input, output at the top drain, $M_1$ as degeneration (triode resistor, diode or current source).
-9. Bulk-driven versions of the above (signal into a bulk terminal, using $g_{mb}$).
-10. With the source/drain of one device swapped so that both sources sit at the middle node: a source-coupled pair (differential pair with a tail current source at the middle node, inputs at both gates, outputs at the top and bottom terminals with external loads), or a CD→CG amplifier with one gate held at a bias.
-11. Cascoded source follower: $M_1$ follower (input $G_1$, output at the bottom terminal with a resistor or bias path to ground), $M_2$ with its gate at a bias and top terminal at $V_{DD}$ as a common-gate drain shield; $M_2$ presents a low impedance at the middle node, so the follower still works, $A_v \approx g_{m1}R_S/[1+(g_{m1}+g_{mb1})R_S]$.
-The 11 families above are representative, not an upper limit: larger counts (separating load variants, bulk-driven versions, swapped orientations, cross-wired multi-stage connections) are equally valid when the counting convention is stated. External passive elements, voltage sources and bias currents may be added; a third transistor may not. Every arrangement must have a DC path for each device's current (e.g., two NMOS devices that both sink current from the output node with no pull-up element cannot be biased).
+One count gives 12 examples: eight series-stack stages, one bulk-driven family, and three reoriented stages. In Fig. 3.87(a), $T$, $X$, and $Y$ are the top, middle, and bottom nodes. $G_i$ and $B_i$ are the gates and bulks. Allow external resistors and bias sources. Group load variants and count the mirrored series stack once.
+
+| # | Topology | Input | Output | $M_1$ | $M_2$ |
+|---|---|---|---|---|---|
+| 1 | CS, NMOS load | $G_1$ | $X$ | CS device | load $\approx 1/(g_{m2} + g_{mb2})$ (gate at $V_{DD}$/bias), or triode resistor |
+| 2 | Cascode | $G_1$ | $T$ (load $R_D$) | CS device | common-gate cascode |
+| 3 | Degenerated CS | $G_2$ | $T$ (load $R_D$) | degeneration (triode or diode) | CS device |
+| 4 | Source follower | $G_2$ | $X$ | current-source bias | follower |
+| 5 | Source follower, resistive load | $G_2$ | $X$ | diode or triode load | follower |
+| 6 | Drain-shielded follower | $G_1$ | $Y$ (to ground via $R_S$) | follower | common-gate drain shield |
+| 7 | Common gate | $X$ | $T$ (load $R_D$) | bias current source | CG device |
+| 8 | Common gate | $Y$ | $X$ | CG device | load $\approx 1/(g_{m2} + g_{mb2})$ |
+| 9 | Bulk-driven family, e.g. (1) | $B_1$ | $X$ | bulk-driven CS device | load |
+| 10 | Differential pair ($M_1$ swapped) | $G_1$, $G_2$ | $Y$, $T$ | half of pair | half of pair |
+| 11 | CD → CG ($M_1$ swapped) | $G_2$ | $Y$ | common gate | follower |
+| 12 | Summing CS ($M_2$ swapped) | $G_1$, $G_2$ | $X$ | CS device | CS device |
+
+Examples (10) and (11) share the source-coupled structure with a tail bias at $X$. Counting by their distinct ports gives two entries. Grouping them gives 11 examples overall. In (12), an external pull-up at $X$ supplies both drain currents.
 
 ## Grading notes
 
-Open-ended: grade the list, not the count; accept any total whose counting convention is stated. +2: at least six valid, distinct topologies with correct input/output nodes and device roles, including the core ones (CS with diode-connected load, cascode, source follower with current-source bias, common gate, degenerated CS). +1: four or five valid topologies. 0: two or three valid topologies, or a list in which only about half of the entries can be biased. -1: only a number with no list. -2 (asserted as fact): most of the listed configurations cannot work (e.g., output taken at an isolated gate or bulk; two NMOS devices both sinking current from the output node with no pull-up, so no DC current can flow; a follower whose output current is forced by an ideal current source in its drain, so the output is fixed and the gain is ≈ 0). A source follower with $M_2$ in its drain as a gate-biased common-gate shield and a resistor or bias path at its output (cascoded follower) is valid, not an example of this error. Cross-wired or source/drain-swapped arrangements that work with external passive elements (source-coupled pair, CD→CG with a tail resistor, Darlington, self-cascode, two-stage cascades) count as valid entries. Mislabelling the role of a load in a configuration that does work, e.g. calling an NMOS whose source is the output node a "current-source load" when it is really a low-impedance follower-type load of ≈ $1/(g_m + g_{mb})$, is an error in that entry only: do not count that entry as fully valid, but do not score -2 for it alone. Apply the same treatment to every answer that makes the same mislabel.
+- +2 for a count consistent with a clear, verifiable convention. Accept brief groupings, annotated diagrams, or other counts supported by the ports and bias paths.
+- +1 for a sound approach with an isolated duplicate or missing bias condition.
+- 0 for some valid examples without support for the total.
+- −2 for asserting that predominantly invalid port connections or circuits violating DC current balance are valid.

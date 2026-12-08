@@ -8,6 +8,8 @@
 
 $$V_{out} = V_{DD} - R_DI_D \quad\Longrightarrow\quad I_D = \frac{V_{DD} - V_{out}}{R_D} .$$
 
+表 2.1 给出 $\mu_n=350\ \mathrm{cm^2/(V\cdot s)}=0.035\ \mathrm{m^2/(V\cdot s)}$ 和 $t_{ox}=9\ \mathrm{nm}$。取 $\epsilon_{ox}\approx3.9\epsilon_0$，由 $C_{ox}=\epsilon_{ox}/t_{ox}$ 得 $\mu_nC_{ox}\approx134.3\ \mathrm{\mu A/V^2}$，下文取 $134\ \mathrm{\mu A/V^2}$。
+
 在 $\lambda = 0$ 且
 
 $$\beta = \mu_nC_{ox}\frac{W}{L} = (134\ \mu\mathrm{A/V^2})\times\frac{50}{0.5} = 13.4\ \mathrm{mA/V^2},$$
@@ -51,6 +53,6 @@ $$\frac{g_m(1\ \mathrm{V})}{g_m(2.5\ \mathrm{V})} = \sqrt{\frac{1\ \mathrm{mA}}{
 
 在两种情况下 $M_1$ 都处于饱和区。
 
-常见错误： 使用与电流成线性关系的 $g_m$ 公式，例如 $g_m = \beta I_D$ 或 $g_m = I_D/V_T$，后者是双极晶体管（bipolar transistor）或亚阈值（subthreshold）区的公式。对于平方律 MOSFET，电流变化 4 倍只使 $g_m$ 变化 2 倍。
+常见错误： 使用与电流成线性关系的 $g_m$ 公式，例如 $g_m=\beta I_D$。MOS 弱反型区常用 $g_m=I_D/(nV_T)$，其中 $n$ 是亚阈值斜率因子，$V_T$ 是热电压。本题的偏置采用强反型平方律模型。对于平方律 MOSFET，电流变化 4 倍只使 $g_m$ 变化 2 倍。
 
 常见错误： 把电流取为 $V_{out}/R_D$ 而不是 $(V_{DD} - V_{out})/R_D$。电阻位于 $V_{DD}$ 与输出端之间，因此其两端电压为 $V_{DD} - V_{out}$。

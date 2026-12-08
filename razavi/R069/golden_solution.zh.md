@@ -2,6 +2,8 @@
 
 ### 直流偏置
 
+进入线性区 50 mV 对应 $V_{ov}-V_{DS}=0.050\ \mathrm V$。
+
 令 $V_{ov}=V_{in}-V_{TH}$，$\beta=\mu_nC_{ox}(W/L)=13.4\ \mathrm{mA/V^2}$，联立负载线与线性区电流式：
 
 $$V_{out}=V_{ov}-0.050\ \mathrm{V},\qquad

@@ -8,7 +8,7 @@ When $r_{O1}+r_{O2}+r_{O3}\ll r_{O1}(g_{m2}r_{O2}+g_{m3}r_{O3})$ and $|g_{m2}-g_
 
 - Node $X$: drain of $M_1$, source of the cascode $M_2$, and gate of the PMOS $M_3$; the output is the drain of $M_2$/$M_3$.
 - $M_2$ current (output → $X$): $i_2 = -g_{m2}v_X + (v_{out} - v_X)/r_{O2}$; $M_3$ current ($V_{DD}$ → output): $i_3 = -g_{m3}v_X - v_{out}/r_{O3}$.
-- KCL: $i_3 = i_2$ (output) and $i_2 = g_{m1}v_{in} + v_X/r_{O1}$ (node $X$); solving gives the result. The PMOS driven from $X$ partly cancels the cascode's current ($g_{m2} - g_{m3}$ term).
+- KCL gives $i_3=i_2$ at the output and $i_2=g_{m1}v_{in}+v_X/r_{O1}$ at $X$. Let $K=1+(g_{m2}-g_{m3})r_{O2}$. The denominator is positive, so $\operatorname{sgn}(A_v)=-\operatorname{sgn}(K)$. The PMOS contribution offsets, exactly cancels, or exceeds the opposing current contribution from $M_2$ (including $1/r_{O2}$), giving inverting, zero, or non-inverting gain for $K>0$, $K=0$, or $K<0$, respectively.
 
 ## Grading notes
 

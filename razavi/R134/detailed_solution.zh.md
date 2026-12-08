@@ -1,71 +1,42 @@
 # 详细步骤 - R134
 
-**思路。** $M_2$ 的栅源电压固定，因此其饱和边缘对应唯一的输出电压 $V_{out} = V_b + |V_{THP}|$。此时它的电流就是其饱和电流，$M_1$ 也必须流过这一电流；由此确定 $M_1$ 的过驱动电压和输入电平。验证 $M_1$ 此时处于饱和区，然后在两管均饱和的条件下、用 $r_O$ 表示输出电阻，计算增益。
+### 求设计点与负载管尺寸
 
-### 第 1 步 — 器件常数与 $M_2$ 的固定过驱动电压
+取 $V_{DD}=3\ \mathrm V$、$V_{TN}=0.7\ \mathrm V$、$|V_{TP}|=0.8\ \mathrm V$。两管的源体端分别处于同一电位。表 2.1 给出 $C_{ox}\simeq3.9\varepsilon_0/(9\ \mathrm{nm})$，两种迁移率分别为 $350$ 和 $100\ \mathrm{cm^2/(V\cdot s)}$。因此 $\mu_nC_{ox}\simeq134.29\ \mu\mathrm{A/V^2}$、$\mu_pC_{ox}\simeq38.37\ \mu\mathrm{A/V^2}$，而 $\beta_1=\mu_nC_{ox}(W/L)_1\simeq5.37154\ \mathrm{mA/V^2}$。
 
-每个器件的源极都与各自的衬底相连，因此没有体效应（body effect）。记 $\beta = \mu C_{ox}W/L$：
+对导通器件，令 $u$ 为正的过驱动电压、$d$ 为漏源电压的幅值，$\beta=\mu C_{ox}(W/L)$。取 $I=I_0(1+\lambda d)$，其中线性区 $I_0=\beta(ud-d^2/2)$，饱和区 $I_0=\beta u^2/2$。固定相应的另一端偏置得到局部导数
 
-$$\beta_1 = (134\ \mu\mathrm{A/V^2})(40) = 5.36\ \mathrm{mA/V^2},\qquad \beta_2 = (38.4\ \mu\mathrm{A/V^2})(8.8) = 0.338\ \mathrm{mA/V^2}.$$
+$$g_{ds}=(1+\lambda d)\frac{\partial I_0}{\partial d}+\lambda I_0,\qquad
+g_m=(1+\lambda d)\frac{\partial I_0}{\partial u}.$$
 
-$V_{SG2} = V_{DD} - V_b = 3$ V，因此
+在设计电流 $I_\star=0.5\ \mathrm{mA}$ 下，令 $x=V_{out}$，$M_2$ 的 $d=3\ \mathrm V-x$。设 $M_1$ 饱和、$M_2$ 在线性区，用电流方程消去 $u_1$ 和 $\beta_2$。
 
-$$V_{ov2} = V_{SG2} - |V_{THP}| = 3 - 0.8 = 2.2\ \mathrm{V}.$$
+$$u_1=\sqrt{\frac{2I_\star}{\beta_1(1+\lambda_n x)}},\qquad
+\beta_2=\frac{I_\star}{(2.2\ \mathrm V\cdot d-d^2/2)(1+\lambda_p d)}.$$
 
-### 第 2 步 — $M_2$ 的饱和边缘条件
+负载栅压固定，输出端 KCL 给出 $A_v=-g_{m1}/(g_{ds1}+g_{ds2})$。取幅值 5，代入 $\lambda_n=0.1\ \mathrm{V^{-1}}$、$\lambda_p=0.2\ \mathrm{V^{-1}}$ 求 $x$。设计点为 $x=2.05326\ \mathrm V$、$u_1\approx0.393\ \mathrm V$、$d=0.94674\ \mathrm V$，满足 $x>u_1$ 和 $d<2.2\ \mathrm V$。由此求得 $\beta_2\approx0.257176\ \mathrm{mA/V^2}$，即 $(W/L)_2\approx6.70$。
 
-在边缘处，$V_{SD2} = V_{SG2} - |V_{THP}|$：
+### 求饱和边缘的输入电压
 
-$$V_{DD} - V_{out} = V_{DD} - V_b - |V_{THP}|\quad\Longrightarrow\quad V_{out} = V_b + |V_{THP}| = 0 + 0.8 = 0.8\ \mathrm{V}:$$
+$M_2$ 的 $V_{SG2}=3\ \mathrm V$、$u_2=2.2\ \mathrm V$。在边缘处 $d=V_{SD2}=u_2$，所以 $V_{out}=V_b+|V_{TP}|=0.800\ \mathrm V$。支路电流变为
 
-即漏极比栅极**高**一个阈值电压。当 $V_{out} > 0.8$ V 时（即增益为 5 的正常工作范围），$M_2$ 处于线性区（triode region）；低于 0.8 V 时它处于饱和区。
+$$I_D=\frac{(0.257176\ \mathrm{mA/V^2})(2.2\ \mathrm V)^2}{2}
+       [1+(0.2\ \mathrm{V^{-1}})(2.2\ \mathrm V)]
+       =0.89621\ \mathrm{mA}.$$
 
-### 第 3 步 — 边缘处的电流
+在 $V_{DS1}=0.800\ \mathrm V$ 处使用 $M_1$ 的饱和电流方程，得到
 
-偏置计算中忽略 $\lambda$，线性区公式与饱和区公式在边缘处一致：
+$$u_1=\sqrt{\frac{2(0.89621\ \mathrm{mA})}
+                   {(5.37154\ \mathrm{mA/V^2})(1.08)}}=0.55585\ \mathrm V,
+\qquad V_{in}=1.25585\ \mathrm V.$$
 
-$$I_D = \tfrac12\beta_2V_{ov2}^2 = \tfrac12(0.338\ \mathrm{mA/V^2})(2.2\ \mathrm{V})^2 = \tfrac12(0.338)(4.84)\ \mathrm{mA} = 0.818\ \mathrm{mA}.$$
+由于 $0.800\ \mathrm V>u_1$，$M_1$ 满足饱和条件。
 
-### 第 4 步 — 输入电平以及 $M_1$ 的工作区
+### 计算小信号增益
 
-$M_1$ 流过相同的 0.818 mA；假设它处于饱和区，
+在 PMOS 边界处，线性区导数 $\partial I_{02}/\partial d$ 趋于零，$I_{02}$ 与饱和区取值相等。因此两侧的输出电导都趋于 $\lambda_p I_{02}$。用饱和区导数得到
 
-$$V_{ov1} = \sqrt{\frac{2I_D}{\beta_1}} = \sqrt{\frac{2(0.818\ \mathrm{mA})}{5.36\ \mathrm{mA/V^2}}} = \sqrt{0.3051\ \mathrm{V^2}} = 0.552\ \mathrm{V},$$
+$$g_{m1}=\beta_1u_1(1+\lambda_nV_{out})=3.225\ \mathrm{mS},\qquad
+(g_{ds1},g_{ds2})=(0.08298,\ 0.12447)\ \mathrm{mS}.$$
 
-$$V_{in} = V_{TH} + V_{ov1} = 0.7 + 0.552 = 1.252\ \mathrm{V}.$$
-
-$V_{DS1} = V_{out} = 0.8$ V $\ge V_{ov1} = 0.552$ V，因此 $M_1$ 处于饱和区，裕量为 0.25 V ✓。
-
-### 第 5 步 — 小信号模型（small-signal model）与增益
-
-$M_1$ 等效为从输出端流向地的 $g_{m1}v_{in}$，并联 $r_{O1}$。$M_2$ 的栅极和源极都接交流地，因此只剩下 $r_{O2}$。在边缘处这一模型是正确的：从线性区一侧趋近时，随着 $V_{SD2} \to 2.2$ V，$M_2$ 的小信号电导 $\beta_2(V_{ov2} - V_{SD2})$ 减小到零，只剩下 $1/r_{O2}$。在输出端列基尔霍夫电流定律（KCL）方程：
-
-$$g_{m1}v_{in} + \frac{v_{out}}{r_{O1}} + \frac{v_{out}}{r_{O2}} = 0\quad\Longrightarrow\quad A_v = -g_{m1}\,(r_{O1}\parallel r_{O2}).$$
-
-在 $I_D = 0.818$ mA 时：
-
-$$
-\begin{aligned}
-g_{m1} &= \sqrt{2\beta_1I_D} = \sqrt{2(5.36\ \mathrm{mA/V^2})(0.818\ \mathrm{mA})} = \sqrt{8.77\times10^{-6}}\ \mathrm{A/V} = 2.96\ \mathrm{mS},\\
-r_{O1} &= \frac{1}{\lambda_nI_D} = \frac{1}{(0.1\ \mathrm{V^{-1}})(0.818\ \mathrm{mA})} = 12.2\ \mathrm{k\Omega},\\
-r_{O2} &= \frac{1}{\lambda_pI_D} = \frac{1}{(0.2\ \mathrm{V^{-1}})(0.818\ \mathrm{mA})} = 6.11\ \mathrm{k\Omega},\\
-r_{O1}\parallel r_{O2} &= \frac{(12.2)(6.11)}{12.2 + 6.11}\ \mathrm{k\Omega} = 4.08\ \mathrm{k\Omega},\\
-A_v &= -(2.96\ \mathrm{mS})(4.08\ \mathrm{k\Omega}) \approx -12.1 .
-\end{aligned}
-$$
-
-### 第 6 步 — 解释
-
-在设计点（0.5 mA，$V_{out} \approx 2.17$ V），$M_2$ 是一个 2.16 kΩ（小信号）的线性区电阻，给出 5 倍增益。当 $V_{in}$ 升高到 1.25 V 附近时，$M_2$ 的增量电阻急剧增大，直到只剩下 $r_{O2}$，因此增益达到约 −12（$\lambda = 0$ 时为无穷大）。在偏置计算中忽略 $\lambda$ 时，两个器件只在传输曲线位于 $V_{in} = 1.252$ V 处的一段垂直线段上同时饱和，即从 $V_{out} = 0.8$ V 一直到 $V_{out} = V_{ov1} = 0.55$ V，在后一点 $M_1$ 进入线性区。因此该级的增益是高度非线性（nonlinear）的：只有在设计点附近才等于 5。
-
-### 结果
-
-$M_2$ 在以下条件下处于饱和区边缘：
-
-$$V_{out} = V_b + |V_{THP}| = 0.8\ \mathrm{V},\quad I_D = \tfrac12\beta_2(2.2\ \mathrm{V})^2 \approx 0.818\ \mathrm{mA},\quad V_{in} = 0.7 + 0.552 \approx 1.25\ \mathrm{V},$$
-
-此时 $M_1$ 处于饱和区（$V_{DS1} = 0.8$ V $> V_{ov1} = 0.55$ V）。该点的小信号增益为
-
-$$A_v = -g_{m1}(r_{O1}\parallel r_{O2}) = -(2.96\ \mathrm{mS})(4.08\ \mathrm{k\Omega}) \approx -12,$$
-
-远高于设计值 5（$\lambda = 0$ 时为无穷大）。
+PMOS 的栅极和源极均为交流地。输出端 KCL 给出 $A_v=-3.225/(0.08298+0.12447)\approx-15.54\ \mathrm{V/V}$。

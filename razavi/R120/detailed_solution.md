@@ -85,7 +85,7 @@ For the approximation, require $r_{O1}+r_{O2}+r_{O3}\ll r_{O1}(g_{m2}r_{O2}+g_{m
 
 $$A_v \approx -\frac{g_{m1}(g_{m2} - g_{m3})\,r_{O2}r_{O3}}{g_{m2}r_{O2} + g_{m3}r_{O3}}.$$
 
-**Common mistake:** Treating $M_3$ as an ordinary current source (gate at ac ground). That gives the plain cascode result $\approx -g_{m1}[r_{O3}\parallel g_{m2}r_{O1}r_{O2}] \approx -g_{m1}r_{O3}$, missing both the $(g_{m2} - g_{m3})$ factor and the reduced output resistance.
+For comparison, with a fixed gate bias on $M_3$, the ordinary cascode gives $-g_{m1}r_{O1}(1+g_{m2}r_{O2})(r_{O3}\parallel R_c)/R_c$. If $r_{O1}+r_{O2}\ll g_{m2}r_{O1}r_{O2}$, this is approximately $-g_{m1}[r_{O3}\parallel(g_{m2}r_{O1}r_{O2})]$. If also $R_c\gg r_{O3}$, it reduces to $-g_{m1}r_{O3}$. With the actual gate connection, $v_X$ drives $M_3$ and changes both $G_m$ and $R_{out}$.
 
 **Common mistake:** The sign of $M_3$'s contribution. When $v_{in}$ rises, $X$ *falls* and the PMOS conducts *more*, opposing $M_2$'s pull-down; writing $+g_{m3}v_X$ for the current into the output turns $(g_{m2} - g_{m3})$ into $(g_{m2} + g_{m3})$.
 

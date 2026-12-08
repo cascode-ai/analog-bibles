@@ -1,1 +1,21 @@
-Sketch the small-signal voltage gain of the circuit shown in [Fig. 1] as $V_b$ varies from 0 to $V_{DD} = 3$ V, with the dc level of $V_{in}$ fixed (above $V_{TH}$). Consider the case in which $M_1$ enters the triode region before $M_2$ becomes saturated. $M_1$: NMOS, $V_{TH} = 0.7$ V, source and bulk grounded; $M_2$: PMOS, $V_{TH} = -0.8$ V, source and bulk at $V_{DD}$. Device sizes are not given; describe the curve qualitatively with its key points.
+Sketch the small-signal voltage gain of the circuit shown in Fig. 3.22 as $V_b$ varies from 0 to $V_{DD}$.
+
+(a) $M_1$ enters the triode region before $M_2$ is saturated.
+
+Figure 3.22. CS stage with triode load.
+
+### Textbook defaults
+
+Unless otherwise stated, in the following problems, use the device data shown in Table 2.1 and assume that $V_{DD}=3\,\mathrm V$ where necessary. All device dimensions are effective values and in microns.
+
+Unless otherwise stated, in this book we assume that the bulk of all NFETs is tied to the most negative supply (usually the ground) and that of PFETs to the most positive supply (usually $V_{DD}$).
+
+Table 2.1. Level 1 SPICE models for NMOS and PMOS devices.
+
+| Parameter | NMOS (Table 2.1) | PMOS (Table 2.1) | Meaning |
+| --- | --- | --- | --- |
+| LEVEL | 1 | 1 | SPICE model level |
+| VTO | $0.7\,\mathrm V$ | $-0.8\,\mathrm V$ | Threshold voltage with zero $V_{SB}$ |
+| UO | $350\,\mathrm{cm^2/(V\cdot s)}$ | $100\,\mathrm{cm^2/(V\cdot s)}$ | Channel mobility |
+| TOX | $9\times10^{-9}\,\mathrm m$ | $9\times10^{-9}\,\mathrm m$ | Gate-oxide thickness |
+| LAMBDA | $0.1\,\mathrm{V^{-1}}$ | $0.2\,\mathrm{V^{-1}}$ | Channel-length modulation coefficient |

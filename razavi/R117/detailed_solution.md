@@ -44,7 +44,7 @@ $$A_v = \frac{v_{out}}{v_{in}} = \frac{g_{m2}r_{O2}R_S}{r_{O2} + R_D + R_S + g_{
 
 The denominator is the numerator plus positive terms, so $0 < A_v < 1$, as expected for a follower.
 
-Check: Without $M_3$ (drain at ac ground, $R_D = 0$), dividing numerator and denominator by $r_{O2} + R_S$,
+For a limiting check, connect the drain of $M_2$ to AC ground, so $R_D=0$. Divide numerator and denominator by $r_{O2}+R_S$ to obtain
 
 $$\frac{g_{m2}r_{O2}R_S}{r_{O2} + R_S + g_{m2}r_{O2}R_S} = \frac{g_{m2}(r_{O2}\parallel R_S)}{1 + g_{m2}(r_{O2}\parallel R_S)},$$
 
@@ -95,4 +95,4 @@ $$A_v \approx \frac{g_{m2}}{g_{m1} + g_{m2}}.$$
 
 **Common mistake:** Assuming unity gain for any diode-connected load. In the large-$r_O$ approximation, the gain approaches 1 only when $g_{m2}$ is much greater than $g_{m1}$. At finite positive resistances, the exact gain is always less than 1.
 
-**Common mistake:** Treating the drain of $M_2$ as ac ground without saying so. With $\lambda \neq 0$ it moves ($v_D = -iR_D$), and omitting $R_D$ is acceptable only as an explicitly stated approximation.
+The actual drain voltage is $v_D=-iR_D$. Dropping only $R_D$ is justified when $R_D\ll r_{O2}+R_S+g_{m2}r_{O2}R_S$. Removing $M_3$ alone opens the drain branch.

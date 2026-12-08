@@ -1,5 +1,24 @@
-$V_{in} \approx 1.25$ V（$V_{out} = V_{in} - V_{TH} \approx 0.55$ V，$I_D \approx 0.82$ mA）；$A_v \approx -g_{m1}(r_{O1}\|r_{O2}) \approx -12$。
+# 参考答案 - R133
 
-- 随着 $V_{in}$ 升高，$V_{out}$ 下降。$M_2$ 的 $V_{SG2} = 3$ V，过驱动电压（overdrive voltage）为 $2.2$ V，它在 $V_{out} \le 0.8$ V 时进入饱和区（saturation region）；此时 $M_1$ 的过驱动电压只有 $\approx 0.55$ V，因此 $M_2$ 进入饱和区早于 $M_1$ 到达线性区边缘。
-- 两管都饱和时（偏置计算取 $\lambda = 0$），电流被钳定在 $M_2$ 的饱和电流 $\tfrac12(38.4\ \mu\mathrm{A/V^2})(8.8)(2.2\ \mathrm{V})^2 = 0.818$ mA，这就确定了 $V_{in} = 0.7 + \sqrt{2(0.818\ \mathrm{mA})/(5.36\ \mathrm{mA/V^2})} = 1.252$ V；在这一输入下，$V_{out}$ 从 $0.8$ V 下降（$\lambda = 0$ 时为垂直下降）到 $V_{ov1} = 0.552$ V，此时 $M_1$ 到达线性区边缘。（$\lambda$ 为有限值时，这两点对应的输入只相差 $\approx 20$ mV。）
-- 该点的增益（两管均饱和）：$g_{m1} = \sqrt{2(5.36\ \mathrm{mA/V^2})(0.818\ \mathrm{mA})} = 2.96$ mS，$r_{O1} = 12.2\ \mathrm{k\Omega}$，$r_{O2} = 6.11\ \mathrm{k\Omega} \implies A_v = -(2.96\ \mathrm{mS})(4.08\ \mathrm{k\Omega}) \approx -12.1$（若 $\lambda = 0$ 则为无穷大）。
+## 参考答案
+
+$M_1$ 到达线性区边缘时，$V_{in}\approx1.271$ V，$A_v\approx-15.29$。
+
+沿用 (a) 按同一表 2.1 Level 1 模型得到的尺寸 $(W/L)_2=6.703$。此处 $\beta_2=\mu_p C_{ox}(W/L)_2\approx0.25718\ \mathrm{mA/V^2}$，$\beta_1\approx5.3715\ \mathrm{mA/V^2}$。PMOS 过驱动为 $V_{DD}-V_b-|V_{THP}|=2.2$ V。
+
+随输出下降，$M_2$ 先在 $V_{out}=0.8$ V、$V_{in}\approx1.256$ V 处进入饱和。此时 $V_{out}>V_{in}-0.7\ \mathrm V\approx0.556$ V，故 $M_1$ 仍在饱和区。随后 $M_1$ 到达边缘，令 $x=V_{out}=V_{in}-0.7\ \mathrm V$ 并令两管电流相等。
+
+$$
+\frac12\beta_1x^2(1+\lambda_n x)
+=\frac12\beta_2(2.2\ \mathrm V)^2[1+\lambda_p(3\ \mathrm V-x)],\qquad
+V_{in}=0.7\ \mathrm V+x.
+$$
+
+解得 $x=0.57072$ V、$I_D=0.92475$ mA、$V_{SD2}=2.42928$ V，确认 $M_2$ 饱和。在此边缘，$g_{m1}\approx3.241$ mS、$g_{ds1}\approx0.08748$ mS、$g_{ds2}\approx0.12447$ mS。增益为 $-g_{m1}/(g_{ds1}+g_{ds2})$。
+
+## 评分说明
+
+- +2 分。沿用 (a) 的尺寸，得 $V_{in}\approx1.271$ V（±0.01 V）、$A_v\approx-15.29$（±5%），并确认 $M_1$ 到达边界时 $M_2$ 已饱和。接受等价的小信号推导。
+- +1 分。边界和工作区判断正确，增益计算只有一处局部错误。或明确声明所用近似，且输入和增益都由同一模型和尺寸自洽求得。
+- 0 分。边界列式合理，但工作点或增益存在实质性错误。
+- −2 分。在 $V_{SD2}>2.2$ V 时强行将 $M_2$ 视为线性区，或断言新偏置下增益仍为 −5。

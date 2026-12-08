@@ -1,6 +1,6 @@
 # 参考答案 - R070
 
-取 $\beta=\mu_nC_{ox}(W/L)_1=13.4\ \mathrm{mA/V^2}$，由负载线与饱和区模型得到
+由表 2.1 中的迁移率和氧化层厚度，取 $C_{ox}=\epsilon_{ox}/t_{ox}$，得 $\beta=\mu_nC_{ox}(W/L)_1\approx13.4\ \mathrm{mA/V^2}$。由负载线与饱和区模型得到
 
 $$I_D=\frac{V_{DD}-V_{out}}{R_D},\qquad
 V_{ov}=\sqrt{\frac{2I_D}{\beta}},\qquad

@@ -6,6 +6,8 @@
 
 $$I_D=\frac{V_{DD}-V_{out}}{R_D}.$$
 
+表 2.1 给出 $\mu_n=350\ \mathrm{cm^2/(V\cdot s)}=0.035\ \mathrm{m^2/(V\cdot s)}$ 和 $t_{ox}=9\ \mathrm{nm}$。取 $\epsilon_{ox}\approx3.9\epsilon_0$，由 $C_{ox}=\epsilon_{ox}/t_{ox}$ 得 $\mu_nC_{ox}\approx134.3\ \mathrm{\mu A/V^2}$，下文取 $134\ \mathrm{\mu A/V^2}$。
+
 先用饱和区模型求出候选解，再核对其是否满足 $V_{DS}\ge V_{ov}>0$。当 $\lambda=0$ 时，令过驱动电压 $V_{ov}=V_{GS}-V_{TH}$，饱和区电流满足 $I_D=\tfrac12\beta V_{ov}^2$，其中
 
 $$\beta=\mu_nC_{ox}\frac{W}{L}=(134\ \mu\mathrm{A/V^2})\frac{50}{0.5}

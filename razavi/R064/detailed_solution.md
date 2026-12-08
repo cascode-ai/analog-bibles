@@ -1,8 +1,10 @@
 # Detailed solution - R064
 
-Approach: Both circuits are common-source (CS) stages whose diode-connected load $M_2$ acts as a small resistance. For the NMOS load the body effect of $M_2$ (source at the output, bulk at ground) must be included, which requires the dc output voltage; the PMOS load has source and bulk at $V_{DD}$ and no body effect. The bias and transconductances use the saturation square law without the channel-length modulation factor. The gain calculation then retains the small-signal $r_O\approx1/(\lambda I_D)$ terms. Each part also gives the estimate for $\lambda=0$.
+Approach: Both circuits are common-source (CS) stages whose diode-connected load $M_2$ acts as a small resistance. For the NMOS load the body effect of $M_2$ (source at the output, bulk at ground) must be included, which requires the dc output voltage; the PMOS load has source and bulk at $V_{DD}$ and no body effect. The bias and transconductances use the saturation square law without the channel-length modulation factor. The gain calculation then retains the small-signal $r_O\approx1/(\lambda I_D)$ terms. Each part also gives the estimate for $\lambda=0$. The usual bulk ties place each NMOS bulk at ground and the PMOS bulk at $V_{DD}$. Both cases use the same dimensions and current for the load.
 
 ### Step 1 — Bias and transconductance of $M_1$
+
+Table 2.1 gives $t_{ox}=9\ \mathrm{nm}$ and $\mu_n=350$, $\mu_p=100$ in $\mathrm{cm^2/(V\cdot s)}$. With $C_{ox}=\epsilon_{ox}/t_{ox}\approx3.84\times10^{-3}\ \mathrm{F/m^2}$ for $\epsilon_{ox}\approx3.9\epsilon_0$, the mobility products are $\mu_nC_{ox}\approx134.3$ and $\mu_pC_{ox}\approx38.37$ in $\mathrm{\mu A/V^2}$. Use the rounded values $134$ and $38.4$ below.
 
 Both circuits have $I_{D1} = I_{D2} = 0.5$ mA and $(W/L)_1 = 50/0.5 = 100$:
 

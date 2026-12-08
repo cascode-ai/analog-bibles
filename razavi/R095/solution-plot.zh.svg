@@ -1,1 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500"><title>R095 Vout&#x2013;Vin</title><desc>Static sketch for R095 using the numerical example in the detailed solution.</desc><rect x="0" y="0" width="760" height="500" fill="white"/><line x1="80" y1="400" x2="700" y2="400" stroke="#222" stroke-width="2"/><line x1="80" y1="400" x2="80" y2="60" stroke="#222" stroke-width="2"/><line x1="80" y1="400" x2="80" y2="406" stroke="#222" stroke-width="2"/><line x1="286.7" y1="400" x2="286.7" y2="406" stroke="#222" stroke-width="2"/><line x1="493.3" y1="400" x2="493.3" y2="406" stroke="#222" stroke-width="2"/><line x1="700" y1="400" x2="700" y2="406" stroke="#222" stroke-width="2"/><text x="76" y="425" font-size="13">0</text><text x="280" y="425" font-size="13">1</text><text x="487" y="425" font-size="13">2</text><text x="694" y="425" font-size="13">3</text><line x1="74" y1="400" x2="80" y2="400" stroke="#222" stroke-width="2"/><line x1="74" y1="286.7" x2="80" y2="286.7" stroke="#222" stroke-width="2"/><line x1="74" y1="173.3" x2="80" y2="173.3" stroke="#222" stroke-width="2"/><line x1="74" y1="60" x2="80" y2="60" stroke="#222" stroke-width="2"/><text x="48" y="405" font-size="13">0</text><text x="42" y="291" font-size="13">1</text><text x="42" y="178" font-size="13">2</text><text x="42" y="65" font-size="13">3</text><text x="390" y="462" font-size="16" text-anchor="middle">&#x8F93;&#x5165;&#x7535;&#x538B; V_in (V)</text><text x="26" y="230" font-size="16" text-anchor="middle" transform="rotate(-90 26 230)">V_out (V)</text><line x1="224.7" y1="60" x2="224.7" y2="400" stroke="#888" stroke-width="1" stroke-dasharray="4 4"/><text x="229.7" y="78" font-size="13" fill="#444">M_1 导通</text><line x1="341.6" y1="60" x2="341.6" y2="400" stroke="#888" stroke-width="1" stroke-dasharray="4 4"/><text x="346.6" y="78" font-size="13" fill="#444">M_2 导通</text><line x1="437.5" y1="60" x2="437.5" y2="400" stroke="#888" stroke-width="1" stroke-dasharray="4 4"/><text x="442.5" y="78" font-size="13" fill="#444">M_1 线性区</text><polyline points="80.0,60.0 224.7,60.0 266.0,82.7 307.3,150.7 341.6,241.3 348.7,249.5 390.0,267.9 437.5,282.9 493.3,295.3 700.0,318.6" fill="none" stroke="#1769aa" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><text x="95" y="45" font-size="14" fill="#333">&#x793A;&#x4F8B;&#xFF1A;R1=R2=10 kOhm&#xFF1B;beta1=0.5&#xFF0C;beta2=10 mA/V^2</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 670 455" role="img">
+<title>R095 电压传输曲线</title>
+<desc>电阻负载段，随后软钳位. R₁ = R₂ = 10 kΩ · β₁, β₂ = 0.5, 10 mA/V². λn = 0.1 V⁻¹ · λp = 0.2 V⁻¹</desc>
+<rect width="670" height="455" fill="#fff"/>
+<g font-family="Arial, Microsoft YaHei, sans-serif" font-size="15" fill="#233047">
+<text x="85" y="32" font-size="21" font-weight="600">电压传输曲线</text>
+<text x="85" y="56" font-size="14">示例参数　R₁ = R₂ = 10 kΩ · β₁, β₂ = 0.5, 10 mA/V²</text>
+<text x="85" y="78" font-size="14" fill="#455772">λn = 0.1 V⁻¹ · λp = 0.2 V⁻¹</text>
+<line x1="85.00" y1="322.00" x2="625.00" y2="322.00" stroke="#a5b3c6" />
+<line x1="80.00" y1="322.00" x2="85.00" y2="322.00" stroke="#526783" />
+<text x="75" y="327.00" text-anchor="end" font-size="14">0</text>
+<line x1="85.00" y1="255.44" x2="625.00" y2="255.44" stroke="#e0e6ee" />
+<line x1="80.00" y1="255.44" x2="85.00" y2="255.44" stroke="#526783" />
+<text x="75" y="260.44" text-anchor="end" font-size="14">1</text>
+<line x1="85.00" y1="188.88" x2="625.00" y2="188.88" stroke="#e0e6ee" />
+<line x1="80.00" y1="188.88" x2="85.00" y2="188.88" stroke="#526783" />
+<text x="75" y="193.88" text-anchor="end" font-size="14">2</text>
+<line x1="85.00" y1="122.31" x2="625.00" y2="122.31" stroke="#e0e6ee" />
+<line x1="80.00" y1="122.31" x2="85.00" y2="122.31" stroke="#526783" />
+<text x="75" y="127.31" text-anchor="end" font-size="14">3</text>
+<line x1="85.00" y1="322.00" x2="85.00" y2="327.00" stroke="#526783" />
+<text x="85.00" y="343" text-anchor="middle" font-size="14">0</text>
+<line x1="175.00" y1="109.00" x2="175.00" y2="322.00" stroke="#edf1f5" />
+<line x1="175.00" y1="322.00" x2="175.00" y2="327.00" stroke="#526783" />
+<text x="175.00" y="343" text-anchor="middle" font-size="14">0.5</text>
+<line x1="265.00" y1="109.00" x2="265.00" y2="322.00" stroke="#edf1f5" />
+<line x1="265.00" y1="322.00" x2="265.00" y2="327.00" stroke="#526783" />
+<text x="265.00" y="343" text-anchor="middle" font-size="14">1</text>
+<line x1="355.00" y1="109.00" x2="355.00" y2="322.00" stroke="#edf1f5" />
+<line x1="355.00" y1="322.00" x2="355.00" y2="327.00" stroke="#526783" />
+<text x="355.00" y="343" text-anchor="middle" font-size="14">1.5</text>
+<line x1="445.00" y1="109.00" x2="445.00" y2="322.00" stroke="#edf1f5" />
+<line x1="445.00" y1="322.00" x2="445.00" y2="327.00" stroke="#526783" />
+<text x="445.00" y="343" text-anchor="middle" font-size="14">2</text>
+<line x1="535.00" y1="109.00" x2="535.00" y2="322.00" stroke="#edf1f5" />
+<line x1="535.00" y1="322.00" x2="535.00" y2="327.00" stroke="#526783" />
+<text x="535.00" y="343" text-anchor="middle" font-size="14">2.5</text>
+<line x1="625.00" y1="109.00" x2="625.00" y2="322.00" stroke="#edf1f5" />
+<line x1="625.00" y1="322.00" x2="625.00" y2="327.00" stroke="#526783" />
+<text x="625.00" y="343" text-anchor="middle" font-size="14">3</text>
+<line x1="85.00" y1="109.00" x2="85.00" y2="322.00" stroke="#526783" />
+<line x1="85.00" y1="322.00" x2="625.00" y2="322.00" stroke="#526783" />
+<text x="328" y="367" font-size="16">V</text>
+<text x="346" y="370" font-size="12">in</text>
+<text x="362" y="367" font-size="16">(V)</text>
+<text x="-1" y="215.5" font-size="16" transform="rotate(-90 30 215.5)">V</text>
+<text x="17" y="218.5" font-size="12" transform="rotate(-90 30 215.5)">out</text>
+<text x="41" y="215.5" font-size="16" transform="rotate(-90 30 215.5)">(V)</text>
+<line x1="211.00" y1="122.31" x2="211.00" y2="322.00" stroke="#884311" stroke-opacity=".62" stroke-dasharray="3 4"/>
+<line x1="306.37" y1="228.81" x2="306.37" y2="322.00" stroke="#6b42a0" stroke-opacity=".62" stroke-dasharray="3 4"/>
+<line x1="400.55" y1="251.91" x2="400.55" y2="322.00" stroke="#0a6e69" stroke-opacity=".62" stroke-dasharray="3 4"/>
+<path fill="none" stroke="#145b95" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" d="M85.00 122.31 L88.71 122.31 L92.41 122.31 L96.12 122.31 L99.82 122.31 L103.53 122.31 L107.24 122.31 L110.94 122.31 L114.65 122.31 L118.35 122.31 L122.06 122.31 L125.76 122.31 L129.47 122.31 L133.18 122.31 L136.88 122.31 L140.59 122.31 L144.29 122.31 L148.00 122.31 L151.71 122.31 L155.41 122.31 L159.12 122.31 L162.82 122.31 L166.53 122.31 L170.24 122.31 L173.94 122.31 L177.65 122.31 L181.35 122.31 L185.06 122.31 L188.76 122.31 L192.47 122.31 L196.18 122.31 L199.88 122.31 L203.59 122.31 L207.29 122.31 L211.00 122.31 M211.00 122.31 L214.67 122.49 L218.34 123.03 L222.00 123.93 L225.67 125.18 L229.34 126.78 L233.01 128.73 L236.68 131.03 L240.34 133.66 L244.01 136.62 L247.68 139.91 L251.35 143.52 L255.02 147.43 L258.68 151.65 L262.35 156.15 L266.02 160.93 L269.69 165.98 L273.35 171.29 L277.02 176.85 L280.69 182.65 L284.36 188.66 L288.03 194.90 L291.69 201.33 L295.36 207.95 L299.03 214.74 L302.70 221.70 L306.37 228.81 M306.37 228.81 L309.99 231.88 L313.61 233.56 L317.23 234.88 L320.86 236.03 L324.48 237.07 L328.10 238.02 L331.72 238.92 L335.35 239.77 L338.97 240.58 L342.59 241.37 L346.21 242.12 L349.83 242.86 L353.46 243.58 L357.08 244.28 L360.70 244.97 L364.32 245.64 L367.95 246.31 L371.57 246.96 L375.19 247.61 L378.81 248.24 L382.44 248.87 L386.06 249.49 L389.68 250.10 L393.30 250.71 L396.93 251.31 L400.55 251.91 M400.55 251.91 L404.29 252.51 L408.03 253.08 L411.77 253.62 L415.51 254.15 L419.25 254.65 L422.99 255.14 L426.73 255.61 L430.47 256.06 L434.22 256.50 L437.96 256.93 L441.70 257.34 L445.44 257.74 L449.18 258.13 L452.92 258.51 L456.66 258.88 L460.40 259.24 L464.14 259.59 L467.88 259.94 L471.62 260.27 L475.36 260.60 L479.11 260.93 L482.85 261.24 L486.59 261.55 L490.33 261.85 L494.07 262.15 L497.81 262.44 L501.55 262.72 L505.29 263.00 L509.03 263.28 L512.77 263.55 L516.51 263.82 L520.26 264.08 L524.00 264.33 L527.74 264.59 L531.48 264.84 L535.22 265.08 L538.96 265.32 L542.70 265.56 L546.44 265.79 L550.18 266.02 L553.92 266.25 L557.66 266.47 L561.41 266.70 L565.15 266.91 L568.89 267.13 L572.63 267.34 L576.37 267.55 L580.11 267.76 L583.85 267.96 L587.59 268.16 L591.33 268.36 L595.07 268.56 L598.81 268.75 L602.55 268.94 L606.30 269.13 L610.04 269.32 L613.78 269.50 L617.52 269.68 L621.26 269.87 L625.00 270.04"/>
+<circle cx="211.00" cy="122.31" r="4" fill="#884311" stroke="#fff" stroke-width="1.15"/>
+<circle cx="86" cy="392" r="4" fill="#884311"/>
+<text x="98" y="396" font-size="14">0.7 V  M₁ 导通  (3 V)</text>
+<circle cx="306.37" cy="228.81" r="4" fill="#6b42a0" stroke="#fff" stroke-width="1.15"/>
+<circle cx="365" cy="392" r="4" fill="#6b42a0"/>
+<text x="377" y="396" font-size="14">1.23 V  M₂ 导通  (1.4 V)</text>
+<circle cx="400.55" cy="251.91" r="4" fill="#0a6e69" stroke="#fff" stroke-width="1.15"/>
+<circle cx="86" cy="421" r="4" fill="#0a6e69"/>
+<text x="98" y="425" font-size="14">1.753 V  M₁ 进入线性区  (1.053 V)</text>
+</g>
+</svg>

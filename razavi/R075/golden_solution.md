@@ -2,7 +2,7 @@
 
 ## Reference answer
 
-Let $V_{ov}=V_{GS}-V_{TH}$. The plotted points have $V_{ov}>0$ and assume $V_{DS}\geq V_{ov}$. The example uses $V_{TH}=0.7$ V. The solid curves start at $V_{GS}=0.8$ V ($V_{ov}=0.1$ V). The shaded interval requires a separate transition model.
+Let $V_{ov}=V_{GS}-V_{TH}$. The plotted points have $V_{ov}>0$ and assume $V_{DS}\geq V_{ov}$. The example uses $V_{TH}=0.7$ V. The solid gain curve starts at $V_{GS}=0.8$ V ($V_{ov}=0.1$ V). The shaded interval requires a separate transition model.
 
 With $W$ and $L$ fixed, $\beta=\mu_n C_{ox}(W/L)$ is constant. Then $g_m=\beta V_{ov}$ and $I_D=\tfrac12\beta V_{ov}^2$, so $r_O=1/(\lambda I_D)\propto V_{ov}^{-2}$.
 

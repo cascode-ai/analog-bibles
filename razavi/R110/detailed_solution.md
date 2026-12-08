@@ -1,6 +1,6 @@
 # Detailed solution - R110
 
-**Approach:** Replace $M_1$ by $g_{m1}v_{gs}$ in parallel with $r_{O1}$, take $V_{DD}$ as ac ground, and write KCL at the output. Because $V_{in}$ is an *ideal* source tied to the gate, $v_{gs} = v_{in}$ whatever $R_F$ does: $R_F$ is only a feedforward path and an extra load, not feedback that changes $v_{gs}$.
+**Approach:** Replace $M_1$ by $g_{m1}v_{gs}$ in parallel with $r_{O1}$, take $V_{DD}$ as ac ground, and write KCL at the output. The gain uses $v_{in}$ at the marked gate port. Since the source terminal of $M_1$ is grounded, $v_{gs}=v_{in}$.
 
 ### Step 1 — Small-signal model
 
@@ -52,8 +52,8 @@ matches Step 3.
 
 ### Step 5 — Interpretation and checks
 
-- Two paths. The transistor sinks the inverting current $g_{m1}v_{in}$, while $R_F$ injects the non-inverting current $v_{in}/R_F$ (at $v_{out} = 0$); the net transconductance $g_{m1} - 1/R_F$ develops a voltage across $R_D\|R_F\|r_{O1}$. $R_F$ also loads the output, since the ideal input source is an ac ground.
-- No feedback on $v_{gs}$. The ideal source pins the gate at $v_{in}$, so there is no Miller-type reduction of $v_{gs}$ (a gain like $-R_F/R_S$ would need a source resistance $R_S$, which is absent).
+- With $v_{out}=0$, the transistor draws $g_{m1}v_{in}$ and $R_F$ supplies $v_{in}/R_F$. The total output conductance is measured with $v_{in}=0$. In this calculation the input node is at ac ground and $R_F$ contributes $1/R_F$.
+- An external driver's source resistance would affect the conversion from its voltage to $v_{in}$. The requested ratio is measured from the marked terminal.
 - $R_F \to \infty$: $A_v \to -g_{m1}(R_D\|r_{O1})$, the ordinary CS gain. ✓
 - $g_{m1}R_F \gg 1$: $A_v \approx -g_{m1}(R_D\|R_F\|r_{O1})$; the feedforward term is negligible but the loading by $R_F$ remains.
 - Sign: inverting as long as $g_{m1} > 1/R_F$; at $g_{m1} = 1/R_F$ the two paths cancel and $A_v = 0$.
@@ -75,7 +75,7 @@ $$A_v = -\left(g_{m1} - \frac{1}{R_F}\right)\left(R_D\|R_F\|r_{O1}\right) = -\fr
 
 Common mistake: Ignoring $R_F$ and writing $-g_{m1}(R_D\|r_{O1})$. $R_F$ both loads the output and feeds the input forward, so it appears twice: in $R_D\|R_F\|r_{O1}$ and in the $-1/R_F$ term.
 
-Common mistake: Treating $R_F$ as negative feedback that reduces $v_{gs}$ and quoting a closed-loop gain such as $-R_F/R_S$. With an ideal input source the gate is pinned at $v_{in}$.
+Common mistake: Using a gain such as $-R_F/R_S$ for the marked input port. That expression belongs to a circuit with an added source resistance. Here the gain is referenced directly to the gate voltage $v_{in}$.
 
 Common mistake: Writing $-g_{m1}(R_D\|R_F\|r_{O1})$ as if exact. That holds only for $g_{m1}R_F \gg 1$; the exact numerator is $g_{m1} - 1/R_F$.
 

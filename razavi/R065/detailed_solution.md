@@ -4,13 +4,15 @@ Approach: The circuit is a common-source (CS) stage with a PMOS current-source l
 
 ### Step 1 — Transconductance of $M_1$
 
-With $(W/L)_1 = 50/0.5 = 100$ and $I_D = 0.5$ mA:
+Table 2.1 gives $\mu_n=350\ \mathrm{cm^2/(V\cdot s)}=0.035\ \mathrm{m^2/(V\cdot s)}$ and $t_{ox}=9\ \mathrm{nm}$. With $C_{ox}=\epsilon_{ox}/t_{ox}$ and $\epsilon_{ox}\approx3.9\epsilon_0$ for silicon dioxide, $\mu_nC_{ox}\approx134.3\ \mathrm{\mu A/V^2}$. The calculation below uses $134\ \mathrm{\mu A/V^2}$.
+
+Use the first-order square-law transconductance, omitting the channel-length modulation factor in $g_{m1}$. Substitute $(W/L)_1=100$ and $I_D=0.5\ \mathrm{mA}$.
 
 $$g_{m1} = \sqrt{2\mu_nC_{ox}\left(\frac{W}{L}\right)_1I_D} = \sqrt{2(134\times10^{-6}\ \mathrm{A/V^2})(100)(0.5\times10^{-3}\ \mathrm{A})} = \sqrt{1.34\times10^{-5}}\ \mathrm{A/V} = 3.66\ \mathrm{mS}.$$
 
 ### Step 2 — Channel-length modulation coefficients
 
-Since $\lambda \propto 1/L$ and the given values apply to $L = 0.5\ \mu$m,
+Use $0.5\ \mu\mathrm m$ as the reference length for the Table 2.1 coefficients. The given scaling $\lambda\propto 1/L$ then gives
 
 $$\lambda(L) = \lambda(0.5\ \mu\mathrm{m})\times\frac{0.5\ \mu\mathrm{m}}{L} .$$
 
@@ -24,10 +26,12 @@ The change of the pinch-off point with $V_{DS}$ is a smaller *fraction* of a lon
 
 ### Step 3 — Output resistances
 
+Use the first-order approximation $r_{Oi}\approx1/(\lambda_i I_D)$.
+
 $$
 \begin{aligned}
-r_{O1} &= \frac{1}{\lambda_1I_D} = \frac{1}{(0.1\ \mathrm{V^{-1}})(0.5\times10^{-3}\ \mathrm{A})} = \frac{1}{5\times10^{-5}}\ \Omega = 20\ \mathrm{k}\Omega,\\
-r_{O2} &= \frac{1}{\lambda_2I_D} = \frac{1}{(0.05\ \mathrm{V^{-1}})(0.5\times10^{-3}\ \mathrm{A})} = \frac{1}{2.5\times10^{-5}}\ \Omega = 40\ \mathrm{k}\Omega,
+r_{O1} &\approx \frac{1}{\lambda_1I_D} = \frac{1}{(0.1\ \mathrm{V^{-1}})(0.5\times10^{-3}\ \mathrm{A})} = \frac{1}{5\times10^{-5}}\ \Omega = 20\ \mathrm{k}\Omega,\\
+r_{O2} &\approx \frac{1}{\lambda_2I_D} = \frac{1}{(0.05\ \mathrm{V^{-1}})(0.5\times10^{-3}\ \mathrm{A})} = \frac{1}{2.5\times10^{-5}}\ \Omega = 40\ \mathrm{k}\Omega,
 \end{aligned}
 $$
 
@@ -50,6 +54,16 @@ $$A_v = -(3.66\times10^{-3}\ \mathrm{S})(13.33\times10^{3}\ \Omega) \approx -48.
 The gain is inverting: a rise in $V_{in}$ makes $M_1$ draw more current than $M_2$ supplies, pulling $V_{out}$ down.
 
 Effect of a longer PMOS load: With an unscaled $\lambda_2 = 0.2\ \mathrm{V^{-1}}$, $r_{O2}$ would be only 10 kΩ, $r_{O1}\parallel r_{O2} = 6.67\ \mathrm{k}\Omega$, and $|A_v| = 24.4$. Making the load device four times longer quadruples $r_{O2}$ and doubles the gain. With $M_1$ held fixed, increasing $r_{O2}$ further makes the parallel resistance approach $r_{O1}$.
+
+### Dependence on the quiescent output voltage
+
+If the factor $1+\lambda |V_{DS}|$ is retained in the saturation current, define $V_Q=V_{out,Q}$ and $\beta_1=\mu_nC_{ox}(W/L)_1$. Differentiating the current at the given $I_D$ gives
+
+$$g_{m1}=\sqrt{2\beta_1 I_D(1+\lambda_1V_Q)},\qquad
+g_{o1}=\frac{\lambda_1I_D}{1+\lambda_1V_Q},\qquad
+g_{o2}=\frac{\lambda_2I_D}{1+\lambda_2(V_{DD}-V_Q)}.$$
+
+Use $A_v=-g_{m1}/(g_{o1}+g_{o2})$ for this model. Its numerical value depends on $V_Q$, which the problem leaves unspecified.
 
 ### Result
 

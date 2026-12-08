@@ -2,18 +2,24 @@
 
 ## Reference answer
 
-At node $P$, $I_X=I_{D1}(V_P)-I_1$. Let $V_P^*=V_{b2}-0.7\,\mathrm V$ and $V_{P0}$ be the triode solution of $I_{D1}(V_{P0})=I_1$.
+Use the Table 2.1 model with $V_{DD}=3\,\mathrm V$ and $\lambda_n=0.1\,\mathrm{V^{-1}}$.
 
-- If $V_{b1}>V_{P0}+V_{TH2}(V_{P0})$, the curve crosses zero at $V_X=V_{P0}$. Below it, $I_X<0$ and $M_2$ operates in reverse triode with $V_{SB2}=V_X$. Above it, $M_2$ conducts forward with $V_{SB2}=V_P$.
-- If $M_1$ reaches saturation first, let $U_*=V_{b1}-V_P^*-V_{TH2}(V_P^*)$. The plateau $I_B-I_1$ begins at $V_{X,\mathrm{sat1}}=V_P^*+U_*-\sqrt{U_*^2-2(I_B-I_1)/\beta_2}$, provided $U_*\ge\sqrt{2(I_B-I_1)/\beta_2}$ and the boundary is in the sweep. The curve joins it horizontally. The $M_2$ saturation boundary $V_X=V_{b1}-V_{TH2}(V_P)$ leaves the plateau flat.
-- If $M_2$ saturates first with $M_1$ in triode, the lower plateau follows from $I_X=I_{D1}(V_P)-I_1=\tfrac12\beta_2[V_{b1}-V_P-V_{TH2}(V_P)]^2$ with positive $M_2$ overdrive.
+The grounded-bulk NMOS threshold is $V_{TH}(s)=0.7+0.45(\sqrt{0.9+s}-\sqrt{0.9})$ for source voltage $s$, with voltages in volts.
 
-![Illustrative I_X versus V_X curve](/q/R106/solution-r106.svg)
+$F(u,d;\beta,\lambda)$ is the Level 1 current magnitude for overdrive $u$ and drain-source voltage magnitude $d$. It is zero for $u\le0$. Otherwise use $\beta(ud-d^2/2)(1+\lambda d)$ for $d<u$ and $\beta u^2(1+\lambda d)/2$ for $d\ge u$, where $\beta=\mu C_{ox}W/L$.
+
+Let $x=V_X$ and $P$ be the internal node voltage. Treat the drawn $I_1$ source as ideal within its compliance range. Then $I_X=I_{D1}(P)-I_1$. Use the signed $M_2$ current with $s=\min(x,P)$ as its source voltage, $d=|x-P|$, and overdrive $V_{b1}-s-V_{TH}(s)$. Solve the equality
+$$I_{D1}(P)-I_1=\operatorname{sgn}(x-P)F(V_{b1}-s-V_{TH}(s),d;\beta_2,\lambda_n).$$
+An active $M_2$ crosses zero at $x=P$ when $I_{D1}(P)=I_1$. An off $M_2$ can yield a zero interval if this current balance has an admissible $P$. Locate $M_1$ saturation at $P=V_{b2}-0.7\,\mathrm V$ and $M_2$ saturation at $d=V_{b1}-s-V_{TH}(s)>0$, when reached. If there is no allowed $P$ for the ideal source, that portion requires its compliance characteristic.
+
+![Illustrative test current](/q/R106/solution-r106.svg)
 
 ## Grading notes
 
-- +2. Correct KCL, plateau $I_B-I_1$ or a correctly derived lower plateau when $M_2$ saturates first, applicable transitions including the zero crossing, and negative current with reverse conduction at low $V_X$ for the illustrated case.
-- +1. Plateau and upper transitions correct, with the low-$V_X$ negative-current region missing or unclear.
-- 0. Wrong plateau sign or magnitude with qualitatively correct transitions.
-- −2. Asserting $I_X=I_{D1}+I_1$, directing $I_1$ into $X$, or asserting that $I_X$ decreases as $V_X$ increases.
-- For the illustrated values, allow ±0.01 V at the zero crossing, ±0.02 V at the saturation boundaries, and ±0.005 mA in current. Piecewise analysis in $V_P$, numerical root finding, and equivalent methods are accepted.
++2 points for the indicated current direction, KCL, the curve and applicable transitions, with the source compliance assumption, the signed branch including reverse or off operation when applicable, and the boundaries actually reached. An explicit, self-consistent zero-modulation approximation is graded by its own curve and transitions.
+
++1 point for the basic curve with one relevant boundary or criterion missing.
+
+0 points for a trend alone or an omitted active branch.
+
+−2 points for asserting the opposite current direction or deriving the curve from an incorrect device connection.

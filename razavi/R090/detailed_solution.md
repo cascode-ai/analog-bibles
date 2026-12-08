@@ -2,7 +2,7 @@
 
 **Approach:** This is a common-source (CS) stage with source degeneration $R_S$. Follow $M_1$ from cutoff through saturation into triode. In saturation, describe the curve parametrically through $I_D$, with the threshold raised by the body effect ($V_{SB} = I_DR_S$), and find the slope from the small-signal model of a degenerated stage. In triode, find the floor that $V_{out}$ approaches. A numerical example shows the shape.
 
-Use the square-law model with $\beta=\mu_nC_{ox}W/L$ and neglect channel-length modulation as specified.
+Use a first-order square-law model with $\beta=\mu_nC_{ox}W/L$, neglecting channel-length modulation.
 
 ### Step 1 — Basic relations and cutoff
 

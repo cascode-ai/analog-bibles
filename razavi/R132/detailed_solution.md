@@ -1,80 +1,54 @@
 # Detailed solution - R132
 
-**Approach.** With its gate at 0 V, the PMOS load has a huge, fixed overdrive, and with $\lambda = 0$ a saturated load would give infinite gain. So $M_2$ is in the **triode region** and acts as a resistor whose *small-signal* resistance $(\partial I_D/\partial V_{SD})^{-1}$ must equal $5/g_{m1}$. Combine that with the condition that $M_2$ carries 0.5 mA, solve for $V_{SD2}$, and obtain $\beta_2$ and $(W/L)_2$.
+### Model and region conditions
 
-### Step 1 — Required load resistance
+Use the Table 2.1 Level 1 square law with the factor $1+\lambda V_{DS}$ for NMOS and $1+\lambda V_{SD}$ for PMOS, including this factor in both triode and saturation. Differentiate those same currents for the small-signal parameters. Both sources are at their respective bulk potentials.
 
-The gate and source of $M_2$ are at constant voltages, so it contributes only its drain–source small-signal resistance $r_2$; with $\lambda = 0$, $r_{O1} = \infty$ and $A_v = -g_{m1}r_2$. With $(W/L)_1 = 20/0.5 = 40$:
+The oxide capacitance is $C_{ox}=3.9\epsilon_0/t_{ox}$ with $t_{ox}=9$ nm. The tabulated mobilities of 350 and 100 $\mathrm{cm^2/(V\,s)}$ give $\mu_nC_{ox}\approx134.29$ and $\mu_pC_{ox}\approx38.37$, in $\mathrm{\mu A/V^2}$. Thus $\beta_1=\mu_nC_{ox}(W/L)_1\approx5.3715\ \mathrm{mA/V^2}$. The coefficients are $\lambda_n=0.1\ \mathrm{V^{-1}}$ and $\lambda_p=0.2\ \mathrm{V^{-1}}$.
 
-$$g_{m1} = \sqrt{2\mu_nC_{ox}(W/L)_1I_{D1}} = \sqrt{2\,(134\ \mu\mathrm{A/V^2})(40)(0.5\ \mathrm{mA})} = \sqrt{5.36\times10^{-6}}\ \mathrm{A/V} = 2.315\ \mathrm{mS},$$
+Let $x=V_{out}$, $s=V_{SD2}=3\ \mathrm V-x$, $u=V_{in}-0.7\ \mathrm V$, and $U=V_{SG2}-|V_{THP}|=2.2\ \mathrm V$. The triode-load configuration uses saturated $M_1$ and triode $M_2$, so require $x\ge u>0$ and $0<s<U$. The common bias current is $I=0.5$ mA.
 
-$$r_2 = \frac{5}{g_{m1}} = \frac{5}{2.315\ \mathrm{mS}} = 2.160\ \mathrm{k\Omega}.$$
+### Match the DC current and the small-signal gain
 
-### Step 2 — Region of operation of $M_2$
-
-$V_{SG2} = V_{DD} - V_b = 3$ V, and with its bulk at its source there is no body effect, so
-
-$$V_{ov2} = V_{SG2} - |V_{THP}| = 3 - 0.8 = 2.2\ \mathrm{V}.$$
-
-Saturated, $M_2$ would present $r_{O2} = \infty$ and an infinite gain, so it must be in **triode**: $V_{SD2} < 2.2$ V.
-
-### Step 3 — Triode equations: large-signal and small-signal
-
-With the unknown $\beta_2 = \mu_pC_{ox}(W/L)_2$ and $V_{SD} \equiv V_{SD2}$:
-
-$$I_D = \beta_2\left[V_{ov2}V_{SD} - \tfrac12V_{SD}^2\right] = \beta_2\left[2.2\,V_{SD} - \tfrac12V_{SD}^2\right], \tag{1}$$
-
-$$\frac{1}{r_2} = \frac{\partial I_D}{\partial V_{SD}} = \beta_2\,(V_{ov2} - V_{SD}) = \beta_2\,(2.2 - V_{SD}). \tag{2}$$
-
-$r_2$ is **not** $V_{SD}/I_D$: the triode curve bends over, so its slope at the operating point is smaller than that of the line from the origin.
-
-### Step 4 — Solve for $V_{SD2}$
-
-Multiplying (1) by $r_2$ from (2) eliminates $\beta_2$:
-
-$$I_D\,r_2 = \frac{2.2\,V_{SD} - \tfrac12V_{SD}^2}{2.2 - V_{SD}} ,$$
-
-with $I_Dr_2 = (0.5\ \mathrm{mA})(2.160\ \mathrm{k\Omega}) = 1.080$ V. Therefore
+Let $\beta_2=\mu_p C_{ox}(W/L)_2$. The drains meet at the output, so the two current magnitudes agree.
 
 $$
-\begin{aligned}
-2.2\,V_{SD} - \tfrac12V_{SD}^2 &= 1.080\,(2.2 - V_{SD}) = 2.376 - 1.080\,V_{SD}\\
--\tfrac12V_{SD}^2 + 3.280\,V_{SD} - 2.376 &= 0\\
-V_{SD}^2 - 6.560\,V_{SD} + 4.751 &= 0 ,
-\end{aligned}
+I=\frac{\beta_1u^2}{2}(1+\lambda_n x)
+  =\beta_2 q(s)(1+\lambda_p s),\qquad q(s)=Us-\frac{s^2}{2}.
 $$
 
-$$V_{SD} = \frac{6.560 \pm \sqrt{6.560^2 - 4(4.751)}}{2} = \frac{6.560 \pm \sqrt{24.02}}{2} = \frac{6.560 \pm 4.901}{2}.$$
+An increase in output voltage increases $V_{DS1}$ and decreases $V_{SD2}$. Both effects add to the conductance loading the output. The PMOS gate and source are at AC ground. Differentiating at fixed gate biases for the drain conductances gives
 
-The "+" root, 5.73 V, exceeds both 2.2 V and $V_{DD}$, so
+$$
+g_{m1}=\beta_1u(1+\lambda_n x)=\frac{2I}{u},\qquad
+g_{ds1}=\frac{\lambda_n I}{1+\lambda_n x},
+$$
 
-$$V_{SD2} = 0.829\ \mathrm{V}.$$
+$$
+g_{ds2}=\beta_2[(U-s)(1+\lambda_p s)+\lambda_p q(s)],\qquad
+A_v=-\frac{g_{m1}}{g_{ds1}+g_{ds2}}.
+$$
 
-### Step 5 — $\beta_2$ and the aspect ratio
+### Solve for the aspect ratio and check the bias
 
-From (2):
+Use the two DC equations to express $u$ and $\beta_2$ in terms of $s$. Divide the gain condition $g_{m1}=5(g_{ds1}+g_{ds2})$ by $5I$ to obtain the scalar equation below.
 
-$$\beta_2 = \frac{1}{r_2\,(2.2 - V_{SD2})} = \frac{1}{(2.160\ \mathrm{k\Omega})(2.2 - 0.829\ \mathrm{V})} = \frac{1}{(2.160\ \mathrm{k\Omega})(1.371\ \mathrm{V})} = 0.338\ \mathrm{mA/V^2},$$
+$$
+u=\sqrt{\frac{2I}{\beta_1[1+\lambda_n(3\ \mathrm V-s)]}},\qquad
+\beta_2=\frac{I}{q(s)(1+\lambda_p s)},
+$$
 
-$$\left(\frac{W}{L}\right)_2 = \frac{\beta_2}{\mu_pC_{ox}} = \frac{0.338\ \mathrm{mA/V^2}}{38.4\ \mu\mathrm{A/V^2}} = 8.8 .$$
+$$
+\frac{2}{5u}
+=\frac{\lambda_n}{1+\lambda_n(3\ \mathrm V-s)}
+ +\frac{U-s}{q(s)}+\frac{\lambda_p}{1+\lambda_p s}.
+$$
 
-**Checks.**
+Solving in the triode interval $0<s<2.2$ V gives $s=0.94674$ V, $x=2.05326$ V and $u=0.39301$ V. Thus $x>u$, confirming saturation of $M_1$, and $s<2.2$ V, confirming triode operation of $M_2$. The PMOS current gives
 
-- Current from (1): $\beta_2(2.2\times0.829 - \tfrac12\times0.829^2) = (0.338\ \mathrm{mA/V^2})(1.824 - 0.344)\ \mathrm{V^2} = (0.338)(1.480)\ \mathrm{mA} = 0.500$ mA ✓.
-- $V_{out} = V_{DD} - V_{SD2} = 3 - 0.829 = 2.171$ V.
-- $M_1$: $V_{ov1} = \sqrt{2(0.5\ \mathrm{mA})/(5.36\ \mathrm{mA/V^2})} = 0.432$ V $< V_{DS1} = 2.171$ V, saturated ✓ (input dc level $V_{in} = 0.7 + 0.432 = 1.132$ V).
-- $M_2$: $V_{SD2} = 0.829$ V $< 2.2$ V, triode ✓.
+$$
+\beta_2=\frac{0.5\ \mathrm{mA}}{(2.2s-s^2/2)(1+0.2s)}\approx0.25718\ \mathrm{mA/V^2},\qquad
+\left(\frac W L\right)_2=\frac{\beta_2}{0.03837\ \mathrm{mA/V^2}}\approx6.70,
+$$
 
-### Step 6 — Why the "deep-triode" shortcut fails here
-
-The deep-triode resistance $R_{on} = 1/[\mu_pC_{ox}(W/L)V_{ov}]$ holds only for $V_{SD} \ll 2V_{ov}$. Setting $R_{on2} = 2.16$ kΩ would give
-
-$$\left(\frac{W}{L}\right)_2 = \frac{1}{(38.4\ \mu\mathrm{A/V^2})(2.16\ \mathrm{k\Omega})(2.2\ \mathrm{V})} = 5.48 .$$
-
-But this smaller device needs $V_{SD2} \approx 1.90$ V (from (1)) to carry 0.5 mA, which is not small compared with 2.2 V. Its actual small-signal resistance is then $1/[\beta_2(2.2 - 1.90)] \approx 16$ kΩ, and the gain would be about 37, not 5.
-
-### Result
-
-$$\left(\frac{W}{L}\right)_2 \approx 8.8,$$
-
-with $M_2$ in the triode region at $V_{SD2} \approx 0.83$ V ($V_{out} \approx 2.17$ V), $\beta_2 = 0.338\ \mathrm{mA/V^2}$, and small-signal resistance $r_2 = 2.16$ kΩ $= 5/g_{m1}$ ($g_{m1} = 2.315$ mS).
+where the numerical coefficients use volts. At this point $g_{m1}\approx2.5445$ mS, $g_{ds1}\approx0.04148$ mS, and $g_{ds2}\approx0.46742$ mS, so $A_v\approx-5.00$. The small-signal load is set by the slope of the triode current, which differs from the deep-triode on-resistance at this drain voltage.

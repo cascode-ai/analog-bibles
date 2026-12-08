@@ -6,6 +6,8 @@ With $V_{SB}=0$, $V_{TH}=V_{TH0}=0.7\ \mathrm V$. The overdrive $V_{ov}=V_{GS}-V
 
 At fixed gate, source, and bulk voltages, changing $V_{DS}$ leaves $V_{ov}$ fixed. The device operates in triode below $V_{ov}$ and in saturation at and above it. The square-law current with no modulation, denoted $I_{D0}$, uses
 
+Table 2.1 gives $\mu_n=350\ \mathrm{cm^2/(V\cdot s)}=0.035\ \mathrm{m^2/(V\cdot s)}$ and an oxide thickness $t_{ox}=9\ \mathrm{nm}$. Then $C_{ox}\simeq 3.9\varepsilon_0/t_{ox}\simeq 3.84\times10^{-3}\ \mathrm{F/m^2}$, so $\mu_nC_{ox}\simeq134\ \mu\mathrm{A/V^2}$.
+
 $$\beta=\mu_nC_{ox}\frac WL=(134\ \mu\mathrm{A/V^2})\frac{50}{0.5}=13.4\ \mathrm{mA/V^2}.$$
 
 $$I_{D0}=

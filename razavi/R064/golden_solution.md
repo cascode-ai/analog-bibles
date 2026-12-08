@@ -17,9 +17,9 @@ $$A_v=-\frac{g_{m1}}{g_{m2}+g_{mb2}+1/r_{O1}+1/r_{O2}}.$$
 
 ## Grading notes
 
-The two parts have equal weight. Accept either stated $\lambda$ convention with a ±4% tolerance for each gain.
+The two parts have equal weight. Apply a ±4% tolerance to the pair of gains for the stated $\lambda$ convention.
 
 - +2 for the correct NMOS gain including body effect (−1.95 or −1.85 with $r_O$) and the correct PMOS gain (−4.18 or −3.57 with $r_O$).
 - +1 for a correct PMOS part with NMOS body effect omitted (−2.24 or −2.11 with $r_O$), or for one arithmetic slip.
-- 0 for one correct gain and one incorrect gain. A model error confined to the PMOS part, such as using $\mu_n C_{ox}$ (giving −2.24 with $\lambda=0$) or attributing body effect to that load, receives 0 if the NMOS part is correct.
+- 0 for one correct gain and one incorrect gain outside the +1 cases above. A model error confined to the PMOS part, such as using $\mu_n C_{ox}$ (giving −2.24 with $\lambda=0$) or attributing body effect to that load, receives 0 if the NMOS part is correct.
 - −2 when a positive gain is asserted as fact or when both gains use the ratio without taking its square root (−5 for the NMOS load and approximately −17.4 for the PMOS load).

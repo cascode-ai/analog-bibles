@@ -1,115 +1,36 @@
 # Detailed solution - R135
 
-**Approach.** With $V_{in}$ fixed, $M_1$ has a fixed overdrive; raising $V_b$ weakens the PMOS load $M_2$, which lowers $V_{out}$ and moves both transistors through their regions. In every region
+### DC operating point
 
-$$|A_v| = \frac{g_{m1}}{g_{ds1} + g_{ds2}},$$
+Hold the on-state DC input $V_{in}$ fixed. Write $A=V_{in}-0.7\ \mathrm V$, $w=2.2\ \mathrm V-V_b$, and $x=V_{out}$. The positive drain–source voltage magnitudes are $x$ and $3\ \mathrm V-x$, and $\beta_i=\mu_iC_{ox}(W/L)_i$. For either on device with overdrive $u$ and drain–source magnitude $d$, use
 
-the transconductance of $M_1$ over the total conductance at the output. Work out $g_{m1}$, $g_{ds1}$ and $g_{ds2}$ region by region (square law, $\lambda = 0$, since only the qualitative shape is asked), follow the gain from $V_b = 0$ to 3 V, and illustrate with a numerical example.
+$$I_0=\begin{cases}\beta(ud-d^2/2),&0\le d<u,\\
+\beta u^2/2,&d\ge u,\end{cases}\qquad I_D=I_0(1+\lambda d).$$
 
-### Step 1 — Fixed overdrive of $M_1$, falling overdrive of $M_2$
+$$g_m=(1+\lambda d)\frac{\partial I_0}{\partial u},\qquad
+g_{ds}=(1+\lambda d)\frac{\partial I_0}{\partial d}+\lambda I_0.$$
 
-Let $\beta_1 = \mu_nC_{ox}(W/L)_1$ and $\beta_2 = \mu_pC_{ox}(W/L)_2$.
+Use $\lambda_n=0.1\ \mathrm{V^{-1}}$ and $\lambda_p=0.2\ \mathrm{V^{-1}}$ from Table 2.1. Both source–bulk biases are fixed. For each $V_b<2.2\ \mathrm V$, solve $I_{D1}(A,x)=I_{D2}(w,3\ \mathrm V-x)$ on $0\le x\le3\ \mathrm V$. Raising $V_b$ reduces PMOS current at fixed $x$, so the balance point moves to lower $x$.
 
-- $M_1$: $V_{GS1} = V_{in}$ is fixed, so its overdrive is $A \equiv V_{in} - 0.7$ V.
-- $M_2$: $V_{SG2} = 3 - V_b$, so its overdrive $w \equiv 2.2 - V_b$ **decreases** as $V_b$ rises, and $M_2$ turns **off** for $V_b \ge 2.2$ V.
+### Local gain and operating regions
 
-As $M_2$ becomes a weaker pull-up, $V_{out}$ falls monotonically with $V_b$.
+The supply and $V_b$ are at AC ground. With the signal applied to the gate of $M_1$, output KCL gives $g_{m1}v_{in}+(g_{ds1}+g_{ds2})v_{out}=0$, hence $A_v=-g_{m1}/(g_{ds1}+g_{ds2})$. The two expressions for $I_0$ and their first derivatives agree at $d=u$, so the gain is continuous and its slope can change. The boundaries are $x=A$ for $M_1$ and $x=V_b+0.8\ \mathrm V$ for $M_2$.
 
-### Step 2 — Region boundaries
+$M_1$ saturated and $M_2$ in triode → both in triode → $M_1$ in triode and $M_2$ saturated → $M_2$ off. In the first interval the triode conductance of $M_2$ falls as the load weakens and gain magnitude rises. In the interval with both devices in triode, the triode term of $g_{ds1}$ grows from zero and $g_{m1}=\beta_1 x(1+\lambda_nx)$ falls. Since the conductance of $M_2$ is also changing, use the current equations to locate the peak for the chosen parameters.
 
-- **$M_1$** is saturated when $V_{out} \ge V_{in} - 0.7$ V, and enters triode as $V_{out}$ falls.
-- **$M_2$** is saturated when $3 - V_{out} \ge 2.2 - V_b$, i.e. $V_{out} \le V_b + 0.8$ V; at small $V_b$ it has a large overdrive and a small $V_{SD2}$, so it is in triode.
+In the final conducting interval, $M_1$ is in triode and $M_2$ is saturated. As $w$ vanishes, $x$ and $g_{m1}$ go to zero. A reduced triode model can drop the modulation conductance of $M_1$ only where $\beta_1(A-x)(1+\lambda_nx)\gg\lambda_n I_{01}$. Retain it near $x=A$. Once $V_b\ge2.2\ \mathrm V$, $I_D=x=A_v=0$.
 
-In the case considered, **$M_1$ enters triode while $M_2$ is still in triode**, and $M_2$ saturates later, so the two devices are **never saturated at the same time**.
+### Curve and numerical check
 
-### Step 3 — Small-signal quantities in each region ($\lambda = 0$)
+The Table 2.1 example uses $V_{in}=2.2$ V, $\beta_1=2.00$ and $\beta_2=1.52$ mA/V². The boundaries occur at 0.57702 V and 0.60361 V with gains of about 3.9835 and 3.8510 V/V in magnitude.
 
-From $I = \tfrac12\beta V_{ov}^2$ (saturation) and $I = \beta(V_{ov}V_{DS} - \tfrac12V_{DS}^2)$ (triode):
+| Boundary | $V_b$ (V) | $V_{out}$ (V) | $\lvert A_v\rvert$ (V/V) |
+|---|---:|---:|---:|
+| $M_1$ enters triode | 0.57702 | 1.50000 | 3.9835 |
+| $M_2$ enters saturation | 0.60361 | 1.40361 | 3.8510 |
 
-| Device / region | $g_m = \partial I/\partial V_{GS}$ | output conductance $\partial I/\partial V_{DS}$ |
-|---|---|---|
-| $M_1$ saturated | $\beta_1A$ | 0 |
-| $M_1$ triode | $\beta_1V_{out}$ | $\beta_1(A - V_{out})$ |
-| $M_2$ triode | (gate fixed, not needed) | $\beta_2(w - V_{SD2}) = \beta_2(V_{out} - V_b - 0.8)$ |
-| $M_2$ saturated | (not needed) | 0 |
+At the first boundary, $x=A=1.50\ \mathrm V$, hence $g_{m1}=3.450\ \mathrm{mS}$ and $g_{ds1}+g_{ds2}\approx0.8661\ \mathrm{mS}$, giving $A_v\approx-3.9835\ \mathrm{V/V}$.
 
-### Step 4 — Region I: $M_1$ saturated, $M_2$ in triode (gain rises)
+A stated $\lambda=0$ approximation is acceptable for the qualitative shape. With the same example bias it gives boundaries near 0.463 and 0.495 V with magnitudes about 8.33 and 6.33 V/V.
 
-$M_1$ carries the fixed current $I_1 = \tfrac12\beta_1A^2$, and $M_2$ is a small-signal resistor $r_2 = 1/[\beta_2(w - V_{SD2})]$:
-
-$$|A_v| = g_{m1}r_2 = \frac{\beta_1A}{\beta_2(w - V_{SD2})}.$$
-
-As $V_b$ increases, $w$ falls, and $M_2$ must still carry $I_1 = \beta_2(wV_{SD2} - \tfrac12V_{SD2}^2)$, so $V_{SD2}$ grows. Both shrink $w - V_{SD2}$: $r_2$ and $|A_v|$ increase, faster than linearly, from a modest value at $V_b = 0$ to a steep climb as $M_2$ approaches saturation.
-
-### Step 5 — $M_1$ enters triode: the peak
-
-At $V_{out} = A$, $M_1$ reaches the edge of triode while $M_2$ is still in triode ($w > V_{SD2}$), so the gain there is **finite**:
-
-$$|A_v|_{edge} = \frac{\beta_1A}{\beta_2(w - V_{SD2})}.$$
-
-**Region II (both in triode).** Beyond it, $g_{m1} = \beta_1V_{out}$ falls, $g_{ds1} = \beta_1(A - V_{out})$ grows from zero, and $g_{ds2}$ keeps falling:
-
-$$|A_v| = \frac{\beta_1V_{out}}{\beta_1(A - V_{out}) + \beta_2(V_{out} - V_b - 0.8)} .$$
-
-**Where exactly is the maximum?** With $x = V_{out}$, $y = 3 - x = V_{SD2}$ and $r = \beta_2/\beta_1$, equal currents, $\beta_1(Ax - \tfrac12x^2) = \beta_2(wy - \tfrac12y^2)$, give
-
-$$\beta_2(w - y) = \frac{\beta_1(Ax - \tfrac12x^2)}{y} - \frac{\beta_2y}{2},$$
-
-so
-
-$$|A_v| = \frac{x}{D(x)},\qquad D(x) = (A - x) + \frac{Ax - \tfrac12x^2}{3 - x} - \frac{r(3 - x)}{2}.$$
-
-Since $x$ decreases as $V_b$ rises, the gain keeps rising after $M_1$'s triode entry only if $d|A_v|/dx < 0$ at $x = A$, i.e. if $D(A) - A\,D'(A) < 0$. With
-
-$$D'(x) = -1 + \frac{(A - x)(3 - x) + Ax - \tfrac12x^2}{(3 - x)^2} + \frac r2 ,$$
-
-$$D(A) = \frac{A^2}{2(3 - A)} - \frac{r(3 - A)}{2},\qquad D'(A) = -1 + \frac{A^2}{2(3 - A)^2} + \frac r2 ,$$
-
-$$
-\begin{aligned}
-D(A) - A\,D'(A) &= A + \frac{A^2}{2(3 - A)} - \frac{A^3}{2(3 - A)^2} - \frac{3r}{2}\\
-&= \frac{2A(3 - A)^2 + A^2(3 - A) - A^3}{2(3 - A)^2} - \frac{3r}{2}\\
-&= \frac{9A(2 - A)}{2(3 - A)^2} - \frac{3r}{2}.
-\end{aligned}
-$$
-
-So **the gain peaks right at $M_1$'s triode entry** when $r(3 - A)^2 < 3A(2 - A)$.
-
-The case itself requires $M_2$ to be in triode at $M_1$'s entry ($w > y = 3 - A$), i.e. $I_1 = \tfrac12\beta_1A^2 > \tfrac12\beta_2(3 - A)^2$, or $r(3 - A)^2 < A^2$. For $A \le 1.5$ V ($V_{in} \le 2.2$ V), $A^2 \le 3A(2 - A)$, so the case condition guarantees the peak condition. For larger $V_{in}$, the gain can keep rising a little after $M_1$'s triode entry and peak between the two events, or at $M_2$'s saturation. Either way **the maximum is finite** and lies between $M_1$'s triode entry and $M_2$'s saturation.
-
-### Step 6 — Region III: $M_1$ in triode, $M_2$ saturated (gain falls to zero)
-
-When $V_{out}$ drops to $V_b + 0.8$ V, $M_2$ saturates ($g_{ds2} = 0$):
-
-$$|A_v| = \frac{\beta_1V_{out}}{\beta_1(A - V_{out})} = \frac{V_{out}}{A - V_{out}} .$$
-
-As $V_b$ rises further, $M_2$'s saturation current $\tfrac12\beta_2(2.2 - V_b)^2$ shrinks, so the triode $M_1$ passes it with a smaller $V_{DS1}$: $V_{out}$ and the gain fall toward zero. ($M_2$ always saturates before it turns off, because $w \to 0$ while $V_{SD2}$ stays above $3 - A$.)
-
-### Step 7 — Region IV: $V_b \ge 2.2$ V ($M_2$ off)
-
-$M_2$ carries no current, so $M_1$ (still on) pulls $V_{out}$ to 0 V, where its $g_m = \beta_1V_{DS} = 0$:
-
-$$A_v = 0\quad\text{for } 2.2\ \mathrm{V} \le V_b \le 3\ \mathrm{V}.$$
-
-### Step 8 — Numerical example
-
-Take $V_{in} = 2.2$ V ($A = 1.5$ V), $\beta_2/\beta_1 = 0.76$ and $\lambda = 0$, solving the current equation at each $V_b$:
-
-| $V_b$ (V) | 0 | 0.2 | 0.3 | 0.4 | 0.44 | 0.463 | 0.48 | 0.496 | 0.52 | 0.6 | 0.8 | 1.0 | 1.4 | 1.8 | ≥ 2.2 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| $V_{out}$ (V) | 2.17 | 2.02 | 1.91 | 1.73 | 1.61 | 1.50 | 1.39 | 1.30 | 1.18 | 0.95 | 0.63 | 0.43 | 0.17 | 0.04 | 0 |
-| $\lvert A_v\rvert$ | 1.4 | 1.9 | 2.4 | 3.7 | 5.3 | **8.3** (peak) | 7.2 | 6.3 | 3.6 | 1.7 | 0.72 | 0.40 | 0.13 | 0.03 | 0 |
-| regions | I | I | I | I | I | $M_1$ edge | II | $M_2$ edge | III | III | III | III | III | III | IV |
-
-The peak condition holds, $r(3 - A)^2 = 0.76\times2.25 = 1.71 < 3A(2 - A) = 2.25$ ✓, so the peak is at $M_1$'s triode entry ($V_b \approx 0.463$ V). (For a larger input, e.g. $V_{in} = 2.7$ V with $\beta_2/\beta_1 = 1.74$, the gain is 1.77 at $M_1$'s triode entry, $V_b = 0.55$ V, and keeps rising to 3.23 at $M_2$'s saturation, $V_b = 0.73$ V, before falling.)
-
-### Result
-
-![Small-signal gain |Av| versus Vb when M1 enters triode before M2 saturates](/q/R135/solution-gain.svg)
-
-Sketch of $|A_v|$ versus $V_b$ (case: $M_1$ enters triode before $M_2$ saturates):
-
-1. **Rising part** ($M_1$ saturated, $M_2$ a triode resistor): $|A_v| = g_{m1}r_2$ starts small at $V_b = 0$ and increases ever faster, because raising $V_b$ weakens $M_2$ and raises its incremental resistance $r_2 = 1/[\beta_2(2.2 - V_b - V_{SD2})]$.
-2. **Finite maximum** between the point where $M_1$ enters triode ($V_{out} = V_{in} - 0.7$ V) and the point where $M_2$ saturates ($V_{out} = V_b + 0.8$ V). Typically it sits at $M_1$'s triode entry; its exact location depends on $V_{in}$ and the size ratio. The two devices are never saturated together, so there is **no $g_{m1}(r_{O1}\parallel r_{O2})$ peak**.
-3. **Falling part** ($M_1$ in triode): the gain decreases as $V_{out}$ falls (after $M_2$ saturates, $|A_v| = V_{out}/(V_{in} - 0.7 - V_{out})$) and reaches **zero at $V_b = V_{DD} - |V_{THP}| = 2.2$ V**.
-4. **$V_b \ge 2.2$ V**: $M_2$ is off, $V_{out} = 0$, and $A_v = 0$.
+![Magnitude of the inverting common-source gain versus bias voltage](/q/R135/solution-gain.svg)

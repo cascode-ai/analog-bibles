@@ -4,6 +4,8 @@ Approach. At the edge of the triode region the drain–source voltage equals the
 
 ### Step 1 — The edge-of-triode condition
 
+From Table 2.1, $\mu_n=350\ \mathrm{cm^2/(V\cdot s)}=0.035\ \mathrm{m^2/(V\cdot s)}$ and $t_{ox}=9\ \mathrm{nm}$. Using $C_{ox}=\epsilon_{ox}/t_{ox}$ with $\epsilon_{ox}\approx3.9\epsilon_0$ gives $\mu_nC_{ox}\approx134.3\ \mathrm{\mu A/V^2}$, rounded to $134\ \mathrm{\mu A/V^2}$ below.
+
 With $V_{GS} = V_{in}$, the overdrive is $V_{ov} = V_{in} - V_{TH}$, and
 
 $$\beta = \mu_nC_{ox}\frac{W}{L} = (134\ \mu\mathrm{A/V^2})\times\frac{50}{0.5} = 13.4\ \mathrm{mA/V^2}.$$
@@ -36,15 +38,17 @@ $$13.4\,V_{ov}^2 + V_{ov} - 3 = 0 \qquad (V_{ov}\ \text{in volts}).$$
 
 Keeping the positive root:
 
-$$V_{ov} = \frac{-1 + \sqrt{1^2 + 4(13.4)(3)}}{2(13.4)} = \frac{-1 + \sqrt{161.8}}{26.8} = \frac{-1 + 12.720}{26.8} = \frac{11.720}{26.8} = 0.437\ \mathrm{V},$$
+$$V_{ov} = \frac{-1 + \sqrt{1+4(13.4)(3)}}{2(13.4)}\ \mathrm{V} \approx 0.43732\ \mathrm{V},$$
 
 $$V_{in} = V_{TH} + V_{ov} = 0.7 + 0.437 = 1.137\ \mathrm{V}.$$
 
 Check.
 
-$$I_D = \frac12\beta V_{ov}^2 = \frac12(13.4\ \mathrm{mA/V^2})(0.437\ \mathrm{V})^2 = 6.7\times0.1912\ \mathrm{mA} = 1.281\ \mathrm{mA},$$
+$$I_D = \frac12\beta V_{ov}^2 \approx \frac12(13.4\ \mathrm{mA/V^2})(0.43732\ \mathrm{V})^2 \approx 1.28134\ \mathrm{mA},$$
 
-$$V_{out} = 3 - (2\ \mathrm{k}\Omega)(1.281\ \mathrm{mA}) = 3 - 2.563 = 0.437\ \mathrm{V} = V_{ov}.\ \checkmark$$
+$$V_{out} = V_{DD}-R_DI_D \approx 3\ \mathrm V-(2\ \mathrm{k}\Omega)(1.28134\ \mathrm{mA}) \approx 0.43732\ \mathrm{V},$$
+
+which agrees with $V_{ov}$.
 
 ### Step 4 — Small-signal gain at the edge of triode
 

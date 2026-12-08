@@ -2,18 +2,29 @@
 
 ## Reference answer
 
-There is no unique number; a reasonable enumeration gives roughly 10 or more distinct single-stage topologies. Representative list (output normally at the joined drains):
-1. NMOS CS ($M_1$ input) with PMOS current-source load ($M_2$ gate at a bias).
-2. NMOS CS with diode-connected PMOS load.
-3. NMOS CS with PMOS triode load ($M_2$ gate at ground).
-4–6. PMOS CS ($M_2$ input) with NMOS current-source, diode-connected or triode load.
-7. Complementary CS / CMOS inverter amplifier: both gates driven by the input, $A_v = -(g_{m1}+g_{m2})(r_{O1}\|r_{O2})$.
-8. NMOS common gate: input at the bottom terminal (source of $M_1$), $M_1$ gate biased, $M_2$ as current-source or diode load.
-9. PMOS common gate: input at the top terminal (source of $M_2$), $M_2$ gate biased, $M_1$ as load.
-10. With source/drain swaps, source followers (e.g., $M_1$ with its drain at $V_{DD}$ and source at the middle output, $M_2$ with its source at the middle node, drain at ground and gate at a bias as the load; since its $V_{SG}$ follows the output, this load is ≈ $1/g_{m2}$ rather than a constant current sink, and the gain is ≈ $g_{m1}/(g_{m1} + g_{m2})$ with the bulks tied to the sources) and the PMOS counterpart.
-11. Bulk-driven variants of the above.
-12. Folded cascode: $M_1$ common source (source at ground, drain at the middle node), $M_2$ swapped so that its source is at the middle node, gate at a bias, output at its outer terminal; the middle node must be fed by a bias current source and the output needs a load (non-transistor elements). The PMOS-input mirror image ($M_2$ CS, $M_1$ swapped as the cascode device, a bias current sink at the middle node) works likewise. With only the two transistors and voltage sources (no resistors or bias current sources), the one-device-swapped arrangements (folded cascode, degenerated CS) cannot be biased, because both device currents leave (or enter) the middle node; they need the extra non-transistor bias element.
+Counting the basic single-stage amplifier families of Chapter 3 gives 13 examples, including the standard folded cascode. Cascades such as common-drain–common-gate and common-gate–common-gate can be counted under a broader convention. In Fig. 3.87(b), $T$, $X$, and $Y$ are the top, middle, and bottom nodes. $M_1$ is NMOS, $M_2$ is PMOS, and $G_i$ and $B_i$ are the gates and bulks. Allow external resistors and bias sources. Group current-source, diode-connected and triode loads of a given CS stage, and count bulk drive as one family. A triode load requires $0<|V_{DS}|<|V_{GS}|-|V_{TH}|$.
+
+| # | Topology | Input | Output | $M_1$ (NMOS) | $M_2$ (PMOS) |
+|---|---|---|---|---|---|
+| 1 | NMOS CS | $G_1$ | $X$ | CS device | current-source / diode / triode load |
+| 2 | PMOS CS | $G_2$ | $X$ | current-source / diode / triode load | CS device |
+| 3 | CMOS inverter amplifier | $G_1 = G_2$ | $X$ | CS device | CS device |
+| 4 | NMOS common gate | $Y$ | $X$ | CG device | load |
+| 5 | PMOS common gate | $T$ | $X$ | load | CG device |
+| 6 | NMOS follower (both swapped) | $G_1$ | $X$ | follower | follower-type load $\approx 1/(g_{m2} + g_{mb2})$ |
+| 7 | PMOS follower (both swapped) | $G_2$ | $X$ | follower-type load | follower |
+| 8 | Push-pull follower (both swapped) | $G_1$, $G_2$ via level shifts | $X$ | follower | follower |
+| 9 | NMOS CS, PMOS degeneration (both swapped) | $G_1$ | $Y$ ($R_D$ to $V_{DD}$) | CS device | degeneration |
+| 10 | PMOS CS, NMOS degeneration (both swapped) | $G_2$ | $T$ ($R_D$ to ground) | degeneration | CS device |
+| 11 | Folded cascode ($M_2$ swapped, $I_B$ into $X$) | $G_1$ | $T$ | CS input device | CG cascode |
+| 12 | Folded cascode ($M_1$ swapped, $I_B$ out of $X$) | $G_2$ | $Y$ | CG cascode | CS input device |
+| 13 | Bulk-driven family, e.g. (1) | $B_1$ | $X$ | bulk-driven CS device | current-source load |
+
+When both devices are swapped, current flows from $Y$ through the NMOS, $X$, and the PMOS to $T$. Examples (9) and (10) each use a resistor at the output drain. When only one device is swapped, both currents leave or both enter $X$. The folded stages need DC bias at $X$ with sufficient small-signal impedance and an output load. This count excludes the weak drain-to-source transfer through finite $r_O$.
 
 ## Grading notes
 
-Open-ended: grade the list, not the count. Load variants of the same stage (current-source, diode-connected, triode) may be listed separately or grouped as one topology. +2: at least six valid, distinct topologies (or grouped families) with correct input/output nodes and device roles, covering common source with the other device as load (either polarity), the complementary CS with both gates driven, and a common-gate stage. +1: four or five valid topologies, or six or more with one or two arrangements that need an unstated non-transistor bias element (e.g., a folded cascode without the bias current at the middle node, a follower whose output at an outer terminal needs an external load). 0: two or three valid topologies. -1: only a number with no list. An answer that explicitly restricts itself to voltage-source biasing only and correctly concludes that the folded-cascode / one-device-swapped arrangements then cannot be biased is not penalized for omitting them; the folded cascode is not required for +2. -2 (asserted as fact): several configurations that cannot work even with added non-transistor bias elements presented as valid (e.g., a PMOS whose source is the most negative node of the circuit used as a conducting load, output taken at an isolated gate or bulk, an input at the joined drains with the output at a source).
+- +2 for a count consistent with a clear, verifiable convention. Accept brief groupings, annotated diagrams, or other counts supported by the ports and bias paths.
+- +1 for a sound approach with an isolated duplicate or missing bias condition.
+- 0 for some valid examples without support for the total.
+- −2 for asserting that predominantly invalid port connections or circuits violating DC current balance are valid.

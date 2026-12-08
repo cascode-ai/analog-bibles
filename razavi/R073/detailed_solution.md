@@ -1,8 +1,12 @@
 # Detailed solution - R073
 
-Approach. The intrinsic gain $g_mr_O$ is the largest voltage gain a single transistor can provide: the magnitude of the gain $-g_mr_O$ of a common-source stage loaded only by its own $r_O$. Compute $g_m = \sqrt{2\mu C_{ox}(W/L)|I_D|}$ and $r_O = 1/(\lambda|I_D|)$ for each device, scaling $\lambda$ with $1/L$ for the longer devices.
+Approach. The intrinsic gain $g_mr_O$ is the largest voltage gain a single transistor can provide: the magnitude of the gain $-g_mr_O$ of a common-source stage loaded only by its own $r_O$. Use the first-order saturation estimates $g_m\approx\sqrt{2\mu C_{ox}(W/L)|I_D|}$ and $r_O\approx1/(\lambda|I_D|)$ with $\lambda(L)\approx\lambda(L_0)L_0/L$.
+
+Retaining $1+\lambda |V_{DS}|$ in the saturation current would additionally require the drain–source bias of each device.
 
 ### Step 1 — $W/L = 50/0.5$: transconductances
+
+Table 2.1 gives $t_{ox}=9\ \mathrm{nm}$ and $\mu_n=350$, $\mu_p=100$ in $\mathrm{cm^2/(V\cdot s)}$. With $C_{ox}=\epsilon_{ox}/t_{ox}\approx3.84\times10^{-3}\ \mathrm{F/m^2}$ for $\epsilon_{ox}\approx3.9\epsilon_0$, the mobility products are $\mu_nC_{ox}\approx134.3$ and $\mu_pC_{ox}\approx38.37$ in $\mathrm{\mu A/V^2}$. Use the rounded values $134$ and $38.4$ below.
 
 Both devices have $W/L = 100$ and $|I_D| = 0.5$ mA.
 
@@ -18,7 +22,7 @@ The PMOS has a lower $g_m$ because of its lower hole mobility: $g_{m,p}/g_{m,n} 
 
 ### Step 2 — $W/L = 50/0.5$: output resistances and intrinsic gains
 
-At $L = 0.5\ \mu$m the given $\lambda$ values apply directly.
+Take $L_0=0.5\ \mu\mathrm m$ as the reference length for the Table 2.1 coefficients.
 
 NMOS ($\lambda_n = 0.1\ \mathrm{V^{-1}}$):
 
@@ -54,7 +58,7 @@ Writing $\lambda = \lambda_0L_0/L$, with $\lambda_0$ the value at $L_0 = 0.5\ \m
 
 $$g_mr_O = \frac{\sqrt{2\mu C_{ox}(W/L)|I_D|}}{\lambda|I_D|} = \frac{L}{\lambda_0L_0}\sqrt{\frac{2\mu C_{ox}(W/L)}{|I_D|}} .$$
 
-At a fixed $W/L$ and current the intrinsic gain is proportional to $L$, so doubling both $W$ and $L$ doubles it. The price is a gate area $WL$ four times larger (100 µm² versus 25 µm²), hence four times the gate capacitance and a lower speed.
+At a fixed $W/L$ and current the intrinsic gain is proportional to $L$, so doubling both $W$ and $L$ doubles it.
 
 ### Result
 

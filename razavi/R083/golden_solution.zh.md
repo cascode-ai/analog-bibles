@@ -1,3 +1,7 @@
+# 参考答案 - R083
+
+## 参考答案
+
 $V_{in} \approx 1.37$ V（$V_{out} \approx 0.669$ V，$V_{TH2} \approx 0.837$ V，$I_D \approx 2.99$ mA）；$A_v \approx -1.90$。
 
 - $M_2$ 的源极就是输出端：$V_{TH2} = 0.7 + 0.45(\sqrt{0.9 + V_{out}} - \sqrt{0.9})$。

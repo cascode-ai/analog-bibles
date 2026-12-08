@@ -1,114 +1,43 @@
 # Detailed solution - R107
 
-Approach: $R_1$ connects the common drain node to the common gate node, and gates draw no current, so $R_1$ carries no DC current and both gates sit at $V_X$. Both transistors are then diode-connected and saturated whenever they conduct. KCL at the drain node gives $I_X = I_{D1} - I_{D2}$, evaluated in the three ranges of $V_X$ set by 0.7 V and $V_{DD} - 0.8 = 2.2$ V.
+### Device model
 
-### Step 1 — $R_1$ carries no current
+Use the Table 2.1 model with $V_{DD}=3\,\mathrm V$ and $\lambda_n=0.1\,\mathrm{V^{-1}}$ and $\lambda_p=0.2\,\mathrm{V^{-1}}$.
 
-The common gate node is connected only to $R_1$ and to the gates, which draw no DC current, so the current in $R_1$ is zero and
-
-$$V_G = V_X .$$
-
-Both devices are therefore diode-connected, $V_{GS1} = V_{DS1} = V_X$ and $V_{SG2} = V_{SD2} = 3 - V_X$, so each is saturated whenever it is on.
-
-### Step 2 — Device currents and KCL
-
-At the common drain/gate node, KCL is
-
-$$I_X+I_{D2}=I_{D1} \quad\Longrightarrow\quad I_X=I_{D1}-I_{D2}.$$
-
-The PMOS conducts only while (V_{SG2}=3-V_X>0.8) V, hence (V_X<2.2) V. The NMOS conducts only while (V_X>0.7) V. These two conditions select the three ranges below.
-
+Use the Table 2.1 Level 1 current magnitude. For overdrive $u$, drain-voltage magnitude $d\ge0$ and $\beta=\mu C_{ox}W/L$,
 $$
-\begin{aligned}
-I_{D1} &= \tfrac12\beta_n(V_X - 0.7)^2 &&\text{for } V_X > 0.7\ \mathrm{V}\ (\text{else } 0),\\
-I_{D2} &= \tfrac12\beta_p(3 - V_X - 0.8)^2 = \tfrac12\beta_p(2.2 - V_X)^2 &&\text{for } V_X < 2.2\ \mathrm{V}\ (\text{else } 0).
-\end{aligned}
+F(u,d;\beta,\lambda)=
+\begin{cases}
+0,&u\le0,\\
+\beta(ud-d^2/2)(1+\lambda d),&0\le d<u,\\
+\tfrac12\beta u^2(1+\lambda d),&d\ge u>0.
+\end{cases}
 $$
 
-### Step 3 — The three segments
+Let $x=V_X$.
 
-(a) $0 \le V_X \le 0.7$ V: only $M_2$ conducts.
+### Reduce the two gate connections
 
-$$I_X = -\tfrac12\beta_p(2.2 - V_X)^2 ,$$
+At DC, the insulated gates draw no current. With finite $R_1$, its zero current makes $V_G=x$. Thus $V_{GS1}=V_{DS1}=x$ and $V_{SG2}=V_{SD2}=3\,\mathrm V-x$. Each device that passes its threshold already satisfies the saturation inequality. Their source and bulk voltages are identical in each device.
 
-negative ($M_2$ pushes current into the test source), with
+The tester and PMOS supply the NMOS current. Using $I_X=I_{D1}-|I_{D2}|$ gives a negative PMOS-only branch for $0\le x\le0.7$ V, the difference of both currents for $0.7<x<2.2$ V, and a positive NMOS-only branch for $2.2\le x\le3$ V. At a threshold the current and slope of the device entering or leaving conduction are both zero. The slope contribution of each conducting device to $I_X$ is its gate transconductance plus its drain conductance, since the gate and drain voltages move together. Hence the three branches join smoothly. For strictly positive sizes the endpoint signs differ and the single balance point lies in the overlap. With $\lambda_n=\lambda_p=0$ and equal sizes, the difference of the two squared overdrives is linear in the overlap. The finite modulation factors make that segment curved.
 
-$$
-\begin{aligned}
-I_X(0) &= -\tfrac12\beta_p(2.2)^2 = -2.42\,\beta_p\ (\mathrm{V^2}),\\
-I_X(0.7) &= -\tfrac12\beta_p(1.5)^2 = -1.125\,\beta_p\ (\mathrm{V^2}).
-\end{aligned}
-$$
+Combining the branches with $[z]_+=\max(z,0)$ gives
 
-(b) $0.7 \le V_X \le 2.2$ V: both conduct (both saturated).
+$I_X=\frac{\beta_n}{2}[x-0.7\,\mathrm V]_+^2(1+\lambda_n x)-\frac{\beta_p}{2}[2.2\,\mathrm V-x]_+^2[1+\lambda_p(3\,\mathrm V-x)].$
 
-$$I_X = \tfrac12\beta_n(V_X - 0.7)^2 - \tfrac12\beta_p(2.2 - V_X)^2 .$$
+### Worked sketch
 
-Zero crossing, from equal currents and positive overdrives:
+For $\beta_n=\beta_p=1\,\mathrm{mA/V^2}$, the PMOS-only start is $I_X(0)=-\tfrac12(1)(2.2)^2(1+0.2\times3)=-3.872$ mA. At $x=3$ V the NMOS alone gives $\tfrac12(1)(2.3)^2(1+0.1\times3)=3.4385$ mA. Equating the two saturation currents gives zero at 1.47415 V, within the overlap.
 
-$$
-\begin{aligned}
-\sqrt{\beta_n}(V_X - 0.7) &= \sqrt{\beta_p}(2.2 - V_X)\\
-V_X(\sqrt{\beta_n} + \sqrt{\beta_p}) &= 0.7\sqrt{\beta_n} + 2.2\sqrt{\beta_p}\\
-V_{X0} &= \frac{0.7\sqrt{\beta_n} + 2.2\sqrt{\beta_p}}{\sqrt{\beta_n} + \sqrt{\beta_p}} ,
-\end{aligned}
-$$
+| $V_X$ (V) | $I_X$ (mA) |
+|---:|---:|
+| 0 | −3.872 |
+| 0.7 | −1.6425 |
+| 1 | −0.9585 |
+| 1.47415 | 0 |
+| 1.8 | 0.6147 |
+| 2.2 | 1.3725 |
+| 3 | 3.4385 |
 
-the voltage the node settles at with the source removed (the switching threshold of an inverter with its input tied to its output). For $\beta_n = \beta_p = \beta$, $V_{X0} = (0.7 + 2.2)/2 = 1.45$ V, and the segment is a straight line:
-
-$$
-\begin{aligned}
-I_X &= \tfrac12\beta\left[(V_X - 0.7)^2 - (2.2 - V_X)^2\right]\\
-&= \tfrac12\beta\,(V_X - 0.7 - 2.2 + V_X)(V_X - 0.7 + 2.2 - V_X)\\
-&= \tfrac12\beta\,(2V_X - 2.9)(1.5) = 1.5\,\beta\,(V_X - 1.45) .
-\end{aligned}
-$$
-
-(c) $2.2 \le V_X \le 3$ V: only $M_1$ conducts.
-
-$$I_X = \tfrac12\beta_n(V_X - 0.7)^2 ,$$
-
-from $\tfrac12\beta_n(1.5)^2 = 1.125\,\beta_n$ at 2.2 V to $\tfrac12\beta_n(2.3)^2 = 2.645\,\beta_n$ at 3 V.
-
-### Step 4 — Slope and smoothness
-
-The slope is the sum of the conductances $g_m$ of the two diode-connected devices:
-
-$$\frac{dI_X}{dV_X} = \beta_n(V_X - 0.7)\big|_{V_X > 0.7} + \beta_p(2.2 - V_X)\big|_{V_X < 2.2} = g_{m1} + g_{m2} > 0 .$$
-
-At 0.7 V the newly conducting $M_1$ has $g_{m1} = 0$, and at 2.2 V the turning-off $M_2$ has $g_{m2} = 0$, so the slope is continuous at both transition points: no sharp corners, only changes of curvature (concave in (a), linear for equal $\beta$ in (b), convex in (c)). $I_X$ increases monotonically over the whole range.
-
-### Step 5 — Numbers for $\beta_n = \beta_p = 1\ \mathrm{mA/V^2}$
-
-| $V_X$ (V) | $I_{D1}$ (mA) | $I_{D2}$ (mA) | $I_X$ (mA) | Slope (mS) |
-|---|---|---|---|---|
-| 0 | 0 | 2.420 | −2.420 | 2.2 |
-| 0.35 | 0 | 1.711 | −1.711 | 1.85 |
-| 0.7 | 0 | 1.125 | −1.125 | 1.5 |
-| 1.0 | 0.045 | 0.720 | −0.675 | 1.5 |
-| 1.45 | 0.281 | 0.281 | 0 | 1.5 |
-| 1.8 | 0.605 | 0.080 | 0.525 | 1.5 |
-| 2.2 | 1.125 | 0 | 1.125 | 1.5 |
-| 2.6 | 1.805 | 0 | 1.805 | 1.9 |
-| 3.0 | 2.645 | 0 | 2.645 | 2.3 |
-
-![Illustrative I_X versus V_X curve](/q/R107/solution-r107.svg)
-
-### Result
-
-$R_1$ carries no DC current (it only feeds the gates), so both gates sit at $V_X$ and both transistors are diode-connected and saturated when on:
-
-$$I_X = \tfrac12\beta_n(V_X - 0.7)^2 - \tfrac12\beta_p(2.2 - V_X)^2$$
-
-over the range where each conducts.
-
-- $0 \le V_X \le 0.7$ V: $M_1$ off; $M_2$ ($V_{SG} = V_{SD} = 3 - V_X$, saturated) supplies current into the source: $I_X = -\tfrac12\beta_p(2.2 - V_X)^2$, from $-2.42\beta_p$ at 0 V to $-1.125\beta_p$ at 0.7 V.
-- $0.7 \le V_X \le 2.2$ V: both on and saturated, $I_X = \tfrac12\beta_n(V_X - 0.7)^2 - \tfrac12\beta_p(2.2 - V_X)^2$, rising. It crosses zero at $V_X = (0.7\sqrt{\beta_n} + 2.2\sqrt{\beta_p})/(\sqrt{\beta_n} + \sqrt{\beta_p})$ (1.45 V for $\beta_n = \beta_p$, where this segment is a straight line).
-- $2.2 \le V_X \le 3$ V: $M_2$ off; $I_X = \tfrac12\beta_n(V_X - 0.7)^2$, from $1.125\beta_n$ to $2.645\beta_n$ at 3 V.
-- Transition points: 0.7 V ($M_1$ turns on), 2.2 V ($M_2$ turns off), and the zero crossing.
-
-**Common mistake:** Assuming a DC current through, or a voltage drop across, $R_1$. Gates draw no DC current, so $V_G = V_X$ exactly ($R_1$ matters only for signals, when gate capacitance draws current).
-
-**Common mistake:** Putting the devices in triode. With gate and drain at the same voltage, $V_{DS} = V_{GS} > V_{GS} - V_{TH}$, so each is saturated whenever it conducts.
-
-**Common mistake:** Drawing $I_X$ decreasing with $V_X$, or with the wrong sign at the ends. At low $V_X$ the PMOS pushes current *into* the test source (negative $I_X$); at high $V_X$ the NMOS draws current *from* it.
+![Illustrative test current](/q/R107/solution-r107.svg)

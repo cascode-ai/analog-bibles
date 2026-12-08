@@ -1,91 +1,47 @@
 # Detailed solution - R104
 
-Approach: Node $X$ is the *source* of $M_1$ (drain at $V_{DD}$, gate at $V_{b1}$) and the *drain* of $M_2$ (gate at $V_{b2}$, source grounded). KCL at $X$ gives $I_X = I_{D2} - I_{D1}$. $M_1$'s current falls as its source rises (with body effect) until it cuts off; $M_2$'s current follows its ordinary triode-then-saturation output characteristic.
+### Device model
 
-### Step 1 — KCL at node $X$
+Use the Table 2.1 model with $V_{DD}=3\,\mathrm V$ and $\lambda_n=0.1\,\mathrm{V^{-1}}$.
 
-$I_X$ (from the test source) and $M_1$'s drain current $I_{D1}$ flow into $X$, and $M_2$'s drain current $I_{D2}$ flows out:
-
-$$I_X + I_{D1} = I_{D2} \quad\Longrightarrow\quad I_X = I_{D2} - I_{D1} .$$
-
-### Step 2 — Current of $M_1$ (a follower-type device whose source is $X$)
-
-$V_{GS1} = V_{b1} - V_X$, $V_{DS1} = 3 - V_X$, $V_{SB1} = V_X$, and
-
-$$V_{TH1}(V_X) = 0.7 + 0.45\left(\sqrt{0.9 + V_X} - \sqrt{0.9}\right)\ \mathrm{V}.$$
-
-The saturation criterion is $V_{DS1} \ge V_{GS1} - V_{TH1}$. Substituting $V_{DS1}=3-V_X$ and $V_{GS1}=V_{b1}-V_X$ gives
-
-$$3 - V_X \ge V_{b1} - V_X - V_{TH1} \quad\Longrightarrow\quad V_{b1} \le 3 + V_{TH1}(V_X).$$
-
-At $V_X=0$, $V_{TH1}=0.7$ V, so the most restrictive bound is $V_{b1}\le 3.7$ V. Because body effect makes $V_{TH1}$ increase with $V_X$, this condition remains satisfied for all larger $V_X$ when $V_{b1}\le 3.7$ V. A larger $V_{b1}$ would start $M_1$ in triode at low $V_X$. So, while on,
-
-$$I_{D1} = \frac12\beta_1\left(V_{b1} - V_X - V_{TH1}(V_X)\right)^2 ,$$
-
-which decreases as $V_X$ rises ($V_{GS1}$ shrinks, $V_{TH1}$ grows). It reaches zero at $V_{X,off}$, where $V_{b1} - V_{X,off} = V_{TH1}(V_{X,off})$; with $u = \sqrt{0.9 + V_{X,off}}$ this is $u^2 + 0.45u - (V_{b1} + 0.6269) = 0$ and $V_{X,off} = u^2 - 0.9$, slightly below $V_{b1} - 0.7$ V because of the body effect. At $V_X = 0$, $I_{D1}(0) = \frac12\beta_1(V_{b1} - 0.7)^2$.
-
-### Step 3 — Current of $M_2$ (its output characteristic)
-
-With $V_{GS2} = V_{b2}$ fixed and $V_{DS2} = V_X$:
-
-- Triode, $V_X < V_{b2} - 0.7$ V: $I_{D2} = \beta_2\left[(V_{b2} - 0.7)V_X - \tfrac12V_X^2\right]$, rising from 0 with a decreasing slope.
-- Saturation, $V_X \ge V_{b2} - 0.7$ V: $I_{D2} = I_2 = \frac12\beta_2(V_{b2} - 0.7)^2$, constant.
-
-(If $V_{b2} > 3.7$ V, $M_2$ stays in triode over the whole sweep.)
-
-### Step 4 — Combine: $I_X = I_{D2} - I_{D1}$
-
-- Start ($V_X = 0$): $I_{D2} = 0$, so
-$$I_X(0) = -\frac12\beta_1(V_{b1} - 0.7)^2 ,$$
-negative: $M_1$ pushes current into the source $V_X$.
-- Rising part: $I_{D2}$ grows and $I_{D1}$ shrinks, so $I_X$ rises, with slope
-$$\frac{dI_X}{dV_X} = \frac{dI_{D2}}{dV_X} - \frac{dI_{D1}}{dV_X} = g_{ds2} + (g_{m1} + g_{mb1}),$$
-where $g_{ds2} = \beta_2(V_{b2} - 0.7 - V_X)$ is $M_2$'s triode channel conductance (zero once it saturates) and $g_{m1} + g_{mb1}$ is the conductance looking into the source of $M_1$. $I_X$ crosses zero where $I_{D2} = I_{D1}$, the voltage $X$ would take on its own.
-- Kinks: at $V_X = V_{b2} - 0.7$ V, $M_2$ saturates and its contribution to the slope disappears; at $V_X = V_{X,off}$, $M_1$ turns off, its current and slope both going to zero.
-- Plateau: for $V_X$ above both $V_{b2} - 0.7$ V and $V_{X,off}$,
-$$I_X = I_2 = \frac12\beta_2(V_{b2} - 0.7)^2 ,$$
-flat up to $V_X = 3$ V (slope $\lambda I_2$ with channel-length modulation).
-
-### Step 5 — A numerical example
-
-For illustration take $V_{b1} = 1.5$ V, $V_{b2} = 1.2$ V and $\beta_1 = \beta_2 = 2\ \mathrm{mA/V^2}$:
-
+Use the Table 2.1 Level 1 current magnitude. For overdrive $u$, drain-voltage magnitude $d\ge0$ and $\beta=\mu C_{ox}W/L$,
 $$
-\begin{aligned}
-I_X(0) &= -\tfrac12(2\ \mathrm{mA/V^2})(0.8\ \mathrm{V})^2 = -0.64\ \mathrm{mA},\\
-I_2 &= \tfrac12(2\ \mathrm{mA/V^2})(0.5\ \mathrm{V})^2 = 0.25\ \mathrm{mA}\quad(M_2\ \text{saturates at}\ V_X = 0.5\ \mathrm{V}),\\
-V_{X,off}&:\ u = \frac{-0.45 + \sqrt{0.2025 + 4(2.1269)}}{2} = 1.2507,\quad V_{X,off} = 1.2507^2 - 0.9 = 0.664\ \mathrm{V}.
-\end{aligned}
+F(u,d;\beta,\lambda)=
+\begin{cases}
+0,&u\le0,\\
+\beta(ud-d^2/2)(1+\lambda d),&0\le d<u,\\
+\tfrac12\beta u^2(1+\lambda d),&d\ge u>0.
+\end{cases}
 $$
 
-| $V_X$ (V) | $I_{D1}$ (mA) | $M_2$ | $I_{D2}$ (mA) | $I_X$ (mA) |
-|---|---|---|---|---|
-| 0 | 0.640 | triode | 0 | −0.640 |
-| 0.1 | 0.458 | triode | 0.090 | −0.368 |
-| 0.2 | 0.308 | triode | 0.160 | −0.148 |
-| 0.285 | 0.204 | triode | 0.204 | 0 |
-| 0.4 | 0.099 | triode | 0.240 | 0.142 |
-| 0.5 | 0.038 | sat | 0.250 | 0.212 |
-| 0.664 | 0 | sat | 0.250 | 0.250 |
-| 3.0 | 0 | sat | 0.250 | 0.250 |
+For an NMOS with grounded bulk and source at $s$, use $V_{TH}(s)=0.7+0.45(\sqrt{0.9+s}-\sqrt{0.9})$ with voltages in volts.
 
-### Result
+Let $x=V_X$.
 
-$$I_X = I_{D2} - I_{D1}$$
+### Establish the two currents
 
-(KCL at $X$). $I_X$ is negative at $V_X = 0$, rises as $M_2$'s current grows and $M_1$'s current shrinks, and is flat at $I_2 = \tfrac12\beta_2(V_{b2} - 0.7)^2$ once $M_1$ is off and $M_2$ saturated.
+At $X$, the tester and $M_1$ supply current to $M_2$. Thus $I_X+I_{D1}=I_{D2}$. For the upper device, the source-to-bulk voltage is $x$, so $I_{D1}=F(V_{b1}-x-V_{TH}(x),3\,\mathrm V-x;\beta_1,\lambda_n)$. For the grounded source and bulk of $M_2$, $I_{D2}=F(V_{b2}-0.7\,\mathrm V,x;\beta_2,\lambda_n)$.
 
-- $M_1$ (drain at $V_{DD}$, source at $X$) is a follower-type device, saturated while on provided $V_{b1} \le V_{DD} + 0.7$ V: $I_{D1} = \tfrac12\beta_1(V_{b1} - V_X - V_{TH1})^2$ with $V_{TH1} = 0.7 + 0.45(\sqrt{0.9 + V_X} - \sqrt{0.9})$ (body effect, $V_{SB} = V_X$), decreasing to zero at $V_X = V_{b1} - V_{TH1}(V_X)$, slightly below $V_{b1} - 0.7$ V.
-- $M_2$: triode for $V_X < V_{b2} - 0.7$ V, with $I_{D2} = \beta_2[(V_{b2} - 0.7)V_X - V_X^2/2]$ rising from 0; saturated beyond, $I_{D2} = I_2$.
-- So: $I_X(0) = -\tfrac12\beta_1(V_{b1} - 0.7)^2$; $I_X$ rises through zero; for $V_X$ above both $V_{b2} - 0.7$ V and $M_1$'s cutoff, $I_X = I_2$ (flat).
-- Transition points: $V_X = V_{b2} - 0.7$ V ($M_2$ saturates), $V_X = V_{b1} - V_{TH1}$ ($M_1$ off).
+As $x$ rises, the upper device loses overdrive through both $V_{GS1}$ and the body-effect term, and its $V_{DS1}$ falls. The lower device has fixed overdrive and increasing $V_{DS2}$. These dependencies give a nondecreasing $I_X$.
 
+### Locate the transitions
 
-![Answer plot](/q/R104/solution-01.svg)
+If $V_{b1}\le0.7$ V, the upper device is off across the sweep. Otherwise solve $x+V_{TH}(x)=V_{b1}$ and keep the cutoff only if reached. Before cutoff the upper device is saturated if $3\,\mathrm V-x\ge u_1$. A gate bias above $3\,\mathrm V+V_{TH}(x)$ puts the upper device in triode and may introduce another region boundary. The lower device stays off if $a_2=V_{b2}-0.7\,\mathrm V\le0$. For $a_2>0$, it is in triode below $a_2$ and saturated above $a_2$. A boundary can fall outside the sweep.
 
-Common mistake: Treating $X$ as the drain of $M_1$ and making $M_1$'s current grow with $V_X$. $X$ is its *source*, so raising $V_X$ reduces $V_{GS1}$ and $M_1$'s current falls.
+At $x=0$, $I_{D2}=0$. At $x=3$ V, $I_{D1}=0$. With opposite signs at the endpoints, find the crossing by equating the two current magnitudes. If only the upper branch can conduct, $I_X\le0$ and may reach a zero interval. If only the lower branch can conduct, $I_X\ge0$. Both off gives a zero line.
 
-Common mistake: Ignoring the body effect in $M_1$'s cutoff. With $V_{SB1} = V_X$, $M_1$ turns off before $V_X$ reaches $V_{b1} - 0.7$ V (0.664 V instead of 0.8 V in the example).
+### Worked sketch
 
-Common mistake: Getting the sign of $I_X$ wrong (e.g. $I_X = I_{D1} - I_{D2}$), which gives a curve that decreases overall. $M_1$ feeds current *into* $X$ and $M_2$ draws it *out*, so the source supplies $I_{D2} - I_{D1}$.
+Use $V_{b1}=1.5$ V, $V_{b2}=1.2$ V and $\beta_1=\beta_2=2\,\mathrm{mA/V^2}$. At $x=0$, $M_1$ is saturated since $3>0.8$ V. Its current is $\tfrac12(2)(0.8)^2(1+0.1\times3)=0.832$ mA. The lower tube enters saturation at $0.500$ V. At this point $I_{D2}=0.250(1+0.050)=0.2625$ mA and $I_{D1}\approx0.04727$ mA. The upper cutoff is $x=0.66412$ V. Its current and derivative vanish there. Beyond cutoff, the slope is $0.1(0.250)=0.025$ mS. Setting $\lambda_n=0$ makes this saturated tail horizontal at 0.250 mA.
 
+| $V_X$ (V) | $I_X$ (mA) |
+|---:|---:|
+| 0 | −0.832 |
+| 0.2 | −0.231 |
+| 0.31313 | 0 |
+| 0.5 | 0.2152 |
+| 0.66412 | 0.2666 |
+| 1 | 0.275 |
+| 3 | 0.325 |
+
+![Illustrative test current](/q/R104/solution-01.svg)

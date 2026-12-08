@@ -2,12 +2,24 @@
 
 ## Reference answer
 
-$(W/L)_2 \approx 8.8$ ($M_2$ in triode with $V_{SD2} \approx 0.83$ V; $V_{out} \approx 2.17$ V).
+$(W/L)_2\approx6.70$ for a saturated $M_1$ and a triode $M_2$.
 
-- $g_{m1} = \sqrt{2(134\ \mu\mathrm{A/V^2})(40)(0.5\ \mathrm{mA})} = 2.315$ mS; gain 5 needs a load (small-signal) resistance $5/g_{m1} = 2.16$ kΩ.
-- $M_2$: $V_{SG} = 3$ V, overdrive 2.2 V, in triode: $1/r_2 = \beta_2(2.2 - V_{SD2})$ and $I_D = \beta_2(2.2V_{SD2} - V_{SD2}^2/2) = 0.5$ mA. Dividing: $(2.2V_{SD2} - V_{SD2}^2/2)/(2.2 - V_{SD2}) = 1.08$ V → $V_{SD2} = 0.829$ V; $\beta_2 = 0.338\ \mathrm{mA/V^2}$ → $(W/L)_2 = 8.8$.
-- The deep-triode formula $R_{on2} = 1/[\mu_pC_{ox}(W/L)_2(V_{DD} - V_b - |V_{THP}|)]$ would give 5.48, but with that size the 0.5 mA would need $V_{SD2} \approx 1.9$ V (not deep triode) and the actual gain would be ≈ 37, so it does not meet the specification.
+Let $x=V_{out}$, $s=V_{SD2}=3\ \mathrm V-x$, $u=V_{in}-0.7\ \mathrm V$, and $U=V_{SG2}-|V_{THP}|=2.2\ \mathrm V$. The triode-load configuration uses saturated $M_1$ and triode $M_2$, so require $x\ge u>0$ and $0<s<U$. The common bias current is $I=0.5$ mA. Use the tabulated Level 1 model with channel-length modulation in both currents.
+
+$$
+I=\frac{\beta_1u^2}{2}(1+\lambda_n x)
+  =\beta_2 q(s)(1+\lambda_p s),\qquad q(s)=Us-\frac{s^2}{2}.
+$$
+
+Differentiating at fixed gate bias gives the drain conductances. Dividing the required gain condition by the common current gives
+
+$$\frac{2}{5u}=\frac{\lambda_n}{1+\lambda_n x}+\frac{U-s}{q(s)}+\frac{\lambda_p}{1+\lambda_p s}.$$
+
+Using the DC equation for $u$ and $x=3\ \mathrm V-s$ gives $s=0.94674$ V, $x=2.05326$ V and $u=0.39301$ V. The region inequalities hold. From the PMOS current, $\beta_2=0.25718\ \mathrm{mA/V^2}$ and $\beta_2/(\mu_p C_{ox})=6.703$ with $\mu_p C_{ox}\approx38.37\ \mu\mathrm{A/V^2}$.
 
 ## Grading notes
 
-+2: ≈ 8.8 (±5%) with the triode small-signal resistance evaluated at the actual operating point. +1: correct method with one slip (within ±15%). 0: 5.5 from the deep-triode $R_{on}$ formula (an approximation the operating point violates). -2 (asserted as fact): $M_2$ treated as saturated (current source), the large-signal ratio $V_{SD}/I_D$ used as the load resistance (≈ 7.3), or $\mu_nC_{ox}$ used for $M_2$.
+- +2 for $(W/L)_2\approx6.70$ (±5%) with the specified current and gain verified under the tabulated model and with $M_2$ in triode.
+- +1 for the correct model and region with one local calculation error, or for a consistent first-order derivation giving about 8.81 with $\lambda=0$ explicitly stated.
+- 0 for sizing from the deep-triode on-resistance alone without checking the bias and incremental gain.
+- −2 for using a saturation current for the triode load, using $V_{SD2}/I$ as the small-signal resistance, or using NMOS mobility for $M_2$.

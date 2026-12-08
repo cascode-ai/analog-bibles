@@ -1,6 +1,6 @@
 # 详细步骤 - R144
 
-**思路。** 栅极不吸取电流，因此 $V_{in}$ 注入节点 $X$ 的小信号电流 $i$ 恰好就是从漏极流出、进入 $R_D$ 的电流：$v_{out} = iR_D$。从 $X$ 看进去，晶体管和 $R_D$ 相当于一个输入电阻 $R_{in}$，因此 $i = v_{in}/(R_S + R_{in})$，$A_v = R_D/(R_S + R_{in})$。计入 $r_O$ 和体效应（body effect）推导出 $R_{in}$，再令 $R_{in} = R_S$，即可得到两种形式。
+栅极不吸取电流，因此 $V_{in}$ 注入节点 $X$ 的小信号电流 $i$ 恰好就是从漏极流出、进入 $R_D$ 的电流：$v_{out} = iR_D$。从 $X$ 看进去，晶体管和 $R_D$ 相当于一个输入电阻 $R_{in}$，因此 $i = v_{in}/(R_S + R_{in})$，$A_v = R_D/(R_S + R_{in})$。计入 $r_O$ 和体效应（body effect）推导出 $R_{in}$，再令 $R_{in} = R_S$，即可得到两种形式。
 
 ### 第 1 步 — 小信号模型（small-signal model）
 
@@ -30,7 +30,7 @@ $$v_X\left[1 + (g_m + g_{mb})r_O\right] = i\,(R_D + r_O),$$
 
 $$R_{in} = \frac{v_X}{i} = \frac{R_D + r_O}{1 + (g_m + g_{mb})r_O}. \tag{2}$$
 
-当 $r_O \to \infty$ 时，这就是熟悉的 $1/(g_m + g_{mb})$；当 $r_O$ 为有限值时，漏极负载会部分地反映到输入端：$R_{in} \approx 1/(g_m + g_{mb}) + R_D/[(g_m + g_{mb})r_O]$。
+当 $r_O \to \infty$ 时，这就是熟悉的 $1/(g_m + g_{mb})$。若 $(g_m+g_{mb})r_O\gg1$，可将分母中的 1 略去，得到近似式$R_{in} \approx 1/(g_m + g_{mb}) + R_D/[(g_m + g_{mb})r_O]$。
 
 ### 第 4 步 — 一般增益
 
@@ -50,11 +50,11 @@ $$\frac{v_{out}}{v_{in}} = \frac{\left[1 + (g_m + g_{mb})r_O\right]R_D}{r_O + \l
 
 ### 第 5 步 — 施加匹配条件 $R_{in} = R_S$
 
-**先证第二个结果。** 由式 (3)：
+先证第二个结果。 由式 (3)：
 
 $$\frac{v_{out}}{v_{in}} = \frac{R_D}{R_S + R_S} = \frac{R_D}{2R_S}. \qquad\blacksquare$$
 
-**第一个结果。** 由式 (2)，$R_S = R_{in} = (R_D + r_O)/[1 + (g_m + g_{mb})r_O]$：
+第一个结果。 由式 (2)，$R_S = R_{in} = (R_D + r_O)/[1 + (g_m + g_{mb})r_O]$：
 
 $$\frac{v_{out}}{v_{in}} = \frac{R_D}{2R_{in}} = \frac{R_D\left[1 + (g_m + g_{mb})r_O\right]}{2(R_D + r_O)},$$
 
@@ -62,11 +62,13 @@ $$\frac{v_{out}}{v_{in}} = \frac{R_D}{2R_{in}} = \frac{R_D\left[1 + (g_m + g_{mb
 
 $$\frac{v_{out}}{v_{in}} = \frac{1 + (g_m + g_{mb})r_O}{2\left(1 + \dfrac{r_O}{R_D}\right)}. \qquad\blacksquare$$
 
-**交叉验证。** 匹配意味着 $[1 + (g_m + g_{mb})r_O]R_S = R_D + r_O$，因此第 4 步表达式的分母变为 $r_O + (R_D + r_O) + R_D = 2(r_O + R_D)$，结果相同 ✓。
+式 (3.149) 的印刷分母为 $2+(1+r_O/R_D)$。由以下匹配条件推得 $2(1+r_O/R_D)$，与式 (3.150) 一致。令这两个分母相等，得到 $r_O=R_D$，因此只有这一特例可直接使用印刷式。
+
+交叉验证。 匹配意味着 $[1 + (g_m + g_{mb})r_O]R_S = R_D + r_O$，因此第 4 步表达式的分母变为 $r_O + (R_D + r_O) + R_D = 2(r_O + R_D)$，结果相同 ✓。
 
 ### 第 6 步 — 解释
 
-匹配时，$R_S$ 和 $R_{in}$ 构成等比分压器，因此 **$v_{in}$ 的一半出现在 $X$ 点**，$v_X = v_{in}/2$，而 $i = v_{in}/(2R_S)$ 全部从漏极流出进入 $R_D$：$v_{out} = R_Dv_{in}/(2R_S)$。
+匹配时，$R_S$ 和 $R_{in}$ 构成等比分压器，因此 $v_{in}$ 的一半出现在 $X$ 点，$v_X = v_{in}/2$，而 $i = v_{in}/(2R_S)$ 全部从漏极流出进入 $R_D$：$v_{out} = R_Dv_{in}/(2R_S)$。
 
 第一种形式揭示了匹配的代价：$R_D$ 也会通过 $r_O$ 进入 $R_{in}$，因此 $R_D$ 越大，就需要越大的 $(g_m + g_{mb})r_O$ 才能保持 $R_{in} = R_S$。匹配时的增益永远不会超过 $[1 + (g_m + g_{mb})r_O]/2$（基本为等效本征增益（intrinsic gain）的一半），当 $R_D \gg r_O$ 时趋近这一极限。
 

@@ -1,6 +1,7 @@
 # Golden Solution - R091
 
 ## Reference answer
+Use a first-order square-law model with $\beta=\mu_nC_{ox}W/L$, neglecting channel-length modulation.
 
 The source follower has $V_{out}=0$ until $V_{in}=V_{TH0}=0.7\ \mathrm V$. Let $I=V_{out}/R_S$, $D=V_{DD}-(R_D+R_S)I$, and $U=V_{in}-V_{out}-V_{TH}(V_{out})$, where $V_{TH}(v)=V_{TH0}+\gamma(\sqrt{2|\phi_F|+v}-\sqrt{2|\phi_F|})$.
 

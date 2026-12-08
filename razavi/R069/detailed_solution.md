@@ -2,7 +2,9 @@
 
 ### Step 1 — Express the drain current at the required bias
 
-The source and bulk are grounded, so $V_{GS}=V_{in}$ and $V_{DS}=V_{out}$. Define the overdrive $V_{ov}=V_{GS}-V_{TH}$ and the voltage margin $\delta=V_{ov}-V_{DS}=0.050\ \mathrm{V}$. The question fixes this margin, so $V_{out}=V_{ov}-\delta$.
+The source and bulk are grounded, so $V_{GS}=V_{in}$ and $V_{DS}=V_{out}$. Define the overdrive $V_{ov}=V_{GS}-V_{TH}$. At the saturation boundary $V_{DS}=V_{ov}$. A bias 50 mV into triode has $V_{DS}$ 50 mV below that boundary at its own $V_{GS}$, so set $\delta=V_{ov}-V_{DS}=0.050\ \mathrm{V}$ and $V_{out}=V_{ov}-\delta$.
+
+From Table 2.1, $\mu_n=350\ \mathrm{cm^2/(V\cdot s)}=0.035\ \mathrm{m^2/(V\cdot s)}$ and $t_{ox}=9\ \mathrm{nm}$. Using $C_{ox}=\epsilon_{ox}/t_{ox}$ with $\epsilon_{ox}\approx3.9\epsilon_0$ gives $\mu_nC_{ox}\approx134.3\ \mathrm{\mu A/V^2}$, rounded to $134\ \mathrm{\mu A/V^2}$ below.
 
 With $\lambda=0$, the square-law triode model applies when $0<V_{DS}<V_{ov}$. Its current is
 
@@ -10,7 +12,7 @@ $$I_D=\beta\left(V_{ov}V_{DS}-\frac{V_{DS}^2}{2}\right)
 =\frac{\beta}{2}\left[V_{ov}^2-(V_{ov}-V_{DS})^2\right]
 =\frac{\beta}{2}(V_{ov}^2-\delta^2),$$
 
-where $\beta=\mu_nC_{ox}(W/L)_1=(134\ \mu\mathrm{A/V^2})(50/0.5)=13.4\ \mathrm{mA/V^2}$. Completing the square puts the given margin directly into the current equation.
+where $\beta=\mu_nC_{ox}(W/L)_1=(134\ \mu\mathrm{A/V^2})(50/0.5)=13.4\ \mathrm{mA/V^2}$. Completing the square puts the bias margin directly into the current equation.
 
 ### Step 2 — Use the load line to solve for the input
 

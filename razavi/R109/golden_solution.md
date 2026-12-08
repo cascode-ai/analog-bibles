@@ -2,15 +2,22 @@
 
 ## Reference answer
 
-$I_X = I_{D1} - |I_{D2}|$ with $M_2$ diode-connected: $I_X$ starts at $-\tfrac12\beta_p(2.2)^2 = -2.42\beta_p$, rises (both currents push it up), and is flat at $I_1 = \tfrac12\beta_n(V_b - 0.7)^2$ for $V_X$ above both $V_b - 0.7$ V and 2.2 V.
+Use the Table 2.1 model with $V_{DD}=3\,\mathrm V$ and $\lambda_n=0.1\,\mathrm{V^{-1}}$ and $\lambda_p=0.2\,\mathrm{V^{-1}}$.
 
-- $M_2$: $V_{SG} = V_{SD} = 3 - V_X$, saturated when on: $|I_{D2}| = \tfrac12\beta_p(2.2 - V_X)^2$ for $V_X < 2.2$ V, zero above.
-- $M_1$: triode for $V_X < V_b - 0.7$ V ($\beta_n[(V_b - 0.7)V_X - V_X^2/2]$), saturated at $I_1$ above.
-- $I_X$ is monotonically increasing; zero crossing where $I_{D1} = |I_{D2}|$; final value $I_1$.
-- Transition points: $V_X = V_b - 0.7$ V ($M_1$ saturates), $V_X = 2.2$ V ($M_2$ turns off).
+$F(u,d;\beta,\lambda)$ is the Level 1 current magnitude for overdrive $u$ and drain-source voltage magnitude $d$. It is zero for $u\le0$. Otherwise use $\beta(ud-d^2/2)(1+\lambda d)$ for $d<u$ and $\beta u^2(1+\lambda d)/2$ for $d\ge u$, where $\beta=\mu C_{ox}W/L$.
 
-![Illustrative I_X versus V_X curve for $V_b=1.0$ V, $\beta_n=4$ mA/V$^2$, and $\beta_p=1$ mA/V$^2$](/q/R109/solution-01.svg)
+Let $x=V_X$ and $a=V_b-0.7\,\mathrm V$. The test current is
+$$I_X=F(a,x;\beta_n,\lambda_n)-\tfrac12\beta_p[2.2\,\mathrm V-x]_+^2[1+\lambda_p(3\,\mathrm V-x)],$$
+where $[z]_+=\max(z,0)$. The PMOS is diode-connected and saturated whenever it conducts, and cuts off at 2.2 V. A positively biased NMOS enters saturation at $x=a$ if reached. With $a\le0$, only the PMOS conducts and $I_X=0$ from 2.2 V onward. With $a>0$, the curve crosses zero before PMOS cutoff. If the NMOS saturates, its PMOS-off tail has slope $\lambda_n\beta_n a^2/2$.
+
+![Illustrative test current](/q/R109/solution-01.svg)
 
 ## Grading notes
 
-+2: $M_2$ diode-connected (square-law decrease to zero at $V_X = V_{DD} - |V_{THP}| = 2.2$ V), $M_1$ triode then constant above $V_b - V_{TH}$, $I_X$ from $-\tfrac12\beta_p(2.2\ \mathrm{V})^2$ rising to $I_1$. +1: one breakpoint or the initial value missing. 0: only one device handled. -2 (asserted as fact): $M_2$ treated as a current source with fixed gate voltage, $M_2$ turning off at 0.8 V, or $I_X$ decreasing.
++2 points for the indicated current direction, KCL, the curve and applicable transitions, with the diode-connected PMOS, its cutoff, and the actual NMOS region and corresponding tail. An explicit, self-consistent zero-modulation approximation is graded by its own curve and transitions.
+
++1 point for the basic curve with one relevant boundary or criterion missing.
+
+0 points for a trend alone or an omitted active branch.
+
+−2 points for asserting the opposite current direction or deriving the curve from an incorrect device connection.

@@ -42,7 +42,7 @@ This is the degenerated-CS result $A_v = -g_mr_OR_D/(R_D + r_O + R_S + g_mr_OR_S
 
 ### Step 4 — How large is it?
 
-For $g_{m2}r_{O2} \gg 1$ and $r_{O1}, r_{O2}, r_{O3}$ of the same order, $g_{m2}r_{O1}r_{O2}$ exceeds $r_{O1}$ by the intrinsic gain $g_{m2}r_{O2}$, and $r_{O2}$, $r_{O3}$ by about $g_{m2}r_{O1} \gg 1$. So
+When $r_{O1}+r_{O2}+r_{O3}\ll g_{m2}r_{O1}r_{O2}$, the transconductance term dominates the denominator. Large intrinsic gain with all three output resistances comparable is one way to satisfy this condition. Then
 
 $$A_v \approx -\frac{g_{m2}r_{O2}r_{O3}}{g_{m2}r_{O1}r_{O2}} = -\frac{r_{O3}}{r_{O1}}.$$
 
@@ -57,7 +57,7 @@ Intuition. Two views give the same answer:
 
 $$A_v = -\frac{g_{m2}r_{O2}r_{O3}}{r_{O1} + r_{O2} + r_{O3} + g_{m2}r_{O1}r_{O2}} \approx -\frac{r_{O3}}{r_{O1}},$$
 
-an inverting gain of only about unity in magnitude, because the huge degeneration $r_{O1}$ almost freezes the current of $M_2$.
+The approximation requires $r_{O1}+r_{O2}+r_{O3}\ll g_{m2}r_{O1}r_{O2}$. Its magnitude is close to one when $r_{O3}$ is also close to $r_{O1}$.
 
 Common mistake. Ignoring the degeneration and writing $A_v = -g_{m2}(r_{O2}\parallel r_{O3})$, a gain of order $g_mr_O/2$. The source of $M_2$ sees $r_{O1} \gg 1/g_{m2}$, not ac ground, so the gain collapses to about $r_{O3}/r_{O1}$.
 

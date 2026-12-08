@@ -2,12 +2,13 @@
 
 ## Reference answer
 
-$V_X$ ranges from ≈ 0.29 V (at $V_{out} \approx 2.43$ V, where $M_1$ reaches the edge of triode) to ≈ 0.84 V (at $V_{out} \to 3$ V, zero current): a swing of ≈ 0.55 V — about as large as the output swing itself.
+Using the DC hand approximation ($\lambda=0$), part (a) gives $V_b=1.705$ V with body effect. At the lower output limit of part (c) ($V_{out}\approx2.434$ V), $M_1$ is at $V_X=V_{ov1}$ and $V_X\approx0.291$ V. At $V_{out}\to3$ V and $I_D\to0^+$, $V_X+V_{TH2}(V_X)=V_b$ gives $V_X\approx0.838$ V. The swing is about $0.548$ Vpp.
 
-- $V_X = V_b - V_{TH2}(V_X) - \sqrt{2I_D/\beta_2}$ with $\beta_2 = 2.68\ \mathrm{mA/V^2}$.
-- At $I_D = 0.566$ mA (lower output limit): $V_X = 0.291$ V. At $I_D \to 0$: $V_X + 0.7 + 0.45(\sqrt{0.9 + V_X} - \sqrt{0.9}) = 1.705$ → $V_X \approx 0.839$ V.
-- At the 0.5-mA bias point $V_X = 0.323$ V. (Without body effect the range would be 0.29–0.93 V.)
+Retaining $(1+\lambda V_{DS})$ consistently in parts (a), (c) and (d) gives $V_b=1.642$ V and $V_X=0.287$–$0.785$ V, or $0.498$ Vpp.
 
 ## Grading notes
 
-+2: $V_X$ range ≈ 0.29–0.84 V (swing ≈ 0.55 V, ±0.03 V), consistent with the output range 2.43–3 V. +1: body effect neglected (≈ 0.29–0.93 V) or one endpoint slipped. 0: right method ($V_X = V_b - V_{GS2}(I_D)$) with wrong output limits carried over. -2 (asserted as fact): $V_X$ claimed constant (no swing) or a swing based on $M_2$ entering triode at $V_{out} \approx 0.94$ V.
+- +2 — Both endpoints follow from the same bias and saturation model, including body effect. Accept either calculation above.
+- +1 — Body effect omitted or one endpoint has a numerical slip.
+- 0 — Correct $V_X=V_b-V_{GS2}(I_D)$ relation with the wrong output limits.
+- −2 — Assert constant $V_X$ or use $M_2$ entering triode as the lower output limit.

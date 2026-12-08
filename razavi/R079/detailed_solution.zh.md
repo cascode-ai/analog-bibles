@@ -13,6 +13,8 @@ $$V_{TH}=V_{TH0}+\gamma\left(\sqrt{2|\phi_F|+V_{SB}}-\sqrt{2|\phi_F|}\right)
 
 栅极、源极和衬底电势固定，因此扫描 $V_{DS}$ 时 $V_{ov}$ 保持不变。低于 $V_{ov}$ 时工作在线性区，达到或超过 $V_{ov}$ 时工作在饱和区。将忽略沟道长度调制的平方律电流记为 $I_{D0}$，其系数和分段式为
 
+由表 2.1，$\mu_n=350\ \mathrm{cm^2/(V\cdot s)}=0.035\ \mathrm{m^2/(V\cdot s)}$，栅氧厚度 $t_{ox}=9\ \mathrm{nm}$。用 $C_{ox}\simeq 3.9\varepsilon_0/t_{ox}\simeq 3.84\times10^{-3}\ \mathrm{F/m^2}$，得到 $\mu_nC_{ox}\simeq134\ \mu\mathrm{A/V^2}$。
+
 $$\beta=\mu_nC_{ox}\frac WL=(134\ \mu\mathrm{A/V^2})\frac{50}{0.5}=13.4\ \mathrm{mA/V^2}.$$
 
 $$I_{D0}=
@@ -69,7 +71,7 @@ $$A(V_{DS})=
 
 当 $V_{DS}=V_{ov}$ 时，线性区分母中的 $(V_{ov}-V_{DS})(1+\lambda V_{DS})$ 消失，剩下 $\lambda V_{ov}^2/2$，因此左极限与饱和区边界值相等，为 67.2 V/V。进入饱和区后斜率为 $2/V_{ov}$，在 3 V 时增益达到 84.8 V/V。在 0.10 V 的线性区代表点，完整表达式给出 0.478 V/V。
 
-### 曲线图
+### (b) 所求本征增益曲线
 
 ![本征增益 g_m r_ds 随 V_DS 的变化](/q/R079/solution-intrinsic-gain.zh.svg)
 

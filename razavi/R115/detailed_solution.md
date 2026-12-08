@@ -24,7 +24,7 @@ When $g_{m2}r_{O2}r_{O3}\gg r_{O2}+r_{O3}$, the cascode resistance is approximat
 
 ### Step 2 — Small-signal model of the CG stage
 
-The ideal source forces the source of $M_1$ to $v_{in}$. The gate of $M_1$ is at ac ground, so $v_{gs1} = -v_{in}$: a controlled source $g_{m1}v_{gs1} = -g_{m1}v_{in}$ flows from out (drain) to in (source), with $r_{O1}$ between out and in. The load is $R_L$ from out to ac ground.
+Let $v_{in}$ be the small-signal voltage at the source terminal of $M_1$. Its gate is at AC ground, so $v_{gs1}=-v_{in}$. The controlled current from drain to source is $-g_{m1}v_{in}$, with $r_{O1}$ between drain and source and $R_L$ from the drain to AC ground. An ideal voltage source in a small-signal netlist sets this port voltage. Gain referred to an external source's open-circuit voltage would also depend on its source resistance.
 
 <!-- diagram: diagram-02.cir -->
 
@@ -62,8 +62,8 @@ $$A_v = \frac{(1 + g_{m1}r_{O1})\,R_L}{r_{O1} + R_L},\qquad R_L = r_{O2} + r_{O3
 
 a positive (non-inverting) gain. When $R_L \gg r_{O1}$, $A_v \approx 1 + g_{m1}r_{O1}$.
 
-**Common mistake:** Taking the load as $r_{O3}$ (or $r_{O2}$) alone, ignoring the cascode. That gives only about $(1 + g_{m1}r_{O1})r_{O3}/(r_{O1} + r_{O3})$, roughly half the correct value for similar $r_O$'s.
+Replacing the cascode by $r_{O3}$ alone gives $(1+g_{m1}r_{O1})r_{O3}/(r_{O1}+r_{O3})$. This is about half the correct port gain when $R_L\gg r_{O1}$ and $r_{O3}\approx r_{O1}$. The same comparison applies to using $r_{O2}$ alone when $r_{O2}\approx r_{O1}$.
 
 **Common mistake:** A negative gain, or reading $M_1$ as a common-source device. The input drives the *source* of $M_1$: raising it lowers $v_{gs1}$ and the current drawn from the output, so the output rises.
 
-**Common mistake:** Writing $A_v = g_{m1}R_L$ (the CG gain for $r_{O1} = \infty$). With a load as large as $R_L \approx g_{m2}r_{O2}r_{O3}$, $r_{O1}$ limits the gain to about $1 + g_{m1}r_{O1}$, far below $g_{m1}R_L$.
+Using $A_v=g_{m1}R_L$ corresponds to taking $r_{O1}\to\infty$. With finite $r_{O1}$ and $R_L\gg r_{O1}$, the gain approaches $1+g_{m1}r_{O1}$.

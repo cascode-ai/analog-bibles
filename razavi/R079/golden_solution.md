@@ -23,7 +23,7 @@ The dashed curve omits channel-length modulation in triode and uses the leading-
 
 ## Grading notes
 
-- +2 for $V_{TH}\approx 0.89\ \mathrm V$ (±0.02 V), a boundary near 0.31 V, small and rising triode values, and a saturation gain above the zero-bulk-bias case (about 65–85 depending on the model convention).
+- +2 for $V_{TH}\approx0.89\ \mathrm V$ (±0.02 V), a boundary near 0.31 V, and both branches consistent with the chosen model. Accept the leading-order triode branch rising from zero and diverging from below, with a saturation gain of about 65.2 V/V. With modulation in both regions, the branches join continuously near 67.2 V/V and reach about 84.8 V/V at 3 V.
 - +1 for including the body effect with only a qualitative description of one region.
 - 0 for otherwise sound analysis using the zero-bulk-bias curve.
 - −2 for asserting that negative bulk bias lowers $V_{TH}$, deriving a lower saturation gain than for zero bulk bias by a formula error, or adding $g_{mb}$ to $g_m$ in a way that changes the result.

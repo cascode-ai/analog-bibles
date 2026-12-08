@@ -1,6 +1,7 @@
 # Detailed solution - R092
 
 **Approach:** $M_1$ is a source follower (drain at $V_{DD}$, output at the source), and $R_F$ connects the input directly to the output. Before $M_1$ turns on, $R_F$ and $R_S$ divide the input. Find the turn-on point (with the body effect, since the source sits at $V_{out} > 0$), show that $M_1$ is always saturated once on, and derive the slope of the follower region from KCL and the small-signal model.
+Use a first-order square-law model with $\beta=\mu_nC_{ox}W/L$, neglecting channel-length modulation.
 
 ### Step 1 — The output-node equation
 

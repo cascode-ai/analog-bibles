@@ -1,14 +1,14 @@
 # Detailed solution - R147
 
-**Approach.** Treat the structure as a box with seven terminals and list every arrangement that can be biased and gives gain, grouped by the orientation of the two devices. The total depends on how variants are counted, so the counting convention is stated explicitly.
+Treat the structure as a box with seven terminals and enumerate examples that can be biased and transfer a small signal, grouped by the orientation of the two devices. The total depends on how variants are counted, so the counting convention is stated explicitly.
 
 ### Step 1 — Terminals and ground rules
 
 Call the top terminal $T$ (drain of $M_2$), the middle node $X$ (source of $M_2$, drain of $M_1$) and the bottom terminal $Y$ (source of $M_1$); the gates are $G_1$, $G_2$ and the bulks $B_1$, $B_2$. Each bulk can be grounded, tied to its own source (no body effect) or driven by a signal. $V_b$ denotes a fixed bias voltage (an ac ground). Resistors, capacitors and voltage or current sources may be added; a third transistor may not.
 
-- **DC path.** Every device's bias current needs a complete path from the supply to ground, through the other device or through added elements.
-- **Inputs and outputs.** A signal may enter at a gate (via $g_m$), at a source (common-gate action) or at a bulk (via $g_{mb}$). The output must be a drain or a source; an isolated gate or bulk carries no current.
-- **What an NMOS "load" is.** Looking into the source of an NMOS whose gate and drain are at ac ground gives $1/(g_m + g_{mb})\parallel r_O$: a *low-impedance, follower-type* load, like a diode-connected device. It is a high-impedance current source ($r_O$) only when its source sits on a fixed potential and its drain is the output. In triode it is a linear resistor $R_{on} = 1/[\mu_nC_{ox}(W/L)(V_{GS} - V_{TH})]$.
+- DC path. Every device's bias current needs a complete path from the supply to ground, through the other device or through added elements.
+- Inputs and outputs. A signal may enter at a gate (via $g_m$), at a source (common-gate action) or at a bulk (via $g_{mb}$). The output must be a drain or a source; an isolated gate or bulk carries no current.
+- What an NMOS "load" is. Looking into the source of an NMOS whose gate and drain are at ac ground gives $1/(g_m + g_{mb})\parallel r_O$: a *low-impedance, follower-type* load, like a diode-connected device. It is a high-impedance current source ($r_O$) only when its source sits on a fixed potential and its drain is the output. In triode, with fixed gate and source voltages, the incremental drain conductance is $g_{ds}=\beta(V_{GS}-V_{TH}-V_{DS})$ in the square-law model with $\lambda=0$, where $\beta=\mu_nC_{ox}W/L$. The deep-triode estimate is $R_{on}\approx1/[\beta(V_{GS}-V_{TH})]$.
 
 ### Step 2 — The possible orientations of the two devices
 
@@ -21,17 +21,19 @@ Since source and drain may be swapped, each device can be used either way round:
 | B ($M_1$ swapped) | D = $T$, S = $X$ | S = $X$, D = $Y$ | $T\to X$ and $Y\to X$ | sources joined at $X$ |
 | C ($M_2$ swapped) | S = $T$, D = $X$ | D = $X$, S = $Y$ | $X\to T$ and $X\to Y$ | drains joined at $X$ |
 
-- **A′** is case A with $M_1$ and $M_2$ renamed; both are NMOS, so it yields the same list and is not counted again.
-- **B**: both currents flow *into* $X$, so $X$ needs a pull-down (a tail current source or a resistor to ground), and the drains $T$ and $Y$ need pull-ups.
-- **C**: both currents flow *out of* $X$, so $X$ needs a pull-up (resistor or current source to $V_{DD}$); $T$ and $Y$ are sources at low potential.
+- A′ is case A with $M_1$ and $M_2$ renamed; both are NMOS, so it yields the same list and is not counted again.
+- B: both currents flow *into* $X$, so $X$ needs a pull-down (a tail current source or a resistor to ground), and the drains $T$ and $Y$ need pull-ups.
+- C: both currents flow *out of* $X$, so $X$ needs a pull-up (resistor or current source to $V_{DD}$); $T$ and $Y$ are sources at low potential.
 
 In case A the same DC current flows through both devices (unless an added element feeds $X$), so one device can serve as the load, bias source, cascode or degeneration of the other.
 
 ### Step 3 — Series stack (case A): common-source amplifiers
 
-In (1)–(8), $T$ connects to $V_{DD}$ (directly or through a load) and $Y$ to ground.
+The stack current flows from $T$ through $X$ to $Y$. The outer terminals are biased as specified in each example.
 
-**(1) CS with a follower-type NMOS load.** Input $G_1$; output $X$; $M_1$ is the CS device. $M_2$ is the load: drain at $V_{DD}$, gate at $V_{DD}$ (diode-connected) or at a fixed $V_b$, so it presents $1/(g_{m2} + g_{mb2})\parallel r_{O2}$. KCL at $X$ (currents leaving the node through $M_1$ and into the source of $M_2$):
+#### (1) CS with a follower-type NMOS load
+
+Input $G_1$; output $X$; $M_1$ is the CS device. $M_2$ is the load: drain at $V_{DD}$, gate at $V_{DD}$ (diode-connected) or at a fixed $V_b$, so it presents $1/(g_{m2} + g_{mb2})\parallel r_{O2}$. KCL at $X$ (currents leaving the node through $M_1$ and into the source of $M_2$):
 
 $$
 \begin{aligned}
@@ -40,15 +42,19 @@ g_{m1}v_{in} + \frac{v_{out}}{r_{O1}} + \left(g_{m2} + g_{mb2} + \frac{1}{r_{O2}
 \end{aligned}
 $$
 
-using $g_mr_O \gg 1$. Both devices carry the same current, so with $B_2$ tied to $X$ (no body effect) the gain is $-\sqrt{(W/L)_1/(W/L)_2}$. *Variant:* with $G_2$ above $V_{DD} + V_{TH2}$, $M_2$ is in triode and the load is $R_{on2}$, giving $A_v \approx -g_{m1}(R_{on2}\parallel r_{O1})$.
+For same-process devices carrying equal saturation currents, tie $B_2$ to $X$ and use the square-law approximation with $\lambda=0$. Then $A_v\approx-\sqrt{(W/L)_1/(W/L)_2}$. For a triode load, require $0<V_{DS2}<V_{GS2}-V_{TH2}$. With $T$ at $V_{DD}$, one option is to bias $G_2$ above $V_{DD}+V_{TH2}$, using the threshold at the operating point. Looking into $M_2$'s source gives $g_{L2}=g_{ds2}+g_{m2}+g_{mb2}$, with all transistor derivatives evaluated at the triode bias point. In the square-law triode model with $\lambda=0$ and $\beta_2=\mu_nC_{ox}(W/L)_2$, the partial derivatives at fixed body bias are $g_{m2}=\beta_2V_{DS2}$ at fixed $V_{DS2}$ and $g_{ds2}=\beta_2(V_{GS2}-V_{TH2}-V_{DS2})$ at fixed $V_{GS2}$. Omit the $g_{mb2}$ term if the bulk follows the source. Then $A_v\approx-g_{m1}(1/g_{L2}\parallel r_{O1})$.
 
-**(2) Cascode amplifier.** Input $G_1$; output $T$, with an external load $R_D$ from $V_{DD}$ to $T$; $G_2$ at $V_b$. $M_1$ is the CS transconductor and $M_2$ the common-gate cascode. Node $X$ sees only $1/(g_{m2} + g_{mb2}) \ll r_{O1}$, so almost all of $g_{m1}v_{in}$ flows through $M_2$ to $T$ (transconductance $\approx g_{m1}$). Looking into $T$, $M_2$ is degenerated by $r_{O1}$:
+#### (2) Cascode amplifier
+
+Input $G_1$; output $T$, with an external load $R_D$ from $V_{DD}$ to $T$; $G_2$ at $V_b$. $M_1$ is the CS transconductor and $M_2$ the common-gate cascode. Node $X$ sees only $1/(g_{m2} + g_{mb2}) \ll r_{O1}$, so almost all of $g_{m1}v_{in}$ flows through $M_2$ to $T$ (transconductance $\approx g_{m1}$). Looking into $T$, $M_2$ is degenerated by $r_{O1}$:
 
 $$R_{out} = r_{O1} + r_{O2} + (g_{m2} + g_{mb2})r_{O1}r_{O2} \approx (g_{m2} + g_{mb2})r_{O1}r_{O2},$$
 
 so $A_v \approx -g_{m1}(R_D\parallel R_{out}) \approx -g_{m1}R_D$ for $R_D \ll R_{out}$. $M_2$ shields $M_1$'s drain, raises the output resistance and suppresses the Miller effect on $C_{GD1}$.
 
-**(3) Degenerated CS.** Input $G_2$; output $T$ with $R_D$ to $V_{DD}$; $M_1$ is a degeneration resistor $R_S$ from $X$ to ground, either in triode ($G_1$ at a high fixed voltage, $R_S = R_{on1}$) or diode-connected ($G_1$ tied to $X$, $R_S \approx 1/g_{m1}$). With $v_X$ the small-signal voltage at $X$, the bulk grounded ($v_{bs2} = -v_X$) and $r_{O2}$ neglected, the drain current of $M_2$ is
+#### (3) Degenerated CS
+
+Input $G_2$; output $T$ with $R_D$ to $V_{DD}$; $M_1$ is a degeneration resistor $R_S$ from $X$ to ground, either in triode ($G_1$ at a high fixed voltage, $R_S = R_{on1}$) or diode-connected ($G_1$ tied to $X$, $R_S \approx 1/g_{m1}$). With $v_X$ the small-signal voltage at $X$, the bulk grounded ($v_{bs2} = -v_X$) and $r_{O2}$ neglected, the drain current of $M_2$ is
 
 $$
 \begin{aligned}
@@ -58,11 +64,13 @@ A_v = \frac{v_{out}}{v_{in}} = \frac{-iR_D}{v_{in}} &= -\frac{g_{m2}R_D}{1 + (g_
 \end{aligned}
 $$
 
-If $G_1$ is instead held at a moderate fixed voltage, $M_1$ is saturated and $R_S = r_{O1}$; the gain magnitude then collapses to about $R_D/r_{O1} \ll 1$ unless $X$ is bypassed by a capacitor. *Variant (self-cascode):* tie $G_1$ to $G_2$ as the input. $M_1$ is then forced into triode, and the pair acts like one transistor of length $L_1 + L_2$ with a higher output resistance.
+If $G_1$ is instead held at a moderate fixed voltage, $M_1$ is saturated and $R_S = r_{O1}$; the gain magnitude then collapses to about $R_D/r_{O1} \ll 1$ unless $X$ is bypassed by a capacitor. Tying the gates gives a self-cascode. For a triode lower device and a saturated upper device, solve the DC current balance and verify $0<V_X<V_G-V_{TH1}$ and $V_T-V_X\ge V_G-V_X-V_{TH2}>0$. Here $V_G$ is the shared gate voltage and each threshold is evaluated at its own bias point.
 
 ### Step 4 — Series stack (case A): source followers
 
-**(4) Source follower with a current-source bias.** Input $G_2$; output $X$; $T$ at $V_{DD}$; $G_1$ at $V_b$, $Y$ grounded. $M_2$ is the follower; $M_1$, whose source is on a fixed potential, is a true current source of resistance $r_{O1}$. KCL at $X$ (current delivered by $M_2$ = current taken by $M_1$):
+#### (4) Source follower with a current-source bias
+
+Input $G_2$; output $X$; $T$ at $V_{DD}$; $G_1$ at $V_b$, $Y$ grounded. $M_2$ is the follower; $M_1$, whose source is on a fixed potential, is a true current source of resistance $r_{O1}$. KCL at $X$ (current delivered by $M_2$ = current taken by $M_1$):
 
 $$
 \begin{aligned}
@@ -73,13 +81,22 @@ $$
 
 With $B_2$ tied to $X$ the gain approaches 1.
 
-**(5) Source follower with a resistive (diode or triode) load.** As (4), but with $G_1$ tied to $X$ (diode-connected $M_1$, which takes $g_{m1}v_{out}$) or held high (triode, $1/R_{on1}$). Replacing $1/r_{O1}$ by $g_{m1}$ in the KCL above gives
+#### (5) Source follower with a resistive load
 
-$$\frac{v_{out}}{v_{in}} \approx \frac{g_{m2}}{g_{m2} + g_{mb2} + g_{m1}},$$
+Keep the input, output, and supply connections of (4). Tying $G_1$ to $X$ diode-connects $M_1$. Alternatively, choose a fixed gate bias satisfying $0<V_{DS1}<V_{GS1}-V_{TH1}$ for a triode load. Neglect the saturation output conductances and use the load conductance $g_L$ of $M_1$.
 
-about 1/2 for equal devices without body effect: an attenuating level shifter.
+$$A_v\approx\frac{g_{m2}}{g_{m2}+g_{mb2}+g_L},\qquad
+g_L\approx
+\begin{cases}
+g_{m1}, & \text{diode load},\\
+\beta_1(V_{GS1}-V_{TH1}-V_{DS1}), & \text{triode load with }\lambda=0.
+\end{cases}$$
 
-**(6) Drain-shielded ("cascoded") source follower.** Input $G_1$; output $Y$, with a resistor $R_S$ (or another bias path) to ground; $G_2$ at $V_b$, $T$ at $V_{DD}$. $M_1$ is the follower. $M_2$, a common-gate device in $M_1$'s drain, holds $X$ at a low impedance $1/(g_{m2} + g_{mb2})$, so $M_1$'s drain stays close to an ac ground and the follower works normally:
+The diode-connected example gives about $1/2$ for equal transconductances and negligible body effect.
+
+#### (6) Drain-shielded ("cascoded") source follower
+
+Input $G_1$; output $Y$, with a resistor $R_S$ (or another bias path) to ground; $G_2$ at $V_b$, $T$ at $V_{DD}$. $M_1$ is the follower. $M_2$, a common-gate device in $M_1$'s drain, holds $X$ at a low impedance $1/(g_{m2} + g_{mb2})$, so $M_1$'s drain stays close to an ac ground and the follower works normally:
 
 $$A_v \approx \frac{g_{m1}R_S}{1 + (g_{m1} + g_{mb1})R_S}.$$
 
@@ -87,13 +104,17 @@ $M_2$ isolates $M_1$'s drain from $V_{DD}$ at the cost of some headroom.
 
 ### Step 5 — Series stack (case A): common-gate amplifiers
 
-**(7) Common gate with $M_2$.** Input at $X$ (through a coupling capacitor or a source with series resistance); output $T$ with $R_D$ to $V_{DD}$; $G_2$ at $V_b$. $M_1$ ($G_1$ at a bias, $Y$ grounded) is the current source that biases $M_2$ at its source. With $v_s = v_{in}$ and $r_{O2}$ neglected, $i_{d2} = -(g_{m2} + g_{mb2})v_{in}$, so
+#### (7) Common gate with $M_2$
+
+Input at $X$ (through a coupling capacitor or a source with series resistance); output $T$ with $R_D$ to $V_{DD}$; $G_2$ at $V_b$. $M_1$ ($G_1$ at a bias, $Y$ grounded) is the current source that biases $M_2$ at its source. With $v_s = v_{in}$ and $r_{O2}$ neglected, $i_{d2} = -(g_{m2} + g_{mb2})v_{in}$, so
 
 $$v_{out} = -i_{d2}R_D = (g_{m2} + g_{mb2})R_Dv_{in}, \qquad A_v = (g_{m2} + g_{mb2})R_D,$$
 
 non-inverting, with an input resistance of about $1/(g_{m2} + g_{mb2})$.
 
-**(8) Common gate with $M_1$.** Input at $Y$ (the source of $M_1$; the input source must also carry $M_1$'s DC current to ground); output $X$; $G_1$ at $V_b$. $M_2$ ($T$ at $V_{DD}$, gate at $V_{DD}$ or at a bias) is the follower-type load $1/(g_{m2} + g_{mb2})$. The drain current of $M_1$ flowing down out of $X$ is $-(g_{m1} + g_{mb1})v_{in}$ and the current from $X$ into $M_2$ is $(g_{m2} + g_{mb2})v_{out}$, so KCL at $X$ gives
+#### (8) Common gate with $M_1$
+
+Input at $Y$ (the source of $M_1$; the input source must also carry $M_1$'s DC current to ground); output $X$; $G_1$ at $V_b$. $M_2$ ($T$ at $V_{DD}$, gate at $V_{DD}$ or at a bias) is the follower-type load $1/(g_{m2} + g_{mb2})$. The drain current of $M_1$ flowing down out of $X$ is $-(g_{m1} + g_{mb1})v_{in}$ and the current from $X$ into $M_2$ is $(g_{m2} + g_{mb2})v_{out}$, so KCL at $X$ gives
 
 $$
 \begin{aligned}
@@ -104,19 +125,21 @@ $$
 
 ### Step 6 — Bulk-driven versions
 
-**(9) Bulk-driven family.** Any of (1)–(8) can be driven at a bulk instead of a gate, with the gate held at a fixed bias: the input device's $g_m$ is replaced by its $g_{mb} = \eta g_m$, where $\eta = \gamma/(2\sqrt{2|\phi_F| + V_{SB}})$ is typically 0.2–0.4. For example, the bulk-driven version of (1) (input $B_1$, $G_1$ at $V_b$, output $X$) has
+#### (9) Bulk-driven family
 
-$$A_v = -\frac{g_{mb1}}{g_{m2} + g_{mb2}} .$$
-
-The gain is smaller, but the input can be biased at levels where the gate could not. The source–bulk junction must stay reverse-biased (or only slightly forward-biased).
+For a bulk-driven version of (1), hold $G_1$ at its bias, keep the source at AC ground, drive $B_1$, and take the output at $X$. The input current term is $g_{mb1}v_{in}$ and $A_v\approx-g_{mb1}/(g_{m2}+g_{mb2})$. Keep the body junctions reverse-biased. Moving the input of a source-driven common-gate stage to the bulk requires a new check of the input port, source bias, and small-signal response.
 
 ### Step 7 — Swapped orientations (cases B and C)
 
-**(10) Source-coupled (differential) pair, case B.** Turn $M_1$ around: both sources meet at $X$, and $Y$ becomes the drain of $M_1$. Connect a tail current source $I_{SS}$ (or a resistor) from $X$ to ground, and load resistors $R_D$ from $V_{DD}$ to $T$ and to $Y$. Inputs: $G_1$ and $G_2$. Outputs: $Y$ and $T$. $M_1$ and $M_2$ are the two halves of the pair, and $X$ is a virtual ground for differential signals, so $|A_v| = g_mR_D$ for the differential output.
+#### (10) Source-coupled (differential) pair, case B
+
+Turn $M_1$ around: both sources meet at $X$, and $Y$ becomes the drain of $M_1$. Connect a tail current source $I_{SS}$ (or a resistor) from $X$ to ground, and load resistors $R_D$ from $V_{DD}$ to $T$ and to $Y$. Inputs: $G_1$ and $G_2$. Outputs: $Y$ and $T$. $M_1$ and $M_2$ are the two halves of the pair, and $X$ is a virtual ground for matched devices and drain loads under differential drive with negligible output conductances, so $|A_v| = g_mR_D$ for the differential output.
 
 <!-- diagram: diagram-01.cir -->
 
-**(11) Source follower driving a common-gate stage (case B).** Same orientation, but $T$ at $V_{DD}$, input at $G_2$, $G_1$ at $V_b$, output at $Y$ with $R_D$, tail source from $X$ to ground, and both bulks tied to $X$. $M_2$ is a follower driving the source of $M_1$, which works in common gate. With an ideal tail, the signal currents of the two devices cancel at $X$:
+#### (11) Source follower driving a common-gate stage (case B)
+
+Same orientation, but $T$ at $V_{DD}$, input at $G_2$, $G_1$ at $V_b$, output at $Y$ with $R_D$, tail source from $X$ to ground, and both bulks tied to $X$. $M_2$ is a follower driving the source of $M_1$, which works in common gate. With an ideal tail current source, the two signal currents at $X$ sum to zero. Neglecting channel-length modulation ($r_{O1},r_{O2}\to\infty$) gives
 
 $$
 \begin{aligned}
@@ -128,29 +151,31 @@ $$
 
 a non-inverting amplifier.
 
-**(12) Two-input (summing) common-source stage, case C.** Turn $M_2$ around: both drains meet at $X$, and $T$ and $Y$ are sources, both grounded. A load $R_D$ from $V_{DD}$ to $X$ supplies both currents. Inputs: $G_1$ and $G_2$; output: $X$. Both devices are CS transconductors:
+#### (12) Two-input (summing) common-source stage, case C
+
+Turn $M_2$ around: both drains meet at $X$, and $T$ and $Y$ are sources, both grounded. A load $R_D$ from $V_{DD}$ to $X$ supplies both currents. Inputs: $G_1$ and $G_2$; output: $X$. Use both devices as saturated common-source transconductors and neglect channel-length modulation ($r_{O1},r_{O2}\to\infty$). At $X$, KCL gives
 
 $$v_{out} = -R_D\left(g_{m1}v_{in1} + g_{m2}v_{in2}\right).$$
 
 ### Step 8 — Arrangements that do not work, and the count
 
-**Reject:**
+Reject:
 
 - Case C without the pull-up at $X$ (or case B without the pull-down): both devices sink (or source) current at the same node and nothing supplies it, so no DC current can flow.
 - The output taken at an isolated gate or bulk.
 - A follower whose output current is forced by an ideal current source in its drain path, e.g. (6) with $T$ fed by an ideal current source: the current in $R_S$ is fixed, so the output cannot move and the gain is zero.
 
-**Counting convention.** A topology is a distinct combination of input terminal, output terminal and device roles. Load or degeneration variants of the same stage (diode-connected, gate-biased, triode) are grouped together, the bulk-driven versions form one family, and case A′ is not counted because it only relabels case A. This gives:
+Counting convention. A topology is a distinct combination of input terminal, output terminal and device roles. Load or degeneration variants of the same stage (diode-connected, gate-biased, triode) are grouped together, the bulk-driven versions form one family, and case A′ is not counted because it only relabels case A. This gives:
 
 - 8 gate- or source-driven single stages in the stack, (1)–(8);
 - 1 bulk-driven family, (9);
 - 3 swapped arrangements, (10)–(12).
 
-That is about a dozen. Counting only the classic single-stage stacks gives about 8; counting every load variant and every bulk-driven version separately gives more than 20.
+This convention gives 12 examples. The differential pair (10) and the single-ended CD-to-CG amplifier (11) share a source-coupled structure. They count separately here because the ports differ. Grouping them gives 11 examples.
 
 ### Result
 
-There is no unique number. With the convention above there are **about 12 topologies** (8 classic single-stage stack configurations, a bulk-driven family and 3 swapped arrangements):
+The stated convention gives 12 examples.
 
 | # | Topology | Input | Output | $M_1$ | $M_2$ |
 |---|---|---|---|---|---|
@@ -162,7 +187,7 @@ There is no unique number. With the convention above there are **about 12 topolo
 | 6 | Drain-shielded follower | $G_1$ | $Y$ (to ground via $R_S$) | follower | common-gate drain shield |
 | 7 | Common gate | $X$ | $T$ (load $R_D$) | bias current source | CG device |
 | 8 | Common gate | $Y$ | $X$ | CG device | load $\approx 1/(g_{m2} + g_{mb2})$ |
-| 9 | Bulk-driven versions of 1–8 | $B_1$ or $B_2$ | as above | as above | as above |
+| 9 | Bulk-driven family, e.g. (1) | $B_1$ | $X$ | bulk-driven CS device | load |
 | 10 | Differential pair ($M_1$ swapped) | $G_1$, $G_2$ | $Y$, $T$ | half of pair | half of pair |
 | 11 | CD → CG ($M_1$ swapped) | $G_2$ | $Y$ | common gate | follower |
 | 12 | Summing CS ($M_2$ swapped) | $G_1$, $G_2$ | $X$ | CS device | CS device |

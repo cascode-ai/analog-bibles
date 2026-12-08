@@ -8,6 +8,8 @@ $M_1$ has source and bulk at ground, so $V_{TH1} = V_{TH0} = 0.7$ V. The diode-c
 
 $$V_{TH2} = V_{TH0} + \gamma\left(\sqrt{2|\phi_F| + V_{out}} - \sqrt{2|\phi_F|}\right) = 0.7 + 0.45\left(\sqrt{0.9 + V_{out}} - 0.9487\right)\ \mathrm{V}.$$
 
+Table 2.1 gives $\mu_n=350\ \mathrm{cm^2/(V\cdot s)}=0.035\ \mathrm{m^2/(V\cdot s)}$ and an oxide thickness $t_{ox}=9\ \mathrm{nm}$. Then $C_{ox}\simeq 3.9\varepsilon_0/t_{ox}\simeq 3.84\times10^{-3}\ \mathrm{F/m^2}$, so $\mu_nC_{ox}\simeq134\ \mu\mathrm{A/V^2}$.
+
 With $\beta = \mu_nC_{ox}(W/L)$:
 
 $$\beta_1 = (134\ \mu\mathrm{A/V^2})(100) = 13.4\ \mathrm{mA/V^2}, \qquad \beta_2 = (134\ \mu\mathrm{A/V^2})(20) = 2.68\ \mathrm{mA/V^2}.$$

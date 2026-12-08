@@ -1,79 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 370" role="img" aria-labelledby="title desc">
-  <title id="title">Small-signal voltage gain Av = Vout/Vin versus Vb for the cascode stage</title>
-  <desc id="desc">Plot of Av = Vout/Vin from Vb = 0 to VDD = 3 V with lambda = gamma = 0. Av = 0 for Vb ≤ VTH = 0.7 V, falls smoothly to -gm1*RD at Vb = Vin + sqrt(2*I1/beta2), and remains flat at -gm1*RD up to VDD.</desc>
-  <style>
-    .bg { fill: #ffffff; }
-    .axis { stroke: #1f2937; stroke-width: 1.5; fill: none; }
-    .grid { stroke: #cbd5e1; stroke-width: 1; stroke-dasharray: 4 4; fill: none; }
-    .curve { stroke: #1d4ed8; stroke-width: 2.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-    .band1 { fill: #f1f5f9; }
-    .band2 { fill: #eff6ff; }
-    .band3 { fill: #f0fdf4; }
-    .band4 { fill: #fefce8; }
-    .pt { fill: #1d4ed8; stroke: #ffffff; stroke-width: 1.5; }
-    .lbl { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif; font-size: 12.5px; fill: #1f2937; }
-    .lbl-sm { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif; font-size: 11px; fill: #334155; }
-    .lbl-axis { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif; font-size: 13.5px; font-weight: 600; fill: #111827; }
-    .lbl-note { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif; font-size: 11.5px; fill: #1e40af; }
-  </style>
-
-  <rect class="bg" x="0" y="0" width="660" height="370" rx="4"/>
-
-  <!-- Operating region bands -->
-  <rect class="band1" x="88.0" y="72.0" width="123.2" height="196.0"/>
-  <rect class="band2" x="211.2" y="72.0" width="176.0" height="196.0"/>
-  <rect class="band3" x="387.2" y="72.0" width="176.0" height="196.0"/>
-  <rect class="band4" x="563.2" y="72.0" width="52.8" height="196.0"/>
-
-  <!-- Dashed guides -->
-  <line class="grid" x1="211.2" y1="72.0" x2="211.2" y2="282.0"/>
-  <line class="grid" x1="387.2" y1="72.0" x2="387.2" y2="282.0"/>
-  <line class="grid" x1="563.2" y1="72.0" x2="563.2" y2="282.0"/>
-  <line class="grid" x1="616.0" y1="72.0" x2="616.0" y2="300.0"/>
-  <line class="grid" x1="88.0" y1="268.0" x2="387.2" y2="268.0"/>
-
-  <!-- Axes -->
-  <line class="axis" x1="88.0" y1="294.0" x2="88.0" y2="42.0"/>
-  <polygon points="88.0,38.0 84.0,48.0 92.0,48.0" fill="#1f2937"/>
-  <line class="axis" x1="88.0" y1="72.0" x2="634.0" y2="72.0"/>
-  <polygon points="638.0,72.0 628.0,68.0 628.0,76.0" fill="#1f2937"/>
-
-  <!-- Axis titles -->
-  <text class="lbl-axis" x="96.0" y="36.0">Av = Vout / Vin</text>
-  <text class="lbl-axis" x="602.0" y="62.0">Vb (V)</text>
-
-  <!-- Y tick labels -->
-  <text class="lbl" x="78.0" y="76.0" text-anchor="end">0</text>
-  <line class="axis" x1="84.0" y1="268.0" x2="92.0" y2="268.0"/>
-  <text class="lbl" x="78.0" y="272.0" text-anchor="end">-gm1 RD</text>
-
-  <!-- Gain curve -->
-  <path class="curve" d="M 88.00,72.00 L 211.20,72.00 L 212.96,72.00 L 214.72,72.01 L 216.48,72.02 L 218.24,72.04 L 220.00,72.08 L 221.76,72.13 L 223.52,72.20 L 225.28,72.29 L 227.04,72.39 L 228.80,72.52 L 230.56,72.67 L 232.32,72.84 L 234.08,73.04 L 235.84,73.26 L 237.60,73.50 L 239.36,73.77 L 241.12,74.07 L 242.88,74.39 L 244.64,74.73 L 246.40,75.11 L 248.16,75.51 L 249.92,75.94 L 251.68,76.40 L 253.44,76.88 L 255.20,77.40 L 256.96,77.94 L 258.72,78.52 L 260.48,79.12 L 262.24,79.75 L 264.00,80.41 L 265.76,81.11 L 267.52,81.83 L 269.28,82.59 L 271.04,83.38 L 272.80,84.20 L 274.56,85.05 L 276.32,85.94 L 278.08,86.86 L 279.84,87.81 L 281.60,88.80 L 283.36,89.82 L 285.12,90.88 L 286.88,91.98 L 288.64,93.11 L 290.40,94.28 L 292.16,95.48 L 293.92,96.73 L 295.68,98.01 L 297.44,99.34 L 299.20,100.70 L 300.96,102.11 L 302.72,103.56 L 304.48,105.05 L 306.24,106.59 L 308.00,108.17 L 309.76,109.80 L 311.52,111.48 L 313.28,113.20 L 315.04,114.97 L 316.80,116.80 L 318.56,118.68 L 320.32,120.61 L 322.08,122.60 L 323.84,124.64 L 325.60,126.74 L 327.36,128.91 L 329.12,131.14 L 330.88,133.43 L 332.64,135.78 L 334.40,138.21 L 336.16,140.71 L 337.92,143.28 L 339.68,145.93 L 341.44,148.67 L 343.20,151.48 L 344.96,154.38 L 346.72,157.37 L 348.48,160.46 L 350.24,163.65 L 352.00,166.94 L 353.76,170.34 L 355.52,173.85 L 357.28,177.49 L 359.04,181.25 L 360.80,185.15 L 362.56,189.19 L 364.32,193.39 L 366.08,197.74 L 367.84,202.27 L 369.60,206.98 L 371.36,211.88 L 373.12,217.00 L 374.88,222.34 L 376.64,227.93 L 378.40,233.78 L 380.16,239.93 L 381.92,246.39 L 383.68,253.20 L 385.44,260.39 L 387.20,268.00 L 616.00,268.00"/>
-
-  <!-- Key points -->
-  <circle class="pt" cx="211.2" cy="72.0" r="4.2"/>
-  <circle class="pt" cx="387.2" cy="268.0" r="4.2"/>
-  <circle class="pt" cx="563.2" cy="268.0" r="3.6"/>
-  <circle class="pt" cx="616.0" cy="268.0" r="3.6"/>
-
-  <!-- X key point labels below plot -->
-  <text class="lbl" x="211.2" y="298.0" text-anchor="middle">VTH = 0.7 V</text>
-  <text class="lbl" x="387.2" y="298.0" text-anchor="middle">Vin + √(2I1/β2)</text>
-  <text class="lbl" x="551.2" y="298.0" text-anchor="middle">VDD - I1RD + VTH</text>
-  <text class="lbl" x="616.0" y="316.0" text-anchor="middle">VDD = 3 V</text>
-
-  <!-- Region labels inside bands -->
-  <text class="lbl-sm" x="149.6" y="160.0" text-anchor="middle">M2 off</text>
-  <text class="lbl-sm" x="149.6" y="176.0" text-anchor="middle">Av = 0</text>
-
-  <text class="lbl-sm" x="299.2" y="102.0" text-anchor="middle">M1 triode, M2 sat</text>
-  <text class="lbl-sm" x="299.2" y="118.0" text-anchor="middle">|Av| rises from 0</text>
-
-  <text class="lbl-sm" x="475.2" y="160.0" text-anchor="middle">M1 sat, M2 sat</text>
-
-  <text class="lbl-sm" x="589.6" y="154.0" text-anchor="middle">M1 sat</text>
-  <text class="lbl-sm" x="589.6" y="170.0" text-anchor="middle">M2 triode</text>
-
-  <!-- Bottom note -->
-  <text class="lbl-note" x="88.0" y="356.0">Plateau Av = -gm1 RD (|Av| = √(2β1I1) RD), unchanged when M2 enters triode (λ = 0)</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 466" role="img">
+<title>R139  Cascode gain</title>
+<desc>Signed gain for three drain resistances, with and without a plateau.</desc>
+<rect width="680" height="466" fill="#fff"/>
+<text x="110" y="35" font-family="Arial, Microsoft YaHei, sans-serif" font-size="22" text-anchor="start" fill="#203348" >R139  Cascode gain</text>
+<text x="110" y="63" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14" text-anchor="start" fill="#203348" >Example: Vin = 1.2 V, β₁ = β₂ = 2 mA/V², λ = γ = 0.</text>
+<line x1="110" x2="644" y1="300" y2="300" stroke="#e5eaf0"/>
+<text x="91" y="305" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14" text-anchor="end" fill="#203348" >−10</text>
+<line x1="110" x2="644" y1="259.6" y2="259.6" stroke="#e5eaf0"/>
+<text x="91" y="264.6" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14" text-anchor="end" fill="#203348" >−8</text>
+<line x1="110" x2="644" y1="219.2" y2="219.2" stroke="#e5eaf0"/>
+<text x="91" y="224.2" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14" text-anchor="end" fill="#203348" >−6</text>
+<line x1="110" x2="644" y1="178.8" y2="178.8" stroke="#e5eaf0"/>
+<text x="91" y="183.8" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14" text-anchor="end" fill="#203348" >−4</text>
+<line x1="110" x2="644" y1="138.4" y2="138.4" stroke="#e5eaf0"/>
+<text x="91" y="143.4" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14" text-anchor="end" fill="#203348" >−2</text>
+<line x1="110" x2="644" y1="98" y2="98" stroke="#e5eaf0"/>
+<text x="91" y="103" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14" text-anchor="end" fill="#203348" >0</text>
+<line x1="110" x2="110" y1="98" y2="300" stroke="#eef1f6"/>
+<text x="110" y="326" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14" text-anchor="middle" fill="#203348" >0</text>
+<line x1="199" x2="199" y1="98" y2="300" stroke="#eef1f6"/>
+<text x="199" y="326" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14" text-anchor="middle" fill="#203348" >0.5</text>
+<line x1="288" x2="288" y1="98" y2="300" stroke="#eef1f6"/>
+<text x="288" y="326" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14" text-anchor="middle" fill="#203348" >1</text>
+<line x1="377" x2="377" y1="98" y2="300" stroke="#eef1f6"/>
+<text x="377" y="326" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14" text-anchor="middle" fill="#203348" >1.5</text>
+<line x1="466" x2="466" y1="98" y2="300" stroke="#eef1f6"/>
+<text x="466" y="326" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14" text-anchor="middle" fill="#203348" >2</text>
+<line x1="555" x2="555" y1="98" y2="300" stroke="#eef1f6"/>
+<text x="555" y="326" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14" text-anchor="middle" fill="#203348" >2.5</text>
+<line x1="644" x2="644" y1="98" y2="300" stroke="#eef1f6"/>
+<text x="644" y="326" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14" text-anchor="middle" fill="#203348" >3</text>
+<path d="M110 98 V300 H644" fill="none" stroke="#314b63" stroke-width="1.5"/>
+<polyline fill="none" stroke="#1261a0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" points="234.60,98.00 240.53,98.01 246.47,98.07 252.40,98.21 258.33,98.46 264.27,98.81 270.20,99.28 276.13,99.88 282.07,100.61 288.00,101.47 293.93,102.47 299.87,103.62 305.80,104.93 311.73,106.39 317.67,108.02 323.60,109.83 329.53,111.83 335.47,114.04 341.40,116.47 347.33,119.14 353.27,122.07 359.20,125.30 365.13,128.85 371.07,132.78 377.00,137.14 382.93,142.00 388.87,147.46 394.80,153.64 400.73,160.73 406.67,168.99 412.60,178.80 418.34,178.80 424.08,178.80 429.83,178.80 435.57,178.80 441.31,178.80 447.05,178.80 452.79,178.80 458.54,178.80 464.28,178.80 470.02,178.80 475.76,178.80 481.50,178.80 487.25,178.80 492.99,178.80 498.73,178.80 504.47,178.80 510.21,178.80 515.95,178.80 521.70,178.80 527.44,178.80 533.18,178.80 538.92,178.80 544.66,178.80 550.41,178.80 556.15,178.80 561.89,178.80 567.63,178.80 573.37,178.80 579.12,178.80 584.86,178.80 590.60,178.80 596.53,178.80 602.47,178.80 608.40,178.80 614.33,178.80 620.27,178.80 626.20,178.80 632.13,178.80 638.07,178.80 644.00,178.80"/>
+<polyline fill="none" stroke="#b24923" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 4" points="234.60,98.00 240.34,98.02 246.08,98.15 251.82,98.44 257.56,98.94 263.30,99.67 269.04,100.65 274.78,101.89 280.52,103.41 286.26,105.20 292.00,107.29 297.74,109.68 303.48,112.39 309.22,115.43 314.96,118.82 320.70,122.58 326.44,126.72 332.18,131.28 337.92,136.28 343.66,141.77 349.39,147.78 355.13,154.37 360.87,161.59 366.61,169.54 372.35,178.29 378.09,187.99 383.83,198.77 389.57,210.84 395.23,200.67 400.89,200.20 406.55,204.01 412.21,210.86 417.87,220.69 423.53,234.14 429.19,252.74 434.85,279.80 440.66,279.80 446.47,279.80 452.28,279.80 458.09,279.80 463.90,279.80 469.71,279.80 475.52,279.80 481.33,279.80 487.14,279.80 492.95,279.80 498.76,279.80 504.57,279.80 510.38,279.80 516.19,279.80 522.00,279.80 527.81,279.80 533.62,279.80 539.42,279.80 545.23,279.80 551.04,279.80 556.85,279.80 562.66,279.80 568.47,279.80 574.28,279.80 580.09,279.80 585.90,279.80 591.71,279.80 597.52,279.80 603.33,279.80 609.14,279.80 614.95,279.80 620.76,279.80 626.57,279.80 632.38,279.80 638.19,279.80 644.00,279.80"/>
+<polyline fill="none" stroke="#227348" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 4" points="234.60,98.00 240.34,98.03 246.08,98.18 251.82,98.54 257.56,99.15 263.30,100.05 269.04,101.24 274.78,102.76 280.52,104.61 286.26,106.80 292.00,109.36 297.74,112.28 303.48,115.59 309.22,119.31 314.96,123.45 320.70,128.04 326.44,133.11 332.18,138.68 337.92,144.80 343.66,151.50 349.40,158.85 355.14,166.90 360.88,175.73 366.62,185.44 372.52,155.53 378.42,147.36 384.32,143.51 390.23,141.34 396.13,140.01 402.03,139.16 407.93,138.60 413.83,138.24 419.73,138.02 425.64,137.89 431.54,137.83 437.44,137.81 443.34,137.84 449.24,137.89 455.15,137.96 461.05,138.04 466.95,138.14 472.85,138.25 478.75,138.36 484.65,138.48 490.56,138.59 496.46,138.71 502.36,138.83 508.26,138.96 514.16,139.08 520.06,139.20 525.97,139.31 531.87,139.43 537.77,139.55 543.67,139.66 549.57,139.77 555.47,139.88 561.38,139.99 567.28,140.09 573.18,140.20 579.08,140.30 584.98,140.40 590.88,140.49 596.79,140.59 602.69,140.68 608.59,140.77 614.49,140.86 620.39,140.95 626.29,141.03 632.20,141.12 638.10,141.20 644.00,141.28"/>
+<text x="377" y="355" font-family="Arial, Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#203348" >Vb (V)</text>
+<text x="35" y="199" font-family="Arial, Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#203348" transform="rotate(-90 35 199)">Av (V/V)</text>
+<line x1="112" x2="150" y1="383" y2="383" stroke="#1261a0" stroke-width="2.6"/>
+<text x="166" y="388" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14" text-anchor="start" fill="#203348" >RD = 4 kΩ, plateau from 1.700 V</text>
+<line x1="112" x2="150" y1="408" y2="408" stroke="#b24923" stroke-width="2.6" stroke-dasharray="7 4"/>
+<text x="166" y="413" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14" text-anchor="start" fill="#203348" >RD = 9 kΩ, plateau from 1.825 V</text>
+<line x1="112" x2="150" y1="433" y2="433" stroke="#227348" stroke-width="2.6" stroke-dasharray="3 4"/>
+<text x="166" y="438" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14" text-anchor="start" fill="#203348" >RD = 11 kΩ, no saturation plateau</text>
 </svg>

@@ -6,6 +6,8 @@ The source and bulk are grounded, so $V_{GS}=V_{in}$ and $V_{DS}=V_{out}$. With 
 
 $$I_D=\frac{V_{DD}-V_{out}}{R_D}.$$
 
+From Table 2.1, $\mu_n=350\ \mathrm{cm^2/(V\cdot s)}=0.035\ \mathrm{m^2/(V\cdot s)}$ and $t_{ox}=9\ \mathrm{nm}$. Using $C_{ox}=\epsilon_{ox}/t_{ox}$ with $\epsilon_{ox}\approx3.9\epsilon_0$ gives $\mu_nC_{ox}\approx134.3\ \mathrm{\mu A/V^2}$, rounded to $134\ \mathrm{\mu A/V^2}$ below.
+
 Use the saturation model as a trial and check its condition $V_{DS}\ge V_{ov}>0$ after solving. With $\lambda=0$ and overdrive $V_{ov}=V_{GS}-V_{TH}$, the saturation current is $I_D=\tfrac12\beta V_{ov}^2$, where
 
 $$\beta=\mu_nC_{ox}\frac{W}{L}=(134\ \mu\mathrm{A/V^2})\frac{50}{0.5}

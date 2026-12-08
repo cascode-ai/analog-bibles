@@ -2,7 +2,7 @@
 
 ## Reference answer
 
-At fixed $I_1$, $g_{m1}$ is constant. The diode-connected $M_2$ carries $|I_{D2}|=I_1-I_S$, so its square-law transconductance scales as $\sqrt{I_1-I_S}$. The ideal current source contributes zero small-signal conductance, and $A_v=-g_{m1}/g_{m2}$.
+At fixed DC input bias, saturated $M_1$ has constant $I_1$ and $g_{m1}$ because channel-length modulation is neglected. The diode-connected $M_2$ carries $|I_{D2}|=I_1-I_S$, so its square-law transconductance scales as $\sqrt{I_1-I_S}$. The ideal current source contributes zero small-signal conductance, and $A_v=-g_{m1}/g_{m2}$.
 
 With $A_0=|A_v|_{I_S=0}$,
 

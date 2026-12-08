@@ -28,7 +28,7 @@ $$g_mr_O = \frac{V_{ov}}{\lambda\cdot\frac12 V_{ov}^2} = \frac{1}{\frac12\lambda
 
 $$g_mr_O = \frac{2I_D}{V_{ov}}\cdot\frac{1}{\lambda I_D} = \frac{2}{\lambda V_{ov}} ,$$
 
-它只取决于过驱动电压和 $\lambda$，而二者在这里都是定值，因此 $W/L$ 完全消去。若饱和电流中含有因子 $(1+\lambda V_{DS})$，该因子同时乘在 $g_m$ 和 $I_D$ 上，在比值中相互抵消，因此结论不变。
+$W/L$ 消去后，图示的一阶增益只取决于固定的过驱动电压和 $\lambda$。若使用 $I_D=I_{D0}(1+\lambda V_{DS})$，其中 $I_{D0}$ 为不含调制的平方律电流，该因子在 $g_m/I_D$ 中相消。取 $r_O\simeq 1/(\lambda I_D)$ 时便得到上式。若直接对该电流式求偏导，则 $g_{ds}=\lambda I_{D0}$，因而 $g_mr_O=2(1+\lambda V_{DS})/(\lambda V_{ov})$。在固定 $V_{DS}$ 时，调制因子只改变水平线的高度。
 
 ### 第 3 步 — 数值示例
 

@@ -1,1 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500"><title>R096 Vout versus Vin</title><desc>Static sketch for R096 using the numerical example in the detailed solution.</desc><rect x="0" y="0" width="760" height="500" fill="white"/><line x1="80" y1="400" x2="700" y2="400" stroke="#222" stroke-width="2"/><line x1="80" y1="400" x2="80" y2="60" stroke="#222" stroke-width="2"/><line x1="80" y1="400" x2="80" y2="406" stroke="#222" stroke-width="2"/><line x1="286.7" y1="400" x2="286.7" y2="406" stroke="#222" stroke-width="2"/><line x1="493.3" y1="400" x2="493.3" y2="406" stroke="#222" stroke-width="2"/><line x1="700" y1="400" x2="700" y2="406" stroke="#222" stroke-width="2"/><text x="76" y="425" font-size="13">0</text><text x="280" y="425" font-size="13">1</text><text x="487" y="425" font-size="13">2</text><text x="694" y="425" font-size="13">3</text><line x1="74" y1="400" x2="80" y2="400" stroke="#222" stroke-width="2"/><line x1="74" y1="286.7" x2="80" y2="286.7" stroke="#222" stroke-width="2"/><line x1="74" y1="173.3" x2="80" y2="173.3" stroke="#222" stroke-width="2"/><line x1="74" y1="60" x2="80" y2="60" stroke="#222" stroke-width="2"/><text x="48" y="405" font-size="13">0</text><text x="42" y="291" font-size="13">1</text><text x="42" y="178" font-size="13">2</text><text x="42" y="65" font-size="13">3</text><text x="390" y="462" font-size="16" text-anchor="middle">Input voltage V_in (V)</text><text x="26" y="230" font-size="16" text-anchor="middle" transform="rotate(-90 26 230)">V_out (V)</text><line x1="167.4" y1="60" x2="167.4" y2="400" stroke="#888" stroke-width="1" stroke-dasharray="4 4"/><text x="172.4" y="78" font-size="13" fill="#444">Vin*</text><line x1="305.3" y1="60" x2="305.3" y2="400" stroke="#888" stroke-width="1" stroke-dasharray="4 4"/><text x="310.3" y="78" font-size="13" fill="#444">M1 off</text><polyline points="80.0,357.4 121.3,328.8 162.7,286.7 167.4,268.2 167.4,139.3 183.3,107.1 204.0,91.2 245.3,71.9 305.3,60.0 700.0,60.0" fill="none" stroke="#1769aa" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><text x="95" y="45" font-size="14" fill="#333">Example: Vb1=2.0 V, Vb2=1.5 V, beta1=2, beta2=1 mA/V^2, RS=1 kOhm</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 670 480" role="img">
+<title>R096 Voltage transfer characteristic</title>
+<desc>Both transistors are saturated from 0.277 to 0.393 V. V_b1, V_b2 = 2.0, 1.5 V · R_S = 1 kΩ · β₁, β₂ = 2, 1 mA/V². λn = 0.1 V⁻¹ · λp = 0.2 V⁻¹</desc>
+<rect width="670" height="480" fill="#fff"/>
+<g font-family="Arial, Microsoft YaHei, sans-serif" font-size="15" fill="#233047">
+<text x="85" y="32" font-size="21" font-weight="600">Voltage transfer characteristic</text>
+<text x="85" y="56" font-size="14">Example  V_b1/V_b2 = 2/1.5 V · R_S = 1 kΩ</text>
+<text x="85" y="78" font-size="14" fill="#455772">(β₁, β₂) = (2, 1) mA/V² · λn = 0.1 V⁻¹ · λp = 0.2 V⁻¹</text>
+<line x1="85.00" y1="322.00" x2="625.00" y2="322.00" stroke="#a5b3c6" />
+<line x1="80.00" y1="322.00" x2="85.00" y2="322.00" stroke="#526783" />
+<text x="75" y="327.00" text-anchor="end" font-size="14">0</text>
+<line x1="85.00" y1="255.44" x2="625.00" y2="255.44" stroke="#e0e6ee" />
+<line x1="80.00" y1="255.44" x2="85.00" y2="255.44" stroke="#526783" />
+<text x="75" y="260.44" text-anchor="end" font-size="14">1</text>
+<line x1="85.00" y1="188.88" x2="625.00" y2="188.88" stroke="#e0e6ee" />
+<line x1="80.00" y1="188.88" x2="85.00" y2="188.88" stroke="#526783" />
+<text x="75" y="193.88" text-anchor="end" font-size="14">2</text>
+<line x1="85.00" y1="122.31" x2="625.00" y2="122.31" stroke="#e0e6ee" />
+<line x1="80.00" y1="122.31" x2="85.00" y2="122.31" stroke="#526783" />
+<text x="75" y="127.31" text-anchor="end" font-size="14">3</text>
+<line x1="85.00" y1="322.00" x2="85.00" y2="327.00" stroke="#526783" />
+<text x="85.00" y="343" text-anchor="middle" font-size="14">0</text>
+<line x1="175.00" y1="109.00" x2="175.00" y2="322.00" stroke="#edf1f5" />
+<line x1="175.00" y1="322.00" x2="175.00" y2="327.00" stroke="#526783" />
+<text x="175.00" y="343" text-anchor="middle" font-size="14">0.5</text>
+<line x1="265.00" y1="109.00" x2="265.00" y2="322.00" stroke="#edf1f5" />
+<line x1="265.00" y1="322.00" x2="265.00" y2="327.00" stroke="#526783" />
+<text x="265.00" y="343" text-anchor="middle" font-size="14">1</text>
+<line x1="355.00" y1="109.00" x2="355.00" y2="322.00" stroke="#edf1f5" />
+<line x1="355.00" y1="322.00" x2="355.00" y2="327.00" stroke="#526783" />
+<text x="355.00" y="343" text-anchor="middle" font-size="14">1.5</text>
+<line x1="445.00" y1="109.00" x2="445.00" y2="322.00" stroke="#edf1f5" />
+<line x1="445.00" y1="322.00" x2="445.00" y2="327.00" stroke="#526783" />
+<text x="445.00" y="343" text-anchor="middle" font-size="14">2</text>
+<line x1="535.00" y1="109.00" x2="535.00" y2="322.00" stroke="#edf1f5" />
+<line x1="535.00" y1="322.00" x2="535.00" y2="327.00" stroke="#526783" />
+<text x="535.00" y="343" text-anchor="middle" font-size="14">2.5</text>
+<line x1="625.00" y1="109.00" x2="625.00" y2="322.00" stroke="#edf1f5" />
+<line x1="625.00" y1="322.00" x2="625.00" y2="327.00" stroke="#526783" />
+<text x="625.00" y="343" text-anchor="middle" font-size="14">3</text>
+<line x1="85.00" y1="109.00" x2="85.00" y2="322.00" stroke="#526783" />
+<line x1="85.00" y1="322.00" x2="625.00" y2="322.00" stroke="#526783" />
+<text x="355" y="367" text-anchor="middle" font-size="16">Vᵢₙ (V)</text>
+<text x="30" y="215.5" text-anchor="middle" font-size="16" transform="rotate(-90 30 215.5)">Vₒᵤₜ (V)</text>
+<line x1="134.78" y1="243.87" x2="134.78" y2="322.00" stroke="#884311" stroke-opacity=".62" stroke-dasharray="3 4"/>
+<line x1="155.78" y1="168.91" x2="155.78" y2="322.00" stroke="#6b42a0" stroke-opacity=".62" stroke-dasharray="3 4"/>
+<line x1="281.53" y1="122.31" x2="281.53" y2="322.00" stroke="#0a6e69" stroke-opacity=".62" stroke-dasharray="3 4"/>
+<path fill="none" stroke="#145b95" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" d="M85.00 281.93 L87.49 280.71 L89.98 279.48 L92.47 278.23 L94.96 276.95 L97.44 275.65 L99.93 274.31 L102.42 272.95 L104.91 271.55 L107.40 270.10 L109.89 268.61 L112.38 267.06 L114.87 265.44 L117.35 263.73 L119.84 261.93 L122.33 259.99 L124.82 257.88 L127.31 255.53 L129.80 252.79 L132.29 249.37 L133.53 247.11 L134.78 243.87 M134.78 243.87 L135.33 241.93 L135.88 239.98 L136.43 238.03 L136.99 236.08 L137.54 234.13 L138.09 232.17 L138.64 230.22 L139.20 228.26 L139.75 226.30 L140.30 224.34 L140.86 222.38 L141.41 220.42 L141.96 218.45 L142.51 216.49 L143.07 214.52 L143.62 212.55 L144.17 210.58 L144.72 208.61 L145.28 206.64 L145.83 204.66 L146.38 202.69 L146.93 200.71 L147.49 198.73 L148.04 196.75 L148.59 194.77 L149.14 192.79 L149.70 190.80 L150.25 188.82 L150.80 186.83 L151.36 184.84 L151.91 182.86 L152.46 180.87 L153.01 178.88 L153.57 176.88 L154.12 174.89 L154.67 172.90 L155.22 170.90 L155.78 168.91 M155.78 168.91 L157.63 164.73 L159.47 162.12 L163.17 158.26 L166.87 155.24 L170.57 152.68 L174.27 150.41 L177.97 148.36 L181.67 146.47 L185.36 144.73 L189.06 143.09 L192.76 141.55 L196.46 140.10 L200.16 138.72 L203.86 137.41 L207.56 136.17 L211.25 134.98 L214.95 133.85 L218.65 132.76 L222.35 131.73 L226.05 130.75 L229.75 129.81 L233.45 128.92 L237.14 128.08 L240.84 127.28 L244.54 126.53 L248.24 125.83 L251.94 125.18 L255.64 124.58 L259.34 124.04 L263.03 123.56 L266.73 123.15 L270.43 122.80 L274.13 122.54 L277.83 122.37 L281.53 122.31 M281.53 122.31 L285.26 122.31 L288.99 122.31 L292.73 122.31 L296.46 122.31 L300.19 122.31 L303.93 122.31 L307.66 122.31 L311.39 122.31 L315.13 122.31 L318.86 122.31 L322.59 122.31 L326.33 122.31 L330.06 122.31 L333.79 122.31 L337.53 122.31 L341.26 122.31 L344.99 122.31 L348.73 122.31 L352.46 122.31 L356.19 122.31 L359.93 122.31 L363.66 122.31 L367.40 122.31 L371.13 122.31 L374.86 122.31 L378.60 122.31 L382.33 122.31 L386.06 122.31 L389.80 122.31 L393.53 122.31 L397.26 122.31 L401.00 122.31 L404.73 122.31 L408.46 122.31 L412.20 122.31 L415.93 122.31 L419.66 122.31 L423.40 122.31 L427.13 122.31 L430.86 122.31 L434.60 122.31 L438.33 122.31 L442.06 122.31 L445.80 122.31 L449.53 122.31 L453.26 122.31 L457.00 122.31 L460.73 122.31 L464.46 122.31 L468.20 122.31 L471.93 122.31 L475.66 122.31 L479.40 122.31 L483.13 122.31 L486.86 122.31 L490.60 122.31 L494.33 122.31 L498.06 122.31 L501.80 122.31 L505.53 122.31 L509.26 122.31 L513.00 122.31 L516.73 122.31 L520.46 122.31 L524.20 122.31 L527.93 122.31 L531.66 122.31 L535.40 122.31 L539.13 122.31 L542.87 122.31 L546.60 122.31 L550.33 122.31 L554.07 122.31 L557.80 122.31 L561.53 122.31 L565.27 122.31 L569.00 122.31 L572.73 122.31 L576.47 122.31 L580.20 122.31 L583.93 122.31 L587.67 122.31 L591.40 122.31 L595.13 122.31 L598.87 122.31 L602.60 122.31 L606.33 122.31 L610.07 122.31 L613.80 122.31 L617.53 122.31 L621.27 122.31 L625.00 122.31"/>
+<circle cx="134.78" cy="243.87" r="4" fill="#884311" stroke="#fff" stroke-width="1.15"/>
+<circle cx="86" cy="392" r="4" fill="#884311"/>
+<text x="98" y="396" font-size="14">0.277 V  M₁ enters saturation  (1.174 V)</text>
+<circle cx="155.78" cy="168.91" r="4" fill="#6b42a0" stroke="#fff" stroke-width="1.15"/>
+<circle cx="86" cy="419" r="4" fill="#6b42a0"/>
+<text x="98" y="423" font-size="14">0.393 V  M₂ enters triode  (2.3 V)</text>
+<circle cx="281.53" cy="122.31" r="4" fill="#0a6e69" stroke="#fff" stroke-width="1.15"/>
+<circle cx="86" cy="446" r="4" fill="#0a6e69"/>
+<text x="98" y="450" font-size="14">1.092 V  M₁ cuts off  (3 V)</text>
+<text x="85" y="99" font-size="13" fill="#455772">Both transistors are saturated from 0.277 to 0.393 V</text>
+</g>
+</svg>

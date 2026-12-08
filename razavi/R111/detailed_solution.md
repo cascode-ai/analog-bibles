@@ -1,6 +1,6 @@
 # Detailed solution - R111
 
-Approach. $M_1$ has its gate at the DC bias $V_b$ (an ac ground) and its source driven by the ideal input, so it is a common-gate (CG) stage. $R_1$ sits directly across $M_1$'s drain and source, in parallel with $r_{O1}$, and $R_2$ is the load to $V_{DD}$. Apply KCL at the output of the small-signal model and solve for $v_{out}/v_{in}$.
+**Approach:** The gate of $M_1$ is at the fixed bias $V_b$ and its source is the marked input port, so this is a common-gate stage. $R_1$ is in parallel with $r_{O1}$ between the input and output, and $R_2$ connects the output to $V_{DD}$. Use output-node KCL to find $v_{out}/v_{in}$.
 
 ### Step 1 — Small-signal model
 

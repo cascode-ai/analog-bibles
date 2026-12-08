@@ -4,6 +4,8 @@ Approach. With $M_1$ saturated and $\lambda = 0$, the common-source (CS) stage w
 
 ### Step 1 — Transconductance at $I_D = 1$ mA
 
+From Table 2.1, $\mu_n=350\ \mathrm{cm^2/(V\cdot s)}=0.035\ \mathrm{m^2/(V\cdot s)}$ and $t_{ox}=9\ \mathrm{nm}$. Using $C_{ox}=\epsilon_{ox}/t_{ox}$ with $\epsilon_{ox}\approx3.9\epsilon_0$ gives $\mu_nC_{ox}\approx134.3\ \mathrm{\mu A/V^2}$, rounded to $134\ \mathrm{\mu A/V^2}$ below.
+
 With $(W/L)_1 = 50/0.5 = 100$:
 
 $$g_m = \sqrt{2\mu_nC_{ox}\frac{W}{L}I_D} = \sqrt{2\,(134\times10^{-6}\ \mathrm{A/V^2})(100)(1\times10^{-3}\ \mathrm{A})} = \sqrt{2.68\times10^{-5}}\ \mathrm{A/V} = 5.18\times10^{-3}\ \mathrm{S} = 5.18\ \mathrm{mS}.$$

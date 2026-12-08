@@ -1,6 +1,6 @@
 # Detailed solution - R137
 
-**Approach.** The level shift of a source follower is the gate–source voltage of the follower: $V_{in} - V_{out} = V_{GS1}$. The given difference then fixes $V_{GS2}$ of the current source $M_2$, and with the common current the square law gives each aspect ratio.
+**Approach:** The level shift of a source follower is the gate–source voltage of the follower: $V_{in} - V_{out} = V_{GS1}$. The given difference then fixes $V_{GS2}$ of the current source $M_2$, and with the common current the square law gives each aspect ratio.
 
 ### Step 1 — Gate–source and overdrive voltages
 
@@ -19,6 +19,8 @@ $$
 
 ### Step 2 — Aspect ratios
 
+Table 2.1 gives $\mu_n=350\ \mathrm{cm^2/(V\cdot s)}=0.035\ \mathrm{m^2/(V\cdot s)}$ and $t_{ox}=9\ \mathrm{nm}$. Then $C_{ox}\simeq3.9\varepsilon_0/t_{ox}$ gives $\mu_nC_{ox}\simeq134.29\ \mu\mathrm{A/V^2}$, rounded to $134\ \mu\mathrm{A/V^2}$ for hand calculation.
+
 From $I_D = \tfrac12\mu_nC_{ox}(W/L)V_{ov}^2$, $W/L = 2I_D/(\mu_nC_{ox}V_{ov}^2)$:
 
 $$\left(\frac{W}{L}\right)_1 = \frac{2(0.5\ \mathrm{mA})}{(134\ \mu\mathrm{A/V^2})(0.3\ \mathrm{V})^2} = \frac{1\ \mathrm{mA}}{(134\ \mu\mathrm{A/V^2})(0.09\ \mathrm{V^2})} = \frac{1000\ \mu\mathrm{A}}{12.06\ \mu\mathrm{A}} \approx 82.9,$$
@@ -33,13 +35,13 @@ Both devices carry 0.5 mA, but $M_1$ has only 0.3 V of overdrive against 0.8 V f
 
 ### Step 3 — Operating regions
 
-**$M_2$ saturated:** $V_{DS2} = V_{out} \ge V_{ov2} = 0.8$ V, i.e.
+$M_2$ saturated: $V_{DS2} = V_{out} \ge V_{ov2} = 0.8$ V, i.e.
 
 $$V_{in} = V_{out} + 1\ \mathrm{V} \ge 1.8\ \mathrm{V}.$$
 
 Below that, $M_2$ enters triode, its current falls below 0.5 mA, and the 1-V shift is lost.
 
-**$M_1$ saturated:** $V_{DD} - V_{out} \ge V_{ov1} = 0.3$ V, i.e. $V_{out} \le 2.7$ V, or $V_{in} \le 3.7$ V, which always holds within the supply.
+$M_1$ saturated: $V_{DD} - V_{out} \ge V_{ov1} = 0.3$ V, i.e. $V_{out} \le 2.7$ V, or $V_{in} \le 3.7$ V, which always holds within the supply.
 
 So the level shifter works as designed for $1.8\ \mathrm{V} \le V_{in} \le 3$ V, and with $\lambda = \gamma = 0$ the shift is exactly 1 V throughout: $M_2$ fixes the current, so $V_{GS1}$ is fixed.
 

@@ -1,6 +1,6 @@
 # 详细步骤 - R137
 
-**思路。** 源极跟随器的电平移位量就是跟随器的栅源电压：$V_{in} - V_{out} = V_{GS1}$。给定的差值随后确定了电流源（current source）$M_2$ 的 $V_{GS2}$，再利用相同的电流，由平方律（square law）即可求出各自的宽长比（aspect ratio）。
+**思路：** 源极跟随器的电平移位量就是跟随器的栅源电压：$V_{in} - V_{out} = V_{GS1}$。给定的差值随后确定了电流源（current source）$M_2$ 的 $V_{GS2}$，再利用相同的电流，由平方律（square law）即可求出各自的宽长比（aspect ratio）。
 
 ### 第 1 步 — 栅源电压与过驱动电压
 
@@ -19,6 +19,8 @@ $$
 
 ### 第 2 步 — 宽长比
 
+由表 2.1，$\mu_n=350\ \mathrm{cm^2/(V\cdot s)}=0.035\ \mathrm{m^2/(V\cdot s)}$，$t_{ox}=9\ \mathrm{nm}$。用 $C_{ox}\simeq3.9\varepsilon_0/t_{ox}$ 得 $\mu_nC_{ox}\simeq134.29\ \mu\mathrm{A/V^2}$，手算可取约 $134\ \mu\mathrm{A/V^2}$。
+
 由 $I_D = \tfrac12\mu_nC_{ox}(W/L)V_{ov}^2$ 得 $W/L = 2I_D/(\mu_nC_{ox}V_{ov}^2)$：
 
 $$\left(\frac{W}{L}\right)_1 = \frac{2(0.5\ \mathrm{mA})}{(134\ \mu\mathrm{A/V^2})(0.3\ \mathrm{V})^2} = \frac{1\ \mathrm{mA}}{(134\ \mu\mathrm{A/V^2})(0.09\ \mathrm{V^2})} = \frac{1000\ \mu\mathrm{A}}{12.06\ \mu\mathrm{A}} \approx 82.9,$$
@@ -33,13 +35,13 @@ $$\left(\frac{W}{L}\right)_2 = \frac{2(0.5\ \mathrm{mA})}{(134\ \mu\mathrm{A/V^2
 
 ### 第 3 步 — 工作区
 
-**$M_2$ 饱和：** $V_{DS2} = V_{out} \ge V_{ov2} = 0.8$ V，即
+$M_2$ 饱和： $V_{DS2} = V_{out} \ge V_{ov2} = 0.8$ V，即
 
 $$V_{in} = V_{out} + 1\ \mathrm{V} \ge 1.8\ \mathrm{V}.$$
 
 低于此值时，$M_2$ 进入线性区（triode region），其电流降到 0.5 mA 以下，1 V 的电平移位也就无法保持。
 
-**$M_1$ 饱和：** $V_{DD} - V_{out} \ge V_{ov1} = 0.3$ V，即 $V_{out} \le 2.7$ V，或 $V_{in} \le 3.7$ V，这在电源电压范围内总是成立。
+$M_1$ 饱和： $V_{DD} - V_{out} \ge V_{ov1} = 0.3$ V，即 $V_{out} \le 2.7$ V，或 $V_{in} \le 3.7$ V，这在电源电压范围内总是成立。
 
 因此，在 $1.8\ \mathrm{V} \le V_{in} \le 3$ V 范围内电平移位器按设计工作；由于 $\lambda = \gamma = 0$，移位量在整个范围内恰好为 1 V：$M_2$ 固定了电流，因此 $V_{GS1}$ 也是固定的。
 

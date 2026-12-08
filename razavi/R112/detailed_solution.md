@@ -65,9 +65,13 @@ For $r_{O1}, r_{O2} \gg 1/g_{m2}$ the parallel combination is $\approx 1/g_{m2}$
 
 $$A_v \approx -\frac{g_{m1} - g_{m2}}{g_{m2}} = 1 - \frac{g_{m1}}{g_{m2}}.$$
 
-The denominator of the exact gain is positive, so the gain is negative for $g_{m1}>g_{m2}$, zero for $g_{m1}=g_{m2}$, and between 0 and 1 for $g_{m1}<g_{m2}$. The unloaded devices carry the same bias current. With the same process parameter and the square-law approximation, $g_{m1}/g_{m2}=\sqrt{(W/L)_1/(W/L)_2}$, so the size ratio sets the gain in the large-$r_O$ limit.
+The denominator is positive. The gain is negative for $g_{m1}>g_{m2}$, zero for $g_{m1}=g_{m2}$, and between 0 and 1 for $g_{m1}<g_{m2}$.
 
-If both transistors have the same zero-body-bias threshold $V_{TH0}$, then $\gamma=0$ gives them the same threshold $V_{TH}$. Saturation of $M_1$ requires $V_{out}\ge V_{in}-V_{TH}$, whereas conduction of $M_2$ requires $V_{out}<V_{in}-V_{TH}$. Under this equal-threshold assumption, a conducting $M_2$ puts $M_1$ in triode. The gain above follows the saturation assumption specified in the problem.
+### DC conditions for the two-saturation model
+
+For conducting enhancement NMOS devices with $\gamma=0$, $M_1$ requires $V_{in}>V_{TH1}$ and $V_{out}\ge V_{in}-V_{TH1}$ to saturate. Positive $M_2$ overdrive requires $V_{out}<V_{in}-V_{TH2}$, and its saturation also requires $V_{DD}\ge V_{in}-V_{TH2}$. Thus a nonzero-current operating point with both saturated requires $V_{TH1}>V_{TH2}$ and equal branch currents at a voltage within these bounds. Equal thresholds give no such operating point. The small-signal result is conditional on the two saturation regions stipulated in the question.
+
+At a feasible unloaded operating point both devices carry the same current $I$. In the finite-$\lambda$ square-law model, $g_{mi}=\sqrt{2I\beta_i(1+\lambda_iV_{DSi})}$ for device $i$, where $\beta_i=\mu_nC_{ox}(W/L)_i$. The ratio reduces to $\sqrt{(W/L)_1/(W/L)_2}$ only if the process factors match and the DC modulation factors are approximately equal or can both be neglected.
 
 ### Result
 
