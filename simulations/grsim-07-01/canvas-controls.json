@@ -1,0 +1,16 @@
+{
+  "actions": [
+    {
+      "kind": "set-source-control",
+      "target": {
+        "kind": "instance",
+        "reference": "Gm"
+      },
+      "control": {
+        "kind": "voltage",
+        "positiveNetId": "wire-6ef9bac5-6aae-4f22-ae3a-d9d782b8c2c0-net",
+        "negativeNetId": "net-power-g520"
+      }
+    }
+  ]
+}

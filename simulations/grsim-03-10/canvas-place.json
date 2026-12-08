@@ -1,0 +1,100 @@
+{
+  "actions": [
+    {
+      "kind": "place-component",
+      "symbol": "npn",
+      "id": "Q1",
+      "reference": "Q1",
+      "position": {
+        "x": 140,
+        "y": 110
+      }
+    },
+    {
+      "kind": "place-component",
+      "symbol": "npn",
+      "id": "Q2",
+      "reference": "Q2",
+      "position": {
+        "x": 240,
+        "y": 200
+      }
+    },
+    {
+      "kind": "place-component",
+      "symbol": "resistor",
+      "id": "R1",
+      "reference": "R1",
+      "position": {
+        "x": 150,
+        "y": 220
+      },
+      "parameters": {
+        "value": "1k"
+      },
+      "showValue": true
+    },
+    {
+      "kind": "place-component",
+      "symbol": "resistor",
+      "id": "RL",
+      "reference": "RL",
+      "position": {
+        "x": 240,
+        "y": 300
+      },
+      "parameters": {
+        "value": "50"
+      },
+      "showValue": true
+    },
+    {
+      "kind": "place-component",
+      "symbol": "vdd-port",
+      "id": "vcc1",
+      "position": {
+        "x": 140,
+        "y": 40
+      }
+    },
+    {
+      "kind": "place-component",
+      "symbol": "vdd-port",
+      "id": "vcc2",
+      "position": {
+        "x": 240,
+        "y": 40
+      }
+    },
+    {
+      "kind": "place-component",
+      "symbol": "ground",
+      "id": "gnd",
+      "position": {
+        "x": 240,
+        "y": 360
+      }
+    },
+    {
+      "kind": "place-component",
+      "symbol": "port",
+      "id": "vi",
+      "reference": "vi",
+      "position": {
+        "x": 50,
+        "y": 110
+      }
+    },
+    {
+      "kind": "place-component",
+      "symbol": "port",
+      "id": "vo",
+      "reference": "vo",
+      "position": {
+        "x": 300,
+        "y": 260
+      },
+      "rotation": 180
+    }
+  ]
+}

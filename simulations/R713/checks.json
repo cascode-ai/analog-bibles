@@ -1,0 +1,25 @@
+{
+  "references": [
+    "razavi/R713/instruction.md",
+    "razavi/R713/detailed_solution.md"
+  ],
+  "assumptions": "Razavi 19.9 specifies 40 ohm and 37 fF. Four equal pi sections approximate the distributed line. A 1 V, 20 fs rise is used to compare far-end and lumped 50% delays with the 500 ohm driver. The 18.5 ps lumped RC is a time constant.",
+  "checks": [
+    {
+      "label": "Lumped 50% delay (s)",
+      "measure": "riseDelay",
+      "trace": 2,
+      "expected": 1.2823222840358989e-11,
+      "tolerance": 2e-13,
+      "level": 0.5
+    },
+    {
+      "label": "Distributed 50% delay (s)",
+      "measure": "riseDelay",
+      "trace": 1,
+      "expected": 1.34e-11,
+      "tolerance": 4.5e-13,
+      "level": 0.5
+    }
+  ]
+}

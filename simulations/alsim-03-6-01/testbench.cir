@@ -1,0 +1,15 @@
+alsim-03-6-01 OP experiment
+.param MIRROR = 1
+.include "circuit.cir"
+.options reltol=1e-7 abstol=1e-15 vntol=1e-8
+.control
+set wr_vecnames
+set wr_singlescale
+set numdgt=15
+save all @m1[id]
+op
+let iref = v(3)/50000
+wrdata plot-0.dat v(3) iref v(2) @m1[id]
+quit
+.endc
+.end

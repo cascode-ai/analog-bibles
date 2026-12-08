@@ -1,0 +1,62 @@
+{
+  "references": [
+    "allen/alsim-03-6-01/instruction.md",
+    "allen/alsim-03-6-01/detailed_solution.md",
+    "allen/alsim-03-6-01/figure-01.png"
+  ],
+  "assumptions": "The textbook level-1 cards, a 5 V supply and the worked solution’s 1 V input are used. A multiplicity of two models two parallel unit devices.",
+  "checks": [
+    {
+      "label": "V(3)",
+      "measure": "scalar",
+      "trace": 0,
+      "expected": 2.862,
+      "tolerance": 0.003
+    },
+    {
+      "label": "Iref (A)",
+      "measure": "scalar",
+      "trace": 1,
+      "expected": 0.0000572,
+      "tolerance": 3e-7
+    },
+    {
+      "label": "Vout (V)",
+      "measure": "scalar",
+      "trace": 2,
+      "expected": 4.915,
+      "tolerance": 0.005
+    },
+    {
+      "label": "Id1 (A)",
+      "measure": "scalar",
+      "trace": 3,
+      "expected": 0.00000592,
+      "tolerance": 5e-8
+    }
+  ],
+  "variants": [
+    {
+      "label": "M2 ×2",
+      "parameters": {
+        "MIRROR": 2
+      },
+      "checks": [
+        {
+          "label": "Vout (V)",
+          "measure": "scalar",
+          "trace": 2,
+          "expected": 4.958,
+          "tolerance": 0.005
+        },
+        {
+          "label": "Iref (A)",
+          "measure": "scalar",
+          "trace": 1,
+          "expected": 0.0000572,
+          "tolerance": 3e-7
+        }
+      ]
+    }
+  ]
+}

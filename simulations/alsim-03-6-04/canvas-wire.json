@@ -1,0 +1,85 @@
+{
+  "actions": [
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "VGS",
+        "pin": "+"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "M1",
+        "pin": "G"
+      },
+      "via": [
+        {
+          "x": 70,
+          "y": 150
+        }
+      ]
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "M1",
+        "pin": "D"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "VDS",
+        "pin": "+"
+      },
+      "via": [
+        {
+          "x": 250,
+          "y": 100
+        },
+        {
+          "x": 390,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "M1",
+        "pin": "S"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "G2",
+        "pin": "0"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "VGS",
+        "pin": "-"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "G1",
+        "pin": "0"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "VDS",
+        "pin": "-"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "G3",
+        "pin": "0"
+      }
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "engine": "ngspice-46",
+  "automated": "passed",
+  "review": "passed",
+  "assumptions": "Uses the textbook's fixed 19.9 fF capacitors and level-1 approximation with explicit initial conditions. The sweep ends at 16 ns so the 8 µA variant also reaches −1.5 V.",
+  "inputHashes": {
+    "gray/G045/instruction.md": "910576af5f67adf7ea3d433e5896b5561d1c2d7a5e348c637f599e0609f8f0fe",
+    "gray/G045/detailed_solution.md": "62aaf711ba0aa86594536d5c68e9a284c4458d8e3cf25e7c26c1e28805f4d724",
+    "gray/G045/figure-01.png": "06a2d6be10c00881f9e415f3bb1e8fce9e609389efe4d31171b0283bfb555719",
+    "gray/G045/figure-02.png": "648cd9ba144817d4e006cedcf71bcfcd60da9a89635fa0610bd47c8a0264bc39"
+  },
+  "deckSha256": "9ef1eacfd2564531e4ed042bd3040454982b7c66f991d69eb3c735591ef7a09c",
+  "checks": [
+    {
+      "label": "Source threshold crossing (s)",
+      "measure": "fallCrossing",
+      "trace": 0,
+      "expected": 4.18e-9,
+      "tolerance": 8e-11,
+      "level": -0.6,
+      "actual": 4.179501210087598e-9
+    },
+    {
+      "label": "Drain threshold crossing (s)",
+      "measure": "fallCrossing",
+      "trace": 1,
+      "expected": 8.54e-9,
+      "tolerance": 1.2e-10,
+      "level": -0.6,
+      "actual": 8.541465504299244e-9
+    },
+    {
+      "label": "Drain reaches −1.5 V (s)",
+      "measure": "fallCrossing",
+      "trace": 1,
+      "expected": 1.19e-8,
+      "tolerance": 1.6e-10,
+      "level": -1.5,
+      "actual": 1.1945169232975133e-8
+    },
+    {
+      "label": "Source plateau (V)",
+      "measure": "at",
+      "trace": 0,
+      "expected": -0.692,
+      "tolerance": 0.006,
+      "x": 7e-9,
+      "actual": -0.6919435094989004
+    }
+  ],
+  "variants": [
+    {
+      "label": "Faster discharge",
+      "parameters": {
+        "IDIS": 20
+      },
+      "deckSha256": "059afdbd7a2df4e6ef6838127e90669de222ae15ced2873b037fa88bf12806e3",
+      "checks": [
+        {
+          "label": "Source threshold time from CΔV/I (s)",
+          "measure": "fallCrossing",
+          "trace": 0,
+          "expected": 2.09e-9,
+          "tolerance": 8e-11,
+          "level": -0.6,
+          "actual": 2.0900036932093732e-9
+        }
+      ]
+    }
+  ]
+}

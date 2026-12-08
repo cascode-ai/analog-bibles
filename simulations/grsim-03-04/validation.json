@@ -1,0 +1,47 @@
+{
+  "engine": "ngspice-46",
+  "automated": "passed",
+  "review": "pending",
+  "assumptions": "Gray problem 3.4 and its reference Level 1 MOS model. Av is ngspice's derivative of Vout against Vin. The peak uses the textbook 1 mV DC sweep.",
+  "inputHashes": {
+    "gray/grsim-03-04/instruction.md": "de35d88e5e47210bb46b07ee1c5b302fa6686ee8899182299b1dcd79183d5369",
+    "gray/grsim-03-04/detailed_solution.md": "12179524a04710841584150f49bd94e521e76691477e55317b9df08f6f1ce410"
+  },
+  "deckSha256": "e395e9b79ed66cd9d6b94289804b582db5c49db70110a10adbb097de40190422",
+  "checks": [
+    {
+      "label": "Vout at Vin = 0.70 V",
+      "measure": "at",
+      "trace": 0,
+      "expected": 2.95,
+      "tolerance": 0.002,
+      "x": 0.7,
+      "actual": 2.9499999851999994
+    },
+    {
+      "label": "Gain at Vin = 0.70 V",
+      "measure": "at",
+      "trace": 1,
+      "expected": -1,
+      "tolerance": 0.02,
+      "x": 0.7,
+      "actual": -0.9999999949999727
+    },
+    {
+      "label": "Peak inverting gain",
+      "measure": "minimum",
+      "trace": 1,
+      "expected": -6.81,
+      "tolerance": 0.04,
+      "actual": -6.799999965999841
+    },
+    {
+      "label": "Vin at peak gain",
+      "measure": "minimumAt",
+      "trace": 1,
+      "expected": 1.281,
+      "tolerance": 0.003,
+      "actual": 1.27999999999997
+    }
+  ]
+}

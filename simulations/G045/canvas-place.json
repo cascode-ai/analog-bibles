@@ -1,0 +1,132 @@
+{
+  "actions": [
+    {
+      "kind": "place-component",
+      "id": "M1",
+      "reference": "M1",
+      "symbol": "nmos",
+      "position": {
+        "x": 260,
+        "y": 160
+      },
+      "parameters": {
+        "w": "10u",
+        "l": "0.82u"
+      }
+    },
+    {
+      "kind": "place-component",
+      "id": "CD",
+      "reference": "CD",
+      "symbol": "capacitor",
+      "position": {
+        "x": 100,
+        "y": 140
+      },
+      "parameters": {
+        "value": "19.9f"
+      },
+      "showValue": true
+    },
+    {
+      "kind": "place-component",
+      "id": "CS",
+      "reference": "CS",
+      "symbol": "capacitor",
+      "position": {
+        "x": 100,
+        "y": 300
+      },
+      "parameters": {
+        "value": "19.9f"
+      },
+      "showValue": true
+    },
+    {
+      "kind": "place-component",
+      "id": "Vb",
+      "reference": "Vb",
+      "symbol": "voltage-source",
+      "position": {
+        "x": 520,
+        "y": 170
+      },
+      "parameters": {
+        "dc": "-1.5"
+      }
+    },
+    {
+      "kind": "place-component",
+      "id": "Vm",
+      "reference": "Vm",
+      "symbol": "voltage-source",
+      "position": {
+        "x": 420,
+        "y": 380
+      },
+      "parameters": {
+        "dc": "-1.5"
+      }
+    },
+    {
+      "kind": "place-component",
+      "id": "I1",
+      "reference": "I1",
+      "symbol": "current-source",
+      "position": {
+        "x": 420,
+        "y": 290
+      },
+      "parameters": {
+        "dc": "0",
+        "waveform": "pwl",
+        "pwlPoints": "0 0, 1p 10u"
+      }
+    },
+    {
+      "kind": "place-component",
+      "id": "GD",
+      "symbol": "ground",
+      "position": {
+        "x": 100,
+        "y": 210
+      }
+    },
+    {
+      "kind": "place-component",
+      "id": "GS",
+      "symbol": "ground",
+      "position": {
+        "x": 100,
+        "y": 370
+      }
+    },
+    {
+      "kind": "place-component",
+      "id": "GG",
+      "symbol": "ground",
+      "position": {
+        "x": 190,
+        "y": 220
+      }
+    },
+    {
+      "kind": "place-component",
+      "id": "GB",
+      "symbol": "ground",
+      "position": {
+        "x": 520,
+        "y": 230
+      }
+    },
+    {
+      "kind": "place-component",
+      "id": "GM",
+      "symbol": "ground",
+      "position": {
+        "x": 420,
+        "y": 450
+      }
+    }
+  ]
+}

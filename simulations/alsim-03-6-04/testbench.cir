@@ -1,0 +1,21 @@
+alsim-03-6-04 DC experiment
+.param LAMBDA = 0.04
+.include "circuit.cir"
+.options reltol=1e-7 abstol=1e-15 vntol=1e-8
+.control
+set wr_vecnames
+set wr_singlescale
+set numdgt=15
+dc VDS 0 5 0.1 VGS 1 5 1
+let ids = abs(i(vds))
+let vd = v(d)[0,50]
+let id_1 = ids[0,50]
+let id_2 = ids[51,101]
+let id_3 = ids[102,152]
+let id_4 = ids[153,203]
+let id_5 = ids[204,254]
+setscale vd
+wrdata plot-0.dat id_1 id_2 id_3 id_4 id_5
+quit
+.endc
+.end

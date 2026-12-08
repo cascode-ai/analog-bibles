@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "id": "alsim-03-6-01",
+  "book": "allen",
+  "title": "Current-mirror bias",
+  "zh": "电流镜负载的直流工作点",
+  "analysis": "OP",
+  "parameters": [
+    {
+      "id": "MIRROR",
+      "label": "M2 multiplicity",
+      "zh": "M2 并联倍数",
+      "unit": "",
+      "value": 1,
+      "min": 1,
+      "max": 2,
+      "step": 1,
+      "scale": 1
+    }
+  ],
+  "plots": [
+    {
+      "table": true,
+      "columns": [
+        {
+          "label": "V(3)",
+          "zh": "参考节点 V(3)",
+          "unit": "V",
+          "scale": 1
+        },
+        {
+          "label": "Iref",
+          "zh": "参考支路电流",
+          "unit": "µA",
+          "scale": 1000000
+        },
+        {
+          "label": "Vout = V(2)",
+          "zh": "输出 V(2)",
+          "unit": "V",
+          "scale": 1
+        },
+        {
+          "label": "Id1",
+          "zh": "M1 漏极电流",
+          "unit": "µA",
+          "scale": 1000000
+        }
+      ],
+      "raw": {
+        "axis": [],
+        "vectors": [
+          "v(3)",
+          "iref",
+          "v(2)",
+          "i(@m1[id])"
+        ]
+      }
+    }
+  ],
+  "schematic": "schematic.svg",
+  "review": "pending",
+  "project": "project.icproj.json",
+  "canvasVersion": "0.17.137"
+}

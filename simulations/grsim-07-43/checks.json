@@ -1,0 +1,25 @@
+{
+  "references": [
+    "gray/grsim-07-43/instruction.md",
+    "gray/grsim-07-43/detailed_solution.md"
+  ],
+  "assumptions": "Gray 7.43 models two MOSFETs as controlled sources and output resistances with a 1 V AC drive. The arbitrary 1 kΩ source resistance follows the worked solution.",
+  "checks": [
+    {
+      "label": "Low-frequency gain (dB)",
+      "measure": "at",
+      "trace": 0,
+      "expected": 99.11,
+      "tolerance": 0.06,
+      "x": 1
+    },
+    {
+      "label": "First −3 dB frequency (Hz)",
+      "measure": "dbDrop",
+      "trace": 0,
+      "expected": 1051,
+      "tolerance": 12,
+      "drop": 3
+    }
+  ]
+}

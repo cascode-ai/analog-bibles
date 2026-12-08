@@ -1,0 +1,71 @@
+{
+  "actions": [
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "RD",
+        "pin": "2"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "M1",
+        "pin": "D"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "vi",
+        "pin": "P"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "M1",
+        "pin": "G"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "wire-at",
+        "point": {
+          "x": 110,
+          "y": 70
+        }
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "vo",
+        "pin": "P"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "vdd",
+        "pin": "P"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "RD",
+        "pin": "1"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "M1",
+        "pin": "S"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "gnd",
+        "pin": "0"
+      }
+    }
+  ]
+}

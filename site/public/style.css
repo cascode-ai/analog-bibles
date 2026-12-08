@@ -1585,3 +1585,4 @@ body:not(.distraction-free) .toolbar :is(#prev, #next):enabled:hover {
 @media print {
   .solution-panel .study-prompt, .solution-tabs [data-hide-solution] { display: none !important; }
 }
+.question-panel .simulation-link { display: inline-flex; margin-top: 12px; text-decoration: none; }

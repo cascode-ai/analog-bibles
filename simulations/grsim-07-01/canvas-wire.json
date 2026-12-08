@@ -1,0 +1,187 @@
+{
+  "actions": [
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "Vs",
+        "pin": "+"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "RS",
+        "pin": "1"
+      },
+      "via": [
+        {
+          "x": 40,
+          "y": 80
+        }
+      ]
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "RS",
+        "pin": "2"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "Rb",
+        "pin": "1"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "Rb",
+        "pin": "2"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "Cmu",
+        "pin": "1"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "wire-at",
+        "point": {
+          "x": 290,
+          "y": 80
+        }
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "Rpi",
+        "pin": "1"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "wire-at",
+        "point": {
+          "x": 390,
+          "y": 80
+        }
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "Cpi",
+        "pin": "1"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "Cmu",
+        "pin": "2"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "c",
+        "pin": "P"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "wire-at",
+        "point": {
+          "x": 520,
+          "y": 80
+        }
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "Gm",
+        "pin": "+"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "wire-at",
+        "point": {
+          "x": 610,
+          "y": 80
+        }
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "RL",
+        "pin": "1"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "Vs",
+        "pin": "-"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "G40",
+        "pin": "0"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "Rpi",
+        "pin": "2"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "G290",
+        "pin": "0"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "Cpi",
+        "pin": "2"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "G385",
+        "pin": "0"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "Gm",
+        "pin": "-"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "G520",
+        "pin": "0"
+      }
+    },
+    {
+      "kind": "connect",
+      "from": {
+        "kind": "pin",
+        "instance": "RL",
+        "pin": "2"
+      },
+      "to": {
+        "kind": "pin",
+        "instance": "G610",
+        "pin": "0"
+      }
+    }
+  ]
+}

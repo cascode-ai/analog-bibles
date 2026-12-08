@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "G045",
+  "book": "gray",
+  "title": "MOS source and drain discharge",
+  "zh": "MOS 管源漏节点放电",
+  "analysis": "TRAN",
+  "parameters": [
+    {
+      "id": "IDIS",
+      "label": "Discharge current",
+      "zh": "放电电流",
+      "unit": "µA",
+      "scale": 1e-06,
+      "value": 10,
+      "min": 8,
+      "max": 20,
+      "step": 0.5
+    }
+  ],
+  "plots": [
+    {
+      "x": "t",
+      "xUnit": "ns",
+      "scale": 1000000000,
+      "columns": [
+        {
+          "label": "Source",
+          "zh": "源极",
+          "unit": "V",
+          "scale": 1
+        },
+        {
+          "label": "Drain",
+          "zh": "漏极",
+          "unit": "V",
+          "scale": 1
+        }
+      ],
+      "raw": {
+        "axis": [
+          "time"
+        ],
+        "vectors": [
+          "v(s)",
+          "v(d)"
+        ]
+      }
+    }
+  ],
+  "schematic": "schematic.svg",
+  "review": "passed",
+  "project": "project.icproj.json",
+  "canvasVersion": "0.17.137"
+}

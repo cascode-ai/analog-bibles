@@ -1,0 +1,31 @@
+{
+  "engine": "ngspice-46",
+  "automated": "passed",
+  "review": "pending",
+  "assumptions": "Gray 7.43 models two MOSFETs as controlled sources and output resistances with a 1 V AC drive. The arbitrary 1 kΩ source resistance follows the worked solution.",
+  "inputHashes": {
+    "gray/grsim-07-43/instruction.md": "36b192f64280a029f5e59a8ad5baa96fa405ca540c115b4e2febbc7fbac663cd",
+    "gray/grsim-07-43/detailed_solution.md": "da1f9f859c7030dd10465f863fba4057ca23c26da144a7654e7b72dfdc1aa385"
+  },
+  "deckSha256": "a78e83de3aa422513ab9bef13c596b1994e9917648038459ebefb2c1b5753b86",
+  "checks": [
+    {
+      "label": "Low-frequency gain (dB)",
+      "measure": "at",
+      "trace": 0,
+      "expected": 99.11,
+      "tolerance": 0.06,
+      "x": 1,
+      "actual": 99.1137510944011
+    },
+    {
+      "label": "First −3 dB frequency (Hz)",
+      "measure": "dbDrop",
+      "trace": 0,
+      "expected": 1051,
+      "tolerance": 12,
+      "drop": 3,
+      "actual": 1051.0181310238495
+    }
+  ]
+}

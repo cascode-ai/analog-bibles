@@ -1,0 +1,61 @@
+{
+  "references": [
+    "gray/G045/instruction.md",
+    "gray/G045/detailed_solution.md",
+    "gray/G045/figure-01.png",
+    "gray/G045/figure-02.png"
+  ],
+  "assumptions": "Uses the textbook's fixed 19.9 fF capacitors and level-1 approximation with explicit initial conditions. The sweep ends at 16 ns so the 8 µA variant also reaches −1.5 V.",
+  "checks": [
+    {
+      "label": "Source threshold crossing (s)",
+      "measure": "fallCrossing",
+      "trace": 0,
+      "expected": 4.18e-09,
+      "tolerance": 8e-11,
+      "level": -0.6
+    },
+    {
+      "label": "Drain threshold crossing (s)",
+      "measure": "fallCrossing",
+      "trace": 1,
+      "expected": 8.54e-09,
+      "tolerance": 1.2e-10,
+      "level": -0.6
+    },
+    {
+      "label": "Drain reaches −1.5 V (s)",
+      "measure": "fallCrossing",
+      "trace": 1,
+      "expected": 1.19e-08,
+      "tolerance": 1.6e-10,
+      "level": -1.5
+    },
+    {
+      "label": "Source plateau (V)",
+      "measure": "at",
+      "trace": 0,
+      "expected": -0.692,
+      "tolerance": 0.006,
+      "x": 7e-09
+    }
+  ],
+  "variants": [
+    {
+      "label": "Faster discharge",
+      "parameters": {
+        "IDIS": 20
+      },
+      "checks": [
+        {
+          "label": "Source threshold time from CΔV/I (s)",
+          "measure": "fallCrossing",
+          "trace": 0,
+          "expected": 2.09e-09,
+          "tolerance": 8e-11,
+          "level": -0.6
+        }
+      ]
+    }
+  ]
+}

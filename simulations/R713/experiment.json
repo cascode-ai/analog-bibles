@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "id": "R713",
+  "book": "razavi",
+  "title": "Distributed RC wire delay",
+  "zh": "分布式 RC 导线延迟",
+  "analysis": "TRAN",
+  "parameters": [
+    {
+      "id": "RS",
+      "label": "Driver resistance",
+      "zh": "驱动电阻",
+      "unit": "Ω",
+      "value": 500,
+      "min": 20,
+      "max": 1000,
+      "scale": 1,
+      "step": 10
+    }
+  ],
+  "plots": [
+    {
+      "x": "t",
+      "xUnit": "ps",
+      "scale": 1000000000000,
+      "columns": [
+        {
+          "label": "Vin",
+          "unit": "V"
+        },
+        {
+          "label": "Vout",
+          "unit": "V"
+        },
+        {
+          "label": "Vout (lumped)",
+          "unit": "V"
+        }
+      ],
+      "raw": {
+        "axis": [
+          "time"
+        ],
+        "vectors": [
+          "v(in)",
+          "v(out)",
+          "v(lumped)"
+        ]
+      }
+    }
+  ],
+  "schematic": "schematic.svg",
+  "review": "pending",
+  "project": "project.icproj.json",
+  "canvasVersion": "0.17.137"
+}

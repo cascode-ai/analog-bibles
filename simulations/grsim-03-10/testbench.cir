@@ -1,0 +1,20 @@
+grsim-03-10 OP experiment
+.param RB = 200
+.param VAF = 130
+.include "circuit.cir"
+.options reltol=1e-7 abstol=1e-15 vntol=1e-8
+.control
+set wr_vecnames
+set wr_singlescale
+set numdgt=15
+save all @q1[ic] @q2[ic]
+op
+tf v(vo) VI
+setplot op1
+let gain = tf1.transfer_function
+let rin = tf1.vi#input_impedance
+let rout = tf1.output_impedance_at_v(vo)
+wrdata plot-0.dat v(vo) @q1[ic] @q2[ic] rin gain rout
+quit
+.endc
+.end

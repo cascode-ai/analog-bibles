@@ -1,0 +1,28 @@
+{
+  "actions": [
+    {
+      "kind": "set-source-control",
+      "target": {
+        "kind": "instance",
+        "reference": "G1"
+      },
+      "control": {
+        "kind": "voltage",
+        "positiveNetId": "net-cell-pin-6e2fcb0b6608e60d",
+        "negativeNetId": "net-power-gi"
+      }
+    },
+    {
+      "kind": "set-source-control",
+      "target": {
+        "kind": "instance",
+        "reference": "G2"
+      },
+      "control": {
+        "kind": "voltage",
+        "positiveNetId": "net-power-gi",
+        "negativeNetId": "net-cell-pin-4553fb18180aaafe"
+      }
+    }
+  ]
+}
