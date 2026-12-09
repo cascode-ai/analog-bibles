@@ -149,8 +149,6 @@ const STRINGS = {
     nextChapterShort: "Next chapter",
     hideSidebar: "Collapse sidebar",
     showSidebar: "Expand sidebar",
-    showOriginal: "English original",
-    showTranslation: "中文",
     prevCh: "Previous chapter (Shift+←)",
     nextCh: "Next chapter (Shift+→)",
     gotoTitle: "Enter a list position or a textbook problem number",
@@ -177,6 +175,8 @@ const STRINGS = {
     downloadImage: "Download original",
     downloadFailed: "Could not download this image.",
     unreviewed: "Unreviewed",
+    reviewStatusSection: "how-review-works",
+    revisionHistory: "Revision history",
     feedback: "Report a problem",
     feedbackPrompt: "Describe the problem",
     feedbackArea: "Where is the problem?",
@@ -343,8 +343,6 @@ const STRINGS = {
     nextChapterShort: "下一章",
     hideSidebar: "收起侧边栏",
     showSidebar: "展开侧边栏",
-    showOriginal: "查看英文原文",
-    showTranslation: "查看中文译文",
     prevCh: "上一章 (Shift+←)",
     nextCh: "下一章 (Shift+→)",
     gotoTitle: "输入列表序号或教材题号后按回车",
@@ -371,6 +369,8 @@ const STRINGS = {
     downloadImage: "下载原图",
     downloadFailed: "图片下载失败。",
     unreviewed: "未审核",
+    reviewStatusSection: "审核说明",
+    revisionHistory: "修订历史",
     feedback: "反馈此题",
     feedbackPrompt: "请描述你发现的问题",
     feedbackArea: "问题在哪个部分？",
@@ -1178,12 +1178,15 @@ async function renderItem(keepFlags = false) {
 }
 
 function cardHead(q, extra = "") {
+  const repo = "https://github.com/cascode-ai/analog-bibles";
+  const historyUrl = `${repo}/commits/main/${encodeURIComponent(q.book)}/${encodeURIComponent(q.id)}/`;
   return `
     <div class="head">
       <h2 class="problem-title">${esc(bookName(q.book))} · ${esc(t("exercise", q.ex))}</h2>
       <span class="id">${esc(q.id)}</span>
-      ${q.reviewStatus !== "APPROVED" ? `<span class="review-status">${t("unreviewed")}</span>` : ""}
+      ${q.reviewStatus !== "APPROVED" ? `<a class="review-status" href="${repo}/blob/main/REVIEW_STATUS.md#${encodeURIComponent(t("reviewStatusSection"))}" target="_blank" rel="noopener">${t("unreviewed")}</a>` : ""}
       <span class="tag lv-${q.level}">${t(q.level)}</span>
+      <a class="revision-history" href="${historyUrl}" target="_blank" rel="noopener">${t("revisionHistory")}</a>
       ${extra}${exportMenu()}
     </div>`;
 }
@@ -1203,7 +1206,7 @@ function cardBody(q, reviewing = false) {
   return `
     <div class="cols">
       <section class="panel question-panel" tabindex="-1" role="region" aria-label="${esc(t("question"))}">
-        <h4>${t("question")}${lang === "zh" && q.zh ? ` <button type="button" class="orig-toggle">${t("showOriginal")}</button>` : ""}</h4>
+        <h4>${t("question")}</h4>
         <div class="md q-question"><p class="empty">${t("loading")}</p></div>
         <div class="pics">${q.figs.map((f, i) => picture(q, f, t("fig", i + 1))).join("")}</div>
         ${q.sim && !reviewing ? `<a class="btn simulation-link" data-simulation href="/sim/?q=${encodeURIComponent(q.id)}">${lang === "zh" ? "打开仿真" : "Open simulation"}</a>` : ""}
@@ -1249,16 +1252,14 @@ function cardBody(q, reviewing = false) {
 
 // Fetches a card's question and answer into it; false if the card has since
 // been replaced by another question.
-// In Chinese, a translated question shows its .zh.md files, unless the
-// reader asked for the English original on this card. Use localized grading
-// notes when present, with the original rubric as a fallback.
+// In Chinese, show the translated files and fall back to English where needed.
 async function fillCard(el, q) {
   const questionBox = el.querySelector(".q-question");
   const request = el.cardRequest = Symbol();
   el.exportContent = null;
   const exportButtons = el.querySelectorAll('[data-export="markdown"], [data-export="zip"]');
   for (const button of exportButtons) button.disabled = true;
-  const zh = lang === "zh" && q.zh && el.dataset.orig !== "en";
+  const zh = lang === "zh" && q.zh;
   const files = await bundle(q);
   const get = (name) => (files
     ? (name in files ? Promise.resolve(files[name]) : Promise.reject(404))
@@ -1293,8 +1294,6 @@ async function fillCard(el, q) {
   }
   el.querySelector(".q-answer").lang = translated ? "zh" : "en";
   el.querySelector(".q-answer").innerHTML = renderMarkdown(answer);
-  const toggle = el.querySelector(".orig-toggle");
-  if (toggle) toggle.textContent = zh ? t("showOriginal") : t("showTranslation");
   if (q.sol) {
     const box = el.querySelector(".q-steps");
     box.lang = contentLang.detailed_solution || lang;
@@ -2626,11 +2625,6 @@ document.addEventListener("click", async (event) => {
       state.focus = true;
     } else state.focus = !state.focus;
     render(state.index);
-  } else if (target.classList.contains("orig-toggle")) {
-    const card = target.closest("[data-qid]");
-    const q = state.cards.find((each) => each.id === card.dataset.qid);
-    card.dataset.orig = card.dataset.orig === "en" ? "" : "en";
-    if (q) fillCard(card, q);
   } else if (target.dataset.flag) {
     toggleFlag(target.dataset.flag);
   } else if (target.id === "pass") {
@@ -2970,7 +2964,8 @@ function prepareReaderExperience(card, q) {
   const handle = card.querySelector('.pane-resizer');
   const width = Number(store.get('ab.questionWidth'));
   if (Number.isFinite(width) && width >= 25 && width <= 70) resizePanes(handle, width);
-  const key = `${q.id}:${q.v || ''}:${lang}:${card.dataset.orig || ''}`;
+  // Preserve the bookmark key used for the page language.
+  const key = `${q.id}:${q.v || ''}:${lang}:`;
   const saved = readerBookmarks()[key];
   const r = activeReader = { card, panel, question, context, dialog, key, ready: false };
   if (saved && !solutionHidden(card) && ['answer', 'detailed', 'grading'].includes(saved.tab)) {
