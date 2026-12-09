@@ -2,8 +2,6 @@ Suppose the differential pair of Fig. 4.37(a) is designed with $(W/L)_{1,2} = 50
 
 For $V_{in,CM} = 1.2\ \mathrm{V}$, sketch the small-signal differential voltage gain as $V_{DD}$ goes from $0$ to $3\ \mathrm{V}$.
 
-*Figure 4.37(a): Differential pair with diode-connected loads.*
-
 ### Textbook defaults
 
 Unless otherwise stated, in the following problems, use the device data shown in Table 2.1. All device dimensions are effective values and in microns.

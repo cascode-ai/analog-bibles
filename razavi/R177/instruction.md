@@ -1,7 +1,5 @@
 For the differential pair of Fig. 4.37(b), calculate the differential voltage gain if $I_{SS} = 1\ \mathrm{mA}$, $(W/L)_{1,2} = 50/0.5$, and $(W/L)_{3,4} = 50/1$. What is the minimum allowable input CM level if $I_{SS}$ requires at least $0.4\ \mathrm{V}$ across it? Using this value for $V_{in,CM}$, calculate the maximum output voltage swing.
 
-*Figure 4.37(b): Differential pair with current-source loads.*
-
 ### Textbook defaults
 
 Unless otherwise stated, in the following problems, use the device data shown in Table 2.1 and assume that $V_{DD} = 3\ \mathrm{V}$ where necessary. All device dimensions are effective values and in microns.
