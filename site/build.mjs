@@ -129,7 +129,11 @@ for (const name of ["app.js", "style.css"]) {
   html = html.replace(`"/${name}"`, `"${hashed}"`);
 }
 const chapterTitlesJson = JSON.stringify(chapterTitles).replaceAll("<", "\\u003c");
+// The official Actions workflow builds the commit checked out for this run.
+const releaseCommit = process.env.GITHUB_REPOSITORY === "cascode-ai/analog-bibles" &&
+  /^[0-9a-f]{40}$/.test(process.env.GITHUB_SHA ?? "") ? process.env.GITHUB_SHA : undefined;
 const boot = `<script>window.AB=${JSON.stringify(files)};AB.chapterTitles=${chapterTitlesJson};` +
+  (releaseCommit ? `AB.releaseCommit=${JSON.stringify(releaseCommit)};` : "") +
   `AB.indexP=fetch(AB.index).then((r)=>{if(!r.ok)throw new Error(r.status);return r.json()});AB.indexP.catch(()=>{});</script>`;
 html = html.replace("<meta charset=\"utf-8\">", `<meta charset="utf-8">\n${boot}\n<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>`);
 fs.writeFileSync(path.join(dist, "browse.html"), html);

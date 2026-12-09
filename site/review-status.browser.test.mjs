@@ -79,9 +79,34 @@ test("categorized feedback pre-fills a GitHub Issue for approved and unreviewed 
   assert.ok(fields.body.includes(q.ex));
   assert.ok(fields.body.includes(q.v));
   assert.ok(fields.body.includes("scope=razavi&id=R002&lang=zh"));
+  const commit = process.env.GITHUB_REPOSITORY === "cascode-ai/analog-bibles" &&
+    /^[0-9a-f]{40}$/.test(process.env.GITHUB_SHA ?? "") ? process.env.GITHUB_SHA : undefined;
+  if (commit) {
+    assert.ok(fields.body.includes(`https://github.com/cascode-ai/analog-bibles/tree/${commit}/razavi/R002`));
+    assert.ok(fields.body.includes(`releaseCommit=${commit}`));
+  } else {
+    assert.ok(!fields.body.includes("/tree/"));
+    assert.ok(!fields.body.includes("releaseCommit="));
+  }
   assert.ok(fields.body.includes("category=math"));
   assert.ok(fields.body.includes("公式、计算或单位错误"));
   assert.ok(fields.body.replaceAll("\r\n", "\n").includes(note));
+  // R377 displays English grading notes alongside its Chinese statement.
+  await b.open("/browse?scope=razavi&id=R377&view=focus&lang=zh");
+  const languageChange = await b.evaluate(`(() => {
+    document.querySelector('[data-solution-tab="grading"]').click();
+    document.querySelector('.feedback-open').click();
+    const grading = $("feedback-context").textContent;
+    $("feedback-area").value = "question";
+    $("feedback-area").dispatchEvent(new Event("change"));
+    const question = $("feedback-context").textContent;
+    const body = new FormData($("feedback-form")).get("body");
+    return { grading, question, body };
+  })()`);
+  assert.match(languageChange.grading, /评分说明 · en$/);
+  assert.match(languageChange.question, /题目或题图 · zh$/);
+  assert.ok(languageChange.body.includes("scope=razavi&id=R377&lang=zh"));
+  assert.match(languageChange.body, /section=question\r?\nlang=zh\r?\n/);
   await b.viewport(1440, 960);
   await b.open("/browse?id=R050&lang=en");
   assert.ok(await b.evaluate('document.querySelector("[data-qid=R050] .feedback-open")'));

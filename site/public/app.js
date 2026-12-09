@@ -180,6 +180,7 @@ const STRINGS = {
     feedback: "Report a problem",
     feedbackPrompt: "Describe the problem",
     feedbackArea: "Where is the problem?",
+    feedbackSnapshot: "Source at the reported version",
     feedbackType: "What kind of problem is it?",
     feedbackTypeHint: "Choose the closest match. You can explain the details below.",
     feedbackConceptual: "Answer or conceptual error",
@@ -373,6 +374,7 @@ const STRINGS = {
     feedback: "反馈此题",
     feedbackPrompt: "请描述你发现的问题",
     feedbackArea: "问题在哪个部分？",
+    feedbackSnapshot: "反馈时的题目快照",
     feedbackType: "问题大致属于哪一类？",
     feedbackTypeHint: "选择最接近的一项，具体情况可以在下面说明。",
     feedbackConceptual: "答案或概念错误",
@@ -425,10 +427,10 @@ const FEEDBACK_CATEGORIES = [
   { key: "other", label: "feedbackOther" },
 ];
 const FEEDBACK_AREAS = [
-  { key: "question", label: "feedbackQuestion" },
-  { key: "answer", label: "feedbackAnswer" },
-  { key: "detailed", label: "feedbackDetailed" },
-  { key: "grading", label: "feedbackGrading" },
+  { key: "question", label: "feedbackQuestion", selector: ".q-question" },
+  { key: "answer", label: "feedbackAnswer", selector: ".q-answer" },
+  { key: "detailed", label: "feedbackDetailed", selector: ".q-steps" },
+  { key: "grading", label: "feedbackGrading", selector: ".grading .md" },
 ];
 
 const store = {
@@ -3022,6 +3024,14 @@ function updateFeedbackSubmit() {
   $("feedback-continue").disabled = !selectedFeedbackCategory() || !feedbackNote.value.trim();
 }
 
+function feedbackLocation() {
+  const { card, question } = feedbackContext;
+  const area = FEEDBACK_AREAS.find(item => item.key === $("feedback-area").value) || FEEDBACK_AREAS[0];
+  const contentLang = card.querySelector(area.selector)?.lang || lang;
+  const label = [bookName(question.book), question.ex, question.id, t(area.label), contentLang].join(" · ");
+  return { area, contentLang, label };
+}
+
 function renderFeedbackChoices() {
   $("feedback-area").innerHTML = FEEDBACK_AREAS.map((area) => `<option value="${area.key}">${esc(t(area.label))}</option>`).join("");
   $("feedback-types").innerHTML = FEEDBACK_CATEGORIES.map((category, index) => `
@@ -3039,22 +3049,11 @@ $("item").addEventListener("click", event => {
   const panel = card.querySelector(".solution-content:not([hidden])");
   const tab = panel.dataset.solutionContent;
   const contentLang = panel.querySelector(".md").lang;
-  const label = [bookName(q.book), q.ex, q.id, t(tab), contentLang].join(" · ");
-  const link = new URL("https://analog-bibles.tokenzhang.com/browse");
-  link.search = new URLSearchParams({ scope: q.book, id: q.id, lang: contentLang });
-  feedbackContext = {
-    key: [q.id, q.v, tab, contentLang].join("/"),
-    title: `[${q.id}] ${bookName(q.book)} ${q.ex} · ${t("feedback")}`,
-    header: `[${label}](${link.href}) · ${q.v}`,
-    qid: q.id,
-    lang: contentLang,
-    version: q.v,
-    reviewStatus: q.reviewStatus || "UNREVIEWED",
-  };
-  $("feedback-context").textContent = label;
+  feedbackContext = { card, question: q, key: [q.id, q.v, tab, contentLang].join("/") };
   renderFeedbackChoices();
   const draft = feedbackDrafts.get(feedbackDraftKey()) || {};
   $("feedback-area").value = draft.area || tab;
+  $("feedback-context").textContent = feedbackLocation().label;
   const category = [...document.querySelectorAll('input[name="feedback-category"]')].find((input) => input.value === draft.category);
   if (category) category.checked = true;
   feedbackNote.value = draft.note || "";
@@ -3074,7 +3073,9 @@ feedbackNote.addEventListener("input", () => {
   if (feedbackContext) feedbackDrafts.set(feedbackDraftKey(), { area: $("feedback-area").value, category: selectedFeedbackCategory(), note: feedbackNote.value });
 });
 $("feedback-area").addEventListener("change", () => {
-  if (feedbackContext) feedbackDrafts.set(feedbackDraftKey(), { area: $("feedback-area").value, category: selectedFeedbackCategory(), note: feedbackNote.value });
+  if (!feedbackContext) return;
+  $("feedback-context").textContent = feedbackLocation().label;
+  feedbackDrafts.set(feedbackDraftKey(), { area: $("feedback-area").value, category: selectedFeedbackCategory(), note: feedbackNote.value });
 });
 $("feedback-types").addEventListener("change", () => {
   updateFeedbackSubmit();
@@ -3090,25 +3091,34 @@ $("feedback-form").addEventListener("formdata", event => {
   feedbackDialog.close();
   updateOverlayState();
   const category = selectedFeedbackCategory();
-  const area = $("feedback-area").value;
+  const { question: q } = feedbackContext;
+  const { area, contentLang, label } = feedbackLocation();
   const categoryLabel = FEEDBACK_CATEGORIES.find((item) => item.key === category) || FEEDBACK_CATEGORIES.at(-1);
-  const areaLabel = FEEDBACK_AREAS.find((item) => item.key === area) || FEEDBACK_AREAS[0];
+  const link = new URL("https://analog-bibles.tokenzhang.com/browse");
+  link.search = new URLSearchParams({ scope: q.book, id: q.id, lang: contentLang });
+  const releaseCommit = window.AB?.releaseCommit;
   const metadata = [
-    "qid=" + feedbackContext.qid,
-    "section=" + area,
-    "lang=" + feedbackContext.lang,
-    "version=" + feedbackContext.version,
+    "qid=" + q.id,
+    "section=" + area.key,
+    "lang=" + contentLang,
+    "version=" + q.v,
     "category=" + category,
-    "reviewStatus=" + feedbackContext.reviewStatus,
+    "reviewStatus=" + (q.reviewStatus || "UNREVIEWED"),
   ];
-  const details = [
-    `**${t("feedbackArea")}:** ${t(areaLabel.label)}`,
+  const details = [`[${label}](${link.href}) · ${q.v}`];
+  if (releaseCommit) {
+    const snapshot = `https://github.com/cascode-ai/analog-bibles/tree/${releaseCommit}/${encodeURIComponent(q.book)}/${encodeURIComponent(q.id)}`;
+    details.push(`[${t("feedbackSnapshot")} · ${releaseCommit.slice(0, 12)}](${snapshot})`);
+    metadata.push("releaseCommit=" + releaseCommit);
+  }
+  details.push(
+    `**${t("feedbackArea")}:** ${t(area.label)}`,
     `**${t("feedbackType")}:** ${t(categoryLabel.label)}`,
     `**${t("feedbackPrompt")}:**`,
     feedbackNote.value.trim(),
-  ].join("\n\n");
-  event.formData.set("title", feedbackContext.title);
-  event.formData.set("body", `${feedbackContext.header}\n\n${details}\n\n<!-- analog-bibles-feedback\n${metadata.join("\n")}\n-->`);
+  );
+  event.formData.set("title", `[${q.id}] ${bookName(q.book)} ${q.ex} · ${t("feedback")}`);
+  event.formData.set("body", `${details.join("\n\n")}\n\n<!-- analog-bibles-feedback\n${metadata.join("\n")}\n-->`);
 });
 
 (async () => {
