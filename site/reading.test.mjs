@@ -5,6 +5,26 @@ import { test } from "node:test";
 import { chapterTitles } from "./chapter-titles.mjs";
 import { startBrowser } from "./test-browser.mjs";
 
+test("question titles and invalid question IDs", { timeout: 120000 }, async (t) => {
+  const b = await startBrowser();
+  t.after(() => b.close());
+  await b.viewport(390, 844);
+  await b.open("/browse?scope=razavi&id=R001&lang=zh");
+  assert.match(await b.evaluate("document.title"), /^R001 .* Analog Bibles$/);
+  await b.evaluate('$("next").click()');
+  await b.waitFor('document.title.startsWith("R002") && $("item").dataset.qid === "R002"');
+
+  const origin = await b.evaluate("location.origin");
+  await b.cdp("Page.navigate", { url: origin + "/browse?id=R999999&lang=en&view=list" });
+  await b.waitFor('document.querySelector("#item [role=status]")?.textContent.includes("Question not found")');
+  assert.equal(await b.evaluate('document.querySelector("#item .q-question")'), null);
+  assert.equal(await b.evaluate('new URLSearchParams(location.search).get("id")'), "R999999");
+  await b.evaluate('$("lang-switch").click()');
+  await b.waitFor('document.querySelector("#item [role=status]")?.textContent.includes("未找到题目")');
+  assert.equal(await b.evaluate('document.querySelector("#item a").getAttribute("href")'), "/browse?lang=zh");
+  assert.deepEqual(b.errors, []);
+});
+
 test("all indexed textbook chapters have both titles", () => {
   const questions = JSON.parse(fs.readFileSync(new URL("../dist/index.json", import.meta.url), "utf8"));
   const indexed = new Set(questions.map(({ book, ch }) => `${book}:${ch}`));
