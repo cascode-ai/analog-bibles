@@ -18,10 +18,11 @@ test("review label in Browse, Review and focused reading, both languages and nar
       const head = ${header};
       const label = head.querySelector(".review-status");
       const history = head.querySelector(".revision-history");
-      return { label: label.textContent, explanation: label.href, history: history.href, historyLabel: history.textContent };
+      return { label: label.textContent, tag: label.tagName, tabIndex: label.tabIndex, history: history.href, historyLabel: history.textContent };
     })()`);
     assert.equal(links.label, label);
-    assert.equal(decodeURIComponent(links.explanation), "https://github.com/cascode-ai/analog-bibles/blob/main/REVIEW_STATUS.md#" + (label === "未审核" ? "审核说明" : "how-review-works"));
+    assert.equal(links.tag, "SPAN");
+    assert.equal(links.tabIndex, -1);
     assert.equal(links.history, "https://github.com/cascode-ai/analog-bibles/commits/main/razavi/R377/");
     assert.equal(links.historyLabel, label === "未审核" ? "修订历史" : "Revision history");
     assert.equal(await b.evaluate('document.querySelector(".review-status").parentElement.matches(".head")'), true);

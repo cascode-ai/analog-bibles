@@ -641,7 +641,7 @@ figure.diagram figcaption { margin-top: 4px; color: var(--muted); font-size: 12p
 
 .review-status { display: inline-block; margin-inline-start: 3px; padding: 1px 4px; border: 1px solid var(--border); border-radius: 3px; color: var(--muted); font-size: 10px; font-weight: 400; line-height: 1.3; vertical-align: middle; white-space: nowrap; }
 .revision-history { color: var(--muted); font-size: 12px; white-space: nowrap; }
-.head :is(.review-status, .revision-history):is(:hover, :focus-visible) { color: var(--text); }
+.head .revision-history:is(:hover, :focus-visible) { color: var(--text); }
 
 /* The bar at the bottom of the page: visitor counts, analytics, privacy. */
 .site-foot {

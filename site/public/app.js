@@ -175,7 +175,6 @@ const STRINGS = {
     downloadImage: "Download original",
     downloadFailed: "Could not download this image.",
     unreviewed: "Unreviewed",
-    reviewStatusSection: "how-review-works",
     revisionHistory: "Revision history",
     feedback: "Report a problem",
     feedbackPrompt: "Describe the problem",
@@ -369,7 +368,6 @@ const STRINGS = {
     downloadImage: "下载原图",
     downloadFailed: "图片下载失败。",
     unreviewed: "未审核",
-    reviewStatusSection: "审核说明",
     revisionHistory: "修订历史",
     feedback: "反馈此题",
     feedbackPrompt: "请描述你发现的问题",
@@ -1184,7 +1182,7 @@ function cardHead(q, extra = "") {
     <div class="head">
       <h2 class="problem-title">${esc(bookName(q.book))} · ${esc(t("exercise", q.ex))}</h2>
       <span class="id">${esc(q.id)}</span>
-      ${q.reviewStatus !== "APPROVED" ? `<a class="review-status" href="${repo}/blob/main/REVIEW_STATUS.md#${encodeURIComponent(t("reviewStatusSection"))}" target="_blank" rel="noopener">${t("unreviewed")}</a>` : ""}
+      ${q.reviewStatus !== "APPROVED" ? `<span class="review-status">${t("unreviewed")}</span>` : ""}
       <span class="tag lv-${q.level}">${t(q.level)}</span>
       <a class="revision-history" href="${historyUrl}" target="_blank" rel="noopener">${t("revisionHistory")}</a>
       ${extra}${exportMenu()}
