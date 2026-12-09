@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /review
+Disallow: /api/
+Disallow: /analytics
+
+Sitemap: https://analog-bibles.tokenzhang.com/sitemap.xml

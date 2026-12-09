@@ -72,6 +72,7 @@ const STRINGS = {
     loadFailed: "Failed to load.",
     indexFailed: "Could not load the questions. Please refresh.",
     noMatch: "No questions match these filters.",
+    questionNotFound: "Question not found",
     bookAll: "All, in order",
     bookRandom: "Random",
     all: "All",
@@ -265,6 +266,7 @@ const STRINGS = {
     loadFailed: "加载失败。",
     indexFailed: "题库加载失败，请刷新重试。",
     noMatch: "没有符合条件的题目。",
+    questionNotFound: "未找到题目",
     bookAll: "全部（按顺序）",
     bookRandom: "随机",
     all: "全部",
@@ -485,6 +487,7 @@ const state = {
   busy: false,
   ready: false,
   keyPrompt: null,
+  missingQuestionId: null,
 };
 
 // ---------- language ----------
@@ -731,7 +734,12 @@ $("lang-switch").addEventListener("click", () => {
   applyLanguage();
   if (state.search && textbookReference(state.search)) loadSearch(lang === "zh");
   if (state.keyPrompt !== null) askForKey(state.keyPrompt);
-  else if (!state.ready) syncUrl();
+  else if (state.missingQuestionId !== null) {
+    const url = new URL(location.href);
+    url.searchParams.set("lang", lang);
+    history.replaceState(null, "", url);
+    renderMissingQuestion();
+  } else if (!state.ready) syncUrl();
   else if (mode === "review" || state.focus) renderItem(true);
   else {
     // The same place in the list, in the other language.
@@ -1038,6 +1046,9 @@ function renderProgress() {
 
 function syncUrl() {
   const q = state.cards[state.index];
+  if (mode === "browse") {
+    document.title = q ? `${q.id} · ${bookName(q.book)} ${t("exercise", q.ex)} · Analog Bibles` : "Analog Bibles";
+  }
   if (state.studyMode && state.focus && state.studyQuestionId !== q?.id) state.revealedSolutions.clear();
   state.studyQuestionId = q?.id;
   updateSearchCurrent();
@@ -3114,6 +3125,17 @@ $("feedback-form").addEventListener("formdata", event => {
   event.formData.set("body", `${details.join("\n\n")}\n\n<!-- analog-bibles-feedback\n${metadata.join("\n")}\n-->`);
 });
 
+function renderMissingQuestion() {
+  const label = t("questionNotFound");
+  const id = state.missingQuestionId.slice(0, 80);
+  document.title = `${label} · Analog Bibles`;
+  document.body.classList.add("missing-question");
+  $("item").innerHTML = `<div class="empty">
+    <p role="status">${esc(label)}${id ? ` (${esc(id)})` : ""}</p>
+    <a href="/browse?lang=${lang}">${t("browse")}</a>
+  </div>`;
+}
+
 (async () => {
   applyLanguage();
   try {
@@ -3121,6 +3143,14 @@ $("feedback-form").addEventListener("formdata", event => {
     state.all = await (window.AB?.indexP || Promise.reject()).catch(() => getJSON("/index.json"));
   } catch {
     $("item").innerHTML = `<p class="empty">${t("indexFailed")}</p>`;
+    return;
+  }
+  const wanted = params.get("id");
+  const linkedQuestion = state.all.find(q => q.id === wanted);
+  if (mode === "browse" && wanted !== null && !linkedQuestion) {
+    state.missingQuestionId = wanted;
+    renderMissingQuestion();
+    trackVisit();
     return;
   }
   state.shuffled = shuffle(state.all);
@@ -3137,13 +3167,13 @@ $("feedback-form").addEventListener("formdata", event => {
       // Reviews are extra: the questions still show if the API is down.
     }
   }
-  const wanted = params.get("id");
   refilter(wanted);
   if (wanted && state.cards[state.index]?.id !== wanted) {
     // The linked question is outside the filters in the link: show it among all.
     state.level = "all";
     state.status = "all";
-    if (!state.all.some(q => q.id === wanted && chapterOf(q) === state.chapter)) state.chapter = "";
+    if (linkedQuestion && state.scope !== "all" && state.scope !== "random") state.scope = linkedQuestion.book;
+    if (!linkedQuestion || chapterOf(linkedQuestion) !== state.chapter) state.chapter = "";
     refilter(wanted);
   }
   state.ready = true;
