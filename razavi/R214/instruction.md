@@ -1,7 +1,5 @@
 In the circuit of Fig. 4.37(b), $(W/L)_{1-4} = 50/0.5$ and $I_{SS} = 1\ \mathrm{mA}$. For $V_{in,CM} = 1.5\ \mathrm{V}$, what is the maximum allowable output voltage swing?
 
-*Figure 4.37(b): Differential pair with current-source loads.*
-
 ### Textbook defaults
 
 Unless otherwise stated, in the following problems, use the device data shown in Table 2.1 and assume that $V_{DD} = 3\ \mathrm{V}$ where necessary. All device dimensions are effective values and in microns.

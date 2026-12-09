@@ -2,8 +2,6 @@ Consider the circuit of Fig. 4.32, assuming $(W/L)_{1,2} = 50/0.5$ and $R_D = 2\
 
 Calculate the output differential signal-to-noise ratio, defined as the signal amplitude divided by the noise amplitude.
 
-*Figure 4.32: Effect of CM noise in the presence of resistor mismatch.*
-
 ### Textbook defaults
 
 Unless otherwise stated, in the following problems, use the device data shown in Table 2.1 and assume that $V_{DD} = 3\ \mathrm{V}$ where necessary. All device dimensions are effective values and in microns.

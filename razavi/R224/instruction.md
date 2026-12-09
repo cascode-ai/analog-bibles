@@ -2,8 +2,6 @@ In Problem 4.11, suppose $M_3$ and $M_4$ have a threshold voltage mismatch of $1
 
 **Referenced Problem 4.11:** Suppose the differential pair of Fig. 4.37(a) is designed with $(W/L)_{1,2} = 50/0.5$, $(W/L)_{3,4} = 10/0.5$, and $I_{SS} = 0.5\ \mathrm{mA}$. Also, $I_{SS}$ is implemented with an NMOS device having $(W/L)_{SS} = 50/0.5$.
 
-*Figure 4.37(a): Differential pair with diode-connected loads.*
-
 ### Textbook defaults
 
 Unless otherwise stated, in the following problems, use the device data shown in Table 2.1 and assume that $V_{DD} = 3\ \mathrm{V}$ where necessary. All device dimensions are effective values and in microns.

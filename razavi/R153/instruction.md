@@ -1,7 +1,5 @@
 In the circuit of Fig. 4.11, $(W/L)_{1,2} = 50/0.5$ and $I_{SS} = 0.5\ \mathrm{mA}$. What is the maximum allowable output voltage swing if $V_{in,CM} = 1.2\ \mathrm{V}$?
 
-*Figure 4.11: Maximum allowable output swings in a differential pair.*
-
 ### Textbook defaults
 
 Unless otherwise stated, in the following problems, use the device data shown in Table 2.1 and assume that $V_{DD} = 3\ \mathrm{V}$ where necessary. All device dimensions are effective values and in microns.
