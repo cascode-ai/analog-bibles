@@ -13,7 +13,7 @@ The body-effect relation and $V_P=V_{in,CM}-V_{TH1}-\sqrt{2(I_{SS}/2)/k_n}$ give
 
 ## Grading notes
 
-- +2: Limits about 0.71 V and 2.49 V including body effect. Accept either clearly identified 1.78 V single-ended or 3.57 V differential peak-to-peak.
+- +2: Limits about 0.71 V and 2.49 V including body effect (also accept about 2.51 V upper limit and 1.81/3.61 V swings if $(1+\lambda_p V_{SD3})$ from Table 2.1 is explicitly included in the $M_3$ overdrive). Accept either clearly identified 1.78 V single-ended or 3.57 V differential peak-to-peak.
 - +1: Neglects body effect with otherwise correct reasoning (0.8 V lower limit and 1.69/3.38 V swings), or makes one slip.
 - 0: Correct limits in symbols with no numerical results.
 - -2 (asserted as fact): Uses $V_{DD}$ or $V_{DD}-|V_{THP}|$ as the upper limit, uses $V_{in,CM}-V_{GS1}$ or the tail headroom as the lower limit, or uses NMOS mobility for the PMOS overdrive.

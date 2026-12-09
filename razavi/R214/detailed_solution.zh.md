@@ -8,7 +8,7 @@
 
 $$I_D = \frac{I_{SS}}{2} = 0.5\ \mathrm{mA},$$
 
-由 $W/L = 50/0.5 = 100$ 得
+由表 2.1（$t_{ox}=9\ \mathrm{nm}$、$\mu_n=350\ \mathrm{cm^2/V/s}$、$\mu_p=100\ \mathrm{cm^2/V/s}$）得 $C_{ox}=\varepsilon_{ox}/t_{ox}=(3.9\times8.854\times10^{-12}\ \mathrm{F/m})/(9\times10^{-9}\ \mathrm{m})\approx3.837\ \mathrm{fF/\mu m^2}$，故 $\mu_nC_{ox}\approx134\ \mu\mathrm{A/V^2}$、$\mu_pC_{ox}\approx38.4\ \mu\mathrm{A/V^2}$（用精确值 $134.3$、$38.37\ \mu\mathrm{A/V^2}$ 引起的电压差异小于 $0.3\ \mathrm{mV}$）。结合 $W/L = 50/0.5 = 100$，得
 
 $$k_n = \mu_nC_{ox}\frac WL = 13.4\ \mathrm{mA/V^2}, \qquad k_p = \mu_pC_{ox}\frac WL = 3.84\ \mathrm{mA/V^2}.$$
 

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 730 446" role="img" aria-labelledby="plot-title plot-desc">
   <title id="plot-title">Equal-input sweep</title>
-  <desc id="plot-desc">Differential output is exactly zero from 0 to 3 V as both inputs rise together.</desc>
+  <desc id="plot-desc">Differential output is exactly zero from 0 to VDD as both inputs rise together.</desc>
   <rect width="730" height="446" fill="#ffffff"/>
   <g fill="#203546" font-family="Segoe UI, Microsoft YaHei, sans-serif">
   
@@ -19,14 +19,10 @@
   </g>
   <g font-size="14" text-anchor="middle">
   <line x1="103.000" y1="360" x2="103.000" y2="366" stroke="#405866"/><text x="103.000" y="387">0</text>
-  <line x1="198.833" y1="360" x2="198.833" y2="366" stroke="#405866"/><text x="198.833" y="387">0.5</text>
-  <line x1="294.667" y1="360" x2="294.667" y2="366" stroke="#405866"/><text x="294.667" y="387">1</text>
-  <line x1="390.500" y1="360" x2="390.500" y2="366" stroke="#405866"/><text x="390.500" y="387">1.5</text>
-  <line x1="486.333" y1="360" x2="486.333" y2="366" stroke="#405866"/><text x="486.333" y="387">2</text>
-  <line x1="582.167" y1="360" x2="582.167" y2="366" stroke="#405866"/><text x="582.167" y="387">2.5</text>
-  <line x1="678.000" y1="360" x2="678.000" y2="366" stroke="#405866"/><text x="678.000" y="387">3</text>
+  <line x1="390.500" y1="360" x2="390.500" y2="366" stroke="#405866"/><text x="390.500" y="387">Vᴅᴅ/2</text>
+  <line x1="678.000" y1="360" x2="678.000" y2="366" stroke="#405866"/><text x="678.000" y="387">Vᴅᴅ</text>
   </g>
-  <text x="390" y="418" font-size="16" text-anchor="middle">Common input Vᵢₙ (V)</text>
+  <text x="390" y="418" font-size="16" text-anchor="middle">Common input Vᵢₙ = Vᵢₙ₁ = Vᵢₙ₂ (V)</text>
   <text x="35" y="207" transform="rotate(-90 35 207)" font-size="16" text-anchor="middle">Differential output Vₒᵤₜ (V)</text>
   <path id="answer-curve" d="M 103.000 207.000 L 678.000 207.000" fill="none" stroke="#096a9a" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
   

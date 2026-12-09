@@ -6,11 +6,11 @@ Take PMOS drain currents as positive magnitudes. For the matched pair, $I_{D1}=I
 
 | Boundary | Common-mode voltage | Behavior |
 | --- | --- | --- |
-| Input cutoff | $V_{DD}-V_T=2.2\ \mathrm{V}$ | At and above this point, $I_{D1}=I_{D2}=0$, $V_P=V_{DD}$ and both outputs are zero. |
+| Input cutoff | $V_{DD}-V_T$ | At and above this point, $I_{D1}=I_{D2}=0$, $V_P=V_{DD}$ and both outputs are zero. |
 | Tail saturation | $V_{DD}-V_{ov3}-V_{SG1,\mathrm{sat}}$ | On lowering $V_{in,CM}$ between cutoff and this point, the currents and outputs rise while $V_P$ falls. Here $V_{ov3}=V_{DD}-V_b-V_T$ and $V_{SG1,\mathrm{sat}}$ is the input gate–source magnitude at $I_{SS}/2$ with the input devices saturated. |
 | Input triode onset on the current plateau | $R_DI_{SS}/2-V_T$ | If this boundary occurs at a lower, nonnegative input, the currents and outputs stay flat below it while $V_P$ bends above the saturated-input line. |
 
-When the tail and input pair are both saturated, the currents are $I_{SS}/2$, the outputs are $R_DI_{SS}/2$, and $V_P=V_{in,CM}+V_{SG1,\mathrm{sat}}$. These two saturation conditions must overlap for that segment. The plot uses representative parameters in that order.
+When the tail and input pair are both saturated, the currents are $I_{SS}/2$, the outputs are $R_DI_{SS}/2$, and $V_P=V_{in,CM}+V_{SG1,\mathrm{sat}}$. These two saturation conditions must overlap for that segment. The plot uses representative Chapter 4 default values ($V_{DD}=3\ \mathrm{V}$, $|V_{THP}|=0.8\ \mathrm{V}$, so cutoff is $2.20\ \mathrm{V}$) and bias/sizing parameters in that order.
 
 ![PMOS branch currents, source voltage, and output voltages versus common-mode input](/q/R152/solution-common-mode.svg)
 

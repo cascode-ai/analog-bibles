@@ -4,7 +4,17 @@
 
 ### Step 1 — Small-signal parameters
 
-Let $\beta_n=\mu_nC_{ox}(W/L)_1$ and $\beta_p=\mu_pC_{ox}(W/L)_3$. Use the saturation square law $I_D=\beta V_{ov}^2/2$ for DC bias, giving $V_{ov}=\sqrt{2I_D/\beta}$ and $g_m=\sqrt{2\beta I_D}$. Account for channel-length modulation in the small-signal model with $r_O\approx1/(\lambda I_D)$. Currents and overdrives are magnitudes.
+Use standard CMOS bulk connections: NMOS bulks tied to ground and PMOS bulks tied to $V_{DD}$ (so $M_{3,4}$ have $V_{BS3,4}=0$ and $|V_{THP}|=0.8\ \mathrm{V}$). First convert the Table 2.1 oxide thickness $t_{ox}=9\ \mathrm{nm}$ and mobilities $\mu_n=350\ \mathrm{cm^2/(V\cdot s)}=0.035\ \mathrm{m^2/(V\cdot s)}$, $\mu_p=100\ \mathrm{cm^2/(V\cdot s)}=0.010\ \mathrm{m^2/(V\cdot s)}$ into process transconductance parameters:
+
+$$
+C_{ox} = \frac{\varepsilon_{ox}}{t_{ox}} = \frac{3.9\varepsilon_0}{t_{ox}} = \frac{3.9(8.854\times 10^{-12}\ \mathrm{F/m})}{9\times 10^{-9}\ \mathrm{m}} \approx 3.84\times 10^{-3}\ \mathrm{F/m^2} = 3.84\ \mathrm{fF/\mu m^2},
+$$
+
+$$
+\mu_n C_{ox} \approx 134\ \mu\mathrm{A/V^2}, \qquad \mu_p C_{ox} \approx 38.4\ \mu\mathrm{A/V^2}.
+$$
+
+Let $\beta_n=\mu_nC_{ox}(W/L)_1$ and $\beta_p=\mu_pC_{ox}(W/L)_3$. Use the saturation square law $I_D=\beta V_{ov}^2/2$ for DC bias, giving $V_{ov}=\sqrt{2I_D/\beta}$ and $g_m=\sqrt{2\beta I_D}$. Account for channel-length modulation in the small-signal model with $r_O\approx1/(\lambda I_D)$; because Table 2.1 does not specify a reference channel length for $\lambda$, apply $\lambda_n=0.1\ \mathrm{V^{-1}}$ and $\lambda_p=0.2\ \mathrm{V^{-1}}$ directly to the given device lengths (note that scaling $\lambda_p\propto 1/L$ for $L_{3,4}=1\ \mu\mathrm{m}$ to $\lambda_p=0.1\ \mathrm{V^{-1}}$ gives $r_{O3}=20\ \mathrm{k}\Omega$ and $|A_v|\approx 2.47\ \mathrm{V/V}$). Currents and overdrives are magnitudes.
 
 At equilibrium each side carries $I_{SS}/2 = 0.5$ mA.
 
@@ -37,7 +47,7 @@ The tail needs $V_P \ge 0.4$ V, and the input devices sit $V_{GS1} = V_{TH1} + V
 
 $$V_{ov1} = \sqrt{\frac{2(0.5\ \mathrm{mA})}{13.4\ \mathrm{mA/V^2}}} = 0.273\ \mathrm{V}.$$
 
-With $V_{SB1} = V_P = 0.4$ V:
+With the NMOS bulks tied to ground, $V_{SB1} = V_P = 0.4$ V:
 
 $$
 V_{TH1}(V_{SB1})=V_{TH0}+\gamma\left(\sqrt{2|\phi_F|+V_{SB1}}-\sqrt{2|\phi_F|}\right),

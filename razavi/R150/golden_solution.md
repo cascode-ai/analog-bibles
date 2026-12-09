@@ -2,7 +2,7 @@
 
 ## Reference answer
 
-The differential glitch amplitude is about 25 mV for a fast 3 V clock edge. With $C_{c2}=9$ fF, $C_{c3}=10$ fF and $C_g=100$ fF, the two capacitive-divider jumps have the same sign and their common part cancels.
+The differential glitch amplitude is about 25 mV for a fast 3 V clock edge. With $C_{c3}=10$ fF, $C_{c2}=(1-10\%)C_{c3}=9$ fF, and $C_g=100$ fF, the two capacitive-divider jumps have the same sign and their common part cancels.
 
 $$
 \begin{aligned}

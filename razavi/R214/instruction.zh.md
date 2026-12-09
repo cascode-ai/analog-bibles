@@ -1,3 +1,18 @@
-在 [图 1] 所示的电路中，负载为 PMOS 电流源（current source）$M_3$、$M_4$，其栅极偏置 $V_b$ 使每个负载流过 $I_{SS}/2$；$(W/L)_{1-4} = 50/0.5$（μm），$I_{SS} = 1$ mA。当输入共模电平（common-mode level）$V_{in,CM} = 1.5$ V 时，允许的最大输出摆幅（output swing）是多少？假设输入摆幅很小。$V_{DD} = 3$ V。
+在图 4.37(b) 所示电路中，$(W/L)_{1-4} = 50/0.5$，$I_{SS} = 1\ \mathrm{mA}$。当 $V_{in,CM} = 1.5\ \mathrm{V}$ 时，允许的最大输出电压摆幅是多少？
 
-数据：NMOS $\mu_nC_{ox} = 134\ \mu\mathrm{A/V^2}$，$V_{TH0} = 0.7$ V，$\gamma = 0.45\ \mathrm{V^{1/2}}$，$2|\phi_F| = 0.9$ V，衬底（bulk）接地；PMOS $\mu_pC_{ox} = 38.4\ \mu\mathrm{A/V^2}$，$V_{TH} = -0.8$ V。采用平方律（square law），计算偏置时忽略 λ。
+*图 4.37(b)：带电流源负载的差分对。*
+
+### 教材共用条件
+
+除非另有说明，在以下习题中使用表 2.1 所示的器件数据，并在必要时假设 $V_{DD} = 3\ \mathrm{V}$。所有器件尺寸均为有效值，单位为微米。
+
+**表 2.1** Level 1 SPICE 模型（NMOS 与 PMOS）：
+
+| 参数 | NMOS | PMOS | 单位 | 含义 |
+| --- | --- | --- | --- | --- |
+| VTO | 0.7 | -0.8 | $\mathrm{V}$ | 零 $V_{SB}$ 下的阈值电压 |
+| GAMMA | 0.45 | 0.4 | $\mathrm{V}^{1/2}$ | 体效应系数 |
+| PHI | 0.9 | 0.8 | $\mathrm{V}$ | $2\Phi_F$ |
+| UO | 350 | 100 | $\mathrm{cm}^2/\mathrm{V/s}$ | 沟道迁移率 |
+| TOX | 9e-9 | 9e-9 | $\mathrm{m}$ | 栅氧化层厚度 |
+| LAMBDA | 0.1 | 0.2 | $\mathrm{V}^{-1}$ | 沟道长度调制系数 |

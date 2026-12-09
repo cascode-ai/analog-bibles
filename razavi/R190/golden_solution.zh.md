@@ -4,7 +4,7 @@
 
 在对称工作解中，匹配的两支路电流相等，输出电压也相同。
 
-$$V_{out}=V_A-V_A'=0,\qquad 0\le V_{in1}=V_{in2}\le3\ \mathrm{V}.$$
+$$V_{out}=V_A-V_A'=0,\qquad 0\le V_{in1}=V_{in2}\le V_{DD}.$$
 
 ![共模扫描期间差分输出为零](/q/R190/solution-transfer.zh.svg)
 

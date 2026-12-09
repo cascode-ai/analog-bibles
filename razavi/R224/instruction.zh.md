@@ -1,3 +1,20 @@
-[图 1] 所示的差分对（differential pair）以二极管连接（diode-connected）的 PMOS 管 $M_3$、$M_4$ 作为负载，$(W/L)_{1,2} = 50/0.5$，$(W/L)_{3,4} = 10/0.5$（单位为 μm），$I_{SS} = 0.5$ mA；$I_{SS}$ 由一个 $(W/L) = 50/0.5$ 的 NMOS 晶体管实现，其输出阻抗（output impedance）由 $\lambda = 0.1\ \mathrm{V^{-1}}$ 决定。所有晶体管都工作在饱和区（saturation region）。假设 $M_3$ 和 $M_4$ 之间存在 1 mV 的阈值失配（threshold-voltage mismatch）。计算共模抑制比（CMRR）。忽略 $M_1$–$M_4$ 的沟道长度调制（channel-length modulation）和体效应（body effect）。
+在习题 4.11 中，假设 $M_3$ 和 $M_4$ 存在 $1\ \mathrm{mV}$ 的阈值电压失配。计算 CMRR。
 
-数据：$\mu_nC_{ox} = 134\ \mu\mathrm{A/V^2}$，$\mu_pC_{ox} = 38.4\ \mu\mathrm{A/V^2}$。
+**关联习题 4.11：** 假设图 4.37(a) 中的差分对设计参数为 $(W/L)_{1,2} = 50/0.5$、$(W/L)_{3,4} = 10/0.5$ 且 $I_{SS} = 0.5\ \mathrm{mA}$。此外，$I_{SS}$ 由一个 $(W/L)_{SS} = 50/0.5$ 的 NMOS 器件实现。
+
+*图 4.37(a)：带二极管连接负载的差分对。*
+
+### 教材共用条件
+
+除非另有说明，在以下习题中使用表 2.1 所示的器件数据，并在必要时假设 $V_{DD} = 3\ \mathrm{V}$。所有器件尺寸均为有效值，单位为微米。
+
+**表 2.1** Level 1 SPICE 模型（NMOS 与 PMOS）：
+
+| 参数 | NMOS | PMOS | 单位 | 含义 |
+| --- | --- | --- | --- | --- |
+| VTO | 0.7 | -0.8 | $\mathrm{V}$ | 零 $V_{SB}$ 下的阈值电压 |
+| GAMMA | 0.45 | 0.4 | $\mathrm{V}^{1/2}$ | 体效应系数 |
+| PHI | 0.9 | 0.8 | $\mathrm{V}$ | $2\Phi_F$ |
+| UO | 350 | 100 | $\mathrm{cm}^2/\mathrm{V/s}$ | 沟道迁移率 |
+| TOX | 9e-9 | 9e-9 | $\mathrm{m}$ | 栅氧化层厚度 |
+| LAMBDA | 0.1 | 0.2 | $\mathrm{V}^{-1}$ | 沟道长度调制系数 |

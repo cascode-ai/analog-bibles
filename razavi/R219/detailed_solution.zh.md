@@ -2,9 +2,9 @@
 
 ### 在小信号电流中计入体效应
 
-平衡时每管流过 $I_T/2$。两个衬底都接地，两个源极都接 P，因此共用的 $V_{SB}=V_P$ 使对称偏置下的阈值和小信号参数相同。令 $g_m$、$g_{mb}$ 分别为漏极电流对 $V_{GS}$、$V_{BS}$ 的偏导数。
+按教材的衬底接法，采用衬底接地的匹配 NMOS 对管。平衡时每管流过 $I_T/2$。两个源极都接 P，因此共用的 $V_{SB}=V_P$ 使对称偏置下的阈值和小信号参数相同。令 $g_m$、$g_{mb}$ 分别为漏极电流对 $V_{GS}$、$V_{BS}$ 的偏导数。
 
-忽略漏压调制时，$\Delta I_i=g_m\Delta V_{GS,i}+g_{mb}\Delta V_{BS,i}$。两个控制电压分别为 $\Delta V_{GS,i}=\Delta V_{in,i}-\Delta V_P$、$\Delta V_{BS,i}=-\Delta V_P$，故
+引理取 $\lambda=0$，所以 $\Delta I_i=g_m\Delta V_{GS,i}+g_{mb}\Delta V_{BS,i}$。两个控制电压分别为 $\Delta V_{GS,i}=\Delta V_{in,i}-\Delta V_P$、$\Delta V_{BS,i}=-\Delta V_P$，故
 $$\Delta I_i=g_m\Delta V_{in,i}-(g_m+g_{mb})\Delta V_P,\qquad i=1,2.$$
 
 <!-- diagram: diagram-01.cir -->

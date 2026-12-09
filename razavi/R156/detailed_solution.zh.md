@@ -4,7 +4,7 @@
 
 ### 第 1 步 — 差分对的三个方程
 
-先假设两只器件均导通且工作在饱和区，各自满足 $V_{DS}\ge V_{GS}-V_{TH}$。题目未给漏极电压，因此假设漏极电压裕量充足。令 $I_{SS}$ 为尾电流，$\beta=\mu_nC_{ox}(W/L)$。由 KCL、公共源极电压和 $\lambda=0$ 时的饱和区平方律得
+先假设两只器件均导通且工作在饱和区，各自满足 $V_{DS}\ge V_{GS}-V_{TH}$。由于题目未给出漏极电压 $V_{DS}$ 和负载电阻 $R_D$，假设漏极电压裕量充足，并按第 4.2.2 节采用理想尾电流源 $I_{SS}$ 与 $\lambda=0$ 的饱和区平方律模型（忽略表 2.1 中的 $\lambda = 0.1\ \mathrm{V^{-1}}$）。令 $\beta=\mu_nC_{ox}(W/L)$。由 KCL、公共源极电压和 $\lambda=0$ 时的饱和区平方律得
 
 $$I_{D1} + I_{D2} = I_{SS}, \qquad \Delta V_{in} \equiv V_{in1} - V_{in2} = V_{GS1} - V_{GS2}, \qquad V_{GS} = V_{TH} + \sqrt{\frac{2I_D}{\beta}} .$$
 
@@ -39,6 +39,10 @@ $$I_{D1} - I_{D2} = \frac12\,\beta\,\Delta V_{in}\sqrt{\frac{4I_{SS}}{\beta} - \
 在平方律模型中，输入超过这一阈值时，栅极电压较高的器件承载全部 $I_{SS}$。
 
 ### 第 3 步 — 数值
+
+由表 2.1 得 $\mu_n = \mathrm{UO} = 350\ \mathrm{cm^2/(V\cdot s)}$，$t_{ox} = \mathrm{TOX} = 9\ \mathrm{nm}$，因此
+
+$$C_{ox} = \frac{\varepsilon_{ox}}{t_{ox}} = \frac{3.9 \times 8.854\times 10^{-12}\ \mathrm{F/m}}{9\times 10^{-9}\ \mathrm{m}} \approx 3.84\ \mathrm{fF/\mu m^2}, \qquad \mu_n C_{ox} \approx 134\ \mu\mathrm{A/V^2}.$$
 
 $$\beta = \mu_nC_{ox}\frac{W}{L} = (134\ \mu\mathrm{A/V^2})(100) = 13.4\ \mathrm{mA/V^2}.$$
 

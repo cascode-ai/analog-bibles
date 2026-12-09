@@ -4,10 +4,10 @@
 
 ### 1. Input current steering
 
-Let $X$ and $Y$ be the left and right outputs, $P$ the NMOS common source, $\beta_n=\mu_nC_{ox}(W/L)_1=\mu_nC_{ox}(W/L)_2$, and $\Delta I=I_{D1}-I_{D2}$. Treat $I_{SS}$ as fixed while $M_7$ remains saturated. While both inputs are conducting in saturation, write $u_k=V_{ink}-V_P-V_{THN}$ and $I_{Dk}=\beta_nu_k^2/2$. Then $u_1-u_2=d$ and $u_1^2+u_2^2=2I_{SS}/\beta_n$. Hence $u_1+u_2=\sqrt{4I_{SS}/\beta_n-d^2}$, and the current difference follows by factoring $u_1^2-u_2^2$.
+Assume a symmetric circuit and use the square-law model with $\lambda=\gamma=0$. Take a complementary rail-to-rail differential sweep $V_{in2}=V_{DD}-V_{in1}$ (input common mode $V_{DD}/2$). Let $X$ and $Y$ be the left and right outputs, $V_{out}=V_X-V_Y$, $P$ the NMOS common source, $\beta_n=\mu_nC_{ox}(W/L)_1=\mu_nC_{ox}(W/L)_2$, $\beta_5=\mu_pC_{ox}(W/L)_{5,6}$, $\beta_3=\mu_pC_{ox}(W/L)_{3,4}$, and $\Delta I=I_{D1}-I_{D2}$. Treat $I_{SS}$ as fixed while $M_7$ remains saturated. While both inputs are conducting in saturation, write $u_k=V_{ink}-V_P-V_{THN}$ and $I_{Dk}=\beta_nu_k^2/2$. Then $u_1-u_2=d$ and $u_1^2+u_2^2=2I_{SS}/\beta_n$. Hence $u_1+u_2=\sqrt{4I_{SS}/\beta_n-d^2}$, and the current difference follows by factoring $u_1^2-u_2^2$.
 
 $$
-d=V_{in1}-V_{in2}=2V_{in1}-3\ \mathrm V,\qquad
+d=V_{in1}-V_{in2}=2V_{in1}-V_{DD},\qquad
 I_{D1,2}=\frac{I_{SS}\pm\Delta I}{2}.
 $$
 
@@ -71,7 +71,7 @@ If a cross-coupled PMOS enters triode before a diode reaches cutoff, use its tri
 
 ### 5. Numerical check and sketch
 
-Use illustrative values $\beta_n=2$, $\beta_5=1$ and $\beta_3=0.8$ or $1.2$, all in $\mathrm{mA/V^2}$, with $I_{SS}=0.200\ \mathrm{mA}$. Take an illustrative tail overdrive of $0.25\ \mathrm V$ so that its saturation can be checked.
+Use illustrative values $V_{DD}=3\ \mathrm{V}$, $V_{THN}=0.7\ \mathrm{V}$, $V_{THP}=-0.8\ \mathrm{V}$ ($\lambda=\gamma=0$), $\beta_n=2$, $\beta_5=1$ and $\beta_3=0.8$ or $1.2$, all in $\mathrm{mA/V^2}$, with $I_{SS}=0.200\ \mathrm{mA}$. Take an illustrative tail overdrive of $0.25\ \mathrm V$ so that its saturation can be checked.
 
 - The steering law gives $d_{\rm FS}=0.44721\ \mathrm V$. The plateaus begin at $V_{in1}=1.27639$ and $1.72361\ \mathrm V$, with $V_{out}=\pm1.43246\ \mathrm V$.
 - For $\beta_3=0.8\ \mathrm{mA/V^2}$, $a_0=0.33333\ \mathrm V$ and the central slope versus $V_{in1}$ is $-18.97\ \mathrm{V/V}$. The cutoff boundary occurs at $|\Delta I|=22.22\ \mu\mathrm A$, or $V_{in1}\approx1.48240$ and $1.51760\ \mathrm V$. Its neutral interval spans $|V_{out}|=0.47140$ to $0.80000\ \mathrm V$. At $V_{in1}=1.490\ \mathrm V$, the steering law gives $\Delta I\approx-12.64\ \mu\mathrm A$, and Step 2 gives $V_{out}\approx+0.199\ \mathrm V$. At $1.400\ \mathrm V$, $I_{D1}=0.040\ \mathrm{mA}$ and $I_{D2}=0.160\ \mathrm{mA}$, so Step 3 gives $V_{out}=0.8\ \mathrm V+\sqrt{0.22\ \mathrm{V^2}}\approx1.269\ \mathrm V$.

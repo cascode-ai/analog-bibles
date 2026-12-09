@@ -4,7 +4,7 @@
 
 ### Step 1 — The differential half circuit
 
-Call the left output (drains of $M_1$, $M_3$) X, the right output Y and the common source node of $M_1$, $M_2$ P. For $v_{in1} = +v_d/2$, $v_{in2} = -v_d/2$, symmetry gives $v_Y = -v_X$ and P is a virtual ground, so each half is a common-source amplifier:
+Assume matched transistor pairs and $R_1=R_2$, with the NMOS bulks tied to ground and the PMOS bulks to $V_{DD}$. Call the left output (drains of $M_1$, $M_3$) X, the right output Y and the common source node of $M_1$, $M_2$ P. For $v_{in1} = +v_d/2$, $v_{in2} = -v_d/2$, symmetry gives $v_Y = -v_X$ and P is a virtual ground, so each half is a common-source amplifier:
 
 - $M_1$: gate at $v_d/2$, source and bulk at ac ground, so $v_{bs1} = 0$ and body effect plays no role;
 - load: the drain of $M_3$, whose gate ($V_{b2}$) and bulk ($V_{DD}$) are at ac ground and whose source goes to ac ground through $R_1$.
@@ -46,7 +46,7 @@ The body effect enters because the bulk of $M_3$ is tied to $V_{DD}$ while its s
 
 ### Step 3 — The differential gain
 
-Node X sees $r_{O1}$ in parallel with $R_{out3}$, so $v_X = -g_{m1}(r_{O1}\parallel R_{out3})\,v_d/2$; with $v_Y = -v_X$, $v_{out} = 2v_X$ and
+Node X sees $r_{O1}$ in parallel with $R_{out3}$, so $v_X = -g_{m1}(r_{O1}\parallel R_{out3})\,v_d/2$; with $v_Y=-v_X$, the left-minus-right output is $v_{out}=v_X-v_Y=2v_X$ and
 
 $$A_v = \frac{v_{out}}{v_{in1} - v_{in2}} = -g_{m1}\left\{r_{O1}\,\Big\|\,\left[R_1 + r_{O3} + (g_{m3} + g_{mb3})r_{O3}R_1\right]\right\}.$$
 
@@ -70,6 +70,6 @@ compared with $-(1\ \mathrm{mS})(25\ \mathrm{k}\Omega) = -25$ without degenerati
 
 **Common mistake:** Treating $R_1$ as a load resistor from the output to $V_{DD}$, which gives a gain of about $g_{m1}R_1$. $R_1$ is in the source of $M_3$, and degeneration *raises* the resistance at its drain far above $R_1$.
 
-**Common mistake:** Leaving out $g_{mb3}$. The PMOS bulk is at $V_{DD}$ while its source moves by $i_xR_1$, so $v_{bs3} \ne 0$.
+**Common mistake:** Leaving out $g_{mb3}$ with the stated bulk connection. The PMOS bulk is at $V_{DD}$ while its source moves by $i_xR_1$, so $v_{bs3} \ne 0$.
 
 **Common mistake:** Dropping the lone "$+R_1$" term, or taking $R_{out3} = r_{O3}$ (no degeneration at all). Nor is there any $1/g_{m3}$ term: $M_3$/$M_4$ are not diode-connected.

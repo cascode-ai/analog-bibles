@@ -2,9 +2,9 @@
 
 ### Add body effect to the small-signal current
 
-At balance, each device carries $I_T/2$. Both bulks are grounded and both sources connect to P, so the common $V_{SB}=V_P$ gives equal threshold voltages and equal small-signal parameters at this bias. Let $g_m$ and $g_{mb}$ be the drain-current derivatives with respect to $V_{GS}$ and $V_{BS}$.
+Use a matched NMOS pair with grounded bulks according to the textbook convention. At balance, each device carries $I_T/2$. Both sources connect to P, so the common $V_{SB}=V_P$ gives equal threshold voltages and equal small-signal parameters at this bias. Let $g_m$ and $g_{mb}$ be the drain-current derivatives with respect to $V_{GS}$ and $V_{BS}$.
 
-With drain-voltage modulation omitted, $\Delta I_i=g_m\Delta V_{GS,i}+g_{mb}\Delta V_{BS,i}$. The two controlling voltages are $\Delta V_{GS,i}=\Delta V_{in,i}-\Delta V_P$ and $\Delta V_{BS,i}=-\Delta V_P$, hence
+The lemma sets $\lambda=0$, so $\Delta I_i=g_m\Delta V_{GS,i}+g_{mb}\Delta V_{BS,i}$. The two controlling voltages are $\Delta V_{GS,i}=\Delta V_{in,i}-\Delta V_P$ and $\Delta V_{BS,i}=-\Delta V_P$, hence
 $$\Delta I_i=g_m\Delta V_{in,i}-(g_m+g_{mb})\Delta V_P,\qquad i=1,2.$$
 
 <!-- diagram: diagram-01.cir -->

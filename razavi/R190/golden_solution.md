@@ -4,7 +4,7 @@
 
 For the symmetric operating solution, the matched branches have equal currents and equal output voltages.
 
-$$V_{out}=V_A-V_A'=0,\qquad 0\le V_{in1}=V_{in2}\le3\ \mathrm{V}.$$
+$$V_{out}=V_A-V_A'=0,\qquad 0\le V_{in1}=V_{in2}\le V_{DD}.$$
 
 ![Zero differential output during the common-mode sweep](/q/R190/solution-transfer.svg)
 

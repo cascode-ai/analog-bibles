@@ -2,7 +2,7 @@
 
 ### 偏置与电流方程
 
-令 $X$、$Y$ 分别为左右输出，$P$ 为输入对的共源节点。对换两个输入会对换两输出的解。输入共模为 $V_{DD}/2=1.5\ \mathrm{V}$，差分输入为 $\Delta V=V_{in1}-V_{in2}=2V_{in1}-V_{DD}$。因此先分析左半程，再将结果绕 $(1.5\ \mathrm{V},0)$ 对称映射到右半程。
+令 $X$、$Y$ 分别为左右输出，$V_{out}=V_X-V_Y$，$P$ 为输入对的共源节点。取互补差分扫描 $V_{in2}=V_{DD}-V_{in1}$（$0\le V_{in1}\le V_{DD}$），使输入共模保持在 $V_{DD}/2$，差分输入为 $\Delta V=V_{in1}-V_{in2}=2V_{in1}-V_{DD}$。对换两个输入会对换两输出的解，因此先分析左半程，再将结果绕 $(V_{DD}/2,0)$ 对称映射到右半程。大信号直流分支采用理想平方律模型（$\lambda=0$、$\gamma=0$），随后在小信号节与有限 $r_O$ 情形对照。
 
 定义 $\beta_n=\mu_nC_{ox}(W/L)_{1,2}$、$\beta_p=\mu_pC_{ox}(W/L)_{3,4}$、$\beta_5=\mu_nC_{ox}(W/L)_5$，并令 $u_5=V_{b1}-V_{THN}$、$B=V_{b2}+|V_{THP}|$。导通器件的过驱动为 $u$ 时，漏源电压幅值不小于 $u$ 的饱和电流为 $I=\beta u^2/2$。漏源电压幅值 $d$ 小于 $u$ 时，线性区电流为 $\beta(ud-d^2/2)$，反解得
 
@@ -10,7 +10,7 @@ $$d(u,I,\beta)=u-\sqrt{u^2-2I/\beta}.$$
 
 每个 PMOS 的源极电阻流过该支路的电流。支路电流为 $I$ 时，源极电压为 $V_S=V_{DD}-IR_1$，PMOS 过驱动为 $V_S-B$。因此饱和负载电流满足 $I_P=\beta_p(V_{DD}-I_PR_1-B)^2/2$，取过驱动为正的解；输出电压不大于 $B$ 时负载饱和。尾管饱和电流为 $I_{SS}=\beta_5u_5^2/2$。由节点电流定律得 $I_{D3}=I_{D1}$、$I_{D4}=I_{D2}$、$I_{D5}=I_{D1}+I_{D2}$。
 
-标称示例取 $V_{b1}=1.0\ \mathrm{V}$、$V_{b2}=1.4\ \mathrm{V}$、$R_1=R_2=5\ \mathrm{k\Omega}$、$\beta_n=2\ \mathrm{mA/V^2}$、$\beta_p=(20/9)\ \mathrm{mA/V^2}$、$\beta_5=(40/9)\ \mathrm{mA/V^2}$。由此 $u_5=0.30\ \mathrm{V}$、$I_{SS}=0.20\ \mathrm{mA}$、$B=2.2\ \mathrm{V}$。代入 $I_P=0.10\ \mathrm{mA}$ 得 $V_S=2.50\ \mathrm{V}$，且 $\beta_p(0.30\ \mathrm{V})^2/2=0.10\ \mathrm{mA}$，故精确满足 $2I_P=I_{SS}$。
+标称示例取 $V_{DD}=3\ \mathrm{V}$、$V_{THN}=0.7\ \mathrm{V}$、$|V_{THP}|=0.8\ \mathrm{V}$（$\lambda=0$、$\gamma=0$），并取 $V_{b1}=1.0\ \mathrm{V}$、$V_{b2}=1.4\ \mathrm{V}$、$R_1=R_2=5\ \mathrm{k\Omega}$、$\beta_n=2\ \mathrm{mA/V^2}$、$\beta_p=(20/9)\ \mathrm{mA/V^2}$、$\beta_5=(40/9)\ \mathrm{mA/V^2}$。由此 $u_5=0.30\ \mathrm{V}$、$I_{SS}=0.20\ \mathrm{mA}$、$B=2.2\ \mathrm{V}$。代入 $I_P=0.10\ \mathrm{mA}$ 得 $V_S=2.50\ \mathrm{V}$，且 $\beta_p(0.30\ \mathrm{V})^2/2=0.10\ \mathrm{mA}$，故精确满足 $2I_P=I_{SS}$。
 
 ### 从截止到尾管饱和
 

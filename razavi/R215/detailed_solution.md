@@ -1,10 +1,10 @@
 # Detailed solution - R215
 
-**Approach:** A common-mode input produces a differential output only through an asymmetry, here a threshold mismatch $\Delta V$ between the current sources $M_5$ and $M_6$. With $\lambda = 0$ these devices carry no signal current, so the mismatch acts indirectly: it changes their dc currents, hence the dc currents left for the diode loads $M_3$, $M_4$, so the diodes end up with different load resistances $1/g_{m3} \ne 1/g_{m4}$. Find that load mismatch, the common-mode-to-differential gain (including $R_{SS}$), the differential gain, and their ratio.
+**Approach:** A common-mode input produces a differential output only through an asymmetry, here a threshold mismatch $\Delta V$ between the current sources $M_5$ and $M_6$. Use the saturation square-law model with $\lambda=\gamma=0$ for $M_1$–$M_6$ and keep the specified tail resistance $R_{SS}$. In this model the fixed-bias $M_5$ and $M_6$ carry no signal current, so the mismatch acts indirectly: it changes their dc currents, hence the dc currents left for the diode loads $M_3$, $M_4$, so the diodes end up with different load resistances $1/g_{m3} \ne 1/g_{m4}$. Find that load mismatch, the common-mode-to-differential gain (including $R_{SS}$), the differential gain, and their ratio.
 
 ### Step 1 — Nominal bias currents
 
-Call the left output (drains of $M_1$, $M_3$, $M_5$) X, the right output Y and the common source node of $M_1$, $M_2$ P. Take the differential output across the two terminals in Fig. 1 as $v_X-v_Y$. Each input device carries $I_{D1} = I_{D2} = I_{SS}/2$, supplied jointly by the current source and the diode at its output, so each diode carries
+Call the left output (drains of $M_1$, $M_3$, $M_5$) X, the right output Y and the common source node of $M_1$, $M_2$ P. Take the differential output across the two terminals in Fig. 4.39(a) as $v_X-v_Y$. Each input device carries $I_{D1} = I_{D2} = I_{SS}/2$, supplied jointly by the current source and the diode at its output. The figure labels each nominal PMOS source current as $0.8(I_{SS}/2)$, leaving each diode with
 
 $$I_0 = I_{D1} - |I_{D5,\mathrm{nom}}| = \frac{I_{SS}}{2} - 0.8\frac{I_{SS}}{2} = 0.2\frac{I_{SS}}{2}.$$
 

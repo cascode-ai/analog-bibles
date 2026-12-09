@@ -4,13 +4,17 @@
 
 ### 第 1 步 — 每个器件中的电流
 
-平衡时（$V_{in1} = V_{in2}$），两只匹配器件的 $V_{GS}$ 和 $V_{TH}$ 分别相同。在饱和区且 $\lambda=0$ 时，即使漏极电压不同，两支电流也相等。这里假设漏极电压裕量足以使每只器件满足 $V_{DS}\ge V_{ov}$。以 $I_{SS}$ 表示尾电流，在公共源极节点应用 KCL 得 $I_{D1}+I_{D2}=I_{SS}$，所以
+平衡时（$V_{in1} = V_{in2}$），两只匹配器件的 $V_{GS}$ 和 $V_{TH}$ 分别相同。由于题目未指定漏极电压 $V_{DS}$ 或负载电阻 $R_D$，无法代入沟道长度调制因子 $(1+\lambda V_{DS})$；按第 4.2.2 节，采用理想尾电流源 $I_{SS}$ 与 $\lambda=0$ 的饱和区平方律模型（忽略表 2.1 中的 $\lambda = 0.1\ \mathrm{V^{-1}}$）。在饱和区且 $\lambda=0$ 时，只要漏极电压裕量足以使每只器件满足 $V_{DS}\ge V_{ov}$，即使漏极电压不同，两支电流也相等。在公共源极节点应用 KCL 得 $I_{D1}+I_{D2}=I_{SS}$，所以
 
 $$I_{D1} = I_{D2} = \frac{I_{SS}}{2} = \frac{1\ \mathrm{mA}}{2} = 0.5\ \mathrm{mA}.$$
 
 ### 第 2 步 — 求解过驱动电压
 
-令 $V_{ov}=V_{GS}-V_{TH}$，取
+令 $V_{ov}=V_{GS}-V_{TH}$。由表 2.1 得 $\mu_n = \mathrm{UO} = 350\ \mathrm{cm^2/(V\cdot s)}$，$t_{ox} = \mathrm{TOX} = 9\ \mathrm{nm}$，因此
+
+$$C_{ox} = \frac{\varepsilon_{ox}}{t_{ox}} = \frac{3.9 \times 8.854\times 10^{-12}\ \mathrm{F/m}}{9\times 10^{-9}\ \mathrm{m}} \approx 3.84\ \mathrm{fF/\mu m^2}, \qquad \mu_n C_{ox} \approx 134\ \mu\mathrm{A/V^2}.$$
+
+从而
 
 $$\beta = \mu_nC_{ox}\frac{W}{L} = \left(134\ \mu\mathrm{A/V^2}\right)\left(\frac{50}{0.5}\right) = (134\ \mu\mathrm{A/V^2})(100) = 13.4\ \mathrm{mA/V^2},$$
 

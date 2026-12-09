@@ -2,7 +2,7 @@
 
 ### 第 1 步 — 直流偏置与差分半电路
 
-两输入栅极的直流共模为 $V_{in,CM}=1.3\ \mathrm{V}$，尾管栅极为 $V_b=1\ \mathrm{V}$。在平衡直流工作点，记 $I_D=I_{D1}=I_{D2}$、$u=V_{in,CM}-V_P-V_{TH1}$、$d=V_X-V_P$，其中 $V_X=V_Y=V_{DD}-R_DI_D$。三个器件的 $\beta=\mu_n C_{ox}(W/L)=13.4\ \mathrm{mA/V^2}$。衬底接地给出
+两输入栅极的直流共模为 $V_{in,CM}=1.3\ \mathrm{V}$，尾管栅极为 $V_b=1\ \mathrm{V}$。在平衡直流工作点，记 $I_D=I_{D1}=I_{D2}$、$u=V_{in,CM}-V_P-V_{TH1}$、$d=V_X-V_P$，其中 $V_X=V_Y=V_{DD}-R_DI_D$。由表 2.1（$\mu_n=350\ \mathrm{cm^2/(V\cdot s)}$、$t_{ox}=9\ \mathrm{nm}$），$C_{ox}=\varepsilon_{ox}/t_{ox}=3.9(8.854\times10^{-12}\ \mathrm{F/m})/(9\times10^{-9}\ \mathrm{m})\approx3.84\ \mathrm{fF/\mu m^2}$，得 $\mu_n C_{ox}\approx134\ \mu\mathrm{A/V^2}$，故三个器件的 $\beta=\mu_n C_{ox}(W/L)=(134\ \mu\mathrm{A/V^2})(100)=13.4\ \mathrm{mA/V^2}$。按标准 CMOS 接法将所有 NMOS 衬底接地，有
 $$
 V_{TH1}(V_P)=V_{TH0}+\gamma\left(\sqrt{2|\phi_F|+V_P}-\sqrt{2|\phi_F|}\right),\qquad
 V_{TH3}=V_{TH0}.

@@ -2,7 +2,7 @@
 
 ## Reference answer
 
-Yes. Both devices share $V_{SB}=V_P$ and have equal $g_m$ and $g_{mb}$ at the symmetric bias point. With drain-voltage modulation omitted, the ideal tail gives
+Yes. Apply the lemma with $\lambda=0$ to a matched NMOS pair with grounded bulks, as in the textbook convention. Both devices share $V_{SB}=V_P$ and have equal $g_m$ and $g_{mb}$ at the symmetric bias point. The ideal tail gives
 $$0=\Delta I_1+\Delta I_2=g_m(\Delta V_{in1}+\Delta V_{in2})-2(g_m+g_{mb})\Delta V_P.$$
 The input sum is zero, hence $\Delta V_P=0$ to first order.
 

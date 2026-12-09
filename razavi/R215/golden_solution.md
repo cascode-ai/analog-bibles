@@ -2,14 +2,14 @@
 
 ## Reference answer
 
-Let $I_0=I_{D1}-|I_{D5,\mathrm{nom}}|=0.2I_{D1}$ and let $V_{ov5}=|V_{GS5}-V_{TH5}|$ be the nominal overdrive. To first order in the threshold mismatch,
+Use the saturation square-law model with $\lambda=\gamma=0$ for $M_1$–$M_6$, retaining the given tail resistance $R_{SS}$. Let $I_0=I_{D1}-|I_{D5,\mathrm{nom}}|=0.2I_{D1}$ and let $V_{ov5}=|V_{GS5}-V_{TH5}|$ be the nominal overdrive. To first order in the threshold mismatch,
 $$
 \mathrm{CMRR}\approx(1+2g_{m1}R_{SS})\frac{2I_0}{g_{m5}|\Delta V|}
 =(1+2g_{m1}R_{SS})\frac{V_{ov5}}{4|\Delta V|}.
 $$
 
 - The threshold mismatch changes the difference of the PMOS source currents by magnitude $g_{m5}|\Delta V|$. The diode currents absorb the opposite difference, giving a fractional load-resistance mismatch of $g_{m5}|\Delta V|/(2I_0)$.
-- Common-mode branch current is attenuated by $1+2g_{m1}R_{SS}$. The unequal diode resistances convert that current into differential voltage. For the stated split, $g_{m5}=2|I_{D5,\mathrm{nom}}|/V_{ov5}$ and $I_0=|I_{D5,\mathrm{nom}}|/4$.
+- Common-mode branch current is attenuated by $1+2g_{m1}R_{SS}$. The unequal diode resistances convert that current into differential voltage. For the current split shown in Fig. 4.39(a), $g_{m5}=2|I_{D5,\mathrm{nom}}|/V_{ov5}$ and $I_0=|I_{D5,\mathrm{nom}}|/4$.
 
 ## Grading notes
 

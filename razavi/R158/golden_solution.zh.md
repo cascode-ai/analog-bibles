@@ -1,6 +1,8 @@
 # 参考答案 - R158
 
-令 $\Delta V=V_{in1}-V_{in2}$，$\beta=\mu_nC_{ox}(W/L)$，$V_{ov}=\sqrt{I_{SS}/\beta}\approx0.273\ \mathrm{V}$，$u=(\Delta V/V_{ov})^2$。在饱和区平方律模型下，相对于平衡跨导的比值为
+## 参考答案
+
+由于题目未给出漏极电压和负载电阻，按第 4.2.2 节采用理想尾电流源 $I_{SS}$ 与 $\lambda=0$ 的饱和区平方律模型。由表 2.1（$\mu_n=350\ \mathrm{cm^2/(V\cdot s)}$，$t_{ox}=9\ \mathrm{nm}$）得 $C_{ox}=\varepsilon_{ox}/t_{ox}\approx 3.84\ \mathrm{fF/\mu m^2}$、$\mu_nC_{ox}\approx 134\ \mu\mathrm{A/V^2}$。令 $\Delta V=V_{in1}-V_{in2}$，$\beta=\mu_nC_{ox}(W/L)=13.4\ \mathrm{mA/V^2}$，$V_{ov}=\sqrt{I_{SS}/\beta}\approx0.273\ \mathrm{V}$，$u=(\Delta V/V_{ov})^2$。以平衡时的最大跨导 $G_m(0)$ 为基准衡量下降 10% 与 90%，在饱和区平方律模型下，相对于平衡跨导的比值为
 
 $$
 r=\frac{G_m}{G_m(0)}=\frac{2-u}{\sqrt{4-u}},

@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 730 594" role="img" aria-labelledby="plot-title plot-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 730 618" role="img" aria-labelledby="plot-title plot-desc">
  <title id="plot-title">标称差分传输</title>
- <desc id="plot-desc">PMOS 负载带源极电阻，阴影表示理想模型允许的输出范围。</desc>
- <rect width="730" height="594" fill="#ffffff"/>
+ <desc id="plot-desc">示例曲线（VDD = 3 V、VTHN = 0.7 V、|VTHP| = 0.8 V、λ = 0、γ = 0），PMOS 负载带源极电阻，阴影表示理想模型允许的输出范围。</desc>
+ <rect width="730" height="618" fill="#ffffff"/>
  <g fill="#203546" font-family="Segoe UI, Microsoft YaHei, sans-serif">
  
     <path d="M 357.032 142.975 L 366.705 145.788 L 374.121 148.190 L 379.925 150.354 L 384.762 152.544 L 387.986 154.432 L 390.565 156.595 L 391.855 158.408 L 392.178 159.161 L 392.500 161.063 L 392.500 221.000 L 392.178 219.170 L 391.855 218.488 L 390.565 216.962 L 388.308 215.524 L 384.762 214.199 L 379.925 213.081 L 373.799 212.165 L 366.060 211.394 L 357.032 210.780 Z" fill="#daebf4"/>
@@ -58,11 +58,12 @@
    <rect x="325" y="440" width="23" height="15" fill="#daebf4"/>
    <text x="357" y="453" font-size="14">理想模型允许范围</text>
    <g font-size="14">
-     <text x="103" y="480">标称示例</text>
-     <text x="103" y="504">R₁ = R₂ = 5 kΩ</text><text x="283" y="504">Iₛₛ = 0.20 mA</text><text x="475" y="504">Iₚ = 0.10 mA</text>
-     <text x="103" y="528">Vb₁ = 1.0 V</text><text x="283" y="528">Vb₂ = 1.4 V</text><text x="475" y="528">βₙ = 2 mA/V²</text>
-     <text x="103" y="552">截止边界 0.7879 / 2.2121 V</text>
-     <text x="103" y="576">尾管饱和边界 1.3162 / 1.6838 V</text>
+     <text x="103" y="480">标称示例（λ = 0，γ = 0，Vᵢₙ₂ = Vᴅᴅ − Vᵢₙ₁）</text>
+     <text x="103" y="504">Vᴅᴅ = 3 V</text><text x="283" y="504">Vᴛʜɴ = 0.7 V</text><text x="475" y="504">|Vᴛʜᴘ| = 0.8 V</text>
+     <text x="103" y="528">R₁ = R₂ = 5 kΩ</text><text x="283" y="528">Iₛₛ = 0.20 mA</text><text x="475" y="528">Iₚ = 0.10 mA</text>
+     <text x="103" y="552">Vb₁ = 1.0 V</text><text x="283" y="552">Vb₂ = 1.4 V</text><text x="475" y="552">βₙ = 2 mA/V²</text>
+     <text x="103" y="576">截止边界 0.7879 / 2.2121 V</text>
+     <text x="103" y="600">尾管饱和边界 1.3162 / 1.6838 V</text>
    </g>
  </g>
 </svg>

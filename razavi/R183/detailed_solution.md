@@ -2,7 +2,7 @@
 
 ### Bias and current equations
 
-Let $X$ and $Y$ denote the left and right outputs, and $P$ the common input-pair source node. Interchanging the inputs interchanges the output solutions. The input common-mode voltage is $V_{DD}/2=1.5\ \mathrm{V}$ and $\Delta V=V_{in1}-V_{in2}=2V_{in1}-V_{DD}$, so it suffices to solve the left half of the sweep and reflect the results through $(1.5\ \mathrm{V},0)$.
+Let $X$ and $Y$ denote the left and right outputs, $V_{out}=V_X-V_Y$, and $P$ the common input-pair source node. Adopt the complementary differential sweep $V_{in2}=V_{DD}-V_{in1}$ ($0\le V_{in1}\le V_{DD}$), which holds the input common-mode voltage at $V_{DD}/2$ and varies $\Delta V=V_{in1}-V_{in2}=2V_{in1}-V_{DD}$. Interchanging the inputs interchanges the output solutions, so it suffices to solve the left half of the sweep and reflect the results through $(V_{DD}/2,0)$. Use the ideal square-law model ($\lambda=0$, $\gamma=0$) for the large-signal DC branches, then compare with finite $r_O$ in the small-signal section.
 
 Define $\beta_n=\mu_nC_{ox}(W/L)_{1,2}$, $\beta_p=\mu_pC_{ox}(W/L)_{3,4}$ and $\beta_5=\mu_nC_{ox}(W/L)_5$. Set $u_5=V_{b1}-V_{THN}$ and $B=V_{b2}+|V_{THP}|$. For an on device with overdrive $u$, the magnitude of the saturation current is $I=\beta u^2/2$ for drain-to-source magnitude at least $u$. For smaller drain-to-source magnitude $d$ the triode current is $\beta(ud-d^2/2)$, which inverts to
 
@@ -10,7 +10,7 @@ $$d(u,I,\beta)=u-\sqrt{u^2-2I/\beta}.$$
 
 Each PMOS source resistor carries its own branch current. At current $I$ the source voltage is $V_S=V_{DD}-IR_1$, so the PMOS overdrive is $V_S-B$. Thus the saturated load current solves $I_P=\beta_p(V_{DD}-I_PR_1-B)^2/2$ with positive overdrive, and the PMOS saturates for output voltage at or below $B$. The tail saturation current is $I_{SS}=\beta_5u_5^2/2$. KCL imposes $I_{D3}=I_{D1}$, $I_{D4}=I_{D2}$ and $I_{D5}=I_{D1}+I_{D2}$.
 
-For the plotted nominal example, use $V_{b1}=1.0\ \mathrm{V}$, $V_{b2}=1.4\ \mathrm{V}$, $R_1=R_2=5\ \mathrm{k\Omega}$, $\beta_n=2\ \mathrm{mA/V^2}$, $\beta_p=(20/9)\ \mathrm{mA/V^2}$ and $\beta_5=(40/9)\ \mathrm{mA/V^2}$. Then $u_5=0.30\ \mathrm{V}$, $I_{SS}=0.20\ \mathrm{mA}$ and $B=2.2\ \mathrm{V}$. Substituting $I_P=0.10\ \mathrm{mA}$ gives $V_S=2.50\ \mathrm{V}$ and $\beta_p(0.30\ \mathrm{V})^2/2=0.10\ \mathrm{mA}$, so $2I_P=I_{SS}$ exactly.
+For the plotted nominal example, take illustrative supply and threshold values $V_{DD}=3\ \mathrm{V}$, $V_{THN}=0.7\ \mathrm{V}$, $|V_{THP}|=0.8\ \mathrm{V}$ (with $\lambda=0$, $\gamma=0$), and choose $V_{b1}=1.0\ \mathrm{V}$, $V_{b2}=1.4\ \mathrm{V}$, $R_1=R_2=5\ \mathrm{k\Omega}$, $\beta_n=2\ \mathrm{mA/V^2}$, $\beta_p=(20/9)\ \mathrm{mA/V^2}$ and $\beta_5=(40/9)\ \mathrm{mA/V^2}$. Then $u_5=0.30\ \mathrm{V}$, $I_{SS}=0.20\ \mathrm{mA}$ and $B=2.2\ \mathrm{V}$. Substituting $I_P=0.10\ \mathrm{mA}$ gives $V_S=2.50\ \mathrm{V}$ and $\beta_p(0.30\ \mathrm{V})^2/2=0.10\ \mathrm{mA}$, so $2I_P=I_{SS}$ exactly.
 
 ### From cutoff to tail saturation
 

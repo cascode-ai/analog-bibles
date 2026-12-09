@@ -2,9 +2,9 @@
 
 ## Reference answer
 
-The CMRR is approximately $2.19\times10^3$, or $66.8\ \mathrm{dB}$.
+Assuming all transistors are saturated and following the standard Chapter 4 small-signal model (neglecting channel-length modulation and body effect in $M_1$–$M_4$, and retaining $\lambda$ only for $R_{SS}$), the CMRR is approximately $2.19\times10^3$, or $66.8\ \mathrm{dB}$.
 
-- Each branch carries $I_{SS}/2=0.25\ \mathrm{mA}$. Using $g_m=\sqrt{2\mu C_{ox}(W/L)I_D}$, $g_{m1}=2.59\ \mathrm{mS}$ and the diode loads have $R_3=1/g_{m3}=1.614\ \mathrm{k}\Omega$, $R_4=1/g_{m4}=1.539\ \mathrm{k}\Omega$. Their difference $\Delta R=R_3-R_4=75.1\ \Omega$ is about 4.8% of their average. The tail resistance is $R_{SS}=1/(\lambda I_{SS})=20\ \mathrm{k}\Omega$.
+- From Table 2.1 ($U_{On}=350\ \mathrm{cm^2/V/s}$, $U_{Op}=100\ \mathrm{cm^2/V/s}$, $t_{ox}=9\ \mathrm{nm}$), $C_{ox}=\varepsilon_{ox}/t_{ox}\approx 3.84\ \mathrm{fF/\mu m^2}$, $\mu_nC_{ox}\approx 134\ \mu\mathrm{A/V^2}$, and $\mu_pC_{ox}\approx 38.4\ \mu\mathrm{A/V^2}$. Each branch carries $I_{SS}/2=0.25\ \mathrm{mA}$. Using $g_m=\sqrt{2\mu C_{ox}(W/L)I_D}$, $g_{m1}=2.59\ \mathrm{mS}$ and the diode loads have $R_3=1/g_{m3}=1.614\ \mathrm{k}\Omega$, $R_4=1/g_{m4}=1.539\ \mathrm{k}\Omega$. Their difference $\Delta R=R_3-R_4=75.1\ \Omega$ is about 4.8% of their average. The tail resistance is $R_{SS}=1/(\lambda I_{SS})=20\ \mathrm{k}\Omega$.
 - For differential output, the differential-input gain magnitude is $|A_{DM}|=g_{m1}(R_3+R_4)/2=4.08$. The common-mode input produces $|A_{CM-DM}|=g_{m1}\Delta R/(1+2g_{m1}R_{SS})=1.86\times10^{-3}$.
 - $\mathrm{CMRR}=|A_{DM}|/|A_{CM-DM}|$.
 

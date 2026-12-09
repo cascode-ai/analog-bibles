@@ -4,10 +4,10 @@
 
 取输入为 $v_{in1}-v_{in2}$、输出为 $v_X-v_Y$，计入 $r_O$ 时，差分增益约为 $-11.7$ V/V。忽略 $r_O$ 的负载作用时，约为 $-13.2$ V/V。
 
-图 1 中，$V_{in1}$ 驱动 $X$ 侧的 $M_1$ 栅极，$V_{in2}$ 驱动 $Y$ 侧的 $M_2$ 栅极。
+图 4.11 中，$V_{in1}$ 驱动 $X$ 侧的 $M_1$ 栅极，$V_{in2}$ 驱动 $Y$ 侧的 $M_2$ 栅极。
 
-- 在小输入摆幅近似下，取计入体效应的静态阈值 $V_{TH1}\approx0.756$ V，则 $V_{out,min}\approx V_{in,CM}-V_{TH1}=0.444$ V，上限为 $V_{DD}=3$ V。将 $V_{out,CM}=V_{DD}-R_DI_{SS}/2$ 置于两限值中点，得 $R_D=(V_{DD}-V_{out,min})/I_{SS}\approx5.11$ kΩ。
-- 在 $I_D=I_{SS}/2=0.25$ mA 下，$g_m=\sqrt{2\mu_nC_{ox}(W/L)I_D}\approx2.59$ mS，$r_O\approx1/(\lambda I_D)=40$ kΩ。由差分半电路得 $A_v=-g_m(R_D\parallel r_O)$。$r_O$ 取无穷大时，$A_v=-g_mR_D$。
+- 按标准 NMOS 衬底接地与小输入摆幅近似，计入体效应的静态阈值为 $V_{TH1}\approx0.756$ V，故 $V_{out,min}\approx V_{in,CM}-V_{TH1}=0.444$ V，上限为 $V_{DD}=3$ V。为实现 (a) 问的最大对称摆幅，将 $V_{out,CM}=V_{DD}-R_DI_{SS}/2$ 置于两限值中点，得 $R_D=(V_{DD}-V_{out,min})/I_{SS}\approx5.11$ kΩ。
+- 由表 2.1（$\mu_n=350\ \mathrm{cm^2/(V\cdot s)}$、$t_{ox}=9\ \mathrm{nm}$）换算得 $\mu_n C_{ox}\approx134\ \mu\mathrm{A/V^2}$。在 $I_D=I_{SS}/2=0.25$ mA 下，$g_m=\sqrt{2\mu_nC_{ox}(W/L)I_D}\approx2.59$ mS，$r_O\approx1/(\lambda I_D)=40$ kΩ。由差分半电路得 $A_v=-g_m(R_D\parallel r_O)$。$r_O$ 取无穷大时，$A_v=-g_mR_D$。
 - 忽略体效应时，$R_D=5.0$ kΩ，计入和忽略 $r_O$ 负载作用所得的增益幅值分别为 11.5 和 12.9。
 
 ## 评分说明

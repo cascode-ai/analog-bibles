@@ -4,7 +4,7 @@
 
 Using the quiescent threshold for the small-input-swing estimate, each output ranges from $V_{out,min}\approx0.444$ V to $V_{DD}=3$ V. The resulting swings are 2.56 V peak-to-peak single-ended and 5.11 V peak-to-peak differential.
 
-- Saturation requires $V_{out}\ge V_{in}-V_{TH}$. At the balanced current $I_{SS}/2$, the saturation square law gives $V_{ov}=\sqrt{2(I_{SS}/2)/[\mu_n C_{ox}(W/L)]}\approx0.193$ V. The grounded-bulk body-effect equation and $V_P=V_{in,CM}-V_{ov}-V_{TH}$ give $V_P\approx0.251$ V and $V_{TH}\approx0.756$ V, so $V_{out,min}\approx V_{in,CM}-V_{TH}$.
+- Saturation requires $V_{out}\ge V_{in}-V_{TH}$. From Table 2.1 ($\mu_n=350\ \mathrm{cm^2/(V\cdot s)}$, $t_{ox}=9\ \mathrm{nm}$), $\mu_n C_{ox}\approx134\ \mu\mathrm{A/V^2}$. Neglecting $\lambda$ in the DC bias at $I_{SS}/2$, the saturation square law gives $V_{ov}=\sqrt{2(I_{SS}/2)/[\mu_n C_{ox}(W/L)]}\approx0.193$ V. Under standard grounded NMOS bulks, the body-effect equation and $V_P=V_{in,CM}-V_{ov}-V_{TH}$ give $V_P\approx0.251$ V and $V_{TH}\approx0.756$ V, so $V_{out,min}\approx V_{in,CM}-V_{TH}$ under the small-input-swing approximation of Fig. 4.11.
 - With resistive loads the upper limit is $V_{DD}$ as branch current tends to zero. The differential peak-to-peak swing is $2(V_{DD}-V_{out,min})$ with the outputs swinging in opposite directions about $(V_{DD}+V_{out,min})/2\approx1.72$ V.
 - Neglecting body effect gives a 0.5 V lower limit and swings of 2.5 V single-ended and 5.0 V differential, both peak-to-peak.
 

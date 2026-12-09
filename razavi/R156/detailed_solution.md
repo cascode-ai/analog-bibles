@@ -4,7 +4,7 @@
 
 ### Step 1 — The three equations of the pair
 
-Start with both devices conducting in saturation, which requires each $V_{DS}\ge V_{GS}-V_{TH}$. The drain voltages are unspecified, so assume sufficient drain headroom. Let $I_{SS}$ denote the tail current and $\beta=\mu_nC_{ox}(W/L)$. KCL, the common source voltage, and the saturation law with $\lambda=0$ give
+Start with both devices conducting in saturation, which requires each $V_{DS}\ge V_{GS}-V_{TH}$. Because neither the drain voltages $V_{DS}$ nor a drain load resistance $R_D$ is specified, we assume sufficient drain headroom and follow Section 4.2.2 by modeling the pair with an ideal tail current source $I_{SS}$ and the $\lambda=0$ saturation square-law model (neglecting Table 2.1's $\lambda = 0.1\ \mathrm{V^{-1}}$). Let $\beta=\mu_nC_{ox}(W/L)$. KCL, the common source voltage, and the saturation law with $\lambda=0$ give
 
 $$I_{D1} + I_{D2} = I_{SS}, \qquad \Delta V_{in} \equiv V_{in1} - V_{in2} = V_{GS1} - V_{GS2}, \qquad V_{GS} = V_{TH} + \sqrt{\frac{2I_D}{\beta}} .$$
 
@@ -39,6 +39,10 @@ $$I_{D1} - I_{D2} = \frac12\,\beta\,\Delta V_{in}\sqrt{\frac{4I_{SS}}{\beta} - \
 For inputs beyond this threshold in the square-law model, the higher-gate-voltage device carries all of $I_{SS}$.
 
 ### Step 3 — Numerical values
+
+From Table 2.1, $\mu_n = \mathrm{UO} = 350\ \mathrm{cm^2/(V\cdot s)}$ and $t_{ox} = \mathrm{TOX} = 9\ \mathrm{nm}$, so
+
+$$C_{ox} = \frac{\varepsilon_{ox}}{t_{ox}} = \frac{3.9 \times 8.854\times 10^{-12}\ \mathrm{F/m}}{9\times 10^{-9}\ \mathrm{m}} \approx 3.84\ \mathrm{fF/\mu m^2}, \qquad \mu_n C_{ox} \approx 134\ \mu\mathrm{A/V^2}.$$
 
 $$\beta = \mu_nC_{ox}\frac{W}{L} = (134\ \mu\mathrm{A/V^2})(100) = 13.4\ \mathrm{mA/V^2}.$$
 

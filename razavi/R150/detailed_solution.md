@@ -4,7 +4,7 @@
 
 ### Step 1 — Equivalent circuit of each analog node during a clock edge
 
-The inverter driving $L_1$ is a low-impedance driver, so the magnitude of the step on $L_1$ is $|\Delta V_{CK}|=3$ V on every edge. Call the coupling capacitances $C_{c2} = 9$ fF ($L_1$–$L_2$) and $C_{c3} = 10$ fF ($L_1$–$L_3$); each drain also has $C_g = 100$ fF to ground. The coupling model in Fig. 1 includes no direct capacitance between $L_2$ and $L_3$.
+The inverter driving $L_1$ is a low-impedance driver, so the magnitude of the step on $L_1$ is $|\Delta V_{CK}|=3$ V on every edge. Call the coupling capacitances $C_{c3} = 10$ fF ($L_1$–$L_3$) and $C_{c2} = (1 - 10\%)\times 10\ \mathrm{fF} = 9$ fF ($L_1$–$L_2$); each drain also has $C_g = 100$ fF to ground. The coupling model in Fig. 4.2(b) includes no direct capacitance between $L_2$ and $L_3$.
 
 During a fast clock edge, the resistance at each node ($R_D\parallel r_O$) cannot move charge, because the edge is much shorter than the node time constant $(R_D\parallel r_O)(C_c + C_g)$. So each node keeps its charge.
 

@@ -2,7 +2,7 @@
 
 ## Reference answer
 
-$$V_{out}=0\ \mathrm{V}\qquad(0\le V_{in1}=V_{in2}\le 3\ \mathrm{V}).$$
+$$V_{out}=0\ \mathrm{V}\qquad(0\le V_{in1}=V_{in2}\le V_{DD}).$$
 
 The two branches obey the same current balance. The plotted line is the symmetric response, including at any bias where the ideal model leaves the individual output voltages undetermined.
 

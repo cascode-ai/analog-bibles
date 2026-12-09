@@ -4,22 +4,22 @@
 
 ### 第 1 步 — 每个输出的界限
 
-图 1 中，$V_{in1}$ 和 $V_{in2}$ 分别驱动 $M_1$ 和 $M_2$ 的栅极。两管的漏极输出分别为 $X$ 和 $Y$，故 $V_X=V_{DD}-R_DI_{D1}$，$V_Y=V_{DD}-R_DI_{D2}$。两侧的输出界限相同。
+图 4.11 中，$V_{in1}$ 和 $V_{in2}$ 分别驱动 $M_1$ 和 $M_2$ 的栅极。两管的漏极输出分别为 $X$ 和 $Y$，故 $V_X=V_{DD}-R_DI_{D1}$，$V_Y=V_{DD}-R_DI_{D2}$。两侧的输出界限相同。
 
 - 上限： $V_X \le V_{DD}$，在 $I_{D1} = 0$ 时达到；电阻负载本身不需要电压余度（headroom）。
 - 下限： $M_1$ 必须保持饱和，$V_{DS1} \ge V_{GS1} - V_{TH1}$。由 $V_{DS1} = V_X - V_P$ 和 $V_{GS1} = V_{in1} - V_P$：
 $$V_X - V_P \ge V_{in1} - V_P - V_{TH1} \quad\Longrightarrow\quad V_X \ge V_{in1} - V_{TH1} \approx V_{in,CM} - V_{TH1},$$
-因为输入摆幅很小。估算摆幅时，在饱和边界式中采用静态阈值，并忽略输入摆动及其引起的 $V_P$、$V_{TH1}$ 变化对该边界的影响。
+这里采用图 4.11 所示的小输入摆幅近似。估算摆幅时，在饱和边界式中采用静态阈值，并忽略输入摆动及其引起的 $V_P$、$V_{TH1}$ 变化对该边界的影响。
 
 ### 第 2 步 — 过驱动电压、尾节点电压与阈值（体效应）
 
-静态平衡时，两管匹配，各流过 $I_D=I_{SS}/2$。采用饱和区平方律 $I_D=\beta V_{ov}^2/2$，其中 $\beta=\mu_nC_{ox}(W/L)$，$V_{ov}=V_{GS}-V_{TH}$。 直流计算忽略沟道长度调制。
+静态平衡时，两管匹配，各流过 $I_D=I_{SS}/2$。采用饱和区平方律 $I_D=\beta V_{ov}^2/2$，其中 $\beta=\mu_nC_{ox}(W/L)$、$V_{ov}=V_{GS}-V_{TH}$，直流计算忽略沟道长度调制。由表 2.1（$\mu_n=350\ \mathrm{cm^2/(V\cdot s)}$、$t_{ox}=9\ \mathrm{nm}$），$C_{ox}=\varepsilon_{ox}/t_{ox}=3.9(8.854\times10^{-12}\ \mathrm{F/m})/(9\times10^{-9}\ \mathrm{m})\approx3.84\ \mathrm{fF/\mu m^2}$，得 $\mu_n C_{ox}\approx134\ \mu\mathrm{A/V^2}$。
 
 每个输入器件流过 $I_{SS}/2 = 0.25$ mA，且 $\mu_nC_{ox}(W/L) = (134\ \mu\mathrm{A/V^2})(50/0.5) = 13.4\ \mathrm{mA/V^2}$：
 
 $$V_{ov1} = \sqrt{\frac{2I_{D1}}{\mu_nC_{ox}(W/L)}} = \sqrt{\frac{2(0.25\ \mathrm{mA})}{13.4\ \mathrm{mA/V^2}}} = 0.193\ \mathrm{V}.$$
 
-静态平衡时，衬底接地，因此 $V_{SB1}=V_P$，而栅源电压为 $V_{in,CM}-V_P$。由此得到
+按标准 NMOS 衬底接地，静态平衡时 $V_{SB1}=V_P$，栅源电压为 $V_{in,CM}-V_P$。由此得到
 
 $$
 \begin{aligned}
@@ -45,7 +45,7 @@ $$V_{out,min} = V_{in,CM} - V_{TH1} = 1.2\ \mathrm{V} - 0.756\ \mathrm{V} = 0.44
 
 ### 第 3 步 — 为获得最大摆幅选择 $R_D$
 
-为了对称地利用整个范围，静态输出电平必须位于中间：
+为达到习题 4.4(a) 的最大对称输出摆幅，应选择 $R_D$ 使静态输出共模电平 $V_{out,CM}$ 位于允许范围的中间：
 
 $$V_{out,CM} = \frac{V_{DD} + V_{out,min}}{2} = \frac{3 + 0.444}{2}\ \mathrm{V} = 1.722\ \mathrm{V}.$$
 

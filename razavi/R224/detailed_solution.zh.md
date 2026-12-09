@@ -4,9 +4,11 @@
 
 ### 第 1 步 — 偏置电流、输入跨导和尾管电阻
 
-把公共源极节点记为 P。在共模偏置下，匹配的 $M_1$、$M_2$ 具有相同的 $V_{GS}$。两管均在饱和区，且忽略沟道长度调制和体效应，所以两管的电流相等。由 P 点的基尔霍夫电流定律（KCL），两管电流之和为 $I_{SS}$，每只 PMOS 的电流等于其下方输入管的电流。
+把公共源极节点记为 P。先对 $M_1$–$M_4$ 采用 $\lambda=\gamma=0$ 的饱和区平方律模型，并保留尾电流 NMOS 的输出电阻。在共模偏置下，匹配的两只输入管具有相同的 $V_{GS}$ 和漏极电流。由 P 点的基尔霍夫电流定律（KCL），两管电流之和为 $I_{SS}$，每只 PMOS 的电流等于其下方输入管的电流。
 
 $$I_{D1}=I_{D2}=I_{D3}=I_{D4}=\frac{I_{SS}}{2}=0.25\ \mathrm{mA}.$$
+
+由表 2.1，栅氧化层厚度为 $t_{ox}=9\ \mathrm{nm}$。取 $\epsilon_{ox}=3.9\epsilon_0$，得 $C_{ox}=\epsilon_{ox}/t_{ox}\simeq3.84\times10^{-3}\ \mathrm{F/m^2}$。将迁移率 $350$ 和 $100\ \mathrm{cm^2/(V\,s)}$ 换算为 $0.035$ 和 $0.010\ \mathrm{m^2/(V\,s)}$，分别乘以 $C_{ox}$，得 $\mu_n C_{ox}\simeq134\ \mu\mathrm{A/V^2}$、$\mu_p C_{ox}\simeq38.4\ \mu\mathrm{A/V^2}$。
 
 饱和区平方律模型给出 $I_D=\tfrac12\mu C_{ox}(W/L)V_{ov}^2$ 和 $g_m=2I_D/V_{ov}=\sqrt{2\mu C_{ox}(W/L)I_D}$，其中 $V_{ov}$ 为正的过驱动电压，$I_D$ 为漏极电流的幅值。由 $(W/L)_{1,2}=100$ 得
 
@@ -58,6 +60,22 @@ $$A_{DM}=\frac{v_X-v_Y}{v_{in}}
 =-\frac{g_m}{2}\left(\frac{1}{g_{m3}}+\frac{1}{g_{m4}}\right)
 =-\frac{g_m}{g_{m3}}\simeq-\frac{2.588\ \mathrm{mS}}{0.620\ \mathrm{mS}}\simeq-4.18\ \mathrm{V/V}.$$
 
-差模增益非零且共模到差模增益为零，所以题设模型下的 CMRR 为无穷大。若计入输入管的沟道长度调制或负载的 $\mu_pC_{ox}(W/L)$ 失配等效应，题给数据无法定量求出有限的 CMRR。
+差模增益非零且共模到差模增益为零，所以在这个近似下 $\mathrm{CMRR}=\infty$。若只恢复输入对管的体效应，两支路的共模电流增量仍相等，输出增量相减仍为零。
 
-**常见错误：** 把固定 $V_{SG}$ 时的跨导失配公式套到 PMOS 负载上。共模偏置下，两条支路给定的负载电流相等，因此阈值差体现在 $V_{SG}$ 的直流值上，负载跨导仍然相等。
+### 第 5 步 — 使用表 2.1 计算有限 CMRR
+
+计入沟道长度调制时，负载产生的直流失调使匹配的两只输入管具有不同的 $V_{DS}$，两管电流因此略有差别。两只 PMOS 的小信号电导也可以不同。取 $V_{DD}=3\ \mathrm{V}$，选取 $V_{in,CM}=1.5\ \mathrm{V}$ 作为示例偏置，并取两只 PMOS 的阈值幅值分别为 $0.8005$ 和 $0.7995\ \mathrm{V}$。
+
+使用 Level 1 饱和区电流幅值 $I_D=\tfrac12\mu C_{ox}(W/L)V_{ov}^2(1+\lambda V_{DS}^{*})$，其中 $V_{DS}^{*}$ 对 NMOS 为 $V_{DS}$，对 PMOS 为 $V_{SD}$。输入 NMOS 对管衬底接地，取 $V_{THn}=0.7\ \mathrm{V}+\gamma_n(\sqrt{\phi_n+V_P}-\sqrt{\phi_n})$，其中 $\phi_n=0.9\ \mathrm{V}$、$\gamma_n=0.45\ \mathrm{V^{1/2}}$。PMOS 的衬底和源极均接 $V_{DD}$，所以其体偏置为零。令 X、Y 各支路中的 NMOS 和 PMOS 电流相等，并令两支路电流之和为 $I_{SS}$，由此确定尾管的直流偏置。解得 $V_P\simeq0.509\ \mathrm{V}$、$V_X\simeq1.49198\ \mathrm{V}$、$V_Y\simeq1.49290\ \mathrm{V}$。因此 $V_X-V_Y\simeq-0.920\ \mathrm{mV}$，$I_{D1}-I_{D2}\simeq-20.9\ \mathrm{nA}$。输入对管的 $V_{DS}\simeq0.98\ \mathrm{V}>V_{ov}\simeq0.184\ \mathrm{V}$，尾管的 $V_{DS}\simeq0.509\ \mathrm{V}>V_{ov}\simeq0.266\ \mathrm{V}$。
+
+在该工作点，记输入管 $i$ 的输出电导为 $g_{on,i}$，相应二极管连接 PMOS 的负载电导为 $g_{L,i}=g_m+g_o$。由电流模型得 $g_o=\lambda I_D/(1+\lambda V_{DS}^{*})$、$g_m=2I_D/V_{ov}$，输入管的体跨导为 $g_{mb,i}=g_{m,i}\gamma_n/(2\sqrt{\phi_n+V_P})$。对支路 $i=1,2$，用 $v_i$ 表示输出增量（$v_X$ 或 $v_Y$）。令输入管和负载的电流增量相等，并对 P 点列 KCL，得
+$$
+\begin{aligned}
+(g_{L,i}+g_{on,i})v_i
+&=-g_{m,i}v_{in,i}+(g_{m,i}+g_{mb,i}+g_{on,i})v_P,\\
+g_{o,SS}v_P&=-g_{L,1}v_X-g_{L,2}v_Y .
+\end{aligned}
+$$
+尾管栅偏置在小信号下固定，因此 $g_{o,SS}=\lambda_n I_{SS}/(1+\lambda_n V_P)\simeq47.6\ \mu\mathrm{S}$。将第一式解出的 $v_i$ 代入 P 点方程，先求 $v_P$，再求两路输出。分别代入栅极增量 $(1,1)v_{CM}$ 和 $(1/2,-1/2)v_{in}$，得 $A_{CM-DM}\simeq4.68\times10^{-6}$、$A_{DM}\simeq-3.54\ \mathrm{V/V}$。所以在示例偏置下，$\mathrm{CMRR}\simeq7.6\times10^5$，即 $117.6\ \mathrm{dB}$。若要得到唯一的有限值，还需给定输入共模直流电压。
+
+**常见错误：** 把固定 $V_{SG}$ 时的跨导失配公式套到 PMOS 负载上。第 2 步的偏置条件决定了两只负载管的电流，阈值差体现在 $V_{SG}$ 的直流值上。计入沟道长度调制时，应同时求得两支路的电流和输出电压，再求负载电导。

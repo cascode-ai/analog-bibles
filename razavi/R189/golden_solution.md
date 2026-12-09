@@ -2,7 +2,7 @@
 
 ## Reference answer
 
-Each PMOS carries its own branch current $I$. Its gate is below $R=R_1=R_2$ and its drain output is above $R$. For saturated loads, $V_{out}=f(I_{D1})-f(I_{D2})$ with $f(I)=IR-\sqrt{2I/\beta_p}$.
+Take $V_{out}=V_A-V_{A'}$ (left minus right PMOS drain), a complementary rail-to-rail differential sweep $V_{in2}=V_{DD}-V_{in1}$ (input common mode $V_{DD}/2$), and square-law devices with $\lambda=0$ and $\gamma=0$. Let $\beta_n=\mu_nC_{ox}(W/L)_{1,2}$, $\beta_p=\mu_pC_{ox}(W/L)_{3,4}$, $I_{SS}$ be the saturated tail current of $M_5$, and $R=R_1=R_2$. Each PMOS carries its own branch current $I$. Its gate is below $R$ and its drain output is above $R$. For saturated loads, $V_{out}=f(I_{D1})-f(I_{D2})$ with $f(I)=IR-\sqrt{2I/\beta_p}$.
 
 - Central slope against $V_{in1}-V_{in2}$: $-g_{m1}(1/g_{m3}-R)$, with $g_{m1}=\sqrt{\beta_n I_{SS}}$, $g_{m3}=\sqrt{\beta_p I_{SS}}$.
 - For $R<1/g_{m3}$ the saturated-load curve is an inverting S. At full steering it reaches $+\big(\sqrt{2I_{SS}/\beta_p}-I_{SS}R\big)$ at low $V_{in1}$ and its negative at high $V_{in1}$.
@@ -18,4 +18,4 @@ Each PMOS carries its own branch current $I$. Its gate is below $R=R_1=R_2$ and 
 - -2 (asserted as fact):
   - Omitting $R_1$ by treating the loads as ordinary diode-connected devices or taking the output at the input NMOS drains.
   - Adding $R_1$ to $1/g_{m3}$ in the gain magnitude.
-  - Claiming a non-inverting curve for small $R_1$.
+  - Claiming a non-inverting curve for small $R_1$ under the defined polarity $V_{out}=V_A-V_{A'}$.

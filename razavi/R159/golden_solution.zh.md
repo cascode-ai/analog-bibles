@@ -1,6 +1,8 @@
 # 参考答案 - R159
 
-平衡时，每个匹配的 NMOS 都承载尾电流 $I_{SS}$ 的一半。令 $\beta=\mu_nC_{ox}(W/L)$，由饱和区平方律得
+## 参考答案
+
+由于题目未给出漏极电压和负载电阻，按第 4.2.2 节采用理想尾电流源 $I_{SS}$ 与 $\lambda=0$ 的饱和区平方律模型。由表 2.1（$\mu_n=350\ \mathrm{cm^2/(V\cdot s)}$，$t_{ox}=9\ \mathrm{nm}$）得 $C_{ox}=\varepsilon_{ox}/t_{ox}\approx 3.84\ \mathrm{fF/\mu m^2}$、$\mu_nC_{ox}\approx 134\ \mu\mathrm{A/V^2}$。平衡时，每个匹配的 NMOS 都承载尾电流 $I_{SS}$ 的一半。令 $\beta=\mu_nC_{ox}(W/L)$，由饱和区平方律得
 
 $$
 I_{D1}=I_{D2}=\frac{I_{SS}}2=\frac{\beta}{2}V_{ov}^{\,2},

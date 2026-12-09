@@ -4,7 +4,7 @@
 
 ### Common-mode bias
 
-Using the deep-triode approximation $R_{on}\approx1/(k_p a_p)$ with $k_p=3.84\ \mathrm{mA/V^2}$ gives $V_P\approx2.070$ V. The saturated input device adds $V_{THN}+\sqrt{I_{D5}/k_n}$, where $k_n=13.4\ \mathrm{mA/V^2}$.
+Using the deep-triode approximation $R_{on}\approx1/(k_p a_p)$ where $a_p=V_{DD}-V_P-|V_{THP}|$ is the PMOS overdrive and $k_p=\mu_p C_{ox}(W/L)=3.84\ \mathrm{mA/V^2}$ gives $V_P\approx2.070$ V. The saturated input device adds $V_{THN}+\sqrt{I_{D5}/k_n}$, where $k_n=\mu_n C_{ox}(W/L)=13.4\ \mathrm{mA/V^2}$.
 
 $$
 V_{in,CM}=V_{DD}-|V_{THP}|-\frac{1}{k_pR_{on}}
@@ -13,7 +13,7 @@ $$
 
 ### Output sweep
 
-The sweep holds the input common mode at 1.5 V. Both outputs stay near 3 V through the middle, including the steering interval near 1.5 V. On the left, $V_{out2}$ starts near 2.105 V and has one-sided values of 2.153 V and 2.898 V at $V_{in1}\approx0.1474$ V. At the exact boundary $\lambda=0$ leaves the voltage in this interval undetermined. The other output is the mirror image, with its boundary near 2.8526 V.
+To sweep $V_{in1}$ and $V_{in2}$ differentially over the full $0$ to $V_{DD}=3$ V range, use the complementary sweep $V_{in2}=V_{DD}-V_{in1}$, which holds the input common mode at the midpoint $V_{DD}/2=1.5$ V (rather than the 2.808 V bias of Part 1). Both outputs stay near 3 V through the middle, including the steering interval near 1.5 V. On the left, $V_{out2}$ starts near 2.105 V and has one-sided values of 2.153 V and 2.898 V at $V_{in1}\approx0.1474$ V. At the exact boundary $\lambda=0$ leaves the voltage in this interval undetermined. The other output is the mirror image, with its boundary near 2.8526 V.
 
 ![Output voltages over the full sweep and a close-up of current steering](/q/R212/solution-outputs.svg)
 

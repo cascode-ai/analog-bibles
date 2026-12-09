@@ -2,7 +2,7 @@
 
 ### 1. Common-mode bias for a 2 kΩ load
 
-Let $P$ be the common NMOS source and the PMOS gate node. Define $k_n=\mu_n C_{ox}(W/L)=13.4\ \mathrm{mA/V^2}$ and $k_p=\mu_p C_{ox}(W/L)=3.84\ \mathrm{mA/V^2}$. For a device with overdrive $a$ and forward drain-source voltage magnitude $z$, the conducting triode law is $I=k(az-z^2/2)$ for $0\le z\le a$. Saturation gives $I=ka^2/2$ for $z\ge a$. At a known triode current the physical root is
+Let $P$ be the common NMOS source and the PMOS gate node. From Table 2.1 ($t_{ox}=9\ \mathrm{nm}$, $\mu_n=350\ \mathrm{cm^2/V/s}$, $\mu_p=100\ \mathrm{cm^2/V/s}$), $C_{ox}=\varepsilon_{ox}/t_{ox}=(3.9\times8.854\times10^{-12}\ \mathrm{F/m})/(9\times10^{-9}\ \mathrm{m})\approx3.837\ \mathrm{fF/\mu m^2}$, giving the standard textbook values $\mu_nC_{ox}\approx134\ \mu\mathrm{A/V^2}$ and $\mu_pC_{ox}\approx38.4\ \mu\mathrm{A/V^2}$ (using exact $134.3$ and $38.37\ \mu\mathrm{A/V^2}$ changes the voltages below by less than $0.2\ \mathrm{mV}$). With $W/L=50/0.5=100$, define $k_n=\mu_n C_{ox}(W/L)=13.4\ \mathrm{mA/V^2}$ and $k_p=\mu_p C_{ox}(W/L)=3.84\ \mathrm{mA/V^2}$. For a device with overdrive $a$ and forward drain-source voltage magnitude $z$, the conducting triode law is $I=k(az-z^2/2)$ for $0\le z\le a$. Saturation gives $I=ka^2/2$ for $z\ge a$. At a known triode current the physical root is
 
 $$z=a-\sqrt{a^2-2I/k}$$
 
@@ -17,7 +17,7 @@ The quadratic triode root at 10 µA gives a load drop of 21.83 mV, below the 130
 
 ### 2. Determine the end-region boundary
 
-Write $x=V_{in1}$, so $V_{in2}=V_{DD}-x$ and the actual sweep has input common mode 1.5 V. Use $I_{D5}=20\ \mu\mathrm A$ as a fixed tail current. Solve the left half of the sweep and mirror the results about $x=1.5$ V, exchanging the two output labels.
+To vary $V_{in1}$ and $V_{in2}$ differentially across the full $0$ to $V_{DD}=3$ V range, their common mode must sit at the midpoint $V_{DD}/2=1.5$ V rather than at the 2.808 V bias of Part 1. Write $x=V_{in1}$, so $V_{in2}=V_{DD}-x$. Use $I_{D5}=20\ \mu\mathrm A$ as a fixed tail current (verified saturated below). Solve the left half of the sweep and mirror the results about $x=1.5$ V, exchanging the two output labels.
 
 At the low end $M_1$ is off and its conducting PMOS load has zero drop, so $V_{out1}=3$ V. The other branch carries all the tail current. Let $u_n,u_p$ be the saturation overdrives required to carry that current individually. When $M_4$ is saturated it fixes $V_P=P_s$. The input $x_b$ at which $M_2$ also reaches its saturation boundary satisfies $V_{DD}-x_b-P_s-V_{THN}=u_n$.
 

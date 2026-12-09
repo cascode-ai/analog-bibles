@@ -2,10 +2,10 @@
 
 ### 交叉耦合较弱时
 
-令 $d=V_{in1}-V_{in2}=2V_{in1}-3\ \mathrm V$。在 $\beta_3<\beta_5$ 且模型条件成立时，$V_{out}$ 随 $V_{in1}$ 增大而下降，以 $1.5\ \mathrm V$ 为中心反对称，中心斜率为
+假设电路对称，取输出极性 $V_{out}=V_X-V_Y$（左减右）、互补轨到轨差分扫描 $V_{in2}=V_{DD}-V_{in1}$（输入共模 $V_{DD}/2$），并采用 $\lambda=\gamma=0$ 的平方律模型。记 $\beta_n=\mu_nC_{ox}(W/L)_{1,2}$、$\beta_5=\mu_pC_{ox}(W/L)_{5,6}$、$\beta_3=\mu_pC_{ox}(W/L)_{3,4}$，$I_{SS}$ 为尾管 $M_7$ 的饱和电流，$d=V_{in1}-V_{in2}=2V_{in1}-V_{DD}$。在 $\beta_3<\beta_5$ 且上述条件成立时，$V_{out}$ 随 $V_{in1}$ 增大而下降，以 $V_{DD}/2$ 为中心反对称，中心斜率为
 
 $$
-\left.\frac{dV_{out}}{dV_{in1}}\right|_{1.5\,\mathrm V}
+\left.\frac{dV_{out}}{dV_{in1}}\right|_{V_{DD}/2}
 =-\frac{2g_{m1}}{g_{m5}-g_{m3}}.
 $$
 

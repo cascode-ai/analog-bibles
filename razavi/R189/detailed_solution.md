@@ -2,7 +2,7 @@
 
 ### Step 1 — Write each output as a function of branch current
 
-Let $A$ be the left output (the drain of $M_3$) and $B$ the drain of $M_1$, below $R_1$ and connected to the gate of $M_3$. Let $A',B'$ denote the right-side nodes, and $R=R_1=R_2$. The same branch current $I$ flows through all three elements, so $V_A=V_B+IR$. Define $T=|V_{THP}|$ and PMOS overdrive $u=V_{DD}-V_B-T$. Then $V_{SD3}=u+T-IR$.
+Let $A$ be the left output (the drain of $M_3$) and $B$ the drain of $M_1$, below $R_1$ and connected to the gate of $M_3$. Let $A',B'$ denote the right-side nodes, $V_{out}=V_A-V_{A'}$, $R=R_1=R_2$, $\beta_n=\mu_nC_{ox}(W/L)_{1,2}$, and $\beta_p=\mu_pC_{ox}(W/L)_{3,4}$. Use the square-law model with $\lambda=0$ and $\gamma=0$. The same branch current $I$ flows through all three elements, so $V_A=V_B+IR$. Define $T=|V_{THP}|$ and PMOS overdrive $u=V_{DD}-V_B-T$. Then $V_{SD3}=u+T-IR$.
 
 For $IR\le T$ the PMOS is saturated and $I=\beta_p u^2/2$. For $IR>T$ it is in triode. Substituting $V_{SD3}$ into $I=\beta_p(uV_{SD3}-V_{SD3}^2/2)$ gives $I=\beta_p[u^2-(IR-T)^2]/2$. Thus with $(z)_+=\max(z,0)$, both cases give $V_A=V_{DD}-T+f(I)$.
 
@@ -17,7 +17,7 @@ At $I=0$ use the limit from conduction, $f(0)=0$. In a hard-cutoff model the abs
 
 ### Step 2 — Map input voltage to the two currents
 
-Use $d=V_{in1}-V_{in2}=2V_{in1}-3\ \mathrm V$. Assume the tail supplies a constant $I_{SS}$ and that the input NMOS devices stay saturated while both conduct. The overdrive difference is $d$ and the current sum is $I_{SS}$. Squaring the overdrive sum gives $\left(\sqrt{2I_{D1}/\beta_n}+\sqrt{2I_{D2}/\beta_n}\right)^2=4I_{SS}/\beta_n-d^2$. The product of the overdrive sum and difference is $2(I_{D1}-I_{D2})/\beta_n$.
+Take a complementary rail-to-rail differential sweep $V_{in2}=V_{DD}-V_{in1}$ (input common mode $V_{DD}/2$), so $d=V_{in1}-V_{in2}=2V_{in1}-V_{DD}$. Assume the tail supplies a constant $I_{SS}$ and that the input NMOS devices stay saturated while both conduct. The overdrive difference is $d$ and the current sum is $I_{SS}$. Squaring the overdrive sum gives $\left(\sqrt{2I_{D1}/\beta_n}+\sqrt{2I_{D2}/\beta_n}\right)^2=4I_{SS}/\beta_n-d^2$. The product of the overdrive sum and difference is $2(I_{D1}-I_{D2})/\beta_n$.
 
 $$
 \begin{aligned}
@@ -49,7 +49,7 @@ At full steering, the left end is $f(0)-f(I_{SS})=\sqrt{2I_{SS}/\beta_p+[(I_{SS}
 
 ### Step 4 — Sketch the illustrative cases
 
-Take $\beta_n=\beta_p=2\ \mathrm{mA/V^2}$ and $I_{SS}=0.20$ mA. Then $d_s\approx0.44721$ V, so the steering interval is 1.27639–1.72361 V on the plotted axis. All three resistances keep $I_{SS}R\le0.50$ V, below $T=0.80$ V. The minimum input drain voltage $V_B=V_{DD}-T-\sqrt{2I_{SS}/\beta_p}\approx1.753$ V also exceeds the highest NMOS saturation-boundary voltage in this interval, about 1.024 V. A 0.30 V tail overdrive fits the minimum $V_P\approx0.484$ V in this interval.
+Take illustrative parameters $V_{DD}=3\ \mathrm{V}$, $V_{THN}=0.7\ \mathrm{V}$, $T=|V_{THP}|=0.80\ \mathrm{V}$ ($\lambda=0$, $\gamma=0$), $\beta_n=\beta_p=2\ \mathrm{mA/V^2}$, and $I_{SS}=0.20$ mA. Then $d_s\approx0.44721$ V, so the steering interval $V_{DD}/2\pm d_s/2$ is 1.27639–1.72361 V on the plotted axis. All three resistances keep $I_{SS}R\le0.50$ V, below $T=0.80$ V. The minimum input drain voltage $V_B=V_{DD}-T-\sqrt{2I_{SS}/\beta_p}\approx1.753$ V also exceeds the highest NMOS saturation-boundary voltage in this interval, about 1.024 V. A 0.30 V tail overdrive fits the minimum $V_P\approx0.484$ V in this interval.
 
 For example at $V_{in1}=1.40$ V, $d=-0.20$ V and Step 2 gives $J=-0.120$ mA. Inserting these into Step 3 gives $V_{out}=+0.140$ V for $R=0.500$ kΩ. The other cases follow by changing $R$ in the same formula.
 

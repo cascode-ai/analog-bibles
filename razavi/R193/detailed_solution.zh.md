@@ -2,7 +2,7 @@
 
 ### 折叠节点的电流平衡与极性
 
-PMOS 输入对的共源节点为 $S$。令 $F_1$ 连接 $M_1$、下拉管 $M_3$ 和右侧共源共栅管 $M_6$ 的源极。令 $F_2$ 连接 $M_2$、下拉管 $M_4$ 和左侧共源共栅管 $M_5$ 的源极。电流取从电源流向地为正。若各下拉管饱和并吸收 $I_N$，由节点电流定律和欧姆定律得
+采用互补轨到轨差分扫描 $V_{in2}=V_{DD}-V_{in1}$（以 $V_{in1}=V_{DD}/2$ 为中心，差分输入 $\Delta V=V_{in1}-V_{in2}=2V_{in1}-V_{DD}$），定义输出极性 $V_{out}=V_{\mathrm{left}}-V_{\mathrm{right}}$（若取 $V_{\mathrm{right}}-V_{\mathrm{left}}$ 则曲线镜像反号），并采用忽略沟道长度调制与体效应（$\lambda=\gamma=0$）的平方律模型。记 $I_{SS}$ 为尾管 $M_7$ 的饱和尾电流，$I_N$ 为每只 NMOS 下拉管 $M_3$、$M_4$ 的饱和下拉电流。PMOS 输入对的共源节点为 $S$。令 $F_1$ 连接 $M_1$、下拉管 $M_3$ 和右侧共源共栅管 $M_6$ 的源极。令 $F_2$ 连接 $M_2$、下拉管 $M_4$ 和左侧共源共栅管 $M_5$ 的源极。电流取从电源流向地为正。若各下拉管饱和并吸收 $I_N$，由节点电流定律和欧姆定律得
 $$
 I_{D6}=I_N-I_{D1},\quad I_{D5}=I_N-I_{D2},\qquad
 V_{\mathrm{left}}=V_{DD}-R_DI_{D5},\quad V_{\mathrm{right}}=V_{DD}-R_DI_{D6}.
@@ -21,7 +21,7 @@ $$
 
 ### 示例及电压余度检验
 
-取 $\beta_p=2\ \mathrm{mA/V^2}$、$I_{SS}=0.20\ \mathrm{mA}$、$I_N=0.30\ \mathrm{mA}$、$R_D=5\ \mathrm{k\Omega}$。平台为 $\pm R_DI_{SS}=\pm1.00\ \mathrm{V}$，边界为 $1.5\ \mathrm{V}\pm D/2$，即 $1.27639$ 和 $1.72361\ \mathrm{V}$。当 $V_{in1}=1.60\ \mathrm{V}$，由换向公式得 $I_{D2}-I_{D1}=(1\ \mathrm{mA/V^2})(0.20\ \mathrm{V})(0.60\ \mathrm{V})=0.12\ \mathrm{mA}$，故 $V_{out}=0.60\ \mathrm{V}$。相对图中横轴的中心斜率约为 $+6.325\ \mathrm{V/V}$。
+作为示意绘图与余度检验示例，取 $V_{DD}=3\ \mathrm{V}$、$V_{THN}=0.7\ \mathrm{V}$、$|V_{THP}|=0.8\ \mathrm{V}$（故 $V_{DD}/2=1.5\ \mathrm{V}$）、$\lambda=\gamma=0$，并取 $\beta_p=2\ \mathrm{mA/V^2}$、$I_{SS}=0.20\ \mathrm{mA}$、$I_N=0.30\ \mathrm{mA}$、$R_D=5\ \mathrm{k\Omega}$。平台为 $\pm R_DI_{SS}=\pm1.00\ \mathrm{V}$，边界为 $1.5\ \mathrm{V}\pm D/2$，即 $1.27639$ 和 $1.72361\ \mathrm{V}$。当 $V_{in1}=1.60\ \mathrm{V}$，由换向公式得 $I_{D2}-I_{D1}=(1\ \mathrm{mA/V^2})(0.20\ \mathrm{V})(0.60\ \mathrm{V})=0.12\ \mathrm{mA}$，故 $V_{out}=0.60\ \mathrm{V}$。相对图中横轴的中心斜率约为 $+6.325\ \mathrm{V/V}$。
 
 具体偏置可取 $V_{b2}=1.90\ \mathrm{V}$、$\mu_pC_{ox}(W/L)_7=(40/9)\ \mathrm{mA/V^2}$，使尾管在 $0.30\ \mathrm{V}$ 过驱动下提供 $I_{SS}$。取 $V_{b1}=0.90\ \mathrm{V}$、$\mu_nC_{ox}(W/L)_{3,4}=15\ \mathrm{mA/V^2}$，使下拉管在 $0.20\ \mathrm{V}$ 过驱动下提供 $I_N$。再取 $V_{b3}=1.70\ \mathrm{V}$、$\beta_c=\mu_nC_{ox}(W/L)_{5,6}=4\ \mathrm{mA/V^2}$。共源共栅管电流为 $0.10$–$0.30\ \mathrm{mA}$。流过 $I_c$ 的共源共栅管，其折叠节点电压为
 $$V_F=V_{b3}-V_{THN}-\sqrt{2I_c/\beta_c},$$

@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="484" viewBox="0 0 760 484">
 <title>差分输入扫描下的输出传输曲线</title>
-<desc>中点偏置的负载，画出 5 千欧和 10 千欧两种示例。两条曲线均反相，10 千欧时高电位侧的负载管在部分区间进入线性区。</desc>
-<rect x="0" y="0" width="760" height="460" fill="#ffffff"/>
+<desc>中点偏置负载的 5 千欧和 10 千欧示例（VDD = 3 V、VTHN = 0.7 V、|VTHP| = 0.8 V、λ = 0、γ = 0）。在 Vout = VX − VY 下两条曲线均反相，10 千欧时高电位侧负载管在部分区间进入线性区。</desc>
+<rect x="0" y="0" width="760" height="484" fill="#ffffff"/>
 <text x="380" y="40" font-family="Arial, Microsoft YaHei, sans-serif" font-size="18" text-anchor="middle" fill="#243548" font-weight="700">差分输入扫描下的输出传输曲线</text>
 <line x1="138" y1="61" x2="171" y2="61" stroke="#195e93" stroke-width="2.8"/>
 <text x="180" y="66" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14" text-anchor="start" fill="#243548">R = 5 kΩ</text>
@@ -48,6 +48,7 @@
 <text x="683" y="303" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14" text-anchor="start" fill="#195e93" font-weight="700">−1.000</text>
 <text x="683" y="349.882" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14" text-anchor="start" fill="#a34f10" font-weight="700">−1.756</text>
 <text x="33" y="236" font-family="Arial, Microsoft YaHei, sans-serif" font-size="17" text-anchor="middle" fill="#243548" font-weight="700" transform="rotate(-90 33 236)">差分输出 Vout（V）</text>
-<text x="384" y="412" font-family="Arial, Microsoft YaHei, sans-serif" font-size="17" text-anchor="middle" fill="#243548" font-weight="700">左输入 Vin1（V），Vin2 = 3 V − Vin1</text>
-<text x="384" y="440" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14" text-anchor="middle" fill="#445770">示例：ISS = 0.20 mA, βn = 2 mA/V², βp = 8 mA/V²</text>
+<text x="384" y="412" font-family="Arial, Microsoft YaHei, sans-serif" font-size="17" text-anchor="middle" fill="#243548" font-weight="700">左输入 Vin1（V），Vin2 = VDD − Vin1</text>
+<text x="384" y="440" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14" text-anchor="middle" fill="#445770">示例（λ = 0，γ = 0）：VDD = 3 V，VTHN = 0.7 V，|VTHP| = 0.8 V</text>
+<text x="384" y="462" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14" text-anchor="middle" fill="#445770">ISS = 0.20 mA，βn = 2 mA/V²，βp = 8 mA/V²，Vout = VX − VY</text>
 </svg>

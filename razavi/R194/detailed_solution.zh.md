@@ -8,15 +8,15 @@ I_{D6}=I_{D3}-I_{D1},\quad I_{D5}=I_{D4}-I_{D2},\qquad
 V_{out}=R_D(I_{D6}-I_{D5}).
 $$
 
-对称解满足 $I_{D1}=I_{D2}$、$I_{D3}=I_{D4}$，故 $I_{D5}=I_{D6}$、$V_{out}=0$。通常下拉管均饱和并各吸收 $I_N$，则上式直接化为 $V_{out}=R_D(I_{D2}-I_{D1})$。即使尾电流或共源共栅管电流变化，两输出也同步变化。
+对称解满足 $I_{D1}=I_{D2}$、$I_{D3}=I_{D4}$，故 $I_{D5}=I_{D6}$、$V_{out}=0$。通常下拉管均饱和并各吸收 $I_N$，则上式直接化为 $V_{out}=R_D(I_{D2}-I_{D1})$。即使尾电流或共源共栅管电流变化，两输出也同步变化，因此在 $0\le V_{in}\le V_{DD}$ 的扫描中，差分输出沿对称解恒为零。
 
 ![等输入扫描全程的零差分输出](/q/R194/solution-vout.zh.svg)
 
 ### 检验输出共同电平
 
-下拉管饱和且共源共栅管导通时，共同电平为 $V_{DD}-R_D(I_N-I_{D7}/2)$。尾管饱和时该值恒定，尾电流减小时随之下降，输入对截止后为 $V_{DD}-R_DI_N$。当 $V_{in}\ge V_{DD}-|V_{THP}|=2.2\ \mathrm{V}$ 时，即使 $V_S=V_{DD}$ 也无正过驱动，所以输入对必然截止。
+以下共同电平分析采用长沟道平方律，忽略沟道长度调制和体效应（$\lambda=\gamma=0$）。下拉管饱和且共源共栅管导通时，共同电平为 $V_{DD}-R_D(I_N-I_{D7}/2)$。尾管饱和时该值恒定，尾电流减小时随之下降，输入对截止后为 $V_{DD}-R_DI_N$。当 $V_{in}\ge V_{DD}-|V_{THP}|$ 时，即使 $V_S=V_{DD}$ 也无正过驱动，所以输入对必然截止。
 
-例如取 $I_{SS}=0.20\ \mathrm{mA}$、$I_N=0.30\ \mathrm{mA}$、$R_D=5\ \mathrm{k\Omega}$、$\beta_p=\mu_p C_{ox}(W/L)_{1,2}=2\ \mathrm{mA/V^2}$、$V_{b2}=1.9\ \mathrm{V}$。取 $\beta_7=\mu_pC_{ox}(W/L)_7=(40/9)\ \mathrm{mA/V^2}$，由 $u_7=V_{DD}-V_{b2}-|V_{THP}|=0.30\ \mathrm{V}$ 得 $I_{SS}=\beta_7u_7^2/2$。另取 $V_{b3}=1.7\ \mathrm{V}$、$\mu_n C_{ox}(W/L)_{5,6}=4\ \mathrm{mA/V^2}$，下拉管过驱动取 $0.20\ \mathrm{V}$，可用 $V_{b1}=0.90\ \mathrm{V}$ 和 $\mu_n C_{ox}(W/L)_{3,4}=15\ \mathrm{mA/V^2}$ 实现。$I_{D7}$ 从 0 到 $0.20\ \mathrm{mA}$ 时，每只共源共栅管的电流为 $0.20$–$0.30\ \mathrm{mA}$。由该管平方律得折叠节点电压 $V_{b3}-V_{THN}-\sqrt{2(I_N-I_{D7}/2)/(4\ \mathrm{mA/V^2})}$ 介于 $0.613$ 和 $0.684\ \mathrm{V}$。该范围始终高于下拉管要求的 $0.20\ \mathrm{V}$，低于 $V_{in}+|V_{THP}|$。最低输出 $1.50\ \mathrm{V}$ 高于共源共栅管饱和边界 $V_{b3}-V_{THN}=1.00\ \mathrm{V}$。
+例如取 $V_{DD}=3\ \mathrm{V}$、$V_{THN}=0.7\ \mathrm{V}$、$|V_{THP}|=0.8\ \mathrm{V}$、$I_{SS}=0.20\ \mathrm{mA}$、$I_N=0.30\ \mathrm{mA}$、$R_D=5\ \mathrm{k\Omega}$、$\beta_p=\mu_p C_{ox}(W/L)_{1,2}=2\ \mathrm{mA/V^2}$、$V_{b2}=1.9\ \mathrm{V}$。取 $\beta_7=\mu_pC_{ox}(W/L)_7=(40/9)\ \mathrm{mA/V^2}$，由 $u_7=V_{DD}-V_{b2}-|V_{THP}|=0.30\ \mathrm{V}$ 得 $I_{SS}=\beta_7u_7^2/2$。另取 $V_{b3}=1.7\ \mathrm{V}$、$\mu_n C_{ox}(W/L)_{5,6}=4\ \mathrm{mA/V^2}$，下拉管过驱动取 $0.20\ \mathrm{V}$，可用 $V_{b1}=0.90\ \mathrm{V}$ 和 $\mu_n C_{ox}(W/L)_{3,4}=15\ \mathrm{mA/V^2}$ 实现。$I_{D7}$ 从 0 到 $0.20\ \mathrm{mA}$ 时，每只共源共栅管的电流为 $0.20$–$0.30\ \mathrm{mA}$。由该管平方律得折叠节点电压 $V_{b3}-V_{THN}-\sqrt{2(I_N-I_{D7}/2)/(4\ \mathrm{mA/V^2})}$ 介于 $0.613$ 和 $0.684\ \mathrm{V}$。该范围始终高于下拉管要求的 $0.20\ \mathrm{V}$，低于 $V_{in}+|V_{THP}|$。最低输出 $1.50\ \mathrm{V}$ 高于共源共栅管饱和边界 $V_{b3}-V_{THN}=1.00\ \mathrm{V}$。
 
 尾管提供 $I_{SS}$ 时，由饱和输入管平方律得 $V_S=V_{in}+|V_{THP}|+\sqrt{I_{SS}/\beta_p}$。在 $V_{in}=2.70-0.80-\sqrt{0.20/2}\approx1.584\ \mathrm{V}$ 时，$V_S$ 达到尾管饱和边界 $V_{DD}-u_7=2.70\ \mathrm{V}$。继续增大输入，若输入对仍导通且饱和，令 $d_7=V_{DD}-V_S$ 并联立
 $$

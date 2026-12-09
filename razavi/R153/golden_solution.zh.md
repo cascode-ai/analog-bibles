@@ -4,7 +4,7 @@
 
 按小输入摆幅近似并采用静态阈值，每个输出的范围为 $V_{out,min}\approx0.444$ V 至 $V_{DD}=3$ V。单端摆幅为 2.56 V 峰峰值，差分摆幅为 5.11 V 峰峰值。
 
-- 饱和条件为 $V_{out}\ge V_{in}-V_{TH}$。在平衡电流 $I_{SS}/2$ 下，饱和区平方律给出 $V_{ov}=\sqrt{2(I_{SS}/2)/[\mu_n C_{ox}(W/L)]}\approx0.193$ V。将衬底接地时的体效应方程与 $V_P=V_{in,CM}-V_{ov}-V_{TH}$ 联立，得 $V_P\approx0.251$ V、$V_{TH}\approx0.756$ V，故 $V_{out,min}\approx V_{in,CM}-V_{TH}$。
+- 饱和条件为 $V_{out}\ge V_{in}-V_{TH}$。由表 2.1（$\mu_n=350\ \mathrm{cm^2/(V\cdot s)}$、$t_{ox}=9\ \mathrm{nm}$）换算得 $\mu_n C_{ox}\approx134\ \mu\mathrm{A/V^2}$。直流偏置忽略 $\lambda$，在平衡电流 $I_{SS}/2$ 下，饱和区平方律给出 $V_{ov}=\sqrt{2(I_{SS}/2)/[\mu_n C_{ox}(W/L)]}\approx0.193$ V。按标准 NMOS 衬底接地，将体效应方程与 $V_P=V_{in,CM}-V_{ov}-V_{TH}$ 联立，得 $V_P\approx0.251$ V、$V_{TH}\approx0.756$ V，故按图 4.11 的小输入摆幅近似得 $V_{out,min}\approx V_{in,CM}-V_{TH}$。
 - 电阻负载的支路电流趋于零时，输出上限为 $V_{DD}$。两端围绕 $(V_{DD}+V_{out,min})/2\approx1.72$ V 反向摆动，差分峰峰值为 $2(V_{DD}-V_{out,min})$。
 - 忽略体效应时，下限为 0.5 V，单端和差分摆幅分别为 2.5 V 和 5.0 V 峰峰值。
 

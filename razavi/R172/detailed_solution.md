@@ -4,6 +4,14 @@
 
 ### Step 1 — Overdrive voltages
 
+Assume standard CMOS bulk connections (NMOS bulks at ground, PMOS bulks at $V_{DD}$) and follow the standard Chapter 4 DC headroom approximation ($\lambda=0$). From Table 2.1 ($t_{ox}=9\times 10^{-9}\ \mathrm{m}$, $\varepsilon_{ox}=3.9\varepsilon_0\approx 3.45\times 10^{-11}\ \mathrm{F/m}$, $U_{On}=350\ \mathrm{cm^2/V/s}$, $U_{Op}=100\ \mathrm{cm^2/V/s}$),
+
+$$
+C_{ox}=\frac{\varepsilon_{ox}}{t_{ox}}\approx 3.84\ \mathrm{fF/\mu m^2},\qquad
+\mu_nC_{ox}\approx 134\ \mu\mathrm{A/V^2},\qquad
+\mu_pC_{ox}\approx 38.4\ \mu\mathrm{A/V^2}.
+$$
+
 At equilibrium each input device and each load carries $I_{SS}/2=0.25$ mA, and the tail carries 0.5 mA. With $\lambda=0$, the saturation square law $I_D=\beta V_{ov}^2/2$ gives $V_{ov}=\sqrt{2I_D/\beta}$, where $\beta=\mu C_{ox}(W/L)$ and $I_D$ denotes the current magnitude.
 
 Input devices $M_1$, $M_2$, with $\mu_nC_{ox}(W/L) = (134\ \mu\mathrm{A/V^2})(100) = 13.4\ \mathrm{mA/V^2}$:
@@ -90,7 +98,7 @@ The body effect matters much more here, because $P$ has risen to 1.2 V, and the 
 
 Without the body effect ($V_{TH1} = 0.7$ V throughout) the bounds would be $0.273 + 0.193 + 0.7 = 1.17$ V and $1.393 + 0.7 = 2.09$ V.
 
-At the lower bound the input devices have $V_{DS1}=V_X-V_P\approx1.120$ V, above $V_{ov1}\approx0.193$ V. At the upper bound the tail has $V_P\approx1.200$ V, above $V_{ov,SS}\approx0.273$ V. Within the bounds, $V_{in,CM}=V_P+V_{TH1}(V_P)+V_{ov1}$ increases with $V_P$, and both saturation conditions hold.
+At the lower bound the input devices have $V_{DS1}=V_X-V_P\approx1.120$ V, above $V_{ov1}\approx0.193$ V. At the upper bound the tail has $V_P\approx1.200$ V, above $V_{ov,SS}\approx0.273$ V. Within the bounds, $V_{in,CM}=V_P+V_{TH1}(V_P)+V_{ov1}$ increases with $V_P$, and both saturation conditions hold. If Table 2.1 channel-length modulation ($\lambda_n=0.1\ \mathrm{V^{-1}}$, $\lambda_p=0.2\ \mathrm{V^{-1}}$) is retained in the DC bias equations at fixed $I_{SS}=0.5$ mA, $|V_{GS3}|$ drops to about $1.507$ V ($V_X\approx 1.493$ V), shifting the bounds to about $1.21$ V and $2.43$ V.
 
 ### Result
 

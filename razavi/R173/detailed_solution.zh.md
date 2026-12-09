@@ -2,7 +2,7 @@
 
 ### 第 1 步 — 建立直流偏置方程
 
-直流偏置采用 $\lambda=0$ 的饱和区和线性区平方律。第 3 步再把题给的 $\lambda$ 用于小信号输出电导。记每支路电流为 $I$，公共源节点电压为 $p=V_P$，输入 NMOS 的过驱动电压为 $a$，漏源电压为 $q=V_X-p$。器件系数为
+按常规 CMOS 衬底连接（NMOS 衬底接地、PMOS 衬底接 $V_{DD}$），直流偏置采用 $\lambda=0$ 的饱和区和线性区平方律，第 3 步再将表 2.1 的 $\lambda$ 用于小信号输出电导。由表 2.1（$t_{ox}=9\times 10^{-9}\ \mathrm{m}$，$\varepsilon_{ox}=3.9\varepsilon_0\approx 3.45\times 10^{-11}\ \mathrm{F/m}$，$U_{On}=350\ \mathrm{cm^2/V/s}$，$U_{Op}=100\ \mathrm{cm^2/V/s}$）得 $C_{ox}=\varepsilon_{ox}/t_{ox}\approx 3.84\ \mathrm{fF/\mu m^2}$、$\mu_nC_{ox}\approx 134\ \mu\mathrm{A/V^2}$、$\mu_pC_{ox}\approx 38.4\ \mu\mathrm{A/V^2}$。记每支路电流为 $I$，公共源节点电压为 $p=V_P$，输入 NMOS 的过驱动电压为 $a$，漏源电压为 $q=V_X-p$。器件系数为
 
 $$
 \beta_n=\mu_nC_{ox}(W/L)_{1,2,SS}=13.4\ \mathrm{mA/V^2},
@@ -10,7 +10,7 @@ $$
 \beta_p=\mu_pC_{ox}(W/L)_{3,4}=0.768\ \mathrm{mA/V^2}.
 $$
 
-令 $u$ 为尾管固定的栅极过驱动电压，其栅极电压为 $V_{TH0}+u\approx0.973$ V。尾管和输入 NMOS 均在线性区时，电流方程为
+按固定栅偏置电流源模型，设尾 NMOS 栅压固定于使其饱和电流为 $I_{SS,\mathrm{nom}}=0.5\ \mathrm{mA}$ 的值。令 $u$ 为该固定栅极过驱动电压，其栅极电压为 $V_{TH0}+u\approx0.973$ V。尾管和输入 NMOS 均在线性区时，电流方程为
 
 $$
 \begin{aligned}

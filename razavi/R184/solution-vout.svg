@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 730 448" role="img" aria-labelledby="plot-title plot-desc">
  <title id="plot-title">Symmetric common-input response</title>
- <desc id="plot-desc">The symmetric response has zero differential output from 0 to 3 V.</desc>
+ <desc id="plot-desc">The symmetric response has zero differential output from 0 to VDD.</desc>
  <rect width="730" height="448" fill="#ffffff"/>
  <g fill="#203546" font-family="Segoe UI, Microsoft YaHei, sans-serif">
  
@@ -19,14 +19,10 @@
 <line x1="97" y1="158.727" x2="103" y2="158.727" stroke="#415969"/><text x="89" y="163.727" text-anchor="end">0.1</text>
 <line x1="97" y1="96.455" x2="103" y2="96.455" stroke="#415969"/><text x="89" y="101.455" text-anchor="end">0.2</text>
  <line x1="103" y1="358" x2="103" y2="364" stroke="#415969"/><text x="103" y="385" text-anchor="middle">0</text>
-<line x1="199.5" y1="358" x2="199.5" y2="364" stroke="#415969"/><text x="199.5" y="385" text-anchor="middle">0.5</text>
-<line x1="296" y1="358" x2="296" y2="364" stroke="#415969"/><text x="296" y="385" text-anchor="middle">1</text>
-<line x1="392.5" y1="358" x2="392.5" y2="364" stroke="#415969"/><text x="392.5" y="385" text-anchor="middle">1.5</text>
-<line x1="489" y1="358" x2="489" y2="364" stroke="#415969"/><text x="489" y="385" text-anchor="middle">2</text>
-<line x1="585.5" y1="358" x2="585.5" y2="364" stroke="#415969"/><text x="585.5" y="385" text-anchor="middle">2.5</text>
-<line x1="682" y1="358" x2="682" y2="364" stroke="#415969"/><text x="682" y="385" text-anchor="middle">3</text>
+<line x1="392.5" y1="358" x2="392.5" y2="364" stroke="#415969"/><text x="392.5" y="385" text-anchor="middle">Vᴅᴅ/2</text>
+<line x1="682" y1="358" x2="682" y2="364" stroke="#415969"/><text x="682" y="385" text-anchor="middle">Vᴅᴅ</text>
  </g>
- <text x="392" y="417" font-size="16" text-anchor="middle">Common input Vᵢₙ (V)</text>
+ <text x="392" y="417" font-size="16" text-anchor="middle">Common input Vᵢₙ = Vᵢₙ₁ = Vᵢₙ₂ (V)</text>
  <text x="34" y="221" font-size="16" text-anchor="middle" transform="rotate(-90 34 221)">Differential output Vₒᵤₜ (V)</text>
  
    <path d="M 103.000 221.000 L 682.000 221.000" fill="none" stroke="#086b9b" stroke-width="3.1" stroke-linecap="round"/>

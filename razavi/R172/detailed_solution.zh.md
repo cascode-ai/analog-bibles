@@ -4,6 +4,14 @@
 
 ### 第 1 步 — 过驱动电压
 
+按常规 CMOS 衬底连接（NMOS 衬底接地、PMOS 衬底接 $V_{DD}$）与教材第 4 章常规直流摆幅近似（取 $\lambda=0$）求解。由表 2.1（$t_{ox}=9\times 10^{-9}\ \mathrm{m}$，$\varepsilon_{ox}=3.9\varepsilon_0\approx 3.45\times 10^{-11}\ \mathrm{F/m}$，$U_{On}=350\ \mathrm{cm^2/V/s}$，$U_{Op}=100\ \mathrm{cm^2/V/s}$），得
+
+$$
+C_{ox}=\frac{\varepsilon_{ox}}{t_{ox}}\approx 3.84\ \mathrm{fF/\mu m^2},\qquad
+\mu_nC_{ox}\approx 134\ \mu\mathrm{A/V^2},\qquad
+\mu_pC_{ox}\approx 38.4\ \mu\mathrm{A/V^2}.
+$$
+
 平衡时每个输入器件和每个负载都流过 $I_{SS}/2=0.25$ mA，尾电流管流过 0.5 mA。当 $\lambda=0$ 时，由饱和区平方律 $I_D=\beta V_{ov}^2/2$ 得 $V_{ov}=\sqrt{2I_D/\beta}$，其中 $\beta=\mu C_{ox}(W/L)$，$I_D$ 为电流幅值。
 
 输入器件 $M_1$、$M_2$，$\mu_nC_{ox}(W/L) = (134\ \mu\mathrm{A/V^2})(100) = 13.4\ \mathrm{mA/V^2}$：
@@ -90,7 +98,7 @@ $$V_{in,CM,max} = V_X + V_{TH1} = 1.393 + 0.925 = 2.318\ \mathrm{V}.$$
 
 不考虑体效应时（始终取 $V_{TH1} = 0.7$ V），两个界限分别为 $0.273 + 0.193 + 0.7 = 1.17$ V 和 $1.393 + 0.7 = 2.09$ V。
 
-在下限处，输入管的 $V_{DS1}=V_X-V_P\approx1.120$ V，大于 $V_{ov1}\approx0.193$ V。在上限处，尾电流管的 $V_P\approx1.200$ V，大于 $V_{ov,SS}\approx0.273$ V。两限值之间，$V_{in,CM}=V_P+V_{TH1}(V_P)+V_{ov1}$ 随 $V_P$ 增大，两项饱和条件均满足。
+在下限处，输入管的 $V_{DS1}=V_X-V_P\approx1.120$ V，大于 $V_{ov1}\approx0.193$ V。在上限处，尾电流管的 $V_P\approx1.200$ V，大于 $V_{ov,SS}\approx0.273$ V。两限值之间，$V_{in,CM}=V_P+V_{TH1}(V_P)+V_{ov1}$ 随 $V_P$ 增大，两项饱和条件均满足。若在固定 $I_{SS}=0.5$ mA 的直流偏置方程中计入表 2.1 的沟道长度调制（$\lambda_n=0.1\ \mathrm{V^{-1}}$、$\lambda_p=0.2\ \mathrm{V^{-1}}$），则 $|V_{GS3}|$ 降至约 $1.507$ V（$V_X\approx 1.493$ V），允许范围移至约 $1.21$ V 和 $2.43$ V。
 
 ### 结果
 

@@ -4,7 +4,7 @@
 
 ### 第 1 步 — 大信号（large-signal）特性
 
-假设导通器件有足够的漏极电压裕量以保持饱和，取 $\lambda=0$。令 $I_{SS}$ 为尾电流，$\beta=\mu_nC_{ox}(W/L)$，$\Delta V=V_{in1}-V_{in2}$。由 $I_{D1} + I_{D2} = I_{SS}$ 和 $\Delta V = V_{GS1} - V_{GS2} = \sqrt{2I_{D1}/\beta} - \sqrt{2I_{D2}/\beta}$（相等的阈值相互抵消），两次平方并利用 $(I_{D1} - I_{D2})^2 = I_{SS}^2 - 4I_{D1}I_{D2}$：
+由于题目未给出漏极电压 $V_{DS}$ 和负载电阻 $R_D$，假设导通器件有足够的漏极电压裕量以保持饱和，并按第 4.2.2 节采用理想尾电流源 $I_{SS}$ 与 $\lambda=0$ 的饱和区平方律模型（忽略表 2.1 中的 $\lambda = 0.1\ \mathrm{V^{-1}}$）。令 $\beta=\mu_nC_{ox}(W/L)$，$\Delta V=V_{in1}-V_{in2}$。由 $I_{D1} + I_{D2} = I_{SS}$ 和 $\Delta V = V_{GS1} - V_{GS2} = \sqrt{2I_{D1}/\beta} - \sqrt{2I_{D2}/\beta}$（相等的阈值相互抵消），两次平方并利用 $(I_{D1} - I_{D2})^2 = I_{SS}^2 - 4I_{D1}I_{D2}$：
 
 $$
 \begin{aligned}
@@ -32,9 +32,13 @@ G_{m0} &= G_m(x = 0) = \beta V_{ov}\cdot\frac{2}{2} = \beta V_{ov} = \sqrt{\beta
 \end{aligned}
 $$
 
-该比值从 $x = 0$ 时的 1 单调下降到 $x = \sqrt2$（完全导向）时的 0；超过此值后一个器件截止，$G_m = 0$。
+该比值从平衡点（$x = 0$，即最大跨导 $G_{m0} = G_m(0)$）处的 1 单调下降到 $x = \sqrt2$（完全导向）时的 0；超过此值后一个器件截止，$G_m = 0$。题目所求的下降 10% 与 90% 均以该平衡最大值 $G_{m0}$ 为基准，分别对应 $G_m/G_{m0} = 0.9$ 与 $0.1$。
 
 ### 第 3 步 — 本差分对的数值
+
+由表 2.1 得 $\mu_n = \mathrm{UO} = 350\ \mathrm{cm^2/(V\cdot s)}$，$t_{ox} = \mathrm{TOX} = 9\ \mathrm{nm}$，因此
+
+$$C_{ox} = \frac{\varepsilon_{ox}}{t_{ox}} = \frac{3.9 \times 8.854\times 10^{-12}\ \mathrm{F/m}}{9\times 10^{-9}\ \mathrm{m}} \approx 3.84\ \mathrm{fF/\mu m^2}, \qquad \mu_n C_{ox} \approx 134\ \mu\mathrm{A/V^2}.$$
 
 $$
 \begin{aligned}

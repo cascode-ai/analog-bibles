@@ -2,7 +2,7 @@
 
 ### 偏置与输出节点方程
 
-令 $X$、$Y$ 为左右输出，$P$ 为输入对的共源节点，取 $I_R=(V_X-V_Y)/R_1$ 从左向右为正。输入共模为 $V_{DD}/2=1.5\ \mathrm{V}$，差分输入 $\Delta V=V_{in1}-V_{in2}=2V_{in1}-V_{DD}$ 从 $-3$ 扫到 $+3\ \mathrm{V}$。
+令 $X$、$Y$ 为左右输出，$V_{out}=V_X-V_Y$，$P$ 为输入对的共源节点，取 $I_R=(V_X-V_Y)/R_1$ 从左向右为正。采用忽略沟道长度调制与体效应（$\lambda=0$、$\gamma=0$）的平方律模型，取互补轨到轨差分扫描 $V_{in2}=V_{DD}-V_{in1}$，使输入共模保持为 $V_{DD}/2$，差分输入 $\Delta V=V_{in1}-V_{in2}=2V_{in1}-V_{DD}$ 从 $-V_{DD}$ 扫到 $+V_{DD}$。记 $\beta_n=\mu_nC_{ox}(W/L)_{1,2}$。
 
 负载和尾管的饱和电流为
 $$
@@ -25,17 +25,17 @@ $$
 I_{D1}-I_{D2}=\tfrac12\beta_n\Delta V\sqrt{4I_{SS}/\beta_n-\Delta V^2}.
 $$
 
-将较弱输入管的过驱动置零，得边界 $|\Delta V|=D=\sqrt{2I_{SS}/\beta_n}$。超出此窗口时，若尾管仍饱和，则全部 $I_{SS}$ 集中在一侧。$V_{in1}$ 较低时，$M_1$ 截止，左负载电流全部经 $R_1$ 流向右输出，故 $V_{out}=+I_{SS}R_1/2$。另一端电流反向，输出为 $-I_{SS}R_1/2$。交换输入相当于将曲线绕 $(1.5\ \mathrm{V},0)$ 中心对称。
+将较弱输入管的过驱动置零，得边界 $|\Delta V|=D=\sqrt{2I_{SS}/\beta_n}$。超出此窗口时，若尾管仍饱和，则全部 $I_{SS}$ 集中在一侧。$V_{in1}$ 较低时，$M_1$ 截止，左负载电流全部经 $R_1$ 流向右输出，故 $V_{out}=+I_{SS}R_1/2$。另一端电流反向，输出为 $-I_{SS}R_1/2$。交换输入相当于将曲线绕 $(V_{DD}/2,0)$ 中心对称。
 
 当 $z=\Delta V/D$ 在 $[-1,1]$ 内时，过渡段为 $V_{out}=-(I_{SS}R_1/2)z\sqrt{2-z^2}$。其相对 $z$ 的导数在两个边界均为零，故过渡段与两侧平台连续相接，切线斜率为零。平衡点处，电流差对 $\Delta V$ 的导数为 $g_{m1}=\sqrt{\beta_n I_{SS}}$，因此相对 $\Delta V$ 的增益为 $-g_{m1}R_1/2$，相对 $V_{in1}$ 的斜率为 $-g_{m1}R_1$。
 
 <!-- diagram: diagram-01.cir -->
 
-小信号半电路也可验证因子 2。差分激励下，$R_1$ 的中点是交流地，故每侧看到 $R_1/2$。
+小信号半电路也可验证因子 2。差分激励下，$R_1$ 的中点是交流地，故每侧看到 $R_1/2$（若计 $\lambda\neq 0$，每侧看到 $R_1/2\parallel r_{O1}\parallel r_{O3}$，且由有限输出电阻确定输出共模电平）。
 
 ### 数值示例与电压余度
 
-取 $\beta_n=2\ \mathrm{mA/V^2}$、$R_1=10\ \mathrm{k\Omega}$、$V_{b1}=1.0\ \mathrm{V}$、$V_{b2}=1.9\ \mathrm{V}$、$\beta_5=(40/9)\ \mathrm{mA/V^2}$、$\beta_p=(20/9)\ \mathrm{mA/V^2}$。代入电流公式得 $I_{SS}=0.20\ \mathrm{mA}$、$I_P=0.10\ \mathrm{mA}$。平台幅度为 $(0.20\ \mathrm{mA})(10\ \mathrm{k\Omega})/2=1.00\ \mathrm{V}$。由 $D=0.44721\ \mathrm{V}$ 得换向边界 $1.5\ \mathrm{V}\pm D/2$，即 $1.27639$、$1.72361\ \mathrm{V}$。例如 $V_{in1}=1.40\ \mathrm{V}$ 时，$z=-0.44721$，求得 $V_{out}=0.600\ \mathrm{V}$。图中横轴的中心斜率为 $-(10\ \mathrm{k\Omega})\sqrt{(2\ \mathrm{mA/V^2})(0.20\ \mathrm{mA})}=-6.325\ \mathrm{V/V}$。
+取示例参数 $V_{DD}=3\ \mathrm{V}$、$V_{THN}=0.7\ \mathrm{V}$、$|V_{THP}|=0.8\ \mathrm{V}$（$\lambda=0$、$\gamma=0$），以及 $\beta_n=2\ \mathrm{mA/V^2}$、$R_1=10\ \mathrm{k\Omega}$、$V_{b1}=1.0\ \mathrm{V}$、$V_{b2}=1.9\ \mathrm{V}$、$\beta_5=(40/9)\ \mathrm{mA/V^2}$、$\beta_p=(20/9)\ \mathrm{mA/V^2}$。代入电流公式得 $I_{SS}=0.20\ \mathrm{mA}$、$I_P=0.10\ \mathrm{mA}$。平台幅度为 $(0.20\ \mathrm{mA})(10\ \mathrm{k\Omega})/2=1.00\ \mathrm{V}$。由 $D=0.44721\ \mathrm{V}$ 得换向边界 $V_{DD}/2\pm D/2=1.5\ \mathrm{V}\pm D/2$，即 $1.27639$、$1.72361\ \mathrm{V}$。例如 $V_{in1}=1.40\ \mathrm{V}$ 时，$z=-0.44721$，求得 $V_{out}=0.600\ \mathrm{V}$。图中横轴的中心斜率为 $-(10\ \mathrm{k\Omega})\sqrt{(2\ \mathrm{mA/V^2})(0.20\ \mathrm{mA})}=-6.325\ \mathrm{V/V}$。
 
 电阻确定输出差值。为检验示例是否可行，取输出共同电平 $1.90\ \mathrm{V}$。两输出始终在 $1.40$ 与 $2.40\ \mathrm{V}$ 之间，低于 PMOS 饱和上限 $V_{b2}+|V_{THP}|=2.70\ \mathrm{V}$。换向区内，两输出都高于 NMOS 最严格的饱和下限 $1.72361\ \mathrm{V}-V_{THN}=1.02361\ \mathrm{V}$。此外，
 $$

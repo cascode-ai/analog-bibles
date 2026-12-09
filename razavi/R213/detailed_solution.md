@@ -4,7 +4,7 @@
 
 ### Step 1 — Half circuit and gain formula
 
-By symmetry each branch carries
+Assuming $V_b$ and the input bias keep $M_1$–$M_4$ in saturation, symmetry gives equal branch currents:
 
 $$I_{D1} = I_{D2} = |I_{D3}| = |I_{D4}| = \frac{I_{SS}}{2} = 0.5\ \mathrm{mA}.$$
 
@@ -18,7 +18,7 @@ $$A_v = \frac{v_{out}}{v_{in}} = -g_{m1}\left(r_{O1}\parallel r_{O3}\right).$$
 
 ### Step 2 — Transconductance of the input devices
 
-Using the saturation square law to estimate $g_{m1}$ at the fixed branch current, $g_{m1}=\sqrt{2k_nI_{D1}}$, with $k_n=\mu_n C_{ox}(W/L)$. Here $W/L=100$, so
+From Table 2.1 ($t_{ox}=9\ \mathrm{nm}$, $\mu_n=350\ \mathrm{cm^2/V/s}$), $C_{ox}=\varepsilon_{ox}/t_{ox}=(3.9\times8.854\times10^{-12}\ \mathrm{F/m})/(9\times10^{-9}\ \mathrm{m})\approx3.837\ \mathrm{fF/\mu m^2}$, giving $\mu_nC_{ox}\approx134\ \mu\mathrm{A/V^2}$ (exact $134.3\ \mu\mathrm{A/V^2}$ yields the same 3-significant-digit gain). Using the saturation square law to estimate $g_{m1}$ at the fixed branch current, $g_{m1}=\sqrt{2k_nI_{D1}}$, with $k_n=\mu_n C_{ox}(W/L)$. Here $W/L=50/0.5=100$, so
 
 $$g_{m1} = \sqrt{2\,(134\ \mu\mathrm{A/V^2})(100)(0.5\ \mathrm{mA})} = \sqrt{2\times13.4\times10^{-3}\times0.5\times10^{-3}}\ \mathrm{A/V} = \sqrt{13.4\times10^{-6}}\ \mathrm{A/V} = 3.66\ \mathrm{mS}.$$
 

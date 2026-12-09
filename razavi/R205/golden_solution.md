@@ -4,10 +4,10 @@
 
 ### Weaker cross-coupling
 
-Let $d=V_{in1}-V_{in2}=2V_{in1}-3\ \mathrm V$. For $\beta_3<\beta_5$ under the model conditions, $V_{out}$ falls as $V_{in1}$ rises and is antisymmetric about $1.5\ \mathrm V$. Its central slope is
+Assume a symmetric circuit, output polarity $V_{out}=V_X-V_Y$ (left minus right), a complementary rail-to-rail differential sweep $V_{in2}=V_{DD}-V_{in1}$ (input common mode $V_{DD}/2$), and square-law devices with $\lambda=\gamma=0$. Let $\beta_n=\mu_nC_{ox}(W/L)_{1,2}$, $\beta_5=\mu_pC_{ox}(W/L)_{5,6}$, $\beta_3=\mu_pC_{ox}(W/L)_{3,4}$, $I_{SS}$ be the saturated tail current of $M_7$, and $d=V_{in1}-V_{in2}=2V_{in1}-V_{DD}$. For $\beta_3<\beta_5$ under these conditions, $V_{out}$ falls as $V_{in1}$ rises and is antisymmetric about $V_{DD}/2$. Its central slope is
 
 $$
-\left.\frac{dV_{out}}{dV_{in1}}\right|_{1.5\,\mathrm V}
+\left.\frac{dV_{out}}{dV_{in1}}\right|_{V_{DD}/2}
 =-\frac{2g_{m1}}{g_{m5}-g_{m3}}.
 $$
 

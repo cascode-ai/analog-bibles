@@ -2,7 +2,7 @@
 
 ### 差分响应
 
-令 $X$、$Y$ 为左右输出，$P$ 为输入对的共源节点，$V_{in}=V_{in1}=V_{in2}$ 为共同输入，从 $0$ 扫到 $V_{DD}=3\ \mathrm{V}$。
+令 $X$、$Y$ 为左右输出，$P$ 为输入对的共源节点，$V_{in}=V_{in1}=V_{in2}$ 为共同输入，从 $0$ 扫到 $V_{DD}$。
 
 
 令 $I_R=(V_X-V_Y)/R_1$ 为从 $X$ 流向 $Y$ 的电流。两输出节点的电流方程为
@@ -30,6 +30,6 @@ $$
 
 $$V_{\mathrm{node}}=V_S-\big[u_p-\sqrt{u_p^2-2I/\beta_p}\big],\qquad V_S=V_{DD},\quad u_p=V_S-B,\quad B=V_{b2}+|V_{THP}|.$$
 
-例如取 $V_{b1}=1\ \mathrm{V}$、$\beta_n=2\ \mathrm{mA/V^2}$、$\beta_5=(40/9)\ \mathrm{mA/V^2}$、$\beta_p=(20/9)\ \mathrm{mA/V^2}$。当 $V_{in}=1.00\ \mathrm{V}$ 时，联立两电流式可得 $V_P=0.08236\ \mathrm{V}$、$I=0.04737\ \mathrm{mA}$。取 $V_{b2}=1.9\ \mathrm{V}$，PMOS 饱和边界为 $B=2.7\ \mathrm{V}$。取较小根得 PMOS 源漏压降为 $0.0824\ \mathrm{V}$，故 $V_X=V_Y=2.918\ \mathrm{V}$。 由 $V_P<u_5=0.30\ \mathrm{V}$、$V_{\mathrm{node}}>B$ 和 $V_{\mathrm{node}}>V_{in}-V_{THN}$ 验证所用工作区。
+作为平方律示例（$\lambda=0$、$\gamma=0$），取 $V_{DD}=3\ \mathrm{V}$、$V_{THN}=0.7\ \mathrm{V}$、$|V_{THP}|=0.8\ \mathrm{V}$、$V_{b1}=1\ \mathrm{V}$、$\beta_n=2\ \mathrm{mA/V^2}$、$\beta_5=(40/9)\ \mathrm{mA/V^2}$、$\beta_p=(20/9)\ \mathrm{mA/V^2}$。当 $V_{in}=1.00\ \mathrm{V}$ 时，联立两电流式可得 $V_P=0.08236\ \mathrm{V}$、$I=0.04737\ \mathrm{mA}$。取 $V_{b2}=1.9\ \mathrm{V}$，PMOS 饱和边界为 $B=2.7\ \mathrm{V}$。取较小根得 PMOS 源漏压降为 $0.0824\ \mathrm{V}$，故 $V_X=V_Y=2.918\ \mathrm{V}$。由 $V_P<u_5=0.30\ \mathrm{V}$、$V_{\mathrm{node}}>B$ 和 $V_{\mathrm{node}}>V_{in}-V_{THN}$ 验证所用工作区。
 
 若尾管与负载均饱和且电流精确平衡，在尾管余度满足时，输出共同电平可在 $V_{in}-V_{THN}\le V_{\mathrm{node}}\le B$ 内取值。若该区间为空，就必须采用其他工作区。题中未指定的偏置和尺寸使共同电平和相应工作区边界无法唯一确定。

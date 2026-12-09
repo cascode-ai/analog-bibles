@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 730 538" role="img" aria-labelledby="plot-title plot-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 730 562" role="img" aria-labelledby="plot-title plot-desc">
  <title id="plot-title">Non-inverting folded-cascode transfer</title>
  <desc id="plot-desc">Illustrative continuous non-inverting transfer between the minus and plus 1 V plateaus.</desc>
- <rect width="730" height="538" fill="#fff"/>
+ <rect width="730" height="562" fill="#fff"/>
  <g fill="#193849" font-family="Segoe UI, Microsoft YaHei, sans-serif">
  
  
@@ -38,8 +38,9 @@
    <g font-size="14">
     <text x="103" y="444">Example parameters</text>
     <text x="103" y="468">βₚ = 2 mA/V²</text><text x="296" y="468">Iₛₛ = 0.20 mA</text><text x="489" y="468">Iₙ = 0.30 mA</text>
-    <text x="103" y="492">Rᴅ = 5 kΩ</text>
-    <text x="103" y="516">Steering edges 1.27639 / 1.72361 V</text>
+    <text x="103" y="492">Rᴅ = 5 kΩ</text><text x="296" y="492">VDD = 3 V</text><text x="489" y="492">λ = γ = 0</text>
+    <text x="103" y="516">Vin2 = 3 V − Vin1</text><text x="296" y="516">VTHN = 0.7 V</text><text x="489" y="516">|VTHP| = 0.8 V</text>
+    <text x="103" y="540">Steering edges 1.27639 / 1.72361 V</text><text x="489" y="540">Vout = Vleft − Vright</text>
    </g>
  </g>
 </svg>

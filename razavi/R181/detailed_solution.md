@@ -2,7 +2,7 @@
 
 ### Input sweep and model
 
-Let $X$ and $Y$ be the left and right outputs, $P$ the common source node, and $V_{out}=V_X-V_Y$. The equal and opposite input drive holds $(V_{in1}+V_{in2})/2=V_{DD}/2=1.5\ \mathrm{V}$, while $\Delta V=V_{in1}-V_{in2}=2V_{in1}-V_{DD}$ varies from $-3$ to $+3\ \mathrm{V}$. Exchanging the inputs exchanges the two outputs, so the differential curve is odd about the midpoint.
+Let $X$ and $Y$ be the left and right outputs, $P$ the common source node, and $V_{out}=V_X-V_Y$. Adopt the complementary differential sweep $V_{in2}=V_{DD}-V_{in1}$ as $V_{in1}$ runs from $0$ to $V_{DD}$, which holds $(V_{in1}+V_{in2})/2=V_{DD}/2$ while $\Delta V=V_{in1}-V_{in2}=2V_{in1}-V_{DD}$ varies from $-V_{DD}$ to $+V_{DD}$. Exchanging the inputs exchanges the two outputs, so the differential curve is odd about the midpoint. Neglect channel-length modulation and body effect ($\lambda=0$, $\gamma=0$) in the square-law analysis, and define $\beta_n=\mu_nC_{ox}(W/L)_{1,2}$ and $\beta_p=\mu_pC_{ox}(W/L)_{3,4}$.
 
 First assume $M_5$ is saturated, so its current is $I_{SS}$. For the input pair, let $u_i=V_{in,i}-V_P-V_{THN}$ be the overdrive of $M_i$. For saturated, conducting input devices, $I_{Di}=\beta_n u_i^2/2$, with $u_i>0$ and $V_{\mathrm{drain},i}\ge V_{in,i}-V_{THN}$. Since $u_1-u_2=\Delta V$ and $u_1^2+u_2^2=2I_{SS}/\beta_n$, the sum of their overdrives is $\sqrt{4I_{SS}/\beta_n-\Delta V^2}$. The current split is therefore
 
@@ -41,14 +41,14 @@ KCL at $X$ gives $g_{m1}v_d/2+(g_{m3}+2/R_1)v_X=0$. As $v_{out}=2v_X$ and $d\Del
 $$
 \left.\frac{dV_{out}}{d\Delta V}\right|_0=-g_{m1}\left(\frac{1}{g_{m3}}\parallel\frac{R_1}{2}\right),
 \qquad
-\left.\frac{dV_{out}}{dV_{in1}}\right|_{1.5\ \mathrm{V}}=-2g_{m1}\left(\frac{1}{g_{m3}}\parallel\frac{R_1}{2}\right).
+\left.\frac{dV_{out}}{dV_{in1}}\right|_{V_{DD}/2}=-2g_{m1}\left(\frac{1}{g_{m3}}\parallel\frac{R_1}{2}\right).
 $$
 
 The square law gives $g_{m1}=\sqrt{\beta_n I_{SS}}$ and $g_{m3}=\sqrt{\beta_p I_{SS}}$ because each device carries $I_{SS}/2$ at balance.
 
 ### Illustrative plot and validity checks
 
-Use $\beta_n=13.4\ \mathrm{mA/V^2}$, $\beta_p=3.84\ \mathrm{mA/V^2}$, $I_{SS}=1\ \mathrm{mA}$, $R_1=2\ \mathrm{k\Omega}$ and a tail overdrive of $0.25\ \mathrm{V}$ (for example, $V_b=0.95\ \mathrm{V}$ and a tail device with $\mu_n C_{ox}(W/L)_5=32\ \mathrm{mA/V^2}$).
+For an illustrative plot, take $V_{DD}=3\ \mathrm{V}$, $V_{THN}=0.7\ \mathrm{V}$, $|V_{THP}|=0.8\ \mathrm{V}$, $\lambda=0$, $\gamma=0$, $\beta_n=13.4\ \mathrm{mA/V^2}$, $\beta_p=3.84\ \mathrm{mA/V^2}$, $I_{SS}=1\ \mathrm{mA}$, $R_1=2\ \mathrm{k\Omega}$, and a tail overdrive of $0.25\ \mathrm{V}$ (for example, $V_b=0.95\ \mathrm{V}$ and a tail device with $\mu_n C_{ox}(W/L)_5=32\ \mathrm{mA/V^2}$).
 
 The current-steering edges are at $1.5\ \mathrm{V}\pm\sqrt{I_{SS}/(2\beta_n)}$, giving $1.3068$ and $1.6932\ \mathrm{V}$. The minimum $V_P$ in that window is at balance, where $V_P=1.5\ \mathrm{V}-V_{THN}-\sqrt{I_{SS}/\beta_n}=0.527\ \mathrm{V}$. The smallest output is $1.545\ \mathrm{V}$, above the largest input drain requirement $1.6932\ \mathrm{V}-V_{THN}=0.9932\ \mathrm{V}$ in this window. On the plateaus $V_P$ rises as the active gate rises. If that input device enters triode, the relation $I_D=\frac{\beta_n}{2}[(V_{in,i}-V_{THN}-V_P)^2-(V_{in,i}-V_{THN}-V_{\mathrm{drain},i})^2]$ at a fixed drain voltage and current gives the same monotonic trend. Thus $V_P$ stays above the example tail overdrive throughout.
 

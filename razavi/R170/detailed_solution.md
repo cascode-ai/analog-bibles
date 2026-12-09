@@ -2,7 +2,14 @@
 
 ### 1. Determine the bias parameters and transconductance mismatch
 
-Let $X$ and $Y$ be the left and right drains, $P$ the common source, and $v_o=v_X-v_Y$. In this problem both loads are $R_D$. Use the small-signal model about the 1.5 V input common-mode bias, assuming the NMOS devices stay in saturation. The supply and bias voltages determine the available headroom.
+Let $X$ and $Y$ be the left and right drains, $P$ the common source, and $v_o=v_X-v_Y$. In this problem both loads are $R_D$ ($\Delta R=0$). Following the standard Chapter 4 small-signal approximation, treat $M_1$ and $M_2$ with $\lambda=0$ and $\gamma=0$, and retain $\lambda=0.1\ \mathrm{V^{-1}}$ for the tail current source output resistance $R_{SS}$.
+
+From Table 2.1 ($U_O=350\ \mathrm{cm^2/V/s}$, $t_{ox}=9\times 10^{-9}\ \mathrm{m}$, $\varepsilon_{ox}=3.9\varepsilon_0\approx 3.45\times 10^{-11}\ \mathrm{F/m}$),
+
+$$
+C_{ox}=\frac{\varepsilon_{ox}}{t_{ox}}\approx 3.84\ \mathrm{fF/\mu m^2},\qquad
+\mu_nC_{ox}=(350\ \mathrm{cm^2/V/s})(3.84\ \mathrm{fF/\mu m^2})\approx 134\ \mu\mathrm{A/V^2}.
+$$
 
 The tail transistor carries $I_{SS}=1\ \mathrm{mA}$. Its small-signal output conductance is approximately $\lambda I_{SS}$. For an input transistor, the saturation square law $I_D=\beta(V_{GS}-V_{TH})^2/2$ gives $g_m=\beta(V_{GS}-V_{TH})$. Take $V_{ov}$ and $g_m$ at the nominal per-branch current $I_D=I_{SS}/2$:
 
@@ -18,6 +25,8 @@ g_m=\beta V_{ov}\approx3.6606\ \mathrm{mS}.
 \end{aligned}
 $$
 
+Check saturation with $V_{DD}=3\ \mathrm{V}$ and $V_{in,CM}=1.5\ \mathrm{V}$: the DC drains sit at $V_X=V_Y=V_{DD}-(I_{SS}/2)R_D=2.0\ \mathrm{V}$, well above $V_{in,CM}-V_{THN}=0.8\ \mathrm{V}$, and the common source sits at $V_P=V_{in,CM}-V_{THN}-V_{ov}\approx 0.53\ \mathrm{V}$ (or about $0.43\ \mathrm{V}$ with body effect), above the tail overdrive $V_{ov,SS}=\sqrt{2I_{SS}/\beta}\approx 0.39\ \mathrm{V}$. All three NMOS transistors operate in saturation.
+
 At zero differential input the two gates share the same DC voltage, and both sources are at $P$. Choose $V_{TH2}-V_{TH1}=\Delta V_{TH}=1\ \mathrm{mV}$ to set the output polarity. Then $V_{ov1}-V_{ov2}=\Delta V_{TH}$, so
 
 $$
@@ -29,7 +38,7 @@ The relative mismatch $\Delta g_m/g_m=\Delta V_{TH}/V_{ov}$ is about 0.37%. Usin
 
 ### 2. Find the source-node voltage and both small-signal gains
 
-Let $v_{dm}=v_{in1}-v_{in2}$ and $v_{cm}=(v_{in1}+v_{in2})/2$ for the small-signal gate voltages. With input-device channel-length modulation and body effect neglected, the branch currents are
+Let $v_{dm}=v_{in1}-v_{in2}$ and $v_{cm}=(v_{in1}+v_{in2})/2$ for the small-signal gate voltages. Under the adopted Chapter 4 model (neglecting channel-length modulation and body effect in $M_1$ and $M_2$), the branch currents are
 
 $$
 i_1=g_{m1}(v_{cm}+v_{dm}/2-v_P),\qquad
@@ -68,7 +77,7 @@ The source-node correction to the differential gain is quadratic in the mismatch
 
 ### 3. Calculate the output SNR
 
-In Fig. 1 the signal drives the left gate relative to the right, so it contributes $v_{cm}=v_{dm}/2$ in addition to $v_{dm}$. Its common-mode contribution at the output is only about $1.81\ \mu\mathrm V$ peak-to-peak. The noise drives the gates equally and is converted by $A_{CM-DM}$.
+In Fig. 4.32 the signal drives the left gate relative to the right, so it contributes $v_{cm}=v_{dm}/2$ in addition to $v_{dm}$. Its common-mode contribution at the output is only about $1.81\ \mu\mathrm V$ peak-to-peak. The noise drives the gates equally and is converted by $A_{CM-DM}$.
 
 $$
 \begin{aligned}
@@ -82,3 +91,5 @@ $$
 The amplitude ratio in decibels is $20\log_{10}(\mathrm{SNR})\approx66.1\ \mathrm{dB}$. Reversing the sign of the threshold mismatch reverses the sign of the noise gain. For the one-sided connection, the output signal changes by only a few microvolts, so the reported SNR is the same at this precision.
 
 The mismatch also gives a DC output offset of magnitude $R_D(I_{D1}-I_{D2})=R_D\Delta g_m(g_{m1}+g_{m2})/(2\beta)\approx7.32\ \mathrm{mV}$ for the stated choice of polarity. A constant offset cancels in a peak-to-peak measurement.
+
+Model sensitivity: if Table 2.1 body effect ($\gamma=0.45\ \mathrm{V^{1/2}}$) is additionally included in $M_1,M_2$, the source-degeneration denominator $1+2(g_m+g_{mb})R_{SS}$ increases by about $19\%$ ($\eta\approx 0.195$), raising $\mathrm{SNR}$ to about $2.42\times 10^3$ ($67.7\ \mathrm{dB}$); also including $\lambda=0.1\ \mathrm{V^{-1}}$ in $M_1,M_2$ introduces partial cancellation between $\Delta g_m$ and $\Delta g_{ds}$ terms and raises $\mathrm{SNR}$ further. The main result above uses the standard textbook approximation for $M_1,M_2$.

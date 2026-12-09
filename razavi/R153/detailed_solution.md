@@ -18,7 +18,7 @@ V_X &\ge V_{in1} - V_{TH1}.
 \end{aligned}
 $$
 
-$V_P$ cancels: the drain may go as low as one threshold below the gate. The input swing is small, so $V_{in1} \approx V_{in,CM} = 1.2$ V and
+$V_P$ cancels: the drain may go as low as one threshold below the gate. Adopting the standard small-input-swing approximation illustrated in Fig. 4.11, take $V_{in1} \approx V_{in,CM} = 1.2$ V and
 
 $$V_{out,min} = V_{in,CM} - V_{TH1},$$
 
@@ -26,7 +26,7 @@ where $V_{TH1}$ includes the body effect. For this swing estimate, use the quies
 
 ### Step 2 — Overdrive of the input devices
 
-With matched devices at the quiescent point, $I_D=I_{SS}/2$. Use the saturation square law $I_D=\beta V_{ov}^2/2$, where $\beta=\mu_nC_{ox}(W/L)$ and $V_{ov}=V_{GS}-V_{TH}$.
+With matched devices at the quiescent point, $I_D=I_{SS}/2$. Use the saturation square law $I_D=\beta V_{ov}^2/2$, where $\beta=\mu_nC_{ox}(W/L)$ and $V_{ov}=V_{GS}-V_{TH}$, neglecting channel-length modulation ($\lambda=0$) in this DC swing estimate. From Table 2.1 ($\mu_n=350\ \mathrm{cm^2/(V\cdot s)}$, $t_{ox}=9\ \mathrm{nm}$), $C_{ox}=\varepsilon_{ox}/t_{ox}=3.9(8.854\times10^{-12}\ \mathrm{F/m})/(9\times10^{-9}\ \mathrm{m})\approx3.84\ \mathrm{fF/\mu m^2}$, so $\mu_n C_{ox}\approx134\ \mu\mathrm{A/V^2}$.
 
 Each device carries $I_{SS}/2 = 0.25$ mA, with $W/L = 50/0.5 = 100$:
 
@@ -39,7 +39,7 @@ $$
 
 ### Step 3 — Tail-node voltage and threshold with body effect
 
-At the quiescent point the grounded bulk gives $V_{SB1}=V_P$, and the gate-source voltage is $V_{in,CM}-V_P$. Thus
+Assuming standard grounded NMOS bulks, at the quiescent point $V_{SB1}=V_P$ and the gate-source voltage is $V_{in,CM}-V_P$. Thus
 
 $$
 \begin{aligned}

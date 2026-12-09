@@ -4,11 +4,11 @@
 
 ### 第 1 步 — 小信号参数
 
-令 $\beta_n=\mu_nC_{ox}(W/L)_1$、$\beta_p=\mu_pC_{ox}(W/L)_3$。直流采用饱和区平方律 $I_D=\beta V_{ov}^2/2$，因此 $V_{ov}=\sqrt{2I_D/\beta}$、$g_m=\sqrt{2\beta I_D}$。小信号模型用 $r_O\approx1/(\lambda I_D)$ 计入沟道长度调制。电流和过驱动电压均取幅值。
+由表 2.1（$t_{ox}=9\ \mathrm{nm}$、$\mu_n=350\ \mathrm{cm^2/(V\cdot s)}$、$\mu_p=100\ \mathrm{cm^2/(V\cdot s)}$），得 $C_{ox}=\varepsilon_{ox}/t_{ox}=3.9(8.854\times10^{-12}\ \mathrm{F/m})/(9\times10^{-9}\ \mathrm{m})\approx3.84\ \mathrm{fF/\mu m^2}$，从而 $\mu_n C_{ox}\approx134\ \mu\mathrm{A/V^2}$、$\mu_p C_{ox}\approx38.4\ \mu\mathrm{A/V^2}$。令 $\beta_n=\mu_nC_{ox}(W/L)_1=13.4\ \mathrm{mA/V^2}$、$\beta_p=\mu_pC_{ox}(W/L)_3=(38.4\ \mu\mathrm{A/V^2})(50/1)=1.92\ \mathrm{mA/V^2}$。采用标准 CMOS 衬底接法（NMOS 衬底接地，PMOS 衬底接 $V_{DD}$），直流采用饱和区平方律 $I_D=\beta V_{ov}^2/2$，因此 $V_{ov}=\sqrt{2I_D/\beta}$、$g_m=\sqrt{2\beta I_D}$。小信号模型用 $r_O\approx1/(\lambda I_D)$ 计入沟道长度调制。电流和过驱动电压均取幅值。
 
-平衡时每一支以及每个 PMOS 负载都流过 $I_{SS}/2 = 0.5$ mA。
+静态平衡时，偏置电压 $V_b$ 使每只处于饱和区的 PMOS 电流源负载提供 $I_{SS}/2 = 0.5$ mA，与对应输入支路电流相等。
 
-输入器件（$\mu_nC_{ox}(W/L) = (134\ \mu\mathrm{A/V^2})(50/0.5) = 13.4\ \mathrm{mA/V^2}$）：
+输入器件（$\beta_n = 13.4\ \mathrm{mA/V^2}$）：
 
 $$
 \begin{aligned}
@@ -17,7 +17,7 @@ r_{O1} &= \frac{1}{\lambda_nI_D} = \frac{1}{(0.1\ \mathrm{V^{-1}})(0.5\ \mathrm{
 \end{aligned}
 $$
 
-PMOS 负载（$\lambda_p = 0.2\ \mathrm{V^{-1}}$，对 $L = 1\ \mu$m 直接按给定值使用）：
+PMOS 负载（直接采用表 2.1 的 Level 1 固定参数 $\lambda_p = 0.2\ \mathrm{V^{-1}}$）：
 
 $$r_{O3} = \frac{1}{\lambda_pI_D} = \frac{1}{(0.2\ \mathrm{V^{-1}})(0.5\ \mathrm{mA})} = 10\ \mathrm{k}\Omega .$$
 
@@ -35,7 +35,7 @@ r_{O1}\parallel r_{O3} &= \frac{(20)(10)}{20 + 10}\ \mathrm{k}\Omega = 6.67\ \ma
 \end{aligned}
 $$
 
-这大约是采用同样尺寸的二极管连接（diode-connected）负载时增益的十倍，后者的电阻只有 $1/g_{m3}$。
+这大约是采用同样尺寸的二极管连接（diode-connected）负载时增益的十倍，后者的电阻只有 $1/g_{m3}$。若改按 $\lambda_p\propto1/L$ 从 $L=0.5\ \mu\mathrm{m}$ 换算至 $L=1\ \mu\mathrm{m}$（$\lambda_p=0.1\ \mathrm{V^{-1}}$），则 $r_{O3}=20\ \mathrm{k}\Omega$、$r_{O1}\parallel r_{O3}=10\ \mathrm{k}\Omega$，相应增益为 $|A_v|=(3.66\ \mathrm{mS})(10\ \mathrm{k}\Omega)\approx36.6\ \mathrm{V/V}$。
 
 ### 第 3 步 — 最小输入共模电平
 

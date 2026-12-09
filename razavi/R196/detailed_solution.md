@@ -6,7 +6,7 @@ Let $X$ and $Y$ be the left and right outputs, and $P$ the common NMOS source. A
 
 On the symmetric branch, the requested plot is
 
-$$V_{out}=V_X-V_Y=0,\qquad 0\le V_{in1}=V_{in2}\le3\ \mathrm V.$$
+$$V_{out}=V_X-V_Y=0,\qquad 0\le V_{in1}=V_{in2}\le V_{DD}.$$
 
 ![The symmetric zero-output branch during a common-mode sweep](/q/R196/solution-transfer.svg)
 

@@ -2,7 +2,7 @@
 
 ## 参考答案
 
-$$V_{out}=V_X-V_Y=0\ \mathrm{V}\qquad (0\le V_{in1}=V_{in2}\le 3\ \mathrm{V}).$$
+$$V_{out}=V_X-V_Y=0\ \mathrm{V}\qquad (0\le V_{in1}=V_{in2}\le V_{DD}).$$
 
 输入相等且两支路匹配时，$V_X=V_Y$，$R_1$ 中没有电流。即使共同直流电平不确定，节点方程仍强制两输出相等。
 

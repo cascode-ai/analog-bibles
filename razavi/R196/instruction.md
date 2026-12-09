@@ -1,1 +1,3 @@
-Sketch $V_{out}$ for the circuit shown in [Fig. 1] as $V_{in1}$ and $V_{in2}$ are equal and vary together from zero to $V_{DD} = 3$ V. $V_{out}$ is the differential output between the two output terminals shown (left terminal minus right terminal). The circuit is symmetric. Neglect body effect; $V_{THN} = 0.7$ V, $V_{THP} = -0.8$ V. Device sizes, $V_b$ and the tail current are not specified.
+Assuming that the circuit shown in Fig. 4.45(c) is symmetric, sketch $V_{out}$ as $V_{in1}$ and $V_{in2}$ are equal and vary from zero to $V_{DD}$.
+
+*Figure 4.45(c)*

@@ -2,12 +2,12 @@
 
 ### 第 1 步 — 求输入对电流
 
-取 $d=V_{in1}-V_{in2}$，令 $\beta_n$、$\beta_3$、$\beta_5$ 分别表示输入对管、共栅管和二极管负载的 $\mu C_{ox}W/L$。扫描保持输入共模为 1.5 V。假定尾管维持 $I_{SS}$，输入对双管导通时均处于饱和区。
+假设电路对称，取输出极性 $V_{out}=V_L-V_R$，并采用 $\lambda=\gamma=0$ 的平方律模型（大信号草图简化，忽略沟道长度调制与共栅管体效应 $g_{mb3}$）。取互补轨到轨差分扫描 $V_{in2}=V_{DD}-V_{in1}$，使输入共模保持在 $V_{DD}/2$，令 $d=V_{in1}-V_{in2}=2V_{in1}-V_{DD}$。令 $\beta_n$、$\beta_3$、$\beta_5$ 分别表示输入对管、共栅管和二极管负载的 $\mu C_{ox}W/L$。假定尾管维持 $I_{SS}$，输入对双管导通时均处于饱和区。
 
 两输入管的过驱动电压之差为 $d$，平方和为 $2I_{SS}/\beta_n$，所以过驱动电压之和为 $\sqrt{4I_{SS}/\beta_n-d^2}$。将该和乘以 $d$，所得即为 $2J/\beta_n$。
 
 $$
-d=2V_{in1}-3\ \mathrm V,\qquad d_s=\sqrt{2I_{SS}/\beta_n},\qquad
+d=2V_{in1}-V_{DD},\qquad d_s=\sqrt{2I_{SS}/\beta_n},\qquad
 J=I_{D1}-I_{D2}=
 \begin{cases}
 (\beta_n/2)d\sqrt{4I_{SS}/\beta_n-d^2},& |d|\le d_s,\\
@@ -62,7 +62,7 @@ $$
 
 ### 第 4 步 — 验算示例并绘图
 
-取 $\beta_n=\beta_3=2\ \mathrm{mA/V^2}$、$\beta_5=1\ \mathrm{mA/V^2}$、$I_{SS}=0.20$ mA、$V_{b1}=2.20$ V、$R_1=5.0$ kΩ。尾管过驱动可取 0.30 V。双管导通时，NMOS 公共源极电压至少为 $1.5\ \mathrm V-V_{THN}-\sqrt{I_{SS}/\beta_n}\approx0.484$ V。共栅管源极电压最低为 1.10 V，高于此区间内输入管的最高饱和边界 $V_{in,k}-V_{THN}\approx1.024$ V。二极管负载电压最低为 $2.2\ \mathrm V-\sqrt{2(0.16\ \mathrm{mA})/\beta_5}\approx1.634$ V，高于共栅管的饱和下限 $V_{b1}-V_{THN}=1.50$ V。完全转向后，导通侧输入管的栅压继续升高而漏压固定，因此该管可以维持 $I_{SS}$，源极仍高于尾管的饱和下限。
+取示例参数 $V_{DD}=3\ \mathrm{V}$、$V_{THN}=0.7\ \mathrm{V}$、$V_{THP}=-0.8\ \mathrm{V}$（$\lambda=\gamma=0$），以及 $\beta_n=\beta_3=2\ \mathrm{mA/V^2}$、$\beta_5=1\ \mathrm{mA/V^2}$、$I_{SS}=0.20$ mA、$V_{b1}=2.20$ V、$R_1=5.0$ kΩ。尾管过驱动可取 0.30 V。双管导通时，NMOS 公共源极电压至少为 $1.5\ \mathrm V-V_{THN}-\sqrt{I_{SS}/\beta_n}\approx0.484$ V。共栅管源极电压最低为 1.10 V，高于此区间内输入管的最高饱和边界 $V_{in,k}-V_{THN}\approx1.024$ V。二极管负载电压最低为 $V_{DD}-|V_{THP}|-\sqrt{2(0.16\ \mathrm{mA})/\beta_5}=2.2\ \mathrm V-\sqrt{2(0.16\ \mathrm{mA})/\beta_5}\approx1.634$ V，高于共栅管的饱和下限 $V_{b1}-V_{THN}=1.50$ V。完全转向后，导通侧输入管的栅压继续升高而漏压固定，因此该管可以维持 $I_{SS}$，源极仍高于尾管的饱和下限。
 
 此时 $d_s=0.44721$ V。例如在 $V_{in1}=1.40$ V 时，$d=-0.20$ V，由第 1 步得 $J=-0.120$ mA。代入第 2 步得 $z=-0.11748$ V、$I_3=0.06350$ mA 和 $V_{out}=+0.16614$ V。低输入端完全转向时，$I_3=0.040$ mA、$I_4=0.160$ mA、$V_X-V_Y=0.200$ V，满足 KCL。
 

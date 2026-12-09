@@ -8,7 +8,7 @@
 
 $$R_{SS} = r_O = \frac{1}{\lambda I_{SS}} = \frac{1}{(0.1\ \mathrm{V^{-1}})(1\ \mathrm{mA})} = 10\ \mathrm{k}\Omega .$$
 
-输入对： $\beta = \mu_nC_{ox}(W/L) = (134\ \mu\mathrm{A/V^2})(100) = 13.4\ \mathrm{mA/V^2}$，每个器件约流过 0.5 mA。由饱和区平方律 $I_D=\beta V_{ov}^2/2$ 得
+输入对：由表 2.1（$U_O = 350\ \mathrm{cm^2/V/s}$，$t_{ox} = 9\times 10^{-9}\ \mathrm{m}$，$\varepsilon_{ox} = 3.9\varepsilon_0 \approx 3.45\times 10^{-11}\ \mathrm{F/m}$）得 $C_{ox} = \varepsilon_{ox}/t_{ox} \approx 3.84\ \mathrm{fF/\mu m^2}$，从而 $\mu_n C_{ox} \approx 134\ \mu\mathrm{A/V^2}$。于是 $\beta = \mu_nC_{ox}(W/L) = (134\ \mu\mathrm{A/V^2})(100) = 13.4\ \mathrm{mA/V^2}$，每个器件约流过 0.5 mA。由饱和区平方律 $I_D=\beta V_{ov}^2/2$ 得
 
 $$V_{ov} = \sqrt{\frac{2(0.5\ \mathrm{mA})}{13.4\ \mathrm{mA/V^2}}} = 0.273\ \mathrm{V}, \qquad g_m = \beta V_{ov} = 3.66\ \mathrm{mS}.$$
 
@@ -18,7 +18,7 @@ $$\Delta g_m = g_{m1} - g_{m2} = \beta\Delta V_{TH} = (13.4\ \mathrm{mA/V^2})(1\
 
 ### 第 2 步 — 小信号模型
 
-每个晶体管都是从其漏极（$X$ 或 $Y$）到 $P$ 的电流源 $g_{mk}v_{gsk}$（忽略沟道长度调制和体效应）；$R_{SS}$ 把 $P$ 接地，相等的负载 $R_D = 2$ kΩ 把 $X$ 和 $Y$ 接到交流地。
+按教材第 4 章常规小信号简化模型，对 $M_1$、$M_2$ 忽略沟道长度调制和体效应（仅用 $\lambda$ 计算 $R_{SS}$）。因此每只输入管都是从其漏极（$X$ 或 $Y$）到 $P$ 的电流源 $g_{mk}v_{gsk}$；$R_{SS}$ 把 $P$ 接地，相等的负载 $R_D = 2$ kΩ 把 $X$ 和 $Y$ 接到交流地。
 
 <!-- diagram: diagram-01.cir -->
 
@@ -76,7 +76,7 @@ $$
 
 （等价地：$|A_{CM-DM}| = (13.4\ \mu\mathrm{S})(2\ \mathrm{k}\Omega)/74.2 = 3.61\times10^{-4}$，而 $7.32/3.61\times10^{-4} = 2.03\times10^4$。）
 
-与负载失配的情形一样，共模抑制比是两个因子的乘积：相对失配的倒数 $g_m/\Delta g_m = V_{ov}/\Delta V_{TH} = 273$，以及尾电流源对共模的负反馈（degeneration）因子 $1 + 2g_mR_{SS} = 74$。较大的过驱动电压使差分对对给定的阈值失配不那么敏感，而更好的尾电流源可以提高第二个因子。
+与负载失配的情形一样，共模抑制比是两个因子的乘积：相对失配的倒数 $g_m/\Delta g_m = V_{ov}/\Delta V_{TH} = 273$，以及尾电流源对共模的负反馈（degeneration）因子 $1 + 2g_mR_{SS} = 74$。较大的过驱动电压使差分对对给定的阈值失配不那么敏感，而更好的尾电流源可以提高第二个因子。若对 $M_1$、$M_2$ 额外计入表 2.1 体效应（$\gamma=0.45\ \mathrm{V^{1/2}}$，$V_P\approx 0.43\ \mathrm{V}$，$\eta\approx 0.195$），共模负反馈因子增至 $1+2(g_m+g_{mb})R_{SS}$，$\mathrm{CMRR}$ 升至约 $2.42\times 10^4$（$87.7\ \mathrm{dB}$）；若再对 $M_1$、$M_2$ 计入 $\lambda=0.1\ \mathrm{V^{-1}}$，$\Delta g_m$ 与 $\Delta g_{ds}$ 项会部分抵消，使 $\mathrm{CMRR}$ 进一步升高。
 
 ### 结果
 
