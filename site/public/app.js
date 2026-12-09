@@ -16,6 +16,7 @@ const STRINGS = {
     searchLabel: "Search questions",
     searchResults: "Search results",
     searchCount: (n) => `${n} matched`,
+    searchParent: "Includes whole problems where the subpart is not listed.",
     searchIndexLoading: "Loading question text…",
     searchIndexFailed: "Could not load question text.",
     searchMore: "Show more",
@@ -209,6 +210,7 @@ const STRINGS = {
     searchLabel: "搜索题目",
     searchResults: "搜索结果",
     searchCount: (n) => `找到 ${n} 道题`,
+    searchParent: "未单独收录的子题会显示对应整题。",
     searchIndexLoading: "正在加载题干索引…",
     searchIndexFailed: "题干索引加载失败。",
     searchMore: "显示更多",
@@ -729,7 +731,7 @@ $("lang-switch").addEventListener("click", () => {
   lang = lang === "en" ? "zh" : "en";
   store.set("ab.lang", lang);
   applyLanguage();
-  if (state.search && textbookReference(state.search)) loadSearch(lang === "zh");
+  if (state.search && searchReference(state.search)) loadSearch(lang === "zh");
   if (state.keyPrompt !== null) askForKey(state.keyPrompt);
   else if (!state.ready) syncUrl();
   else if (mode === "review" || state.focus) renderItem(true);
@@ -753,9 +755,38 @@ let searchTextZh = null;
 let searchLoadZh = null;
 let searchFailedZh = false;
 const hasHan = (query) => /\p{Script=Han}/u.test(query);
-const textbookReference = (query) => query.toLowerCase()
-  .match(/^(?:(razavi|gray|allen)\s+(?:problems?\s+)?)?((?:\d+(?:[.-]\d+)+|a-\d+)(?:\s*\(.*\))?)$/);
-const usesChineseIndex = (query) => hasHan(query) || (lang === "zh" && Boolean(textbookReference(query)));
+const bookAliases = {
+  razavi: "razavi", 拉扎维: "razavi", 拉札维: "razavi",
+  gray: "gray", 格雷: "gray",
+  allen: "allen", 艾伦: "allen", 艾倫: "allen",
+};
+const normalizeReference = (value) => value.normalize("NFKC").trim().toLowerCase()
+  .replace(/[‐‑–−]/g, "-").replace(/\s+/g, " ");
+const normalizeExercise = (value) => normalizeReference(value).replace(/\s*\(\s*([^()]+?)\s*\)$/, "($1)");
+
+function parseQuery(query) {
+  const value = normalizeReference(query);
+  const id = value.match(/^([rga])(\d{1,3})$/);
+  if (id) return { id: id[1] + id[2].padStart(3, "0") };
+  const reference = value.match(/^(?:(razavi|gray|allen|拉扎维|拉札维|格雷|艾伦|艾倫)\s*)?(?:problems?\s+|p\.?\s*|[习習][题題]\s*|第\s*)?(\d+(?:[.-]\d+)+|a-\d+)(?:\s*\(\s*([^()]+?)\s*\)|([a-z]))?\s*[题題]?$/);
+  if (!reference) return null;
+  const [, alias, number, inParens, suffix] = reference;
+  return { book: bookAliases[alias], number, subpart: inParens || suffix || "" };
+}
+
+let referenceCache;
+function searchReference(query) {
+  if (referenceCache?.query === query && referenceCache.index === state.all) return referenceCache.reference;
+  const reference = parseQuery(query);
+  if (reference?.subpart) {
+    const exact = reference.number + "(" + reference.subpart + ")";
+    reference.exactBooks = new Set(state.all.filter(q => normalizeExercise(q.ex) === exact).map(q => q.book));
+  }
+  referenceCache = { query, index: state.all, reference };
+  return reference;
+}
+
+const usesChineseIndex = (query) => hasHan(query) || (lang === "zh" && Boolean(searchReference(query)));
 
 function loadSearch(chinese = false) {
   const url = chinese ? window.AB?.searchZh : window.AB?.search;
@@ -783,7 +814,7 @@ function loadSearch(chinese = false) {
       if (chinese) searchLoadZh = null;
       else searchLoad = null;
       if (state.ready && state.search && usesChineseIndex(state.search) === chinese) {
-        if (textbookReference(state.search)) renderSearchResults();
+        if (searchReference(state.search)) renderSearchResults();
         else {
           refilter(state.cards[state.index]?.id);
           render(state.index);
@@ -836,14 +867,17 @@ function matches(q, { scope = state.scope, level = state.level, status = state.s
   if (status === "notes" && !(s && s[2])) return false;
   if (state.search) {
     const needle = state.search.toLowerCase();
-    // Textbook references use the light index's metadata, without needing
-    // the question texts. Match complete numbers so 7.6 cannot find 7.60;
-    // a base number includes its parenthesized subparts.
-    const problem = textbookReference(state.search);
-    if (problem) {
-      if (problem[1] && q.book !== problem[1]) return false;
-      const exercise = q.ex.toLowerCase();
-      if (exercise !== problem[2] && exercise.replace(/\s*\(.*$/, "") !== problem[2]) return false;
+    const reference = searchReference(state.search);
+    if (reference?.id) return q.id.toLowerCase() === reference.id;
+    if (reference) {
+      if (reference.book && q.book !== reference.book) return false;
+      const exercise = normalizeExercise(q.ex);
+      if (reference.subpart) {
+        const exact = reference.number + "(" + reference.subpart + ")";
+        // Each book can list subparts separately or only under the whole problem.
+        return exercise === exact || (exercise === reference.number && !reference.exactBooks.has(q.book));
+      }
+      return exercise.replace(/\s*\(.*$/, "") === reference.number;
     } else {
       const text = hasHan(needle) ? searchTextZh?.[q.id]?.toLowerCase() : q.t?.toLowerCase() ?? searchText?.[q.id];
       if (!q.id.toLowerCase().includes(needle) && !text?.includes(needle)) return false;
@@ -906,11 +940,15 @@ let searchLimit = SEARCH_PAGE_SIZE;
 function searchMessage() {
   const chinese = hasHan(state.search);
   const usesLazyIndex = chinese ? window.AB?.searchZh : state.all[0]?.t === undefined && window.AB?.search;
-  if (state.search && usesLazyIndex && !textbookReference(state.search)) {
+  const reference = searchReference(state.search);
+  if (state.search && usesLazyIndex && !reference) {
     if (chinese ? searchLoadZh : searchLoad) return t("searchIndexLoading");
     if (chinese ? searchFailedZh : searchFailed) return t("searchIndexFailed");
   }
-  return state.cards.length ? t("searchCount", num(state.cards.length)) : t("noMatch");
+  if (!state.cards.length) return t("noMatch");
+  const count = t("searchCount", num(state.cards.length));
+  const includesParent = reference?.subpart && state.cards.some(q => normalizeExercise(q.ex) === reference.number);
+  return includesParent ? count + " · " + t("searchParent") : count;
 }
 
 function searchExcerpt(q) {
