@@ -1,6 +1,30 @@
 # Changelog
 
-Notable changes to Analog Bibles, newest first, by commit date.
+Notable changes to Analog Bibles, newest first, by commit date (UTC+8).
+
+## 2026-12-09
+
+1. Made solution references self-contained by replacing textbook equation, exercise, and figure references with local explanations. After reviewing the wording changes, the maintainer approved the new versions of `R043`, `R082`, `R142`–`R144`, and `R146` ([858b3a26](https://github.com/cascode-ai/analog-bibles/commit/858b3a26cb848eb40e0985ab981e7cefc313c935)).
+
+## 2026-12-08
+
+1. Published revised Razavi solutions and the corresponding approvals from the maintainer’s workbench review for `R064`–`R148` ([#71](https://github.com/cascode-ai/analog-bibles/pull/71)).
+
+## 2026-12-07
+
+1. Published revised Razavi solutions and the corresponding approvals for `R001`–`R060` ([#69](https://github.com/cascode-ai/analog-bibles/pull/69)).
+
+## 2026-12-05
+
+1. Published reviewed Razavi solutions for `R241`–`R260` ([#67](https://github.com/cascode-ai/analog-bibles/pull/67)).
+
+## 2026-12-04
+
+1. Published reviewed Razavi solutions for `R191`–`R210`, `R211`–`R224`, and `R225`–`R240` ([#62](https://github.com/cascode-ai/analog-bibles/pull/62), [#65](https://github.com/cascode-ai/analog-bibles/pull/65), [#66](https://github.com/cascode-ai/analog-bibles/pull/66)).
+
+## 2026-12-03
+
+1. Published reviewed Razavi solutions for `R149`–`R160`, `R161`–`R170`, and `R171`–`R190` ([#59](https://github.com/cascode-ai/analog-bibles/pull/59), [#60](https://github.com/cascode-ai/analog-bibles/pull/60), [#61](https://github.com/cascode-ai/analog-bibles/pull/61)).
 
 ## 2026-12-02
 

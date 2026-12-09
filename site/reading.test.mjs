@@ -366,7 +366,7 @@ test("reading layout and existing browser behavior", { timeout: 180000 }, async 
     assert.ok(widths[2] <= widths[3]);
   });
 
-  await t.test("language, original text and review controls remain usable", async () => {
+  await t.test("language and review controls remain usable", async () => {
     await b.open("/review?scope=razavi&id=R050");
     await b.evaluate('document.getElementById("note").value="local review note"');
     await click('[data-flag="question"]');
@@ -376,11 +376,10 @@ test("reading layout and existing browser behavior", { timeout: 180000 }, async 
     assert.equal(b.reviews.length, submitted);
     assert.equal(await b.evaluate('document.querySelector("#item").dataset.qid'), "R050");
     await click("#lang-switch");
-    await b.waitFor('document.documentElement.lang === "zh-CN" && document.querySelector(".orig-toggle")?.textContent === "查看英文原文"');
+    await b.waitFor('document.documentElement.lang === "zh-CN" && document.querySelector(".q-question")?.lang === "zh"');
+    assert.equal(await b.evaluate('document.querySelector(".question-panel > h4").textContent.trim()'), "题目");
     assert.equal(await b.evaluate('document.getElementById("note").value'), "local review note");
     assert.equal(await b.evaluate('document.querySelector("[data-flag=question]").getAttribute("aria-pressed")'), "true");
-    await click(".orig-toggle");
-    await b.waitFor('document.querySelector(".orig-toggle").textContent === "查看中文译文"');
     await split();
     await click("#issue");
     await b.waitFor('document.getElementById("item").dataset.qid !== "R050"');
@@ -661,15 +660,9 @@ test("reading layout and existing browser behavior", { timeout: 180000 }, async 
     await b.evaluate('setSidebar(false);setSideWidth(260,false)');
   });
 
-  await t.test("English originals, grading and missing Chinese files use English reading typography", async () => {
+  await t.test("missing Chinese files use English reading typography", async () => {
     await b.viewport(2560,960);
     await b.open('/browse?scope=razavi&id=R377&lang=zh');
-    await b.waitFor('document.querySelector(".q-steps").lang === "zh"');
-    await click('.orig-toggle');
-    await b.waitFor('document.querySelector(".q-steps").lang === "en"');
-    assert.equal(await b.evaluate('document.documentElement.lang'),"zh-CN");
-    assert.equal(await b.evaluate('document.querySelector(".q-answer").lang'),"en");
-    await click('.orig-toggle');
     await b.waitFor('document.querySelector(".q-steps").lang === "zh"');
     await b.evaluate('(async () => {const q=state.cards[state.index],files=await bundle(q),original=bundle;bundle=async()=>Object.fromEntries(Object.entries(files).filter(([name])=>!name.endsWith(".zh.md")));try {await fillCard(document.getElementById("item"),q);} finally {bundle=original;} })()');
     for (const selector of [".q-question",".q-answer",".q-steps",".grading .md"]) {

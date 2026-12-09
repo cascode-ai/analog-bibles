@@ -12,7 +12,19 @@ test("review label in Browse, Review and focused reading, both languages and nar
   ]) {
     await b.viewport(width, 960);
     await b.open(url);
-    assert.equal(await b.evaluate('document.querySelector(".review-status").textContent'), label);
+    const header = 'document.querySelector("[data-qid=R377] > .head")';
+    await b.waitFor(header);
+    const links = await b.evaluate(`(() => {
+      const head = ${header};
+      const label = head.querySelector(".review-status");
+      const history = head.querySelector(".revision-history");
+      return { label: label.textContent, tag: label.tagName, tabIndex: label.tabIndex, history: history.href, historyLabel: history.textContent };
+    })()`);
+    assert.equal(links.label, label);
+    assert.equal(links.tag, "SPAN");
+    assert.equal(links.tabIndex, -1);
+    assert.equal(links.history, "https://github.com/cascode-ai/analog-bibles/commits/main/razavi/R377/");
+    assert.equal(links.historyLabel, label === "未审核" ? "修订历史" : "Revision history");
     assert.equal(await b.evaluate('document.querySelector(".review-status").parentElement.matches(".head")'), true);
     assert.equal(await b.evaluate('document.querySelector(".solution-tabs .review-status")'), null);
     for (const key of ["answer", "detailed", "grading"]) {
@@ -22,6 +34,16 @@ test("review label in Browse, Review and focused reading, both languages and nar
     assert.equal(await b.evaluate('document.querySelectorAll(".ai-note").length'), 0);
     assert.equal(await b.evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
   }
+  await b.viewport(390, 844);
+  await b.open("/browse?scope=razavi&id=R001&view=focus&lang=en");
+  assert.equal(await b.evaluate('document.querySelector(".head .review-status")'), null);
+  assert.equal(await b.evaluate('document.querySelector(".head .revision-history").href'),
+    "https://github.com/cascode-ai/analog-bibles/commits/main/razavi/R001/");
+
+  await b.open("/browse?scope=gray&id=grsim-04-19&view=focus&lang=en");
+  assert.equal(await b.evaluate('document.querySelector(".head .revision-history").href'),
+    "https://github.com/cascode-ai/analog-bibles/commits/main/gray/grsim-04-19/");
+
   // The whole-question header is independent of detailed solution availability.
   for (const status of [undefined, "UNREVIEWED", "IN_REVIEW", "NEEDS_REVISION", "APPROVED"]) {
     for (const sol of [0, 1]) {

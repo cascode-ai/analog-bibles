@@ -1,6 +1,24 @@
 # 答案审核状态
 
-`review-status.json` 是独立的内部审核清单，不修改题目 Markdown，不读取独立审核工作区，不包含 Gemini 报告、聊天记录或 PDF 批次。初始清单为空，所有题目均未审核。
+## 审核说明
+
+[English](#how-review-works)
+
+AI 参与起草解答。维护者在审阅台检查题目与解答，确认通过后再批量上传批准记录。批量上传发布的是维护者已经作出的决定。部分历史记录里的本地占位账号来自这套批量上传流程。
+
+批准对应整道题的特定版本，涵盖题干、答案、评分说明、译文及配图等题目目录内的文件。目录中任一文件新增、删除或更改，都会使原批准失效。当前版本有有效批准时，题头会省略「未审核」标签。审核由项目维护者完成，内容仍可能有误。发现问题可以使用题目旁的「反馈此题」。
+
+## How review works
+
+[中文](#审核说明)
+
+AI helps draft the solutions. A maintainer checks the problem and solution in the review workbench, then uploads the approval records in batches. The upload publishes decisions the maintainer has already made. Some historical records retain a local placeholder account from that batch workflow.
+
+Each approval covers a specific version of the whole problem, including its statement, answers, grading notes, translations, figures, and other files in the problem folder. Adding, removing, or changing any file invalidates the approval. The reader omits the “Unreviewed” label when the current version has a valid approval. The review is performed by a project maintainer, and errors can still remain. Use “Report a problem” on the question to flag an error.
+
+## 审核清单
+
+`review-status.json` 是独立的审核清单，不修改题目 Markdown，不读取独立审核工作区，不包含 Gemini 报告、聊天记录或 PDF 批次。
 
 ## 数据结构
 
@@ -9,7 +27,7 @@
 - `UNREVIEWED`：未审核，也是缺省状态。
 - `IN_REVIEW`：审核中。
 - `NEEDS_REVISION`：待修订。
-- `APPROVED`：经人工明确批准，且范围、身份、时间及所有哈希校验有效。
+- `APPROVED`：记录人工批准决定，且批准范围、身份字段、时间及所有哈希通过格式或内容校验。
 
 示意记录（占位哈希无效，不能直接作为批准记录使用）：
 
@@ -51,7 +69,7 @@
 
 3. 将快照和批准记录写入清单，执行 `npm run review:check` 及 `npm test`，按正常代码审阅流程验收。不得将未审内容的哈希直接刷新以消除失效状态。
 
-本地清单是人工声明，无法验证填写者是否真正进行了人工审核；身份和批准真实性依赖仓库权限与代码审阅。现有网站审阅表单、评论或评分不会写入此清单，也不会自动批准答案。无需 AI API、数据库迁移或后台服务。
+清单保存人工批准声明。构建校验可核对内容版本与记录格式，审核过程与身份需要通过人工记录和代码审阅确认。线上审阅表单的投票、评论和评分不直接写入清单。维护者发布批准记录后，网站才会使用清单中的有效状态。
 
 ## 构建与校验
 

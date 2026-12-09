@@ -71,12 +71,6 @@ test('localized answers and grading notes use the same language', { timeout: 180
         await b.evaluate(`document.querySelector('${card} [data-solution-tab="answer"]').click()`);
       };
       await verify('zh');
-      if (n === 1) {
-        await b.evaluate(`document.querySelector('${card} .orig-toggle').click()`);
-        await verify('en');
-        await b.evaluate(`document.querySelector('${card} .orig-toggle').click()`);
-        await verify('zh');
-      }
       await b.evaluate('document.getElementById("lang-switch").click()');
       await verify('en');
     });

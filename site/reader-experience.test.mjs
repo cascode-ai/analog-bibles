@@ -116,7 +116,6 @@ test('Study mode keeps solutions hidden until each question is revealed', { time
     await waitForQuestion('R006');
     assert.equal(await hidden(), true);
     assert.equal(await b.evaluate(`document.querySelector('${reveal}').textContent`), '揭晓答案');
-    await b.evaluate('const original = document.querySelector(".orig-toggle"); original.click(); original.click()');
     await b.waitFor('document.querySelector(".q-question").lang === "zh" && activeReader?.ready');
     assert.equal(await hidden(), true);
     await click(reveal);
@@ -226,7 +225,7 @@ test('responsive reading context, navigation and bookmarks', { timeout: 120000 }
     await b.waitFor('document.querySelector("[data-reader-overflow]").scrollLeft>0');
     assert.equal(await b.evaluate('state.cards[state.index].id'), 'R001');
   });
-  await t.test('sticky question heading masks scrolling content and keeps the original toggle usable', async () => {
+  await t.test('sticky question heading masks scrolling content', async () => {
     await b.viewport(1024, 640);
     await b.open('/browse?id=R196&lang=zh');
     await ready();
@@ -250,10 +249,6 @@ test('responsive reading context, navigation and bookmarks', { timeout: 120000 }
     assert.equal(heading.textBehindHeading, true);
     assert.match(heading.background, /^rgb\(/);
     assert.equal(heading.background, heading.pageBackground);
-    await click('.question-panel .orig-toggle');
-    await b.waitFor('document.querySelector(".q-question").lang === "en"');
-    await click('.question-panel .orig-toggle');
-    await b.waitFor('document.querySelector(".q-question").lang === "zh"');
   });
   await t.test('sticky answer navigation masks scrolling content', async () => {
     for (const theme of ['light']) for (const width of [390, 1440]) {
