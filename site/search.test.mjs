@@ -45,7 +45,7 @@ function app(fetchResponse = () => new Promise(() => {})) {
 function search(query, options = {}, data = index, loadedTexts = null) {
   const { state, matches, setSearchText } = app();
   setSearchText(loadedTexts);
-  Object.assign(state, options, { search: query });
+  Object.assign(state, options, { all: data, search: query });
   return data.filter((q) => matches(q)).map((q) => q.id);
 }
 
@@ -81,6 +81,29 @@ test("textbook references accept problem or problems before the number", () => {
   assert.deepEqual(search("razavi problems 7.6"), ["R333", "R334", "R335", "R336", "R337", "R338"]);
   assert.deepEqual(search("razavi problems 7.600"), []);
   assert.deepEqual(search("Allen problems 5.3-3", { scope: "razavi" }), []);
+});
+
+test("recognizes common English and Chinese question-number spellings", () => {
+  for (const query of ["P7.6", "Problem 7.6", "习题 7.6", "第７．６题"]) {
+    assert.deepEqual(search(query, { scope: "razavi" }), search("Razavi 7.6"));
+  }
+  for (const query of ["Gray 1.1a", "Gray 1.1 (a)", "格雷 第１．１（ａ）题"]) {
+    assert.deepEqual(search(query), ["G001"]);
+  }
+  assert.deepEqual(search("拉扎维习题７．６"), search("Razavi 7.6"));
+  assert.deepEqual(search("Ｇ45"), ["G045"]);
+  assert.deepEqual(search("g45", { scope: "razavi" }), []);
+});
+
+test("falls back to the whole problem only when a subpart is not indexed in its book", () => {
+  assert.deepEqual(search("2.16(a)").sort(), ["G045", "R044"]);
+  assert.deepEqual(search("Razavi 2.16a"), ["R044"]);
+  assert.deepEqual(search("Gray 1.1(a)", { level: "hard" }), []);
+  const data = ["7.6", "7.60", "7.6-1", "7.6(b)"].map((ex, i) => ({
+    id: `R${i}`, book: "razavi", level: "easy", ex,
+  }));
+  assert.deepEqual(search("7.6a", {}, data), ["R0"]);
+  assert.deepEqual(search("7.6b", {}, data), ["R3"]);
 });
 
 test("bare exercise numbers work with each selected textbook", () => {
