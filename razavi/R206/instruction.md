@@ -1,1 +1,3 @@
-For the circuit shown in [Fig. 1] (diode-connected PMOS loads $M_5$, $M_6$ in parallel with the cross-coupled pair $M_3$, $M_4$), with λ = 0, obtain an expression for the small-signal differential voltage gain $V_{out}/(V_{in1} - V_{in2})$, $V_{out}$ being the left output minus the right output. What is the voltage gain if $W_{3,4} = 0.8W_{5,6}$ (equal channel lengths)? Express the result in terms of $g_{m1}$ and $g_{m5}$ (and, if you wish, device parameters).
+Consider the circuit shown in Fig. 4.46. If $\lambda = 0$, obtain an expression for the voltage gain. What is the voltage gain if $W_{3,4} = 0.8 W_{5,6}$?
+
+*Figure 4.46*

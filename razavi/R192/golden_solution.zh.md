@@ -2,7 +2,7 @@
 
 ## 参考答案
 
-$$V_{out}=0\ \mathrm{V}\qquad(0\le V_{in1}=V_{in2}\le 3\ \mathrm{V}).$$
+$$V_{out}=0\ \mathrm{V}\qquad(0\le V_{in1}=V_{in2}\le V_{DD}).$$
 
 两支路满足相同的电流平衡。图示零线为对称响应，也适用于理想模型无法唯一确定单个输出电压的偏置点。
 

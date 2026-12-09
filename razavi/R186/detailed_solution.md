@@ -2,7 +2,7 @@
 
 ### Differential response
 
-Let $X$ and $Y$ denote the left and right outputs, $P$ the common input-pair source, and $V_{in}=V_{in1}=V_{in2}$ the common input. It varies from $0$ to $V_{DD}=3\ \mathrm{V}$.
+Let $X$ and $Y$ denote the left and right outputs, $P$ the common input-pair source, and $V_{in}=V_{in1}=V_{in2}$ the common input. It varies from $0$ to $V_{DD}$.
 
 
 Let $I_R=(V_X-V_Y)/R_1$ flow from $X$ to $Y$. The output-node equations are
@@ -30,6 +30,6 @@ where $u_5=V_{b1}-V_{THN}$, $\beta_n=\mu_n C_{ox}(W/L)_{1,2}$ and $\beta_5=\mu_n
 
 $$V_{\mathrm{node}}=V_S-\big[u_p-\sqrt{u_p^2-2I/\beta_p}\big],\qquad V_S=V_{DD},\quad u_p=V_S-B,\quad B=V_{b2}+|V_{THP}|.$$
 
-For example, take $V_{b1}=1\ \mathrm{V}$, $\beta_n=2\ \mathrm{mA/V^2}$, $\beta_5=(40/9)\ \mathrm{mA/V^2}$ and $\beta_p=(20/9)\ \mathrm{mA/V^2}$. At $V_{in}=1.00\ \mathrm{V}$ the two current equations yield $V_P=0.08236\ \mathrm{V}$ and $I=0.04737\ \mathrm{mA}$. With $V_{b2}=1.9\ \mathrm{V}$, the PMOS threshold boundary is $B=2.7\ \mathrm{V}$. The smaller root gives a $0.0824\ \mathrm{V}$ PMOS drop, so $V_X=V_Y=2.918\ \mathrm{V}$. The assumed regions hold: $V_P<u_5=0.30\ \mathrm{V}$, $V_{\mathrm{node}}>B$ and $V_{\mathrm{node}}>V_{in}-V_{THN}$.
+For an illustrative square-law example ($\lambda=0$, $\gamma=0$), take $V_{DD}=3\ \mathrm{V}$, $V_{THN}=0.7\ \mathrm{V}$, $|V_{THP}|=0.8\ \mathrm{V}$, $V_{b1}=1\ \mathrm{V}$, $\beta_n=2\ \mathrm{mA/V^2}$, $\beta_5=(40/9)\ \mathrm{mA/V^2}$ and $\beta_p=(20/9)\ \mathrm{mA/V^2}$. At $V_{in}=1.00\ \mathrm{V}$ the two current equations yield $V_P=0.08236\ \mathrm{V}$ and $I=0.04737\ \mathrm{mA}$. With $V_{b2}=1.9\ \mathrm{V}$, the PMOS threshold boundary is $B=2.7\ \mathrm{V}$. The smaller root gives a $0.0824\ \mathrm{V}$ PMOS drop, so $V_X=V_Y=2.918\ \mathrm{V}$. The assumed regions hold: $V_P<u_5=0.30\ \mathrm{V}$, $V_{\mathrm{node}}>B$ and $V_{\mathrm{node}}>V_{in}-V_{THN}$.
 
 If the tail and loads saturate with exact current balance, the common level may take any value in the interval $V_{in}-V_{THN}\le V_{\mathrm{node}}\le B$, provided the tail also has sufficient headroom. An empty interval requires a different device region. The unspecified bias and device sizes leave the common level and its region boundaries undetermined.

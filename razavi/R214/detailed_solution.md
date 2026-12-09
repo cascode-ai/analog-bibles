@@ -8,7 +8,7 @@ Each branch carries
 
 $$I_D = \frac{I_{SS}}{2} = 0.5\ \mathrm{mA},$$
 
-and with $W/L = 50/0.5 = 100$,
+From Table 2.1 ($t_{ox}=9\ \mathrm{nm}$, $\mu_n=350\ \mathrm{cm^2/V/s}$, $\mu_p=100\ \mathrm{cm^2/V/s}$), $C_{ox}=\varepsilon_{ox}/t_{ox}=(3.9\times8.854\times10^{-12}\ \mathrm{F/m})/(9\times10^{-9}\ \mathrm{m})\approx3.837\ \mathrm{fF/\mu m^2}$, giving $\mu_nC_{ox}\approx134\ \mu\mathrm{A/V^2}$ and $\mu_pC_{ox}\approx38.4\ \mu\mathrm{A/V^2}$ (exact $134.3$ and $38.37\ \mu\mathrm{A/V^2}$ shift the voltages below by less than $0.3\ \mathrm{mV}$). With $W/L = 50/0.5 = 100$,
 
 $$k_n = \mu_nC_{ox}\frac WL = 13.4\ \mathrm{mA/V^2}, \qquad k_p = \mu_pC_{ox}\frac WL = 3.84\ \mathrm{mA/V^2}.$$
 

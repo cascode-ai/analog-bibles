@@ -4,7 +4,7 @@
 
 The equal gate voltages and matched branches give equal output voltages. The resistor string carries zero current.
 
-$$V_{out}=V_X-V_Y=0,\qquad 0\le V_{in1}=V_{in2}\le3\ \mathrm{V}.$$
+$$V_{out}=V_X-V_Y=0,\qquad 0\le V_{in1}=V_{in2}\le V_{DD}.$$
 
 ![Zero differential output during the common-mode sweep](/q/R188/solution-transfer.svg)
 

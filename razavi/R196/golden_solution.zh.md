@@ -4,7 +4,7 @@
 
 输入相等时，匹配电路存在 $V_X=V_Y$ 的解。在此对称分支上，两输出端的 KCL 相同，因此全程差分输出为零。
 
-$$V_{out}=V_X-V_Y=0,\qquad 0\le V_{in1}=V_{in2}\le3\ \mathrm V.$$
+$$V_{out}=V_X-V_Y=0,\qquad 0\le V_{in1}=V_{in2}\le V_{DD}.$$
 
 ![共模输入扫描时差分输出为零的对称分支](/q/R196/solution-transfer.zh.svg)
 

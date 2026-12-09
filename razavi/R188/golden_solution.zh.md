@@ -4,7 +4,7 @@
 
 两输入栅压相等且支路匹配，两个输出电压相同，电阻链电流为零。
 
-$$V_{out}=V_X-V_Y=0,\qquad 0\le V_{in1}=V_{in2}\le3\ \mathrm{V}.$$
+$$V_{out}=V_X-V_Y=0,\qquad 0\le V_{in1}=V_{in2}\le V_{DD}.$$
 
 ![共模扫描期间差分输出为零](/q/R188/solution-transfer.zh.svg)
 

@@ -1,10 +1,10 @@
 # Detailed solution - R174
 
-**Approach:** A threshold mismatch makes $g_{m1} \neq g_{m2}$, which with resistive loads converts a common-mode input into a differential output. Here, however, each diode load's resistance $1/g_{m3}$ depends on the current of *its own* branch. Analyse the common-mode response exactly under the stated model (square law, no channel-length modulation or body effect in $M_1$–$M_4$), with large-signal equations and with the small-signal model, then compare with the standard estimate that treats the two loads as equal fixed resistors.
+**Approach:** A threshold mismatch makes $g_{m1} \neq g_{m2}$, which with resistive loads converts a common-mode input into a differential output. Here, however, each diode load's resistance $1/g_{m3}$ depends on the current of *its own* branch. Assuming all transistors are biased in saturation, first analyse the common-mode response under the ideal Chapter 4 square-law model (neglecting channel-length modulation and body effect in $M_1$–$M_4$, while retaining $R_{SS}$ for the tail NMOS) using both large-signal and small-signal equations; then compare with the standard equal-fixed-load estimate and the finite-$r_O$ extension from Table 2.1.
 
 ### Step 1 — Bias quantities
 
-To estimate the nominal bias, take $I_D\approx I_{SS}/2=0.25$ mA. With a threshold mismatch, the actual branch currents differ. In either branch, the saturated square law is $I_D=\beta V_{ov}^2/2$ and $g_m=\beta V_{ov}$.
+From Table 2.1 ($t_{ox}=9\ \mathrm{nm}$, $\mu_n=350\ \mathrm{cm^2/(V\cdot s)}$, $\mu_p=100\ \mathrm{cm^2/(V\cdot s)}$), the gate-oxide capacitance per unit area is $C_{ox}=\varepsilon_{ox}/t_{ox}=3.9(8.854\times10^{-12}\ \mathrm{F/m})/(9\times10^{-9}\ \mathrm{m})\approx3.84\ \mathrm{fF/\mu m^2}$, so $\mu_n C_{ox}\approx134\ \mu\mathrm{A/V^2}$ and $\mu_p C_{ox}\approx38.4\ \mu\mathrm{A/V^2}$. To estimate the nominal bias, take $I_D\approx I_{SS}/2=0.25$ mA. With a threshold mismatch, the actual branch currents differ. In either branch, the saturated square law is $I_D=\beta V_{ov}^2/2$ and $g_m=\beta V_{ov}$.
 
 $$\beta_n = \mu_nC_{ox}(W/L)_{1,2} = (134\ \mu\mathrm{A/V^2})(100) = 13.4\ \mathrm{mA/V^2}, \qquad \beta_p = \mu_pC_{ox}(W/L)_{3,4} = (38.4\ \mu\mathrm{A/V^2})(20) = 0.768\ \mathrm{mA/V^2},$$
 
@@ -65,7 +65,7 @@ $$v_X-v_Y=-\sqrt{\frac{\beta_n}{\beta_p}}(v_{in1}-v_{in2}).$$
 
 The source perturbation cancels for any $R_{SS}$. For common-mode drive $v_{in1}=v_{in2}$, so $A_{CM-DM}=0$. For differential drive, $|A_{DM}|\approx4.18$ V/V. Hence
 
-$$\mathrm{CMRR} = \frac{|A_{DM}|}{|A_{CM-DM}|} \to \infty\quad\text{(under the stated model)}.$$
+$$\mathrm{CMRR} = \frac{|A_{DM}|}{|A_{CM-DM}|} \to \infty\quad\text{(ideal square-law model for }M_1\text{--}M_4\text{)}.$$
 
 ### Step 4 — The standard estimate (equal, fixed load resistances)
 
@@ -90,11 +90,11 @@ $$
 
 This estimate ignores that each diode's $1/g_m$ tracks its own current, the very effect that gives perfect cancellation in Step 3.
 
-For an illustrative extension, retain the square-law DC bias and add incremental $r_O$ for $M_1$–$M_4$, using $\lambda_n=0.1$ and $\lambda_p=0.2\ \mathrm{V^{-1}}$. The shunt conductances scale as $I_D$, whereas the diode transconductance scales as $\sqrt{I_D}$. The branch gains can then differ. The approximate CMRR for these additional assumptions is $1.8\times10^4$ (about 85 dB).
+Including the Table 2.1 channel-length modulation parameters ($\lambda_n=0.1\ \mathrm{V^{-1}}$ and $\lambda_p=0.2\ \mathrm{V^{-1}}$) as incremental output resistances $r_O$ for $M_1$–$M_4$ while keeping the square-law DC bias causes the shunt conductances to scale as $I_D$, whereas the diode transconductance scales as $\sqrt{I_D}$. The branch gains then differ slightly, and solving the small-signal nodal equations gives $\mathrm{CMRR}\approx1.83\times10^4$ (about 85.3 dB). Similarly, retaining body effect in $M_1$ and $M_2$ from Table 2.1 increases the tail common-mode degeneration factor and raises the equal-load estimate to about $2.4\times10^4$.
 
 ### Result
 
-Under the stated model (square law, no channel-length modulation or body effect in $M_1$–$M_4$), the threshold mismatch causes no common-mode-to-differential conversion: $V_X - V_Y = \sqrt{\beta_n/\beta_p}\,(V_{TH1} - V_{TH2})$ is independent of the input common-mode level. So $A_{CM-DM} = 0$ and the CMRR is infinite. The mismatch only produces a fixed differential offset of about $4.18\times 1\ \mathrm{mV} \approx 4.2$ mV.
+Assuming all transistors are saturated and neglecting channel-length modulation and body effect in $M_1$–$M_4$ (ideal square-law model), the threshold mismatch causes no common-mode-to-differential conversion: $V_X - V_Y = \sqrt{\beta_n/\beta_p}\,(V_{TH1} - V_{TH2})$ is independent of the input common-mode level. So $A_{CM-DM} = 0$ and the CMRR is infinite. The mismatch only produces a fixed differential offset of about $4.18\times 1\ \mathrm{mV} \approx 4.2$ mV.
 
 The standard estimate, which gives both sides the same load $1/g_{m3}$, is
 

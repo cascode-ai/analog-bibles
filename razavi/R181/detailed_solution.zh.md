@@ -2,7 +2,7 @@
 
 ### 输入扫描与器件模型
 
-以 $X$、$Y$ 表示左右输出，$P$ 表示共源节点，$V_{out}=V_X-V_Y$。两个输入反向等速变化，故 $(V_{in1}+V_{in2})/2=V_{DD}/2=1.5\ \mathrm{V}$，而 $\Delta V=V_{in1}-V_{in2}=2V_{in1}-V_{DD}$ 从 $-3$ 变到 $+3\ \mathrm{V}$。对换两输入会对换两输出，所以差分曲线相对扫描中点呈奇对称。
+以 $X$、$Y$ 表示左右输出，$P$ 表示共源节点，$V_{out}=V_X-V_Y$。取互补差分扫描 $V_{in2}=V_{DD}-V_{in1}$（$V_{in1}$ 从 $0$ 变到 $V_{DD}$），使 $(V_{in1}+V_{in2})/2=V_{DD}/2$，而 $\Delta V=V_{in1}-V_{in2}=2V_{in1}-V_{DD}$ 从 $-V_{DD}$ 变到 $+V_{DD}$。对换两输入会对换两输出，所以差分曲线相对扫描中点呈奇对称。平方律分析中忽略沟道长度调制与体效应（$\lambda=0$、$\gamma=0$），并令 $\beta_n=\mu_nC_{ox}(W/L)_{1,2}$、$\beta_p=\mu_pC_{ox}(W/L)_{3,4}$。
 
 先设 $M_5$ 饱和，尾电流为 $I_{SS}$。令 $u_i=V_{in,i}-V_P-V_{THN}$ 为输入管 $M_i$ 的过驱动电压。输入管导通且饱和时，$I_{Di}=\beta_n u_i^2/2$，条件为 $u_i>0$ 且 $V_{\mathrm{drain},i}\ge V_{in,i}-V_{THN}$。由 $u_1-u_2=\Delta V$ 及 $u_1^2+u_2^2=2I_{SS}/\beta_n$，可得过驱动之和为 $\sqrt{4I_{SS}/\beta_n-\Delta V^2}$，进而有
 
@@ -41,14 +41,14 @@ $$
 $$
 \left.\frac{dV_{out}}{d\Delta V}\right|_0=-g_{m1}\left(\frac{1}{g_{m3}}\parallel\frac{R_1}{2}\right),
 \qquad
-\left.\frac{dV_{out}}{dV_{in1}}\right|_{1.5\ \mathrm{V}}=-2g_{m1}\left(\frac{1}{g_{m3}}\parallel\frac{R_1}{2}\right).
+\left.\frac{dV_{out}}{dV_{in1}}\right|_{V_{DD}/2}=-2g_{m1}\left(\frac{1}{g_{m3}}\parallel\frac{R_1}{2}\right).
 $$
 
 平方律给出 $g_{m1}=\sqrt{\beta_n I_{SS}}$、$g_{m3}=\sqrt{\beta_p I_{SS}}$，因为平衡时两管各自流过 $I_{SS}/2$。
 
 ### 示例曲线与适用条件验证
 
-图中取 $\beta_n=13.4\ \mathrm{mA/V^2}$、$\beta_p=3.84\ \mathrm{mA/V^2}$、$I_{SS}=1\ \mathrm{mA}$、$R_1=2\ \mathrm{k\Omega}$，尾管过驱动取 $0.25\ \mathrm{V}$（例如 $V_b=0.95\ \mathrm{V}$，且尾管 $\mu_n C_{ox}(W/L)_5=32\ \mathrm{mA/V^2}$）。
+示例图取 $V_{DD}=3\ \mathrm{V}$、$V_{THN}=0.7\ \mathrm{V}$、$|V_{THP}|=0.8\ \mathrm{V}$、$\lambda=0$、$\gamma=0$、$\beta_n=13.4\ \mathrm{mA/V^2}$、$\beta_p=3.84\ \mathrm{mA/V^2}$、$I_{SS}=1\ \mathrm{mA}$、$R_1=2\ \mathrm{k\Omega}$，尾管过驱动取 $0.25\ \mathrm{V}$（例如 $V_b=0.95\ \mathrm{V}$，且尾管 $\mu_n C_{ox}(W/L)_5=32\ \mathrm{mA/V^2}$）。
 
 电流换向的两个边界为 $1.5\ \mathrm{V}\pm\sqrt{I_{SS}/(2\beta_n)}$，即 $1.3068$ 和 $1.6932\ \mathrm{V}$。换向区内，$V_P$ 在平衡时取最小值 $V_P=1.5\ \mathrm{V}-V_{THN}-\sqrt{I_{SS}/\beta_n}=0.527\ \mathrm{V}$。最小输出为 $1.545\ \mathrm{V}$，高于换向区内最严格的输入管漏极电压要求 $1.6932\ \mathrm{V}-V_{THN}=0.9932\ \mathrm{V}$。在平台区，$V_P$ 随导通管栅压升高而上升。即使该输入管进入线性区，在固定漏压和电流下，关系式 $I_D=\frac{\beta_n}{2}[(V_{in,i}-V_{THN}-V_P)^2-(V_{in,i}-V_{THN}-V_{\mathrm{drain},i})^2]$ 也给出同样的单调趋势。因此整个示例扫描中，$V_P$ 均高于尾管过驱动。
 

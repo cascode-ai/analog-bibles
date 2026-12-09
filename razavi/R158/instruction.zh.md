@@ -1,1 +1,13 @@
-某差分对（differential pair）的输入 NMOS 器件 $W/L = 50/0.5$（μm），尾电流（tail current）为 1 mA。假设尾电流源是理想的，器件服从平方律（square law），λ = 0，$\mu_nC_{ox} = 134\ \mu\mathrm{A/V^2}$。当 $V_{in1} - V_{in2}$ 为何值时，等效跨导（transconductance）$G_m = \partial(I_{D1} - I_{D2})/\partial(V_{in1} - V_{in2})$ 比其平衡值下降 10%？下降 90% 呢？
+某差分对采用 $W/L = 50/0.5$ 的输入 NMOS 器件，尾电流为 $1\ \mathrm{mA}$。当 $V_{in1} - V_{in2}$ 为何值时，$G_m$ 下降 $10\%$？下降 $90\%$ 呢？
+
+### 教材共用条件
+
+除非另有说明，在以下习题中使用表 2.1 所示的器件数据，并在必要时假设 $V_{DD} = 3\ \mathrm{V}$。所有器件尺寸均为有效值，单位为微米。
+
+**表 2.1** Level 1 SPICE 模型（NMOS）：
+
+| 参数 | 数值 | 单位 | 含义 |
+| --- | --- | --- | --- |
+| UO | 350 | $\mathrm{cm}^2/\mathrm{V/s}$ | 沟道迁移率 |
+| TOX | 9e-9 | $\mathrm{m}$ | 栅氧化层厚度 |
+| LAMBDA | 0.1 | $\mathrm{V}^{-1}$ | 沟道长度调制系数 |

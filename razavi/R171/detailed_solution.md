@@ -8,7 +8,7 @@ Tail current. The NMOS current source carries $I_{SS} = 1$ mA, so
 
 $$R_{SS} = r_O = \frac{1}{\lambda I_{SS}} = \frac{1}{(0.1\ \mathrm{V^{-1}})(1\ \mathrm{mA})} = 10\ \mathrm{k}\Omega .$$
 
-Input pair. $\beta = \mu_nC_{ox}(W/L) = (134\ \mu\mathrm{A/V^2})(100) = 13.4\ \mathrm{mA/V^2}$, and each device carries about 0.5 mA. Using the saturation law $I_D=\beta V_{ov}^2/2$,
+Input pair. From Table 2.1 ($U_O = 350\ \mathrm{cm^2/V/s}$, $t_{ox} = 9\times 10^{-9}\ \mathrm{m}$, $\varepsilon_{ox} = 3.9\varepsilon_0 \approx 3.45\times 10^{-11}\ \mathrm{F/m}$), $C_{ox} = \varepsilon_{ox}/t_{ox} \approx 3.84\ \mathrm{fF/\mu m^2}$ and $\mu_n C_{ox} \approx 134\ \mu\mathrm{A/V^2}$. Hence $\beta = \mu_nC_{ox}(W/L) = (134\ \mu\mathrm{A/V^2})(100) = 13.4\ \mathrm{mA/V^2}$, and each device carries about 0.5 mA. Using the saturation law $I_D=\beta V_{ov}^2/2$,
 
 $$V_{ov} = \sqrt{\frac{2(0.5\ \mathrm{mA})}{13.4\ \mathrm{mA/V^2}}} = 0.273\ \mathrm{V}, \qquad g_m = \beta V_{ov} = 3.66\ \mathrm{mS}.$$
 
@@ -18,7 +18,7 @@ $$\Delta g_m = g_{m1} - g_{m2} = \beta\Delta V_{TH} = (13.4\ \mathrm{mA/V^2})(1\
 
 ### Step 2 — Small-signal model
 
-Each transistor is a current source $g_{mk}v_{gsk}$ from its drain ($X$ or $Y$) to $P$ (channel-length modulation and body effect neglected); $R_{SS}$ connects $P$ to ground, and the equal loads $R_D = 2$ kΩ connect $X$ and $Y$ to ac ground.
+Following the standard Chapter 4 small-signal simplification, we neglect channel-length modulation and body effect in $M_1$ and $M_2$ (retaining $\lambda$ only for $R_{SS}$). Each input transistor is therefore a current source $g_{mk}v_{gsk}$ from its drain ($X$ or $Y$) to $P$; $R_{SS}$ connects $P$ to ground, and the equal loads $R_D = 2$ kΩ connect $X$ and $Y$ to ac ground.
 
 <!-- diagram: diagram-01.cir -->
 
@@ -76,7 +76,7 @@ $$
 
 (Equivalently: $|A_{CM-DM}| = (13.4\ \mu\mathrm{S})(2\ \mathrm{k}\Omega)/74.2 = 3.61\times10^{-4}$ and $7.32/3.61\times10^{-4} = 2.03\times10^4$.)
 
-As in the load-mismatch case, the CMRR is the product of the inverse relative mismatch $g_m/\Delta g_m = V_{ov}/\Delta V_{TH} = 273$ and the tail's common-mode degeneration $1 + 2g_mR_{SS} = 74$. A larger overdrive makes the pair less sensitive to a given threshold mismatch, and a better tail source raises the second factor.
+As in the load-mismatch case, the CMRR is the product of the inverse relative mismatch $g_m/\Delta g_m = V_{ov}/\Delta V_{TH} = 273$ and the tail's common-mode degeneration $1 + 2g_mR_{SS} = 74$. A larger overdrive makes the pair less sensitive to a given threshold mismatch, and a better tail source raises the second factor. If Table 2.1 body effect ($\gamma=0.45\ \mathrm{V^{1/2}}$) is additionally retained on $M_1, M_2$ ($V_P\approx 0.43\ \mathrm{V}$, $\eta\approx 0.195$), the degeneration factor rises to $1+2(g_m+g_{mb})R_{SS}$ and $\mathrm{CMRR}$ increases to about $2.42\times 10^4$ ($87.7\ \mathrm{dB}$); also retaining $\lambda=0.1\ \mathrm{V^{-1}}$ on $M_1, M_2$ introduces partial cancellation between $\Delta g_m$ and $\Delta g_{ds}$ terms and raises $\mathrm{CMRR}$ further.
 
 ### Result
 

@@ -4,7 +4,7 @@
 
 ### Step 1 — Large-signal characteristic
 
-Assume the conducting devices have sufficient drain headroom for saturation and use $\lambda=0$. Let $I_{SS}$ be the tail current, $\beta=\mu_nC_{ox}(W/L)$ and $\Delta V=V_{in1}-V_{in2}$. With $I_{D1} + I_{D2} = I_{SS}$ and $\Delta V = V_{GS1} - V_{GS2} = \sqrt{2I_{D1}/\beta} - \sqrt{2I_{D2}/\beta}$ (the equal thresholds cancel), squaring twice and using $(I_{D1} - I_{D2})^2 = I_{SS}^2 - 4I_{D1}I_{D2}$:
+Because neither the drain voltages $V_{DS}$ nor a drain load resistance $R_D$ is specified, we assume the conducting devices have sufficient drain headroom for saturation and follow Section 4.2.2 by modeling the pair with an ideal tail current source $I_{SS}$ and the $\lambda=0$ saturation square-law model (neglecting Table 2.1's $\lambda = 0.1\ \mathrm{V^{-1}}$). Let $\beta=\mu_nC_{ox}(W/L)$ and $\Delta V=V_{in1}-V_{in2}$. With $I_{D1} + I_{D2} = I_{SS}$ and $\Delta V = V_{GS1} - V_{GS2} = \sqrt{2I_{D1}/\beta} - \sqrt{2I_{D2}/\beta}$ (the equal thresholds cancel), squaring twice and using $(I_{D1} - I_{D2})^2 = I_{SS}^2 - 4I_{D1}I_{D2}$:
 
 $$
 \begin{aligned}
@@ -32,9 +32,13 @@ G_{m0} &= G_m(x = 0) = \beta V_{ov}\cdot\frac{2}{2} = \beta V_{ov} = \sqrt{\beta
 \end{aligned}
 $$
 
-The ratio falls monotonically from 1 at $x = 0$ to 0 at $x = \sqrt2$ (full steering); beyond that one device is off and $G_m = 0$.
+The ratio falls monotonically from its maximum value of 1 at equilibrium ($x = 0$, where $G_m = G_{m0} = G_m(0)$) to 0 at $x = \sqrt2$ (full steering); beyond that one device is off and $G_m = 0$. The requested 10% and 90% drops are measured relative to this equilibrium maximum $G_{m0}$, corresponding to $G_m/G_{m0} = 0.9$ and $0.1$.
 
 ### Step 3 — Numbers for this pair
+
+From Table 2.1, $\mu_n = \mathrm{UO} = 350\ \mathrm{cm^2/(V\cdot s)}$ and $t_{ox} = \mathrm{TOX} = 9\ \mathrm{nm}$, so
+
+$$C_{ox} = \frac{\varepsilon_{ox}}{t_{ox}} = \frac{3.9 \times 8.854\times 10^{-12}\ \mathrm{F/m}}{9\times 10^{-9}\ \mathrm{m}} \approx 3.84\ \mathrm{fF/\mu m^2}, \qquad \mu_n C_{ox} \approx 134\ \mu\mathrm{A/V^2}.$$
 
 $$
 \begin{aligned}

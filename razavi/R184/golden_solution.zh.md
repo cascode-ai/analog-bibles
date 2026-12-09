@@ -2,7 +2,7 @@
 
 ## 参考答案
 
-$$V_{out}=V_X-V_Y=0\ \mathrm{V}\qquad (0\le V_{in1}=V_{in2}\le 3\ \mathrm{V}).$$
+$$V_{out}=V_X-V_Y=0\ \mathrm{V}\qquad (0\le V_{in1}=V_{in2}\le V_{DD}).$$
 
 对称解满足 $V_X=V_Y$。若两个未互连的输出支路均由理想饱和电流源平衡，严格的 $\lambda=0$ 模型也可能允许不相等的直流输出。图中的零线是对称响应。
 

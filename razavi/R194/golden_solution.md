@@ -2,7 +2,7 @@
 
 ## Reference answer
 
-$$V_{out}=0\ \mathrm{V}\qquad(0\le V_{in1}=V_{in2}\le 3\ \mathrm{V}).$$
+$$V_{out}=0\ \mathrm{V}\qquad(0\le V_{in1}=V_{in2}\le V_{DD}).$$
 
 Matched folding branches carry equal cascode currents under equal inputs. The two equal load resistors therefore have equal voltage drops throughout the sweep.
 

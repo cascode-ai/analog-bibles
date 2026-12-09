@@ -2,12 +2,12 @@
 
 ### Step 1 — Find the input-pair currents
 
-Take $d=V_{in1}-V_{in2}$ and let $\beta_n$, $\beta_3$, and $\beta_5$ denote $\mu C_{ox}W/L$ for the input, cascode, and diode-load pairs, respectively. The sweep keeps the input common mode at 1.5 V. Assume the tail maintains $I_{SS}$ and both input devices are saturated while both conduct.
+Assume a symmetric circuit, output polarity $V_{out}=V_L-V_R$, and the square-law model with $\lambda=\gamma=0$ (a large-signal sketch simplification neglecting channel-length modulation and cascode body effect $g_{mb3}$). Take a complementary rail-to-rail differential sweep $V_{in2}=V_{DD}-V_{in1}$ so the input common mode stays at $V_{DD}/2$, and set $d=V_{in1}-V_{in2}=2V_{in1}-V_{DD}$. Let $\beta_n$, $\beta_3$, and $\beta_5$ denote $\mu C_{ox}W/L$ for the input, cascode, and diode-load pairs, respectively. Assume the tail maintains $I_{SS}$ and both input devices are saturated while both conduct.
 
 The input overdrive difference is $d$ and the sum of their squares is $2I_{SS}/\beta_n$. Hence the overdrive sum is $\sqrt{4I_{SS}/\beta_n-d^2}$. Multiplying this sum by $d$ gives $2J/\beta_n$.
 
 $$
-d=2V_{in1}-3\ \mathrm V,\qquad d_s=\sqrt{2I_{SS}/\beta_n},\qquad
+d=2V_{in1}-V_{DD},\qquad d_s=\sqrt{2I_{SS}/\beta_n},\qquad
 J=I_{D1}-I_{D2}=
 \begin{cases}
 (\beta_n/2)d\sqrt{4I_{SS}/\beta_n-d^2},& |d|\le d_s,\\
@@ -62,7 +62,7 @@ At the low-input end $I_{D1}=0$, so $I_3=(V_X-V_Y)/R_1$ remains positive. The le
 
 ### Step 4 — Check the example and draw
 
-Choose $\beta_n=\beta_3=2\ \mathrm{mA/V^2}$, $\beta_5=1\ \mathrm{mA/V^2}$, $I_{SS}=0.20$ mA, $V_{b1}=2.20$ V and $R_1=5.0$ kΩ. A tail overdrive of 0.30 V is compatible with this bias. In dual conduction the common NMOS source voltage is at least $1.5\ \mathrm V-V_{THN}-\sqrt{I_{SS}/\beta_n}\approx0.484$ V. The minimum cascode-source voltage is 1.10 V, above the maximum input-NMOS saturation boundary $V_{in,k}-V_{THN}\approx1.024$ V in this interval. The minimum diode-load voltage is $2.2\ \mathrm V-\sqrt{2(0.16\ \mathrm{mA})/\beta_5}\approx1.634$ V, above the cascode saturation limit $V_{b1}-V_{THN}=1.50$ V. Beyond full steering the conducting input gate rises with fixed drain voltage, so it can maintain $I_{SS}$ with the source still above the tail's saturation limit.
+Choose illustrative parameters $V_{DD}=3\ \mathrm{V}$, $V_{THN}=0.7\ \mathrm{V}$, $V_{THP}=-0.8\ \mathrm{V}$ ($\lambda=\gamma=0$), $\beta_n=\beta_3=2\ \mathrm{mA/V^2}$, $\beta_5=1\ \mathrm{mA/V^2}$, $I_{SS}=0.20$ mA, $V_{b1}=2.20$ V and $R_1=5.0$ kΩ. A tail overdrive of 0.30 V is compatible with this bias. In dual conduction the common NMOS source voltage is at least $1.5\ \mathrm V-V_{THN}-\sqrt{I_{SS}/\beta_n}\approx0.484$ V. The minimum cascode-source voltage is 1.10 V, above the maximum input-NMOS saturation boundary $V_{in,k}-V_{THN}\approx1.024$ V in this interval. The minimum diode-load voltage is $V_{DD}-|V_{THP}|-\sqrt{2(0.16\ \mathrm{mA})/\beta_5}=2.2\ \mathrm V-\sqrt{2(0.16\ \mathrm{mA})/\beta_5}\approx1.634$ V, above the cascode saturation limit $V_{b1}-V_{THN}=1.50$ V. Beyond full steering the conducting input gate rises with fixed drain voltage, so it can maintain $I_{SS}$ with the source still above the tail's saturation limit.
 
 Here $d_s=0.44721$ V. For example, at $V_{in1}=1.40$ V, $d=-0.20$ V gives $J=-0.120$ mA from Step 1. Solving Step 2 gives $z=-0.11748$ V and $I_3=0.06350$ mA. Then $V_{out}=+0.16614$ V. At full steering on the left end, $I_3=0.040$ mA and $I_4=0.160$ mA satisfy KCL with $V_X-V_Y=0.200$ V.
 

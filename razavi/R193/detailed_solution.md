@@ -2,7 +2,7 @@
 
 ### Folded-node current balance and sign
 
-The shared PMOS source is $S$. Let $F_1$ join $M_1$, sink $M_3$ and the source of the right cascode $M_6$. Let $F_2$ join $M_2$, sink $M_4$ and the source of the left cascode $M_5$. Currents are positive from the supply toward ground. If the sinks are saturated and each draws $I_N$, KCL and Ohm's law give
+Adopt the complementary rail-to-rail differential sweep $V_{in2}=V_{DD}-V_{in1}$ (centered at $V_{in1}=V_{DD}/2$, with $\Delta V=V_{in1}-V_{in2}=2V_{in1}-V_{DD}$), define $V_{out}=V_{\mathrm{left}}-V_{\mathrm{right}}$ (choosing $V_{\mathrm{right}}-V_{\mathrm{left}}$ mirrors the curve), and use the square-law model neglecting channel-length modulation and body effect ($\lambda=\gamma=0$). Let $I_{SS}$ denote the saturation tail current of $M_7$ and $I_N$ the saturation sink current of each NMOS $M_3,M_4$. The shared PMOS source is $S$. Let $F_1$ join $M_1$, sink $M_3$ and the source of the right cascode $M_6$. Let $F_2$ join $M_2$, sink $M_4$ and the source of the left cascode $M_5$. Currents are positive from the supply toward ground. If the sinks are saturated and each draws $I_N$, KCL and Ohm's law give
 $$
 I_{D6}=I_N-I_{D1},\quad I_{D5}=I_N-I_{D2},\qquad
 V_{\mathrm{left}}=V_{DD}-R_DI_{D5},\quad V_{\mathrm{right}}=V_{DD}-R_DI_{D6}.
@@ -21,7 +21,7 @@ The current-difference derivative at zero is $g_{m1}=\sqrt{\beta_p I_{SS}}$, so 
 
 ### Example and headroom check
 
-Take $\beta_p=2\ \mathrm{mA/V^2}$, $I_{SS}=0.20\ \mathrm{mA}$, $I_N=0.30\ \mathrm{mA}$ and $R_D=5\ \mathrm{k\Omega}$. The curve has plateaus at $\pm R_DI_{SS}=\pm1.00\ \mathrm{V}$, with edges $1.5\ \mathrm{V}\pm D/2$, or $1.27639$ and $1.72361\ \mathrm{V}$. At $V_{in1}=1.60\ \mathrm{V}$, the steering formula gives $I_{D2}-I_{D1}=(1\ \mathrm{mA/V^2})(0.20\ \mathrm{V})(0.60\ \mathrm{V})=0.12\ \mathrm{mA}$, so $V_{out}=0.60\ \mathrm{V}$. The centre slope on the plotted axis is $+6.325\ \mathrm{V/V}$.
+For an illustrative plot and headroom check, take $V_{DD}=3\ \mathrm{V}$, $V_{THN}=0.7\ \mathrm{V}$, $|V_{THP}|=0.8\ \mathrm{V}$ (so $V_{DD}/2=1.5\ \mathrm{V}$), and $\lambda=\gamma=0$, with $\beta_p=2\ \mathrm{mA/V^2}$, $I_{SS}=0.20\ \mathrm{mA}$, $I_N=0.30\ \mathrm{mA}$ and $R_D=5\ \mathrm{k\Omega}$. The curve has plateaus at $\pm R_DI_{SS}=\pm1.00\ \mathrm{V}$, with edges $1.5\ \mathrm{V}\pm D/2$, or $1.27639$ and $1.72361\ \mathrm{V}$. At $V_{in1}=1.60\ \mathrm{V}$, the steering formula gives $I_{D2}-I_{D1}=(1\ \mathrm{mA/V^2})(0.20\ \mathrm{V})(0.60\ \mathrm{V})=0.12\ \mathrm{mA}$, so $V_{out}=0.60\ \mathrm{V}$. The centre slope on the plotted axis is $+6.325\ \mathrm{V/V}$.
 
 For a concrete bias, choose $V_{b2}=1.90\ \mathrm{V}$ and $\mu_pC_{ox}(W/L)_7=(40/9)\ \mathrm{mA/V^2}$ to give $I_{SS}$ at $0.30\ \mathrm{V}$ overdrive. Take $V_{b1}=0.90\ \mathrm{V}$ and $\mu_nC_{ox}(W/L)_{3,4}=15\ \mathrm{mA/V^2}$ to give $I_N$ at $0.20\ \mathrm{V}$ overdrive. Choose $V_{b3}=1.70\ \mathrm{V}$ and $\beta_c=\mu_nC_{ox}(W/L)_{5,6}=4\ \mathrm{mA/V^2}$. The cascode currents range from $0.10$ to $0.30\ \mathrm{mA}$. The folding voltage of a cascode at current $I_c$ is
 $$V_F=V_{b3}-V_{THN}-\sqrt{2I_c/\beta_c},$$

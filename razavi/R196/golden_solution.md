@@ -4,7 +4,7 @@
 
 The matched circuit admits $V_X=V_Y$ for equal inputs. Both output KCL equations are identical on this symmetric branch, so the differential output is zero throughout the sweep.
 
-$$V_{out}=V_X-V_Y=0,\qquad 0\le V_{in1}=V_{in2}\le3\ \mathrm V.$$
+$$V_{out}=V_X-V_Y=0,\qquad 0\le V_{in1}=V_{in2}\le V_{DD}.$$
 
 ![The symmetric zero-output branch during a common-mode sweep](/q/R196/solution-transfer.svg)
 

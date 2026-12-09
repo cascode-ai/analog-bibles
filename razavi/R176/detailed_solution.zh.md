@@ -4,7 +4,17 @@
 
 ### 第 1 步 — 小信号参数
 
-令 $\beta_n=\mu_nC_{ox}(W/L)_1$、$\beta_p=\mu_pC_{ox}(W/L)_3$。直流采用饱和区平方律 $I_D=\beta V_{ov}^2/2$，因此 $V_{ov}=\sqrt{2I_D/\beta}$、$g_m=\sqrt{2\beta I_D}$。小信号模型用 $r_O\approx1/(\lambda I_D)$ 计入沟道长度调制。电流和过驱动电压均取幅值。
+按常规 CMOS 衬底接法，NMOS 衬底接地，PMOS 衬底接 $V_{DD}$（故 $M_{3,4}$ 的 $V_{BS3,4}=0$，$|V_{THP}|=0.8\ \mathrm{V}$）。先将表 2.1 中的栅氧化层厚度 $t_{ox}=9\ \mathrm{nm}$ 与迁移率 $\mu_n=350\ \mathrm{cm^2/(V\cdot s)}=0.035\ \mathrm{m^2/(V\cdot s)}$、$\mu_p=100\ \mathrm{cm^2/(V\cdot s)}=0.010\ \mathrm{m^2/(V\cdot s)}$ 换算为工艺跨导参数：
+
+$$
+C_{ox} = \frac{\varepsilon_{ox}}{t_{ox}} = \frac{3.9\varepsilon_0}{t_{ox}} = \frac{3.9(8.854\times 10^{-12}\ \mathrm{F/m})}{9\times 10^{-9}\ \mathrm{m}} \approx 3.84\times 10^{-3}\ \mathrm{F/m^2} = 3.84\ \mathrm{fF/\mu m^2},
+$$
+
+$$
+\mu_n C_{ox} \approx 134\ \mu\mathrm{A/V^2}, \qquad \mu_p C_{ox} \approx 38.4\ \mu\mathrm{A/V^2}.
+$$
+
+令 $\beta_n=\mu_nC_{ox}(W/L)_1$、$\beta_p=\mu_pC_{ox}(W/L)_3$。直流采用饱和区平方律 $I_D=\beta V_{ov}^2/2$，因此 $V_{ov}=\sqrt{2I_D/\beta}$、$g_m=\sqrt{2\beta I_D}$。小信号模型用 $r_O\approx1/(\lambda I_D)$ 计入沟道长度调制；由于表 2.1 未限定 $\lambda$ 的参考沟道长度，本文对给定尺寸直接采用 $\lambda_n=0.1\ \mathrm{V^{-1}}$ 与 $\lambda_p=0.2\ \mathrm{V^{-1}}$（若对 $L_{3,4}=1\ \mu\mathrm{m}$ 按 $\lambda\propto 1/L$ 折算取 $\lambda_p=0.1\ \mathrm{V^{-1}}$，则 $r_{O3}=20\ \mathrm{k}\Omega$，对应 $|A_v|\approx 2.47\ \mathrm{V/V}$）。电流和过驱动电压均取幅值。
 
 平衡时每边流过 $I_{SS}/2 = 0.5$ mA。
 
@@ -37,7 +47,7 @@ $$
 
 $$V_{ov1} = \sqrt{\frac{2(0.5\ \mathrm{mA})}{13.4\ \mathrm{mA/V^2}}} = 0.273\ \mathrm{V}.$$
 
-由 $V_{SB1} = V_P = 0.4$ V：
+由于 NMOS 衬底接地，有 $V_{SB1} = V_P = 0.4$ V：
 
 $$
 V_{TH1}(V_{SB1})=V_{TH0}+\gamma\left(\sqrt{2|\phi_F|+V_{SB1}}-\sqrt{2|\phi_F|}\right),

@@ -2,7 +2,7 @@
 
 ### 电流分配与负载电压
 
-以 $X$、$Y$ 表示左右输出，$P$ 表示 NMOS 共源节点。这里的摆幅以任一二极管连接负载刚截止为边界。令 $\beta_{n,p}=\mu_{n,p}C_{ox}(W/L)$，由题给尺寸得 $\beta_n=13.4\ \mathrm{mA/V^2}$，$\beta_p=3.84\ \mathrm{mA/V^2}$。
+以 $X$、$Y$ 表示左右输出，$P$ 表示 NMOS 共源节点。这里的摆幅以任一二极管连接负载刚截止为边界。按常规 CMOS 衬底连接（NMOS 衬底接地、PMOS 衬底接 $V_{DD}$）与直流摆幅常规手算近似（$\lambda=0$）求解。由表 2.1（$t_{ox}=9\times 10^{-9}\ \mathrm{m}$，$\varepsilon_{ox}=3.9\varepsilon_0\approx 3.45\times 10^{-11}\ \mathrm{F/m}$，$U_{On}=350\ \mathrm{cm^2/V/s}$，$U_{Op}=100\ \mathrm{cm^2/V/s}$）得 $C_{ox}=\varepsilon_{ox}/t_{ox}\approx 3.84\ \mathrm{fF/\mu m^2}$、$\mu_nC_{ox}\approx 134\ \mu\mathrm{A/V^2}$、$\mu_pC_{ox}\approx 38.4\ \mu\mathrm{A/V^2}$。令 $\beta_{n,p}=\mu_{n,p}C_{ox}(W/L)$，结合 $W/L=50/0.5=100$ 得 $\beta_n=13.4\ \mathrm{mA/V^2}$，$\beta_p=3.84\ \mathrm{mA/V^2}$。
 
 PMOS 电流源处于饱和区时，各提供 $I_{D5}=I_{D6}=0.8(I_{SS}/2)=0.40\ \mathrm{mA}$。若尾源提供 $I_{SS}$，可将输入管电流写为 $I_{D1,2}=I_{SS}/2\pm\Delta$，其中 $\Delta$ 是从右支路转向左支路的电流。由节点电流定律得
 
@@ -25,7 +25,7 @@ V_Y=V_{DD}-|V_{THP}|=2.200\ \mathrm{V},\qquad
 V_X=V_Y-\sqrt{\frac{2(0.20\ \mathrm{mA})}{3.84\ \mathrm{mA/V^2}}}=1.877\ \mathrm{V}.
 $$
 
-交换两支路后，差值反号。因此差分峰值幅度为 $0.323\ \mathrm{V}$，峰峰值约为 $0.645\ \mathrm{V}$。
+交换两支路后，差值反号。因此差分峰值幅度为 $0.323\ \mathrm{V}$，峰峰值约为 $0.645\ \mathrm{V}$。若在直流二极管/电流源方程中计入表 2.1 的沟道长度调制（$\lambda_p=0.2\ \mathrm{V^{-1}}$），平衡输出略升至约 $1.99\ \mathrm{V}$，截止端点 $V_X$ 升至约 $1.90$–$1.91\ \mathrm{V}$，对应差分峰峰值约为 $0.585$–$0.596\ \mathrm{V}$。
 
 ### 验证摆幅端点的工作区
 

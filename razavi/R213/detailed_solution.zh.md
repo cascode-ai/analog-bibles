@@ -4,11 +4,11 @@
 
 ### 第 1 步 — 半边电路与增益公式
 
-由对称性，每条支路流过
+假定 $V_b$ 与输入偏置使 $M_1$–$M_4$ 均处于饱和区，由对称性，每条支路流过
 
 $$I_{D1} = I_{D2} = |I_{D3}| = |I_{D4}| = \frac{I_{SS}}{2} = 0.5\ \mathrm{mA}.$$
 
-对于差分输入，尾节点是交流地；$M_3$（栅极接固定的 $V_b$，源极接 $V_{DD}$）只贡献 $r_{O3}$。因此 $M_1$ 的漏极 X 变化
+对差分输入 $v_{in}=v_{in1}-v_{in2}$，在两栅极分别施加 $+v_{in}/2$ 与 $-v_{in}/2$。尾节点为交流虚地；$M_3$（栅极接固定的 $V_b$，源极接 $V_{DD}$）只贡献 $r_{O3}$。因此 $M_1$ 的漏极 X 变化
 
 $$v_X = -g_{m1}(r_{O1}\parallel r_{O3})\frac{v_{in}}{2},$$
 
@@ -18,7 +18,7 @@ $$A_v = \frac{v_{out}}{v_{in}} = -g_{m1}\left(r_{O1}\parallel r_{O3}\right).$$
 
 ### 第 2 步 — 输入器件的跨导（transconductance）
 
-由 $W/L = 50/0.5 = 100$ 得：
+由表 2.1（$t_{ox}=9\ \mathrm{nm}$、$\mu_n=350\ \mathrm{cm^2/V/s}$）得 $C_{ox}=\varepsilon_{ox}/t_{ox}=(3.9\times8.854\times10^{-12}\ \mathrm{F/m})/(9\times10^{-9}\ \mathrm{m})\approx3.837\ \mathrm{fF/\mu m^2}$，故 $\mu_nC_{ox}\approx134\ \mu\mathrm{A/V^2}$（用精确值 $134.3\ \mu\mathrm{A/V^2}$ 所得三位有效数字增益相同）。采用饱和区平方律在固定支路电流下估算 $g_{m1}$：$g_{m1}=\sqrt{2k_nI_{D1}}$，其中 $k_n=\mu_n C_{ox}(W/L)$。由 $W/L = 50/0.5 = 100$ 得：
 
 $$g_{m1} = \sqrt{2\,(134\ \mu\mathrm{A/V^2})(100)(0.5\ \mathrm{mA})} = \sqrt{2\times13.4\times10^{-3}\times0.5\times10^{-3}}\ \mathrm{A/V} = \sqrt{13.4\times10^{-6}}\ \mathrm{A/V} = 3.66\ \mathrm{mS}.$$
 

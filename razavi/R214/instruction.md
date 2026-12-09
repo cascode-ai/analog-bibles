@@ -1,3 +1,18 @@
-In the circuit shown in [Fig. 1] (PMOS current-source loads $M_3$, $M_4$ with gate bias $V_b$ set so that each carries $I_{SS}/2$), $(W/L)_{1-4} = 50/0.5$ (μm) and $I_{SS} = 1$ mA. For an input common-mode level $V_{in,CM} = 1.5$ V, what is the maximum allowable output voltage swing? Assume small input swings. $V_{DD} = 3$ V.
+In the circuit of Fig. 4.37(b), $(W/L)_{1-4} = 50/0.5$ and $I_{SS} = 1\ \mathrm{mA}$. For $V_{in,CM} = 1.5\ \mathrm{V}$, what is the maximum allowable output voltage swing?
 
-Data: NMOS $\mu_nC_{ox} = 134\ \mu\mathrm{A/V^2}$, $V_{TH0} = 0.7$ V, $\gamma = 0.45\ \mathrm{V^{1/2}}$, $2|\phi_F| = 0.9$ V (bulks at ground); PMOS $\mu_pC_{ox} = 38.4\ \mu\mathrm{A/V^2}$, $V_{TH} = -0.8$ V. Square law, λ neglected for the bias.
+*Figure 4.37(b): Differential pair with current-source loads.*
+
+### Textbook defaults
+
+Unless otherwise stated, in the following problems, use the device data shown in Table 2.1 and assume that $V_{DD} = 3\ \mathrm{V}$ where necessary. All device dimensions are effective values and in microns.
+
+**Table 2.1** Level 1 SPICE models (NMOS and PMOS):
+
+| Parameter | NMOS | PMOS | Unit | Meaning |
+| --- | --- | --- | --- | --- |
+| VTO | 0.7 | -0.8 | $\mathrm{V}$ | threshold voltage with zero $V_{SB}$ |
+| GAMMA | 0.45 | 0.4 | $\mathrm{V}^{1/2}$ | body-effect coefficient |
+| PHI | 0.9 | 0.8 | $\mathrm{V}$ | $2\Phi_F$ |
+| UO | 350 | 100 | $\mathrm{cm}^2/\mathrm{V/s}$ | channel mobility |
+| TOX | 9e-9 | 9e-9 | $\mathrm{m}$ | gate-oxide thickness |
+| LAMBDA | 0.1 | 0.2 | $\mathrm{V}^{-1}$ | channel-length modulation coefficient |

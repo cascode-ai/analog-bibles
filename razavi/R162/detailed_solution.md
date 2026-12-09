@@ -1,8 +1,11 @@
 # Detailed solution - R162
 
+
+**Model and parameter assumptions.** Use the Chapter 4 hand calculation with an ideal tail current source, saturated square-law devices, and channel-length modulation omitted from the input-device equations. The question does not specify drain loads or bias voltages, so Table 2.1's \(\lambda=0.1\ \mathrm{V^{-1}}\) is not used in this hand model. From \(U_O=350\ \mathrm{cm^2/(V\,s)}\) and \(t_{ox}=9\times10^{-9}\ \mathrm m\), \(C_{ox}\simeq3.9\epsilon_0/t_{ox}=3.837\ \mathrm{fF/\mu m^2}\), giving \(\mu_nC_{ox}=134.29\ \mu\mathrm{A/V^2}\); the hand calculation rounds this to \(134\ \mu\mathrm{A/V^2}\).
+
 ### 1. Find the current difference and its range
 
-Let $I_{SS}$ be the tail current, $\beta=\mu_nC_{ox}(W/L)$, and $\Delta V=V_{in1}-V_{in2}$. Assume the drain voltages allow each conducting NMOS to remain in saturation ($V_{DS}\ge V_{GS}-V_{TH}$). With $\lambda=0$, the current in each device is $I_{Di}=\beta V_{ov,i}^2/2$, where $V_{ov,i}=V_{in,i}-V_S-V_{TH}$ and $V_S$ is the common-source voltage. The common source and equal thresholds give $V_{ov,1}-V_{ov,2}=\Delta V$.
+Let $I_{SS}$ be the tail current, $\beta=\mu_nC_{ox}(W/L)$, and $\Delta V=V_{in1}-V_{in2}$. Assume the drain voltages allow each conducting NMOS to remain in saturation ($V_{DS}\ge V_{GS}-V_{TH}$). For this hand calculation, channel-length modulation is omitted (\(\lambda=0\)), so the current in each device is $I_{Di}=\beta V_{ov,i}^2/2$, where $V_{ov,i}=V_{in,i}-V_S-V_{TH}$ and $V_S$ is the common-source voltage. The common source and equal thresholds give $V_{ov,1}-V_{ov,2}=\Delta V$.
 
 Define the sum $S=V_{ov,1}+V_{ov,2}$. The ideal tail source sets $I_{D1}+I_{D2}=I_{SS}$. Using the sum and difference of the two overdrives,
 

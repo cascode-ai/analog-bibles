@@ -1,5 +1,8 @@
 # Detailed solution - R168
 
+
+**Model and parameter assumptions.** The main result uses the Chapter 4 hand model with matched input devices in saturation, omitting input-device \(r_{O1,2}\) and \(g_{mb1,2}\), while retaining the tail output resistance \(R_{SS}=1/(\lambda I_{SS})=10\ \mathrm{k}\Omega\). From Table 2.1, \(C_{ox}\simeq3.9\epsilon_0/t_{ox}=3.837\ \mathrm{fF/\mu m^2}\) for \(t_{ox}=9\times10^{-9}\ \mathrm m\), so \(\mu_nC_{ox}=134.29\ \mu\mathrm{A/V^2}\), rounded to \(134\ \mu\mathrm{A/V^2}\) below. With \(V_{TO}=0.7\ \mathrm V\), \(\gamma=0.45\ \mathrm{V^{1/2}}\), \(\phi=0.9\ \mathrm V\), and \(V_{in,CM}=1.5\ \mathrm V\), the DC source node is \(V_P\simeq0.434\ \mathrm V\), which is above the tail overdrive \(0.386\ \mathrm V\); the drain node is about \(2.0\ \mathrm V\), so the saturation assumption is self-consistent.
+
 ### 1. Small-signal bias parameters
 
 Let $X$ and $Y$ be the left and right drains, $P$ the common source, and $v_o=v_X-v_Y$. Lowercase voltages and currents denote small-signal changes about the DC bias. Assume the NMOS devices are biased in saturation and stay there for the small-signal analysis. The 1.5 V common-mode level sets the operating point. The available drain and tail voltage headroom depends on the supply and bias voltages.
@@ -55,9 +58,11 @@ $$
 
 The tail resistance reduces the common-mode current by a factor of about 74.2. The differential output takes the voltage difference across the two loads, which vanishes for equal loads in this model.
 
+For comparison, a self-consistent small-signal solution that also includes the Table 2.1 input-device values \(r_{O1,2}=20\ \mathrm{k\Omega}\) and \(g_{mb}\simeq0.713\ \mathrm{mS}\) gives \(|A_{DM}|\simeq6.67\), \(|A_{CM-DM}|\simeq3.71\times10^{-4}\), and \(\mathrm{SNR}\simeq1.80\times10^3\) (65.1 dB). This is accepted alongside the hand-model result.
+
 ### 4. Output amplitudes and SNR
 
-In Fig. 1, the signal source drives the left gate relative to the right gate. Its small-signal contribution can be decomposed into a differential input of $v_{dm}$ and a common-mode input of $v_{dm}/2$. The signal gain for that connection is $A_{DM}+A_{CM-DM}/2$. The second term contributes about $2.47\ \mu\mathrm V$ peak-to-peak for a $10\ \mathrm{mV}$ signal, so either calculation gives $73.4\ \mathrm{mV}$ peak-to-peak to three significant figures. The noise voltage drives both gates equally.
+In Fig. 4.32, the signal source drives the left gate relative to the right gate. Its small-signal contribution can be decomposed into a differential input of $v_{dm}$ and a common-mode input of $v_{dm}/2$. The signal gain for that connection is $A_{DM}+A_{CM-DM}/2$. The second term contributes about $2.47\ \mu\mathrm V$ peak-to-peak for a $10\ \mathrm{mV}$ signal, so either calculation gives $73.4\ \mathrm{mV}$ peak-to-peak to three significant figures. The noise voltage drives both gates equally.
 
 $$
 \begin{aligned}

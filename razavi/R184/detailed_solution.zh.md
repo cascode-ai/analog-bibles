@@ -2,7 +2,7 @@
 
 ### 差分响应
 
-令 $X$、$Y$ 为左右输出，$P$ 为输入对的共源节点，$V_{in}=V_{in1}=V_{in2}$ 为共同输入，从 $0$ 扫到 $V_{DD}=3\ \mathrm{V}$。
+令 $X$、$Y$ 为左右输出，$P$ 为输入对的共源节点，$V_{in}=V_{in1}=V_{in2}$ 为共同输入，从 $0$ 扫到 $V_{DD}$。
 
 
 $X$ 与 $Y$ 之间没有电阻。输出节点方程为 $I_{D3}=I_{D1}$、$I_{D4}=I_{D2}$，尾节点方程为 $I_{D1}+I_{D2}=I_{D5}$。在对称解中，两个输出方程相同，得到 $I_{D1}=I_{D2}=I_{D5}/2$ 和 $V_X=V_Y$。这给出对称分支对共同输入的响应。
@@ -25,6 +25,6 @@ $$
 
 $$V_{\mathrm{node}}=V_S-\big[u_p-\sqrt{u_p^2-2I/\beta_p}\big],\qquad V_S=V_{DD}-IR_s,\quad u_p=V_S-B,\quad B=V_{b2}+|V_{THP}|.$$
 
-这里 $R_s=R_1=R_2$。例如取 $V_{b1}=1\ \mathrm{V}$、$\beta_n=2\ \mathrm{mA/V^2}$、$\beta_5=(40/9)\ \mathrm{mA/V^2}$、$\beta_p=(20/9)\ \mathrm{mA/V^2}$。当 $V_{in}=1.00\ \mathrm{V}$ 时，联立两电流式可得 $V_P=0.08236\ \mathrm{V}$、$I=0.04737\ \mathrm{mA}$。取 $V_{b2}=1.4\ \mathrm{V}$、$R_s=5\ \mathrm{k\Omega}$，得到 $B=2.2\ \mathrm{V}$、$V_S=2.7632\ \mathrm{V}$。取较小根得 PMOS 源漏压降为 $0.0392\ \mathrm{V}$，故 $V_X=V_Y=2.724\ \mathrm{V}$。 由 $V_P<u_5=0.30\ \mathrm{V}$、$V_{\mathrm{node}}>B$ 和 $V_{\mathrm{node}}>V_{in}-V_{THN}$ 验证所用工作区。
+这里 $R_s=R_1=R_2$。例如在理想平方律模型（$\lambda=0$、$\gamma=0$）下取示例参数 $V_{DD}=3\ \mathrm{V}$、$V_{THN}=0.7\ \mathrm{V}$、$|V_{THP}|=0.8\ \mathrm{V}$，并取 $V_{b1}=1\ \mathrm{V}$、$\beta_n=2\ \mathrm{mA/V^2}$、$\beta_5=(40/9)\ \mathrm{mA/V^2}$、$\beta_p=(20/9)\ \mathrm{mA/V^2}$。当 $V_{in}=1.00\ \mathrm{V}$ 时，联立两电流式可得 $V_P=0.08236\ \mathrm{V}$、$I=0.04737\ \mathrm{mA}$。取 $V_{b2}=1.4\ \mathrm{V}$、$R_s=5\ \mathrm{k\Omega}$，得到 $B=2.2\ \mathrm{V}$、$V_S=2.7632\ \mathrm{V}$。取较小根得 PMOS 源漏压降为 $0.0392\ \mathrm{V}$，故 $V_X=V_Y=2.724\ \mathrm{V}$。由 $V_P<u_5=0.30\ \mathrm{V}$、$V_{\mathrm{node}}>B$ 和 $V_{\mathrm{node}}>V_{in}-V_{THN}$ 验证所用工作区。
 
 若尾管与负载均饱和且电流精确平衡，在尾管余度满足时，输出共同电平可在 $V_{in}-V_{THN}\le V_{\mathrm{node}}\le B$ 内取值。若该区间为空，就必须采用其他工作区。题中未指定的偏置和尺寸使共同电平和相应工作区边界无法唯一确定。

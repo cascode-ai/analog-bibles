@@ -18,7 +18,7 @@ V_X &\ge V_{in1} - V_{TH1}.
 \end{aligned}
 $$
 
-$V_P$ 被消去：漏极最低可以降到比栅极低一个阈值电压。输入摆幅很小，因此 $V_{in1} \approx V_{in,CM} = 1.2$ V，
+$V_P$ 被消去：漏极最低可以降到比栅极低一个阈值电压。按图 4.11 所示的小输入摆幅近似，取 $V_{in1} \approx V_{in,CM} = 1.2$ V，
 
 $$V_{out,min} = V_{in,CM} - V_{TH1},$$
 
@@ -26,7 +26,7 @@ $$V_{out,min} = V_{in,CM} - V_{TH1},$$
 
 ### 第 2 步 — 输入器件的过驱动电压
 
-静态平衡时，两管匹配，各流过 $I_D=I_{SS}/2$。采用饱和区平方律 $I_D=\beta V_{ov}^2/2$，其中 $\beta=\mu_nC_{ox}(W/L)$，$V_{ov}=V_{GS}-V_{TH}$。
+静态平衡时，两管匹配，各流过 $I_D=I_{SS}/2$。采用饱和区平方律 $I_D=\beta V_{ov}^2/2$，其中 $\beta=\mu_nC_{ox}(W/L)$、$V_{ov}=V_{GS}-V_{TH}$，并在本直流摆幅估算中忽略沟道长度调制（$\lambda=0$）。由表 2.1（$\mu_n=350\ \mathrm{cm^2/(V\cdot s)}$、$t_{ox}=9\ \mathrm{nm}$），$C_{ox}=\varepsilon_{ox}/t_{ox}=3.9(8.854\times10^{-12}\ \mathrm{F/m})/(9\times10^{-9}\ \mathrm{m})\approx3.84\ \mathrm{fF/\mu m^2}$，得 $\mu_n C_{ox}\approx134\ \mu\mathrm{A/V^2}$。
 
 每个器件流过 $I_{SS}/2 = 0.25$ mA，$W/L = 50/0.5 = 100$：
 
@@ -39,7 +39,7 @@ $$
 
 ### 第 3 步 — 尾节点电压与计入体效应的阈值
 
-静态平衡时，衬底接地，因此 $V_{SB1}=V_P$，而栅源电压为 $V_{in,CM}-V_P$。由此得到
+按标准 NMOS 衬底接地，静态平衡时 $V_{SB1}=V_P$，栅源电压为 $V_{in,CM}-V_P$。由此得到
 
 $$
 \begin{aligned}

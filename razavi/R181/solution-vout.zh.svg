@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 730 532" role="img" aria-labelledby="plot-title plot-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 730 556" role="img" aria-labelledby="plot-title plot-desc">
   <title id="plot-title">差分输入扫描</title>
-  <desc id="plot-desc">示例曲线在 1.5 V 处反相过零，左平台为 +0.3522 V，右平台为 −0.3522 V。</desc>
-  <rect width="730" height="532" fill="#ffffff"/>
+  <desc id="plot-desc">示例曲线（VDD = 3 V、VTHN = 0.7 V、|VTHP| = 0.8 V、λ = 0、γ = 0）在 1.5 V 处反相过零，左平台为 +0.3522 V，右平台为 −0.3522 V。</desc>
+  <rect width="730" height="556" fill="#ffffff"/>
   <g fill="#203546" font-family="Segoe UI, Microsoft YaHei, sans-serif">
   
   <rect x="353.476" y="54" width="74.047" height="306" fill="#eef5fa"/>
@@ -43,13 +43,16 @@
     <text x="559.2" y="319.3">−0.3522 V</text>
   </g>
   <g font-size="14">
-    <text x="103" y="446">示例参数</text>
-    <text x="103" y="468">βₙ = 13.4 mA/V²</text>
-    <text x="285" y="468">βₚ = 3.84 mA/V²</text>
-    <text x="465" y="468">Iₛₛ = 1 mA</text>
-    <text x="103" y="490">R₁ = 2 kΩ</text>
-    <text x="285" y="490">尾管过驱动 0.25 V</text>
-    <text x="103" y="512">换向边界 1.3068 V / 1.6932 V</text>
+    <text x="103" y="446">示例参数（λ = 0，γ = 0，Vᵢₙ₂ = Vᴅᴅ − Vᵢₙ₁）</text>
+    <text x="103" y="468">Vᴅᴅ = 3 V</text>
+    <text x="285" y="468">Vᴛʜɴ = 0.7 V</text>
+    <text x="465" y="468">|Vᴛʜᴘ| = 0.8 V</text>
+    <text x="103" y="490">βₙ = 13.4 mA/V²</text>
+    <text x="285" y="490">βₚ = 3.84 mA/V²</text>
+    <text x="465" y="490">Iₛₛ = 1 mA</text>
+    <text x="103" y="512">R₁ = 2 kΩ</text>
+    <text x="285" y="512">尾管过驱动 0.25 V</text>
+    <text x="103" y="534">换向边界 1.3068 V / 1.6932 V</text>
   </g>
   </g>
 </svg>

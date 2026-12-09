@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 730 877" role="img" aria-labelledby="plot-title plot-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 730 925" role="img" aria-labelledby="plot-title plot-desc">
  <title id="plot-title">Inverting differential transfer with a centre zoom</title>
  <desc id="plot-desc">Both axes show the same differential output. The orange vertical segments indicate the ideal diode cutoff steps.</desc>
- <rect width="730" height="877" fill="#fff"/>
+ <rect width="730" height="925" fill="#fff"/>
  <g fill="#193849" font-family="Segoe UI, Microsoft YaHei, sans-serif">
  
  <text x="103" y="31" font-size="16">Full sweep</text>
@@ -80,7 +80,9 @@
      <text x="103" y="778">Full steering 1.46464 / 1.53536 V</text>
      <text x="103" y="808">Example parameters</text>
      <text x="103" y="832">Vb₁ = 1.43 V</text><text x="296" y="832">Iₛₛ = 1.00 mA</text><text x="489" y="832">Iₚ = 0.40 mA</text>
-     <text x="103" y="856">βₙ = 400 mA/V²</text><text x="296" y="856">βₚ = 3.84 mA/V²</text>
+     <text x="103" y="856">βₙ = 400 mA/V²</text><text x="296" y="856">βₚ = 3.84 mA/V²</text><text x="489" y="856">λ = γ = 0</text>
+     <text x="103" y="880">VDD = 3 V</text><text x="296" y="880">VTHN = 0.7 V</text><text x="489" y="880">|VTHP| = 0.8 V</text>
+     <text x="103" y="904">Vin2 = 3 V − Vin1</text><text x="296" y="904">Vout = VX − VY</text>
    </g>
  </g>
 </svg>

@@ -2,7 +2,7 @@
 
 ### Step 1 — Set up the DC bias
 
-Use the saturation and triode square laws with $\lambda=0$ for the bias. In Step 3, the given $\lambda$ values enter as incremental output conductances. Denote the per-branch current by $I$, the common source voltage by $p=V_P$, the input NMOS overdrive by $a$, and its drain-source voltage by $q=V_X-p$. The device coefficients are
+Assume standard CMOS bulk ties (NMOS bulks at ground, PMOS bulks at $V_{DD}$) and use the saturation and triode square laws with $\lambda=0$ for the DC bias; in Step 3, the Table 2.1 $\lambda$ values enter as incremental output conductances. From Table 2.1 ($t_{ox}=9\times 10^{-9}\ \mathrm{m}$, $\varepsilon_{ox}=3.9\varepsilon_0\approx 3.45\times 10^{-11}\ \mathrm{F/m}$, $U_{On}=350\ \mathrm{cm^2/V/s}$, $U_{Op}=100\ \mathrm{cm^2/V/s}$), $C_{ox}=\varepsilon_{ox}/t_{ox}\approx 3.84\ \mathrm{fF/\mu m^2}$, $\mu_nC_{ox}\approx 134\ \mu\mathrm{A/V^2}$, and $\mu_pC_{ox}\approx 38.4\ \mu\mathrm{A/V^2}$. Denote the per-branch current by $I$, the common source voltage by $p=V_P$, the input NMOS overdrive by $a$, and its drain-source voltage by $q=V_X-p$. The device coefficients are
 
 $$
 \beta_n=\mu_nC_{ox}(W/L)_{1,2,SS}=13.4\ \mathrm{mA/V^2},
@@ -10,7 +10,7 @@ $$
 \beta_p=\mu_pC_{ox}(W/L)_{3,4}=0.768\ \mathrm{mA/V^2}.
 $$
 
-Let $u$ be the tail NMOS's fixed gate overdrive. Its gate is $V_{TH0}+u\approx0.973$ V. While the tail and the input NMOS are in triode, their current laws are
+Model the NMOS tail current source with a fixed gate bias chosen so that its saturation current equals $I_{SS,\mathrm{nom}}=0.5\ \mathrm{mA}$. Let $u$ be this fixed gate overdrive; its gate voltage is $V_{TH0}+u\approx0.973$ V. While the tail and the input NMOS are in triode, their current laws are
 
 $$
 \begin{aligned}

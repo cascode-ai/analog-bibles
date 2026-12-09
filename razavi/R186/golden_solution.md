@@ -2,7 +2,7 @@
 
 ## Reference answer
 
-$$V_{out}=V_X-V_Y=0\ \mathrm{V}\qquad (0\le V_{in1}=V_{in2}\le 3\ \mathrm{V}).$$
+$$V_{out}=V_X-V_Y=0\ \mathrm{V}\qquad (0\le V_{in1}=V_{in2}\le V_{DD}).$$
 
 Equal inputs with matched branches give $V_X=V_Y$, and $R_1$ carries no current. The node equations enforce this even when the shared DC output level is undetermined.
 

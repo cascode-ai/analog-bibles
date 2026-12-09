@@ -2,7 +2,7 @@
 
 ### Step 1 — Bias equations and differential half circuit
 
-The gates are biased at $V_{in,CM}=1.3\ \mathrm{V}$ and $V_b=1\ \mathrm{V}$. At the balanced DC operating point, define $I_D=I_{D1}=I_{D2}$, $u=V_{in,CM}-V_P-V_{TH1}$, and $d=V_X-V_P$ with $V_X=V_Y=V_{DD}-R_DI_D$. All devices have $\beta=\mu_n C_{ox}(W/L)=13.4\ \mathrm{mA/V^2}$. The grounded bulks give
+The gates are biased at $V_{in,CM}=1.3\ \mathrm{V}$ and $V_b=1\ \mathrm{V}$. At the balanced DC operating point, define $I_D=I_{D1}=I_{D2}$, $u=V_{in,CM}-V_P-V_{TH1}$, and $d=V_X-V_P$ with $V_X=V_Y=V_{DD}-R_DI_D$. From Table 2.1 ($\mu_n=350\ \mathrm{cm^2/(V\cdot s)}$, $t_{ox}=9\ \mathrm{nm}$), $C_{ox}=\varepsilon_{ox}/t_{ox}=3.9(8.854\times10^{-12}\ \mathrm{F/m})/(9\times10^{-9}\ \mathrm{m})\approx3.84\ \mathrm{fF/\mu m^2}$, giving $\mu_n C_{ox}\approx134\ \mu\mathrm{A/V^2}$ and $\beta=\mu_n C_{ox}(W/L)=(134\ \mu\mathrm{A/V^2})(100)=13.4\ \mathrm{mA/V^2}$ for all three devices. Adopting the standard CMOS convention that all NMOS bulks are tied to ground gives
 $$
 V_{TH1}(V_P)=V_{TH0}+\gamma\left(\sqrt{2|\phi_F|+V_P}-\sqrt{2|\phi_F|}\right),\qquad
 V_{TH3}=V_{TH0}.

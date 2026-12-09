@@ -3,7 +3,7 @@
 <desc id="desc">Three panels show the branch currents, the common source node, and the output voltages.</desc>
 <rect width="768" height="760" fill="#ffffff"/>
 <g font-family="Arial, Microsoft YaHei, sans-serif">
-<text x="104" y="33" fill="#263348" text-anchor="start" font-size="15">Example: Vb = 1.9 V, RD = 4 kΩ, β1 = 12.5 mA/V², β3 ≈ 11.11 mA/V²</text>
+<text x="104" y="33" fill="#263348" text-anchor="start" font-size="12.5">Example: VDD=3 V, |VTHP|=0.8 V, Vb=1.9 V, RD=4 kΩ, β1=12.5, β3≈11.11 mA/V²</text>
 <text x="104" y="54" fill="#263348" text-anchor="start" font-size="15">Break points: input triode 0.20 V, tail saturation 1.70 V, cutoff 2.20 V</text>
 <path d="M104 232L730 232" fill="none" stroke="#e0e7ef" stroke-width="1"/>
 <path d="M99 232L104 232" fill="none" stroke="#263348" stroke-width="1"/>

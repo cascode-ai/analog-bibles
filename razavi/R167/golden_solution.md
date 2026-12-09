@@ -1,5 +1,8 @@
 # Golden Solution - R167
 
+
+**Model assumptions.** Define \(\beta=\mu_nC_{ox}(W/L)\). Use equal thresholds, an ideal tail current source, saturated square-law devices with sufficient drain headroom, and omit channel-length modulation in this hand model (\(\lambda=0\)).
+
 ## Reference answer
 
 Let $\Delta V=V_{in1}-V_{in2}$ and $v=\Delta V/\sqrt{I_{SS}/\beta}$. With each conducting device obeying the saturation square law, the curves are

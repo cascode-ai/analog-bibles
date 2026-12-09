@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 730 547" role="img" aria-labelledby="plot-title plot-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 730 572" role="img" aria-labelledby="plot-title plot-desc">
  <title id="plot-title">Differential transfer with a bridging resistor</title>
- <desc id="plot-desc">An example with plateaus at plus and minus 1 V and a continuous inverting transition.</desc>
- <rect width="730" height="547" fill="#ffffff"/>
+ <desc id="plot-desc">An example with VDD = 3 V, VTHN = 0.7 V, |VTHP| = 0.8 V, lambda = 0, gamma = 0, plateaus at plus and minus 1 V, and a continuous inverting transition.</desc>
+ <rect width="730" height="572" fill="#ffffff"/>
  <g fill="#203546" font-family="Segoe UI, Microsoft YaHei, sans-serif">
  <rect x="349.344" y="84" width="86.312" height="274" fill="#edf5f9"/>
  <line x1="349.344" y1="84" x2="349.344" y2="358" stroke="#9aadb9" stroke-dasharray="5 5"/>
@@ -39,10 +39,11 @@
    <g font-size="14" fill="#07577e"><text x="156" y="126">+1.00 V</text><text x="565" y="318">−1.00 V</text></g>
  
    <g font-size="14">
-     <text x="103" y="453">Example parameters</text>
-     <text x="103" y="478">βₙ = 2 mA/V²</text><text x="283" y="478">Iₛₛ = 0.20 mA</text><text x="475" y="478">R₁ = 10 kΩ</text>
-     <text x="103" y="502">Example output common mode 1.90 V</text>
-     <text x="103" y="526">Steering edges 1.2764 / 1.7236 V</text>
+     <text x="103" y="453">Example parameters (complementary sweep Vin2 = VDD − Vin1, Vout = VX − VY)</text>
+     <text x="103" y="477">VDD = 3 V, VTHN = 0.7 V, |VTHP| = 0.8 V, λ = 0, γ = 0</text>
+     <text x="103" y="501">βₙ = 2 mA/V²</text><text x="283" y="501">Iₛₛ = 0.20 mA</text><text x="475" y="501">R₁ = 10 kΩ</text>
+     <text x="103" y="525">Example output common mode 1.90 V</text>
+     <text x="103" y="549">Steering edges 1.2764 / 1.7236 V</text>
    </g>
  </g>
 </svg>

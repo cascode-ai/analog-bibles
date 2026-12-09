@@ -1,10 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460">
 <title>共模输入扫描下的差分输出</title>
-<desc>在对称工作解中，从零到 3 伏，差分输出始终为零。</desc>
+<desc>共同输入从 0 扫描到 V_DD 时，对称解的差分输出恒为零。</desc>
 <rect x="0" y="0" width="760" height="460" fill="#ffffff"/>
 <text x="380" y="40" font-family="Arial, Microsoft YaHei, sans-serif" font-size="18" text-anchor="middle" fill="#243548" font-weight="700">共模输入扫描下的差分输出</text>
-<text x="165.5" y="92" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14" text-anchor="middle" fill="#243548">输入对截止</text>
-<text x="450.5" y="92" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14" text-anchor="middle" fill="#243548">导通状态取决于偏置</text>
 <line x1="99" y1="360" x2="669" y2="360" stroke="#e0e7ef" stroke-width="1"/>
 <line x1="93" y1="360" x2="99" y2="360" stroke="#526477" stroke-width="1.2"/>
 <text x="87" y="365" font-family="Arial, Microsoft YaHei, sans-serif" font-size="15" text-anchor="end" fill="#243548">−0.2</text>
@@ -18,13 +16,8 @@
 <line x1="99" y1="112" x2="99" y2="360" stroke="#526477" stroke-width="1.4"/>
 <line x1="99" y1="360" x2="99" y2="366" stroke="#526477" stroke-width="1.2"/>
 <text x="99" y="384" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14" text-anchor="middle" fill="#243548">0</text>
-<line x1="232" y1="360" x2="232" y2="366" stroke="#526477" stroke-width="1.2"/>
-<text x="232" y="384" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14" text-anchor="middle" fill="#243548">0.70</text>
-<line x1="384" y1="360" x2="384" y2="366" stroke="#526477" stroke-width="1.2"/>
-<text x="384" y="384" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14" text-anchor="middle" fill="#243548">1.50</text>
 <line x1="669" y1="360" x2="669" y2="366" stroke="#526477" stroke-width="1.2"/>
-<text x="669" y="384" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14" text-anchor="middle" fill="#243548">3.00</text>
-<line x1="232" y1="112" x2="232" y2="360" stroke="#9aaabd" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="669" y="384" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14" text-anchor="middle" fill="#243548">V_DD</text>
 <line x1="99" y1="236" x2="669" y2="236" stroke="#195e93" stroke-width="3"/>
 <text x="685" y="241" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14" text-anchor="start" fill="#195e93" font-weight="700">0 V</text>
 <text x="33" y="236" font-family="Arial, Microsoft YaHei, sans-serif" font-size="17" text-anchor="middle" fill="#243548" font-weight="700" transform="rotate(-90 33 236)">差分输出 Vout（V）</text>

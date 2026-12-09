@@ -4,11 +4,11 @@
 
 ### Step 1 — Small-signal parameters
 
-Let $\beta_n=\mu_nC_{ox}(W/L)_1$ and $\beta_p=\mu_pC_{ox}(W/L)_3$. Use the saturation square law $I_D=\beta V_{ov}^2/2$ for DC bias, giving $V_{ov}=\sqrt{2I_D/\beta}$ and $g_m=\sqrt{2\beta I_D}$. Account for channel-length modulation in the small-signal model with $r_O\approx1/(\lambda I_D)$. Currents and overdrives are magnitudes.
+From Table 2.1 ($t_{ox}=9\ \mathrm{nm}$, $\mu_n=350\ \mathrm{cm^2/(V\cdot s)}$, $\mu_p=100\ \mathrm{cm^2/(V\cdot s)}$), $C_{ox}=\varepsilon_{ox}/t_{ox}=3.9(8.854\times10^{-12}\ \mathrm{F/m})/(9\times10^{-9}\ \mathrm{m})\approx3.84\ \mathrm{fF/\mu m^2}$, giving $\mu_n C_{ox}\approx134\ \mu\mathrm{A/V^2}$ and $\mu_p C_{ox}\approx38.4\ \mu\mathrm{A/V^2}$. Let $\beta_n=\mu_nC_{ox}(W/L)_1=13.4\ \mathrm{mA/V^2}$ and $\beta_p=\mu_pC_{ox}(W/L)_3=(38.4\ \mu\mathrm{A/V^2})(50/1)=1.92\ \mathrm{mA/V^2}$. Assume standard CMOS bulk connections (NMOS bulks tied to ground, PMOS bulks tied to $V_{DD}$), and use the saturation square law $I_D=\beta V_{ov}^2/2$ for DC bias, giving $V_{ov}=\sqrt{2I_D/\beta}$ and $g_m=\sqrt{2\beta I_D}$. Account for channel-length modulation in the small-signal model with $r_O\approx1/(\lambda I_D)$. Currents and overdrives are magnitudes.
 
-At equilibrium each branch, and each PMOS load, carries $I_{SS}/2 = 0.5$ mA.
+At DC equilibrium the gate bias $V_b$ sets each saturated PMOS current-source load to supply $I_{SS}/2 = 0.5$ mA, matching each input branch.
 
-Input devices ($\mu_nC_{ox}(W/L) = (134\ \mu\mathrm{A/V^2})(50/0.5) = 13.4\ \mathrm{mA/V^2}$):
+Input devices ($\beta_n = 13.4\ \mathrm{mA/V^2}$):
 
 $$
 \begin{aligned}
@@ -17,7 +17,7 @@ r_{O1} &= \frac{1}{\lambda_nI_D} = \frac{1}{(0.1\ \mathrm{V^{-1}})(0.5\ \mathrm{
 \end{aligned}
 $$
 
-PMOS loads ($\lambda_p = 0.2\ \mathrm{V^{-1}}$, used as given for $L = 1\ \mu$m):
+PMOS loads (using the Table 2.1 Level 1 constant $\lambda_p = 0.2\ \mathrm{V^{-1}}$ directly):
 
 $$r_{O3} = \frac{1}{\lambda_pI_D} = \frac{1}{(0.2\ \mathrm{V^{-1}})(0.5\ \mathrm{mA})} = 10\ \mathrm{k}\Omega .$$
 
@@ -35,7 +35,7 @@ r_{O1}\parallel r_{O3} &= \frac{(20)(10)}{20 + 10}\ \mathrm{k}\Omega = 6.67\ \ma
 \end{aligned}
 $$
 
-This is about ten times the gain obtained with diode-connected loads of the same size, whose resistance is only $1/g_{m3}$.
+This is about ten times the gain obtained with diode-connected loads of the same size, whose resistance is only $1/g_{m3}$. If $\lambda_p$ is instead scaled inversely with channel length from $L=0.5\ \mu\mathrm{m}$ to $L=1\ \mu\mathrm{m}$ ($\lambda_p=0.1\ \mathrm{V^{-1}}$), then $r_{O3}=20\ \mathrm{k}\Omega$, $r_{O1}\parallel r_{O3}=10\ \mathrm{k}\Omega$, and $|A_v|=(3.66\ \mathrm{mS})(10\ \mathrm{k}\Omega)\approx36.6\ \mathrm{V/V}$.
 
 ### Step 3 — Minimum input common-mode level
 

@@ -4,7 +4,15 @@
 
 ### 第 1 步 — 电流与跨导
 
-按题意忽略 $M_1$–$M_4$ 的沟道长度调制和体效应。对饱和管，令 $\beta=\mu C_{ox}(W/L)$，$V_{ov}$ 为过驱动电压的幅值。由平方律 $I_D=\beta V_{ov}^2/2$ 得 $g_m=\beta V_{ov}=\sqrt{2\beta I_D}$，其中 $I_D$ 为电流幅值。
+按教材第 4 章常规小信号分析，假设各晶体管处于饱和区，并忽略 $M_1$–$M_4$ 的沟道长度调制和体效应（仅用 $\lambda$ 计算 $R_{SS}$）。由表 2.1（$t_{ox}=9\times 10^{-9}\ \mathrm{m}$，$\varepsilon_{ox}=3.9\varepsilon_0\approx 3.45\times 10^{-11}\ \mathrm{F/m}$，$U_{On}=350\ \mathrm{cm^2/V/s}$，$U_{Op}=100\ \mathrm{cm^2/V/s}$）得
+
+$$
+C_{ox}=\frac{\varepsilon_{ox}}{t_{ox}}\approx 3.84\ \mathrm{fF/\mu m^2},\qquad
+\mu_nC_{ox}\approx 134\ \mu\mathrm{A/V^2},\qquad
+\mu_pC_{ox}\approx 38.4\ \mu\mathrm{A/V^2}.
+$$
+
+对饱和管，令 $\beta=\mu C_{ox}(W/L)$，$V_{ov}$ 为过驱动电压的幅值。由平方律 $I_D=\beta V_{ov}^2/2$ 得 $g_m=\beta V_{ov}=\sqrt{2\beta I_D}$，其中 $I_D$ 为电流幅值。
 
 每边流过 $0.25$ mA，而二极管连接的负载流过其所在支路的电流，因此两个负载都流过 0.25 mA；宽度失配改变的是它们的 $V_{GS}$，而不是电流。
 
@@ -93,7 +101,7 @@ $$
 20\log_{10}(\mathrm{CMRR})\approx66.8\ \mathrm{dB}.
 $$
 
-将两式中外部的 $g_{m1}$ 约去，可见共模抑制比等于相对负载失配的倒数乘以尾电流源的负反馈因子 $1+2g_{m1}R_{SS}$。
+将两式中外部的 $g_{m1}$ 约去，可见共模抑制比等于相对负载失配的倒数乘以尾电流源的负反馈因子 $1+2g_{m1}R_{SS}$。若进一步对 $M_1$–$M_4$ 计入表 2.1 的小信号输出电阻 $r_O$（$\lambda_n=0.1\ \mathrm{V^{-1}}$、$\lambda_p=0.2\ \mathrm{V^{-1}}$），得 $|A_{DM}|\approx 3.65$、$|A_{CM-DM}|\approx 1.53\times 10^{-3}$、$\mathrm{CMRR}\approx 2.39\times 10^3$（$67.6\ \mathrm{dB}$），与主解接近。由于题面未指定 $V_{in,CM}$，尾节点电位 $V_P$ 及 $M_1$、$M_2$ 的体效应系数 $\eta$ 无法唯一确定（典型 $V_P\approx 0.5$–$1.0\ \mathrm{V}$ 时 $\eta\approx 0.16$–$0.19$，会使 $\mathrm{CMRR}$ 升至约 $2.55$–$2.85\times 10^3$），故主解沿用教材常规做法忽略体效应。
 
 **常见错误：** 把负载失配取为等于 10 % 的宽度失配，这会使共模抑制比减半（≈ 1,050–1,100）。电流相等时 $1/g_m \propto 1/\sqrt{W}$，因此 10 % 的宽度误差只造成约 4.8 % 的电阻误差。
 

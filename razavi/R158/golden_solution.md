@@ -2,7 +2,7 @@
 
 ## Reference answer
 
-Let $\Delta V=V_{in1}-V_{in2}$, $\beta=\mu_nC_{ox}(W/L)$, $V_{ov}=\sqrt{I_{SS}/\beta}\approx0.273\ \mathrm{V}$ and $u=(\Delta V/V_{ov})^2$. In the saturation square-law model, the ratio to the equilibrium transconductance is
+Because drain voltages and load resistance are unspecified, we follow Section 4.2.2 using an ideal tail current source $I_{SS}$ and the $\lambda=0$ saturation square-law model. From Table 2.1 ($\mu_n=350\ \mathrm{cm^2/(V\cdot s)}$, $t_{ox}=9\ \mathrm{nm}$), $C_{ox}=\varepsilon_{ox}/t_{ox}\approx 3.84\ \mathrm{fF/\mu m^2}$ and $\mu_nC_{ox}\approx 134\ \mu\mathrm{A/V^2}$. Let $\Delta V=V_{in1}-V_{in2}$, $\beta=\mu_nC_{ox}(W/L)=13.4\ \mathrm{mA/V^2}$, $V_{ov}=\sqrt{I_{SS}/\beta}\approx0.273\ \mathrm{V}$ and $u=(\Delta V/V_{ov})^2$. Measuring the 10% and 90% drops relative to the maximum (equilibrium) transconductance $G_m(0)$, the ratio in the saturation square-law model is
 
 $$
 r=\frac{G_m}{G_m(0)}=\frac{2-u}{\sqrt{4-u}},

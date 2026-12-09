@@ -1,6 +1,8 @@
 # 参考答案 - R155
 
-平衡时每个晶体管承载 $I_{SS}/2=0.5\ \mathrm{mA}$。两只 NMOS 均处于饱和区且 $\lambda=0$，令 $\beta=\mu_nC_{ox}(W/L)=13.4\ \mathrm{mA/V^2}$，$V_{ov}=V_{GS}-V_{TH}$。由饱和区平方律得
+## 参考答案
+
+由于题目未给出漏极电压或负载电阻，按第 4.2.2 节采用理想尾电流源 $I_{SS}$ 与 $\lambda=0$ 的饱和区平方律模型。平衡时每个晶体管承载 $I_{SS}/2=0.5\ \mathrm{mA}$。由表 2.1（$\mu_n=350\ \mathrm{cm^2/(V\cdot s)}$，$t_{ox}=9\ \mathrm{nm}$）得 $C_{ox}=\varepsilon_{ox}/t_{ox}\approx 3.84\ \mathrm{fF/\mu m^2}$、$\mu_nC_{ox}\approx 134\ \mu\mathrm{A/V^2}$，故 $\beta=\mu_nC_{ox}(W/L)=13.4\ \mathrm{mA/V^2}$。令 $V_{ov}=V_{GS}-V_{TH}$，由饱和区平方律得
 
 $$
 \frac{I_{SS}}{2}=\frac{\beta}{2}V_{ov}^2

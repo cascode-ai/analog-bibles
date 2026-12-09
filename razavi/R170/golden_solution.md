@@ -2,7 +2,7 @@
 
 ## Reference answer
 
-At the DC bias, the two input MOSFETs share $V_{GS}$. With both in saturation, the 1 mV threshold difference $\Delta V_{TH}$ gives the same difference in overdrive magnitude. Let $I_{SS}$ be the tail current and $g_m$ the nominal input-device transconductance. The small-signal parameters, gains and output peak-to-peak amplitudes are
+Following the standard Chapter 4 small-signal model, neglect channel-length modulation and body effect in $M_1$ and $M_2$, and use $\lambda$ only for the tail output resistance $R_{SS}$. From Table 2.1 ($U_O=350\ \mathrm{cm^2/V/s}$, $t_{ox}=9\ \mathrm{nm}$), $C_{ox}=\varepsilon_{ox}/t_{ox}\approx 3.84\ \mathrm{fF/\mu m^2}$ and $\mu_nC_{ox}\approx 134\ \mu\mathrm{A/V^2}$. At the DC bias, the two input MOSFETs share $V_{GS}$. With both in saturation, the 1 mV threshold difference $\Delta V_{TH}$ gives the same difference in overdrive magnitude. Let $I_{SS}$ be the tail current and $g_m$ the nominal input-device transconductance. The small-signal parameters, gains and output peak-to-peak amplitudes are
 
 $$
 \begin{aligned}
@@ -28,7 +28,7 @@ Their amplitude ratio is $\mathrm{SNR}\approx2.03\times10^3$ ($20\log_{10}\mathr
 
 ## Grading notes
 
-- +2. Obtain an SNR of about 1,900–2,150 (65.6–66.6 dB), with $\Delta g_m=\beta\Delta V_{TH}$ or $g_m\Delta V_{TH}/V_{ov}$, where $V_{ov}$ is the nominal overdrive. Use the conversion gain $\Delta g_mR_D/(1+2g_mR_{SS})$ or its equivalent with $g_{m1}+g_{m2}$ in place of $2g_m$.
+- +2. Obtain an SNR of about 1,900–2,150 (65.6–66.6 dB) under the standard Chapter 4 model (neglecting $\lambda$ and $\gamma$ for $M_1,M_2$ and using $\lambda$ only for $R_{SS}$), with $\Delta g_m=\beta\Delta V_{TH}$ or $g_m\Delta V_{TH}/V_{ov}$, where $V_{ov}$ is the nominal overdrive. Use the conversion gain $\Delta g_mR_D/(1+2g_mR_{SS})$ or its equivalent with $g_{m1}+g_{m2}$ in place of $2g_m$. If a solution consistently retains $M_1,M_2$ body effect ($\mathrm{SNR}\approx 2.4\times 10^3$) or both body effect and $\lambda$, grade consistently with that model.
 - +1. Make one slip with an SNR within ±25%.
 - 0. Use the correct approach with a major numerical error, or give only the CMRR.
 - -2. Assert the mismatch acts only as an input signal and leaves the noise unaffected, use an incorrect transconductance mismatch such as $\Delta g_m/g_m=\Delta V_{TH}/V_{GS}$ or $2\Delta V_{TH}/V_{ov}$, or omit $1+2g_mR_{SS}$.

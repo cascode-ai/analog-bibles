@@ -2,13 +2,13 @@
 
 **Approach:** This is a folded-cascode stage with a PMOS input pair and crossed folding connections. For a differential input the common source node of the pair is a virtual ground. Follow one input device into its folding node and through its cascode to the output it drives, and represent that output by a Norton equivalent: a short-circuit transconductance $G_m$ and an output resistance $R_D\parallel R_{cas}$. The crossing and the PMOS input together make the stage non-inverting.
 
-### Step 1 — Nodes, virtual ground and body effect
+### Step 1 — Default model conventions, nodes, virtual ground and body effect
 
-Let $v_d=v_{in1}-v_{in2}$.
+Following standard Chapter 4 conventions for a differential stage, we take the circuit to be symmetric ($M_1 = M_2$, $M_3 = M_4$, $M_5 = M_6$, equal load resistors $R_D$) with standard CMOS bulk connections (NMOS bulks tied to ground and PMOS bulks tied to $V_{DD}$). Let $v_d = v_{in1} - v_{in2}$. Since Fig. 4.45(b) does not mark polarity signs on $V_{out}$, we explicitly define $V_{out} = V_{left} - V_{right}$, the drain of $M_5$ minus the drain of $M_6$ (defining $V_{out} = V_{right} - V_{left}$ simply reverses the sign of $A_v$).
 
-Call the common source node of $M_1$, $M_2$ S; the folding node at the drain of $M_1$, shared with $M_3$ and the source of the right cascode $M_6$, F1; and the one at the drain of $M_2$, shared with $M_4$ and the left cascode $M_5$, F2. $V_{out} = V_{left} - V_{right}$, the drains of $M_5$ and $M_6$.
+Call the common source node of $M_1$, $M_2$ S; the folding node at the drain of $M_1$, shared with $M_3$ and the source of the right cascode $M_6$, F1; and the one at the drain of $M_2$, shared with $M_4$ and the left cascode $M_5$, F2.
 
-With $v_{in1} = +v_d/2$, $v_{in2} = -v_d/2$, symmetry makes S a virtual ground, so each input device is a common-source transconductor. Body effect: $M_1$/$M_2$ have source and bulk at ac ground, and $M_3$/$M_4$ have their sources at ground, so $v_{bs} = 0$ for all four; the cascodes $M_5$/$M_6$ have their sources at the moving folding nodes and their bulks at ground, so they do have a $g_{mb}$ term.
+With $v_{in1} = +v_d/2$, $v_{in2} = -v_d/2$, symmetry makes S a virtual ground, so each input device is a common-source transconductor. Body effect: $M_1$/$M_2$ have source and bulk at ac ground, and $M_3$/$M_4$ have their sources at ground, so $v_{bs} = 0$ for all four; the cascodes $M_5$/$M_6$ have their sources at the moving folding nodes and their bulks at ground, so they retain a $g_{mb}$ term when $\gamma \neq 0$ (if body effect is neglected, simply set $g_{mb5} = g_{mb6} = 0$ throughout).
 
 ### Step 2 — Small-signal model of the right half (driven by $M_1$)
 
@@ -98,10 +98,10 @@ Exactly,
 
 $$A_v = \frac{g_{m1}(r_{O1}\parallel r_{O3})\left[1 + (g_{m5} + g_{mb5})r_{O5}\right]R_D}{R_D + R_{cas}}.$$
 
-The stage is non-inverting from $V_{in1} - V_{in2}$ to $V_{left} - V_{right}$.
+The stage is non-inverting from $V_{in1} - V_{in2}$ to $V_{left} - V_{right}$ (defining $V_{out} = V_{right} - V_{left}$ flips the overall sign to negative; neglecting body effect sets $g_{mb5} = 0$).
 
-**Common mistake:** Claiming an inverting gain, by misreading the crossed connections ($M_1$ drives the *right* output) or treating the PMOS input as NMOS.
+**Common mistake:** Claiming an inverting gain under $V_{out} = V_{left} - V_{right}$ by misreading the crossed connections ($M_1$ drives the *right* output) or treating the PMOS input as NMOS.
 
-**Common mistake:** Writing $R_{cas}$ without the full degeneration $r_{O1}\parallel r_{O3}$ (only $r_{O3}$ or only $r_{O1}$), or dropping $g_{mb5}$. Both $M_1$ and $M_3$ hang on the folding node, and the cascode's source moves while its bulk is grounded.
+**Common mistake:** Writing $R_{cas}$ without the full degeneration $r_{O1}\parallel r_{O3}$ (only $r_{O3}$ or only $r_{O1}$), or omitting $g_{mb5}$ when body effect is included ($\gamma \neq 0$). Both $M_1$ and $M_3$ hang on the folding node, and the cascode's source moves while its bulk is grounded.
 
 **Common mistake:** Treating $M_3$/$M_4$ as diodes or as part of the signal path. Their gates are at the fixed bias $V_{b1}$, so they only add $r_{O3}$ at the folding node.

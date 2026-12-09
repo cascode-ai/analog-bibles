@@ -1,10 +1,13 @@
 # Detailed solution - R167
 
+
+**Model assumptions.** Define \(\beta=\mu_nC_{ox}(W/L)\). Use equal thresholds, an ideal tail current source, saturated square-law devices with sufficient drain headroom, and omit channel-length modulation in this hand model (\(\lambda=0\)).
+
 Write the usual pair equations (KCL at the tail node, KVL around the input loop, square law) with device constant $\beta$ for $M_1$ and $2\beta$ for $M_2$. Find the key points (zero input, equal currents, complete steering to either side), then solve for the full curve $I_{D1}(V_{in1} - V_{in2})$.
 
 ### Step 1 — Equations of the asymmetric pair
 
-Let $\Delta V = V_{in1} - V_{in2}$. The device factors are $\beta$ and $2\beta$. Assume sufficient drain headroom for each conducting transistor to stay saturated. With $I_{D1} + I_{D2} = I_{SS}$, $\Delta V = V_{GS1} - V_{GS2}$ and the square law (both saturated, $\lambda = 0$, equal thresholds):
+Let $\Delta V = V_{in1} - V_{in2}$. The device factors are $\beta$ and $2\beta$. Assume sufficient drain headroom for each conducting transistor to stay saturated. With $I_{D1} + I_{D2} = I_{SS}$, $\Delta V = V_{GS1} - V_{GS2}$ and the square law (both saturated, with channel-length modulation omitted in this hand calculation and equal thresholds):
 
 $$V_{GS1} = V_{TH} + \sqrt{\frac{2I_{D1}}{\beta}}, \qquad V_{GS2} = V_{TH} + \sqrt{\frac{2I_{D2}}{2\beta}} = V_{TH} + \sqrt{\frac{I_{D2}}{\beta}} ,$$
 

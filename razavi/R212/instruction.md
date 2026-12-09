@@ -1,3 +1,15 @@
-In the circuit shown in [Fig. 1], all of the transistors have $W/L = 50/0.5$ (μm), and the PMOS loads $M_3$ and $M_4$ (gates tied to the common source node of $M_1$, $M_2$) are to operate in the deep triode region with an on-resistance of 2 kΩ. Assuming that $I_{D5} = 20\ \mu$A ($M_5$ stays saturated) and λ = γ = 0, calculate the input common-mode level that yields such resistance. Then sketch $V_{out1}$ and $V_{out2}$ as $V_{in1}$ and $V_{in2}$ vary differentially from 0 to $V_{DD}$, i.e. $V_{in1}$ rises from 0 to $V_{DD}$ while $V_{in2} = V_{DD} - V_{in1}$ falls from $V_{DD}$ to 0. $V_{DD} = 3$ V.
+In the circuit of Fig. 4.51, all of the transistors have a $W/L$ of $50/0.5$, and $M_3$ and $M_4$ are to operate in the deep triode region with an on-resistance of $2\ \mathrm{k}\Omega$. Assuming that $I_{D5} = 20\ \mu\mathrm{A}$ and $\lambda = \gamma = 0$, calculate the input common-mode level that yields such resistance. Sketch $V_{out1}$ and $V_{out2}$ as $V_{in1}$ and $V_{in2}$ vary differentially from $0$ to $V_{DD}$.
 
-Data: NMOS $\mu_nC_{ox} = 134\ \mu\mathrm{A/V^2}$, $V_{TH} = 0.7$ V; PMOS $\mu_pC_{ox} = 38.4\ \mu\mathrm{A/V^2}$, $V_{TH} = -0.8$ V.
+*Figure 4.51*
+
+### Textbook defaults
+
+Unless otherwise stated, in the following problems, use the device data shown in Table 2.1 and assume that $V_{DD} = 3\ \mathrm{V}$ where necessary. All device dimensions are effective values and in microns.
+
+**Table 2.1** Level 1 SPICE models (NMOS and PMOS):
+
+| Parameter | NMOS | PMOS | Unit | Meaning |
+| --- | --- | --- | --- | --- |
+| VTO | 0.7 | -0.8 | $\mathrm{V}$ | threshold voltage with zero $V_{SB}$ |
+| UO | 350 | 100 | $\mathrm{cm}^2/\mathrm{V/s}$ | channel mobility |
+| TOX | 9e-9 | 9e-9 | $\mathrm{m}$ | gate-oxide thickness |

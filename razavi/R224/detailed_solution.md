@@ -4,9 +4,11 @@
 
 ### Step 1 — Bias currents, input transconductance, and tail resistance
 
-Let P be the common source node. At the common-mode bias, the matched $M_1$ and $M_2$ have the same $V_{GS}$. With both in saturation and with channel-length modulation and body effect neglected, their currents are equal. By KCL at P they sum to $I_{SS}$, and each PMOS carries the current of the input device below it.
+Let P be the common source node. First use a saturation square-law model with $\lambda=\gamma=0$ for $M_1$–$M_4$, retaining the output resistance of the tail NMOS. At the common-mode bias the matched input devices have the same $V_{GS}$ and carry equal currents. By KCL at P they sum to $I_{SS}$, and each PMOS carries the current of the input device below it.
 
 $$I_{D1}=I_{D2}=I_{D3}=I_{D4}=\frac{I_{SS}}{2}=0.25\ \mathrm{mA}.$$
+
+From Table 2.1, the oxide thickness is $t_{ox}=9\ \mathrm{nm}$. Using $\epsilon_{ox}=3.9\epsilon_0$ gives $C_{ox}=\epsilon_{ox}/t_{ox}\simeq3.84\times10^{-3}\ \mathrm{F/m^2}$. The mobilities $350$ and $100\ \mathrm{cm^2/(V\,s)}$ are $0.035$ and $0.010\ \mathrm{m^2/(V\,s)}$. Multiplying by $C_{ox}$ gives $\mu_n C_{ox}\simeq134\ \mu\mathrm{A/V^2}$ and $\mu_p C_{ox}\simeq38.4\ \mu\mathrm{A/V^2}$.
 
 For the saturated square-law model, $I_D=\tfrac12\mu C_{ox}(W/L)V_{ov}^2$ and $g_m=2I_D/V_{ov}=\sqrt{2\mu C_{ox}(W/L)I_D}$, where $V_{ov}$ is the positive overdrive and $I_D$ is the magnitude of the drain current. With $(W/L)_{1,2}=100$,
 
@@ -58,6 +60,22 @@ $$A_{DM}=\frac{v_X-v_Y}{v_{in}}
 =-\frac{g_m}{2}\left(\frac{1}{g_{m3}}+\frac{1}{g_{m4}}\right)
 =-\frac{g_m}{g_{m3}}\simeq-\frac{2.588\ \mathrm{mS}}{0.620\ \mathrm{mS}}\simeq-4.18\ \mathrm{V/V}.$$
 
-The differential gain is nonzero and the common-mode-to-differential gain is zero, so the CMRR is infinite in the stated model. Finite CMRR from omitted effects, such as input-device channel-length modulation or unequal load values of $\mu_pC_{ox}(W/L)$, cannot be quantified from the given data.
+The differential gain is nonzero and the common-mode-to-differential gain is zero, so $\mathrm{CMRR}=\infty$ in this approximation. Including input-pair body effect alone changes the common-mode current increment equally in both branches, so their output increments still cancel.
 
-**Common mistake:** Applying a fixed-$V_{SG}$ transconductance mismatch formula to the PMOS loads. The two branches impose equal load currents at the common-mode bias, so the threshold difference appears in the dc values of $V_{SG}$ while the load transconductances stay equal.
+### Step 5 — Finite CMRR with Table 2.1
+
+With channel-length modulation, the dc load offset creates unequal $V_{DS}$ values and slightly unequal currents in the matched input devices. The PMOS incremental conductances can also differ. To quantify the conversion at a representative bias, use $V_{DD}=3\ \mathrm{V}$, set $V_{in,CM}=1.5\ \mathrm{V}$ and take the PMOS threshold magnitudes as $0.8005$ and $0.7995\ \mathrm{V}$.
+
+Use the Level 1 saturation current magnitude $I_D=\tfrac12\mu C_{ox}(W/L)V_{ov}^2(1+\lambda V_{DS}^{*})$, with $V_{DS}^{*}=V_{DS}$ for NMOS and $V_{SD}$ for PMOS. For the grounded-bulk NMOS input pair, use $V_{THn}=0.7\ \mathrm{V}+\gamma_n(\sqrt{\phi_n+V_P}-\sqrt{\phi_n})$, with $\phi_n=0.9\ \mathrm{V}$ and $\gamma_n=0.45\ \mathrm{V^{1/2}}$. The PMOS bulks and sources are at $V_{DD}$, so their body bias is zero. Equate the NMOS and PMOS currents at X and Y, and set their sum to $I_{SS}$, which sets the dc tail bias. This gives $V_P\simeq0.509\ \mathrm{V}$, $V_X\simeq1.49198\ \mathrm{V}$ and $V_Y\simeq1.49290\ \mathrm{V}$. Thus $V_X-V_Y\simeq-0.920\ \mathrm{mV}$ and $I_{D1}-I_{D2}\simeq-20.9\ \mathrm{nA}$. The input devices have $V_{DS}\simeq0.98\ \mathrm{V}>V_{ov}\simeq0.184\ \mathrm{V}$, and the tail has $V_{DS}\simeq0.509\ \mathrm{V}>V_{ov}\simeq0.266\ \mathrm{V}$.
+
+At that bias, let $g_{on,i}$ be the output conductance of input device $i$ and $g_{L,i}$ the diode load conductance $g_m+g_o$ of its PMOS. Use $g_o=\lambda I_D/(1+\lambda V_{DS}^{*})$ and $g_m=2I_D/V_{ov}$. The input bulk transconductance is $g_{mb,i}=g_{m,i}\gamma_n/(2\sqrt{\phi_n+V_P})$. For branch $i=1,2$, denote its output increment by $v_i$ ($v_X$ or $v_Y$). Equating its input-device current increment to its load current increment and applying KCL at P gives
+$$
+\begin{aligned}
+(g_{L,i}+g_{on,i})v_i
+&=-g_{m,i}v_{in,i}+(g_{m,i}+g_{mb,i}+g_{on,i})v_P,\\
+g_{o,SS}v_P&=-g_{L,1}v_X-g_{L,2}v_Y .
+\end{aligned}
+$$
+The tail gate bias is fixed for the small signal, so $g_{o,SS}=\lambda_n I_{SS}/(1+\lambda_n V_P)\simeq47.6\ \mu\mathrm{S}$. Substitute $v_i$ from the first equation into the equation at P to find $v_P$, then recover both outputs. Solving with gate increments $(1,1)v_{CM}$ and $(1/2,-1/2)v_{in}$ gives $A_{CM-DM}\simeq4.68\times10^{-6}$ and $A_{DM}\simeq-3.54\ \mathrm{V/V}$. Hence $\mathrm{CMRR}\simeq7.6\times10^5$, or $117.6\ \mathrm{dB}$ at the chosen bias. A unique finite value requires the dc input common-mode voltage.
+
+**Common mistake:** Applying a fixed-$V_{SG}$ transconductance mismatch formula to the PMOS loads. In Step 2, the bias fixes the two load currents, and the threshold difference appears in the dc values of $V_{SG}$. With channel-length modulation, solve the two branch currents and output voltages together before finding the load conductances.

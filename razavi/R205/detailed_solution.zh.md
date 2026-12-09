@@ -4,10 +4,10 @@
 
 ### 1. 输入对管的电流转向
 
-令 $X$、$Y$ 为左右输出，$P$ 为 NMOS 公共源节点，$\beta_n=\mu_nC_{ox}(W/L)_1=\mu_nC_{ox}(W/L)_2$，$\Delta I=I_{D1}-I_{D2}$。当 $M_7$ 饱和时，尾电流为固定的 $I_{SS}$。两只输入管均导通且饱和时，令 $u_k=V_{ink}-V_P-V_{THN}$，则 $I_{Dk}=\beta_nu_k^2/2$。由 $u_1-u_2=d$ 和 $u_1^2+u_2^2=2I_{SS}/\beta_n$ 得 $u_1+u_2=\sqrt{4I_{SS}/\beta_n-d^2}$。用平方差分解即可求得电流之差。
+假设电路对称，采用 $\lambda=\gamma=0$ 的平方律模型，取互补轨到轨差分扫描 $V_{in2}=V_{DD}-V_{in1}$（输入共模 $V_{DD}/2$）。令 $X$、$Y$ 为左右输出，$V_{out}=V_X-V_Y$，$P$ 为 NMOS 公共源节点，$\beta_n=\mu_nC_{ox}(W/L)_1=\mu_nC_{ox}(W/L)_2$、$\beta_5=\mu_pC_{ox}(W/L)_{5,6}$、$\beta_3=\mu_pC_{ox}(W/L)_{3,4}$，$\Delta I=I_{D1}-I_{D2}$。当 $M_7$ 饱和时，尾电流为固定的 $I_{SS}$。两只输入管均导通且饱和时，令 $u_k=V_{ink}-V_P-V_{THN}$，则 $I_{Dk}=\beta_nu_k^2/2$。由 $u_1-u_2=d$ 和 $u_1^2+u_2^2=2I_{SS}/\beta_n$ 得 $u_1+u_2=\sqrt{4I_{SS}/\beta_n-d^2}$。用平方差分解即可求得电流之差。
 
 $$
-d=V_{in1}-V_{in2}=2V_{in1}-3\ \mathrm V,\qquad
+d=V_{in1}-V_{in2}=2V_{in1}-V_{DD},\qquad
 I_{D1,2}=\frac{I_{SS}\pm\Delta I}{2}.
 $$
 
@@ -71,7 +71,7 @@ $\beta_3>\beta_5$ 时，中心分支因正反馈发生再生。若满足上述�
 
 ### 5. 数值校核与草图
 
-示例取 $\beta_n=2$、$\beta_5=1$、$\beta_3=0.8$ 或 $1.2$，单位均为 $\mathrm{mA/V^2}$，取 $I_{SS}=0.200\ \mathrm{mA}$。取示例尾管过驱动电压为 $0.25\ \mathrm V$，供饱和余量核对。
+示例取 $V_{DD}=3\ \mathrm{V}$、$V_{THN}=0.7\ \mathrm{V}$、$V_{THP}=-0.8\ \mathrm{V}$（$\lambda=\gamma=0$），以及 $\beta_n=2$、$\beta_5=1$、$\beta_3=0.8$ 或 $1.2$，单位均为 $\mathrm{mA/V^2}$，取 $I_{SS}=0.200\ \mathrm{mA}$。取示例尾管过驱动电压为 $0.25\ \mathrm V$，供饱和余量核对。
 
 - 输入转向公式给出 $d_{\rm FS}=0.44721\ \mathrm V$。两端平台分别从 $V_{in1}=1.27639$ 和 $1.72361\ \mathrm V$ 开始，$V_{out}=\pm1.43246\ \mathrm V$。
 - $\beta_3=0.8\ \mathrm{mA/V^2}$ 时，$a_0=0.33333\ \mathrm V$，$V_{out}$ 对 $V_{in1}$ 的中心斜率为 $-18.97\ \mathrm{V/V}$。截止边界为 $|\Delta I|=22.22\ \mu\mathrm A$，对应 $V_{in1}\approx1.48240$ 和 $1.51760\ \mathrm V$。中性区间为 $|V_{out}|=0.47140$ 至 $0.80000\ \mathrm V$。在 $V_{in1}=1.490\ \mathrm V$，代入输入转向公式得 $\Delta I\approx-12.64\ \mu\mathrm A$，第 2 步给出 $V_{out}\approx+0.199\ \mathrm V$。在 $1.400\ \mathrm V$，$I_{D1}=0.040\ \mathrm{mA}$、$I_{D2}=0.160\ \mathrm{mA}$，由第 3 步得 $V_{out}=0.8\ \mathrm V+\sqrt{0.22\ \mathrm{V^2}}\approx1.269\ \mathrm V$。

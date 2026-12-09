@@ -4,7 +4,7 @@
 
 ### 第 1 步 — 差分对的大信号特性
 
-假设导通器件有足够的漏极电压裕量以保持饱和，取 $\lambda=0$。令 $I_{SS}$ 为尾电流，$\beta=\mu_nC_{ox}(W/L)$，$\Delta V=V_{in1}-V_{in2}$。由 $I_{D1} + I_{D2} = I_{SS}$、$\Delta V = V_{GS1} - V_{GS2}$ 和 $V_{GS} = V_{TH} + \sqrt{2I_D/\beta}$（两个器件的 $V_{TH}$ 相同），得 $\Delta V = \sqrt{2I_{D1}/\beta} - \sqrt{2I_{D2}/\beta}$。两边平方，利用电流之和，分离出交叉项后再平方一次：
+由于题目未给出漏极电压 $V_{DS}$ 和负载电阻 $R_D$，假设导通器件有足够的漏极电压裕量以保持饱和，并按第 4.2.2 节采用理想尾电流源 $I_{SS}$ 与 $\lambda=0$ 的饱和区平方律模型（忽略表 2.1 中的 $\lambda = 0.1\ \mathrm{V^{-1}}$）。令 $\beta=\mu_nC_{ox}(W/L)$，$\Delta V=V_{in1}-V_{in2}$。由 $I_{D1} + I_{D2} = I_{SS}$、$\Delta V = V_{GS1} - V_{GS2}$ 和 $V_{GS} = V_{TH} + \sqrt{2I_D/\beta}$（两个器件的 $V_{TH}$ 相同），得 $\Delta V = \sqrt{2I_{D1}/\beta} - \sqrt{2I_{D2}/\beta}$。两边平方，利用电流之和，分离出交叉项后再平方一次：
 
 $$
 \begin{aligned}
@@ -23,6 +23,10 @@ $$\Delta I \equiv I_{D1} - I_{D2} = \frac{\beta}{2}\,\Delta V\sqrt{K - \Delta V^
 
 ### 第 2 步 — 求导得到 $G_m$
 
+差分对的等效跨导定义为
+
+$$G_m \equiv \frac{\partial(I_{D1} - I_{D2})}{\partial(V_{in1} - V_{in2})} = \frac{\partial \Delta I}{\partial \Delta V}.$$
+
 利用乘积求导法则以及 $\dfrac{d}{d\Delta V}\sqrt{K - \Delta V^2} = \dfrac{-\Delta V}{\sqrt{K - \Delta V^2}}$：
 
 $$
@@ -36,6 +40,10 @@ $$
 平衡时（$\Delta V = 0$），$G_{m0} = \dfrac{\beta}{2}\sqrt{K} = \dfrac{\beta}{2}\cdot 2\sqrt{\dfrac{I_{SS}}{\beta}} = \sqrt{\beta I_{SS}}$，即任一器件在 $I_{SS}/2$ 下的 $g_m$，因为 $g_m = \sqrt{2\beta(I_{SS}/2)} = \sqrt{\beta I_{SS}}$。
 
 ### 第 3 步 — 在 $\Delta V = 50$ mV 处的数值计算
+
+由表 2.1 得 $\mu_n = \mathrm{UO} = 350\ \mathrm{cm^2/(V\cdot s)}$，$t_{ox} = \mathrm{TOX} = 9\ \mathrm{nm}$，因此
+
+$$C_{ox} = \frac{\varepsilon_{ox}}{t_{ox}} = \frac{3.9 \times 8.854\times 10^{-12}\ \mathrm{F/m}}{9\times 10^{-9}\ \mathrm{m}} \approx 3.84\ \mathrm{fF/\mu m^2}, \qquad \mu_n C_{ox} \approx 134\ \mu\mathrm{A/V^2}.$$
 
 如下式所示，本题 $\beta=13.4\ \mathrm{mA/V^2}$。完全转向阈值 $\sqrt{2I_{SS}/\beta}\approx386\ \mathrm{mV}$ 大于 50 mV，因此在该偏置点两只器件均导通。
 

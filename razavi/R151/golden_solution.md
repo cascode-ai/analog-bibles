@@ -4,7 +4,7 @@
 
 For differential excitation, $P$ is an AC ground. The gain magnitude is $|A_v|=g_{m1}/(1/R_D+g_{ds1})$. It starts at zero and rises as the input pair moves through triode toward saturation. The exact curve depends on $R_D$.
 
-With $\beta=\mu_n C_{ox}(W/L)=13.4\ \mathrm{mA/V^2}$, the leading-order square-law result is
+From Table 2.1 ($\mu_n=350\ \mathrm{cm^2/(V\cdot s)}$, $t_{ox}=9\ \mathrm{nm}$), $\mu_n C_{ox}=\mu_n\varepsilon_{ox}/t_{ox}\approx134\ \mu\mathrm{A/V^2}$, so $\beta=\mu_n C_{ox}(W/L)=13.4\ \mathrm{mA/V^2}$. Under standard NMOS bulk grounding, the leading-order square-law result is
 $$
 I_D=\frac{\beta}{4}(V_b-V_{TH0})^2\approx0.302\ \mathrm{mA},\qquad
 g_{m1}=\sqrt{2\beta I_D}\approx2.84\ \mathrm{mS}.

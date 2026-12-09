@@ -2,7 +2,7 @@
 
 ## Reference answer
 
-$$V_{out}=V_X-V_Y=0\ \mathrm{V}\qquad (0\le V_{in1}=V_{in2}\le 3\ \mathrm{V}).$$
+$$V_{out}=V_X-V_Y=0\ \mathrm{V}\qquad (0\le V_{in1}=V_{in2}\le V_{DD}).$$
 
 The symmetric solution has $V_X=V_Y$. If the unloaded branches each balance two ideal saturated current sources, the strict $\lambda=0$ model can also admit unequal DC node voltages. The plotted zero line is the symmetric response.
 

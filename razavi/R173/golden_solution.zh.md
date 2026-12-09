@@ -2,7 +2,7 @@
 
 ## 参考答案
 
-差分增益幅值在 0.80 V 及以下为零。输入 NMOS 对处于线性区时，增益逐渐上升，并在约 2.05 V 达到平台。
+采用常规 CMOS 衬底连接（NMOS 衬底接地、PMOS 衬底接 $V_{DD}$）、表 2.1 参数（$C_{ox}=\varepsilon_{ox}/t_{ox}\approx 3.84\ \mathrm{fF/\mu m^2}$，$\mu_nC_{ox}\approx 134\ \mu\mathrm{A/V^2}$，$\mu_pC_{ox}\approx 38.4\ \mu\mathrm{A/V^2}$），以及固定栅偏置尾电流源模型（设尾 NMOS 栅压固定于使饱和电流为 $0.5\ \mathrm{mA}$ 的 $V_{TH0}+u\approx 0.973\ \mathrm{V}$），差分增益幅值在 0.80 V 及以下为零。输入 NMOS 对处于线性区时，增益逐渐上升，并在约 2.05 V 达到平台。
 
 - 开始导通的电源电压为 $V_{DD}=|V_{THP}|$。在实际支路电流（约 0.248 mA）下，饱和边界为 $V_{DD}=V_{in,CM}-V_{TH1}+|V_{GS3}|\approx2.048$ V。
 - 不计 $\lambda$ 时，在 1.50 V 和 2.00 V 处的增益分别约为 0.065 和 1.59 V/V。

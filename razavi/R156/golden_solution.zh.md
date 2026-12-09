@@ -1,6 +1,8 @@
 # 参考答案 - R156
 
-令 $\Delta V=V_{in1}-V_{in2}$，$\Delta I=I_{D1}-I_{D2}$，$\beta=\mu_nC_{ox}(W/L)=13.4\ \mathrm{mA/V^2}$。由于 $|\Delta V|=50\ \mathrm{mV}<\sqrt{2I_{SS}/\beta}\approx386\ \mathrm{mV}$，输入低于尾电流完全转向一支的阈值，适用两只器件均导通的饱和区解。
+## 参考答案
+
+由于题目未给出漏极电压和负载电阻，按第 4.2.2 节采用理想尾电流源 $I_{SS}$ 与 $\lambda=0$ 的饱和区平方律模型。由表 2.1（$\mu_n=350\ \mathrm{cm^2/(V\cdot s)}$，$t_{ox}=9\ \mathrm{nm}$）得 $C_{ox}=\varepsilon_{ox}/t_{ox}\approx 3.84\ \mathrm{fF/\mu m^2}$、$\mu_nC_{ox}\approx 134\ \mu\mathrm{A/V^2}$。令 $\Delta V=V_{in1}-V_{in2}$，$\Delta I=I_{D1}-I_{D2}$，$\beta=\mu_nC_{ox}(W/L)=13.4\ \mathrm{mA/V^2}$。由于 $|\Delta V|=50\ \mathrm{mV}<\sqrt{2I_{SS}/\beta}\approx386\ \mathrm{mV}$，输入低于尾电流完全转向一支的阈值，适用两只器件均导通的饱和区解。
 
 $$
 \begin{aligned}

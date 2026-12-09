@@ -2,7 +2,7 @@
 
 ### Step 1 — Identify the regenerative load
 
-Let $X$ and $Y$ be the left and right output voltages, $P$ the source-node voltage of the input pair, and $u=V_{in1}$, so $V_{in2}=3\ \mathrm V-u$ and $V_{out}=X-Y$. The gate of $M_3$ is at $Y$, and the gate of $M_4$ is at $X$.
+Let $X$ and $Y$ be the left and right output voltages, $P$ the source-node voltage of the input pair, and $u=V_{in1}$. Adopt the complementary rail-to-rail differential sweep $V_{in2}=V_{DD}-u$ and output polarity $V_{out}=X-Y$ (reversing this polarity mirrors the curve). The gate of $M_3$ is at $Y$, and the gate of $M_4$ is at $X$.
 
 At a conducting symmetric bias, let $v_Y=-v_X$ and keep the inputs fixed. The common source is an AC virtual ground by symmetry. A rise of $X$ makes the gate of $M_3$ fall, increasing its current into $X$ by $g_{m3}v_X$. The output conductances $g_{ds1}$ and $g_{ds3}$ act in the opposite direction. With a node capacitance $C$,
 
@@ -14,7 +14,7 @@ In saturation $g_{dsk}=1/r_{Ok}$. If $g_{m3}>g_{ds1}+g_{ds3}$, the balanced diff
 
 ### Step 2 — Set up one square-law example
 
-Take $\beta_n=2$, $\beta_p=0.2$ and $\beta_5=40/9$, all in $\mathrm{mA/V^2}$, with $V_b=1.0$ V. Neglect $\lambda$ for this DC example. The fixed tail overdrive is $0.3$ V, giving a nominal saturated current $\beta_5(0.3\ \mathrm V)^2/2=0.20$ mA. Use $T_n=0.7$ V and $T_p=0.8$ V.
+Take $V_{DD}=3\ \mathrm V$ (so $V_{in2}=3\ \mathrm V-u$), $\beta_n=2$, $\beta_p=0.2$ and $\beta_5=40/9$, all in $\mathrm{mA/V^2}$, with $V_b=1.0$ V. Neglect channel-length modulation and body effect ($\lambda=\gamma=0$) for this DC example. The fixed tail overdrive is $0.3$ V, giving a nominal saturated current $\beta_5(0.3\ \mathrm V)^2/2=0.20$ mA. Use $T_n=0.7$ V and $T_p=0.8$ V.
 
 For overdrive $a$ and forward drain-source magnitude $z$, the current magnitude is
 

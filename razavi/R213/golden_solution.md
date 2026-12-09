@@ -4,7 +4,7 @@
 
 $$A_v=-g_{m1}(r_{O1}\parallel r_{O3})\approx-24.4\ \mathrm{V/V}.$$
 
-Use a left-minus-right output for the sign. At $I_D=I_{SS}/2$ and $k_n=\mu_n C_{ox}(W/L)$,
+Use a left-minus-right output for the sign, assuming $V_b$ and the input bias keep $M_1$–$M_4$ in saturation. At $I_D=I_{SS}/2$ and $k_n=\mu_n C_{ox}(W/L)$,
 
 $$
 g_{m1}=\sqrt{2k_nI_D}\approx3.66\ \mathrm{mS},\qquad

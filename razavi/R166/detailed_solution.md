@@ -1,8 +1,11 @@
 # Detailed solution - R166
 
+
+**Model and parameter assumptions.** Use the Chapter 4 hand calculation with an ideal tail current source, saturated square-law devices, and channel-length modulation omitted from the input-device equations. The question does not specify drain loads or bias voltages, so Table 2.1's \(\lambda=0.1\ \mathrm{V^{-1}}\) is not used in this hand model. From \(U_O=350\ \mathrm{cm^2/(V\,s)}\) and \(t_{ox}=9\times10^{-9}\ \mathrm m\), \(C_{ox}\simeq3.9\epsilon_0/t_{ox}=3.837\ \mathrm{fF/\mu m^2}\), giving \(\mu_nC_{ox}=134.29\ \mu\mathrm{A/V^2}\); the hand calculation rounds this to \(134\ \mu\mathrm{A/V^2}\).
+
 ### Step 1 — Determine the two-device operating range
 
-Take matched devices in saturation, with $\lambda=0$ and an ideal tail current. Define $\beta=\mu_nC_{ox}(W/L)$, $\Delta V=V_{in1}-V_{in2}$ and $V_{ov,j}=V_{GSj}-V_{TH}$ for device $j$. While both devices conduct, $I_{Dj}=\beta V_{ov,j}^2/2$. The common source and equal thresholds give $V_{ov,1}-V_{ov,2}=\Delta V$. The tail source gives $I_{D1}+I_{D2}=I_{SS}$.
+Take matched devices in saturation, with an ideal tail current and channel-length modulation omitted in this hand calculation. Define $\beta=\mu_nC_{ox}(W/L)$, $\Delta V=V_{in1}-V_{in2}$ and $V_{ov,j}=V_{GSj}-V_{TH}$ for device $j$. While both devices conduct, $I_{Dj}=\beta V_{ov,j}^2/2$. The common source and equal thresholds give $V_{ov,1}-V_{ov,2}=\Delta V$. The tail source gives $I_{D1}+I_{D2}=I_{SS}$.
 
 $$
 \begin{aligned}

@@ -2,7 +2,7 @@
 
 ## Reference answer
 
-With sufficient headroom for a constant tail current and saturated cascodes, $V_{out}$ is inverting, $V_X$ falls and $V_Y$ rises as $V_{in1}$ increases. The curves flatten at full steering, $|V_{in1}-V_{in2}|=\sqrt{2I_{SS}/\beta_n}$.
+Assume a symmetric circuit, output polarity $V_{out}=V_L-V_R$ (left minus right output), a complementary rail-to-rail differential sweep $V_{in2}=V_{DD}-V_{in1}$ (input common mode $V_{DD}/2$), and square-law devices with $\lambda=\gamma=0$ (a large-signal sketch simplification neglecting channel-length modulation and cascode body effect $g_{mb3}$). Let $\beta_n=\mu_nC_{ox}(W/L)_{1,2}$, $\beta_3=\mu_nC_{ox}(W/L)_{3,4}$, $\beta_5=\mu_pC_{ox}(W/L)_{5,6}$, and $I_{SS}$ be the saturated tail current. With sufficient headroom for a constant tail current and saturated cascodes, $V_{out}$ is inverting, $V_X$ falls and $V_Y$ rises as $V_{in1}$ increases. The curves flatten at full steering, $|V_{in1}-V_{in2}|=\sqrt{2I_{SS}/\beta_n}$.
 
 At balance, $V_{out}=0$ and $V_X=V_Y=V_{b1}-V_{THN}-\sqrt{I_{SS}/\beta_3}$.
 

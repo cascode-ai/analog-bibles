@@ -4,7 +4,7 @@
 
 $$A_v=-g_{m1}(r_{O1}\parallel r_{O3})\approx-24.4\ \mathrm{V/V}.$$
 
-按左减右定义输出符号。取 $I_D=I_{SS}/2$、$k_n=\mu_n C_{ox}(W/L)$，有
+按左减右定义输出符号，并假定 $V_b$ 与输入偏置使 $M_1$–$M_4$ 均工作于饱和区。取 $I_D=I_{SS}/2$、$k_n=\mu_n C_{ox}(W/L)$，有
 
 $$
 g_{m1}=\sqrt{2k_nI_D}\approx3.66\ \mathrm{mS},\qquad

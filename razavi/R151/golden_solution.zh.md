@@ -1,8 +1,10 @@
 # 参考答案 - R151
 
+## 参考答案
+
 差分激励下，$P$ 为交流地，增益幅值为 $|A_v|=g_{m1}/(1/R_D+g_{ds1})$。增益从零开始，随输入对在线性区向饱和区过渡而上升。具体曲线取决于 $R_D$。
 
-令 $\beta=\mu_n C_{ox}(W/L)=13.4\ \mathrm{mA/V^2}$。平方律的忽略沟道长度调制的近似给出
+由表 2.1（$\mu_n=350\ \mathrm{cm^2/(V\cdot s)}$、$t_{ox}=9\ \mathrm{nm}$）换算得 $\mu_n C_{ox}=\mu_n\varepsilon_{ox}/t_{ox}\approx134\ \mu\mathrm{A/V^2}$，故 $\beta=\mu_n C_{ox}(W/L)=13.4\ \mathrm{mA/V^2}$。按标准 NMOS 衬底接地，平方律忽略沟道长度调制的近似给出
 $$
 I_D=\frac{\beta}{4}(V_b-V_{TH0})^2\approx0.302\ \mathrm{mA},\qquad
 g_{m1}=\sqrt{2\beta I_D}\approx2.84\ \mathrm{mS}.

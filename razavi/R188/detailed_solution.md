@@ -12,16 +12,16 @@ Thus $V_X=V_Y=V_N$ and $I_R=0$ in every part of the sweep. The shared gate lies 
 
 ### Step 2 — Draw the differential output
 
-$$V_{out}=V_X-V_Y=0,\qquad 0\le V_{in1}=V_{in2}\le3\ \mathrm{V}.$$
+$$V_{out}=V_X-V_Y=0,\qquad 0\le V_{in1}=V_{in2}\le V_{DD}.$$
 
 ![Zero differential output during the common-mode sweep](/q/R188/solution-transfer.svg)
 
 ### Step 3 — Check the common level
 
-When the tail is saturated, each load supplies $I_{SS}/2$. The diode-connected square law gives the common voltage.
+When the tail is saturated, each load supplies $I_{SS}/2$. Under the square-law model with $\lambda=0$ and $\gamma=0$, the diode-connected load gives the common voltage.
 
 $$V_X=V_Y=V_{DD}-|V_{THP}|-\sqrt{I_{SS}/\beta_p},\qquad \beta_p=\mu_pC_{ox}(W/L)_{3,4}.$$
 
-With the input pair off, the ideal cutoff model leaves the common absolute voltage undetermined. Its limit from the conducting side is $V_{DD}-|V_{THP}|=2.2$ V. The resistor chain still enforces equality of the outputs.
+With the input pair off, the ideal cutoff model leaves the common absolute voltage undetermined. Its limit from the conducting side is $V_{DD}-|V_{THP}|$. The resistor chain still enforces equality of the outputs.
 
 **Common mistake:** Plotting a single output node as the differential output. The common level can change as the branch currents change, while the difference of the identical branch voltages remains zero.
