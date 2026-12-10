@@ -304,3 +304,6 @@ razavi/R145/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at
 razavi/R146/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 razavi/R147/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 razavi/R148/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Workbench release: preserve exact approved bytes.
+razavi/R713/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
