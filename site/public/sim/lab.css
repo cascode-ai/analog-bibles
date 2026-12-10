@@ -16,6 +16,7 @@ html, body { overflow-x: clip; }
 .sim-lab :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .sim-header { align-items: center; justify-content: space-between; }
 .sim-header .brand { display: flex; align-items: center; gap: 8px; }
+.sim-header .top-actions { gap: 8px; }
 .sim-lab .btn { text-decoration: none; cursor: pointer; }
 .sim-lab .btn:active:not(:disabled) { transform: translateY(1px); }
 .sim-lab .btn:disabled { background: var(--surface-muted); color: var(--muted); cursor: default; }
@@ -34,7 +35,17 @@ html, body { overflow-x: clip; }
 .sim-parameter label { font-weight: 600; }
 .sim-parameter input { width: 76px; padding: 4px 8px; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--control-border); border-radius: var(--radius); margin-inline-end: 6px; }
 .sim-actions, .sim-file-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.sim-lab .sim-primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.sim-lab button.btn.sim-primary {
+  --button-fill: var(--accent);
+  --button-ink: var(--accent-ink);
+  --button-border: var(--accent);
+  font-weight: 600;
+}
+.sim-lab button.btn.sim-primary:hover:not(:disabled) {
+  background: #2b4d60;
+  border-color: #2b4d60;
+  color: var(--accent-ink);
+}
 .sim-status, #plot-empty, .sim-key { color: var(--muted); }
 .sim-status { margin: 12px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .sim-key { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
