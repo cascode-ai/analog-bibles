@@ -4,7 +4,7 @@
 
 ### 第 1 步 — 偏置电流与小信号参数
 
-用饱和平方律估算直流电流和 $g_m$，以 $r_O\approx1/(\lambda I_D)$ 计入一阶输出电导。按此近似，$M_4$ 复制 $I_1$，故 $I_{D4}\approx0.25$ mA；没有外部负载时，$I_{D2} = I_{D4} = 0.25$ mA，而 $I_{D1} = I_{SS} - I_{D2} = 0.25$ mA（由于 $I_{SS} = 2I_1$，电路是平衡的）。由 $W/L = 50/0.5 = 100$：
+将图中 $I_{SS}$ 和 $I_1$ 视为理想电流源，并假设四只晶体管均工作在饱和区。由表 2.1（NMOS 的 `UO` $=350\ \mathrm{cm^2/V/s}$、`TOX` $=9\times10^{-9}\ \mathrm{m}$）与 $\varepsilon_{ox}=3.9\varepsilon_0\approx3.453\times10^{-11}\ \mathrm{F/m}$ 得 $C_{ox}=\varepsilon_{ox}/t_{ox}\approx3.837\ \mathrm{mF/m^2}$、$\mu_n C_{ox}\approx134.3\ \mu\mathrm{A/V^2}\approx134\ \mu\mathrm{A/V^2}$。用饱和平方律估算直流电流和 $g_m$，以 $r_O\approx1/(\lambda I_D)$ 计入一阶输出电导。按此近似，$M_4$ 复制 $I_1$，故 $I_{D4}\approx0.25$ mA；没有外部负载时，$I_{D2} = I_{D4} = 0.25$ mA，而 $I_{D1} = I_{SS} - I_{D2} = 0.25$ mA（由于 $I_{SS} = 2I_1$，电路是平衡的）。由 $W/L = 50/0.5 = 100$：
 
 $$g_{m1} = g_{m2} = \sqrt{2\mu_nC_{ox}\frac{W}{L}I_D} = \sqrt{2(134\ \mu\mathrm{A/V^2})(100)(0.25\ \mathrm{mA})} = \sqrt{6.70\times10^{-6}}\ \mathrm{A/V} = 2.59\ \mathrm{mS},$$
 

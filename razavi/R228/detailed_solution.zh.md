@@ -8,7 +8,7 @@
 
 $$I_{out}(T)=\tfrac12\mu_n(T) C_{ox}(W/L)V_{ov}^2.$$
 
-300 K 时，系数为 $\mu_n C_{ox}(W/L)=(134\ \mu\mathrm{A/V^2})(100)=13.4\ \mathrm{mA/V^2}$，因此
+由表 2.1 在标称温度 $300\ \mathrm{K}$ 下的参数（`UO` $=350\ \mathrm{cm^2/V/s}$、`TOX` $=9\times10^{-9}\ \mathrm{m}$）与 $\varepsilon_{ox}=3.9\varepsilon_0\approx3.453\times10^{-11}\ \mathrm{F/m}$，算得 $C_{ox}=\varepsilon_{ox}/t_{ox}\approx3.837\ \mathrm{mF/m^2}$、$\mu_n(300\ \mathrm{K})C_{ox}\approx134.3\ \mu\mathrm{A/V^2}\approx134\ \mu\mathrm{A/V^2}$。结合 $W/L=50/0.5=100$，300 K 时的系数为 $\mu_n C_{ox}(W/L)\approx(134\ \mu\mathrm{A/V^2})(100)=13.4\ \mathrm{mA/V^2}$，因此
 
 $$V_{ov}=\sqrt{\frac{2I_{out}(300\ \mathrm{K})}{\mu_n(300\ \mathrm{K}) C_{ox}(W/L)}}
 =\sqrt{\frac{2(0.5\ \mathrm{mA})}{13.4\ \mathrm{mA/V^2}}}

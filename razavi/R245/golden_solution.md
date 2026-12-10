@@ -2,7 +2,7 @@
 
 ## Reference answer
 
-Below turn-on, X is the resistor-divider output and Y follows the supply. After turn-on both voltages rise with decreasing slopes. The slopes are continuous at the boundary. If $V_{\mathrm{on}}\ge3$ V, only the divider and supply-following segments appear in the requested sweep.
+Let $\beta=\mu_n C_{ox}(W/L)$ for the identical grounded-source/bulk NMOS devices, and use the first-order square-law model neglecting channel-length modulation ($\lambda=0$). Below turn-on, X is the resistor-divider output and Y follows the supply. After turn-on both voltages rise with decreasing slopes, and the slopes are continuous at the boundary. If $V_{\mathrm{on}}\ge3$ V, only the divider and supply-following segments appear up to the textbook default $V_{DD}=3$ V.
 
 $$
 a=1+\frac{R_1}{R_2},\qquad V_{\mathrm{on}}=aV_{TH},
@@ -15,6 +15,8 @@ V_{TH}+\dfrac{\sqrt{a^2+2\beta R_1(V_{DD}-V_{\mathrm{on}})}-a}{\beta R_1},
 \end{cases}
 \qquad V_Y=aV_X .
 $$
+
+If Table 2.1's $\lambda=0.1\ \mathrm{V^{-1}}$ is retained, $V_Y>V_X$ gives $I_{D1}>I_{D2}$ above turn-on, so $V_X<V_Y<aV_X$ while $M_1$ still stays saturated throughout.
 
 ![Supply sweep of the two node voltages](/q/R245/solution-voltage-sweep.svg)
 

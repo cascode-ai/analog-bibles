@@ -4,7 +4,7 @@
 
 ### 第 1 步 — 匹配偏置及器件参数
 
-在匹配且各支路器件饱和的工作点，$V_{out}=V_F$，每条支路流过 $I_D=I_{D5}/2=0.25\ \mathrm{mA}$。一阶估算式为 $g_m\simeq\sqrt{2\mu C_{ox}(W/L)I_D}$ 和 $r_O\simeq1/(\lambda I_D)$。计算跨导所用的直流关系近似忽略沟道长度调制，同时保留由其产生的小信号输出电导。由 $W/L=100$ 得
+假设除 $|V_{TH3}|$ 与 $|V_{TH4}|$ 的 $1\ \mathrm{mV}$ 失配外其余器件参数完全匹配（采用标准 CMOS 衬底接法）。由表 2.1（`TOX = 9e-9 m`，PMOS `UO = 100 cm^2/V/s`）及 $\varepsilon_{ox}=3.9\varepsilon_0$，得 $C_{ox}=\varepsilon_{ox}/t_{ox}\approx3.84\times10^{-3}\ \mathrm{F/m^2}$，从而 $\mu_p C_{ox}\approx38.4\ \mu\mathrm{A/V^2}$。在匹配且各支路器件饱和的工作点，$V_{out}=V_F$，每条支路流过 $I_D=I_{D5}/2=0.25\ \mathrm{mA}$。一阶估算式为 $g_m\simeq\sqrt{2\mu C_{ox}(W/L)I_D}$ 和 $r_O\simeq1/(\lambda I_D)$。计算跨导所用的直流关系近似忽略沟道长度调制，同时保留由其产生的小信号输出电导。由 $W/L=100$ 得
 
 $$
 \begin{aligned}
@@ -31,4 +31,4 @@ $$\Delta\simeq-g_{m4}\frac{r_{O2}r_{O4}}{r_{O2}+r_{O4}}\delta
 
 ### 第 3 步 — 偏置模型的影响
 
-上述估算采用电流镜和输入对管的饱和区模型。更细的平方律模型在直流电流中保留 $1+\lambda V_D^\ast$，其中 NMOS 取 $V_D^\ast=V_{DS}$，PMOS 取 $V_D^\ast=V_{SD}$。再用该偏置下的 $g_m=2I_D/V_{ov}$ 和 $r_O=(1+\lambda V_D^\ast)/(\lambda I_D)$。例如，取 $V_{THn}=0.7\ \mathrm{V}$、$|V_{THp}|=0.8\ \mathrm{V}$ 并忽略体效应，得到匹配偏置 $V_F\simeq1.874\ \mathrm{V}$、$V_P\simeq0.618\ \mathrm{V}$。代入同一支路差值方程得约 $-24.3\ \mathrm{mV}$。题目未给出决定这一精细偏置所需的绝对阈值和体效应参数。
+上述估算采用电流镜和输入对管的饱和区模型。更细的平方律模型在直流电流中保留 $1+\lambda V_D^\ast$，其中 NMOS 取 $V_D^\ast=V_{DS}$，PMOS 取 $V_D^\ast=V_{SD}$。再用该偏置下的 $g_m=2I_D/V_{ov}$ 和 $r_O=(1+\lambda V_D^\ast)/(\lambda I_D)$。采用表 2.1 给出的参数（`VTO = 0.7 / -0.8 V`、`GAMMA = 0.45 V^{1/2}`、`PHI = 0.9 V`）及图中 $1.5\ \mathrm{V}$ 输入共模电平，计入体效应得 $V_F\simeq1.874\ \mathrm{V}$、$V_P\simeq0.511\ \mathrm{V}$（不计体效应则 $V_P\simeq0.618\ \mathrm{V}$），代入同一支路差值方程分别得 $\Delta\simeq-24.4\ \mathrm{mV}$ 与 $-24.3\ \mathrm{mV}$，均落在满分容差范围内。

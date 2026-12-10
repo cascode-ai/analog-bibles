@@ -4,7 +4,7 @@
 
 At the specified final temperature of $370\ \mathrm{K}$, the largest absolute deviation is a decrease to $0.0775\ \mathrm{mA}$, or $\Delta I_{out}=-0.4225\ \mathrm{mA}$ ($-84.5\%$). It occurs at $V_{DD}=2.7\ \mathrm{V}$ and $V_{TH}=0.75\ \mathrm{V}$.
 
-The nominal design gives $\alpha=R_2/(R_1+R_2)=(V_{TH,0}+\sqrt{2I_{out,0}/\beta_{300}})/V_{DD,0}=0.324393$, where $\beta_{300}=13.4\ \mathrm{mA/V^2}$. Evaluate $I_{out}=\tfrac12\beta_{300}(370/300)^{-3/2}(\alpha V_{DD}-V_{TH})^2$ at the two extreme voltage corners. The opposite corner gives $0.8649\ \mathrm{mA}$ ($+73.0\%$).
+The nominal design point ($V_{DD,0}=3\ \mathrm{V}$, $V_{TH,0}=0.7\ \mathrm{V}$, $T_0=300\ \mathrm{K}$, $I_{out,0}=0.5\ \mathrm{mA}$, grounded bulk $V_{SB}=0$, temperature-independent divider ratio) uses Table 2.1 (`UO` $=350\ \mathrm{cm^2/V/s}$, `TOX` $=9\times10^{-9}\ \mathrm{m}$), giving $\mu_n C_{ox}\approx134.3\ \mu\mathrm{A/V^2}\approx134\ \mu\mathrm{A/V^2}$ and $\beta_{300}=(\mu_n C_{ox})_{300}(W/L)_1\approx13.4\ \mathrm{mA/V^2}$. This sets $\alpha=R_2/(R_1+R_2)=(V_{TH,0}+\sqrt{2I_{out,0}/\beta_{300}})/V_{DD,0}=0.324393$. Evaluate $I_{out}=\tfrac12\beta_{300}(370/300)^{-3/2}(\alpha V_{DD}-V_{TH})^2$ at the two extreme voltage corners. The opposite corner gives $0.8649\ \mathrm{mA}$ ($+73.0\%$).
 
 ## Grading notes
 

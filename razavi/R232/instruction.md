@@ -1,3 +1,14 @@
-In the circuit shown in [Fig. 1], $(W/L)_N = 10/0.5$, $(W/L)_P = 10/0.5$ (effective dimensions in μm), and $I_{REF} = 100\ \mu$A. $M_0$ is $(W/L)_N$ and the other two NMOS current sources are $2(W/L)_N$ and $5(W/L)_N$ as marked. Take $M_1$ and $M_2$ as $(W/L)_N$, and all PMOS devices ($M_3$–$M_6$ and the diode-connected PMOS driven by the $2(W/L)_N$ transistor) as $(W/L)_P$. The input common-mode level applied to the gates of $M_1$ and $M_2$ is 1.3 V, and $V_{DD} = 3$ V. Assume all transistors operate in saturation. Taking channel-length modulation into account, determine the tail current $I_T$ and the drain current of the diode-connected PMOS loads $M_3$ and $M_4$ more accurately than the $\lambda = 0$ values (500 μA and 50 μA).
+In the circuit of Fig. 5.8, $(W/L)_N = 10/0.5$, $(W/L)_P = 10/0.5$, and $I_{REF} = 100\ \mu\mathrm{A}$. The input CM level applied to the gates of $M_1$ and $M_2$ is equal to $1.3\text{ V}$. Now take channel-length modulation into account to determine $I_T$ and the drain current of the PMOS diode-connected transistors more accurately.
 
-Device data: NMOS $\mu_nC_{ox} = 134\ \mu\mathrm{A/V^2}$, $V_{TH0} = 0.7$ V, $\lambda = 0.1\ \mathrm{V^{-1}}$, $\gamma = 0.45\ \mathrm{V^{1/2}}$, $2|\phi_F| = 0.9$ V; PMOS $\mu_pC_{ox} = 38.4\ \mu\mathrm{A/V^2}$, $V_{TH0} = -0.8$ V, $\lambda = 0.2\ \mathrm{V^{-1}}$. Bulk of each NMOS at ground, each PMOS at $V_{DD}$.
+**Textbook defaults:** Unless otherwise stated, use the device data shown in Table 2.1 and assume that $V_{DD} = 3\text{ V}$ where necessary. All device dimensions are effective values and in microns.
+
+Table 2.1 (relevant parameters): Level 1 SPICE models for NMOS and PMOS devices.
+
+| Parameter | NMOS | PMOS | Unit | Meaning |
+| --- | --- | --- | --- | --- |
+| `VTO` | `0.7` | `-0.8` | V | threshold voltage with zero $V_{SB}$ |
+| `GAMMA` | `0.45` | `0.4` | $\mathrm{V}^{1/2}$ | body-effect coefficient |
+| `PHI` | `0.9` | `0.8` | V | $2\Phi_F$ |
+| `UO` | `350` | `100` | $\mathrm{cm}^2/\mathrm{V}/\mathrm{s}$ | channel mobility |
+| `LAMBDA` | `0.1` | `0.2` | $\mathrm{V}^{-1}$ | channel-length modulation coefficient |
+| `TOX` | `9e-9` | `9e-9` | m | gate-oxide thickness |

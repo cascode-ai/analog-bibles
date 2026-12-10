@@ -2,11 +2,11 @@
 
 ### 1. 由图确定支路电流
 
-$M_1$ 的漏极直接接 $V_{DD}$。电流源 $I_1$ 独立偏置二极管连接的 $M_3$。采用题给参数的饱和平方律，匹配的 $M_4$ 复制 $I_1$。输出无外接负载时，对输出节点与公共源极 P 分别应用基尔霍夫电流定律，得到 $I_{D2}=I_{D4}=I_1=0.25$ mA，$I_{D1}=I_{SS}-I_{D2}=0.25$ mA。
+将 $I_{SS}$ 和 $I_1$ 视为理想电流源，采用标准 CMOS 衬底接法（NMOS 衬底接地，PMOS 衬底接 $V_{DD}=3\ \mathrm{V}$），并在本一阶直流偏置计算中忽略沟道长度调制（计入表 2.1 的 $\lambda_n=0.1\ \mathrm{V^{-1}}$、$\lambda_p=0.2\ \mathrm{V^{-1}}$ 仅使上限微移 $+12\ \mathrm{mV}$）。$M_1$ 的漏极直接接 $V_{DD}$。电流源 $I_1$ 独立偏置二极管连接的 $M_3$。采用题给参数的饱和平方律，匹配的 $M_4$ 复制 $I_1$。输出无外接负载时，对输出节点与公共源极 P 分别应用基尔霍夫电流定律，得到 $I_{D2}=I_{D4}=I_1=0.25$ mA，$I_{D1}=I_{SS}-I_{D2}=0.25$ mA。
 
 ### 2. 用过驱动电压求上限
 
-令 $k_n=\mu_n C_{ox}(W/L)_2=13.4\ \mathrm{mA/V^2}$，$k_p=\mu_p C_{ox}(W/L)_4=3.84\ \mathrm{mA/V^2}$。由饱和电流 $I_D=kV_{ov}^2/2$ 得
+由表 2.1（NMOS 与 PMOS 的 `UO` 分别为 $350$ 和 $100\ \mathrm{cm^2/V/s}$，`TOX` $=9\times10^{-9}\ \mathrm{m}$）与 $\varepsilon_{ox}=3.9\varepsilon_0\approx3.453\times10^{-11}\ \mathrm{F/m}$，算得 $C_{ox}=\varepsilon_{ox}/t_{ox}\approx3.837\ \mathrm{mF/m^2}$，从而 $\mu_n C_{ox}\approx134.3\ \mu\mathrm{A/V^2}\approx134\ \mu\mathrm{A/V^2}$、$\mu_p C_{ox}\approx38.37\ \mu\mathrm{A/V^2}\approx38.4\ \mu\mathrm{A/V^2}$。结合 $(W/L)_{1-4}=50/0.5=100$，令 $k_n=\mu_n C_{ox}(W/L)_2\approx13.4\ \mathrm{mA/V^2}$，$k_p=\mu_p C_{ox}(W/L)_4\approx3.84\ \mathrm{mA/V^2}$。由饱和电流 $I_D=kV_{ov}^2/2$ 得
 
 $$
 |V_{ov4}|=\sqrt{\frac{2I_1}{k_p}}\approx0.361\ \mathrm V,\qquad

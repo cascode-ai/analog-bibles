@@ -1,8 +1,8 @@
 # Detailed solution - R231
 
-### Current split with the stipulated saturation assumption
+### Current split under the all-saturated assumption
 
-The nominal device coefficients are $\beta_n=(134\ \mu\mathrm{A/V^2})(20)=2.68\ \mathrm{mA/V^2}$ and $\beta_p=(38.4\ \mu\mathrm{A/V^2})(20)=0.768\ \mathrm{mA/V^2}$. With $\lambda=0$ and matched gate-source voltages, the saturated mirror currents scale with $W/L$. The reference PMOS carries $I_B$, as do the equal-sized $M_5$ and $M_6$. The matched, balanced pair splits the tail current equally. Subtract the mirrored PMOS current at each drain to find the diode current:
+From Table 2.1 (`TOX = 9e-9 m`, `UO = 350 / 100 cm^2/V/s`) with $\varepsilon_{ox}=3.9\varepsilon_0$, the gate-oxide capacitance per unit area is $C_{ox}=\varepsilon_{ox}/t_{ox}\approx3.84\times10^{-3}\ \mathrm{F/m^2}$, giving $\mu_n C_{ox}\approx134.3\approx134\ \mu\mathrm{A/V^2}$ and $\mu_p C_{ox}\approx38.4\ \mu\mathrm{A/V^2}$. Following the textbook convention for unlabeled devices in Fig. 5.8, take $M_1,M_2$ at $(W/L)_N=10/0.5=20$ and $M_3$–$M_6$ as well as the diode-connected PMOS reference at $(W/L)_P=10/0.5=20$, with standard CMOS bulk ties (NMOS bulks grounded, PMOS bulks at $V_{DD}=3\ \mathrm{V}$). The nominal device coefficients are $\beta_n=\mu_n C_{ox}(W/L)_N=(134\ \mu\mathrm{A/V^2})(20)=2.68\ \mathrm{mA/V^2}$ and $\beta_p=\mu_p C_{ox}(W/L)_P=(38.4\ \mu\mathrm{A/V^2})(20)=0.768\ \mathrm{mA/V^2}$. First assume all transistors operate in saturation (checked in the final section). With $\lambda=0$ and matched gate-source voltages, the saturated mirror currents scale with $W/L$. The reference PMOS carries $I_B$, as do the equal-sized $M_5$ and $M_6$. The matched, balanced pair splits the tail current equally. Subtract the mirrored PMOS current at each drain to find the diode current:
 $$
 I_T=5I_{REF}=500\ \mu\mathrm A,\quad I_B=2I_{REF}=200\ \mu\mathrm A,\quad
 I_{D1}=I_{D2}=I_T/2,\quad I_{D3}=I_{D4}=I_T/2-I_B=50\ \mu\mathrm A.
@@ -49,7 +49,7 @@ At $I_D=200\ \mu\mathrm A$, the PMOS reference has overdrive $\sqrt{2(0.200\ \ma
 
 ### Check saturation and solve for a triode tail
 
-Both the tail and the two-times NMOS have the overdrive of $M_0$, namely $u_0=\sqrt{2I_{REF}/\beta_n}=0.27318\ \mathrm{V}$. The two-times NMOS has $V_{DS}=1.47831\ \mathrm{V}$, so it is saturated. Each input has $V_{DS}\approx1.702\ \mathrm{V}>0.43193\ \mathrm{V}$, and each PMOS mirror output has $V_{SD}=1.161\ \mathrm{V}>0.722\ \mathrm{V}$. The diode-connected devices are saturated when on. However, the tail has $V_{DS}=V_P=0.13677\ \mathrm{V}<u_0$. The all-saturated voltages therefore follow from the stipulated calculation but fail the tail's region test.
+Both the tail and the two-times NMOS have the overdrive of $M_0$, namely $u_0=\sqrt{2I_{REF}/\beta_n}=0.27318\ \mathrm{V}$. The two-times NMOS has $V_{DS}=1.47831\ \mathrm{V}$, so it is saturated. Each input has $V_{DS}\approx1.702\ \mathrm{V}>0.43193\ \mathrm{V}$, and each PMOS mirror output has $V_{SD}=1.161\ \mathrm{V}>0.722\ \mathrm{V}$. The diode-connected devices are saturated when on. However, the tail has $V_{DS}=V_P=0.13677\ \mathrm{V}<u_0$. The all-saturated voltages therefore represent the textbook first-order assumption, whereas the region check shows the tail actually operates in triode.
 
 Keeping the other devices saturated, use the tail triode law and the saturated input law together:
 $$

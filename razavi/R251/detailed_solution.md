@@ -2,7 +2,7 @@
 
 ### Write the two node equations
 
-Only the source of $M_2$ is swept. Since its bulk is grounded, its threshold depends on $V_1$. Define the gate voltage required at the onset of conduction by
+Let $\beta=\mu_n C_{ox}(W/L)$ for the two identical NMOS devices, assume an ideal current source $I_{REF}$, use the default supply $V_{DD}=3\ \mathrm{V}$, and neglect channel-length modulation ($\lambda=0$) for the first-order sketch. Only the source of $M_2$ is swept. Since its bulk is grounded, its threshold depends on $V_1$. Define the gate voltage required at the onset of conduction by
 $$h(v)=v+V_{TH}(v),\qquad V_{TH}(v)=V_{TH0}+\gamma(\sqrt{2|\phi_F|+v}-\sqrt{2|\phi_F|}).$$
 When on, $M_2$ is diode-connected and saturated. KCL gives
 $$I_{REF}=\frac{\beta}{2}\max(V_X-h(V_1),0)^2+\frac{V_X-V_Y}{R_2},\qquad
@@ -18,7 +18,7 @@ In saturation $g_{m1}=\beta u_1$ and $g_{ds1}=0$. In triode $g_{m1}=\beta V_Y$ a
 Find the candidate flat solution by setting $I_{D2}=0$:
 $$V_{Xf}=V_{Yf}+R_2 I_{REF},\qquad
 I_{D1}(V_{Xf},V_{Yf})=(V_{DD}-V_{Yf})/R_1+I_{REF}.$$
-For $V_1\le V_{Xf}$, $M_2$ is off when $h(V_1)\ge V_{Xf}$. If $V_1$ later exceeds $V_{Xf}$, X becomes the lower-potential channel terminal of $M_2$. Its gate is also tied to X, so $V_{GS2}=0<V_{TH}(V_{Xf})$ and the plateau remains valid. The cutoff lies outside the sweep if $V_{Xf}>h(3\ \mathrm{V})\approx4.162\ \mathrm{V}$. At an in-range cutoff $g_{m2}\to0$, so both node-voltage slopes go to zero. With $M_2$ off, $M_1$ is in triode if it conducts and $R_2I_{REF}>V_{TH0}$, by substituting $V_{Xf}-V_{Yf}$ into its region criterion.
+For $V_1\le V_{Xf}$, $M_2$ is off when $h(V_1)\ge V_{Xf}$. If $V_1$ later exceeds $V_{Xf}$, X becomes the lower-potential channel terminal of $M_2$. Its gate is also tied to X, so $V_{GS2}=0<V_{TH}(V_{Xf})$ and the plateau remains valid. The cutoff lies outside the sweep if $V_{Xf}>h(3\ \mathrm{V})\approx4.162\ \mathrm{V}$ (using an ideal $I_{REF}$ without compliance limit). At an in-range cutoff $g_{m2}\to0$, so both node-voltage slopes go to zero. With $M_2$ off, $M_1$ is in triode if it conducts and $R_2I_{REF}>V_{TH0}$, by substituting $V_{Xf}-V_{Yf}$ into its region criterion. Including Table 2.1 channel-length modulation ($\lambda=0.1\ \mathrm{V}^{-1}$) only shifts the boundaries and plateau voltages slightly, without altering the $g_{m1}R_2$ trend criterion or the continued cutoff of $M_2$ after source-drain swap.
 
 ### Example and region checks
 

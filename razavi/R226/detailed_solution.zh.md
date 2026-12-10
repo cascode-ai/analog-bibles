@@ -4,7 +4,7 @@
 
 ### 第 1 步 — 分压关系与器件模型
 
-源极接地，栅极电流可忽略，因此 $V_{GS}=\alpha V_{DD}$，其中 $\alpha=R_2/(R_1+R_2)$ 在电源变化时保持不变。$\lambda=0$ 时的饱和区平方律给出
+源极按图接地，默认 NMOS 衬底接地（$V_{SB}=0$，故 $V_{TH}=V_{TH0}=0.7\ \mathrm{V}$）且栅极电流可忽略，因此 $V_{GS}=\alpha V_{DD}$，其中 $\alpha=R_2/(R_1+R_2)$ 在电源变化时保持不变。$\lambda=0$ 时的饱和区平方律给出
 
 $$I_{out}=\tfrac12\mu_n C_{ox}(W/L)(\alpha V_{DD}-V_{TH})^2,\qquad V_{ov}=\alpha V_{DD}-V_{TH}.$$
 
@@ -22,7 +22,7 @@ $$\frac{\partial I_{out}}{\partial V_{DD}}
 
 ### 第 3 步 — 代入设计点
 
-由 $W/L=100$ 得 $\mu_n C_{ox}(W/L)=13.4\ \mathrm{mA/V^2}$。从电流方程求正的过驱动电压，得到
+由表 2.1（`UO` $=350\ \mathrm{cm^2/V/s}$、`TOX` $=9\times10^{-9}\ \mathrm{m}$）与 $\varepsilon_{ox}=3.9\varepsilon_0\approx3.453\times10^{-11}\ \mathrm{F/m}$ 得 $C_{ox}=\varepsilon_{ox}/t_{ox}\approx3.837\ \mathrm{mF/m^2}$、$\mu_n C_{ox}\approx134.3\ \mu\mathrm{A/V^2}\approx134\ \mu\mathrm{A/V^2}$。由 $W/L=50/0.5=100$ 得 $\mu_n C_{ox}(W/L)\approx13.4\ \mathrm{mA/V^2}$（保留 $134.3\ \mu\mathrm{A/V^2}$ 时灵敏度差异小于 $0.1\%$）。从电流方程求正的过驱动电压，得到
 
 $$V_{ov}=\sqrt{\frac{2I_{out}}{\mu_n C_{ox}(W/L)}}
 =\sqrt{\frac{2(0.5\ \mathrm{mA})}{13.4\ \mathrm{mA/V^2}}}\approx0.27318\ \mathrm{V}.$$

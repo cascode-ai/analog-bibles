@@ -2,12 +2,12 @@
 
 ## 参考答案
 
-在 $I_{REF}=0$ 时，电阻通路已使两管导通，故 $V_{TH}<V_X<V_Y<V_{DD}$。令 $u=V_X-V_{TH}$。整个扫描范围的两个节点方程为
+假设两只 NMOS 相同（$M_1=M_2$），跨导系数均为 $\beta=\mu_n C_{ox}(W/L)$，衬底接地（$V_{TH}=0.7\ \mathrm{V}$），采用默认 $V_{DD}=3\ \mathrm{V}$ 与 $I_{REF}\ge0$，并忽略表 2.1 中的沟道长度调制（取 $\lambda=0$）作一阶草图。在 $I_{REF}=0$ 时，电阻通路已使两管导通，故 $V_{TH}<V_X<V_Y<V_{DD}$。令 $u=V_X-V_{TH}$。整个扫描范围的两个节点方程为
 $$I_{REF}+\frac{V_Y-V_X}{R_2}=\frac{\beta u^2}{2},\qquad
 \frac{V_{DD}-V_Y}{R_1}=I_{D1}+\frac{V_Y-V_X}{R_2}.$$
 $V_Y\ge u$ 时取 $I_{D1}=\beta u^2/2$；$0\le V_Y<u$ 时取 $I_{D1}=\beta(uV_Y-V_Y^2/2)$。
 
-$V_X$ 持续上升。$M_1$ 饱和时，若 $\beta uR_2>1$，则 $V_Y$ 下降；若 $\beta uR_2<1$，则上升。曲线在 $V_{DD}-R_1I_{REF}=V_{TH}+\sqrt{2I_{REF}/\beta}$ 处相交，此时 $R_2$ 中无电流。线性区从 $V_Y=u$ 开始。理想电流源模型外推至大电流时，$V_Y$ 从进入线性区时所在的一侧趋近 $1/(\beta R_2)$。
+$V_X$ 持续上升。$M_1$ 饱和时，若 $\beta uR_2>1$，则 $V_Y$ 下降；若 $\beta uR_2<1$，则上升。曲线在 $V_{DD}-R_1I_{REF}=V_{TH}+\sqrt{2I_{REF}/\beta}$ 处相交，此时 $R_2$ 中无电流。线性区从 $V_Y=u$ 开始。理想电流源模型外推至大电流时，$V_Y$ 从进入线性区时所在的一侧趋近 $1/(\beta R_2)$。若计入表 2.1 中的 $\lambda=0.1\ \mathrm{V}^{-1}$ 或尺寸不等（$\beta_1\ne\beta_2$），仅引起轻微定量偏移，不改变曲线定性形态。
 
 ![节点电压 V_X、V_Y 的分段曲线](/q/R255/solution-node-voltages.zh.svg)
 

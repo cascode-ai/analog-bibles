@@ -2,7 +2,7 @@
 
 ### 1. Reference branch
 
-The source of the diode-connected $M_2$ returns to ground through $R_2$, while the source and bulk of $M_1$ are grounded. For $0\le V_{DD}\le V_{TH0}$, both devices are off and $V_X=V_Y=V_{DD}$. For $V_{DD}>V_{TH0}=0.7\ \mathrm V$, $M_2$ is saturated. With $I_2$ its drain current,
+Let $\beta=\mu_n C_{ox}(W/L)$ for the identical NMOS devices, and adopt the first-order square-law model neglecting channel-length modulation ($\lambda=0$). Both NMOS bulks are tied to ground ($2|\phi_F|=2\Phi_F=0.9\ \mathrm V$ and $\gamma=0.45\ \mathrm{V^{1/2}}$ from Table 2.1); the source of diode-connected $M_2$ returns to ground through $R_2$, while the source of $M_1$ is grounded directly. For $0\le V_{DD}\le V_{TH0}$, both devices are off and $V_X=V_Y=V_{DD}$. For $V_{DD}>V_{TH0}=0.7\ \mathrm V$, $M_2$ is saturated. With $I_2$ its drain current,
 
 
 $$
@@ -56,6 +56,6 @@ $$
 $$
 At $V_Y=V_{OV1}$ the denominator is 1 and the numerator is the saturation derivative. The slope of $V_Y$ is therefore continuous at this boundary.
 
-With $\beta=2.68\ \mathrm{mA/V^2}$, $R_1=5\ \mathrm{k}\Omega$ and $R_2=1\ \mathrm{k}\Omega$, $V_Y$ peaks at about 0.805 V when $V_{DD}=0.997$ V. The region changes at 1.718 V, where $V_Y=V_{OV1}=0.437$ V. At a 3 V supply $(V_X,V_Y)\approx(1.528,0.297)$ V. With the same resistors and $\beta=0.20\ \mathrm{mA/V^2}$, the output remains rising and $M_1$ stays saturated through 3 V, where $(V_X,V_Y)\approx(2.181,1.903)$ V.
+With $\beta=2.68\ \mathrm{mA/V^2}$, $R_1=5\ \mathrm{k}\Omega$, and $R_2=1\ \mathrm{k}\Omega$ ($\lambda=0$), $V_Y$ peaks at about 0.805 V when $V_{DD}=0.997$ V. The region changes at 1.718 V, where $V_Y=V_{OV1}=0.437$ V. At the textbook default 3 V supply, $(V_X,V_Y)\approx(1.528,0.297)$ V. Extrapolating the ideal model to very large $V_{DD}$, $V_X\approx[R_2/(R_1+R_2)]V_{DD}$ and the deep-triode balance $V_{DD}/R_1\approx\beta V_X V_Y$ give the positive asymptote $V_Y\to(R_1+R_2)/(\beta R_1R_2)$ (about $0.448\ \mathrm V$ for the first example). With the same resistors and $\beta=0.20\ \mathrm{mA/V^2}$, the output remains rising and $M_1$ stays saturated up to 3 V, where $(V_X,V_Y)\approx(2.181,1.903)$ V. Retaining Table 2.1's $\lambda=0.1\ \mathrm{V^{-1}}$ slightly shifts the peak and triode boundary without changing the three-region qualitative shape.
 
 ![Supply sweep of the two node voltages](/q/R246/solution-voltage-sweep.svg)

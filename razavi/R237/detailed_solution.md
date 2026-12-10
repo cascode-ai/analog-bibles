@@ -4,9 +4,9 @@
 
 ### Step 1 — $V_X$ and the two overdrives
 
-$(W/L)_1 = (W/L)_2 = 20/0.5 = 40$ and $(W/L)_0 = (W/L)_3 = 60/0.5 = 120$. The specified saturation conditions apply to the reference branch. Both $M_1$ and $M_0$ carry $I_{REF} = 100\ \mu\mathrm A$.
+$(W/L)_1 = (W/L)_2 = 20/0.5 = 40$ and $(W/L)_0 = (W/L)_3 = 60/0.5 = 120$. In this low-voltage cascode current mirror, the acceptable range of $V_b$ is the interval that keeps both reference devices $M_0$ and $M_1$ saturated (which also keeps matched $M_2$ saturated whenever the output node has sufficient headroom). Both $M_1$ and $M_0$ carry $I_{REF} = 100\ \mu\mathrm A$, and by standard CMOS convention all NMOS bulks are tied to ground.
 
-With channel-length modulation neglected, the saturation square law is $I_D=\mu_n C_{ox}(W/L)V_{ov}^2/2$. Solve it for each device's overdrive.
+From Table 2.1 (`UO = 350 cm^2/V/s`, `TOX = 9e-9 m`) with $\varepsilon_{ox}=3.9\varepsilon_0$, $C_{ox}=\varepsilon_{ox}/t_{ox}\approx3.84\times10^{-3}\ \mathrm{F/m^2}$, giving $\mu_n C_{ox}\approx134.3\approx134\ \mu\mathrm{A/V^2}$. As a first-order DC bias approximation (neglecting Table 2.1's $\lambda=0.1\ \mathrm{V^{-1}}$, which shifts the bounds by less than $9\ \mathrm{mV}$), the saturation square law is $I_D=\mu_n C_{ox}(W/L)V_{ov}^2/2$. Solve it for each device's overdrive.
 
 $$V_{ov1} = \sqrt{\frac{2(100\ \mu\mathrm{A})}{(134\ \mu\mathrm{A/V^2})(40)}} = \sqrt{0.03731\ \mathrm{V^2}} = 0.193\ \mathrm{V}, \qquad V_X = V_{GS1} = 0.7 + 0.193 = 0.893\ \mathrm{V}$$
 
@@ -54,4 +54,4 @@ With $V_{TH0} = 0.7$ V throughout:
 
 $$V_{b,min} = V_{ov1} + 0.7 + V_{ov0} \approx 1.005\ \mathrm{V}, \qquad V_{b,max} = V_X + 0.7 = 1.593\ \mathrm{V} .$$
 
-The body effect raises both bounds: by 44 mV at the bottom, where $V_{SB0}$ is small, and by 157 mV at the top, where it is large.
+The body effect raises both bounds: by 44 mV at the bottom, where $V_{SB0}$ is small, and by 157 mV at the top, where it is large. Retaining Table 2.1's $\lambda=0.1\ \mathrm{V^{-1}}$ gives $V_X\approx0.886$–$0.891\ \mathrm V$ and $V_b\in[1.042,\ 1.742]\ \mathrm V$, confirming that the $\lambda=0$ approximation is accurate to within $9\ \mathrm{mV}$.

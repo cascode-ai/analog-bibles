@@ -2,7 +2,7 @@
 
 ## 参考答案
 
-在设计的饱和边界附近，输出电流偏低约 $6$–$7\%$。跟随器使 $V_{DS2}=V_{GS0}+V_{GS1}-V_{GS4}-V_{GS3}\approx V_{GS1}-V_{GS4}$，而 $V_{DS1}=V_{GS1}$。$M_1$ 与 $M_2$ 共用 $V_{GS1}$，由饱和电流比得到
+假设输出节点电压足够高以使 $M_3$ 保持饱和（且 $M_4$ 饱和），在 $M_2$ 设计的饱和边界附近，输出电流偏低约 $6$–$7\%$。跟随器使 $V_{DS2}=V_{GS0}+V_{GS1}-V_{GS4}-V_{GS3}\approx V_{GS1}-V_{GS4}$，而 $V_{DS1}=V_{GS1}$。$M_1$ 与 $M_2$ 共用 $V_{GS1}$，由饱和电流比得到
 $$
 \frac{I_{out}-I_{REF}}{I_{REF}}\approx-\frac{\lambda V_{GS4}}{1+\lambda V_{GS1}}
 \approx-\frac{\lambda V_{TH}}{1+\lambda V_{GS1}}.

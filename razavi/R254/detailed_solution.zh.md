@@ -4,7 +4,7 @@
 
 ### 第 1 步 — 节点方程
 
-令 $a=\sqrt{2I_{REF}/\beta}$。当 $I_3=0$ 时，$V_{X0}=V_{TH0}+a$，$V_{Y0}$ 由 Y 点负载线确定。若 $V_{DD}-R_1I_{REF}\ge a$，$M_1$ 饱和，$V_{Y0}=V_{DD}-R_1I_{REF}$。否则，$V_{Y0}$ 为 $(V_{DD}-V_{Y0})/R_1=\beta(aV_{Y0}-V_{Y0}^2/2)$ 在线性区内的根。
+令三只相同 NMOS 的跨导系数均为 $\beta=\mu_n C_{ox}(W/L)$，假设 $I_{REF}$ 为理想电流源、电源取教材默认 $V_{DD}=3\ \mathrm{V}$，并在以下一阶分析中统一忽略沟道长度调制（$\lambda=0$）。令 $a=\sqrt{2I_{REF}/\beta}$。当 $I_3=0$ 时，$V_{X0}=V_{TH0}+a$，$V_{Y0}$ 由 Y 点负载线确定。若 $V_{DD}-R_1I_{REF}\ge a$，$M_1$ 饱和，$V_{Y0}=V_{DD}-R_1I_{REF}$。否则，$V_{Y0}$ 为 $(V_{DD}-V_{Y0})/R_1=\beta(aV_{Y0}-V_{Y0}^2/2)$ 在线性区内的根。
 
 衬底接地时，$M_3$ 的阈值电压（threshold voltage）取决于哪一端是其源极：$V_{TH3}(V_S) = 0.7 + 0.45(\sqrt{0.9 + V_S} - \sqrt{0.9})$。设 $I_3$ 为 $M_3$ 中从 $V_1$ 节点流入 X 的电流（从 X 流入 $V_1$ 时为负）：
 
@@ -59,7 +59,7 @@ $$
 
 ### 第 5 步 — 数值示例
 
-$I_{REF} = 100\ \mu$A，$R_1 = 10\ \mathrm{k}\Omega$，$W/L = 10/0.5$（$\beta = 2.68\ \mathrm{mA/V^2}$）：
+取示例参数 $I_{REF} = 100\ \mu$A、$R_1 = 10\ \mathrm{k}\Omega$、$\beta = 2.68\ \mathrm{mA/V^2}$（对应 $W/L = 10/0.5$ 与典型示意值 $\mu_n C_{ox}\approx134\ \mu\mathrm{A/V^2}$）：
 
 $$
 \begin{aligned}
@@ -93,7 +93,7 @@ $$
 $$
 V_{Yh}=3.00\ \mathrm V-(13.4\ \mathrm V^{-1})(V_{Xh}-0.70\ \mathrm V)^2 .
 $$
-以 $\mathrm{mA}$ 计，上式电流残差在 $V_{Xh}=0.980\ \mathrm V$ 时为 $-0.00338$，在 $0.983\ \mathrm V$ 时为 $+0.00352$。取正向导通根 $V_{Xh}\simeq0.98137\ \mathrm V$，代回负载线得 $V_{Yh}\simeq1.93911\ \mathrm V$，且 $V_{TH3}(V_{Xh})\simeq0.89033\ \mathrm V$。于是平台起点为 $V_1=V_{Yh}-V_{TH3}(V_{Xh})\simeq1.04878\ \mathrm V$。此时 $V_{Yh}>h(V_{Xh})\simeq1.87170\ \mathrm V$，满足第 4 步的正向导通判据以及 $M_1$ 的饱和判据。
+以 $\mathrm{mA}$ 计，上式电流残差在 $V_{Xh}=0.980\ \mathrm V$ 时为 $-0.00338$，在 $0.983\ \mathrm V$ 时为 $+0.00352$。取正向导通根 $V_{Xh}\simeq0.98137\ \mathrm V$，代回负载线得 $V_{Yh}\simeq1.93911\ \mathrm V$，且 $V_{TH3}(V_{Xh})\simeq0.89033\ \mathrm V$。于是平台起点为 $V_1=V_{Yh}-V_{TH3}(V_{Xh})\simeq1.04878\ \mathrm V$。此时 $V_{Yh}>h(V_{Xh})\simeq1.87170\ \mathrm V$，满足第 4 步的正向导通判据以及 $M_1$ 的饱和判据。若计入表 2.1 中的沟道长度调制（$\lambda=0.1\ \mathrm{V}^{-1}$），本例仍为情形 B，高 $V_1$ 段因 $M_3$ 的沟道长度调制仅存在毫伏级残余斜率（$V_1$ 由 $1.2\ \mathrm{V}$ 升至 $3\ \mathrm{V}$ 时，$V_X$ 由 $0.9638\ \mathrm{V}$ 变为 $0.9640\ \mathrm{V}$，$V_Y$ 由 $1.8914\ \mathrm{V}$ 变为 $1.8898\ \mathrm{V}$），平台特征基本保持不变。
 
 其他参数下可有多个直流解。例如 $\beta=1\ \mathrm{mA/V^2}$、$I_{REF}=0.2\ \mathrm{mA}$、$R_1=10\ \mathrm{k}\Omega$ 时，反向区的截止解满足 $V_1+V_{TH3}(V_1)\ge V_{Y0}=1\ \mathrm{V}$，边界约为 $0.245\ \mathrm{V}$。由第 1 步的方程求反向分支 $V_1(V_X)$，其局部最大值约为 $0.816\ \mathrm{V}$。两边界之间可有多个直流解，准静态扫描取决于初态和所跟随的稳定分支。
 

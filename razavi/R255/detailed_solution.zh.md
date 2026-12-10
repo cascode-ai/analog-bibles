@@ -4,7 +4,7 @@
 
 ### 第 1 步 — KCL 方程
 
-$M_2$ 为二极管连接（diode-connected），因此始终饱和，且两个晶体管的 $V_{GS} = V_X$。所以，当 $M_1$ 也饱和时（器件相同，$\lambda = 0$，$\beta = \mu_nC_{ox}W/L$，$V_{TH} = 0.7$ V）：
+采用教材默认条件 $V_{DD} = 3$ V 及表 2.1 中的 $V_{TH} = 0.7$ V。作一阶草图时补充以下常规建模假设：两只 NMOS 相同（$M_1 = M_2$），跨导系数均为 $\beta = \mu_nC_{ox}(W/L)$，衬底接地（无体效应），$I_{REF} \ge 0$，且忽略表 2.1 的 $\lambda = 0.1\ \mathrm{V}^{-1}$（取 $\lambda = 0$）。$M_2$ 为二极管连接（diode-connected），因此始终饱和，且两个晶体管的 $V_{GS} = V_X$。所以，当 $M_1$ 也饱和时，
 
 $$I_{D1} = I_{D2} = \frac{\beta}{2}(V_X - V_{TH})^2 .$$
 
@@ -18,6 +18,8 @@ $$\frac{V_{DD} - V_Y}{R_1} = I_{D1} + \frac{V_Y - V_X}{R_2}. \tag{2}$$
 
 $$\frac{V_{DD} - V_Y}{R_1} = I_{REF} + \frac{2(V_Y - V_X)}{R_2}. \tag{3}$$
 
+若计入表 2.1 的沟道长度调制（$\lambda = 0.1\ \mathrm{V}^{-1}$）或尺寸不等（$\beta_1 = k\beta_2$），仅带来轻微定量偏移（例如下文算例在 $I_{REF}=0$ 时 $V_X,V_Y$ 由 $0.927/1.618\ \mathrm{V}$ 微移至 $0.916/1.596\ \mathrm{V}$，尺寸不等则将交点移至 $V_{DD}-kR_1I_{REF}=V_X$、线性区渐近值移至 $1/(\beta_1 R_2)$），自偏置、相交及线性区趋平的定性形态不变。
+
 ### 第 2 步 — $I_{REF} = 0$ 时的工作点
 
 即使 $I_{REF} = 0$，电路也会导通：如果没有电流，$R_1$ 和 $R_2$ 会把 X 拉到 $V_{DD} = 3$ V，从而使 $M_2$ 导通。因此电流从 $V_{DD}$ 经 $R_1$ 和 $R_2$ 流入二极管 $M_2$，$M_1$ 复制该电流。记该电流为 $I_0 = I_{D2}$。在 $I_{REF} = 0$ 时，由 (1) 得 $V_Y - V_X = R_2I_0$，由 (3) 得 $V_{DD} - V_Y = 2R_1I_0$（$R_1$ 同时承载 $M_1$ 和 $R_2$ 的电流）。因此
@@ -30,7 +32,7 @@ $$V_{DD} - (2R_1 + R_2)I_0 = V_{TH} + \sqrt{\frac{2I_0}{\beta}} .$$
 
 因此在 $I_{REF} = 0$ 时，$V_{TH} < V_X < V_Y < V_{DD}$：$V_X$ 略高于 0.7 V，$V_Y$ 比它高 $R_2I_0$。由于 $V_Y > V_X > V_X - V_{TH}$，$M_1$ 处于饱和。
 
-数值示例（贯穿全文使用）。取 $W/L = 10/0.5$，$\mu_nC_{ox} = 134\ \mu\mathrm{A/V^2}$，因此 $\beta = 134\ \mu\mathrm{A/V^2}\times20 = 2.68\ \mathrm{mA/V^2}$，并取 $R_1 = R_2 = 10\ \mathrm{k}\Omega$：
+数值示例（贯穿全文使用）。取示意参数 $W/L = 10/0.5$ 及典型示意值 $\mu_nC_{ox} = 134\ \mu\mathrm{A/V^2}$（精简表 2.1 未列出），故 $\beta = 134\ \mu\mathrm{A/V^2}\times20 = 2.68\ \mathrm{mA/V^2}$，并取 $R_1 = R_2 = 10\ \mathrm{k}\Omega$：
 
 $$3\ \mathrm{V} - (30\ \mathrm{k}\Omega)\,I_0 = 0.7\ \mathrm{V} + \sqrt{\frac{2I_0}{2.68\ \mathrm{mA/V^2}}}.$$
 

@@ -4,7 +4,7 @@
 
 ### Step 1 — $V_X$ from the reference device
 
-All three devices have $W/L = 40/0.5 = 80$ and, with $\gamma = 0$, $V_{TH} = 0.7$ V, even for $M_3$, whose source is above ground. $M_1$ is diode-connected and saturated, so
+From Table 2.1 (`UO = 350 cm^2/V/s`, `TOX = 9e-9 m`) with $\varepsilon_{ox}=3.9\varepsilon_0$, $C_{ox}=\varepsilon_{ox}/t_{ox}\approx3.84\times10^{-3}\ \mathrm{F/m^2}$, giving $\mu_n C_{ox}\approx134.3\approx134\ \mu\mathrm{A/V^2}$. Because $V_P$ is unspecified and depends on the upper circuit, we first neglect channel-length modulation ($\lambda=0$) for the primary bias design (and check the sensitivity to Table 2.1's $\lambda=0.1\ \mathrm{V^{-1}}$ in Step 4). All three devices have $W/L = 40/0.5 = 80$ and, with $\gamma = 0$, $V_{TH} = 0.7$ V, even for $M_3$, whose source is above ground. $M_1$ is diode-connected and saturated, so
 
 $$I_{REF} = \frac12\mu_nC_{ox}\frac{W}{L}\left(V_{GS1} - V_{TH}\right)^2, \qquad \mu_nC_{ox}\frac{W}{L} = (134\ \mu\mathrm{A/V^2})(80) = 10.72\ \mathrm{mA/V^2} ,$$
 
@@ -35,7 +35,9 @@ $$
 V_P-V_Y\ge V_{ov},\qquad
 V_P\ge V_b-V_{TH}\approx1.173\ \mathrm V.
 $$
-With that headroom at $P$, the cascode bias that gives $V_X=V_Y$ is $V_b\approx1.873\ \mathrm V$.
+With that headroom at $P$, the first-order ($\lambda=0$) cascode bias that gives $V_X=V_Y$ is $V_b\approx1.873\ \mathrm V$.
+
+If Table 2.1's $\lambda=0.1\ \mathrm{V^{-1}}$ is retained, solving $I_{REF}=\frac12\mu_n C_{ox}(W/L)(V_X-V_{TH})^2(1+\lambda V_X)$ gives $V_X\approx0.926\ \mathrm V$. Setting $V_Y=V_X$ still makes $I_{D2}=I_{D3}=I_{REF}$ exactly, while $V_{GS3}$ depends weakly on $V_P$: for $V_P=1.2$–$3.0\ \mathrm V$, $V_{GS3}\approx0.933$–$0.915\ \mathrm V$, giving $V_b=V_X+V_{GS3}\approx1.860$–$1.842\ \mathrm V$ (about $1\%$ below $1.873\ \mathrm V$).
 
 **Common mistake:** Using a bias chosen for maximum swing, such as $V_b=V_{GS}+V_{ov}$. That sets $V_Y=V_{ov}$. The specified $V_Y=V_X=V_{GS1}$ gives the bias in Step 3.
 

@@ -4,7 +4,7 @@
 
 ### 第 1 步 — 偏置与小信号参数
 
-令 $\beta=\mu_nC_{ox}(W/L)$。在标称镜像工作点估算 $I_{out}\approx I_{REF}$，使用饱和区的一阶参数 $g_m\approx\sqrt{2\beta I_D}$ 和 $r_O\approx1/(\lambda I_D)$。W/L 为 $40/0.5=80$，且 $\gamma=0$。
+假设在 $V_P$ 变化过程中各晶体管均保持饱和。由表 2.1（`UO` $=350\ \mathrm{cm^2/V/s}$、`TOX` $=9\times10^{-9}\ \mathrm{m}$）与 $\varepsilon_{ox}=3.9\varepsilon_0\approx3.453\times10^{-11}\ \mathrm{F/m}$ 得 $C_{ox}=\varepsilon_{ox}/t_{ox}\approx3.837\ \mathrm{mF/m^2}$、$\mu_n C_{ox}\approx134.3\ \mu\mathrm{A/V^2}\approx134\ \mu\mathrm{A/V^2}$。令 $\beta=\mu_nC_{ox}(W/L)$。在标称镜像工作点估算 $I_{out}\approx I_{REF}$，使用饱和区的一阶参数 $g_m\approx\sqrt{2\beta I_D}$ 和 $r_O\approx1/(\lambda I_D)$。W/L 为 $40/0.5=80$，且 $\gamma=0$。
 
 $$g_{m3} = \sqrt{2(134\ \mu\mathrm{A/V^2})(80)(0.3\ \mathrm{mA})} = \sqrt{6.432\times10^{-6}}\ \mathrm{A/V} = 2.54\ \mathrm{mS} ,$$
 

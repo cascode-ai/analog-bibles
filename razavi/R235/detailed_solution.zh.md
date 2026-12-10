@@ -4,7 +4,7 @@
 
 ### 第 1 步 — 标称工作点
 
-令 $\beta=\mu_nC_{ox}(W/L)$。在偏置估算中，忽略沟道长度调制，用二极管连接的 $M_1$ 的饱和平方律 $I_{REF}=\beta(V_X-V_{TH})^2/2$。本题 $\beta=(134\ \mu\mathrm{A/V^2})(80)=10.72\ \mathrm{mA/V^2}$，所以
+由表 2.1（`UO` $=350\ \mathrm{cm^2/V/s}$、`TOX` $=9\times10^{-9}\ \mathrm{m}$）与 $\varepsilon_{ox}=3.9\varepsilon_0\approx3.453\times10^{-11}\ \mathrm{F/m}$ 得 $C_{ox}=\varepsilon_{ox}/t_{ox}\approx3.837\ \mathrm{mF/m^2}$、$\mu_n C_{ox}\approx134.3\ \mu\mathrm{A/V^2}\approx134\ \mu\mathrm{A/V^2}$。令 $\beta=\mu_nC_{ox}(W/L)$。在偏置估算中，忽略沟道长度调制，用二极管连接的 $M_1$ 的饱和平方律 $I_{REF}=\beta(V_X-V_{TH})^2/2$。本题 $W/L=40/0.5=80$、$\beta\approx(134\ \mu\mathrm{A/V^2})(80)=10.72\ \mathrm{mA/V^2}$，所以
 $$
 V_X\approx V_{TH}+\sqrt{2I_{REF}/\beta}\approx0.937\ \mathrm V.
 $$

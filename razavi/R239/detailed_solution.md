@@ -4,7 +4,7 @@
 
 ### Step 1 — Bias currents and small-signal parameters
 
-Use the saturation square law for the DC currents and $g_m$, and retain first-order output conductance through $r_O\approx1/(\lambda I_D)$. In this approximation $M_4$ copies $I_1$, so $I_{D4}\approx0.25$ mA; with no external load, $I_{D2} = I_{D4} = 0.25$ mA, and $I_{D1} = I_{SS} - I_{D2} = 0.25$ mA (balanced, since $I_{SS} = 2I_1$). With $W/L = 50/0.5 = 100$:
+Treat $I_{SS}$ and $I_1$ as ideal current sources and assume all four transistors operate in saturation. From Table 2.1 (`UO` $=350\ \mathrm{cm^2/V/s}$ for NMOS, `TOX` $=9\times10^{-9}\ \mathrm{m}$) and $\varepsilon_{ox}=3.9\varepsilon_0\approx3.453\times10^{-11}\ \mathrm{F/m}$, $C_{ox}=\varepsilon_{ox}/t_{ox}\approx3.837\ \mathrm{mF/m^2}$ and $\mu_n C_{ox}\approx134.3\ \mu\mathrm{A/V^2}\approx134\ \mu\mathrm{A/V^2}$. Use the saturation square law for the DC currents and $g_m$, and retain first-order output conductance through $r_O\approx1/(\lambda I_D)$. In this approximation $M_4$ copies $I_1$, so $I_{D4}\approx0.25$ mA; with no external load, $I_{D2} = I_{D4} = 0.25$ mA, and $I_{D1} = I_{SS} - I_{D2} = 0.25$ mA (balanced, since $I_{SS} = 2I_1$). With $W/L = 50/0.5 = 100$:
 
 $$g_{m1} = g_{m2} = \sqrt{2\mu_nC_{ox}\frac{W}{L}I_D} = \sqrt{2(134\ \mu\mathrm{A/V^2})(100)(0.25\ \mathrm{mA})} = \sqrt{6.70\times10^{-6}}\ \mathrm{A/V} = 2.59\ \mathrm{mS},$$
 

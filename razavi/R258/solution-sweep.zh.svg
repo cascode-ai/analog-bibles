@@ -58,7 +58,7 @@
  <text x="332.688" y="678" font-size="16">参考电流 I<tspan y="682" font-size="70%">REF</tspan><tspan y="678"> (mA)</tspan></text>
  <text x="-28.740" y="538.5" font-size="16" transform="rotate(-90 35 538.5)">输出电流 I<tspan y="542.5" font-size="70%">out</tspan><tspan y="538.5"> (mA)</tspan></text>
  <line x1="113" x2="144" y1="709" y2="709" stroke="#086c9a" stroke-width="2.7"/><text x="155" y="714" font-size="15">V<tspan y="718" font-size="70%">X</tspan></text><line x1="218" x2="249" y1="709" y2="709" stroke="#a44d25" stroke-width="2.7"/><text x="260" y="714" font-size="15">V<tspan y="718" font-size="70%">A</tspan></text><line x1="323" x2="354" y1="709" y2="709" stroke="#25816c" stroke-width="2.7" stroke-dasharray="5 4"/><text x="365" y="714" font-size="15">V<tspan y="718" font-size="70%">B</tspan></text><g font-size="14">
-  <text x="113" y="741">示例 · V<tspan y="745" font-size="70%">b</tspan><tspan y="741"> = 1.50 V</tspan></text><text x="355" y="741">β<tspan y="745" font-size="70%">12</tspan><tspan y="741"> = β</tspan><tspan y="745" font-size="70%">34</tspan><tspan y="741"> = 5.36 mA/V²</tspan></text>
+  <text x="113" y="741" font-size="13.5">示例（M₁ = M₂，M₃ = M₄，λ = 0）· V<tspan y="745" font-size="70%">b</tspan><tspan y="741"> = 1.50 V · β</tspan><tspan y="745" font-size="70%">12</tspan><tspan y="741"> = β</tspan><tspan y="745" font-size="70%">34</tspan><tspan y="741"> = 5.36 mA/V²</tspan></text>
   <text x="113" y="766">下方管转换 0.349 mA · X 到达电源轨 1.222 mA</text>
   <text x="113" y="791">浅蓝区：理想延伸，X 超电源轨</text>
   <text x="113" y="816">灰色区：从 1.715 mA 起无有限解</text></g>

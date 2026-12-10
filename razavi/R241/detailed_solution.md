@@ -4,7 +4,7 @@
 
 ### Step 1 — Matched bias and device parameters
 
-In the matched saturation solution, $V_{out}=V_F$ and $I_D=I_{D5}/2=0.25\ \mathrm{mA}$ in each branch. The first-order estimates are $g_m\simeq\sqrt{2\mu C_{ox}(W/L)I_D}$ and $r_O\simeq1/(\lambda I_D)$. They neglect channel-length modulation in the dc current used to calculate the transconductance and retain its incremental output conductance. With $W/L=100$,
+Assume all other device parameters are matched (with standard CMOS bulk ties). From Table 2.1 (`TOX = 9e-9 m`, PMOS `UO = 100 cm^2/V/s`) with $\varepsilon_{ox}=3.9\varepsilon_0$, $C_{ox}=\varepsilon_{ox}/t_{ox}\approx3.84\times10^{-3}\ \mathrm{F/m^2}$, giving $\mu_p C_{ox}\approx38.4\ \mu\mathrm{A/V^2}$. In the matched saturation solution, $V_{out}=V_F$ and $I_D=I_{D5}/2=0.25\ \mathrm{mA}$ in each branch. The first-order estimates are $g_m\simeq\sqrt{2\mu C_{ox}(W/L)I_D}$ and $r_O\simeq1/(\lambda I_D)$. They neglect channel-length modulation in the dc current used to calculate the transconductance and retain its incremental output conductance. With $W/L=100$,
 
 $$
 \begin{aligned}
@@ -31,4 +31,4 @@ The output falls relative to F. This increases $V_{SD4}$ and lowers $V_{DS2}$, c
 
 ### Step 3 — Dependence on the bias model
 
-The estimate uses the operating region of the current mirror and the input pair in saturation. For a more detailed square-law model, keep $1+\lambda V_D^\ast$ in the dc current, with $V_D^\ast=V_{DS}$ for NMOS and $V_D^\ast=V_{SD}$ for PMOS. Then use $g_m=2I_D/V_{ov}$ and $r_O=(1+\lambda V_D^\ast)/(\lambda I_D)$ at that bias. For example, taking $V_{THn}=0.7\ \mathrm{V}$ and $|V_{THp}|=0.8\ \mathrm{V}$ and omitting body effect with $V_F\simeq1.874\ \mathrm{V}$ and $V_P\simeq0.618\ \mathrm{V}$ gives about $-24.3\ \mathrm{mV}$ by the same branch-difference equation. The absolute thresholds and body-effect data needed to fix such a refined bias are absent from the problem.
+The estimate uses the operating region of the current mirror and the input pair in saturation. For a more detailed square-law model, keep $1+\lambda V_D^\ast$ in the dc current, with $V_D^\ast=V_{DS}$ for NMOS and $V_D^\ast=V_{SD}$ for PMOS. Then use $g_m=2I_D/V_{ov}$ and $r_O=(1+\lambda V_D^\ast)/(\lambda I_D)$ at that bias. Using Table 2.1 (`VTO = 0.7 / -0.8 V`, `GAMMA = 0.45 V^{1/2}`, `PHI = 0.9 V`) at the $1.5\ \mathrm{V}$ input common-mode level gives $V_F\simeq1.874\ \mathrm{V}$ and $V_P\simeq0.511\ \mathrm{V}$ with body effect (or $V_P\simeq0.618\ \mathrm{V}$ without body effect), yielding $\Delta\simeq-24.4\ \mathrm{mV}$ (or $-24.3\ \mathrm{mV}$ without body effect) by the same branch-difference equation. Both refined results remain within the full-credit range.

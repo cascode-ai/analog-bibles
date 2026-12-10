@@ -6,7 +6,7 @@ Both gates are tied to X and both sources are grounded, so $V_{GS1}=V_{GS2}=V_X$
 
 ### Conduction and node voltages
 
-Write KCL at X and Y with current through $R_2$ positive from X to Y. Subtract the equations after moving the shunt terms to the same side:
+Let $\beta=\mu_n C_{ox}(W/L)$ for the identical NMOS devices (sources and bulks grounded, so $V_{SB}=0$ and $V_{TH}=0.7\ \mathrm{V}$), and adopt the first-order square-law model neglecting channel-length modulation ($\lambda=0$). Write KCL at X and Y with current through $R_2$ positive from X to Y. Subtract the equations after moving the shunt terms to the same side:
 $$
 \frac{V_{DD}-V_X}{R_1}=I_{D2}+\frac{V_X-V_Y}{R_2},\qquad
 \frac{V_{DD}-V_Y}{R_1}+\frac{V_X-V_Y}{R_2}=I_{D1}.
@@ -26,7 +26,7 @@ $$
 V_X=V_Y=
 \begin{cases}
 V_{DD},&0\le V_{DD}\le V_{TH},\\[2pt]
-V_{TH}+\dfrac{\sqrt{1+2\beta R_1(V_{DD}-V_{TH})}-1}{\beta R_1},&V_{TH}<V_{DD}\le 3\ \mathrm{V},
+V_{TH}+\dfrac{\sqrt{1+2\beta R_1(V_{DD}-V_{TH})}-1}{\beta R_1},&V_{DD}>V_{TH},
 \end{cases}
 \qquad V_{TH}=0.7\ \mathrm{V}.
 $$
@@ -37,6 +37,6 @@ $$\frac{dV_X}{dV_{DD}}=\frac{dV_Y}{dV_{DD}}=\frac{1}{1+\beta R_1 w}=\frac{1}{\sq
 
 At threshold, both pieces have value 0.7 V and slope 1. Above threshold the slope decreases as the supply rises, so the curve continues rising at a decreasing rate.
 
-The plot uses the illustrative value $\beta R_1=10\ \mathrm{V^{-1}}$.  Substituting $V_{DD}=3\ \mathrm{V}$ into the conducting expression gives $V_X=V_Y\approx1.286\ \mathrm{V}$. The result is independent of the positive value of $R_2$.
+The plot uses the illustrative value $\beta R_1=10\ \mathrm{V^{-1}}$ ($\lambda=0$) and shows $V_{DD}$ up to the textbook default $3\ \mathrm{V}$. Substituting $V_{DD}=3\ \mathrm{V}$ into the conducting expression gives $V_X=V_Y\approx1.286\ \mathrm{V}$. The result is independent of the positive value of $R_2$. Retaining Table 2.1's $\lambda=0.1\ \mathrm{V^{-1}}$ still makes the two sides of $(V_Y-V_X)(1/R_1+2/R_2)=I_{D2}-I_{D1}$ have opposite signs whenever $V_Y\ne V_X$, so $V_X=V_Y$ and $I_{R2}=0$ still hold strictly, with the conducting curve shifted slightly downward.
 
 ![Both node voltages versus supply voltage, with coincident curves](/q/R244/solution-node-voltages.svg)

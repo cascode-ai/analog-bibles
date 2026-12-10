@@ -4,7 +4,7 @@
 <rect width="740" height="490" fill="#ffffff"/>
 <g font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#243840">
 <text x="94" y="43" font-size="21" font-weight="600">节点电压曲线  R256</text>
-<text x="94" y="67" >示例   β = 2.68 mA/V²   R₁ = 10 kΩ</text>
+<text x="94" y="67" font-size="13.5">示例：M₁ = M₂ = M₃，λ = 0，β = 2.68 mA/V²，R₁ = 10 kΩ</text>
 <line x1="540" y1="62" x2="566" y2="62" stroke="#176971" stroke-width="3.1"/>
 <text x="575" y="67" >V<tspan font-size="11" dy="3">X</tspan></text>
 <line x1="626" y1="62" x2="652" y2="62" stroke="#8b4521" stroke-width="3.1"/>

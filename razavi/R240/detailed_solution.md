@@ -2,11 +2,11 @@
 
 ### 1. Find the branch currents
 
-The drain of $M_1$ connects directly to $V_{DD}$. The independent source $I_1$ biases diode-connected $M_3$. With the saturation square law and the given data, matched $M_4$ copies $I_1$. With no external output load, KCL at the output and at common source P gives $I_{D2}=I_{D4}=I_1=0.25$ mA and $I_{D1}=I_{SS}-I_{D2}=0.25$ mA.
+Treat $I_{SS}$ and $I_1$ as ideal current sources, assume standard CMOS bulk connections (NMOS bulks to ground, PMOS bulks to $V_{DD}=3\ \mathrm{V}$), and neglect channel-length modulation ($\lambda$) in this first-order DC bias calculation (retaining Table 2.1's $\lambda_n=0.1\ \mathrm{V^{-1}}$ and $\lambda_p=0.2\ \mathrm{V^{-1}}$ shifts the upper limit by only $+12\ \mathrm{mV}$). The drain of $M_1$ connects directly to $V_{DD}$. The independent source $I_1$ biases diode-connected $M_3$. With the saturation square law and the given data, matched $M_4$ copies $I_1$. With no external output load, KCL at the output and at common source P gives $I_{D2}=I_{D4}=I_1=0.25$ mA and $I_{D1}=I_{SS}-I_{D2}=0.25$ mA.
 
 ### 2. Use the overdrives to find the upper limit
 
-Let $k_n=\mu_n C_{ox}(W/L)_2=13.4\ \mathrm{mA/V^2}$ and $k_p=\mu_p C_{ox}(W/L)_4=3.84\ \mathrm{mA/V^2}$. The saturation current $I_D=kV_{ov}^2/2$ gives
+From Table 2.1 (`UO` $=350$ and $100\ \mathrm{cm^2/V/s}$ for NMOS and PMOS, `TOX` $=9\times10^{-9}\ \mathrm{m}$) and $\varepsilon_{ox}=3.9\varepsilon_0\approx3.453\times10^{-11}\ \mathrm{F/m}$, $C_{ox}=\varepsilon_{ox}/t_{ox}\approx3.837\ \mathrm{mF/m^2}$, giving $\mu_n C_{ox}\approx134.3\ \mu\mathrm{A/V^2}\approx134\ \mu\mathrm{A/V^2}$ and $\mu_p C_{ox}\approx38.37\ \mu\mathrm{A/V^2}\approx38.4\ \mu\mathrm{A/V^2}$. With $(W/L)_{1-4}=50/0.5=100$, let $k_n=\mu_n C_{ox}(W/L)_2\approx13.4\ \mathrm{mA/V^2}$ and $k_p=\mu_p C_{ox}(W/L)_4\approx3.84\ \mathrm{mA/V^2}$. The saturation current $I_D=kV_{ov}^2/2$ gives
 
 $$
 |V_{ov4}|=\sqrt{\frac{2I_1}{k_p}}\approx0.361\ \mathrm V,\qquad

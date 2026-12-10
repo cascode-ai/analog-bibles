@@ -4,7 +4,7 @@
 
 ### Step 1 — Bias and small-signal parameters
 
-Let $\beta=\mu_nC_{ox}(W/L)$. Estimate $I_{out}\approx I_{REF}$ near the nominal mirror bias and use the saturation approximations $g_m\approx\sqrt{2\beta I_D}$ and $r_O\approx1/(\lambda I_D)$. The aspect ratio is $40/0.5=80$ and $\gamma=0$.
+Assume all transistors remain saturated throughout the change in $V_P$. From Table 2.1 (`UO` $=350\ \mathrm{cm^2/V/s}$, `TOX` $=9\times10^{-9}\ \mathrm{m}$) and $\varepsilon_{ox}=3.9\varepsilon_0\approx3.453\times10^{-11}\ \mathrm{F/m}$, $C_{ox}=\varepsilon_{ox}/t_{ox}\approx3.837\ \mathrm{mF/m^2}$ and $\mu_n C_{ox}\approx134.3\ \mu\mathrm{A/V^2}\approx134\ \mu\mathrm{A/V^2}$. Let $\beta=\mu_nC_{ox}(W/L)$. Estimate $I_{out}\approx I_{REF}$ near the nominal mirror bias and use the saturation approximations $g_m\approx\sqrt{2\beta I_D}$ and $r_O\approx1/(\lambda I_D)$. The aspect ratio is $40/0.5=80$ and $\gamma=0$.
 
 $$g_{m3} = \sqrt{2(134\ \mu\mathrm{A/V^2})(80)(0.3\ \mathrm{mA})} = \sqrt{6.432\times10^{-6}}\ \mathrm{A/V} = 2.54\ \mathrm{mS} ,$$
 

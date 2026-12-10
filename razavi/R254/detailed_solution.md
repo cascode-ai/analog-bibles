@@ -4,7 +4,7 @@
 
 ### Step 1 — Node equations
 
-Let $a=\sqrt{2I_{REF}/\beta}$. At $I_3=0$, $V_{X0}=V_{TH0}+a$ and $V_{Y0}$ is set by the Y load line. If $V_{DD}-R_1I_{REF}\ge a$, $M_1$ is saturated and $V_{Y0}=V_{DD}-R_1I_{REF}$. Otherwise $V_{Y0}$ is the triode root of $(V_{DD}-V_{Y0})/R_1=\beta(aV_{Y0}-V_{Y0}^2/2)$.
+Let $\beta=\mu_n C_{ox}(W/L)$ for the three identical NMOS devices, assume an ideal $I_{REF}$ and textbook default $V_{DD}=3\ \mathrm{V}$, and neglect channel-length modulation ($\lambda=0$) throughout the first-order analysis. Let $a=\sqrt{2I_{REF}/\beta}$. At $I_3=0$, $V_{X0}=V_{TH0}+a$ and $V_{Y0}$ is set by the Y load line. If $V_{DD}-R_1I_{REF}\ge a$, $M_1$ is saturated and $V_{Y0}=V_{DD}-R_1I_{REF}$. Otherwise $V_{Y0}$ is the triode root of $(V_{DD}-V_{Y0})/R_1=\beta(aV_{Y0}-V_{Y0}^2/2)$.
 
 With the bulks grounded, $M_3$'s threshold depends on whichever terminal is its source: $V_{TH3}(V_S) = 0.7 + 0.45(\sqrt{0.9 + V_S} - \sqrt{0.9})$. With $I_3$ the current of $M_3$ from the $V_1$ node into X (negative when it flows from X into $V_1$):
 
@@ -59,7 +59,7 @@ Select the forward-conducting solution with $V_{Yh}>h(V_{Xh})$. Since $h(V_{Xh})
 
 ### Step 5 — Numerical example
 
-$I_{REF} = 100\ \mu$A, $R_1 = 10\ \mathrm{k}\Omega$, $W/L = 10/0.5$ ($\beta = 2.68\ \mathrm{mA/V^2}$):
+Take illustrative parameters $I_{REF} = 100\ \mu$A, $R_1 = 10\ \mathrm{k}\Omega$, and $\beta = 2.68\ \mathrm{mA/V^2}$ (corresponding to $W/L = 10/0.5$ with a standard illustrative $\mu_n C_{ox}\approx134\ \mu\mathrm{A/V^2}$):
 
 $$
 \begin{aligned}
@@ -93,7 +93,7 @@ For this example $\beta/2=1.34\ \mathrm{mA/V^2}$, so
 $$
 V_{Yh}=3.00\ \mathrm V-(13.4\ \mathrm V^{-1})(V_{Xh}-0.70\ \mathrm V)^2 .
 $$
-The current residual is $-0.00338\ \mathrm{mA}$ at $V_{Xh}=0.980\ \mathrm V$ and $+0.00352\ \mathrm{mA}$ at $0.983\ \mathrm V$. The forward-conducting root is $V_{Xh}\simeq0.98137\ \mathrm V$. The load line gives $V_{Yh}\simeq1.93911\ \mathrm V$, and $V_{TH3}(V_{Xh})\simeq0.89033\ \mathrm V$. Thus the plateau begins at $V_1=V_{Yh}-V_{TH3}(V_{Xh})\simeq1.04878\ \mathrm V$. At this point $V_{Yh}>h(V_{Xh})\simeq1.87170\ \mathrm V$, verifying forward conduction and saturation of $M_1$ as in Step 4.
+The current residual is $-0.00338\ \mathrm{mA}$ at $V_{Xh}=0.980\ \mathrm V$ and $+0.00352\ \mathrm{mA}$ at $0.983\ \mathrm V$. The forward-conducting root is $V_{Xh}\simeq0.98137\ \mathrm V$. The load line gives $V_{Yh}\simeq1.93911\ \mathrm V$, and $V_{TH3}(V_{Xh})\simeq0.89033\ \mathrm V$. Thus the plateau begins at $V_1=V_{Yh}-V_{TH3}(V_{Xh})\simeq1.04878\ \mathrm V$. At this point $V_{Yh}>h(V_{Xh})\simeq1.87170\ \mathrm V$, verifying forward conduction and saturation of $M_1$ as in Step 4. Including Table 2.1 channel-length modulation ($\lambda=0.1\ \mathrm{V}^{-1}$) keeps this example in Case B and adds only a millivolt-level residual slope on the high-$V_1$ branch (from $V_1=1.2\ \mathrm{V}$ to $3\ \mathrm{V}$, $V_X$ moves from $0.9638\ \mathrm{V}$ to $0.9640\ \mathrm{V}$ and $V_Y$ from $1.8914\ \mathrm{V}$ to $1.8898\ \mathrm{V}$), so the plateau behavior is essentially preserved.
 
 Other parameters can give multiple dc solutions. For $\beta=1\ \mathrm{mA/V^2}$, $I_{REF}=0.2\ \mathrm{mA}$ and $R_1=10\ \mathrm{k}\Omega$, reverse-side cutoff satisfies $V_1+V_{TH3}(V_1)\ge V_{Y0}=1\ \mathrm{V}$, starting at about $0.245\ \mathrm{V}$. Solving the Step 1 equations for the reverse branch $V_1(V_X)$ gives a local maximum near $0.816\ \mathrm{V}$. Multiple dc equilibria may coexist between these limits. A quasistatic sweep depends on its initial state and the stable branch it follows.
 
