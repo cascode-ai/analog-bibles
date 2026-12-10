@@ -1,7 +1,35 @@
-三个线性斜坡阶段（每个节点电容约 20 fF：结电容 16.4 fF + 交叠电容 3.5 fF）：
+# 参考答案 - G045
 
-1. $0 < t \lesssim 4.2$ ns：晶体管截止（$V_{GS} = -V_S < V_t$）。漏极保持在 +1.5 V；源极以 $10\ \mu\mathrm{A}/C_S \approx 0.5$ V/ns 的速率下降，直到 $V_S \approx -0.6$ V（此时 $V_{GS}$ 达到 $V_t$）。
-2. 约 4.2 ns 到约 8.4 ns：晶体管导通并处于饱和区。源极几乎立即稳定在 $-(V_t + V_{ov}) \approx -0.69$ V（$V_{ov} = \sqrt{2(10\ \mu)/(194\ \mu\times12.2)} = 0.09$ V）并保持不变，而此时 10 μA 电流由漏极电容经沟道提供：漏极以 $10\ \mu\mathrm{A}/C_D \approx 0.5$ V/ns 的速率从 +1.5 V 下降到饱和区边缘 $V_D = V_G - V_t = -0.6$ V。
-3. 约 8.4 ns 以后：线性区（triode region）。漏极电压趋近源极电压，随后两个节点一起下降（漏极比源极高几 mV，结束时 $V_{DS} \approx 5$ mV），速率为 $10\ \mu\mathrm{A}/(C_S + C_D) \approx 0.25$ V/ns，因此漏极在 $t \approx 12$ ns 时达到 −1.5 V，源极略低于它。（若计入随着 $V_{GS}$ 增大也必须充电的栅-沟道电容 $WLC_{ox} \approx 35$ fF，则斜率约为 0.13 V/ns，结束时间约为 15 ns；若只计结电容，斜率为 0.61 和 0.30 V/ns，结束时间约为 10 ns。）
+## 参考答案
 
-- $C_S = C_D$：面积部分 $10\ \mu\mathrm{m}^2\times0.2 = 2$ fF + 周边部分 $12\ \mu\mathrm{m}\times1.2 = 14.4$ fF，再加上到接地栅极的交叠电容 $10\times0.35 = 3.5$ fF。
+源极恒定抽流 $I=10\ \mu\mathrm A$（$V_G=0$，$V_B=-1.5\ \mathrm V$，$V_t=0.6\ \mathrm V$，初值 $V_S=V_D=+1.5\ \mathrm V$），放电经历三个连续阶段。
+
+模型与工艺参数（长沟道平方律，$\gamma=0$、$\lambda=0$，主图取恒定外寄生电容，采用 Gray 第 2 章标准 NMOS 工艺参数）：
+- $C_{jA}=0.2\ \mathrm{fF/\mu m^2}$、$C_{jsw}=1.2\ \mathrm{fF/\mu m}$、$c_{ov}=0.35\ \mathrm{fF/\mu m}$、$k'=194\ \mu\mathrm{A/V^2}$、$L_D=0.09\ \mu\mathrm m$，以及用于下述 Meyer 校核的 $t_{ox}=8\ \mathrm{nm}$（$C_{ox}\approx4.32\ \mathrm{fF/\mu m^2}$）。
+- 由图 2.74（$W=10\ \mu\mathrm m$、$L=1\ \mu\mathrm m$、$A=10\ \mu\mathrm m^2$、$P=12\ \mu\mathrm m$）：
+
+$$C_S=C_D=C_{jA}A+C_{jsw}P+c_{ov}W=19.9\ \mathrm{fF},\qquad \beta=k'\frac{W}{L-2L_D}=2.366\ \mathrm{mA/V^2},\qquad \alpha=\frac{I}{C_S}=0.5025\ \mathrm{V/ns}.$$
+
+| 阶段 | 时间区间 | $V_S(t)$ | $V_D(t)$ |
+| --- | --- | --- | --- |
+| 截止区 | $0\le t\le 4.179\ \mathrm{ns}$ | $1.5\ \mathrm V-\alpha t$，降至 $-0.6\ \mathrm V$ | 保持 $+1.5\ \mathrm V$ |
+| 饱和区 | $4.179\text{–}8.541\ \mathrm{ns}$ | 平滑趋近 $-(V_t+\sqrt{2I/\beta})=-0.692\ \mathrm V$ | 以 $-0.5025\ \mathrm{V/ns}$ 降至 $V_D=-0.6\ \mathrm V$ |
+| 线性区 | $8.541\text{–}11.945\ \mathrm{ns}$ | 紧贴 $V_D$ 下方降至 $-1.50235\ \mathrm V$ | 两者以 $-I/(C_S+C_D)=-0.251\ \mathrm{V/ns}$ 同降至 $-1.5\ \mathrm V$ |
+
+终点 $t_f\approx11.945\ \mathrm{ns}$ 附近沟道电流 $I_D\approx I/2$，故 $V_{DS}\approx I/[2\beta(-V_S-V_t)]\approx2.35\ \mathrm{mV}$。
+
+电容模型条件校核（题面未要求忽略本征栅沟道电容）：
+- 计入 Meyer 本征电容（$W L_{\mathrm{eff}} C_{ox}\approx35.4\ \mathrm{fF}$，饱和区 $C_{gsi}=\frac{2}{3}W L_{\mathrm{eff}} C_{ox}$，线性区 $C_{gsi}+C_{gdi}=W L_{\mathrm{eff}} C_{ox}$）：波形形状与 $t_1=4.179\ \mathrm{ns}$ 不变，$t_2\approx8.76\ \mathrm{ns}$，线性区斜率 $-I/75.2\ \mathrm{fF}\approx-0.133\ \mathrm{V/ns}$，终点 $t_f\approx15.1\ \mathrm{ns}$。
+- 仅计结电容（每节点 $16.4\ \mathrm{fF}$）：斜率 $-0.61$ 与 $-0.305\ \mathrm{V/ns}$，终点约 $9.8\ \mathrm{ns}$。
+
+![恒定电容模型下的源极和漏极电压波形](/q/G045/solution-waveforms.zh.svg)
+
+## 评分说明
+
+先评波形形状和电平，再评时间。+2：①源极线性下降，漏极保持 +1.5 V，直到 $V_S\approx-0.6\ \mathrm V$；②随后源极保持约 −0.6 至 −0.7 V，漏极在相等节点电容下以近似相同速率下降至约 −0.6 V；③最后两者一起以较慢速率（约为原速率的一半或更小）下降至 −1.5 V；斜率、时间与所声明电容一致（结束时间 9–16 ns）。
+
++1：三阶段形状正确，但时间误差 >40%，或采用不同周长约定得到电容，或把阶段 3 画成与阶段 1–2 相同斜率。
+
+0：阶段 1–2 正确，但阶段 3 错误或缺失。
+
+−2（将以下错误断言为事实）：阶段 1 漏极已变化、源极独自继续降至 −1.5 V 而漏极保持不变、将晶体管视为在 $t=0$ 已导通，或画出源极电压上升。
