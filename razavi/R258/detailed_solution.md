@@ -2,11 +2,11 @@
 
 ### Write the two stack equations
 
-Let $\beta_{12}$ and $\beta_{34}$ be $\mu_n C_{ox}(W/L)$ for the lower and upper pairs. With the bulks grounded, the threshold depends on the source-to-bulk voltage.
+Assume matched pairs ($M_1=M_2$ and $M_3=M_4$), a fixed gate bias $V_b>V_{TH0}$, default $V_{DD}=3\ \mathrm{V}$, and $I_{REF}\ge0$. Let $\beta_{12}$ and $\beta_{34}$ be $\mu_n C_{ox}(W/L)$ for the lower and upper pairs. With the bulks grounded, the threshold depends on the source-to-bulk voltage, with Table 2.1 values $V_{TH0}=0.7\ \mathrm{V}$, $\gamma=0.45\ \mathrm{V}^{1/2}$, and $2|\phi_F|=0.9\ \mathrm{V}$.
 
 $$V_{TH}(V_{SB})=V_{TH0}+\gamma\left(\sqrt{2|\phi_F|+V_{SB}}-\sqrt{2|\phi_F|}\right).$$
 
-For $V_{DS}\ge0$ and $\lambda=0$, the square-law equations are
+For the first-order sketch, neglect Table 2.1 channel-length modulation ($\lambda=0$ instead of $\lambda=0.1\ \mathrm{V}^{-1}$). For $V_{DS}\ge0$ and $\lambda=0$, the square-law equations are
 
 $$
 I_D=
@@ -34,7 +34,7 @@ For positive current, the saturation inequalities for $M_4$ and $M_3$ are $V_X\g
 
 $$V_A=V_B,\qquad V_A+V_{TH}(V_A)=V_b-\sqrt{2I_{REF}/\beta_{34}},\qquad I_{out}=I_{REF}.$$
 
-Since $V_A+V_{TH}(V_A)$ increases with $V_A$, raising $I_{REF}$ lowers both $V_A$ and $V_B$.
+Since $V_A+V_{TH}(V_A)$ increases with $V_A$, raising $I_{REF}$ lowers both $V_A$ and $V_B$. Including Table 2.1 channel-length modulation ($\lambda=0.1\ \mathrm{V}^{-1}$) while both upper devices are saturated causes only a small, cascode-attenuated second-order difference between $V_B$ and $V_A$ (and between $I_{out}$ and $I_{REF}$, of order $1/(g_m r_O)$) because $V_{DS3}=V_{DD}-V_B$ differs from $V_{DS4}=V_X-V_A$, leaving the four curves qualitatively unchanged.
 
 When $V_A\ge\sqrt{2I_{REF}/\beta_{12}}$, the lower pair is saturated and $V_X=V_{TH0}+\sqrt{2I_{REF}/\beta_{12}}$. When $0<V_A<\sqrt{2I_{REF}/\beta_{12}}$, rearrange the lower triode equation as follows.
 
@@ -50,7 +50,7 @@ The two expressions for $V_X$ meet at $V_A=\sqrt{2I_{REF}/\beta_{12}}$ with the 
 
 ### Evaluate the example and check headroom
 
-Use $\beta_{12}=\beta_{34}=5.36\ \mathrm{mA/V^2}$ and $V_b=1.50\ \mathrm V$. As $I_{REF}\to0^+$, solve $V_A+V_{TH}(V_A)=V_b$ to get $V_A=0.66412$ V. At the lower-pair transition, substitute $V_A=\sqrt{2I_{REF}/\beta_{12}}$ into the upper saturation relation. With equal $\beta$ values, $2V_A+V_{TH}(V_A)=V_b$ gives $V_A=0.36081$ V and $I_{REF}=\beta_{12}V_A^2/2\approx0.34889$ mA.
+Use illustrative parameters $\beta_{12}=\beta_{34}=5.36\ \mathrm{mA/V^2}$ (not given in the stem) and $V_b=1.50\ \mathrm V$. As $I_{REF}\to0^+$, solve $V_A+V_{TH}(V_A)=V_b$ to get $V_A=0.66412$ V. At the lower-pair transition, substitute $V_A=\sqrt{2I_{REF}/\beta_{12}}$ into the upper saturation relation. With equal $\beta$ values, $2V_A+V_{TH}(V_A)=V_b$ gives $V_A=0.36081$ V and $I_{REF}=\beta_{12}V_A^2/2\approx0.34889$ mA.
 
 At $I_{REF}=0.600$ mA, first solve the monotone equation
 

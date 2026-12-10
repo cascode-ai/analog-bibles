@@ -4,7 +4,7 @@
 
 ### Step 1 — Nominal operating point
 
-Let $\beta=\mu_nC_{ox}(W/L)$. Estimate the bias using the saturation square law $I_{REF}=\beta(V_X-V_{TH})^2/2$ for the diode-connected $M_1$, omitting channel-length modulation in this estimate. Here $\beta=(134\ \mu\mathrm{A/V^2})(80)=10.72\ \mathrm{mA/V^2}$, so
+From Table 2.1 (`UO` $=350\ \mathrm{cm^2/V/s}$, `TOX` $=9\times10^{-9}\ \mathrm{m}$) and $\varepsilon_{ox}=3.9\varepsilon_0\approx3.453\times10^{-11}\ \mathrm{F/m}$, $C_{ox}=\varepsilon_{ox}/t_{ox}\approx3.837\ \mathrm{mF/m^2}$ and $\mu_n C_{ox}\approx134.3\ \mu\mathrm{A/V^2}\approx134\ \mu\mathrm{A/V^2}$. Let $\beta=\mu_nC_{ox}(W/L)$. Estimate the bias using the saturation square law $I_{REF}=\beta(V_X-V_{TH})^2/2$ for the diode-connected $M_1$, omitting channel-length modulation in this estimate. Here $W/L=40/0.5=80$ and $\beta\approx(134\ \mu\mathrm{A/V^2})(80)=10.72\ \mathrm{mA/V^2}$, so
 $$
 V_X\approx V_{TH}+\sqrt{2I_{REF}/\beta}\approx0.937\ \mathrm V.
 $$

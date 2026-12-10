@@ -4,7 +4,7 @@
 
 For a conducting saturated device, use
 $$I_D=\tfrac12\beta V_{ov}^2(1+\lambda V_{DS}^{*}),$$
-where $V_{DS}^{*}$ is $V_{DS}$ for NMOS and $V_{SD}$ for PMOS, and $V_{ov}$ is the positive overdrive. Thus mirrors scale by their size ratio times the ratio of the two modulation factors. For size $10/0.5$, $\beta_n=2.68\ \mathrm{mA/V^2}$ and $\beta_p=0.768\ \mathrm{mA/V^2}$.
+where $V_{DS}^{*}$ is $V_{DS}$ for NMOS and $V_{SD}$ for PMOS, and $V_{ov}$ is the positive overdrive. Thus mirrors scale by their size ratio times the ratio of the two modulation factors. From Table 2.1 (`TOX = 9e-9 m`, `UO = 350 / 100 cm^2/V/s`) with $\varepsilon_{ox}=3.9\varepsilon_0$, $C_{ox}=\varepsilon_{ox}/t_{ox}\approx3.84\times10^{-3}\ \mathrm{F/m^2}$, giving $\mu_n C_{ox}\approx134.3\approx134\ \mu\mathrm{A/V^2}$ and $\mu_p C_{ox}\approx38.4\ \mu\mathrm{A/V^2}$. Following the textbook convention for unlabeled devices in Fig. 5.8, take $M_1,M_2$ at $(W/L)_N=10/0.5=20$, $M_3$–$M_6$ and the diode-connected PMOS reference at $(W/L)_P=10/0.5=20$, NMOS bulks grounded, and PMOS bulks at $V_{DD}=3\ \mathrm{V}$. Hence $\beta_n=\mu_n C_{ox}(W/L)_N=2.68\ \mathrm{mA/V^2}$ and $\beta_p=\mu_p C_{ox}(W/L)_P=0.768\ \mathrm{mA/V^2}$. First assume all transistors are saturated (verified in the final section).
 
 Write $X=V_X=V_{GS0}$ for the first reference node, $w=V_{SG,\mathrm{ref}}$ for the PMOS reference and $I_B$ for its current. The two reference equations are
 $$
@@ -77,7 +77,7 @@ p_{k+1}&=V_{in,CM}-V_{TH1}(p_k)
 \end{aligned}
 $$
 
-Start with $p_0=0.137\ \mathrm{V}$ and $s_0=1.160844\ \mathrm{V}$ from the $\lambda=0$ calculation, where $s_0=|V_{THP}|+\sqrt{2(50\ \mu\mathrm A)/\beta_p}$. The mirror equations give $I_T(p_0)=462.415\ \mu\mathrm A$ and $I_5(s_0)=201.199\ \mu\mathrm A$. The body-effect law gives $V_{TH1}(p_0)=0.731342\ \mathrm{V}$. The first round gives
+Start from the zero-modulation ($\lambda=0$) baseline: with $I_{T0}=5I_{REF}=500\ \mu\mathrm A$, $I_{B0}=2I_{REF}=200\ \mu\mathrm A$, and $I_{D3,0}=I_{T0}/2-I_{B0}=50\ \mu\mathrm A$, solving $V_{in,CM}-p_0=V_{TH1}(p_0)+\sqrt{I_{T0}/\beta_n}$ gives $p_0\approx0.137\ \mathrm{V}$, and $s_0=|V_{THP}|+\sqrt{2(50\ \mu\mathrm A)/\beta_p}=1.160844\ \mathrm{V}$. The mirror equations give $I_T(p_0)=462.415\ \mu\mathrm A$ and $I_5(s_0)=201.199\ \mu\mathrm A$. The body-effect law gives $V_{TH1}(p_0)=0.731342\ \mathrm{V}$. The first round gives
 
 $$
 \begin{aligned}
@@ -114,4 +114,4 @@ At the calculated point $V_{DS1}=V_{DD}-s-p=1.754\ \mathrm{V}>0.384\ \mathrm{V}$
 
 For a triode check, extend the same linear modulation factor to the tail's triode current law and replace only $I_T(p)$ by
 $$I_T(p)=5\beta_n\big[(X-V_{TH0})p-p^2/2\big](1+\lambda_n p).$$
-The same balances give $p=0.188965\ \mathrm{V}$, $I_T=429.43\ \mu\mathrm A$ and $I_{D3}=I_{D4}=18.72\ \mu\mathrm A$. The tail is within triode, and $V_{DS1}\approx1.810\ \mathrm{V}$ and $V_{SD5}\approx1.002\ \mathrm{V}$ still satisfy the other saturation conditions. This alternative uses the stated extension of the triode model.
+The same balances give $p=0.188965\ \mathrm{V}$, $I_T=429.43\ \mu\mathrm A$, $I_{D3}=I_{D4}=18.72\ \mu\mathrm A$, and unchanged PMOS reference current $I_B=210.71\ \mu\mathrm A$. The tail is within triode, and $V_{DS1}\approx1.810\ \mathrm{V}$ and $V_{SD5}\approx1.002\ \mathrm{V}$ still satisfy the other saturation conditions. This self-consistent alternative uses the stated extension of the triode model.

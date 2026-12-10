@@ -4,7 +4,7 @@
 
 ### Step 1 — Node equations
 
-Let $a = \sqrt{2I_{REF}/\beta}$ (the overdrive needed to carry $I_{REF}$) and $V_{X0} = 0.7 + a$. With the bulks grounded, $M_3$ (source at X) has
+Let $\beta=\mu_n C_{ox}(W/L)$ for the three identical NMOS devices, assume an ideal $I_{REF}$ connected to the top supply rail $V_{DD}=3\ \mathrm{V}$, and neglect channel-length modulation ($\lambda=0$) for the first-order sketch. Let $a = \sqrt{2I_{REF}/\beta}$ (the overdrive needed to carry $I_{REF}$) and $V_{X0} = 0.7 + a$. With the bulks grounded, $M_3$ (source at X) has
 
 $$V_{TH3}(V_X) = 0.7 + 0.45\left(\sqrt{0.9 + V_X} - \sqrt{0.9}\right) .$$
 
@@ -95,7 +95,7 @@ The terms proportional to $\Delta u$ are of higher order than $w$, so $V_1-V_{1,
 
 ### Step 7 — Numerical example
 
-$I_{REF} = 100\ \mu$A, $W/L = 10/0.5$ ($\beta = 2.68\ \mathrm{mA/V^2}$), $R_1 = 3\ \mathrm{k}\Omega$:
+Take illustrative parameters $I_{REF} = 100\ \mu$A, $\beta = 2.68\ \mathrm{mA/V^2}$ (corresponding to $W/L = 10/0.5$ with a standard illustrative $\mu_n C_{ox}\approx134\ \mu\mathrm{A/V^2}$), and $R_1 = 3\ \mathrm{k}\Omega$:
 
 $$
 \begin{aligned}
@@ -118,6 +118,8 @@ At $V_1=0.250\ \mathrm V$, the smaller root in Step 3 uses $1+\beta R_1a\approx3
 | 2.162 | 0.973 | 1.862 |
 | 2.500 | 1.021 | 2.086 |
 | 3.000 | 1.110 | 2.326 |
+
+Including Table 2.1 channel-length modulation ($\lambda=0.1\ \mathrm{V}^{-1}$) keeps $V_X$ strictly constant while $M_3$ is off (about $0.961\ \mathrm{V}$ instead of $0.973\ \mathrm{V}$ here) and slightly reduces the $M_1$-saturated slope of $V_Y$ from 1 to $1/(1+R_1/r_{o1})\approx0.973$, without changing the three-region qualitative shape.
 
 ![Piecewise node voltage curves V_X and V_Y](/q/R253/solution-node-voltages.svg)
 

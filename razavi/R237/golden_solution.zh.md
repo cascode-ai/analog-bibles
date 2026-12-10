@@ -2,19 +2,21 @@
 
 ## 参考答案
 
+采用直流偏置一阶近似（取 $\lambda=0$）、常规 NMOS 衬底接地，并由表 2.1（`UO`、`TOX`）换算 $\mu_n C_{ox}\approx134\ \mu\mathrm{A/V^2}$，得
+
 $$
 V_X=V_{GS1}=0.7\ \mathrm V+V_{ov1}\approx0.893\ \mathrm V,\qquad
 V_{ovi}=\sqrt{\frac{2I_{REF}}{\mu_nC_{ox}(W/L)_i}}\quad(i=0,1).
 $$
 
-两管同时饱和的条件为 $V_{ov1}\le V_A\le V_X-V_{ov0}$。其中 $V_{TH0}(V_A)$ 是计入体效应的 $M_0$ 阈值。将两个端点代入 $V_b=V_A+V_{TH0}(V_A)+V_{ov0}$，得
+基准支路两管 $M_0$、$M_1$ 同时饱和（从而在输出端余度足够时也保证匹配管 $M_2$ 饱和）的条件为 $V_{ov1}\le V_A\le V_X-V_{ov0}$。其中 $V_{TH0}(V_A)$ 是计入体效应的 $M_0$ 阈值。将两个端点代入 $V_b=V_A+V_{TH0}(V_A)+V_{ov0}$，得
 
 $$
 V_{b,\min}=V_{ov1}+V_{TH0}(V_{ov1})+V_{ov0}\approx1.048\ \mathrm V,\qquad
 V_{b,\max}=V_X+V_{TH0}(V_X-V_{ov0})\approx1.750\ \mathrm V.
 $$
 
-不计体效应时，范围约为 1.005–1.593 V。
+若计入表 2.1 的 $\lambda=0.1\ \mathrm{V^{-1}}$，边界偏移不足 $9\ \mathrm{mV}$（$V_X\approx0.886$–$0.891\ \mathrm V$，$V_b\in[1.042,\ 1.742]\ \mathrm V$）。不计体效应时，范围约为 1.005–1.593 V。
 
 ## 评分说明
 

@@ -4,7 +4,7 @@
 
 ### 第 1 步 — 偏置与器件参数
 
-每条输入支路流过 $I_D=I_{D5}/2=0.25\ \mathrm{mA}$，各管 $W/L=100$。采用饱和区估算式 $g_m\simeq\sqrt{2\mu C_{ox}(W/L) I_D}$ 和 $r_O\simeq1/(\lambda I_D)$。NMOS 和 PMOS 的 $\mu C_{ox}(W/L)$ 分别为 $13.4$ 和 $3.84\ \mathrm{mA/V^2}$，得到
+假设各晶体管完全匹配，采用标准 CMOS 衬底接法（NMOS 衬底接地、PMOS 衬底接 $V_{DD}=3\ \mathrm{V}$）。由表 2.1（`TOX = 9e-9 m`，`UO = 350 / 100 cm^2/V/s`）及 $\varepsilon_{ox}=3.9\varepsilon_0$，得 $C_{ox}=\varepsilon_{ox}/t_{ox}\approx3.84\times10^{-3}\ \mathrm{F/m^2}$，从而 $\mu_n C_{ox}\approx134.3\approx134\ \mu\mathrm{A/V^2}$、$\mu_p C_{ox}\approx38.4\ \mu\mathrm{A/V^2}$。每条输入支路流过 $I_D=I_{D5}/2=0.25\ \mathrm{mA}$，各管 $W/L=100$。采用饱和区估算式 $g_m\simeq\sqrt{2\mu C_{ox}(W/L) I_D}$ 和 $r_O\simeq1/(\lambda I_D)$。NMOS 和 PMOS 的 $\mu C_{ox}(W/L)$ 分别为 $13.4$ 和 $3.84\ \mathrm{mA/V^2}$，得到
 
 $$g_{m1}=g_{m2}\simeq2.59\ \mathrm{mS},\quad
 g_{m3}=g_{m4}\simeq1.39\ \mathrm{mS},\quad
@@ -45,4 +45,4 @@ g_{mp}v_F+(g_n+g_p)v_o-Gv_P&=-g_m v_2,\\
 $$
 前两条支路方程相减给出 $(g_n+g_p)(v_o-v_F)=g_m(v_1-v_2)$。代入第 2 步的两种激励，得到 $A_{DM}\simeq33.91$、$A_{CM}\simeq-0.01440$，故 $\mathrm{CMRR}\simeq2.36\times10^3$（67.4 dB）。在这组方程中令 $g_{mb1}=0$，得到 $1.99\times10^3$（66.0 dB）。
 
-若在直流偏置中保留 $1+\lambda V_{DS}$（PMOS 取 $1+\lambda V_{SD}$），器件参数的数值会改变。例如假设 $|V_{THp}|=0.8\ \mathrm{V}$，由匹配偏置和 $g_m=2I_D/V_{ov}$ 得 $g_{m1}\simeq2.76\ \mathrm{mS}$、$g_{m3}\simeq1.53\ \mathrm{mS}$。在节点方程中使用这些跨导并沿用 $r_O\simeq1/(\lambda I_D)$，计入体效应时约为 $2.77\times10^3$。若在同一偏置下也改用 $r_O=(1+\lambda V_{DS})/(\lambda I_D)$（PMOS 取 $V_{SD}$），则约为 $3.46\times10^3$。这些数值依赖额外的偏置假设。
+若在直流偏置中保留 $1+\lambda V_{DS}$（PMOS 取 $1+\lambda V_{SD}$），器件参数的数值会改变。采用表 2.1 给出的 PMOS `VTO = -0.8 V`（$|V_{THp}|=0.8\ \mathrm{V}$），由匹配偏置和 $g_m=2I_D/V_{ov}$ 得 $g_{m1}\simeq2.76\ \mathrm{mS}$、$g_{m3}\simeq1.53\ \mathrm{mS}$。在节点方程中使用这些跨导并沿用 $r_O\simeq1/(\lambda I_D)$，计入体效应时约为 $2.77\times10^3$。若在同一偏置下也改用 $r_O=(1+\lambda V_{DS})/(\lambda I_D)$（PMOS 取 $V_{SD}$），则约为 $3.46\times10^3$。这些数值差异源于是否在直流偏置与 $r_O$ 计算中保留 $1+\lambda V_{DS}$（PMOS 为 $1+\lambda V_{SD}$）。

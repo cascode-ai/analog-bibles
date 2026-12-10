@@ -2,7 +2,7 @@
 
 ### Fix the divider from the nominal current
 
-The gate draws no DC current, and the source is grounded. Let $\beta_{300}=(\mu_n C_{ox})_{300}(W/L)_1=(134\ \mu\mathrm{A/V^2})(100)=13.4\ \mathrm{mA/V^2}$. Saturation with $\lambda=0$ and the given mobility law give
+From the textbook defaults and Table 2.1, the nominal design point is $V_{DD,0}=3\ \mathrm{V}$, $V_{TH,0}=0.7\ \mathrm{V}$, $T_0=300\ \mathrm{K}$, and $I_{out,0}=0.5\ \mathrm{mA}$. The gate draws no DC current, the source is grounded as drawn, and we assume standard grounded NMOS bulk ($V_{SB}=0$) and a temperature-independent divider ratio $\alpha=R_2/(R_1+R_2)$. Using Table 2.1 (`UO` $=350\ \mathrm{cm^2/V/s}$, `TOX` $=9\times10^{-9}\ \mathrm{m}$) and $\varepsilon_{ox}=3.9\varepsilon_0\approx3.453\times10^{-11}\ \mathrm{F/m}$ gives $C_{ox}=\varepsilon_{ox}/t_{ox}\approx3.837\ \mathrm{mF/m^2}$ and $(\mu_n C_{ox})_{300}\approx134.3\ \mu\mathrm{A/V^2}\approx134\ \mu\mathrm{A/V^2}$. With $(W/L)_1=50/0.5=100$, let $\beta_{300}=(\mu_n C_{ox})_{300}(W/L)_1\approx(134\ \mu\mathrm{A/V^2})(100)=13.4\ \mathrm{mA/V^2}$ (retaining $134.3\ \mu\mathrm{A/V^2}$ changes the corner currents by less than $0.3\%$). Saturation with $\lambda=0$ and the given mobility law give
 $$
 V_{GS}=\alpha V_{DD},\qquad \alpha=\frac{R_2}{R_1+R_2},\qquad
 I_{out}=\frac{\beta_{300}}{2}\left(\frac{T}{300\ \mathrm{K}}\right)^{-3/2}(\alpha V_{DD}-V_{TH})^2.

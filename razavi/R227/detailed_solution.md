@@ -4,7 +4,7 @@
 
 ### Step 1 — Nominal overdrive
 
-The unloaded divider gives $V_{GS}=V_{DD}R_2/(R_1+R_2)$. Write $V_{ov,0}$ and $I_{out,0}$ for the nominal overdrive and current. With $\lambda=0$, the saturation model is $I_{out}=\tfrac12\mu_n C_{ox}(W/L)(V_{GS}-V_{TH})^2$. For the nominal point take the positive root:
+The source is grounded as drawn; assuming standard grounded NMOS bulk ($V_{SB}=0$), the nominal threshold is $V_{TH0}=0.7\ \mathrm{V}$. The unloaded divider gives $V_{GS}=V_{DD}R_2/(R_1+R_2)$. From Table 2.1 (`UO` $=350\ \mathrm{cm^2/V/s}$, `TOX` $=9\times10^{-9}\ \mathrm{m}$) and $\varepsilon_{ox}=3.9\varepsilon_0\approx3.453\times10^{-11}\ \mathrm{F/m}$, $C_{ox}=\varepsilon_{ox}/t_{ox}\approx3.837\ \mathrm{mF/m^2}$ and $\mu_n C_{ox}\approx134.3\ \mu\mathrm{A/V^2}\approx134\ \mu\mathrm{A/V^2}$. Write $V_{ov,0}$ and $I_{out,0}$ for the nominal overdrive and current. With $\lambda=0$ and $W/L=50/0.5=100$, the saturation model is $I_{out}=\tfrac12\mu_n C_{ox}(W/L)(V_{GS}-V_{TH})^2$. For the nominal point take the positive root:
 
 $$V_{ov,0}=\sqrt{\frac{2I_{out,0}}{\mu_n C_{ox}(W/L)}}
 =\sqrt{\frac{2(0.5\ \mathrm{mA})}{(134\ \mu\mathrm{A/V^2})(100)}}

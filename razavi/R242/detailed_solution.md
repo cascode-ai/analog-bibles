@@ -4,7 +4,7 @@
 
 ### Step 1 — Bias and device parameters
 
-Each input branch carries $I_D=I_{D5}/2=0.25\ \mathrm{mA}$, and $W/L=100$. Use the saturation estimates $g_m\simeq\sqrt{2\mu C_{ox}(W/L) I_D}$ and $r_O\simeq1/(\lambda I_D)$. With the NMOS and PMOS coefficients $\mu C_{ox}(W/L)$ equal to $13.4$ and $3.84\ \mathrm{mA/V^2}$, respectively,
+Assume the transistors are perfectly matched, with standard CMOS bulk ties (NMOS bulks grounded, PMOS bulks at $V_{DD}=3\ \mathrm{V}$). From Table 2.1 (`TOX = 9e-9 m`, `UO = 350 / 100 cm^2/V/s`) with $\varepsilon_{ox}=3.9\varepsilon_0$, $C_{ox}=\varepsilon_{ox}/t_{ox}\approx3.84\times10^{-3}\ \mathrm{F/m^2}$, giving $\mu_n C_{ox}\approx134.3\approx134\ \mu\mathrm{A/V^2}$ and $\mu_p C_{ox}\approx38.4\ \mu\mathrm{A/V^2}$. Each input branch carries $I_D=I_{D5}/2=0.25\ \mathrm{mA}$, and $W/L=100$. Use the saturation estimates $g_m\simeq\sqrt{2\mu C_{ox}(W/L) I_D}$ and $r_O\simeq1/(\lambda I_D)$. With the NMOS and PMOS coefficients $\mu C_{ox}(W/L)$ equal to $13.4$ and $3.84\ \mathrm{mA/V^2}$, respectively,
 
 $$g_{m1}=g_{m2}\simeq2.59\ \mathrm{mS},\quad
 g_{m3}=g_{m4}\simeq1.39\ \mathrm{mS},\quad
@@ -45,4 +45,4 @@ g_{mp}v_F+(g_n+g_p)v_o-Gv_P&=-g_m v_2,\\
 $$
 Subtracting the first two branch relations yields $(g_n+g_p)(v_o-v_F)=g_m(v_1-v_2)$. Using the two excitations in Step 2 yields $A_{DM}\simeq33.91$ and $A_{CM}\simeq-0.01440$, hence $\mathrm{CMRR}\simeq2.36\times10^3$ (67.4 dB). Setting $g_{mb1}=0$ in these equations gives $1.99\times10^3$ (66.0 dB).
 
-Including the dc factor $1+\lambda V_{DS}$ (or $1+\lambda V_{SD}$ for PMOS) in the bias changes the numerical device parameters. For instance with an assumed $|V_{THp}|=0.8\ \mathrm{V}$, the matched bias gives $g_{m1}\simeq2.76\ \mathrm{mS}$ and $g_{m3}\simeq1.53\ \mathrm{mS}$ via $g_m=2I_D/V_{ov}$. Using these transconductances in the nodal equations while retaining $r_O\simeq1/(\lambda I_D)$ gives about $2.77\times10^3$ with body effect. Using $r_O=(1+\lambda V_{DS})/(\lambda I_D)$ at that same bias (with $V_{SD}$ for PMOS) as well gives about $3.46\times10^3$. These values depend on the additional bias assumption.
+Including the dc factor $1+\lambda V_{DS}$ (or $1+\lambda V_{SD}$ for PMOS) in the bias changes the numerical device parameters. Using Table 2.1's PMOS `VTO = -0.8 V` ($|V_{THp}|=0.8\ \mathrm{V}$), the matched bias gives $g_{m1}\simeq2.76\ \mathrm{mS}$ and $g_{m3}\simeq1.53\ \mathrm{mS}$ via $g_m=2I_D/V_{ov}$. Using these transconductances in the nodal equations while retaining $r_O\simeq1/(\lambda I_D)$ gives about $2.77\times10^3$ with body effect. Using $r_O=(1+\lambda V_{DS})/(\lambda I_D)$ at that same bias (with $V_{SD}$ for PMOS) as well gives about $3.46\times10^3$. These variations reflect whether $1+\lambda V_{DS}$ (or $1+\lambda V_{SD}$) is retained in the dc bias and $r_O$ formulas.

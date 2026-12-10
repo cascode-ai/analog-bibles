@@ -2,11 +2,11 @@
 
 ## 参考答案
 
-按题设全饱和模型，$V_P=0.1368\ \mathrm{V}$，$V_{D3}=V_{D4}=1.839\ \mathrm{V}$，PMOS 基准二极管漏极电压为 $1.478\ \mathrm{V}$。
+在教材常规全饱和假设下（取 $M_1,M_2$ 尺寸为 $(W/L)_N$，$M_3$–$M_6$ 及基准 PMOS 尺寸为 $(W/L)_P$，NMOS 衬底接地、PMOS 衬底接 $V_{DD}$），$V_P=0.1368\ \mathrm{V}$，$V_{D3}=V_{D4}=1.839\ \mathrm{V}$，PMOS 基准二极管漏极电压为 $1.478\ \mathrm{V}$。
 
-镜像关系给出 $I_T=5I_{REF}=500\ \mu\mathrm A$ 和 $I_{D5}=I_{D6}=2I_{REF}=200\ \mu\mathrm A$，所以每只二极管负载流过 $I_T/2-2I_{REF}=50\ \mu\mathrm A$。将含体效应的阈值代入 $V_{in,CM}-V_P=V_{TH1}(V_P)+\sqrt{I_T/\beta_n}$ 求 $V_P$。各 PMOS 二极管用 $V_D=V_{DD}-|V_{THP}|-\sqrt{2I_D/\beta_p}$ 求漏压。
+由表 2.1（`UO`、`TOX`）换算得 $\mu_n C_{ox}\approx134\ \mu\mathrm{A/V^2}$、$\mu_p C_{ox}\approx38.4\ \mu\mathrm{A/V^2}$，故 $\beta_n=\mu_n C_{ox}(W/L)_N=2.68\ \mathrm{mA/V^2}$、$\beta_p=\mu_p C_{ox}(W/L)_P=0.768\ \mathrm{mA/V^2}$。镜像关系给出 $I_T=5I_{REF}=500\ \mu\mathrm A$ 和 $I_{D5}=I_{D6}=2I_{REF}=200\ \mu\mathrm A$，所以每只二极管负载流过 $I_T/2-2I_{REF}=50\ \mu\mathrm A$。将含体效应的阈值代入 $V_{in,CM}-V_P=V_{TH1}(V_P)+\sqrt{I_T/\beta_n}$ 求 $V_P$。各 PMOS 二极管用 $V_D=V_{DD}-|V_{THP}|-\sqrt{2I_D/\beta_p}$ 求漏压。
 
-尾管饱和要求 $V_P\ge0.2732\ \mathrm{V}$。改用线性区尾管方程求得 $V_P=0.1655\ \mathrm{V}$、$V_{D3}=V_{D4}=2.030\ \mathrm{V}$，基准漏压仍为 $1.478\ \mathrm{V}$。
+工作区校验表明，尾管饱和要求 $V_P\ge0.2732\ \mathrm{V}$，因此实际尾管处于线性区。改用自洽的线性区尾管方程求得 $V_P=0.1655\ \mathrm{V}$、$V_{D3}=V_{D4}=2.030\ \mathrm{V}$，基准漏压仍为 $1.478\ \mathrm{V}$。
 
 ## 评分说明
 

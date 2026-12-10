@@ -4,7 +4,7 @@
 
 ### Step 1 — Device equations and KCL
 
-$M_3$ (drain at $V_{DD}$, gate at Y, source at X) is a source follower from Y to X that can push extra current into X. Its bulk is grounded, so $V_{SB3} = V_X$ and it suffers from the body effect. With $\lambda = 0$:
+Assume identical NMOS devices ($M_1=M_2=M_3$) with $\beta=\mu_n C_{ox}(W/L)$, all bulks grounded, textbook default $V_{DD}=3\ \mathrm{V}$, $I_{REF}\ge0$, and neglect Table 2.1 channel-length modulation ($\lambda=0$ instead of $\lambda=0.1\ \mathrm{V}^{-1}$) for the first-order sketch. $M_3$ (drain at $V_{DD}$, gate at Y, source at X) is a source follower from Y to X that can push extra current into X. Its bulk is grounded, so $V_{SB3} = V_X$ and it suffers from the body effect. With $\lambda = 0$:
 
 $$
 \begin{aligned}
@@ -48,7 +48,7 @@ $$V_{DD} - R_1I_0 = \underbrace{V_{TH0} + \sqrt{\frac{2I_0}{\beta}}}_{V_{GS2} = 
 
 The loop is a negative-feedback loop: a larger $I_0$ lowers $V_Y = V_{DD} - R_1I_0$, hence $V_{GS3}$ and the current $M_3$ delivers into X, so $I_{D2}$ and $I_{D1}$ fall back. The operating point is therefore unique and well defined.
 
-Numbers ($\beta = 134\ \mu\mathrm{A/V^2}\times(10/0.5) = 2.68\ \mathrm{mA/V^2}$, $R_1 = 10\ \mathrm{k}\Omega$). Solving numerically gives $I_0 = 89.6\ \mu\mathrm{A}$. Check:
+Numbers (illustrative parameters: $W/L = 10/0.5$ with a typical $\mu_n C_{ox} = 134\ \mu\mathrm{A/V^2}$ not listed in the excerpted Table 2.1, so $\beta = 134\ \mu\mathrm{A/V^2}\times(10/0.5) = 2.68\ \mathrm{mA/V^2}$, and $R_1 = 10\ \mathrm{k}\Omega$). Solving numerically gives $I_0 = 89.6\ \mu\mathrm{A}$. Check:
 
 $$
 \begin{aligned}
@@ -119,7 +119,7 @@ For $I_{REF} > I_{REF}^*$, $I_{D3} = 0$ and $I_{D2} = I_{REF}$, which $M_1$ copi
 
 $$V_X = 0.7\ \mathrm{V} + \sqrt{\frac{2I_{REF}}{\beta}} \ \ \text{(slow, square-root rise)}, \qquad V_Y = V_{DD} - R_1I_{REF} \ \ \text{(straight line, slope } -R_1).$$
 
-$M_3$ cannot turn back on: $V_Y$ falls and $V_X$ rises, so $V_Y - V_X$ only moves further below $V_{TH3}$.
+$M_3$ cannot turn back on: $V_Y$ falls and $V_X$ rises, so $V_Y - V_X$ only moves further below $V_{TH3}$. During this region $V_Y$ crosses $V_X$ where $V_{DD}-R_1I_{REF}=V_{GS}(I_{REF})$. Including Table 2.1 channel-length modulation ($\lambda=0.1\ \mathrm{V}^{-1}$) produces only mild quantitative shifts (for example, at $I_{REF}=0$, $V_X\approx0.942\ \mathrm{V}$ and $V_Y\approx2.056\ \mathrm{V}$ instead of $0.959\ \mathrm{V}$ and $2.104\ \mathrm{V}$) and makes $V_Y$ curve slightly after $M_3$ cuts off because $I_{D1}=I_{REF}(1+\lambda V_Y)/(1+\lambda V_X)$, leaving the qualitative three-region behavior unchanged.
 
 ### Step 6 — $M_1$ enters triode and $V_Y$ approaches zero
 

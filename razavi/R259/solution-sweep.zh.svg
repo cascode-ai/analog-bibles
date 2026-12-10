@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 730 833" role="img" aria-labelledby="plot-title plot-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 730 858" role="img" aria-labelledby="plot-title plot-desc">
  <title id="plot-title">固定参考电流下的偏置扫描</title>
  <desc id="plot-desc">低偏置失去参考源余度。上方参考管进入线性区后，A 趋近平坦而 B 继续上升。</desc>
- <rect width="730" height="833" fill="#ffffff"/>
+ <rect width="730" height="858" fill="#ffffff"/>
  <g fill="#223b4b" font-family="Segoe UI, Microsoft YaHei, sans-serif">
  
  <text x="113" y="43" font-size="17">固定参考电流下的偏置扫描</text>
@@ -39,7 +39,7 @@
 <path d="M 326.555 289.833 L 330.957 288.725 L 335.359 287.614 L 339.761 286.502 L 344.163 285.388 L 348.565 284.273 L 352.966 283.156 L 357.368 282.038 L 361.77 280.918 L 366.172 279.796 L 370.574 278.674 L 374.976 277.549 L 379.378 276.424 L 383.779 275.297 L 388.181 274.169 L 392.583 273.039 L 396.985 271.908 L 401.387 270.776 L 405.789 269.643 L 410.191 268.508 L 414.593 267.373 L 418.994 266.236 L 423.396 265.098 L 427.798 263.959 L 432.2 262.818 L 436.602 261.677 L 441.004 260.534" stroke="#25816c" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
 <path d="M 441.004 260.534 L 446.979 258.982 L 452.954 257.427 L 458.928 255.871 L 464.903 254.313 L 470.878 252.753 L 476.853 251.191 L 482.828 249.628 L 488.803 248.063 L 494.778 246.496 L 500.753 244.927 L 506.728 243.357 L 512.703 241.785 L 518.678 240.212 L 524.652 238.637 L 530.627 237.061 L 536.602 235.483 L 542.577 233.904 L 548.552 232.324 L 554.527 230.742 L 560.502 229.158 L 566.477 227.574 L 572.452 225.988 L 578.427 224.4 L 584.401 222.812 L 590.376 221.222 L 596.351 219.631 L 602.326 218.038 L 608.301 216.445 L 614.276 214.85 L 620.251 213.254 L 626.226 211.657 L 632.201 210.059 L 638.176 208.46 L 644.151 206.859 L 650.125 205.258 L 656.1 203.655 L 662.075 202.051 L 668.05 200.447 L 674.025 198.841 L 680 197.234" stroke="#25816c" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
  <circle cx="281.809" cy="301" r="3.7" fill="#ffffff" stroke="#a44d25" stroke-width="1.8"/>
- <text x="397" y="365" font-size="16" text-anchor="middle">偏置电压 V_b (V)</text>
+ <text x="397" y="365" font-size="16" text-anchor="middle">偏置电压 V<tspan dy="3" font-size="12">b</tspan><tspan dy="-3"> (V)</tspan></text>
  <text x="35" y="196.5" font-size="16" text-anchor="middle" transform="rotate(-90 35 196.5)">节点电压 (V)</text>
  <text x="113" y="414" font-size="17">输出电流</text>
  <rect x="113" y="451" width="168.809" height="175" fill="#e5ebef"/>
@@ -63,12 +63,13 @@
  <path d="M 281.809 504.714 L 283.708 504.714" stroke="#086c9a" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
 <path d="M 283.708 504.714 L 680 504.714" stroke="#086c9a" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
  <circle cx="281.809" cy="504.714" r="3.7" fill="#ffffff" stroke="#086c9a" stroke-width="1.8"/>
- <text x="397" y="678" font-size="16" text-anchor="middle">偏置电压 V_b (V)</text>
+ <text x="397" y="678" font-size="16" text-anchor="middle">偏置电压 V<tspan dy="3" font-size="12">b</tspan><tspan dy="-3"> (V)</tspan></text>
  <text x="35" y="538.5" font-size="16" text-anchor="middle" transform="rotate(-90 35 538.5)">输出电流 Iₒᵤₜ (mA)</text>
- <line x1="113" x2="144" y1="697" y2="697" stroke="#086c9a" stroke-width="2.7"/><text x="155" y="702" font-size="15">Vₓ</text><line x1="218" x2="249" y1="697" y2="697" stroke="#a44d25" stroke-width="2.7"/><text x="260" y="702" font-size="15">Vₐ</text><line x1="323" x2="354" y1="697" y2="697" stroke="#25816c" stroke-width="2.7" stroke-dasharray="5 4"/><text x="365" y="702" font-size="15">V_B</text><g font-size="14">
-  <text x="113" y="728">示例 · Iʀᴇғ = 0.100 mA</text><text x="355" y="728">β₁₂ = β₃₄ = 5.36 mA/V²</text>
+ <line x1="113" x2="144" y1="697" y2="697" stroke="#086c9a" stroke-width="2.7"/><text x="155" y="702" font-size="15">V<tspan dy="3" font-size="11">X</tspan></text><line x1="218" x2="249" y1="697" y2="697" stroke="#a44d25" stroke-width="2.7"/><text x="260" y="702" font-size="15">V<tspan dy="3" font-size="11">A</tspan></text><line x1="323" x2="354" y1="697" y2="697" stroke="#25816c" stroke-width="2.7" stroke-dasharray="5 4"/><text x="365" y="702" font-size="15">V<tspan dy="3" font-size="11">B</tspan></text><g font-size="14">
+  <text x="113" y="728">示例 · I<tspan dy="3" font-size="10">REF</tspan><tspan dy="-3"> = 0.100 mA</tspan></text><text x="355" y="728">β₁₂ = β₃₄ = 5.36 mA/V²</text>
   <text x="113" y="753">下方管饱和 1.130 V · M₄ 转换 1.735 V</text>
   <text x="113" y="778">低偏置线性区 0.893–1.130 V · X 到达电源轨 0.903 V</text>
-  <text x="113" y="803">偏置从右侧趋近 0.893 V 时，X 向上发散</text></g>
+  <text x="113" y="803">偏置从右侧趋近 0.893 V 时，X 向上发散</text>
+  <text x="113" y="828">一阶模型：λ = 0，M₁ = M₂，M₃ = M₄，衬底接地</text></g>
  </g>
  </svg>

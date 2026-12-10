@@ -8,7 +8,7 @@ The gate draws negligible dc current, so $V_{GS}=V_{DD}R_2/(R_1+R_2)$. Use the i
 
 $$I_{out}(T)=\tfrac12\mu_n(T) C_{ox}(W/L)V_{ov}^2.$$
 
-At 300 K the coefficient $\mu_n C_{ox}(W/L)=(134\ \mu\mathrm{A/V^2})(100)=13.4\ \mathrm{mA/V^2}$, so
+From Table 2.1 at the nominal temperature $T=300\ \mathrm{K}$ (`UO` $=350\ \mathrm{cm^2/V/s}$, `TOX` $=9\times10^{-9}\ \mathrm{m}$) and $\varepsilon_{ox}=3.9\varepsilon_0\approx3.453\times10^{-11}\ \mathrm{F/m}$, $C_{ox}=\varepsilon_{ox}/t_{ox}\approx3.837\ \mathrm{mF/m^2}$ and $\mu_n(300\ \mathrm{K})C_{ox}\approx134.3\ \mu\mathrm{A/V^2}\approx134\ \mu\mathrm{A/V^2}$. With $W/L=50/0.5=100$, the 300 K coefficient is $\mu_n C_{ox}(W/L)\approx(134\ \mu\mathrm{A/V^2})(100)=13.4\ \mathrm{mA/V^2}$, so
 
 $$V_{ov}=\sqrt{\frac{2I_{out}(300\ \mathrm{K})}{\mu_n(300\ \mathrm{K}) C_{ox}(W/L)}}
 =\sqrt{\frac{2(0.5\ \mathrm{mA})}{13.4\ \mathrm{mA/V^2}}}

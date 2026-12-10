@@ -4,7 +4,7 @@
 
 导通的饱和器件满足
 $$I_D=\tfrac12\beta V_{ov}^2(1+\lambda V_{DS}^{*}),$$
-其中 NMOS 的 $V_{DS}^{*}$ 取 $V_{DS}$，PMOS 取 $V_{SD}$，$V_{ov}$ 为正过驱动。镜像比因此等于尺寸比乘以调制因子之比。对 $10/0.5$ 尺寸，$\beta_n=2.68\ \mathrm{mA/V^2}$、$\beta_p=0.768\ \mathrm{mA/V^2}$。
+其中 NMOS 的 $V_{DS}^{*}$ 取 $V_{DS}$，PMOS 取 $V_{SD}$，$V_{ov}$ 为正过驱动。镜像比因此等于尺寸比乘以调制因子之比。由表 2.1（`TOX = 9e-9 m`，`UO = 350 / 100 cm^2/V/s`）及 $\varepsilon_{ox}=3.9\varepsilon_0$，得 $C_{ox}=\varepsilon_{ox}/t_{ox}\approx3.84\times10^{-3}\ \mathrm{F/m^2}$，从而 $\mu_n C_{ox}\approx134.3\approx134\ \mu\mathrm{A/V^2}$、$\mu_p C_{ox}\approx38.4\ \mu\mathrm{A/V^2}$。按教材对图 5.8 未标注尺寸器件的常规约定，取 $M_1,M_2$ 为 $(W/L)_N=10/0.5=20$，$M_3$–$M_6$ 及二极管连接基准 PMOS 为 $(W/L)_P=10/0.5=20$，NMOS 衬底接地、PMOS 衬底接 $V_{DD}=3\ \mathrm{V}$。于是 $\beta_n=\mu_n C_{ox}(W/L)_N=2.68\ \mathrm{mA/V^2}$、$\beta_p=\mu_p C_{ox}(W/L)_P=0.768\ \mathrm{mA/V^2}$。先按教材常规做法假设所有晶体管饱和（末节校验工作区）。
 
 记第一个基准节点为 $X=V_X=V_{GS0}$，PMOS 基准管的 $V_{SG,\mathrm{ref}}$ 为 $w$、其电流为 $I_B$。两个基准关系为
 $$
@@ -77,7 +77,7 @@ p_{k+1}&=V_{in,CM}-V_{TH1}(p_k)
 \end{aligned}
 $$
 
-用 $\lambda=0$ 时的 $p_0=0.137\ \mathrm{V}$、$s_0=1.160844\ \mathrm{V}$ 作为初值，其中 $s_0=|V_{THP}|+\sqrt{2(50\ \mu\mathrm A)/\beta_p}$。由镜像关系得 $I_T(p_0)=462.415\ \mu\mathrm A$、$I_5(s_0)=201.199\ \mu\mathrm A$。由体效应公式得 $V_{TH1}(p_0)=0.731342\ \mathrm{V}$。第一轮为
+由无沟道长度调制（$\lambda=0$）的基准解出发：$I_{T0}=5I_{REF}=500\ \mu\mathrm A$、$I_{B0}=2I_{REF}=200\ \mu\mathrm A$、$I_{D3,0}=I_{T0}/2-I_{B0}=50\ \mu\mathrm A$，由 $V_{in,CM}-p_0=V_{TH1}(p_0)+\sqrt{I_{T0}/\beta_n}$ 解得 $p_0\approx0.137\ \mathrm{V}$，并由 $s_0=|V_{THP}|+\sqrt{2(50\ \mu\mathrm A)/\beta_p}=1.160844\ \mathrm{V}$ 作为迭代初值。由镜像关系得 $I_T(p_0)=462.415\ \mu\mathrm A$、$I_5(s_0)=201.199\ \mu\mathrm A$。由体效应公式得 $V_{TH1}(p_0)=0.731342\ \mathrm{V}$。第一轮为
 
 $$
 \begin{aligned}
@@ -114,4 +114,4 @@ $$
 
 作为线性区核对，将同一线性调制因子延伸到尾管的线性区电流关系，仅将 $I_T(p)$ 替换为
 $$I_T(p)=5\beta_n\big[(X-V_{TH0})p-p^2/2\big](1+\lambda_n p).$$
-联立同一组平衡方程，得 $p=0.188965\ \mathrm{V}$、$I_T=429.43\ \mu\mathrm A$、$I_{D3}=I_{D4}=18.72\ \mu\mathrm A$。此时尾管在线性区，且 $V_{DS1}\approx1.810\ \mathrm{V}$、$V_{SD5}\approx1.002\ \mathrm{V}$ 仍满足其他饱和条件。该组结果采用上述线性区模型扩展。
+联立同一组平衡方程，得 $p=0.188965\ \mathrm{V}$、$I_T=429.43\ \mu\mathrm A$、$I_{D3}=I_{D4}=18.72\ \mu\mathrm A$，基准 PMOS 电流仍为 $I_B=210.71\ \mu\mathrm A$。此时尾管在线性区，且 $V_{DS1}\approx1.810\ \mathrm{V}$、$V_{SD5}\approx1.002\ \mathrm{V}$ 仍满足其他饱和条件。该自洽备选解采用上述线性区模型扩展。

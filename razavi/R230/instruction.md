@@ -1,1 +1,10 @@
-Consider the circuit shown in [Fig. 1]. Assuming $I_{REF}$ is ideal (it delivers $I_{REF}$ regardless of the voltage across it), sketch $I_{out}$ versus $V_{DD}$ as $V_{DD}$ varies from 0 to 3 V. Assume the node into which $I_{out}$ flows (the drain of $M_4$) is held at ground, so $M_4$ is saturated whenever it conducts. The device sizes and $I_{REF}$ are not specified; express the result in terms of them. Use the square-law model with $\lambda = 0$; NMOS $V_{TH} = 0.7$ V, PMOS $V_{TH} = -0.8$ V; NMOS sources and bulks at ground, PMOS sources and bulks at $V_{DD}$.
+Consider the circuit of Fig. 5.7. Assuming $I_{REF}$ is ideal, sketch $I_{out}$ versus $V_{DD}$ as $V_{DD}$ varies from $0$ to $3\text{ V}$.
+
+**Textbook defaults:** Unless otherwise stated, use the device data shown in Table 2.1 and assume that $V_{DD} = 3\text{ V}$ where necessary. All device dimensions are effective values and in microns.
+
+Table 2.1 (relevant parameters): Level 1 SPICE models for NMOS and PMOS devices.
+
+| Parameter | NMOS | PMOS | Unit | Meaning |
+| --- | --- | --- | --- | --- |
+| `VTO` | `0.7` | `-0.8` | V | threshold voltage with zero $V_{SB}$ |
+| `LAMBDA` | `0.1` | `0.2` | $\mathrm{V}^{-1}$ | channel-length modulation coefficient |

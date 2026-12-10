@@ -4,7 +4,7 @@
 
 ### Step 1 — The KCL equations
 
-$M_2$ is diode-connected, so it is always saturated, and both transistors have $V_{GS} = V_X$. So while $M_1$ is also saturated (identical devices, $\lambda = 0$, $\beta = \mu_nC_{ox}W/L$, $V_{TH} = 0.7$ V):
+Use the textbook defaults $V_{DD} = 3$ V and $V_{TH} = 0.7$ V from Table 2.1. For the first-order sketch, adopt the standard Chapter 5 modeling assumptions: identical NMOS devices ($M_1 = M_2$) with $\beta = \mu_nC_{ox}(W/L)$, grounded bulks (no body effect), $I_{REF} \ge 0$, and $\lambda = 0$ (neglecting Table 2.1 $\lambda = 0.1\ \mathrm{V}^{-1}$). $M_2$ is diode-connected, so it is always saturated, and both transistors have $V_{GS} = V_X$. Thus while $M_1$ is also saturated,
 
 $$I_{D1} = I_{D2} = \frac{\beta}{2}(V_X - V_{TH})^2 .$$
 
@@ -18,6 +18,8 @@ With $I_{D1} = I_{D2}$, replacing $I_{D1}$ in (2) by the left-hand side of (1) g
 
 $$\frac{V_{DD} - V_Y}{R_1} = I_{REF} + \frac{2(V_Y - V_X)}{R_2}. \tag{3}$$
 
+Including Table 2.1 channel-length modulation ($\lambda = 0.1\ \mathrm{V}^{-1}$) or unequal sizing ($\beta_1 = k\beta_2$) produces only mild quantitative shifts (for example, at $I_{REF}=0$ in the example below, $V_X$ and $V_Y$ move from $0.927/1.618\ \mathrm{V}$ to $0.916/1.596\ \mathrm{V}$, while unequal sizing shifts the crossing to $V_{DD}-kR_1I_{REF}=V_X$ and the triode limit to $1/(\beta_1 R_2)$), preserving the qualitative self-bias, crossing, and triode-flattening behavior.
+
 ### Step 2 — The operating point at $I_{REF} = 0$
 
 The circuit conducts even with $I_{REF} = 0$: with no current, $R_1$ and $R_2$ would pull X to $V_{DD} = 3$ V and turn $M_2$ on. So current flows from $V_{DD}$ through $R_1$ and $R_2$ into the diode $M_2$, and $M_1$ copies it. Call it $I_0 = I_{D2}$. With $I_{REF} = 0$, (1) gives $V_Y - V_X = R_2I_0$, and (3) gives $V_{DD} - V_Y = 2R_1I_0$ ($R_1$ carries both $M_1$'s and $R_2$'s current). Hence
@@ -30,7 +32,7 @@ $$V_{DD} - (2R_1 + R_2)I_0 = V_{TH} + \sqrt{\frac{2I_0}{\beta}} .$$
 
 So at $I_{REF} = 0$, $V_{TH} < V_X < V_Y < V_{DD}$: $V_X$ sits a little above 0.7 V and $V_Y$ above it by $R_2I_0$. $M_1$ is saturated because $V_Y > V_X > V_X - V_{TH}$.
 
-Numerical example (used throughout). Take $W/L = 10/0.5$ with $\mu_nC_{ox} = 134\ \mu\mathrm{A/V^2}$, so $\beta = 134\ \mu\mathrm{A/V^2}\times20 = 2.68\ \mathrm{mA/V^2}$, and take $R_1 = R_2 = 10\ \mathrm{k}\Omega$:
+Numerical example (used throughout). Take illustrative parameters $W/L = 10/0.5$ with a typical $\mu_nC_{ox} = 134\ \mu\mathrm{A/V^2}$ (not listed in the excerpted Table 2.1), so $\beta = 134\ \mu\mathrm{A/V^2}\times20 = 2.68\ \mathrm{mA/V^2}$, and take $R_1 = R_2 = 10\ \mathrm{k}\Omega$:
 
 $$3\ \mathrm{V} - (30\ \mathrm{k}\Omega)\,I_0 = 0.7\ \mathrm{V} + \sqrt{\frac{2I_0}{2.68\ \mathrm{mA/V^2}}}.$$
 

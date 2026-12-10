@@ -4714,16 +4714,16 @@
         "kind": "human",
         "decision": "APPROVED",
         "reviewer": "local-admin@example.invalid (local-developer)",
-        "approvedAt": "2026-12-04T08:28:48.613Z"
+        "approvedAt": "2026-12-10T10:30:14.406Z"
       },
       "hashes": {
-        "detailed_solution.md": "240f5e5b65f40c68191a1b4d4c8d156834ec38f22301facb08ce07ba9c2124b3",
-        "detailed_solution.zh.md": "db96d55ad82f2e8ba8bc52c6bdfa9ddb1a16d8c44d7bb7d7fa27816c35c97d8f",
+        "detailed_solution.md": "3a89de16d5ef69c9b025343619e67da2ddcfdb477408e37928929fc8e7c4c101",
+        "detailed_solution.zh.md": "c84ed506f152300a3f908d63c95c926ea0770c04800347b0f234cec5b5d741f5",
         "figure-01.png": "c93340b2a58a2e9421abf6440372fc5ab05d9cb7b3772ab65d2285b71e556573",
         "golden_solution.md": "68d683acb69a68aa8c5633c63fd644c09456b1c597d68c26bb705f46b8170418",
         "golden_solution.zh.md": "c5b957d8e713f13f8ef842a4c01f62196fee23aafec8ebcc7d94449bf68f6897",
-        "instruction.md": "fc35f39f0ea90bf5b266a21bb8f45254de1e652e07a0d5c9d86377c8693b580e",
-        "instruction.zh.md": "18e33efe53496119d9117158ba8d2e5a179026fb0a522d89160102cbc71262fa"
+        "instruction.md": "740540a8298a7f8f88999ac412fa8b1c806f623c5552861e4348a468615be972",
+        "instruction.zh.md": "441c2ac21609d78b0241d26e146deb0982280fae34c868fb95781d9e7eeb9f1e"
       }
     },
     "R226": {
@@ -4733,16 +4733,16 @@
         "kind": "human",
         "decision": "APPROVED",
         "reviewer": "local-admin@example.invalid (local-developer)",
-        "approvedAt": "2026-12-04T08:28:48.613Z"
+        "approvedAt": "2026-12-10T10:30:14.406Z"
       },
       "hashes": {
-        "detailed_solution.md": "7fa02465068b962aa429701a7278149779c7f1366fa40ecccdf8af25253211bd",
-        "detailed_solution.zh.md": "65c3838727945a0d7386c377f53374be8f12c510e374e42c59b2f14cd24e4835",
+        "detailed_solution.md": "3af420f75d1b5a29a135cb89af6107c60b1af209d394e1001886f0acbe60467c",
+        "detailed_solution.zh.md": "6f168b1a6f76abdc2fa016cb4235aac2bc10958b1f4a32fe9a45b90cf9c1b736",
         "figure-01.png": "c93340b2a58a2e9421abf6440372fc5ab05d9cb7b3772ab65d2285b71e556573",
         "golden_solution.md": "cb5eb9acd5ebf33820d61a372bc23a386cb5a6083e067a33ac18ec6de63fd010",
         "golden_solution.zh.md": "66769125e5ce5926fbfa62349d77ae810c760f79d546ac842c6f104f78625cb1",
-        "instruction.md": "4eb9b05afdf66eb3d6e1b8dcac082a359de6b3ced06b76850077c5f7e12e848e",
-        "instruction.zh.md": "47b316e53dbbb28269d72e366e2b64430c27ebe1b570f8573e4eb4e8b74c5324"
+        "instruction.md": "44fc375489b16622277202602613e89ca6ef23aa22f873ad0ca4eb4ec014c377",
+        "instruction.zh.md": "1d9b16f6d36d9aeb36058cbcbce556d3357868acd76647766ff8ca62d1efdc65"
       }
     },
     "R227": {
@@ -4752,16 +4752,16 @@
         "kind": "human",
         "decision": "APPROVED",
         "reviewer": "local-admin@example.invalid (local-developer)",
-        "approvedAt": "2026-12-04T08:28:48.613Z"
+        "approvedAt": "2026-12-10T10:30:14.406Z"
       },
       "hashes": {
-        "detailed_solution.md": "4efcc14e7781c6c9fc038fec2bf64594d42b08e4c506f6a2f4bb5f25d173e918",
-        "detailed_solution.zh.md": "1816e598c727c9e3641bfbaf6de38e39fe8595b87ad6dff8e800586306002ac1",
+        "detailed_solution.md": "14993f1e180cfa4ac3fc6f870de0cb35012abd200ca32ec33e429ccb27fd9b98",
+        "detailed_solution.zh.md": "2d85a0650f207eb1de34c3bf3c16c190944708a2c45ecf73af7af109f1a1908f",
         "figure-01.png": "c93340b2a58a2e9421abf6440372fc5ab05d9cb7b3772ab65d2285b71e556573",
         "golden_solution.md": "7d8c6f290e967cf8bfe2442966805fe9b923bde69c39e5750263e41f28bd8a00",
         "golden_solution.zh.md": "4683d8e6bb2344b00c63f9f3f3fc26e8696aa1df676b20232aa718eb6a066324",
-        "instruction.md": "80c09d85eeb34dc0429a7c916b387643320d62e3d5adeeb7c6f986c11a003bb2",
-        "instruction.zh.md": "b68c36c688857da831a2075ef19999f8bfd21a4ed9383dd126a690ddeeffcece"
+        "instruction.md": "806ddf6cf0efb12c4f026c791b0c28d6876591a07205ac097bbf29e6b38f5578",
+        "instruction.zh.md": "b22141c34ee91615bb14da708d9726f838fae4dc781643b3bb66fd000405e847"
       }
     },
     "R228": {
@@ -4771,16 +4771,16 @@
         "kind": "human",
         "decision": "APPROVED",
         "reviewer": "local-admin@example.invalid (local-developer)",
-        "approvedAt": "2026-12-04T08:28:48.613Z"
+        "approvedAt": "2026-12-10T10:30:14.406Z"
       },
       "hashes": {
-        "detailed_solution.md": "67353f851dd3e481295f02dc2de0e7f142abd7b5f7b3e0294f4963ed5f8da221",
-        "detailed_solution.zh.md": "78deb0e9ba37b7cb2d48efa1d87b0beac2743b7625d5b95b9497585e04657fff",
+        "detailed_solution.md": "c3621bf05852541faf72f46fc7dd8ce571f3c656b9fba401cde4341486574c7e",
+        "detailed_solution.zh.md": "f743fe85c023b3683367b3d6ec8c55e35cb6cbecabd568f3b6a51a58e7bf1cb9",
         "figure-01.png": "c93340b2a58a2e9421abf6440372fc5ab05d9cb7b3772ab65d2285b71e556573",
         "golden_solution.md": "176c2f945b0bc9318ec366dec55796f7c2c6c138372ade8d52c474377411644b",
         "golden_solution.zh.md": "f29de54e3e64ef8a75bc877c8b967443b192bfad0960a49add006f706927d491",
-        "instruction.md": "f833e8c1008890b253c5ab5799a161f86585346c0ef373f198b98e93dc50a9e6",
-        "instruction.zh.md": "567d3d3b181bd6b163c59c4167b228f2320dab2fa8949ecf866e7a3674efd201"
+        "instruction.md": "0809c5392498fed8db2cf9f78902f3e7d76bdc3c577b435fcb5d0a8d794ac882",
+        "instruction.zh.md": "225cc5f9ea45d082db4614b722f171bcaa7a07f8cf60931601eb7c49c24ef249"
       }
     },
     "R229": {
@@ -4790,16 +4790,16 @@
         "kind": "human",
         "decision": "APPROVED",
         "reviewer": "local-admin@example.invalid (local-developer)",
-        "approvedAt": "2026-12-04T08:28:48.613Z"
+        "approvedAt": "2026-12-10T10:30:14.406Z"
       },
       "hashes": {
-        "detailed_solution.md": "872f9e8301c9db1bd9e586844156b8f117e21b8ccdb504c0184ff37b80dbebb6",
-        "detailed_solution.zh.md": "73c1125cefffe440b1700af693f2929745268b97e6f31149f82027492e910913",
+        "detailed_solution.md": "bd3bfd84e90a186b01a37c280f841c5b50ae7d1f2bb8db3fc12261aab38d386b",
+        "detailed_solution.zh.md": "089b71f9b9ee219ae14ef1839f20a90e7faf5d7a8211ea75980d157e7311486b",
         "figure-01.png": "c93340b2a58a2e9421abf6440372fc5ab05d9cb7b3772ab65d2285b71e556573",
-        "golden_solution.md": "2de91218e0883b33c9e508ca7bd411cc720b3915e94b1e6908edee2ede199835",
-        "golden_solution.zh.md": "ce1ef9204ec7d17af2f1138f788b1c8d5c018bd280bc809c07ba7ade2d2cfac7",
-        "instruction.md": "ec90ce67a85296bfa34886fd83b7636fbd4cebce183a08404c52bfebc3767339",
-        "instruction.zh.md": "0b44e10b96c654b73afb7e1c0372bac3a0a545ff10b248e458a7f716a5709429"
+        "golden_solution.md": "22a5d2111d9a1c1afd63c74f8a38161d893ff6562600501b82ebcf27e1f07c84",
+        "golden_solution.zh.md": "205f335d524bc876568c0e71d232f465840a83dc0a1053c1124be76daad6b170",
+        "instruction.md": "75cd17554241d8be38bddd3309caf91513ab68eb4debc35e766a88799bf8ba51",
+        "instruction.zh.md": "d8a837496f8dbe024e90796532695a6ba5b4af5cf5cc56575998887abf23f2e5"
       }
     },
     "R230": {
@@ -4809,20 +4809,20 @@
         "kind": "human",
         "decision": "APPROVED",
         "reviewer": "local-admin@example.invalid (local-developer)",
-        "approvedAt": "2026-12-04T09:18:02.583Z"
+        "approvedAt": "2026-12-10T10:30:14.406Z"
       },
       "hashes": {
-        "detailed_solution.md": "49eaceb258a772bcf6f29177a481c56546591915d5bbe5746873ce0e815a27b6",
-        "detailed_solution.zh.md": "f3c5f34dcfb09bec87356ee66e8f106d27e33d3a4d73c557ff2152a90e297b93",
+        "detailed_solution.md": "42c55ae754a4a84868098ae38eb6e7813883403f30d6b3c3b44b0c4f1f98cbfe",
+        "detailed_solution.zh.md": "8f822e2cd1ee9e1a9500294fe0d0dd9119565ded40d56c6ddb1092d81a1202ea",
         "diagram-01.cir": "cf14c4c28aff9c480f2b8dfc084cc72ba386c6a28c132a8acb334024f52f6a06",
         "diagram-01.svg": "7f63f4e20112770a7c036a02d9883a9c0f16b185d5c6bfa387a35163e2581a8b",
         "figure-01.png": "59513265696be3f41ed864ecf222d27426a8d164c24f8a4af8b8becbdfc06815",
-        "golden_solution.md": "9e0a2d3e09d414c846e300be1489224bc17128d948d937008f5fa044203c41c3",
-        "golden_solution.zh.md": "8b5e932229af5fb24ad14defa395b0797004e0ae3a70b79a6a0eada4c4367411",
-        "instruction.md": "d957046cef28133b8fea3fc534e3c928747582d4f8a40b8aa52c420512caa42c",
-        "instruction.zh.md": "58f3d41bed7b8d2e93c8262cbd8460d2f547425e50fe6c3510476430c5223125",
-        "solution-iout.svg": "fbe1861e21c96ab5172a92946d929354254a140aac68576b8fd1a61713eb180d",
-        "solution-iout.zh.svg": "5c48736ed1ffebc22ee60a4c5ae63530d2b176407faac9a604fcb48663ba7cbb"
+        "golden_solution.md": "3fa898b35813c8d405a7e9d09d389f8e54e57b54437c531b31a00dd841187738",
+        "golden_solution.zh.md": "7b0b1cbeb7bf94f73eae9bb6994485ed7004730368033e411d538f913b64313f",
+        "instruction.md": "62ab8dbf049055f8529fd2f76753b0a075a442e5d21d72ed0ba7b6f59a72b3ba",
+        "instruction.zh.md": "e2744aac3e8efc6ef75ac4e7e6a034060033c0dc8d0d7b88703c1c0eb0d4b07b",
+        "solution-iout.svg": "19b829985b98ab2e47a2ff0f8a53143176f347673d816de27d45004a49ce36d9",
+        "solution-iout.zh.svg": "db9d2fc9503f3217e595a14465ec587fa573d08bfb94fa1261952b54fb7d2a58"
       }
     },
     "R231": {
@@ -4832,16 +4832,16 @@
         "kind": "human",
         "decision": "APPROVED",
         "reviewer": "local-admin@example.invalid (local-developer)",
-        "approvedAt": "2026-12-04T09:18:02.583Z"
+        "approvedAt": "2026-12-10T10:30:14.406Z"
       },
       "hashes": {
-        "detailed_solution.md": "5f7f3f5ca3589d3bf42975cbc74090d01880152c5a0a8fcd453cae08de63ad7c",
-        "detailed_solution.zh.md": "2f0c5121170db0d5943ec110aa68d27e6bfb68469d348678f8120421d1c988de",
-        "figure-01.png": "067a8474238ed409797baea57c4d9b29a3395f0a0dc51a0201df6f595402aae4",
-        "golden_solution.md": "7a87bda5cbb4b3e3a59cd82d09a37e7d752dbe7fc51fea801e3d8f228206f3bb",
-        "golden_solution.zh.md": "8d014f482e84ecdb32760df3e06d11ee4b233bb159154ecfdb8a55fad4d51419",
-        "instruction.md": "4cfa314dd727da94f0bdd01b542e197e38e7554c7a3c6900690694ac9c7822e7",
-        "instruction.zh.md": "2da6b66af44c2b7de588f8e9b5f9a9aa7bc54f60e0abb72f902a589b6ac747f3"
+        "detailed_solution.md": "12c8da810014f08a6b6a93797aeafd714ead2f251ed6fec3a7ad2ee8a953a969",
+        "detailed_solution.zh.md": "ab303fd9caecb624309dc557247f8bf31908200ceebe44cbbad3b2d77e6aee61",
+        "figure-01.png": "625e619d00c25085845eaf158761ffc00295a7cb12d5be3175a9512c134e7253",
+        "golden_solution.md": "4308f4947fc880d5f4a80a0e4c424d3af1c8f72c2b68ae3474ab2332d23d3101",
+        "golden_solution.zh.md": "c8ba5c558a7cce12849d3c95c44b55c0f40299b43ccdaf5e89ae02f8f745eafb",
+        "instruction.md": "9d0d68b69a8ff3a22f32ec98a71e2400c492aa63648688dd969c0d1935fed61c",
+        "instruction.zh.md": "98623496c331871048ee7c3c6b41f6f2a2194b2e63a942252321b373b36d036f"
       }
     },
     "R232": {
@@ -4851,16 +4851,16 @@
         "kind": "human",
         "decision": "APPROVED",
         "reviewer": "local-admin@example.invalid (local-developer)",
-        "approvedAt": "2026-12-04T09:18:02.583Z"
+        "approvedAt": "2026-12-10T10:30:14.406Z"
       },
       "hashes": {
-        "detailed_solution.md": "146900941ea940fe6f4f8e34b61bc7781a1aeb2de459f04d0161628a3352bf89",
-        "detailed_solution.zh.md": "a14910e5d57bd455fa1087c4bf61daa9670716fbf2e87d06ac1795f9016bda14",
-        "figure-01.png": "067a8474238ed409797baea57c4d9b29a3395f0a0dc51a0201df6f595402aae4",
-        "golden_solution.md": "517a909f7b06e7a0377b38ed5f734f32dc7b3962dd39e76730cc0f9dae7755e7",
-        "golden_solution.zh.md": "099e46ac1c158c0e4d295fb7a6d1a1616426cf80c6a8b5770afcf15ed1264db2",
-        "instruction.md": "ad9ceea833aefe43136b633a5d5ffc6470359419a73b124ead55ef1117f71fb7",
-        "instruction.zh.md": "185de0555141d2fb8c9e0413c4b46583ae1f2ea496d0f5cd1055468063d7888e"
+        "detailed_solution.md": "87ae5d35133673f85a0007bde8be454349d05a32bf697cce82166c77dde5935b",
+        "detailed_solution.zh.md": "6467792cd6a18e841b7c7891f2c38cd7dfb7522c935732d3326f0569917846fc",
+        "figure-01.png": "625e619d00c25085845eaf158761ffc00295a7cb12d5be3175a9512c134e7253",
+        "golden_solution.md": "08cbe2b52abae5ff7b08bd3a2c7fda93ddff49d81e4641c18e2beaf17de68832",
+        "golden_solution.zh.md": "34e6b099f96fff8461874e31d0c1add9d1658a269fec3ee4a63a0b44c93d4dd2",
+        "instruction.md": "95c39e8e6ac8c5efb5580e5e635d68a5b7fa8df5412cc3fe168a633bd2ba9f34",
+        "instruction.zh.md": "c4b71a0555ddf87f28afe3ca508f8b49ad8a6a11ce24973741e716466e5a764c"
       }
     },
     "R233": {
@@ -4870,20 +4870,20 @@
         "kind": "human",
         "decision": "APPROVED",
         "reviewer": "local-admin@example.invalid (local-developer)",
-        "approvedAt": "2026-12-04T09:18:02.583Z"
+        "approvedAt": "2026-12-10T10:30:14.406Z"
       },
       "hashes": {
-        "detailed_solution.md": "bc32e031d786ec9bc403cc7cc534bf85cfd95ac0aa0c81fc09d2cfc4050e8890",
-        "detailed_solution.zh.md": "90b029e78640b8f891814ae49f5e5c870b5eeacccca3d6fb77d616e96336ba8c",
+        "detailed_solution.md": "3591fe65146e03b3d56354f5342ced9f384023b2a694b030134307d5fa552655",
+        "detailed_solution.zh.md": "d4b1ad78f37db73af876c96e07b53c09f4bc3abb1ae4352edc65b91a6b112cbe",
         "diagram-01.cir": "f52da111fc62cdb8abb9ee548f1547f4cf4d038a8dbe13371b783180171e1b89",
         "diagram-01.svg": "8c47fdb6536658bb81704f167933ef73d718fb1d6ba2e1e8f85690fd03be59c8",
         "figure-01.png": "2ca86d6c4f81df587355bfc5b9eae2b9e34cb22410e2806fdd767bf98057af07",
-        "golden_solution.md": "e8aadbbb396a5eacc19d54b2fa6f937aabc5e4121d468044c2f0e987c01593aa",
-        "golden_solution.zh.md": "acef4e3aa77c44ad6549aec64a41550d1e0f73f20899cf069f9536d6365d78b7",
-        "instruction.md": "3f098dc81e2641df390a4927cac15e2fbe109b6a3392eec17553408de53f09c6",
-        "instruction.zh.md": "974755c6688d1cccf4a9920ff258f0cc2513c296b4edbbaebc18f219ea1272e5",
-        "solution-transfer.svg": "c88ed233a26e37ec04669fe2f7339d99563c41a7b8f3f8bf17093e90c6f20bd6",
-        "solution-transfer.zh.svg": "8725a4d26a38f7fa6e3120c2be143fab4c917026a5c7cb8c372a342a8259a37a"
+        "golden_solution.md": "5db854da01d1a872d98d506546146804d47d305815574f121af414b490a436c4",
+        "golden_solution.zh.md": "c215af44e266e592bdbb80f6da48f748c606042f06ab1dd74b86776711a56af1",
+        "instruction.md": "abf58a15eaa1638267dc3e79ab84e73c894c3d8986c960783efe9939038809d7",
+        "instruction.zh.md": "9386e96fd8f4131fd4fefa149d92fe9c5907090cdf61ca6350f4a4299ca2c375",
+        "solution-transfer.svg": "3b005b3cecc87959bc7cc6d7a19096aa8e67e64036d9e84ff708e0217dc4f15c",
+        "solution-transfer.zh.svg": "d7ff4fb904c6fa31480ef2ec806ceaedd2ec88bfe7761f3d61b589ef968d8c18"
       }
     },
     "R234": {
@@ -4893,16 +4893,16 @@
         "kind": "human",
         "decision": "APPROVED",
         "reviewer": "local-admin@example.invalid (local-developer)",
-        "approvedAt": "2026-12-04T09:18:02.583Z"
+        "approvedAt": "2026-12-10T10:30:14.406Z"
       },
       "hashes": {
-        "detailed_solution.md": "414843bbad823aba749b105689332718cb2a28b6e8e76a69e1b35e787f440069",
-        "detailed_solution.zh.md": "af28d8ea4c1a6bff1221541564e5e9bbf084e3e709c02258d3b483bf828a45fa",
+        "detailed_solution.md": "755055ef2859a3e6f6c4f5126667ed27bc08aa9795b29c7cbaf20b6ae7c6909a",
+        "detailed_solution.zh.md": "b3e67c375d0fff0cb81f3d60c3ce3fb87e23c171a04ce359031b307dc1744222",
         "figure-01.png": "f6108b96eca05530917362c0a11f35f64bcbc0ed0cbb057ce9c231736cec3882",
-        "golden_solution.md": "f1646f7a1f7963b3102f16403daca97a32a48711f291574239cde6f60ad8098c",
-        "golden_solution.zh.md": "7330b3b4f57b34bede50b1240478a1f54932512f7072d08d921202fe214b9ed1",
-        "instruction.md": "4766447eaba70305706a5d7f95e915088628f4f2e229beb076c7d60acffe33fc",
-        "instruction.zh.md": "9855d64c15c30b53365292f43c2e32e7ab430a1616e279d5cfdb5e0a0e8b196f"
+        "golden_solution.md": "58a22aa216d1144e5adc6d1efb4c5f47dcb7d0a8684f9334107fb6a33de2b9f0",
+        "golden_solution.zh.md": "ff2fedd74e6ae0056c428217d3c3dd770d487945c3cf825dcc0f8ad236292b94",
+        "instruction.md": "44731958c1fc11eebbd86f44a5e5f8333058efe02034bb0145203b7c90ce5593",
+        "instruction.zh.md": "f976d9313f480d1bfd237ae5bb187125e1dc4c8baf215897355a4a68208b57c6"
       }
     },
     "R235": {
@@ -4912,16 +4912,16 @@
         "kind": "human",
         "decision": "APPROVED",
         "reviewer": "local-admin@example.invalid (local-developer)",
-        "approvedAt": "2026-12-04T09:18:02.583Z"
+        "approvedAt": "2026-12-10T10:30:14.406Z"
       },
       "hashes": {
-        "detailed_solution.md": "9d52b094550b0fee4a3cfd81c4e1cc29d21011d680e35b62d6f158e664f9d407",
-        "detailed_solution.zh.md": "9b4520a2e6901673ee83fac63cfeff81a31e1be30fd9bb9e6263abf94cd97000",
+        "detailed_solution.md": "ddbed20f4aa39764d09950aca67a081f2c28486cda4e9f746f2cbe2f15649716",
+        "detailed_solution.zh.md": "02654b1669b197d4da429b49a8698142c31c7ad80768990379f649e335ace2d6",
         "figure-01.png": "f6108b96eca05530917362c0a11f35f64bcbc0ed0cbb057ce9c231736cec3882",
         "golden_solution.md": "03a7fad3e5aeee134726427ea51aabf81dbcef5b3607c72fbb9e2d2fc9fbf8bc",
         "golden_solution.zh.md": "4decd7d11e8fbccdebf87053b041c0d9197865de15c71decff7ce6ce124784db",
-        "instruction.md": "37186b0b8a2e1debe74954c0120286cc22bef222459f47834243e8005df6011e",
-        "instruction.zh.md": "58a0b9bebe21b6a4675db162b824609269495410f82443761dc9b05f7cd3938a"
+        "instruction.md": "22ef53fd010345f750df79306858b22202103a2d08aa105d2f82311aa7da1791",
+        "instruction.zh.md": "a5d59d0d1f411186b3dee234f4061f7ba510b02d503e6af89cd2c9e48c190616"
       }
     },
     "R236": {
@@ -4931,18 +4931,18 @@
         "kind": "human",
         "decision": "APPROVED",
         "reviewer": "local-admin@example.invalid (local-developer)",
-        "approvedAt": "2026-12-04T09:33:04.470Z"
+        "approvedAt": "2026-12-10T10:30:14.406Z"
       },
       "hashes": {
-        "detailed_solution.md": "9ea060bc3da6a56bbe1f238e608e50ce94c6c7940f1b515014bc0be7648c163d",
-        "detailed_solution.zh.md": "2b5a5ade4b2ce17bdec447ce033ce251da009b1714f7b59defbdd46aa1bf3b9b",
+        "detailed_solution.md": "47cbfc8330fcaf761167456eb55a6a44b28651ab56a8bdd4c5b07cbba8cbdadc",
+        "detailed_solution.zh.md": "1ef5a13bf58718c197de97061423a04f1cc4de224135638fe9cbff26ebe45bd5",
         "diagram-01.cir": "a6c3a4503184292f381bfeea40e12e1d9c2ccba29e1f467610d2d91b8622500c",
         "diagram-01.svg": "e60e6d1bc5665119c2344a3cedb40b94f0bf6149606f5d17dbc03dbef960684f",
         "figure-01.png": "f6108b96eca05530917362c0a11f35f64bcbc0ed0cbb057ce9c231736cec3882",
         "golden_solution.md": "6ff0f04af9fadb779424ac9066daf6568990e662fd94f51053bc99fdf6ce828f",
         "golden_solution.zh.md": "34bff5a43e20559fefe520d7c879c60cb8b5294d489ee5e69d869e23227d1c86",
-        "instruction.md": "3d2bcc317308f398549e4e4403d72e7f0436a8afd6377d1fd54d6e2013355e15",
-        "instruction.zh.md": "d6e0e6bfe3f4e24fb567101f5ddcff36c3ee6dc205f8a8f542a533dc6013f1bc"
+        "instruction.md": "08ae73c86f5fe3401d6b04c6c241bc7b545e578d0a354bdd906bf4b9722f18c8",
+        "instruction.zh.md": "9c282f95af4ca981f609d71334d866b5e1ba5ce342c3aca3700b71edc96a270a"
       }
     },
     "R237": {
@@ -4952,16 +4952,16 @@
         "kind": "human",
         "decision": "APPROVED",
         "reviewer": "local-admin@example.invalid (local-developer)",
-        "approvedAt": "2026-12-04T09:33:04.470Z"
+        "approvedAt": "2026-12-10T10:30:14.406Z"
       },
       "hashes": {
-        "detailed_solution.md": "0b92602c0f22565c0ee46e2e3cabac70e169a46ff1e25b9f814388e1970fb2ba",
-        "detailed_solution.zh.md": "5f8ea7d50fcd0e2ab4d71a3685ed55c2c48dc75b7880ad7180845abcaff92d93",
+        "detailed_solution.md": "87eae92f6be00c3e6aca854d952d32b3f7019fdf7819c3787d180bcda7661ca8",
+        "detailed_solution.zh.md": "c5ee27ba611d25561f15176a241eb7f11ba226956259202e32971db2254d067b",
         "figure-01.png": "2d91606125d5747c79683d003b5a5352eeb2019815c15966a5ef5de94ec13c04",
-        "golden_solution.md": "5b2531e83bd0da95e31b8baf22711cda80493aa0bd0820bd3276d82c02a2bd3d",
-        "golden_solution.zh.md": "3876a34ee27954990950418fbe99e6377aa3e91fac51f1d8ca2904613ab27742",
-        "instruction.md": "b13352a1e61a85090fb229bda539e2915fb7fb202facf254c99578355ec798bc",
-        "instruction.zh.md": "a592691919e722985c7b19a8ee09c89ec53a6511814663a6ecb6e33cc00658d3"
+        "golden_solution.md": "b0f366f2b074ad04bdc66177d4e4b2d6a5503f63badfa5b36db727efeaa168f2",
+        "golden_solution.zh.md": "ffb674f9b8054f08555c949426803c2167ab5bf8fd3c3577479d1bd31a8672e3",
+        "instruction.md": "f3b7f529f9d1904a30b328414064232b2b53f0e091ba74483c646e83a08f01f2",
+        "instruction.zh.md": "64e5f1cb58707bf5d5d71aab599acccd1a4994615cb7b4ffd434a548e796ab50"
       }
     },
     "R238": {
@@ -4971,18 +4971,18 @@
         "kind": "human",
         "decision": "APPROVED",
         "reviewer": "local-admin@example.invalid (local-developer)",
-        "approvedAt": "2026-12-04T09:33:04.470Z"
+        "approvedAt": "2026-12-10T10:30:14.406Z"
       },
       "hashes": {
-        "detailed_solution.md": "27f4a2ef3b4567ce68314bc848cc26341d1888c2acb9e25f3e13509e240a26d6",
-        "detailed_solution.zh.md": "e5e4787e64b66a900da394f8e8f447d3d74e6557e730aeaf52faaa4734578dea",
+        "detailed_solution.md": "34fa60efdfb1d6461e6570ce18617c9972be7551f78151f665a106bbb4e98e29",
+        "detailed_solution.zh.md": "d2a6895acb362dbaf8c9512d3b7a028ee368ef108b845615e6ce080f423040b0",
         "diagram-01.cir": "a9d61bfb6deef3d9e5a8426035e361e8e0b8dc78090526747b1e5b7f189d5183",
         "diagram-01.svg": "1b50d3dfcac52e85c37edc658867e3cfa29159bb1e16e6e004dd2a0f00b9634d",
         "figure-01.png": "2d91606125d5747c79683d003b5a5352eeb2019815c15966a5ef5de94ec13c04",
-        "golden_solution.md": "db6942b82616cef93222ff0e00b444aadd0373da0ed3a494b28a9f77471f23be",
-        "golden_solution.zh.md": "9c9d091ec2f45771825d221f6643c356c74bed0195e6314a882324ef75e011b6",
-        "instruction.md": "57beb95e5a9bd23a31ad7260fb58d919a350b1b303f98d5b67e20b1365dfdf3f",
-        "instruction.zh.md": "0ea2f4e45219a2f4f71326926c773e5114b985a55b927339f2c17e377722c2b5"
+        "golden_solution.md": "a42b6f518aa261ad7334a8ff61056839d6ad2d26b9f3d80e8d0cfabc32a4c755",
+        "golden_solution.zh.md": "568d46c610b5f15f5c20b43cee1b42698a7132a656b0b41ac07c110b1fb76ae9",
+        "instruction.md": "57b1a8956edcb72f25496919b155fdee8b2b0898a709ba1058c08a33e286a8b7",
+        "instruction.zh.md": "70ec42c536445a616e24a6ec2601aeda89cf9b2612a7ff21cae10b789790dc2f"
       }
     },
     "R239": {
@@ -4992,18 +4992,18 @@
         "kind": "human",
         "decision": "APPROVED",
         "reviewer": "local-admin@example.invalid (local-developer)",
-        "approvedAt": "2026-12-04T09:33:04.470Z"
+        "approvedAt": "2026-12-10T10:30:14.406Z"
       },
       "hashes": {
-        "detailed_solution.md": "5c1dcaf06611c9b5a3c39e576515e14286286fff3f8e1eeb08339c078100fe4a",
-        "detailed_solution.zh.md": "46dc0d879047bb66744262eda100f86c3d31a6e8f584a5234a89da3e4d2ecf08",
+        "detailed_solution.md": "28331d26ec30ae8c282348d21ecd68ddb29bf5c16887d0a990ed90c722976a55",
+        "detailed_solution.zh.md": "695b0253d94a9cc8e5857972517641d9eb4bea5f21c2e033746acf1666e75951",
         "diagram-01.cir": "e9b4bf1381895e61e4a396ad52324a0b041a437a71d48568b1c9c51e329c632e",
         "diagram-01.svg": "9258d426591fc210a93080f43389124339a066eeb7a6ef4fddef0365386b7087",
         "figure-01.png": "0285b1dd259e89a41022dd817a3b89b3950f381c99d12a981ae7be589c0b8df0",
         "golden_solution.md": "4e15637c26fc8ef510ae648638083b7707f761227f1d618004cb7c99b0668480",
         "golden_solution.zh.md": "0e48e6679d215d2fa2f2446434aad631a4f27a3e347b296417fd5534fe78d0b0",
-        "instruction.md": "bc2a033c98d0c5d81cec0eb87a8b9c6bbcb4be3e001fb810028423a2254dc4df",
-        "instruction.zh.md": "ee28b1bdb13b45d3f0df4d51b6fee266c4aa42d99003ec02f0eb9095dc7a4d33"
+        "instruction.md": "fc6941c91ca274c98a875c2c0a13def40d8255d1fc0cdffd7d85e7b059bf6329",
+        "instruction.zh.md": "501086ff79df33df9549e3beb8625f8ebc5f64c8fc016ac95090ea520c914436"
       }
     },
     "R240": {
@@ -5013,16 +5013,16 @@
         "kind": "human",
         "decision": "APPROVED",
         "reviewer": "local-admin@example.invalid (local-developer)",
-        "approvedAt": "2026-12-04T09:33:04.470Z"
+        "approvedAt": "2026-12-10T10:30:14.406Z"
       },
       "hashes": {
-        "detailed_solution.md": "836cbfd3fec2015858331718b356180a1fae126cebb64879a5c73e0ac1ee8d56",
-        "detailed_solution.zh.md": "a13aca733142812e317e997893b3f0406de99c320baa00a6f7dda5a3a2e04e4e",
+        "detailed_solution.md": "e816320b03ad9c1ea4e36eef4a10d715e107e4deece002ad06e9621a5b837657",
+        "detailed_solution.zh.md": "313bef4de82d62e1cc5fc242b818a7ea18b3a26512f16c69d23874cb612c44c3",
         "figure-01.png": "6969c99593dd50a5cdaca53e3ba87b46cf9f25588e8c56708bacd333f5fddf9e",
         "golden_solution.md": "7deff7bf4f0389af127836c4770693a02590ba19e793f8ede2605cb37aead897",
         "golden_solution.zh.md": "a85ed5e1225339bffea96cb1e7bf24f05dca4894950a219b56d08a944331fd88",
-        "instruction.md": "cbc0d2030aac11935278524dcbabdfee6bb22dbc2d5da5dbb9819e898468a1b9",
-        "instruction.zh.md": "791fdb04420c1f41274090dc5549f5aa74ccd0375cd9ec00343c801a5c0d7140"
+        "instruction.md": "371f659a5ee935c63e564be48db2cb4f594bd7360d70aee65890578b743d85f0",
+        "instruction.zh.md": "fa806893eca8209c9fdecc901fac771def58b7524808f8edd408a8fc52d9b424"
       }
     },
     "R241": {
@@ -5032,16 +5032,16 @@
         "kind": "human",
         "decision": "APPROVED",
         "reviewer": "local-admin@example.invalid (local-developer)",
-        "approvedAt": "2026-12-04T12:17:27.746Z"
+        "approvedAt": "2026-12-10T10:30:14.406Z"
       },
       "hashes": {
-        "detailed_solution.md": "6cfc967e140a238aa1c4a0cfa8afccf7efe60f666c23b33c0b0313feeb0a8362",
-        "detailed_solution.zh.md": "787e71e87755bb5324eb5bfac2c0a7dd13aa736e0016d012cd8d7913c2fecd86",
+        "detailed_solution.md": "89f6552b226f1abe129e7b2130a351b52509bd3a823ca1a205b87ab69cae7a7a",
+        "detailed_solution.zh.md": "70dfce6b9cfcf428152c8eeae9db472add89a92e62c2edaf14c60926f00ac46b",
         "figure-01.png": "d500f089417a230184e6579ecb378b384c859dd8c42cd24affd4b734165ca8bf",
         "golden_solution.md": "edbabbe6953228bf4124c5a66861454d6460c7799a89e16379faa10ed8aaf009",
         "golden_solution.zh.md": "2f86c82746e5f8d9c6571b8d4085306183fef9a5b433258ad029f66964cc03fe",
-        "instruction.md": "5355af2865b1ccee77bb325f436e8bb2050f1bdae37442fdeb06df30c01ce53e",
-        "instruction.zh.md": "302465ba5f14624dd8f15e3940deac388ecef7370adf123107c7338a92884989"
+        "instruction.md": "9e9f777568ef88cc759e20019f1b347bdf2203e2763d2caaa6dc5d008c0f7c3a",
+        "instruction.zh.md": "e9424660f2edf9c390f253fb67e9a224a89f6d8ccba820bfbf1d6b0b3f76f96d"
       }
     },
     "R242": {
@@ -5051,18 +5051,18 @@
         "kind": "human",
         "decision": "APPROVED",
         "reviewer": "local-admin@example.invalid (local-developer)",
-        "approvedAt": "2026-12-04T12:17:27.746Z"
+        "approvedAt": "2026-12-10T10:30:14.406Z"
       },
       "hashes": {
-        "detailed_solution.md": "b8f6fb62eb9ac608e60a05f8e5f7a32f5858a187e094990e853fc2b9256430e6",
-        "detailed_solution.zh.md": "9d4a0778ea6160a79408075ca8aac2445de3b752dcab02d487865f193df0ba86",
+        "detailed_solution.md": "cc5014195e5db558e6220cd3281124ac31476750f581745d02b90aa4095576fb",
+        "detailed_solution.zh.md": "064741e025ad6af82d3529e9f0c97a7ed9acf3bb68bfa5e32bd1842f5f789169",
         "diagram-01.cir": "dc3de34fcd513b328bd244b803cff63f3c6b30628cfe16a41eb492aba6208995",
         "diagram-01.svg": "63a95c01794761bcd3d5f0e9883b736bc9b1090fcc5e9e33312fa0520e69ca0a",
         "figure-01.png": "4a3dac7cda06af215c22ccd8f97ce33f8abd3ed9b71bfdb3103eb10b21a8521e",
-        "golden_solution.md": "bb01c89c94b7169bb06c62aaaeac945d2974db108c188e75f86fe6133485a127",
-        "golden_solution.zh.md": "0e857380db4d5613c55a47dd60890ad2ac2dc2053712ce3238c337876f8bd445",
-        "instruction.md": "d0ca0c4ab600956d779b499ed64b6fc9f20a3419ddfa65a2b1f780cfc665a8e3",
-        "instruction.zh.md": "9ce901d1e516d7fd4126dda8e057a47c7200765ee63340ef3cff18fccc9f29a6"
+        "golden_solution.md": "03ec9ae8298e0e9be34fa74697f0b726a1082cf0c9b1c4645da98029eda715cb",
+        "golden_solution.zh.md": "ef1b41776955b132d818493d9345585992b6eec47bea25398956d030031d7192",
+        "instruction.md": "f82f3b9ceaddc7b2f276eeac7ca775690f8d1a38933bc8353367d3a55b557c35",
+        "instruction.zh.md": "a7f9824eff1f892bf2eddc088094c6b648265950d824fa9793a3a90854d10804"
       }
     },
     "R243": {
@@ -5072,18 +5072,18 @@
         "kind": "human",
         "decision": "APPROVED",
         "reviewer": "local-admin@example.invalid (local-developer)",
-        "approvedAt": "2026-12-04T12:17:27.746Z"
+        "approvedAt": "2026-12-10T10:30:14.406Z"
       },
       "hashes": {
-        "detailed_solution.md": "879e72e5fa85850dd8532c23122dccbb03423bee30838652352b7df195701986",
-        "detailed_solution.zh.md": "d586c69cf5d989f137ad022a3f1dc2f85345de6e4cdedf42bc07c40b38c093cc",
+        "detailed_solution.md": "28c44a85506d451b4c1610b2882de509d56eeda0984a0841a7ccca2ab5de1faa",
+        "detailed_solution.zh.md": "27dad650f1ce170eb63902370ffbc77b103265155041050738187eacc1a79916",
         "figure-01.png": "dd92066a5ee3a1848264ca2a11ea56d5ddc7dffba76de201f52a90bc6e8587c6",
-        "golden_solution.md": "280afec91863485a407528545f169e7835da688a55faaa83543df2b2383d3435",
-        "golden_solution.zh.md": "587532b9ae0069564d0a5a8dfff2e4ea920576e81074f976ea1df24709a59ca6",
-        "instruction.md": "955746fc8895bf79651791b5b706c3a9122da3f3dd77d221e62ba871cfec91cf",
-        "instruction.zh.md": "9336bbe2a20a6cf4093a14f7e370f65b4d5ff0f2cf6eb2f5672f8f829ab6efb7",
-        "solution-node-voltages.svg": "6517c571045874917e22d4cccfb49969d482a4058ba429be2c089591aee60ce2",
-        "solution-node-voltages.zh.svg": "9f5537acea2583817fd193a76a164ebc1fc709e895d116463f465e75d8cf1771"
+        "golden_solution.md": "b4d360247d3725ce44ae1e52b3eed8d9d4d23d647e831e4e544bfe8e50c679e0",
+        "golden_solution.zh.md": "f21716464c59b56f8a91e6339bed13e6c17eeceac93478f09aafed11dd6ea22e",
+        "instruction.md": "21b7ecbd01b70144ca8e3908b2efa932022782dfaea13619188151ff149f0579",
+        "instruction.zh.md": "0823db890aa354c5355d8819179a35694e2437b2f6d4c2cef37a7b0842d580f0",
+        "solution-node-voltages.svg": "86b70f547f67e1b2beb2139d72f3cfddd6b2ad2e05200330ed2b4b203018de66",
+        "solution-node-voltages.zh.svg": "844a26ecc6945288d7f6abb2a6462f7aa36bd6dba8235d69514d6dc7e62b358a"
       }
     },
     "R244": {
@@ -5093,18 +5093,18 @@
         "kind": "human",
         "decision": "APPROVED",
         "reviewer": "local-admin@example.invalid (local-developer)",
-        "approvedAt": "2026-12-04T12:17:27.746Z"
+        "approvedAt": "2026-12-10T10:30:14.406Z"
       },
       "hashes": {
-        "detailed_solution.md": "547ecb74e4f93bd695721620acf47b14bd02b061574652f4d9860b97a2fb3fed",
-        "detailed_solution.zh.md": "3795a5ebbf391e1fb8845855ebdb15a6b957082318b4b23bbb67831403f8dd9d",
+        "detailed_solution.md": "26b613a2f764c32475983ce9861c38b18ca8be6c5544f8d54cd649299d47d5b5",
+        "detailed_solution.zh.md": "783ab29c212b22fa392e3fc78376ed4a324c7a4c64a004a80354b2de7d388bfd",
         "figure-01.png": "0200315861593bf8df81f9ce4c6e56e67dc6a2f7c8bf73ca5a58b8ac80373321",
-        "golden_solution.md": "b594c17c31323c563159c2d4d13b8ce6a379abe783a485bcd54d6cd2e888a059",
-        "golden_solution.zh.md": "9789b4a2c9e4f7cb7650311da701a7d2a98194e03b426bb950d710fc61edd7f5",
-        "instruction.md": "fc8627d6fd97df6478b40644dfa2f2d3bfe266d40bb232c05e7021dc4bce256c",
-        "instruction.zh.md": "19a1afe60313197d76fad0a86502deeafc98129500f40587c8e47c315e6e7d7f",
-        "solution-node-voltages.svg": "02e48eca57f8c66a49478e139902de5f7a52e176cd842d53b4901ebba54219d4",
-        "solution-node-voltages.zh.svg": "13f2cb3560e39ecf5a8969eccf42f8e76cfb3f43688d9899091033c939c7a203"
+        "golden_solution.md": "b3695167a22878312180a75e646af9d56f3c1de3941faf1aeaf6831f9f7d46a8",
+        "golden_solution.zh.md": "b9351850fe0aeeabc18111eb7dae508c35ca73525bf6e6ff5216d54d0b914497",
+        "instruction.md": "fac276b53fe66b6045a723afbf48c3385f6beb531ee6192f82787dd0f9ffea82",
+        "instruction.zh.md": "d886a590aaf2b80a23c5b4290af0aea4de4e8a4990beccc3f79ea502efb89c2c",
+        "solution-node-voltages.svg": "527e8b17af1da03fec1cf561571196e3103e3d67cd27d31bed41d94a2c66a593",
+        "solution-node-voltages.zh.svg": "a904886c125a724815e54c23258de2f7b1a4608d427ceef691c272c3dec56f31"
       }
     },
     "R245": {
@@ -5114,18 +5114,18 @@
         "kind": "human",
         "decision": "APPROVED",
         "reviewer": "local-admin@example.invalid (local-developer)",
-        "approvedAt": "2026-12-04T12:17:27.746Z"
+        "approvedAt": "2026-12-10T10:30:14.406Z"
       },
       "hashes": {
-        "detailed_solution.md": "085a96e91d16f8c47aabf3b8e84c2a561c44a3efbbd97a79eb484330f42caf6b",
-        "detailed_solution.zh.md": "608ff2c875254326b4ea319309d732db8425544d653d83b108190dcd4cef6e20",
+        "detailed_solution.md": "f09e28cf15610ae34a949aa0b53692b3c67976112100cba08039087960157141",
+        "detailed_solution.zh.md": "7222e561e3bef01e044c48e8a2ed75afd9e579a8493b15925a49c806ad6b122d",
         "figure-01.png": "7683671f2aa780026220e075918115421720a12d07b9518fa1eaa75f5c1c679c",
-        "golden_solution.md": "e44da03139f3ba142f8e50b4581e0c0b008b752f33572d76fc0bdf635d3be9c9",
-        "golden_solution.zh.md": "3ac514241395726cf44f73a4e528a4fe33c02767634384a07fa984a39c608738",
-        "instruction.md": "fc8627d6fd97df6478b40644dfa2f2d3bfe266d40bb232c05e7021dc4bce256c",
-        "instruction.zh.md": "19a1afe60313197d76fad0a86502deeafc98129500f40587c8e47c315e6e7d7f",
-        "solution-voltage-sweep.svg": "8ea83785b1e24c7673a47f4852f64e06467c4e3cf980fe1fe1dadc9dd39196de",
-        "solution-voltage-sweep.zh.svg": "bfbc3fc9c27d1e5c5345bd2b859a186585eb4517919e1f8d634c49d8fcbbb3da"
+        "golden_solution.md": "5fb0223341b5d2c3002c969e85e2db4e0fec885a681bd1dd8a1c9645fb9ef30e",
+        "golden_solution.zh.md": "394a42c9d4638fd8d78af64ba8e7da620a69afdae9fac62b198b1edd270c340a",
+        "instruction.md": "0767d804d8fe84011cc7e0ca4f3d748d1bae1837019344d694aaaa485e1b23cc",
+        "instruction.zh.md": "cb331fa4ac298b391847bf42e9a44efb4bf1e98c852fc131aa277ad596e1d028",
+        "solution-voltage-sweep.svg": "4bf08e5ef96b02aa2fc5e949f505bcdd16e29008bc7de9859d71e3f824cb1893",
+        "solution-voltage-sweep.zh.svg": "d8ecacd0b181c474616e4ed4914b2a268d673da634fa60a6079d48416f597fb1"
       }
     },
     "R246": {
@@ -5135,18 +5135,18 @@
         "kind": "human",
         "decision": "APPROVED",
         "reviewer": "local-admin@example.invalid (local-developer)",
-        "approvedAt": "2026-12-04T16:19:09.641Z"
+        "approvedAt": "2026-12-10T10:30:14.406Z"
       },
       "hashes": {
-        "detailed_solution.md": "f893415652dff6d1a2bf2afed6d7b16ff1ecc851b8b6bb7305653b1c8c0b5e3f",
-        "detailed_solution.zh.md": "21654379c9fc34d5c6461b3a0c4d337f5229a9bd02beaa8a8ff067ca2c3a7634",
+        "detailed_solution.md": "cbb8bbec619e4cfcd54cf7935f9ac8fdc7cf12c18732c3b5c14e23ee942d521e",
+        "detailed_solution.zh.md": "0b0528092f8190a5e92e75461a6ded3a6ac45694b850ab8333ecd7f81ad57100",
         "figure-01.png": "b945b0e19ad8300038625823ccef46db0963ca51edd016a1d0e51f8eefd7167b",
-        "golden_solution.md": "45aa5b3aa493bc2c452abf8a1901c0e9f9a1eee194fdcc898427eefea958cab2",
-        "golden_solution.zh.md": "ace519e9f4507000e415a9b0dfbdf944973d8a963b8685962141b12b2f142e78",
-        "instruction.md": "22fb9763b8943ef846e8a42f97d69d4ee19bf614640f0da9617124ee790e1b18",
-        "instruction.zh.md": "82779fae76ec1bce5179ef2f118167589082cdff8130f4cadd136f481525eaf1",
-        "solution-voltage-sweep.svg": "431ec35cedfe442f21ba6648d8c918a91f82c50121985d75444ef8d2e16ae5d1",
-        "solution-voltage-sweep.zh.svg": "324ed33a592ef28f343e63371d758a2135a5d41aa2cd0e4458e07d4a7f50a315"
+        "golden_solution.md": "e6c6f100a9ae47b8354ee6c5b49942e0a692ca217fb4f2d1cd6ca1a7a71ac359",
+        "golden_solution.zh.md": "5c7da92c1d252b434de3792993a0eba52c5fba3d20bb897eb7ace4cd0eb99e73",
+        "instruction.md": "85e4daf91767de35682f60f3ec190e06d1daccedf47d5be8c3a0cd2c25586f8c",
+        "instruction.zh.md": "3d1edc535e427946b2421a9036be51cabea925c31524e636b8c27f2b8c91166a",
+        "solution-voltage-sweep.svg": "768865a40ac98daba02eccde8341f7f365f2ae14fdc8e6ebba408a8c02de9d73",
+        "solution-voltage-sweep.zh.svg": "d4509e1c2b1581a2e2c47933090c722d1ad2e0eae97089c8a804bf2f386055bb"
       }
     },
     "R247": {
@@ -5156,16 +5156,16 @@
         "kind": "human",
         "decision": "APPROVED",
         "reviewer": "local-admin@example.invalid (local-developer)",
-        "approvedAt": "2026-12-04T16:19:09.641Z"
+        "approvedAt": "2026-12-10T10:30:14.406Z"
       },
       "hashes": {
-        "detailed_solution.md": "db90925d7b8902f1d0ce4dda254e09302bd82b216580091447960d7f9c90eb0f",
-        "detailed_solution.zh.md": "66d3311add56a87548826a4a7bb03cf02223dfdd4dd1be5ce5cfda746fc885d2",
+        "detailed_solution.md": "bb59bbc0b9a450ef3e6591123a1ab14eeba1d34d5664b74762b0cb0542891e32",
+        "detailed_solution.zh.md": "72db352c81cb66fab0e808d7d5f9a62d94ed4dfc44aa9b77619734a0647dc9a7",
         "figure-01.png": "926bbf8ddd3e8a73f5b10d81941b4ef4d461a37d18b83bac178d417c145f7723",
-        "golden_solution.md": "52645017894d398ea28ea56fe50394d8b7730090d8ac33104f8e72ed118a1af2",
-        "golden_solution.zh.md": "bb76dcbd8b0c657270f486169eb7038a7749bd62970858c5c7015198ad963be2",
-        "instruction.md": "22fb9763b8943ef846e8a42f97d69d4ee19bf614640f0da9617124ee790e1b18",
-        "instruction.zh.md": "82779fae76ec1bce5179ef2f118167589082cdff8130f4cadd136f481525eaf1",
+        "golden_solution.md": "985bdfb040c9051851c4d294687ad737da6d610a37f4f9b4d67d80430ecc9fc5",
+        "golden_solution.zh.md": "6fe6b44edc9065e4e2e815fd1f23fa2a092a504944c21f62917d1c24b0dae9b6",
+        "instruction.md": "da796c753fe5d15368613d485bf8f011a584d6f73c49ad976a9a291c4fe0eafa",
+        "instruction.zh.md": "ef0c4289cc2e8fa585803823cc49859045a1f67146facc0264eca6302f729b72",
         "solution-voltage-sweep.svg": "dc3125687f866cffe0247e4173cb3e6fb52209801f808c16821deabbd115d9ba",
         "solution-voltage-sweep.zh.svg": "59c39fd5f6f1623bc9ff8021c7e9658d34375891f56a7711526b2650f2d2dac8"
       }
@@ -5177,18 +5177,18 @@
         "kind": "human",
         "decision": "APPROVED",
         "reviewer": "local-admin@example.invalid (local-developer)",
-        "approvedAt": "2026-12-04T16:19:09.641Z"
+        "approvedAt": "2026-12-10T10:30:14.406Z"
       },
       "hashes": {
-        "detailed_solution.md": "175616432b4977cabf38621677279f80c8e2837992599b1e4b7e4bddaf52be38",
-        "detailed_solution.zh.md": "56fe0f66a2f50767723775df5c5eb61821bdbf52f7976d16575b1946c3c7e363",
+        "detailed_solution.md": "14e58e11e5f0127a4e256e9cf6171a5c53b37a5f8443583d27903065c58ca114",
+        "detailed_solution.zh.md": "bc50b98bec63d08619246962910d4f47e071e65fb2d5e1aff5484a7edb5ed0ae",
         "figure-01.png": "0fa0dafafbab16db9752faf89a2a58b8a9b1943e6631e06647f16e6145248bd0",
-        "golden_solution.md": "7cf3870447125e5b1a7ff14fb1a61da99b3d43885e1b885b3bdff9528041f8d3",
-        "golden_solution.zh.md": "b083cd4fb480cb65a67695378b7ead8160b01eb9e56111210aa1e2b9b28c6cf2",
-        "instruction.md": "7fbd0dfd3cac857d8e6a7d666b730af6495263695cca0a1fa137d5a5b5f71c88",
-        "instruction.zh.md": "4e71f039158be250ec1e0b8e1edb0506862b5174600e7db33876c483ee9a3004",
-        "solution-voltage-sweep.svg": "e1f55c6d490633d4bef149a15f6a1621b9ceaa3f860fcaf4668e2a6fa1a1465c",
-        "solution-voltage-sweep.zh.svg": "df80be537cd03f3636be422b85cdc6993bf851fbd66c2ca0016a5d586f4b662f"
+        "golden_solution.md": "ab4850a83fe63c8b49819be0be7964ea9a3ae3ade36412f86d235d5024cca700",
+        "golden_solution.zh.md": "4735a19e90a0da2240daf617944cd1c96d40bc323e6f8ffdf6daca194f8b71f8",
+        "instruction.md": "75609c04d057c6d4bfea47d235705d2e6431afff9022170ba1e7ff0f2d866690",
+        "instruction.zh.md": "64e9652fe1e22158a71f6b1922beca3a5cb575cb3cc7ece4efc37269d921b78b",
+        "solution-voltage-sweep.svg": "0d017b69c6801552fb3bf765d9f7e8a73456612478eccd230e9946b9aabb0a3c",
+        "solution-voltage-sweep.zh.svg": "04dbff95c3ea32bed72c78f1040c99669946647b5c31bcae7a15ef44a3df6d5c"
       }
     },
     "R249": {
@@ -5198,16 +5198,16 @@
         "kind": "human",
         "decision": "APPROVED",
         "reviewer": "local-admin@example.invalid (local-developer)",
-        "approvedAt": "2026-12-04T15:13:22.382Z"
+        "approvedAt": "2026-12-10T10:30:14.406Z"
       },
       "hashes": {
-        "detailed_solution.md": "3b9efa809f94a5dd4f7c7b5c54efa72a3f62089c5077571be336a80ed8f4da90",
-        "detailed_solution.zh.md": "cf0f5ee3cf2f6cdbce998057b886acab2995f3710bdacd25d7fa02b10de03217",
+        "detailed_solution.md": "4fc8903079a448df21d7aa3fb21136ab91da39386f68a39920ec352b0f88b27e",
+        "detailed_solution.zh.md": "8812b8cffbf7104186f4a39cc17a6058a2b2c3aaf1711abb3445dfe11d3b1718",
         "figure-01.png": "19734a01dc825f89f010659b6ff68f9c06664a01caad5cfbb3e8f6bbf8b8943f",
-        "golden_solution.md": "7fa2bd74c4aab4e38da33ff4b4fada46278c04ea2f646c2876c54bad3c1b57d8",
-        "golden_solution.zh.md": "cd332f7e5d20dc121cd6bccf44307a1cafd5766f56a52fa872b2125505bbbf33",
-        "instruction.md": "f6052f83c911ce7ff3c2587dde4046eb57aeeb857b92537d3b437a61762081ad",
-        "instruction.zh.md": "049f8229cfaa25b8d3875352940dca3bc02d4186966b7e0d2ffba394bd930ab1",
+        "golden_solution.md": "6309031ca8ed5299de08693eebdf62afa75c2222b60f9b0066c2d843d0419afc",
+        "golden_solution.zh.md": "90763e3b04e999cbe668f3eb61a5d6c1646d9be71e16f988c8f2a82fb950532d",
+        "instruction.md": "02ca89d746a0c7b8e000c137161bc9d50f199a075ec1aa0eb5cfcf0420de157f",
+        "instruction.zh.md": "f86eeb7b2083969a0f23ea5b7c8b49ee4c512e76fbf5ba9b15de3751b80fe5b6",
         "solution-voltages.svg": "8f99b52301cd6a96a6e5a5fe4e22a90e567894bca32b4665908d88cc26bee44f",
         "solution-voltages.zh.svg": "f32c887294e6d08d4f7ccab9d76d607bfdb06fb166680580856e0cb41a5bc5ee"
       }
@@ -5219,16 +5219,16 @@
         "kind": "human",
         "decision": "APPROVED",
         "reviewer": "local-admin@example.invalid (local-developer)",
-        "approvedAt": "2026-12-04T15:17:32.048Z"
+        "approvedAt": "2026-12-10T10:30:14.406Z"
       },
       "hashes": {
-        "detailed_solution.md": "af304f79c6bcfbaf4bc551e1ae3155669ac3b68a08d515d94f5bc292a771dd59",
-        "detailed_solution.zh.md": "60da9490f4957099bf9ba99f8a9c8b3a64488601ce525a6ca75ab13f2514f477",
+        "detailed_solution.md": "40e6d83f395d603b50075311d139d274a48f3a44ccf36bcf3d2cf43b148dea29",
+        "detailed_solution.zh.md": "8a6fb591b260e0ae2f2a10867e53b3fbb00b5e9ddb5b0787590aefc7cca1183a",
         "figure-01.png": "c5bbef3e91084999e0a0f74bbaa15d3bd349ed47a368858beea635896b7ac99e",
-        "golden_solution.md": "07b1fe8e12f453da768403e7008666405f98e6ca13b1a5cf86a5cbfdedd2d773",
-        "golden_solution.zh.md": "a8337fbe4c75acf30fcdc59f43b85b187146721df72e48151c8a59362941142f",
-        "instruction.md": "d658fc804cbc99a2ed14df0372f8ff807aeb1fa97f53d297c3398d4f55cdb915",
-        "instruction.zh.md": "b6932c7c04576b170e14f032a066e4e87e1b51ad5c3fa1dab66523677d86a6c2",
+        "golden_solution.md": "4d94169f221d1df045b76220a84d36b43748b0518051210b59298e4aab6a1f19",
+        "golden_solution.zh.md": "d9ecd719249de380874a8967487e789943b9c831fe99c01057f205dffaf8d641",
+        "instruction.md": "c5a37d61820bb167f28b053c12949ed5a54f45b820655b2567278470dc527c12",
+        "instruction.zh.md": "f4bc1f656713ed395f4e418601a757bde0572cb897ad65745ee856b243ec78be",
         "solution-voltages.svg": "ecad7d24e7b369b8286332d37120cba2ce2576f7c1a56a4167151e594de8f8fd",
         "solution-voltages.zh.svg": "9dc9be9a637838aadfc0247c5f16e9a49ddcda2b0bcf5b20da72db4017820f51"
       }
@@ -5240,16 +5240,16 @@
         "kind": "human",
         "decision": "APPROVED",
         "reviewer": "local-admin@example.invalid (local-developer)",
-        "approvedAt": "2026-12-04T15:30:24.755Z"
+        "approvedAt": "2026-12-10T10:30:14.406Z"
       },
       "hashes": {
-        "detailed_solution.md": "1f33904e03fc2ee8e7d0ad8a5bcf4fdc8008f7c99e18fade1cf1d8af38c08acb",
-        "detailed_solution.zh.md": "94e20dfcf3c8d6410fa9407708e969f8faa83a1e83eabeafa3500a4bf0d64dd2",
+        "detailed_solution.md": "bc52b96347a5186303aa0861fad376564435576c77fbebc7dfedb1878f1aa444",
+        "detailed_solution.zh.md": "2582b8b5ccaa93659c55c7f2d992b5c250b84c1f56881b9702e8027a6f8962a3",
         "figure-01.png": "78eb362a8f44fd4b11f10b21e471f77ffa98669a1b20aa1fbe407d9dd7188e29",
-        "golden_solution.md": "de10888e5a41c1cd570b91a68296d7a09160cd42aacae69fdf6cd09affa3555e",
-        "golden_solution.zh.md": "8a48348a856f6c5856c41091ce861763bb2e9e00a07b9876a2a50c545f54b6b4",
-        "instruction.md": "0827196a306db725dbed6aa7aacaf7aa7d6b2a9d8d4d70fb3218fd79cd579368",
-        "instruction.zh.md": "df92a0076487323150f59b733362d35a872e5f116608fb8a36902cbc2a97a924",
+        "golden_solution.md": "7ba4864e64c62302b0ad6b847aa5d728d5faff5fca77b90d592d0e848d460a70",
+        "golden_solution.zh.md": "a26194125e7f48ba82784a2e3ff158db8ee4a9046a94aa570305b1f1a326e98d",
+        "instruction.md": "57521b040654ff5e704731c1dec48a71309e0f9c6758d8cc62d5f3fcdae0a4e0",
+        "instruction.zh.md": "99254492d06f20f61d9bfb6e3fbe7d45e5d57344bbb772b0c6bca89b48c98368",
         "solution-voltages.svg": "33802ad3eb1cebb9e0341f187bd6fb6c202f0ac7eaacb04240121e944c1b9b10",
         "solution-voltages.zh.svg": "7a8821363ee11219ac7d0ef2f6b857a61ceb74bc6dcfd308414d098eb21b3c0e"
       }
@@ -5261,16 +5261,16 @@
         "kind": "human",
         "decision": "APPROVED",
         "reviewer": "local-admin@example.invalid (local-developer)",
-        "approvedAt": "2026-12-04T15:48:26.702Z"
+        "approvedAt": "2026-12-10T10:30:14.406Z"
       },
       "hashes": {
-        "detailed_solution.md": "acdd526c4eb568a2a0a0c9f3dbd859ca59eb7fecb266036aa797681a73dccc10",
-        "detailed_solution.zh.md": "28815d0ebc321036ac8e71494c159309fb1ed70e6e519c21273d9bc5537b48b9",
+        "detailed_solution.md": "a3fb091d9cdae27a211843c513c82119874f2c3e3a5eb55dbfd9d08905f6618f",
+        "detailed_solution.zh.md": "7cb6021f571fbef6aed7157972504142531e02a24a694f48d5479f278e94bccb",
         "figure-01.png": "962ce6b88740c18624f8614aef4fee69e5f8e5797c72de78ded2d7c7e189981e",
-        "golden_solution.md": "b9d2ef375a21b536346a06ef9ddf3621b502d4a088db217114be5a4ca41d3ce5",
-        "golden_solution.zh.md": "a73aaaa4f2c86cbad1eae877e47e3e366a2bd8bdf9636a418e9cd3ca58cc59e9",
-        "instruction.md": "0827196a306db725dbed6aa7aacaf7aa7d6b2a9d8d4d70fb3218fd79cd579368",
-        "instruction.zh.md": "df92a0076487323150f59b733362d35a872e5f116608fb8a36902cbc2a97a924",
+        "golden_solution.md": "b5035f1e53949d96af30a208c4653862a1a792431406dd45f2e7c62942b57c7b",
+        "golden_solution.zh.md": "b71be525ef9637a3e680f85cd0fe6a88c2469134f229734fa7457fbd195590a5",
+        "instruction.md": "57f4ba2224b5de23c22b623ca0364e1313cefeccabd4a6dadf833f173a9134f3",
+        "instruction.zh.md": "f6e2d54d53d97239d3a768980b0ed24ecce85f5995331b15f1bc7e3ad1c783c4",
         "solution-voltages.svg": "de9e0e3f7ad530c02d9b4cacc27553d16c4cc6d692c68be3dca879ce138d16bf",
         "solution-voltages.zh.svg": "295dd1892e1cc677989355f94c4f6336b2c1e47118b351d0296ae713e24a39f0"
       }
@@ -5282,16 +5282,16 @@
         "kind": "human",
         "decision": "APPROVED",
         "reviewer": "local-admin@example.invalid (local-developer)",
-        "approvedAt": "2026-12-04T16:34:23.438Z"
+        "approvedAt": "2026-12-10T10:30:14.406Z"
       },
       "hashes": {
-        "detailed_solution.md": "44d787a127bcc2e8eed50e7c62d5487bdeb24fd17499cdb1a28ed69664f32f30",
-        "detailed_solution.zh.md": "49fbfb708056b8765ed1f26d09146da1d83bb13b34c01340ef22fb134576361e",
+        "detailed_solution.md": "81f936c9cbb6a8feab7402e5c3439208b4183af7fa4e12d430f45998baaa697c",
+        "detailed_solution.zh.md": "830bb207d3127de9be2a67f93b5bbdae11196fdad494070702c83c77fc2ffbad",
         "figure-01.png": "72c58b8e65c24314ee2fc733c88c97749a7c7f7c0b2d93cca9a1b3fe3edfba62",
-        "golden_solution.md": "56e1e235140337e989b7efd483a9e71abc98787d900accaa6f0eb7a91e568984",
-        "golden_solution.zh.md": "8be808efb3d4695364e8986738f1e6fd7d2e048203fd65e487f4dde359c1aae3",
-        "instruction.md": "5c2839aaf538ec113c15b53c4184f0565e86ba08fddfe4bde4966fcfdb38b050",
-        "instruction.zh.md": "4a81b635d8565982457b31fda69d3247964f3800f2fe3fc8add8443e397d48ad",
+        "golden_solution.md": "3873b48f690f93d1b58a67540993f03869fb96435690783169a25c78f2a21119",
+        "golden_solution.zh.md": "f0d98e1e67f2f251a76243e3e2ae19047a8ddd9de6bf8e7d9a46542ddd9f2887",
+        "instruction.md": "acfc704e1b8470bd7ff4d2d2c57040030ceffa375449a9ae96d408608a3d5553",
+        "instruction.zh.md": "3cb065c2b663527b4579815cb3c6afee66d4a3a343ad7d7b737edecaa04cefd2",
         "solution-node-voltages.svg": "23ebaeef53b80350099eaae503aba60db5c6d18461b4984456caecbdd94a45cd",
         "solution-node-voltages.zh.svg": "66c28f402cad3f6bb9772829a5b4ef049255cbee7bd7b47c08d50a6877bacefe"
       }
@@ -5303,16 +5303,16 @@
         "kind": "human",
         "decision": "APPROVED",
         "reviewer": "local-admin@example.invalid (local-developer)",
-        "approvedAt": "2026-12-04T16:37:22.756Z"
+        "approvedAt": "2026-12-10T10:30:14.406Z"
       },
       "hashes": {
-        "detailed_solution.md": "f930f9d5a988fbb48d4fea6f4c77f78a6429451c87afda9bcd065d6d8c1e4a47",
-        "detailed_solution.zh.md": "bbaa6f2e811055baba88708609eb7749d3a09f247299b28ee35360193e45a839",
+        "detailed_solution.md": "44679e42f3a9256b63f5133dcffac39cb05658947d7c2a9ea3c7bddf0f63e9a8",
+        "detailed_solution.zh.md": "69caf5bbea95210467a2a6461a0d63bf9c3925cbc835137ff571261314f11601",
         "figure-01.png": "543f2f1322c890730005ed4d63105a7e57093afe6b022e9964e3157d0532a796",
-        "golden_solution.md": "0b111ec23895e1f363619afde6fea84122845ccc20b68ab5ff9c8f51ad43260d",
-        "golden_solution.zh.md": "9b0408f6698b3caa28efbf79142deb01e73b6fabad5717300175275cbdf265b6",
-        "instruction.md": "e394de72d1d22d27592b5a7d3f492f637eeb8194587b9d6ff0d3e484b53554f1",
-        "instruction.zh.md": "8bdfac6473bdb75fe026f973ae0b875adbb930be72b012d4e2621448150efaa2",
+        "golden_solution.md": "c347c702c4cb0ec37f70fed2a46ec66b8ddb25b7b718424c91a1903a5a58b651",
+        "golden_solution.zh.md": "a4f433b8bf20858c2c5f7214df7d1dff54d627d6e550b6f84b7bb993c87cb59f",
+        "instruction.md": "5739e71423c1047420fe4dec2aff658580a41be556ac49c1023aa2e5962ab379",
+        "instruction.zh.md": "517195a37e2d1e3d259544ad20d36f5147748d8c8f1818b9ccdf19090b5087dd",
         "solution-node-voltages.svg": "dd1e9669f4e6a60ac4656524abcc7aa2c6de5d5fb8e931a0ea76826b787f21e1",
         "solution-node-voltages.zh.svg": "b63ca305bfc5ee70b99062a31188ce15a30087d31f00e4730552680d4ec3d5c3"
       }
@@ -5324,20 +5324,20 @@
         "kind": "human",
         "decision": "APPROVED",
         "reviewer": "local-admin@example.invalid (local-developer)",
-        "approvedAt": "2026-12-04T16:29:01.381Z"
+        "approvedAt": "2026-12-10T10:30:14.406Z"
       },
       "hashes": {
-        "detailed_solution.md": "7d7b20cfaed1d36ee85f86c192803a5e223388b237cc0f335a5f9a420c52a7b1",
-        "detailed_solution.zh.md": "cc80e05ee2449faa42bcf62031dcea51716670a7b22bb0bdc73521c5fd47b79e",
+        "detailed_solution.md": "b8bdee1d0714e1a8036fa663e3e553e92d03816f1bab75c6da0e284f580bba9d",
+        "detailed_solution.zh.md": "d57bd94c6c7a24945d4b6a69bb87864a7a79dfd7e4a406314a90d082aa96b495",
         "diagram-01.cir": "c91b29ee93a4839a4712448e4c24590aa19525eb7e3d1e070bb631927a4f842f",
         "diagram-01.svg": "fb1bf90e8ed661e4702839005e80e640071d15c0d66b5f2595d95ad674ff94cc",
         "figure-01.png": "edf2207d6328a86bfd294ba9c234c62b96cc1c31b49a4978832757881e4e7b55",
-        "golden_solution.md": "7da1ddc9904c680c53d0056071f761d6c4522c07a7690676aca45bda51b41ee7",
-        "golden_solution.zh.md": "0df7a26610656611d4b78814e4bc85957f08df48a98080eece898df23d0e5c0d",
-        "instruction.md": "40469e83549039991ccd1fc5e486d171b4292eb9e76711ca5b3328dc97925c5f",
-        "instruction.zh.md": "5e02f7ee02014c44ec84c91b36f03b5b3fbf35310bdd697d719b989e49b7a919",
-        "solution-node-voltages.svg": "8b186b47baf2338ec42e89852414b231c9af766ac20ecc4b366350f6ec4b92c7",
-        "solution-node-voltages.zh.svg": "6fe86be049712a3c36864822836e23784fadbc99d60c4a375c65b6940d4843ef"
+        "golden_solution.md": "04964d5ed7a47580da1e6b70e57c616c15fd4cae779b9363b92864b81326975c",
+        "golden_solution.zh.md": "2d629ce5158db92d248a9251a9bb095f9305a980330db3df350a750760fd444c",
+        "instruction.md": "1cb448fcc9aaf314e7c162f69ce60ae730a697f52974dad6d1a9a78e2b3bc75c",
+        "instruction.zh.md": "676d0263ad6d032b62bd7a5a65cdafe4f1b0a8e6f042a6fb94e525fe22175f4c",
+        "solution-node-voltages.svg": "27d04f3b80c75ed2f16957a666a6c3921e2db0f4678fdf77c92df39913da287d",
+        "solution-node-voltages.zh.svg": "5da3ee16be84006c0b6a8e8b98a2fb22c5ee9f526e695b8fb22ae6107af390df"
       }
     },
     "R256": {
@@ -5347,18 +5347,18 @@
         "kind": "human",
         "decision": "APPROVED",
         "reviewer": "local-admin@example.invalid (local-developer)",
-        "approvedAt": "2026-12-04T17:42:41.526Z"
+        "approvedAt": "2026-12-10T10:30:14.406Z"
       },
       "hashes": {
-        "detailed_solution.md": "b14f61ea26cc22c0bc10939b346a354a17e5952e0f46e05082afc8b743726e79",
-        "detailed_solution.zh.md": "0ca1f8946ba10649065da60f879f74974699f4f414be4686da0509be8086424f",
+        "detailed_solution.md": "bbf61910f16296b204f50566d9dbae1594d7ffd9ac842e3f7d55e000f42acb30",
+        "detailed_solution.zh.md": "e9de6d0644fb1c36cf630a92dd6a87ac028655a37a91a4991b4ff0a1ef763f3b",
         "figure-01.png": "e94007f9e76d35af69ddbc028b7b3c0bc102961f16dafe1858f8b1d0deff4047",
-        "golden_solution.md": "b9546f9cc4a51e3d2d4defd7a0dc7cc89fb55993f0dcb849521c020165fabb13",
-        "golden_solution.zh.md": "76058aba9d7968917414582fb76c0ea39927bbd96e526179263ac13eba925436",
-        "instruction.md": "14df2c928474ef3ee205c1c6c2df05cf2b3a17718aec1cfcb70b41d5ff6313c1",
-        "instruction.zh.md": "315bf9a57a539c37171511ee7b36d03988cbdaadd17e1b25121476987269a1bb",
-        "solution-node-voltages.svg": "c8a7d6acace3259cd45e670f8860e787ca86bce71022f99abd11458977647738",
-        "solution-node-voltages.zh.svg": "f52946ce0d1e7f2d17cce5e25bee84db9379ca28cd26c711557e5ab8f06149eb"
+        "golden_solution.md": "4af320e08112cb22cd2c973e00887588fbbf2b5ff69a948b39fe414e4c866ffe",
+        "golden_solution.zh.md": "b35494aa239c67585549eb0e852ee29627f5acd9d34a7d7e20a246b37fa40edb",
+        "instruction.md": "0e3de625ce9ad4f9cd0b1ae0ead3765987b9214cfd0019a8ce340a8d622ed171",
+        "instruction.zh.md": "fb97795355e31ada490a40537074121a5ac54b925fd9db79be9886ccc8d7c562",
+        "solution-node-voltages.svg": "154f1e75de3c0f40808f6a3a0eb8ce872cf7f364fee8700a0088d8d77a13394a",
+        "solution-node-voltages.zh.svg": "bbc94cdc4e2153c58acb3ee315a7b42a7f116ada4548f6e838d200603e7f78a2"
       }
     },
     "R257": {
@@ -5368,18 +5368,18 @@
         "kind": "human",
         "decision": "APPROVED",
         "reviewer": "local-admin@example.invalid (local-developer)",
-        "approvedAt": "2026-12-04T17:42:41.526Z"
+        "approvedAt": "2026-12-10T10:30:14.406Z"
       },
       "hashes": {
-        "detailed_solution.md": "b5bc4e2e1d31297cf9c386e68ae8acfa4bf5c352f5991773218a6a7f1b22d423",
-        "detailed_solution.zh.md": "3c1525eed7c42c06a5159fec158f6dea9c436abf60a6e538298ca5037f88112e",
+        "detailed_solution.md": "828c2620090593f592bd37aa9b7276fc45ef587acdf6b761fa0e03aa5c6cf18f",
+        "detailed_solution.zh.md": "3419769385efbee1c078ac5749c8508e70f359ce084978d09b9dbb2f5b363117",
         "figure-01.png": "d2e7bcaa614e12ff1f375cbf8283b4129ae9b7003f79629acb8f3c2282b0daf3",
-        "golden_solution.md": "7958326ca9a65c081d2705650930b6e2b43b45d487921c413e53f95df29ba554",
-        "golden_solution.zh.md": "9dedb0ae7469c7f7131a76c2ef1d7c61f94eddbcdae5b2c8390aace1e3a33b15",
-        "instruction.md": "4fa61d15cdadf6adf0ead6008ad88b11ddd016ab09212fa8f811128f6e5606d7",
-        "instruction.zh.md": "f502e406b8b1e4ffbcbdfcce6f044e469291bc54ac15f1cb3a23efe330233f64",
-        "solution-voltages.svg": "5dbc06e2a15ae326ded5a24190cf89bb4e11000da222582607833deb7d6ead9a",
-        "solution-voltages.zh.svg": "ca791ccc1e4000086c6f119974c989bf8d4cb1a08533949a9eb7b2d7ee846bf9"
+        "golden_solution.md": "9433a9bf0e05ab886fa03138f88968fadcb6ae1e320abb7f57ea7687c5036f14",
+        "golden_solution.zh.md": "fcd8722ee6c91bdaf0e97c080557fcf10a22856f396058c1d2a0293570216072",
+        "instruction.md": "3148329bf47fa6bb740162590443a9b38d48ee990f9277e53d81d00940907c5a",
+        "instruction.zh.md": "94f3712ba9f901ac63381d37b82869822c8ead57e82d90912105b72deaa35602",
+        "solution-voltages.svg": "f66d62128f7b781157a384e8fe0ddbcf9abe1a4cfd96e5bf88c4c1115d39826b",
+        "solution-voltages.zh.svg": "69422f317bf11f27025058d8885d498f2c9c5983f2509ac3a423a38a5d6eb149"
       }
     },
     "R258": {
@@ -5389,18 +5389,18 @@
         "kind": "human",
         "decision": "APPROVED",
         "reviewer": "local-admin@example.invalid (local-developer)",
-        "approvedAt": "2026-12-04T17:42:41.526Z"
+        "approvedAt": "2026-12-10T10:30:14.406Z"
       },
       "hashes": {
-        "detailed_solution.md": "64268f6918ebcb8b9297a997985da963c96b0cdada3fd8fc876f12a11691b46c",
-        "detailed_solution.zh.md": "bffc27e2b65f109a25db414bb6010ef62c5dc19e99b2fb37cb64b45417ae5a42",
+        "detailed_solution.md": "96cd4db54994a68553df099c90e7721cab29f70a1b382111bc47bbf26aa28d61",
+        "detailed_solution.zh.md": "664ceb51c0cf6ff48cd134c05c2c62ef635dc60216eabc8d41c658aafa332c27",
         "figure-01.png": "5bf0ff08d1882f90f1cd371c21ae0970f75b3f5468d2b1a6723b2f42d6932f0f",
-        "golden_solution.md": "1a75e851fc6fe0678be6df9316f6cef79fe7848fc126f98e01252f60013cae21",
-        "golden_solution.zh.md": "d19f893f24086b5f5c1d029204b1f691a43329a094ba57d5cfd59206f98ea85a",
-        "instruction.md": "9dd647c8f71caa8d252875979fab1ab1779009dcb57c19045b95e4578c85a406",
-        "instruction.zh.md": "5945ccadc864df746ad585186a11843b99b8fd292141e9686557419a364d286b",
-        "solution-sweep.svg": "15fa8187640228a22f0af03b15cf655fa70ec73f69764bbcb174195b9d1bcc2f",
-        "solution-sweep.zh.svg": "63a93eaa5797c6c2adbbfcea114a3d200717eb788b30a75b83f66b5301ced831"
+        "golden_solution.md": "6264bc6bba3f36686c2b54cd8fdde4d7f2d69cc2416acc84a16602ef5723fc67",
+        "golden_solution.zh.md": "199a9118081372cbbfcf691e9f1050e807a02fac53b49f45ea4644765bcaa3b6",
+        "instruction.md": "1dad0bb03e26086ed6775cbd1f4b37a697e1f695394ad1913ad05e01707a884c",
+        "instruction.zh.md": "892c5edc771fc74653a18826e67f9fb68ba30ee26b0df1c53e78185a0d2ab387",
+        "solution-sweep.svg": "0ebaa4bdf6a941f7ddb533a6cc9d137978ba0d20641e9976dbb57cf0575278a5",
+        "solution-sweep.zh.svg": "6bae7621956922a11a869ea3dc84eed64646c7d417f98e67ff4b80e6a933594d"
       }
     },
     "R259": {
@@ -5410,18 +5410,18 @@
         "kind": "human",
         "decision": "APPROVED",
         "reviewer": "local-admin@example.invalid (local-developer)",
-        "approvedAt": "2026-12-04T17:03:47.078Z"
+        "approvedAt": "2026-12-10T10:30:14.406Z"
       },
       "hashes": {
-        "detailed_solution.md": "eddda1e314e992402832bd266d08c52bf8d6064ac30c34cadc0922396007cad7",
-        "detailed_solution.zh.md": "63ad11877cbd995a84f6b5462ebcdb8396441609e714775d3e23ecb424fea9f5",
+        "detailed_solution.md": "64adc173955311a56375a510ad2f11c23495f29f6a272eadcba3c601fbbcc556",
+        "detailed_solution.zh.md": "f54280fa45e473cddc89aa41c337ab2eb356883e1cec85652f6a78a5f500c90a",
         "figure-01.png": "5bf0ff08d1882f90f1cd371c21ae0970f75b3f5468d2b1a6723b2f42d6932f0f",
-        "golden_solution.md": "9ea933db1157d05d762afe629f1a91620d9d67995a395ec090e507435a0c4e73",
-        "golden_solution.zh.md": "b65fa6467ee7bdc14e79d1c4b426f7bd5eb30f720e1418c5c487441cedac39f2",
-        "instruction.md": "d69681aa5516631f78da29c13c373ac60de89b04b32f145fd3ffa19a432e92c1",
-        "instruction.zh.md": "e3b05891c13ac410c3a2f15e5c6a9ac1c0bf08fef009023cd96c6316225911ca",
-        "solution-sweep.svg": "c942bc8f62d087127b98b88a0a7abb4030e88ac284081c9efbabb19de3d6369a",
-        "solution-sweep.zh.svg": "5688ccc2545a585d79c088773c59939f5a842555338c08a6a857e14a3b8001e9"
+        "golden_solution.md": "9a275517d59ee63306a2b868676cc50e17a776fcc30fcde347b4c95133997a1c",
+        "golden_solution.zh.md": "164099853da976f5e99e23ab1771d3e501efc13d352c95b46f58ef6585c0ea7a",
+        "instruction.md": "f28dbaeaacf4cbcae4c3d336755be9d1bf4862191a0652e331c61d630d761c3d",
+        "instruction.zh.md": "23b097aeb48071788f754201d55aadfeac2c218f21cb8942fc43e95b8be06116",
+        "solution-sweep.svg": "4da152c2c3914fea3fb19275fa75d96aa758cc8fff8b84f1f47e1fe450a78e1f",
+        "solution-sweep.zh.svg": "765fd2a51b76381e22152478a8d698cf72452ce8442c6acbbbc23ac1e95f10d9"
       }
     },
     "R260": {
@@ -5431,16 +5431,16 @@
         "kind": "human",
         "decision": "APPROVED",
         "reviewer": "local-admin@example.invalid (local-developer)",
-        "approvedAt": "2026-12-04T16:46:59.203Z"
+        "approvedAt": "2026-12-10T10:30:14.406Z"
       },
       "hashes": {
-        "detailed_solution.md": "8b1b07511839e1a2733897c42548879a10f128693a6e132e5f23531ec34d7638",
-        "detailed_solution.zh.md": "3ab0e5b2fc103145e902b418dd166e9e4ea9b5e37c843fdd441cb0cd1df6ceec",
+        "detailed_solution.md": "86fdf59f48be6450ccb1f78a3df2c57684615dcb446fbd6361ac62f31683c53d",
+        "detailed_solution.zh.md": "d86fdd961c3deec8391a88f6c5248fbb744d6e1b265b1ca431a0286f8a586a9b",
         "figure-01.png": "9af79ae6f944716b46d10b596a09267c4b7b149f5e3b0299088298ed26ab78a1",
-        "golden_solution.md": "0a407c427ca5ca80cbec3b5f26b6f6e0bcbf74bb1e8047be2f96e3f6c82ffada",
-        "golden_solution.zh.md": "0e2278be8edde770febd70cfb029774d100a6b903ce807d52c5b3b1915e774d5",
-        "instruction.md": "2e30f13fdce221b35446aa9b52e5b11c01c325bee65e613f8f5121b9fc56122a",
-        "instruction.zh.md": "b08919c4d8036720ba110bc65426aaf331328d101315d39c22ea4c69d7d5e0dd"
+        "golden_solution.md": "2e741d3dc75327cfc5f1603f4b7048cbb2952e9ed177e9e5e87eb809a2a9af63",
+        "golden_solution.zh.md": "d31b233d010404323af9630f5ff0a873cf3ec5ab74766426d03ad8119feeeefe",
+        "instruction.md": "7bb0ec4739fed98174a8dbd24d5006252abd47219f1f98c262e7bea395af4a74",
+        "instruction.zh.md": "70f1a71ce603f7034817215653500dedc1efc6fba5c6a694ee8df0e405bece5a"
       }
     }
   }

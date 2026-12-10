@@ -4,11 +4,14 @@
 
 ### 第 1 步 — 求所需栅压
 
-源极和衬底均接地，因此 $V_{GS}=V_G$，并可直接使用题给的 $V_{TH}$。$M_1$ 饱和且 $\lambda=0$ 时，
+由图 5.2 可见源极接地，按标准 CMOS 常规假设衬底接地（$V_{SB}=0$），因此 $V_{GS}=V_G$ 且 $V_{TH}=V_{TH0}=0.7\ \mathrm{V}$。$M_1$ 饱和且 $\lambda=0$ 时，
 
 $$I_{out}=\tfrac12\mu_n C_{ox}(W/L)V_{ov}^{2},\qquad V_{ov}=V_{GS}-V_{TH}.$$
 
-器件导通时取正根。由有效尺寸得 $W/L=50/0.5=100$，所以 $\mu_nC_{ox}(W/L)=(134\ \mu\mathrm{A/V^2})(100)=13.4\ \mathrm{mA/V^2}$。
+由表 2.1（`UO` $=350\ \mathrm{cm^2/V/s}$、`TOX` $=9\times10^{-9}\ \mathrm{m}$）与 $\varepsilon_{ox}=3.9\varepsilon_0\approx3.453\times10^{-11}\ \mathrm{F/m}$ 得
+$$C_{ox}=\frac{\varepsilon_{ox}}{t_{ox}}\approx3.837\ \mathrm{mF/m^2},\qquad \mu_n C_{ox}\approx(0.035\ \mathrm{m^2/V/s})(3.837\ \mathrm{mF/m^2})\approx134.3\ \mu\mathrm{A/V^2}\approx134\ \mu\mathrm{A/V^2}.$$
+
+器件导通时取正根。由有效尺寸得 $W/L=50/0.5=100$，所以 $\mu_nC_{ox}(W/L)\approx(134\ \mu\mathrm{A/V^2})(100)=13.4\ \mathrm{mA/V^2}$（保留 $134.3\ \mu\mathrm{A/V^2}$ 时 $R_2/R_1$ 差异小于 $0.05\%$）。
 
 $$V_{ov}=\sqrt{\frac{2I_{out}}{\mu_nC_{ox}(W/L)}}=\sqrt{\frac{2(0.5\ \mathrm{mA})}{13.4\ \mathrm{mA/V^2}}}\approx0.273\ \mathrm{V},\qquad
 V_{GS}=V_{TH}+V_{ov}\approx0.973\ \mathrm{V}.$$

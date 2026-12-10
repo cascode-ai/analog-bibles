@@ -2,7 +2,7 @@
 
 ## Reference answer
 
-Near the intended saturation edge, the output current is low by about $6$–$7\%$. The follower sets $V_{DS2}=V_{GS0}+V_{GS1}-V_{GS4}-V_{GS3}\approx V_{GS1}-V_{GS4}$, while $V_{DS1}=V_{GS1}$. The gates of $M_1$ and $M_2$ share $V_{GS1}$, so their saturated-current ratio gives
+Assuming the output node voltage is high enough to keep $M_3$ saturated (and $M_4$ saturated), near the intended saturation edge of $M_2$ the output current is low by about $6$–$7\%$. The follower sets $V_{DS2}=V_{GS0}+V_{GS1}-V_{GS4}-V_{GS3}\approx V_{GS1}-V_{GS4}$, while $V_{DS1}=V_{GS1}$. The gates of $M_1$ and $M_2$ share $V_{GS1}$, so their saturated-current ratio gives
 $$
 \frac{I_{out}-I_{REF}}{I_{REF}}\approx-\frac{\lambda V_{GS4}}{1+\lambda V_{GS1}}
 \approx-\frac{\lambda V_{TH}}{1+\lambda V_{GS1}}.

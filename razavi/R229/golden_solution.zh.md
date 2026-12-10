@@ -1,10 +1,8 @@
 # 参考答案 - R229
 
-## 参考答案
-
 在题设最终温度 $370\ \mathrm{K}$ 下，电流绝对偏差最大的是降至 $0.0775\ \mathrm{mA}$，即 $\Delta I_{out}=-0.4225\ \mathrm{mA}$（$-84.5\%$）。此时 $V_{DD}=2.7\ \mathrm{V}$、$V_{TH}=0.75\ \mathrm{V}$。
 
-标称设计给出 $\alpha=R_2/(R_1+R_2)=(V_{TH,0}+\sqrt{2I_{out,0}/\beta_{300}})/V_{DD,0}=0.324393$，其中 $\beta_{300}=13.4\ \mathrm{mA/V^2}$。将两个极端电压角点代入 $I_{out}=\tfrac12\beta_{300}(370/300)^{-3/2}(\alpha V_{DD}-V_{TH})^2$。相反角点给出 $0.8649\ \mathrm{mA}$（$+73.0\%$）。
+按教材共用条件与表 2.1（标称点 $V_{DD,0}=3\ \mathrm{V}$、$V_{TH,0}=0.7\ \mathrm{V}$、$T_0=300\ \mathrm{K}$、$I_{out,0}=0.5\ \mathrm{mA}$，默认衬底接地 $V_{SB}=0$ 且分压比与温度无关），由 `UO` $=350\ \mathrm{cm^2/V/s}$ 与 `TOX` $=9\times10^{-9}\ \mathrm{m}$ 得 $\mu_n C_{ox}\approx134.3\ \mu\mathrm{A/V^2}\approx134\ \mu\mathrm{A/V^2}$，故 $\beta_{300}=(\mu_n C_{ox})_{300}(W/L)_1\approx13.4\ \mathrm{mA/V^2}$。由此确定 $\alpha=R_2/(R_1+R_2)=(V_{TH,0}+\sqrt{2I_{out,0}/\beta_{300}})/V_{DD,0}=0.324393$。将两个极端电压角点代入 $I_{out}=\tfrac12\beta_{300}(370/300)^{-3/2}(\alpha V_{DD}-V_{TH})^2$。相反角点给出 $0.8649\ \mathrm{mA}$（$+73.0\%$）。
 
 ## 评分说明
 

@@ -12,7 +12,7 @@ At $I_D=I_{D5}/2$, the saturation estimates $g_m\simeq\sqrt{2\mu C_{ox}(W/L)I_D}
 
 ## Grading notes
 
-- +2: Correct gain-ratio structure with CMRR within ±15% of the corresponding model result. With the usual bias estimates, the targets are about $1.9\times10^3$ (65–66 dB) without body effect and $2.3\times10^3$ (67 dB) with it. Updating $g_m$ using a stated PMOS threshold and the dc channel-length modulation factor while continuing to estimate $r_O\simeq1/(\lambda I_D)$ gives about $2.3\times10^3$ and $2.8\times10^3$ (68.8 dB), respectively. Accept equivalent equations and a consistent result when updating the output conductances as well.
+- +2: Correct gain-ratio structure with CMRR within ±15% of the corresponding model result. With the usual bias estimates, the targets are about $1.9\times10^3$ (65–66 dB) without body effect and $2.3\times10^3$ (67 dB) with it. Updating $g_m$ using Table 2.1's $|V_{THp}|=0.8\ \mathrm{V}$ and the dc channel-length modulation factor while continuing to estimate $r_O\simeq1/(\lambda I_D)$ gives about $2.3\times10^3$ and $2.8\times10^3$ (68.8 dB), respectively. Accept equivalent equations and a consistent result when updating the output conductances as well.
 - +1: Correct expression with a numerical error within ±40%, or only a correct dB value without deriving $A_{CM}$.
 - 0: Correct differential gain but a common-mode gain substantially off, for example from the per-branch tail-current substitution or replacing $1+2g_mR_{SS}$ by $g_mR_{SS}/2$.
 - -2 (if asserted as fact): Infinite CMRR from symmetry, zero $A_{CM}$, or a tail resistance calculated using the PMOS $\lambda$ or the per-branch current.

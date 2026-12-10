@@ -4,7 +4,7 @@
 
 ### 第 1 步 — 器件方程与 KCL
 
-$M_3$（漏极接 $V_{DD}$，栅极接 Y，源极接 X）是一个从 Y 到 X 的源极跟随器，可以向 X 额外注入电流。它的衬底接地，因此 $V_{SB3} = V_X$，存在体效应。取 $\lambda = 0$：
+假设三只 NMOS 相同（$M_1=M_2=M_3$），跨导系数均为 $\beta=\mu_n C_{ox}(W/L)$，三管衬底均接地，采用教材默认 $V_{DD}=3\ \mathrm{V}$、$I_{REF}\ge0$，并先忽略表 2.1 中的沟道长度调制（取 $\lambda=0$ 而非 $\lambda=0.1\ \mathrm{V}^{-1}$）作一阶草图。$M_3$（漏极接 $V_{DD}$，栅极接 Y，源极接 X）是一个从 Y 到 X 的源极跟随器，可以向 X 额外注入电流。它的衬底接地，因此 $V_{SB3} = V_X$，存在体效应。取 $\lambda = 0$：
 
 $$
 \begin{aligned}
@@ -48,7 +48,7 @@ $$V_{DD} - R_1I_0 = \underbrace{V_{TH0} + \sqrt{\frac{2I_0}{\beta}}}_{V_{GS2} = 
 
 这是一个负反馈环路：$I_0$ 增大会使 $V_Y = V_{DD} - R_1I_0$ 降低，从而使 $V_{GS3}$ 以及 $M_3$ 注入 X 的电流减小，于是 $I_{D2}$ 和 $I_{D1}$ 又回落。因此工作点是唯一且确定的。
 
-数值（$\beta = 134\ \mu\mathrm{A/V^2}\times(10/0.5) = 2.68\ \mathrm{mA/V^2}$，$R_1 = 10\ \mathrm{k}\Omega$）。数值求解得 $I_0 = 89.6\ \mu\mathrm{A}$。验算：
+数值（示意参数：取 $W/L = 10/0.5$ 与精简表 2.1 未列出的典型示意值 $\mu_n C_{ox} = 134\ \mu\mathrm{A/V^2}$，故 $\beta = 134\ \mu\mathrm{A/V^2}\times(10/0.5) = 2.68\ \mathrm{mA/V^2}$，并取 $R_1 = 10\ \mathrm{k}\Omega$）。数值求解得 $I_0 = 89.6\ \mu\mathrm{A}$。验算：
 
 $$
 \begin{aligned}
@@ -119,7 +119,7 @@ $$
 
 $$V_X = 0.7\ \mathrm{V} + \sqrt{\frac{2I_{REF}}{\beta}} \ \ \text{（按平方根上升）}, \qquad V_Y = V_{DD} - R_1I_{REF} \ \ \text{（直线，斜率为 } -R_1\text{）}.$$
 
-$M_3$ 不会重新导通：$V_Y$ 下降而 $V_X$ 上升，因此 $V_Y - V_X$ 只会越来越低于 $V_{TH3}$。
+$M_3$ 不会重新导通：$V_Y$ 下降而 $V_X$ 上升，因此 $V_Y - V_X$ 只会越来越低于 $V_{TH3}$。在此饱和镜像区内，$V_Y$ 在 $V_{DD}-R_1I_{REF}=V_{GS}(I_{REF})$ 处与 $V_X$ 相交。若计入表 2.1 中的沟道长度调制（$\lambda=0.1\ \mathrm{V}^{-1}$），仅带来轻微定量偏移（例如 $I_{REF}=0$ 时 $V_X\approx0.942\ \mathrm{V}$、$V_Y\approx2.056\ \mathrm{V}$，相对 $\lambda=0$ 的 $0.959\ \mathrm{V}$ 与 $2.104\ \mathrm{V}$），并因 $I_{D1}=I_{REF}(1+\lambda V_Y)/(1+\lambda V_X)$ 使 $M_3$ 截止后的 $V_Y$ 略微弯曲而非严格斜率 $-R_1$，三区间定性形态保持不变。
 
 ### 第 6 步 — $M_1$ 进入线性区，$V_Y$ 趋于零
 

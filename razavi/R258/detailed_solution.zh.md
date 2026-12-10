@@ -2,11 +2,11 @@
 
 ### 建立两个串联支路的电流方程
 
-令 $\beta_{12}$、$\beta_{34}$ 分别为下方、上方器件对的 $\mu_n C_{ox}(W/L)$。各管衬底接地，阈值电压随源极到衬底的电压变化：
+假设上下配对匹配（$M_1=M_2$、$M_3=M_4$）、栅极偏置 $V_b>V_{TH0}$ 固定、电源取默认 $V_{DD}=3\ \mathrm{V}$ 且 $I_{REF}\ge0$。令 $\beta_{12}$、$\beta_{34}$ 分别为下方、上方器件对的 $\mu_n C_{ox}(W/L)$。各管衬底接地，阈值电压随源极到衬底的电压变化，表 2.1 参数为 $V_{TH0}=0.7\ \mathrm{V}$、$\gamma=0.45\ \mathrm{V}^{1/2}$、$2|\phi_F|=0.9\ \mathrm{V}$：
 
 $$V_{TH}(V_{SB})=V_{TH0}+\gamma\left(\sqrt{2|\phi_F|+V_{SB}}-\sqrt{2|\phi_F|}\right).$$
 
-当 $V_{DS}\ge0$ 且 $\lambda=0$ 时，平方律模型为
+作一阶草图时先忽略表 2.1 中的沟道长度调制（取 $\lambda=0$ 而非 $\lambda=0.1\ \mathrm{V}^{-1}$）。当 $V_{DS}\ge0$ 且 $\lambda=0$ 时，平方律模型为
 
 $$
 I_D=
@@ -34,7 +34,7 @@ $$
 
 $$V_A=V_B,\qquad V_A+V_{TH}(V_A)=V_b-\sqrt{2I_{REF}/\beta_{34}},\qquad I_{out}=I_{REF}.$$
 
-$V_A+V_{TH}(V_A)$ 随 $V_A$ 增大，所以 $I_{REF}$ 增大时 $V_A$ 和 $V_B$ 均下降。
+$V_A+V_{TH}(V_A)$ 随 $V_A$ 增大，所以 $I_{REF}$ 增大时 $V_A$ 和 $V_B$ 均下降。在上方两管均饱和时，若计入表 2.1 中的沟道长度调制（$\lambda=0.1\ \mathrm{V}^{-1}$），因 $V_{DS3}=V_{DD}-V_B$ 与 $V_{DS4}=V_X-V_A$ 不同，会产生经共源共栅结构大幅抑制的微小二阶 $V_B-V_A$ 与电流失配（量级约 $1/(g_m r_O)$），但不改变四条曲线的定性形状与转折结构。
 
 若 $V_A\ge\sqrt{2I_{REF}/\beta_{12}}$，下方两管处于饱和区，$V_X=V_{TH0}+\sqrt{2I_{REF}/\beta_{12}}$。若 $0<V_A<\sqrt{2I_{REF}/\beta_{12}}$，将下管的线性区方程移项：
 
@@ -50,7 +50,7 @@ $$
 
 ### 复算作图示例并核对电压余度
 
-取 $\beta_{12}=\beta_{34}=5.36\ \mathrm{mA/V^2}$、$V_b=1.50\ \mathrm V$。$I_{REF}\to0^+$ 时，解 $V_A+V_{TH}(V_A)=V_b$ 得 $V_A=0.66412$ V。下管转换时，将 $V_A=\sqrt{2I_{REF}/\beta_{12}}$ 代入上管的饱和关系。由于两组 $\beta$ 相等，解 $2V_A+V_{TH}(V_A)=V_b$ 得 $V_A=0.36081$ V，再得 $I_{REF}=\beta_{12}V_A^2/2\approx0.34889$ mA。
+取示意参数 $\beta_{12}=\beta_{34}=5.36\ \mathrm{mA/V^2}$（题面未给定，用于作图示例）及 $V_b=1.50\ \mathrm V$。$I_{REF}\to0^+$ 时，解 $V_A+V_{TH}(V_A)=V_b$ 得 $V_A=0.66412$ V。下管转换时，将 $V_A=\sqrt{2I_{REF}/\beta_{12}}$ 代入上管的饱和关系。由于两组 $\beta$ 相等，解 $2V_A+V_{TH}(V_A)=V_b$ 得 $V_A=0.36081$ V，再得 $I_{REF}=\beta_{12}V_A^2/2\approx0.34889$ mA。
 
 在 $I_{REF}=0.600$ mA 时，先求解单调方程：
 

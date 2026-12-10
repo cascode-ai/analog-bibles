@@ -2,7 +2,7 @@
 
 ### Node equations and the swept device
 
-Only the source of $M_1$ is driven by $V_1$. The diode-connected $M_2$ has its source and bulk grounded. Its current $f$ and the Y-node current follow from KCL:
+Let $\beta=\mu_n C_{ox}(W/L)$ for the two identical NMOS devices, assume an ideal current source $I_{REF}$ and default supply $V_{DD}=3\ \mathrm{V}$, take both bulks grounded, and neglect channel-length modulation ($\lambda=0$) for the first-order sketch. Only the source of $M_1$ is driven by $V_1$. The diode-connected $M_2$ has its source and bulk grounded. Its current $f$ and the Y-node current follow from KCL:
 $$
 f(V_X)=\tfrac12\beta\max(V_X-V_{TH0},0)^2
 =I_{REF}+(V_Y-V_X)/R_2,\qquad
@@ -26,7 +26,7 @@ $$f(V_{Xf})=I_{REF}+\frac{V_{DD}-V_{Xf}}{R_1+R_2},\qquad
 V_{Yf}=V_{Xf}+\frac{R_2}{R_1+R_2}(V_{DD}-V_{Xf}).$$
 If the source sweep reaches $h(V_1)=V_{Xf}$, the on branch ends there. At cutoff $I_{D1}$ and its first derivatives vanish, so both voltages meet their plateaus continuously with zero slope. A cutoff beyond $3\ \mathrm{V}$ leaves the on branch throughout the requested sweep.
 
-The source and drain labels need care if $V_1$ later exceeds $V_{Yf}$. In that case $V_{Yf}<V_{DD}$ within the sweep, and the divider implies $V_{Xf}\le V_{Yf}$. The gate is below the lower channel terminal as well, so the device stays off. Before cutoff the forward-region law is consistent: at $V_Y=V_1<V_{Yf}$ the resistor-and-diode balance supplies positive current, whereas the device at zero drain-source voltage carries none.
+The source and drain labels need care if $V_1$ later exceeds $V_{Yf}$. Under conventional biasing with $V_{Xf}\le V_{DD}$, the divider gives $V_{Xf}\le V_{Yf}\le V_{DD}$, so when $V_1>V_{Yf}$ the lower channel terminal becomes Y and the gate satisfies $V_X-V_{Yf}\le0$, keeping $M_1$ off. Before cutoff the forward-region law is consistent: at $V_Y=V_1<V_{Yf}$ the resistor-and-diode balance supplies positive current, whereas the device at zero drain-source voltage carries none. Including Table 2.1 channel-length modulation ($\lambda=0.1\ \mathrm{V}^{-1}$) causes only minor quantitative shifts in the cutoff boundary and plateau levels without changing the qualitative behavior.
 
 ### Example and region checks
 

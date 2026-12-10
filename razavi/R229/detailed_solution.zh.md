@@ -2,7 +2,7 @@
 
 ### 由标称电流确定分压比
 
-栅极不吸收直流电流，且源极接地。令 $\beta_{300}=(\mu_n C_{ox})_{300}(W/L)_1=(134\ \mu\mathrm{A/V^2})(100)=13.4\ \mathrm{mA/V^2}$。由 $\lambda=0$ 的饱和平方律及题给迁移率关系，
+由教材共用条件与表 2.1 确定标称设计点为 $V_{DD,0}=3\ \mathrm{V}$、$V_{TH,0}=0.7\ \mathrm{V}$、$T_0=300\ \mathrm{K}$、$I_{out,0}=0.5\ \mathrm{mA}$。栅极不吸收直流电流，源极按图接地，默认 NMOS 衬底接地（$V_{SB}=0$）且分压电阻比 $\alpha=R_2/(R_1+R_2)$ 与温度无关。由表 2.1（`UO` $=350\ \mathrm{cm^2/V/s}$、`TOX` $=9\times10^{-9}\ \mathrm{m}$）与 $\varepsilon_{ox}=3.9\varepsilon_0\approx3.453\times10^{-11}\ \mathrm{F/m}$ 得 $C_{ox}=\varepsilon_{ox}/t_{ox}\approx3.837\ \mathrm{mF/m^2}$、$(\mu_n C_{ox})_{300}\approx134.3\ \mu\mathrm{A/V^2}\approx134\ \mu\mathrm{A/V^2}$。结合 $(W/L)_1=50/0.5=100$，令 $\beta_{300}=(\mu_n C_{ox})_{300}(W/L)_1\approx(134\ \mu\mathrm{A/V^2})(100)=13.4\ \mathrm{mA/V^2}$（保留 $134.3\ \mu\mathrm{A/V^2}$ 时各角点电流差异小于 $0.3\%$）。由 $\lambda=0$ 的饱和平方律及题给迁移率关系，
 $$
 V_{GS}=\alpha V_{DD},\qquad \alpha=\frac{R_2}{R_1+R_2},\qquad
 I_{out}=\frac{\beta_{300}}{2}\left(\frac{T}{300\ \mathrm{K}}\right)^{-3/2}(\alpha V_{DD}-V_{TH})^2.

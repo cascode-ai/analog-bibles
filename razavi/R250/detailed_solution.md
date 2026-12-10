@@ -2,7 +2,7 @@
 
 ### Express both voltages in terms of the diode node
 
-The resistor $R_1$ returns to the swept source $V_1$. The other supply feeds the ideal current source. With grounded sources and bulks, $M_2$ is diode-connected and its current is
+Let $\beta=\mu_n C_{ox}(W/L)$ for the two identical NMOS transistors, take $V_{TH}=0.7\ \mathrm{V}$ from Table 2.1, and neglect channel-length modulation ($\lambda=0$) for the first-order sketch. The resistor $R_1$ returns to the swept source $V_1$. The other supply feeds the ideal current source. With grounded sources and bulks, $M_2$ is diode-connected and its current is
 $$f(V_X)=\tfrac12\beta \max(V_X-V_{TH},0)^2.$$
 KCL at X and Y gives, respectively,
 $$
@@ -36,7 +36,7 @@ $$\frac{dV_Y}{dV_1}=
 \frac{dV_X}{dV_1}=\frac{dV_Y/dV_1}{1+g_mR_2}.$$
 These expressions explain the slower rise of $V_X$, and the approximate slope $R_2/(R_2+2R_1)$ of $V_Y$ for large $g_mR_2$.
 
-At a crossing $R_2$ carries zero current, so $f(V_X)=I_{REF}$ and $M_1$ is saturated at $V_Y=V_X$. Therefore $V_X=V_{TH}+\sqrt{2I_{REF}/\beta}$ and $V_1=V_X+R_1 I_{REF}$. The monotonic diode current and the first node equation specify the ordering on either side of this crossing, even if it lies outside the sweep.
+At a crossing $R_2$ carries zero current, so $f(V_X)=I_{REF}$ and $M_1$ is saturated at $V_Y=V_X$. Therefore $V_X=V_{TH}+\sqrt{2I_{REF}/\beta}$ and $V_1=V_X+R_1 I_{REF}$. The monotonic diode current and the first node equation specify the ordering on either side of this crossing, even if it lies outside the sweep. Including Table 2.1 channel-length modulation ($\lambda=0.1\ \mathrm{V}^{-1}$), both devices still share equal $V_{DS}$ at $V_X=V_Y$, so the zero-$R_2$-current crossing still strictly exists and the ordering on both sides is unchanged, with only a slight shift in coordinates.
 
 ### Example used in the plot
 

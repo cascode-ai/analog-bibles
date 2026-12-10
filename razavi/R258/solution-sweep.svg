@@ -58,7 +58,7 @@
  <text x="302.495" y="678" font-size="16">Reference current I<tspan y="682" font-size="70%">REF</tspan><tspan y="678"> (mA)</tspan></text>
  <text x="-49.349" y="538.5" font-size="16" transform="rotate(-90 35 538.5)">Output current I<tspan y="542.5" font-size="70%">out</tspan><tspan y="538.5"> (mA)</tspan></text>
  <line x1="113" x2="144" y1="709" y2="709" stroke="#086c9a" stroke-width="2.7"/><text x="155" y="714" font-size="15">V<tspan y="718" font-size="70%">X</tspan></text><line x1="218" x2="249" y1="709" y2="709" stroke="#a44d25" stroke-width="2.7"/><text x="260" y="714" font-size="15">V<tspan y="718" font-size="70%">A</tspan></text><line x1="323" x2="354" y1="709" y2="709" stroke="#25816c" stroke-width="2.7" stroke-dasharray="5 4"/><text x="365" y="714" font-size="15">V<tspan y="718" font-size="70%">B</tspan></text><g font-size="14">
-  <text x="113" y="741">Example · V<tspan y="745" font-size="70%">b</tspan><tspan y="741"> = 1.50 V</tspan></text><text x="355" y="741">β<tspan y="745" font-size="70%">12</tspan><tspan y="741"> = β</tspan><tspan y="745" font-size="70%">34</tspan><tspan y="741"> = 5.36 mA/V²</tspan></text>
+  <text x="113" y="741" font-size="13.5">Example (M₁ = M₂, M₃ = M₄, λ = 0) · V<tspan y="745" font-size="70%">b</tspan><tspan y="741"> = 1.50 V · β</tspan><tspan y="745" font-size="70%">12</tspan><tspan y="741"> = β</tspan><tspan y="745" font-size="70%">34</tspan><tspan y="741"> = 5.36 mA/V²</tspan></text>
   <text x="113" y="766">Lower-pair transition 0.349 mA · X reaches supply 1.222 mA</text>
   <text x="113" y="791">Light blue: ideal continuation with X above the supply</text>
   <text x="113" y="816">Gray region: no finite solution from 1.715 mA</text></g>

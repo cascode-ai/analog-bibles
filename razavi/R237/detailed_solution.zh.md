@@ -4,9 +4,9 @@
 
 ### 第 1 步 — $V_X$ 与两个过驱动电压
 
-$(W/L)_1 = (W/L)_2 = 20/0.5 = 40$，$(W/L)_0 = (W/L)_3 = 60/0.5 = 120$。只需分析题目指定的基准支路。$M_1$ 和 $M_0$ 都流过 $I_{REF} = 100\ \mu\mathrm A$。
+$(W/L)_1 = (W/L)_2 = 20/0.5 = 40$，$(W/L)_0 = (W/L)_3 = 60/0.5 = 120$。在该低压共源共栅电流镜中，$V_b$ 的可接受范围即为同时保证基准支路 $M_0$、$M_1$ 饱和的区间（当输出端电压余度足够时，这也同时保证匹配的输出下管 $M_2$ 饱和）。$M_1$ 和 $M_0$ 均流过 $I_{REF} = 100\ \mu\mathrm A$，按常规 CMOS 工艺约定所有 NMOS 衬底接地。
 
-忽略沟道长度调制时，饱和平方律为 $I_D=\mu_n C_{ox}(W/L)V_{ov}^2/2$。分别解出两管的过驱动电压。
+由表 2.1（`UO = 350 cm^2/V/s`，`TOX = 9e-9 m`）及 $\varepsilon_{ox}=3.9\varepsilon_0$，得 $C_{ox}=\varepsilon_{ox}/t_{ox}\approx3.84\times10^{-3}\ \mathrm{F/m^2}$，从而 $\mu_n C_{ox}\approx134.3\approx134\ \mu\mathrm{A/V^2}$。作直流偏置一阶近似（忽略表 2.1 的 $\lambda=0.1\ \mathrm{V^{-1}}$，其对边界的偏移不足 $9\ \mathrm{mV}$），饱和平方律为 $I_D=\mu_n C_{ox}(W/L)V_{ov}^2/2$。分别解出两管的过驱动电压。
 
 $$V_{ov1} = \sqrt{\frac{2(100\ \mu\mathrm{A})}{(134\ \mu\mathrm{A/V^2})(40)}} = \sqrt{0.03731\ \mathrm{V^2}} = 0.193\ \mathrm{V}, \qquad V_X = V_{GS1} = 0.7 + 0.193 = 0.893\ \mathrm{V}$$
 
@@ -54,4 +54,4 @@ $$V_{b,max} = V_A + V_{TH0} + V_{ov0} \approx 1.750\ \mathrm{V} .$$
 
 $$V_{b,min} = V_{ov1} + 0.7 + V_{ov0} \approx 1.005\ \mathrm{V}, \qquad V_{b,max} = V_X + 0.7 = 1.593\ \mathrm{V} .$$
 
-体效应使上下两个界限都升高：在下限处升高 44 mV（此时 $V_{SB0}$ 较小），在上限处升高 157 mV（此时它较大）。
+体效应使上下两个界限都升高：在下限处升高 44 mV（此时 $V_{SB0}$ 较小），在上限处升高 157 mV（此时它较大）。若保留表 2.1 的 $\lambda=0.1\ \mathrm{V^{-1}}$，算得 $V_X\approx0.886$–$0.891\ \mathrm V$、$V_b\in[1.042,\ 1.742]\ \mathrm V$，验证 $\lambda=0$ 一阶近似的误差不足 $9\ \mathrm{mV}$。

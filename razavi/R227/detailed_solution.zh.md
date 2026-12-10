@@ -4,7 +4,7 @@
 
 ### 第 1 步 — 标称过驱动电压
 
-空载分压器给出 $V_{GS}=V_{DD}R_2/(R_1+R_2)$。用 $V_{ov,0}$ 和 $I_{out,0}$ 分别表示标称过驱动电压和电流。$\lambda=0$ 时，饱和区模型为 $I_{out}=\tfrac12\mu_n C_{ox}(W/L)(V_{GS}-V_{TH})^2$。在标称工作点取正根，得到
+源极按图接地，默认 NMOS 衬底接地（$V_{SB}=0$），故标称阈值为 $V_{TH0}=0.7\ \mathrm{V}$。空载分压器给出 $V_{GS}=V_{DD}R_2/(R_1+R_2)$。由表 2.1（`UO` $=350\ \mathrm{cm^2/V/s}$、`TOX` $=9\times10^{-9}\ \mathrm{m}$）与 $\varepsilon_{ox}=3.9\varepsilon_0\approx3.453\times10^{-11}\ \mathrm{F/m}$ 得 $C_{ox}=\varepsilon_{ox}/t_{ox}\approx3.837\ \mathrm{mF/m^2}$、$\mu_n C_{ox}\approx134.3\ \mu\mathrm{A/V^2}\approx134\ \mu\mathrm{A/V^2}$。用 $V_{ov,0}$ 和 $I_{out,0}$ 分别表示标称过驱动电压和电流。$\lambda=0$ 且 $W/L=50/0.5=100$ 时，饱和区模型为 $I_{out}=\tfrac12\mu_n C_{ox}(W/L)(V_{GS}-V_{TH})^2$。在标称工作点取正根，得到
 
 $$V_{ov,0}=\sqrt{\frac{2I_{out,0}}{\mu_n C_{ox}(W/L)}}
 =\sqrt{\frac{2(0.5\ \mathrm{mA})}{(134\ \mu\mathrm{A/V^2})(100)}}

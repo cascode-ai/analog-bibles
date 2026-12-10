@@ -1,3 +1,11 @@
-在 [图 1] 所示电路中，$M_1$ 的栅极由接在 $V_{DD}$ 上的电阻分压器 $R_1$–$R_2$ 偏置。$(W/L)_1 = 50\ \mu\mathrm{m}/0.5\ \mu\mathrm{m}$（有效尺寸），$\lambda = 0$，且 $M_1$ 工作在饱和区（saturation region）。电阻的取值使得 $V_{DD} = 3$ V 时 $I_{out} = 0.5$ mA。计算 $I_{out}$ 对 $V_{DD}$ 的灵敏度（sensitivity），其定义为 $\partial I_{out}/\partial V_{DD}$ 并对 $I_{out}$ 归一化。
+在图 5.2 中，假设 $(W/L)_1 = 50/0.5$，$\lambda = 0$，$I_{out} = 0.5\text{ mA}$，且 $M_1$ 工作在饱和区。计算 $I_{out}$ 对 $V_{DD}$ 的灵敏度，定义为 $\partial I_{out}/\partial V_{DD}$ 并对 $I_{out}$ 归一化。
 
-器件参数：NMOS 的 $\mu_nC_{ox} = 134\ \mu\mathrm{A/V^2}$，$V_{TH} = 0.7$ V，源极和衬底（bulk）均接地。
+**教材共用条件：** 除非另有说明，请使用表 2.1 所示的器件参数，并在需要时假设 $V_{DD} = 3\text{ V}$。所有器件尺寸均为有效值，单位为微米。
+
+表 2.1（本题相关 NMOS 参数）：Level 1 SPICE 模型。
+
+| 参数 | NMOS | 单位 | 含义 |
+| --- | --- | --- | --- |
+| `VTO` | `0.7` | V | $V_{SB}$ 为零时的阈值电压 |
+| `UO` | `350` | $\mathrm{cm}^2/\mathrm{V}/\mathrm{s}$ | 沟道迁移率 |
+| `TOX` | `9e-9` | m | 栅氧化层厚度 |

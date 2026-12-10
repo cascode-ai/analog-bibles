@@ -2,7 +2,7 @@
 
 ### 1. Find X from the reference branch
 
-The source and bulk of diode-connected $M_2$ are grounded. For $0\le V_{DD}\le V_{TH0}=0.7\ \mathrm V$, both devices are off and $V_X=V_Y=V_{DD}$. For $V_{DD}>V_{TH0}$, $M_2$ is saturated and $I_2=\beta(V_X-V_{TH0})^2/2$. Substituting in $V_{DD}=V_X+R_1I_2$ gives a quadratic in the overdrive $V_X-V_{TH0}$. Taking its positive root gives the expression for $V_X$ below.
+Let $\beta=\mu_n C_{ox}(W/L)$ for both identical NMOS transistors, and assume both bulks are grounded under standard CMOS biasing, with Table 2.1 parameters $V_{TH0}=0.7\ \mathrm V$, $\gamma=0.45\ \mathrm{V}^{1/2}$, and $2|\phi_F|=0.9\ \mathrm V$. For the first-order sketch, neglect channel-length modulation ($\lambda=0$). The source and bulk of diode-connected $M_2$ are grounded. For $0\le V_{DD}\le V_{TH0}=0.7\ \mathrm V$, both devices are off and $V_X=V_Y=V_{DD}$. For $V_{DD}>V_{TH0}$, $M_2$ is saturated and $I_2=\beta(V_X-V_{TH0})^2/2$. Substituting in $V_{DD}=V_X+R_1I_2$ gives a quadratic in the overdrive $V_X-V_{TH0}$. Taking its positive root gives the expression for $V_X$ below.
 
 ### 2. Solve for the current in the degenerated branch
 
@@ -28,7 +28,7 @@ V_Y>V_X>V_X-V_{TH1}
 \quad\Longrightarrow\quad
 V_{DS1}=V_Y-V_{SB1}>V_X-V_{SB1}-V_{TH1}=V_{OV1}.
 $$
-Canceling the common $V_{SB1}$ shows that the saturation test is $V_Y\ge V_X-V_{TH1}$. Thus $M_1$ stays saturated throughout conduction.
+Canceling the common $V_{SB1}$ shows that the saturation test is $V_Y\ge V_X-V_{TH1}$. Thus $M_1$ stays saturated throughout conduction. Even with Table 2.1 channel-length modulation ($\lambda=0.1\ \mathrm{V}^{-1}$), if $V_Y\le V_X$ were assumed then $M_1$ would have both smaller $V_{GS}$ and smaller $V_{DS}$ (and higher $V_{TH1}$) than $M_2$, forcing $I_1<I_2$ and hence $V_Y=V_{DD}-R_1I_1>V_{DD}-R_1I_2=V_X$, a contradiction; therefore $\lambda>0$ only lowers $V_Y$ slightly while $V_X<V_Y<V_{DD}$ and $M_1$ saturation remain strictly valid.
 
 ### 3. Slopes and example
 

@@ -6,7 +6,7 @@
 
 ### 导通区与节点电压
 
-对 X、Y 点分别列基尔霍夫电流定律（KCL），取 $R_2$ 的电流方向为从 X 到 Y。将分流项移至同侧后，两式相减得到
+令相同 NMOS 器件（源极与衬底均接地，故 $V_{SB}=0$、$V_{TH}=0.7\ \mathrm{V}$）的跨导参数为 $\beta=\mu_n C_{ox}(W/L)$，并先采用忽略沟道长度调制（$\lambda=0$）的一阶平方律模型。对 X、Y 点分别列基尔霍夫电流定律（KCL），取 $R_2$ 的电流方向为从 X 到 Y。将分流项移至同侧后，两式相减得到
 $$
 \frac{V_{DD}-V_X}{R_1}=I_{D2}+\frac{V_X-V_Y}{R_2},\qquad
 \frac{V_{DD}-V_Y}{R_1}+\frac{V_X-V_Y}{R_2}=I_{D1}.
@@ -26,7 +26,7 @@ $$
 V_X=V_Y=
 \begin{cases}
 V_{DD},&0\le V_{DD}\le V_{TH},\\[2pt]
-V_{TH}+\dfrac{\sqrt{1+2\beta R_1(V_{DD}-V_{TH})}-1}{\beta R_1},&V_{TH}<V_{DD}\le 3\ \mathrm{V},
+V_{TH}+\dfrac{\sqrt{1+2\beta R_1(V_{DD}-V_{TH})}-1}{\beta R_1},&V_{DD}>V_{TH},
 \end{cases}
 \qquad V_{TH}=0.7\ \mathrm{V}.
 $$
@@ -37,6 +37,6 @@ $$\frac{dV_X}{dV_{DD}}=\frac{dV_Y}{dV_{DD}}=\frac{1}{1+\beta R_1 w}=\frac{1}{\sq
 
 在阈值处，左右两段的值均为 0.7 V，左右斜率均为 1。超过阈值后，斜率随电源电压升高而降低，曲线继续上升。
 
-图中取示例参数 $\beta R_1=10\ \mathrm{V^{-1}}$。 将 $V_{DD}=3\ \mathrm{V}$ 代入上式，得 $V_X=V_Y\approx1.286\ \mathrm{V}$。 该结果与正的 $R_2$ 取值无关。
+图中取示例参数 $\beta R_1=10\ \mathrm{V^{-1}}$（$\lambda=0$），并按教材默认电源绘制至 $V_{DD}=3\ \mathrm{V}$。将 $V_{DD}=3\ \mathrm{V}$ 代入上式，得 $V_X=V_Y\approx1.286\ \mathrm{V}$。该结果与正的 $R_2$ 取值无关。即使计入表 2.1 的 $\lambda=0.1\ \mathrm{V^{-1}}$，只要 $V_Y\ne V_X$，差值方程 $(V_Y-V_X)(1/R_1+2/R_2)=I_{D2}-I_{D1}$ 左右两侧仍必异号，故 $V_X=V_Y$ 与 $I_{R2}=0$ 依然严格成立，仅导通段略微下移。
 
 ![两节点电压随电源电压的关系，两条曲线完全重合](/q/R244/solution-node-voltages.zh.svg)
