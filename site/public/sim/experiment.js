@@ -138,3 +138,41 @@ export function alignForDisplay(baseline, current, trace) {
   };
   return [axis, values(baseline), values(current)];
 }
+
+const siPrefixes = [
+  [1e12, "T"],
+  [1e9, "G"],
+  [1e6, "M"],
+  [1e3, "k"],
+  [1, ""],
+  [1e-3, "m"],
+  [1e-6, "µ"],
+  [1e-9, "n"],
+  [1e-12, "p"],
+];
+
+export function formatSiTick(value, precision = 3) {
+  if (value == null || !Number.isFinite(value)) return "";
+  if (value === 0) return "0";
+  const abs = Math.abs(value);
+  if (abs >= 0.01 && abs < 1) return Number(value.toPrecision(precision)).toString();
+  for (const [scale, prefix] of siPrefixes) {
+    if (abs >= scale * (1 - 1e-12)) {
+      return Number((value / scale).toPrecision(precision)).toString() + prefix;
+    }
+  }
+  return value.toExponential(1);
+}
+
+export function formatSiUnit(value, unit, precision = 5) {
+  if (value == null || !Number.isFinite(value)) return "";
+  if (value === 0) return "0 " + unit;
+  const abs = Math.abs(value);
+  if (abs >= 0.01 && abs < 1) return Number(value.toPrecision(precision)).toString() + " " + unit;
+  for (const [scale, prefix] of siPrefixes) {
+    if (abs >= scale * (1 - 1e-12)) {
+      return Number((value / scale).toPrecision(precision)).toString() + " " + prefix + unit;
+    }
+  }
+  return value.toExponential(Math.max(1, precision - 1)) + " " + unit;
+}

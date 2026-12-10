@@ -131,13 +131,35 @@ fs.writeFileSync(path.join(dist, files.searchZh.slice(1)), searchZh);
 // (if renamed) or the existing site/public/index.html template.
 const spaTemplate = fs.existsSync(path.join(dist, "browse.html")) ? "browse.html" : "index.html";
 let html = fs.readFileSync(path.join(dist, spaTemplate), "utf8");
+const hashedAssets = {};
 for (const name of ["app.js", "style.css"]) {
   const data = fs.readFileSync(path.join(dist, name));
   const [base, ext] = name.split(".");
   const hashed = `/assets/${base}.${hash(data)}.${ext}`;
   fs.writeFileSync(path.join(dist, hashed.slice(1)), data);
+  hashedAssets[name] = hashed;
   html = html.replace(`"/${name}"`, `"${hashed}"`);
 }
+// Content-hash the Simulation Lab's ngspice WASM and startup script under /assets/
+// so Cloudflare Serves them with immutable long-term caching.
+const simWasmSrc = path.join(dist, "sim/vendor/ngspice.wasm");
+const simSpinitSrc = path.join(dist, "sim/vendor/spinit");
+const simWasmData = fs.readFileSync(simWasmSrc);
+const simSpinitData = fs.readFileSync(simSpinitSrc);
+const simAssets = {
+  wasm: `/assets/ngspice.${hash(simWasmData)}.wasm`,
+  spinit: `/assets/spinit.${hash(simSpinitData)}.txt`,
+};
+fs.writeFileSync(path.join(dist, simAssets.wasm.slice(1)), simWasmData);
+fs.writeFileSync(path.join(dist, simAssets.spinit.slice(1)), simSpinitData);
+fs.rmSync(simWasmSrc);
+fs.rmSync(simSpinitSrc);
+const simHtmlPath = path.join(dist, "sim/index.html");
+let simHtml = fs.readFileSync(simHtmlPath, "utf8");
+simHtml = simHtml
+  .replace('href="/style.css"', `href="${hashedAssets["style.css"]}"`)
+  .replace('<meta charset="utf-8">', `<meta charset="utf-8">\n  <script>window.AB_SIM=${JSON.stringify(simAssets)};</script>`);
+fs.writeFileSync(simHtmlPath, simHtml);
 const chapterTitlesJson = JSON.stringify(chapterTitles).replaceAll("<", "\\u003c");
 // The official Actions workflow builds the commit checked out for this run.
 const releaseCommit = process.env.GITHUB_REPOSITORY === "cascode-ai/analog-bibles" &&

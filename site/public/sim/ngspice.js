@@ -1,16 +1,29 @@
 import createNgspice from "./vendor/ngspice.mjs";
 
-export async function runNgspice(deck, count, wasmBinary, startup) {
+export async function runNgspice(deck, count, wasmSource, startup) {
   const log = [];
   const record = (line) => {
     if (log.length < 100) log.push(String(line).slice(0, 400));
   };
-  const module = await createNgspice({
-    wasmBinary,
+  let failInstantiation;
+  const instantiationFailed = new Promise((_, reject) => { failInstantiation = reject; });
+  const options = {
     print: record,
     printErr: record,
     noInitialRun: true,
-  });
+  };
+  if (wasmSource instanceof WebAssembly.Module) {
+    options.instantiateWasm = (imports, receiveInstance) => {
+      WebAssembly.instantiate(wasmSource, imports).then(
+        (instance) => receiveInstance(instance, wasmSource),
+        (error) => failInstantiation(error),
+      );
+      return {};
+    };
+  } else {
+    options.wasmBinary = wasmSource;
+  }
+  const module = await Promise.race([createNgspice(options), instantiationFailed]);
   const { FS } = module;
   FS.writeFile("/proc/meminfo", "MemTotal: 131072 kB\nMemFree: 131072 kB\nMemAvailable: 131072 kB\n");
   FS.mkdirTree("/usr/local/share/ngspice/scripts");

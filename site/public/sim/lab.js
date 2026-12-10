@@ -1,13 +1,25 @@
 import uPlot from "./vendor/uPlot.esm.js";
-import { alignForDisplay, composeDeck, composeTestbench, maxRawBytes, readCanvasRaw } from "./experiment.js";
+import {
+  alignForDisplay,
+  composeDeck,
+  composeTestbench,
+  formatSiTick,
+  formatSiUnit,
+  maxRawBytes,
+  readCanvasRaw,
+} from "./experiment.js";
 
 const $ = (id) => document.getElementById(id);
 const query = new URLSearchParams(location.search);
 const getStored = (key) => {
   try { return localStorage.getItem(key); } catch { return null; }
 };
-const language = query.get("lang") || getStored("ab.lang");
-const zh = language === "zh";
+const setStored = (key, value) => {
+  try { localStorage.setItem(key, value); } catch {}
+};
+const queryLang = query.get("lang");
+const storedLang = getStored("ab.lang") || getStored("analog-bibles-lang");
+let zh = queryLang === "zh" || (queryLang !== "en" && storedLang === "zh");
 const label = (english, chinese) => zh ? chinese : english;
 const words = {
   back: ["Back to problem", "返回题目"],
@@ -26,9 +38,6 @@ const words = {
   "project-download": ["Download Canvas project", "下载 Canvas 工程"],
   copy: ["Copy deck", "复制网表"],
 };
-for (const [id, text] of Object.entries(words)) $(id).textContent = label(...text);
-document.documentElement.lang = zh ? "zh" : "en";
-$("load-state").textContent = label("Loading simulation…", "正在加载实验…");
 
 const timeoutMs = 20_000;
 const plots = [];
@@ -37,6 +46,103 @@ let current = null;
 let imported = null;
 let active = null;
 let downloadURLs = [];
+let runSeq = 0;
+let simWorker = null;
+let workerSeeded = false;
+let runtimeAssetsPromise = null;
+let loadStatus = () => label("Loading simulation…", "正在加载实验…");
+let runStatus = () => "";
+let rawError = () => "";
+let refreshLoadedLanguage = null;
+
+function setRunStatus(render) {
+  runStatus = render;
+  $("run-state").textContent = render();
+}
+
+function setRawError(render) {
+  rawError = render;
+  const text = render();
+  $("raw-status").textContent = text;
+  $("raw-status").hidden = !text;
+}
+
+function applyLanguage() {
+  for (const [id, text] of Object.entries(words)) $(id).textContent = label(...text);
+  document.documentElement.lang = zh ? "zh-CN" : "en";
+  const switchText = zh ? "Switch to English" : "切换到中文";
+  const switchButton = $("lang-switch");
+  if (switchButton) {
+    switchButton.title = switchText;
+    switchButton.setAttribute("aria-label", switchText);
+    const switchLabel = $("lang-switch-label");
+    if (switchLabel) switchLabel.textContent = switchText;
+  }
+  const brand = $("brand");
+  if (brand) brand.href = zh ? "/zh/" : "/";
+  $("load-state").textContent = loadStatus();
+  $("run-state").textContent = runStatus();
+  const rawText = rawError();
+  $("raw-status").textContent = rawText;
+  $("raw-status").hidden = !rawText;
+  if (refreshLoadedLanguage) refreshLoadedLanguage();
+}
+
+$("lang-switch")?.addEventListener("click", () => {
+  zh = !zh;
+  const next = zh ? "zh" : "en";
+  setStored("ab.lang", next);
+  setStored("analog-bibles-lang", next);
+  try {
+    const url = new URL(location.href);
+    url.searchParams.set("lang", next);
+    history.replaceState(null, "", url);
+  } catch {}
+  applyLanguage();
+});
+
+applyLanguage();
+
+function loadRuntimeAssets() {
+  if (!runtimeAssetsPromise) {
+    const wasmUrl = window.AB_SIM?.wasm ?? new URL("./vendor/ngspice.wasm", import.meta.url).href;
+    const spinitUrl = window.AB_SIM?.spinit ?? new URL("./vendor/spinit", import.meta.url).href;
+    runtimeAssetsPromise = Promise.all([
+      fetch(wasmUrl).then(async (response) => {
+        if (!response.ok) throw new Error("ngspice asset: " + response.status);
+        if (typeof WebAssembly.compileStreaming === "function") {
+          try { return await WebAssembly.compileStreaming(response.clone()); } catch {}
+        }
+        return WebAssembly.compile(await response.arrayBuffer());
+      }),
+      fetch(spinitUrl).then((response) => {
+        if (!response.ok) throw new Error("ngspice asset: " + response.status);
+        return response.text();
+      }),
+    ]).then(([wasmModule, spinit]) => ({ wasmModule, spinit }))
+      .catch((error) => {
+        runtimeAssetsPromise = null;
+        throw error;
+      });
+  }
+  return runtimeAssetsPromise;
+}
+
+function resetWorker() {
+  if (simWorker) {
+    simWorker.terminate();
+    simWorker = null;
+  }
+  workerSeeded = false;
+}
+
+function getWorker() {
+  if (!simWorker) {
+    simWorker = new Worker(new URL("./worker.js", import.meta.url), { type: "module" });
+    workerSeeded = false;
+  }
+  return simWorker;
+}
 
 function setDownload(id, source, filename) {
   const url = URL.createObjectURL(new Blob([source], { type: "text/plain" }));
@@ -167,10 +273,7 @@ function redraw(config) {
             grid: { stroke: grid },
             ...(spec.log ? {
               space: 68,
-              values: (_chart, ticks) => ticks.map((value) =>
-                value == null ? "" : new Intl.NumberFormat(zh ? "zh" : "en", {
-                  notation: "compact", maximumSignificantDigits: 2,
-                }).format(value)),
+              values: (_chart, ticks) => ticks.map((value) => formatSiTick(value)),
             } : {}),
           },
           { stroke: muted, grid: { stroke: grid }, size: 51 },
@@ -180,7 +283,9 @@ function redraw(config) {
         hooks: { setCursor: [(chart) => {
           const i = chart.cursor.idx;
           output.textContent = i == null ? "" : [
-            spec.x + " " + format(chart.data[0][i]) + " " + spec.xUnit,
+            spec.x + " " + (spec.log
+              ? formatSiUnit(chart.data[0][i], spec.xUnit)
+              : format(chart.data[0][i]) + " " + spec.xUnit),
             ...chart.data.slice(1).flatMap((values, run) => values[i] == null ? [] : [
               (baseline && run === 0 ? label("Reference", "参考")
                 : imported ? label("Canvas", "Canvas") : label("Last run", "上次运行")) +
@@ -203,14 +308,22 @@ new ResizeObserver(() => {
 
 async function read(url, json = false) {
   const response = await fetch(url);
-  if (!response.ok) throw new Error(label("Simulation files are unavailable.", "暂时无法读取实验文件。"));
+  if (!response.ok) {
+    const error = new Error(label("Simulation files are unavailable.", "暂时无法读取实验文件。"));
+    error.render = () => label("Simulation files are unavailable.", "暂时无法读取实验文件。");
+    throw error;
+  }
   return json ? response.json() : response.text();
 }
 
 async function loadExperiment() {
   const id = query.get("q");
   const catalog = await read("/sim/experiments.json", true);
-  if (!Object.hasOwn(catalog, id)) throw new Error(label("Choose a simulation from a problem.", "请通过题目进入仿真。"));
+  if (!Object.hasOwn(catalog, id)) {
+    const error = new Error(label("Choose a simulation from a problem.", "请通过题目进入仿真。"));
+    error.render = () => label("Choose a simulation from a problem.", "请通过题目进入仿真。");
+    throw error;
+  }
 
   const base = "/sim/data/" + encodeURIComponent(id) + "/";
   const [config, circuit, template] = await Promise.all([
@@ -218,20 +331,11 @@ async function loadExperiment() {
   ]);
   const { book, ex } = catalog[id];
   const bookName = book === "gray" ? "Gray" : book === "razavi" ? "Razavi" : "Allen";
-  $("problem").textContent = bookName + " · " + label("Problem ", "习题 ") + ex;
-  $("title").textContent = zh ? config.zh : config.title;
-  document.title = $("title").textContent + " · Analog Bibles";
+  const isTableOnly = config.plots.every((plot) => plot.table);
   $("analysis").textContent = config.analysis;
-  if (config.plots.every((plot) => plot.table)) {
-    $("results-title").textContent = label("Operating point and measurements", "工作点与测量值");
-    $("show-default").textContent = label("Reveal reference", "显示参考结果");
-    $("import-raw").textContent = label("Import Canvas result", "导入 Canvas 结果");
-  }
   const diagram = document.createElement("img");
   diagram.src = config.schematic.startsWith("/") ? config.schematic : base + config.schematic;
-  diagram.alt = label("Circuit schematic", "电路原理图") + " · " + $("title").textContent;
   $("schematic").append(diagram);
-  $("back").href = "/browse?" + new URLSearchParams({ scope: book, id, lang: zh ? "zh" : "en" });
   if (config.project) {
     $("project-download").href = base + config.project;
     $("project-download").hidden = false;
@@ -246,7 +350,6 @@ async function loadExperiment() {
     input.type = "number";
     input.id = "parameter-" + parameter.id;
     caption.htmlFor = input.id;
-    caption.textContent = (zh ? parameter.zh : parameter.label) + " (" + parameter.id + ")";
     input.defaultValue = parameter.value;
     input.min = parameter.min;
     input.max = parameter.max;
@@ -255,8 +358,34 @@ async function loadExperiment() {
     group.append(input, parameter.unit);
     row.append(caption, group);
     $("parameters").append(row);
-    return { id: parameter.id, input };
+    return { id: parameter.id, parameter, caption, input };
   });
+
+  function updateDeckTitle() {
+    $("deck-title").textContent = current ? label("Last run’s executable deck", "上次运行的可执行网表")
+      : active ? label("Running deck", "正在执行的网表") : label("Executable deck", "可执行网表");
+  }
+
+  function applyExperimentLanguage(shouldRedraw = true) {
+    $("problem").textContent = bookName + " · " + label("Problem ", "习题 ") + ex;
+    $("title").textContent = zh ? config.zh : config.title;
+    document.title = $("title").textContent + " · Analog Bibles";
+    if (isTableOnly) {
+      $("results-title").textContent = label("Operating point and measurements", "工作点与测量值");
+      $("show-default").textContent = label("Reveal reference", "显示参考结果");
+      $("import-raw").textContent = label("Import Canvas result", "导入 Canvas 结果");
+    }
+    diagram.alt = label("Circuit schematic", "电路原理图") + " · " + $("title").textContent;
+    $("back").href = "/browse?" + new URLSearchParams({ scope: book, id, lang: zh ? "zh" : "en" });
+    parameters.forEach(({ parameter, caption }) => {
+      caption.textContent = (zh ? parameter.zh : parameter.label) + " (" + parameter.id + ")";
+    });
+    updateDeckTitle();
+    if (shouldRedraw) redraw(config);
+  }
+
+  refreshLoadedLanguage = () => applyExperimentLanguage(true);
+  applyExperimentLanguage(false);
 
   function inputs() {
     const values = Object.fromEntries(parameters.map(({ id, input }) => [id, input.value]));
@@ -273,19 +402,18 @@ async function loadExperiment() {
     setDownload("bench-download", snapshot.testbench, "testbench.cir");
     setDownload("deck-download", snapshot.deck, id + ".cir");
     $("deck").textContent = snapshot.deck;
-    $("deck-title").textContent = current ? label("Last run’s executable deck", "上次运行的可执行网表")
-      : active ? label("Running deck", "正在执行的网表") : label("Executable deck", "可执行网表");
+    updateDeckTitle();
   }
 
-  function finish(run, message) {
+  function finish(run, messageRender, { terminate = false } = {}) {
     if (active !== run) return false;
-    run.worker.terminate();
+    if (terminate) resetWorker();
     clearTimeout(run.timer);
     active = null;
     rawButton.disabled = false;
     $("run").disabled = false;
     $("cancel").disabled = true;
-    $("run-state").textContent = message;
+    setRunStatus(messageRender);
     return true;
   }
 
@@ -304,9 +432,10 @@ async function loadExperiment() {
   const study = query.get("study") === "1" || getStored("ab.studyMode") === "1";
   if (!study || query.get("reference") === "1") await loadReference();
   else $("show-default").hidden = false;
-  $("show-default").onclick = () => loadReference().catch((error) => { $("run-state").textContent = error.message; });
+  $("show-default").onclick = () => loadReference().catch((error) => {
+    setRunStatus(error.render ?? (() => error.message));
+  });
 
-  const rawStatus = $("raw-status");
   const rawButton = $("import-raw");
   const rawInput = $("raw-file");
   rawButton.hidden = !config.plots[0]?.raw;
@@ -320,21 +449,24 @@ async function loadExperiment() {
     $("reset").disabled = true;
     try {
       if (file.size > maxRawBytes) {
-        throw new Error(label("The RAW file exceeds 4 MB.", "RAW 文件超过 4 MB。"));
+        const error = new Error("RAW too large");
+        error.render = () => label("The RAW file exceeds 4 MB.", "RAW 文件超过 4 MB。");
+        throw error;
       }
       let waveforms;
       try {
         waveforms = readCanvasRaw(await file.text(), config);
       } catch {
-        throw new Error(label("Choose the ASCII out.raw from this experiment’s Canvas Testbench.",
-          "请选择此题 Canvas Testbench 导出的 ASCII out.raw。"));
+        const error = new Error("Invalid RAW");
+        error.render = () => label("Choose the ASCII out.raw from this experiment’s Canvas Testbench.",
+          "请选择此题 Canvas Testbench 导出的 ASCII out.raw。");
+        throw error;
       }
       imported = { waveforms, filename: file.name };
-      rawStatus.hidden = true;
+      setRawError(() => "");
       redraw(config);
     } catch (error) {
-      rawStatus.textContent = error.message;
-      rawStatus.hidden = false;
+      setRawError(error.render ?? (() => error.message));
     } finally {
       rawButton.disabled = false;
       $("run").disabled = false;
@@ -342,66 +474,78 @@ async function loadExperiment() {
     }
   };
 
-  $("controls").onsubmit = (event) => {
+  $("controls").onsubmit = async (event) => {
     event.preventDefault();
     if (active || rawButton.disabled) return;
-    const run = inputs();
-    try {
-      run.worker = new Worker(new URL("./worker.js", import.meta.url), { type: "module" });
-    } catch (error) {
-      $("run-state").textContent = error.message;
-      return;
-    }
+    const run = { ...inputs(), id: ++runSeq, startedAt: performance.now() };
     active = run;
     rawButton.disabled = true;
     $("run").disabled = true;
     $("cancel").disabled = false;
-    $("run-state").textContent = label("Running ngspice…", "ngspice 正在运行…");
+    setRunStatus(() => label("Running ngspice…", "ngspice 正在运行…"));
     if (!current) showFiles(run);
     run.timer = setTimeout(() => {
-      if (finish(run, label("Simulation timed out.", "仿真超时。"))) restoreFiles();
+      if (finish(run, () => label("Simulation timed out.", "仿真超时。"), { terminate: true })) restoreFiles();
     }, timeoutMs);
-    run.worker.onmessage = ({ data }) => {
+
+    let assets;
+    let worker;
+    try {
+      assets = await loadRuntimeAssets();
+      if (active !== run) return;
+      worker = getWorker();
+    } catch (error) {
+      if (finish(run, () => error.message, { terminate: true })) restoreFiles();
+      return;
+    }
+
+    worker.onmessage = ({ data }) => {
+      if (data.id !== run.id) return;
       if (data.error) {
-        if (finish(run, data.error)) restoreFiles();
+        if (finish(run, () => data.error)) restoreFiles();
         return;
       }
+      const seconds = ((performance.now() - run.startedAt) / 1000).toFixed(2);
       const changed = parameters.some(({ id, input }) => input.value !== run.values[id]);
-      if (!finish(run, label("Completed in ", "仿真完成，用时 ") + (data.duration / 1000).toFixed(2) + " s" +
+      if (!finish(run, () => label("Completed in ", "仿真完成，用时 ") + seconds + " s" +
         (changed ? label(" · Parameters changed. Run again to update.", " · 参数已修改，重新运行以更新波形。") : ""))) return;
       imported = null;
-      rawStatus.hidden = true;
+      setRawError(() => "");
       current = { ...run, waveforms: data.waveforms };
       showFiles(current);
       redraw(config);
     };
-    run.worker.onerror = () => {
-      if (finish(run, label("Could not start the simulator.", "无法启动仿真器。"))) restoreFiles();
+    worker.onerror = () => {
+      if (finish(run, () => label("Could not start the simulator.", "无法启动仿真器。"), { terminate: true })) restoreFiles();
     };
-    run.worker.postMessage({ deck: run.deck, plots: config.plots });
+    const payload = workerSeeded
+      ? { id: run.id, deck: run.deck, plots: config.plots }
+      : { id: run.id, deck: run.deck, plots: config.plots, wasmModule: assets.wasmModule, spinit: assets.spinit };
+    workerSeeded = true;
+    worker.postMessage(payload);
   };
 
   $("cancel").onclick = () => {
-    if (active && finish(active, label("Cancelled.", "已取消。"))) restoreFiles();
+    if (active && finish(active, () => label("Cancelled.", "已取消。"), { terminate: true })) restoreFiles();
   };
   $("reset").onclick = () => {
-    if (active) finish(active, "");
+    if (active) finish(active, () => "", { terminate: true });
     parameters.forEach(({ input }) => { input.value = input.defaultValue; });
     current = null;
     imported = null;
-    rawStatus.hidden = true;
-    $("run-state").textContent = "";
+    setRawError(() => "");
+    setRunStatus(() => "");
     showFiles(inputs());
     redraw(config);
   };
   $("controls").oninput = () => {
     if (active) return;
     if (!current && $("controls").checkValidity()) showFiles(inputs());
-    if (current) $("run-state").textContent = label("Run to update the waveforms.", "运行后更新波形。");
+    if (current) setRunStatus(() => label("Run to update the waveforms.", "运行后更新波形。"));
   };
   $("copy").onclick = () => navigator.clipboard.writeText($("deck").textContent).then(
-    () => { $("run-state").textContent = label("Deck copied.", "网表已复制。"); },
-    () => { $("run-state").textContent = label("Could not copy. Select the source or download it.", "无法复制，可手动选择源码或下载。"); },
+    () => { setRunStatus(() => label("Deck copied.", "网表已复制。")); },
+    () => { setRunStatus(() => label("Could not copy. Select the source or download it.", "无法复制，可手动选择源码或下载。")); },
   );
   $("load-state").hidden = true;
   $("lab").hidden = false;
@@ -409,4 +553,7 @@ async function loadExperiment() {
   redraw(config);
 }
 
-loadExperiment().catch((error) => { $("load-state").textContent = error.message; });
+loadExperiment().catch((error) => {
+  loadStatus = error.render ?? (() => error.message);
+  $("load-state").textContent = loadStatus();
+});

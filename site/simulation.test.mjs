@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
-import { composeDeck, composeTestbench, readWaveforms, alignForDisplay } from "./public/sim/experiment.js";
+import { composeDeck, composeTestbench, readWaveforms, alignForDisplay, formatSiTick, formatSiUnit } from "./public/sim/experiment.js";
 import { runNgspice } from "./public/sim/ngspice.js";
 import { startBrowser } from "./test-browser.mjs";
 
@@ -61,13 +61,23 @@ test("native ngspice and vendored WASM agree for all experiments", async () => {
   }
 });
 
-test("display preserves mismatched transient samples and rejects invalid parameters", () => {
+test("display preserves mismatched transient samples, formats SI ticks, and rejects invalid parameters", () => {
   const baseline = { axis: [0, 1, 2], traces: [[0, 1, 2]] };
   const current = { axis: [0, 1.5, 2], traces: [[0, 1.7, 3]] };
   assert.deepEqual(alignForDisplay(baseline, current, 0), [
     [0, 1, 1.5, 2], [0, 1, null, 2], [0, null, 1.7, 3],
   ]);
   assert.throws(() => composeTestbench(".param RD = 5000", [{id: "RD", min: 1, max: 20, scale: 1000}], { RD: 0 }));
+  assert.equal(formatSiTick(1), "1");
+  assert.equal(formatSiTick(100), "100");
+  assert.equal(formatSiTick(1e4), "10k");
+  assert.equal(formatSiTick(1e6), "1M");
+  assert.equal(formatSiTick(1e10), "10G");
+  assert.equal(formatSiTick(1e12), "1T");
+  assert.equal(formatSiTick(0.1), "0.1");
+  assert.equal(formatSiTick(1e-3), "1m");
+  assert.equal(formatSiUnit(1051, "Hz"), "1.051 kHz");
+  assert.equal(formatSiUnit(1e10, "Hz"), "10 GHz");
 });
 
 test("reader runs all analysis types and keeps Study reference hidden", async (t) => {
@@ -103,6 +113,29 @@ test("reader runs all analysis types and keeps Study reference hidden", async (t
   };
 
   await page.viewport(1366, 930);
+  // Verify homepage language links into Simulation Lab (EN and ZH).
+  const homeLinks = await (async () => {
+    await page.open("/browse?scope=gray&id=grsim-03-04&lang=en");
+    return page.evaluate(`(async () => {
+      const [enHtml, zhHtml] = await Promise.all([
+        fetch("/").then((r) => r.text()),
+        fetch("/zh/").then((r) => r.text()),
+      ]);
+      const parse = (html) => new DOMParser().parseFromString(html, "text/html").querySelector('a[href*="/sim/"]')?.getAttribute("href");
+      return { en: parse(enHtml), zh: parse(zhHtml) };
+    })()`);
+  })();
+  assert.match(homeLinks.en, /lang=en/);
+  assert.match(homeLinks.zh, /lang=zh/);
+
+  // Opening Chinese homepage link renders Chinese UI immediately.
+  await open(homeLinks.zh);
+  assert.equal(await page.evaluate("document.documentElement.lang"), "zh-CN");
+  assert.equal(await page.evaluate("document.querySelector('#run').textContent"), "运行");
+  assert.equal(await page.evaluate("document.querySelector('#lang-switch').getAttribute('aria-label')"), "Switch to English");
+  assert.match(await page.evaluate("document.querySelector('#back').getAttribute('href')"), /lang=zh/);
+
+  const studyStart = page.requests.length;
   await open("/browse?scope=gray&id=grsim-03-04&lang=en");
   await click("#study-mode");
   const studyLink = await page.evaluate("document.querySelector('[data-simulation]').getAttribute('href')");
@@ -111,21 +144,56 @@ test("reader runs all analysis types and keeps Study reference hidden", async (t
   await open(studyLink);
   assert.equal(await page.evaluate("document.querySelectorAll('.uplot').length"), 0);
   assert.equal(await page.evaluate("!document.querySelector('#show-default').hidden"), true);
-  assert.equal(page.requests.some(({ path }) => path.endsWith("/result.json")), false);
-  assert.equal(page.requests.some(({ path }) => path.endsWith("/ngspice.wasm")), false);
+  assert.equal(page.requests.slice(studyStart).some(({ path }) => path.endsWith("/result.json")), false);
+  assert.equal(page.requests.slice(studyStart).some(({ path }) => path.endsWith(".wasm")), false);
+  // Primary Run button must render with accent fill rather than secondary white surface.
+  const buttonColors = await page.evaluate(`(() => {
+    const runBg = getComputedStyle(document.querySelector("#run")).backgroundColor;
+    const resetBg = getComputedStyle(document.querySelector("#reset")).backgroundColor;
+    const probe = document.createElement("span");
+    probe.style.backgroundColor = "var(--accent)";
+    document.body.append(probe);
+    const accentBg = getComputedStyle(probe).backgroundColor;
+    probe.remove();
+    return { runBg, resetBg, accentBg };
+  })()`);
+  assert.equal(buttonColors.runBg, buttonColors.accentBg);
+  assert.notEqual(buttonColors.runBg, buttonColors.resetBg);
   const desktop = await run();
+  const wasmRequestsAfterFirst = page.requests.filter(({ path }) => path.endsWith(".wasm"));
+  assert.equal(wasmRequestsAfterFirst.length, 1);
+  assert.match(wasmRequestsAfterFirst[0].path, /^\/assets\/ngspice\.[0-9a-f]+\.wasm$/);
   assert.equal(await page.evaluate("document.querySelectorAll('.uplot').length"), 2);
   assert.doesNotMatch(await page.evaluate("document.querySelector('#plot-key').textContent"), /Reference/);
   await click("#show-default");
   await page.waitFor("document.querySelector('#plot-key').textContent.includes('Reference')");
   await page.evaluate("document.querySelector('#parameter-RD').value = 10");
   const rerun = await run();
+  // Repeat run reuses cached WASM module + worker with zero additional network fetches.
+  assert.equal(page.requests.filter(({ path }) => path.endsWith(".wasm")).length, 1);
   assert.match(await page.evaluate("document.querySelector('#plot-key').textContent"), /RD 10 kΩ/);
   assert.match(await page.evaluate("document.querySelector('#deck').textContent"), /\.param RD = 10000/);
+  // Live language toggle translates page, status, and plots without losing parameter or run results.
+  await click("#lang-switch");
+  assert.equal(await page.evaluate("document.documentElement.lang"), "zh-CN");
+  assert.equal(await page.evaluate("document.querySelector('#run').textContent"), "运行");
+  assert.equal(await page.evaluate("document.querySelector('#parameter-RD').value"), "10");
+  assert.match(await page.evaluate("document.querySelector('#plot-key').textContent"), /上次运行.*RD 10 kΩ/);
+  assert.match(await page.evaluate("document.querySelector('#run-state').textContent"), /仿真完成/);
+  assert.match(await page.evaluate("location.search"), /lang=zh/);
+  assert.equal(await page.evaluate("localStorage.getItem('ab.lang')"), "zh");
+  assert.equal(await page.evaluate("localStorage.getItem('analog-bibles-lang')"), "zh");
+  await click("#lang-switch");
+  assert.equal(await page.evaluate("document.documentElement.lang"), "en");
+  assert.equal(await page.evaluate("document.querySelector('#run').textContent"), "Run");
+  assert.match(await page.evaluate("document.querySelector('#plot-key').textContent"), /Last run.*RD 10 kΩ/);
   await checkCanvasDownload("DC");
   if (dir) await page.screenshot(join(dir, "simulation-dc-desktop.png"));
   await page.evaluate("document.querySelector('#run').click(); document.querySelector('#cancel').click()");
   assert.equal(await page.evaluate("document.querySelector('#run-state').textContent"), "Cancelled.");
+  // Post-cancel run rebuilds worker but still reuses compiled WASM with zero new .wasm fetch.
+  await run();
+  assert.equal(page.requests.filter(({ path }) => path.endsWith(".wasm")).length, 1);
   await click("#reset");
   assert.equal(await page.evaluate("document.querySelector('#parameter-RD').value"), "5");
   assert.doesNotMatch(await page.evaluate("document.querySelector('#plot-key').textContent"), /Last run/);
@@ -177,6 +245,14 @@ test("reader runs all analysis types and keeps Study reference hidden", async (t
   }
 
   await open("/sim/?q=grsim-07-43&lang=en&reference=1");
+  await page.evaluate(`(() => {
+    window.bodeLabels = [];
+    const fillText = CanvasRenderingContext2D.prototype.fillText;
+    CanvasRenderingContext2D.prototype.fillText = function (text, ...args) {
+      window.bodeLabels.push(String(text));
+      return fillText.call(this, text, ...args);
+    };
+  })()`);
   await checkCanvasDownload("AC");
   const ac = await run();
   await page.evaluate("document.querySelector('#parameter-CL').value = 4");
@@ -184,6 +260,14 @@ test("reader runs all analysis types and keeps Study reference hidden", async (t
   assert.match(await page.evaluate("document.querySelector('#plot-key').textContent"), /CL 4 pF/);
   assert.equal(await page.evaluate("document.querySelectorAll('.uplot').length"), 2);
   assert.match(await page.evaluate("document.querySelector('#plots').textContent"), /Phase/);
+  const bodeEn = await page.evaluate("window.bodeLabels.slice()");
+  assert.ok(bodeEn.includes("10G") || bodeEn.includes("1G") || bodeEn.includes("100M"), "expected SI frequency ticks: " + bodeEn.join(", "));
+  assert.equal(bodeEn.some((t) => /B$/.test(t)), false, "unexpected compact 'B' tick: " + bodeEn.join(", "));
+  await page.evaluate("window.bodeLabels = []");
+  await click("#lang-switch");
+  const bodeZh = await page.evaluate("window.bodeLabels.slice()");
+  assert.equal(bodeZh.some((t) => /[万亿]/.test(t)), false, "unexpected Chinese compact frequency tick: " + bodeZh.join(", "));
+  await click("#lang-switch");
   if (dir) {
     await page.viewport(1366, 930);
     await page.screenshot(join(dir, "simulation-ac-desktop.png"));
