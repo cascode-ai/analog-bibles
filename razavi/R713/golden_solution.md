@@ -2,13 +2,26 @@
 
 ## Reference answer
 
-Wire delay ≈ 0.74 ps; lumped time constant $R_SC$ = 18.5 ps, about 25 times larger. The wire's own distributed RC is negligible; the delay is set by the driver.
+Using a uniform distributed RC line with no additional termination load, the wire's own Elmore delay is 0.74 ps. The lumped source time constant is 18.5 ps, 25 times larger; the driver dominates.
 
-- $R_{wire} = 0.04\ \Omega \times 1000/1 = 40\ \Omega$.
-- $C_{wire} = (7\ \mathrm{aF/\mu m^2} \times 1\ \mu\mathrm{m} + 30\ \mathrm{aF/\mu m}) \times 1000\ \mu\mathrm{m} = 37$ fF (7 fF parallel-plate + 30 fF fringe).
-- Distributed-line delay $T_D = \tfrac12 R_uC_uL^2 = \tfrac12 R_{wire}C_{wire} = 0.74$ ps (the 50% step delay of a distributed RC line, ≈ 0.38RC, is 0.56 ps).
-- Lumped: $500\ \Omega \times 37\ \mathrm{fF} = 18.5$ ps. Together (Elmore): $R_SC + RC/2$ ≈ 19.2 ps.
+Let $L$ and $W$ be the wire dimensions, $R_\square$ its sheet resistance, $C_A$ its bottom-plate capacitance per area, $c_{fr}$ its two-sided fringe capacitance per length, and $R_S=500\ \Omega$ the source resistance. Then
+
+$$R_{wire}=R_\square L/W=40\ \Omega,\qquad C_{wire}=C_AWL+c_{fr}L=7\ \mathrm{fF}+30\ \mathrm{fF}=37\ \mathrm{fF}.$$
+
+$$T_D=\tfrac12R_{wire}C_{wire}=0.74\ \mathrm{ps},\qquad \tau_{lumped}=R_SC_{wire}=18.5\ \mathrm{ps},\qquad \frac{\tau_{lumped}}{T_D}=25.$$
+
+Including the source resistance, the total Elmore delay is
+
+$$T_{total}=R_SC_{wire}+\tfrac12R_{wire}C_{wire}=19.24\ \mathrm{ps}\approx19.2\ \mathrm{ps}.$$
+
+The wire term increases the lumped estimate by only 4%. A different metric, the 50% step delay of the line alone with an ideal zero-resistance driver, gives $T_{50}\approx0.38R_{wire}C_{wire}\approx0.56\ \mathrm{ps}$; it is not the total delay with the 500-Ω source.
 
 ## Grading notes
 
-+2: wire delay ≈ 0.74 ps (½RC) or ≈ 0.56 ps (0.38RC), ±5%, the lumped value 18.5 ps, and the conclusion that the wire's own delay is negligible (≈ 25× smaller). +1: one numerical slip with the right conclusion. 0: fringe capacitance ignored (C = 7 fF, giving 0.14 ps and 3.5 ps) with the method otherwise right, or values right without the comparison. -2 (asserted as fact): the number of squares inverted (W/L instead of L/W), the source resistance used as the wire resistance in $T_D$, or the wire delay claimed comparable to or larger than $R_SC$.
++2: wire delay ≈ 0.74 ps (½RC) or ≈ 0.56 ps (0.38RC), ±5%, the lumped value 18.5 ps, and the conclusion that the wire's own delay is negligible. The ≈ 25× comparison applies to ½RC; the accepted 0.38RC metric gives ≈ 33× instead.
+
++1: one numerical slip with the right conclusion.
+
+0: fringe capacitance ignored (C = 7 fF, giving 0.14 ps and 3.5 ps) with the method otherwise right, or values right without the comparison.
+
+-2 (asserted as fact): the number of squares inverted (W/L instead of L/W), the source resistance used as the wire resistance in $T_D$, or the wire delay claimed comparable to or larger than $R_SC$.
