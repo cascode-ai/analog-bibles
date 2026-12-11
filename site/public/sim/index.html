@@ -3,12 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Run Analog Bibles circuits and compare SPICE waveforms.">
-  <title>Simulation · Analog Bibles</title>
+  <meta name="description" content="Run human-reviewed textbook circuits with ngspice in your browser.">
+  <title>Simulation Lab · Analog Bibles</title>
+  <link rel="canonical" href="https://analog-bibles.tokenzhang.com/sim/">
+  <meta property="og:title" content="Simulation Lab · Analog Bibles">
+  <meta property="og:description" content="Run human-reviewed textbook circuits, adjust parameters, and compare waveforms.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://analog-bibles.tokenzhang.com/sim/">
+  <meta property="og:site_name" content="Analog Bibles">
+  <meta property="og:image" content="https://analog-bibles.tokenzhang.com/brand/share-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Analog Bibles silicon wafer share card">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
-  <link rel="stylesheet" href="/sim/vendor/uPlot.min.css">
   <link rel="stylesheet" href="/sim/lab.css">
+  <link rel="stylesheet" href="/sim/directory.css">
+  <script>if (new URLSearchParams(location.search).has("q")) document.documentElement.dataset.simDetail = "";</script>
   <script src="/sim/lab.js" type="module"></script>
 </head>
 <body class="sim-lab">
@@ -21,19 +33,21 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg>
         <span id="lang-switch-label">切换到中文</span>
       </button>
-      <a id="back" href="/browse" class="btn">Back to problem</a>
+      <a id="back" href="/browse?lang=en" class="btn">Back to problem</a>
     </div>
   </header>
   <main class="sim-main">
-    <p id="load-state" role="status">Loading simulation…</p>
-    <noscript>JavaScript is required to run the simulation and view waveforms.</noscript>
+    <p id="load-state" role="status" hidden>Loading simulation…</p>
+    <noscript>JavaScript is required to run an experiment.</noscript>
+    <!-- simulation-directory -->
     <article id="lab" hidden>
+      <a id="all-labs" class="sim-all-labs" href="/sim/">All labs</a>
       <div class="sim-title">
         <div>
           <p id="problem"></p>
           <h1 id="title"></h1>
         </div>
-        <div><span class="sim-analysis" id="analysis"></span> <span id="verification" class="sim-status" hidden></span></div>
+        <span class="sim-analysis" id="analysis"></span>
       </div>
       <div class="sim-grid">
         <section class="sim-panel sim-circuit" aria-labelledby="circuit-title">

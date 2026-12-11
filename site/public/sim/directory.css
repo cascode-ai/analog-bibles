@@ -1,0 +1,58 @@
+/* Hallmark · v2.0.0 · Analog Bibles · index-first directory
+   critique: the reviewed circuit drawings distinguish each experiment. */
+html[data-sim-detail] #directory { display: none; }
+.sim-directory { max-width: 1120px; margin-inline: auto; }
+.sim-directory-intro { margin: 16px 0 24px; }
+.sim-directory-intro h1 {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.15;
+}
+.sim-card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.sim-lab-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 16px;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.sim-lab-card header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sim-lab-card header p { margin: 0; color: var(--muted); font-size: 14px; }
+.sim-lab-card .sim-analysis { font-size: 13px; }
+.sim-lab-card h2 { margin: 8px 0 12px; font-size: 21px; line-height: 1.25; min-width: 0; overflow-wrap: break-word; }
+.sim-card-diagram {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  height: 170px;
+  padding: 8px;
+  border-block: 1px solid var(--border);
+}
+.sim-card-diagram img { display: block; max-width: 100%; max-height: 152px; width: auto; height: auto; }
+.sim-card-summary { flex: 1; margin: 12px 0 8px; }
+.sim-lab .btn.sim-card-run {
+  --button-fill: var(--accent);
+  --button-ink: var(--accent-ink);
+  --button-border: var(--accent);
+  font-weight: 600;
+}
+.sim-directory a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.sim-directory a.btn:active { transform: translateY(1px); }
+.sim-lab .btn.sim-card-run:hover {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--accent-ink);
+}
+.sim-all-labs { display: inline-block; margin-block-end: 16px; }
+@media (max-width: 640px) {
+  .sim-card-grid { grid-template-columns: minmax(0, 1fr); }
+  .sim-lab-card { padding: 12px; }
+}

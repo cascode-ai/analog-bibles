@@ -1,4 +1,3 @@
-import uPlot from "./vendor/uPlot.esm.js";
 import {
   alignForDisplay,
   composeDeck,
@@ -24,6 +23,7 @@ const label = (english, chinese) => zh ? chinese : english;
 const words = {
   "teaching-title": ["Model and coverage", "模型与覆盖范围"],
   back: ["Back to problem", "返回题目"],
+  "all-labs": ["All labs", "全部实验"],
   "circuit-title": ["Circuit", "原理图"],
   run: ["Run", "运行"],
   reset: ["Reset", "重置"],
@@ -42,6 +42,7 @@ const words = {
 
 const timeoutMs = 20_000;
 const plots = [];
+let uPlot;
 let baseline = null;
 let current = null;
 let imported = null;
@@ -87,6 +88,21 @@ function applyLanguage() {
   $("raw-status").textContent = rawText;
   $("raw-status").hidden = !rawText;
   if (refreshLoadedLanguage) refreshLoadedLanguage();
+  else {
+    const next = zh ? "zh" : "en";
+    $("back").textContent = label("Browse problems", "浏览题目");
+    $("back").href = "/browse?lang=" + next;
+    document.title = label("Simulation Lab", "仿真实验馆") + " · Analog Bibles";
+    for (const element of $("directory").querySelectorAll("[data-en]")) {
+      element.textContent = zh ? element.dataset.zh : element.dataset.en;
+    }
+    for (const link of $("directory").querySelectorAll("a")) {
+      const url = new URL(link.href);
+      url.searchParams.set("lang", next);
+      if (query.get("study") === "1") url.searchParams.set("study", "1");
+      link.href = url.pathname + url.search;
+    }
+  }
 }
 
 $("lang-switch")?.addEventListener("click", () => {
@@ -317,12 +333,7 @@ async function read(url, json = false) {
   return json ? response.json() : response.text();
 }
 
-function showTeaching(teaching, verification) {
-  if (verification) {
-    $("verification").textContent = verification === "reviewed"
-      ? label("Human reviewed", "人工审核通过") : label("Automatically verified", "自动验证通过");
-    $("verification").hidden = false;
-  }
+function showTeaching(teaching) {
   const canvasNote = $("canvas-instructions");
   if (canvasNote) {
     canvasNote.hidden = !teaching?.canvasInstructions;
@@ -355,17 +366,25 @@ function showTeaching(teaching, verification) {
 
 async function loadExperiment() {
   const id = query.get("q");
+  if (id === null) return;
+  $("load-state").hidden = false;
   const catalog = await read("/sim/experiments.json", true);
   if (!Object.hasOwn(catalog, id)) {
-    const error = new Error(label("Choose a simulation from a problem.", "请通过题目进入仿真。"));
-    error.render = () => label("Choose a simulation from a problem.", "请通过题目进入仿真。");
+    const error = new Error();
+    error.render = () => label("This experiment is unavailable. Choose an experiment below.", "这个实验暂不可用，请从下方选择其他实验。");
     throw error;
   }
 
   const base = "/sim/data/" + encodeURIComponent(id) + "/";
-  const [config, circuit, template] = await Promise.all([
+  const plotStyle = document.createElement("link");
+  plotStyle.rel = "stylesheet";
+  plotStyle.href = "/sim/vendor/uPlot.min.css";
+  document.head.append(plotStyle);
+  const [config, circuit, template, plotModule] = await Promise.all([
     read(base + "experiment.json", true), read(base + "circuit.cir"), read(base + "testbench.cir"),
+    import("./vendor/uPlot.esm.js"),
   ]);
+  uPlot = plotModule.default;
   const { book, ex } = catalog[id];
   const bookName = book === "gray" ? "Gray" : book === "razavi" ? "Razavi" : "Allen";
   const isTableOnly = config.plots.every((plot) => plot.table);
@@ -404,7 +423,7 @@ async function loadExperiment() {
   }
 
   function applyExperimentLanguage(shouldRedraw = true) {
-    showTeaching(config.teaching, config.verification);
+    showTeaching(config.teaching);
     $("problem").textContent = bookName + " · " + label("Problem ", "习题 ") + ex;
     $("title").textContent = zh ? config.zh : config.title;
     document.title = $("title").textContent + " · Analog Bibles";
@@ -414,7 +433,16 @@ async function loadExperiment() {
       $("import-raw").textContent = label("Import Canvas result", "导入 Canvas 结果");
     }
     diagram.alt = label("Circuit schematic", "电路原理图") + " · " + $("title").textContent;
-    $("back").href = "/browse?" + new URLSearchParams({ scope: book, id, lang: zh ? "zh" : "en" });
+    const lang = zh ? "zh" : "en";
+    const browse = new URLSearchParams({ scope: book, id, lang });
+    const directory = new URLSearchParams({ lang });
+    if (query.get("study") === "1") {
+      browse.set("study", "1");
+      directory.set("study", "1");
+    }
+    $("back").textContent = label(...words.back);
+    $("back").href = "/browse?" + browse;
+    $("all-labs").href = "/sim/?" + directory;
     parameters.forEach(({ parameter, caption }) => {
       caption.textContent = (zh ? parameter.zh : parameter.label) + " (" + parameter.id + ")";
     });
@@ -592,6 +620,7 @@ async function loadExperiment() {
 }
 
 loadExperiment().catch((error) => {
+  delete document.documentElement.dataset.simDetail;
   loadStatus = error.render ?? (() => error.message);
   $("load-state").textContent = loadStatus();
 });

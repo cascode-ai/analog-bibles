@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 import { scanReviews } from "./review-status.mjs";
 import { chapterTitles } from "./chapter-titles.mjs";
 import { copySimulations } from "./simulation-assets.mjs";
+import { renderSimulationDirectory } from "./simulation-directory.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
@@ -101,7 +102,7 @@ index.sort((a, b) => {
 fs.writeFileSync(path.join(dist, "index.json"), JSON.stringify(index));
 
 const siteOrigin = "https://analog-bibles.tokenzhang.com";
-const publicPaths = ["/", "/zh/", "/browse", ...index.map(q => `/browse?id=${encodeURIComponent(q.id)}`)];
+const publicPaths = ["/", "/zh/", "/browse", "/sim/", ...index.map(q => `/browse?id=${encodeURIComponent(q.id)}`)];
 fs.writeFileSync(path.join(dist, "sitemap.xml"), [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
@@ -157,6 +158,7 @@ fs.rmSync(simSpinitSrc);
 const simHtmlPath = path.join(dist, "sim/index.html");
 let simHtml = fs.readFileSync(simHtmlPath, "utf8");
 simHtml = simHtml
+  .replace('<!-- simulation-directory -->', () => renderSimulationDirectory(simulations))
   .replace('href="/style.css"', `href="${hashedAssets["style.css"]}"`)
   .replace('<meta charset="utf-8">', `<meta charset="utf-8">\n  <script>window.AB_SIM=${JSON.stringify(simAssets)};</script>`);
 fs.writeFileSync(simHtmlPath, simHtml);
