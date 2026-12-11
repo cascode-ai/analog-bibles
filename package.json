@@ -11,6 +11,7 @@
     "deploy": "node site/build.mjs && wrangler deploy"
   },
   "devDependencies": {
+    "dompurify": "3.5.1",
     "wrangler": "4.163.0"
   }
 }
