@@ -52,5 +52,13 @@
   "schematic": "schematic.svg",
   "review": "pending",
   "project": "project.icproj.json",
-  "canvasVersion": "0.17.137"
+  "canvasVersion": "0.17.150",
+  "canvasInstructions": {
+    "en": "Canvas: open “grsim-07-01 AC Testbench” and edit .param CMU in testbench.cir. The Testbench executes the bundled circuit.cir; editing the drawing alone does not change it. The download starts with default parameters.",
+    "zh": "Canvas：打开“grsim-07-01 AC Testbench”，在 testbench.cir 中修改 .param CMU。内置 Testbench 执行随附 circuit.cir，单独修改图纸不会改变它；下载工程使用默认参数。"
+  },
+  "modelNotes": {
+    "en": "Linear hybrid-π equivalent circuit. vπ is the internal base b′ voltage relative to ground (+ at the top of Rπ/Cπ); gm vπ drives the collector-to-ground current source. Cπ stays fixed when Cµ changes; fT is not held constant. The phase includes the low-frequency −180° inversion. Individual poles remain part of the worked solution.",
+    "zh": "采用线性混合 π 等效电路。vπ 为内部基极 b′ 对地电压（Rπ/Cπ 上端为正）；gm vπ 控制从集电极流向地的电流源。改变 Cµ 时 Cπ 保持不变，不保持 fT 恒定。相位包含低频 −180° 反相；单独极点仍见题解推导。"
+  }
 }

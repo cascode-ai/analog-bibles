@@ -1,0 +1,36 @@
+{
+  "model": {
+    "en": "Linear hybrid-π equivalent circuit. vπ is the internal base b′ voltage relative to ground (+ at the top of Rπ/Cπ); gm vπ drives the collector-to-ground current source. Cπ stays fixed when Cµ changes; fT is not held constant. The phase includes the low-frequency −180° inversion. Individual poles remain part of the worked solution.",
+    "zh": "采用线性混合 π 等效电路。vπ 为内部基极 b′ 对地电压（Rπ/Cπ 上端为正）；gm vπ 控制从集电极流向地的电流源。改变 Cµ 时 Cπ 保持不变，不保持 fT 恒定。相位包含低频 −180° 反相；单独极点仍见题解推导。"
+  },
+  "parameterSource": {
+    "en": "Bias, capacitance and resistances come from Gray 7.1. The equivalent circuit uses gm, rπ and Cπ derived in the worked solution.",
+    "zh": "偏置、电容和电阻来自 Gray 7.1，等效电路的 gm、rπ 和 Cπ 取自解答推导。"
+  },
+  "coverage": [
+    {
+      "id": "a",
+      "status": "covered",
+      "en": "AC bandwidth to compare with the Miller estimate",
+      "zh": "用 AC 带宽核对密勒近似"
+    },
+    {
+      "id": "b",
+      "status": "partial",
+      "en": "Inspect the two-pole response; individual poles are in the worked solution",
+      "zh": "检查双极点频响，极点的单独数值见题目解答"
+    }
+  ],
+  "drawing": {
+    "nodes": {
+      "net0": "b",
+      "net1": "s",
+      "net2": "bi"
+    },
+    "summary": "Both Canvas and SPICE draw the hybrid-pi model: Rpi and Cpi shunt the internal base, Cmu links base to collector, and Gm senses the internal base and drives the collector."
+  },
+  "canvasInstructions": {
+    "en": "Canvas: open “grsim-07-01 AC Testbench” and edit .param CMU in testbench.cir. The Testbench executes the bundled circuit.cir; editing the drawing alone does not change it. The download starts with default parameters.",
+    "zh": "Canvas：打开“grsim-07-01 AC Testbench”，在 testbench.cir 中修改 .param CMU。内置 Testbench 执行随附 circuit.cir，单独修改图纸不会改变它；下载工程使用默认参数。"
+  }
+}

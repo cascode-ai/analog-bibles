@@ -1,4 +1,5 @@
 G045 TRAN experiment
+* Canvas: edit .param IDIS in this Testbench; drawing edits do not update circuit.cir.
 .param IDIS = 1e-05
 .include "circuit.cir"
 .options reltol=1e-7 abstol=1e-15 vntol=1e-8

@@ -5,13 +5,13 @@
     "gray/G045/figure-01.png",
     "gray/G045/figure-02.png"
   ],
-  "assumptions": "Uses the textbook's fixed 19.9 fF capacitors and level-1 approximation with explicit initial conditions. The sweep ends at 16 ns so the 8 µA variant also reaches −1.5 V.",
+  "assumptions": "Main solution model: each fixed 19.9 fF node capacitance combines 16.4 fF junction capacitance and 3.5 fF gate overlap. Intrinsic gate-channel capacitance is omitted (tox is not set); body effect is ignored. The requested interval ends when VD reaches −1.5 V. The 16 ns window covers the 8 µA variant; later substrate-diode clamping is outside the requested interval. The capacitors connect to ground as an AC-equivalent for the fixed bulk/gate voltages and specified initial conditions.",
   "checks": [
     {
       "label": "Source threshold crossing (s)",
       "measure": "fallCrossing",
       "trace": 0,
-      "expected": 4.18e-09,
+      "expected": 4.18e-9,
       "tolerance": 8e-11,
       "level": -0.6
     },
@@ -19,7 +19,7 @@
       "label": "Drain threshold crossing (s)",
       "measure": "fallCrossing",
       "trace": 1,
-      "expected": 8.54e-09,
+      "expected": 8.54e-9,
       "tolerance": 1.2e-10,
       "level": -0.6
     },
@@ -27,7 +27,7 @@
       "label": "Drain reaches −1.5 V (s)",
       "measure": "fallCrossing",
       "trace": 1,
-      "expected": 1.19e-08,
+      "expected": 1.19e-8,
       "tolerance": 1.6e-10,
       "level": -1.5
     },
@@ -37,7 +37,7 @@
       "trace": 0,
       "expected": -0.692,
       "tolerance": 0.006,
-      "x": 7e-09
+      "x": 7e-9
     }
   ],
   "variants": [
@@ -51,7 +51,7 @@
           "label": "Source threshold time from CΔV/I (s)",
           "measure": "fallCrossing",
           "trace": 0,
-          "expected": 2.09e-09,
+          "expected": 2.09e-9,
           "tolerance": 8e-11,
           "level": -0.6
         }

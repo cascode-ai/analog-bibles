@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "evidence": {
+    "projectSha256": "0afe802e0540ce229bb384a2c411019b5438023eb8aeaed03a05d4de2eb5bc02",
+    "schematicSha256": "819c8654f7ae596cce2e4c0e6cc0745a9afae841f9e01b51eb881a6e9dcb3dc4",
+    "circuitSha256": "7d27b444f8ac2bc32a885026241e37f328d9600aa1a84ccc1cbd7d4a01aee7f9",
+    "testbenchSha256": "e930fbef6cd2069c039483a9277d38feda1e151ee0a2181dddced5ff170f02d9",
+    "setupSha256": "5e47314d845702eac32c69fb6a182281ea4196fb201196c9dad9e98fed28b4f3",
+    "mappingSha256": "6968316d53d5a65490372a2fa11825af27ab6cce201dd02dc59249ed8fe1705c",
+    "checkerSha256": "53c7eaf832c0bf601d0d7eae54e8bb0ba6e9507dbd4923cc39d8f05d8e075f38",
+    "canvasVersion": "0.17.150"
+  },
+  "reasons": [],
+  "components": 6,
+  "models": [
+    "nch"
+  ],
+  "benchOnly": []
+}

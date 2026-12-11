@@ -1,0 +1,42 @@
+{
+  "model": {
+    "en": "The drawing and executable circuit use the same textbook Level-1 nch model (KP = 200 µA/V², VT = 0.6 V, λ = 0, W/L = 10 µm/1 µm). The 1 mV DC sweep uses a numerical derivative; the sampled peak can be slightly smaller than the analytic peak.",
+    "zh": "图纸与执行电路均采用题给 Level-1 nch 模型（KP = 200 µA/V²，VT = 0.6 V，λ = 0，W/L = 10 µm/1 µm）。1 mV 直流扫描通过数值导数求增益，离散峰值可能略小于解析峰值。"
+  },
+  "parameterSource": {
+    "en": "Supply, resistance, geometry and model come from Gray 3.4. DC sweep resolution follows the worked verification.",
+    "zh": "电源、电阻、尺寸和模型来自 Gray 3.4，扫描步长沿用解答中的验证设置。"
+  },
+  "coverage": [
+    {
+      "id": "boundary",
+      "status": "covered",
+      "en": "Bias and gain near the triode boundary from the sweep",
+      "zh": "从扫描曲线查看三极区边界附近的偏置和增益"
+    },
+    {
+      "id": "unity",
+      "status": "covered",
+      "en": "Bias near the active-region unity-gain point",
+      "zh": "查看有源区单位增益点附近的偏置"
+    },
+    {
+      "id": "peak",
+      "status": "covered",
+      "en": "Maximum gain from the DC curve",
+      "zh": "查看直流曲线上的最大增益"
+    }
+  ],
+  "drawing": {
+    "nodes": {},
+    "benchOnly": [
+      "vdd",
+      "vi"
+    ],
+    "summary": "Canvas M1 binds the same embedded Level-1 nch model and geometry as circuit.cir; VDD and VI remain Testbench-only sources."
+  },
+  "canvasInstructions": {
+    "en": "Canvas: open “grsim-03-04 DC Testbench” and edit .param RD in testbench.cir. The Testbench executes the bundled circuit.cir; editing the drawing alone does not change it. The download starts with default parameters.",
+    "zh": "Canvas：打开“grsim-03-04 DC Testbench”，在 testbench.cir 中修改 .param RD。内置 Testbench 执行随附 circuit.cir，单独修改图纸不会改变它；下载工程使用默认参数。"
+  }
+}

@@ -1,4 +1,5 @@
 grsim-07-01 AC experiment
+* Canvas: edit .param CMU in this Testbench; drawing edits do not update circuit.cir.
 .param CMU = 3e-13
 .include "circuit.cir"
 .options reltol=1e-7 abstol=1e-15 vntol=1e-8

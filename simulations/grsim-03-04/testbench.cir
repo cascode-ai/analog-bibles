@@ -1,4 +1,5 @@
 grsim-03-04 DC experiment
+* Canvas: edit .param RD in this Testbench; drawing edits do not update circuit.cir.
 .param RD = 5000
 .include "circuit.cir"
 .options reltol=1e-7 abstol=1e-15 vntol=1e-8
