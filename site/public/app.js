@@ -1,16 +1,11 @@
 // One question at a time: the question, its figures, then the reference answer.
-// /browse (and /) only shows them; /review is the maintainers' mode, where P
-// passes a question, a reason (1–6) plus Enter reports an issue, and a note
-// alone is a comment. English by default; the A/文 button switches to Chinese.
+// English by default; the language button switches to Chinese.
 
 const STRINGS = {
   en: {
     sub: "Razavi · Gray · Allen textbook problems",
     settings: "Settings",
-    modes: "Mode",
     browse: "Browse",
-    review: "Review",
-    reviewTitle: "For maintainers: pass, report issues, comment",
     switchLang: "切换到中文",
     search: "Search ID, problem no. or text (/)",
     searchLabel: "Search questions",
@@ -38,10 +33,6 @@ const STRINGS = {
     allChapters: "All chapters",
     chapterQuestion: "Question in chapter",
     difficulty: "Difficulty",
-    status: "Status",
-    name: "Name",
-    namePh: "Your name (optional)",
-    hintReview: "Keys: ← → step · R random · P pass · 1–6 pick a reason · Enter submit",
     hintBrowse: "Keys: ← → step · R random · / search",
     navigationButton: "Contents & search",
     navigationTitle: "Contents & search",
@@ -60,11 +51,6 @@ const STRINGS = {
     readerFocus: "Focus mode",
     readerFocusTitle: "Toggle distraction-free reading (F)",
     shortcutEscape: "Close a dialog or image",
-    reviewShortcuts: "Review mode",
-    shortcutPass: "Pass this question",
-    shortcutReasons: "Select issue reasons",
-    shortcutSubmit: "Submit comment or selected issues",
-    shortcutNewline: "New line in a comment",
     prev: "Previous question (←)",
     next: "Next question (→)",
     random: "Random",
@@ -81,52 +67,12 @@ const STRINGS = {
     medium: "Medium",
     hard: "Hard",
     simulation: "Simulation",
-    unseen: "Not reviewed by me",
-    hasIssue: "Issues reported",
-    hasNotes: "Has comments",
-    fQuestion: "Question wrong",
-    fAnswer: "Answer wrong",
-    fFigure: "Figure wrong / missing",
-    fRender: "Formula / formatting",
-    fLevel: "Wrong difficulty",
-    fOther: "Other",
-    progress: (p, f, l) => `Me: <b>${p}</b> passed · <b>${f}</b> flagged · <b>${l}</b> to review`,
-    youPassed: "✓ You passed",
-    youFlagged: "✕ You flagged",
-    stats: (p, i, c) => `${p} passed · ${i} issues · ${c} comments`,
-    notePh: "Comment, or say what is wrong (optional). Enter submits, Shift+Enter for a new line",
-    pass: "✓ Pass",
-    passTitle: "Question and answer are both fine (P)",
-    issue: "✕ Report issue",
-    issueTitleNone: "Pick a reason below first",
-    issueTitle: "Send the reasons with your note",
-    reasons: "Reasons",
-    othersLoading: "Reviews (loading)",
-    othersFailed: "Could not load reviews",
-    othersCount: (n) => `Reviews (${n})`,
-    othersNone: "No one has reviewed this question yet",
-    anonymous: "Anonymous",
-    vPass: "✓ Pass",
-    vIssue: "✕ Issue",
-    vComment: "💬 Comment",
-    del: "Delete",
-    delTitle: "Delete my review",
     question: "Question",
     answer: "Reference answer",
     grading: "Grading notes",
     refFig: "Reference figure",
     fig: (n) => `Fig. ${n}`,
-    pickReason: "Pick a reason first (1–6).",
-    commented: "Comment posted.",
-    failed: (e) => `Could not submit: ${e}`,
-    keyTitle: "Review mode (maintainers)",
-    keyAsk: "Review mode is for passing, reporting and commenting on questions, and needs the maintainer key.",
-    keyWrong: "That key is not right. Please try again.",
-    keyBrowse: 'To just read the questions, use <a href="/browse">Browse</a>.',
-    keyPh: "Maintainer key",
-    keyGo: "Enter review",
     earlier: "↑ Show earlier questions",
-    reviewThis: "Review ↗",
     focus: "Single question",
     listView: "Scrolling list",
     singleQuestion: "Single question",
@@ -196,16 +142,12 @@ const STRINGS = {
     feedbackGrading: "Grading notes",
     feedbackNotice: "This opens a public GitHub Issue. Your report is reviewed by maintainers and does not change the answer’s review status automatically.",
     feedbackContinue: "Continue to GitHub",
-    reviewThisTitle: "Review this question: pass it, report an issue or comment (maintainers)",
     bookName: { razavi: "Razavi", gray: "Gray", allen: "Allen" },
   },
   zh: {
     sub: "Razavi · Gray · Allen 教材习题",
     settings: "设置",
-    modes: "模式",
     browse: "浏览",
-    review: "审阅",
-    reviewTitle: "给维护者：通过、报错、评论",
     switchLang: "Switch to English",
     search: "搜索 ID、题号或题目（/）",
     searchLabel: "搜索题目",
@@ -233,10 +175,6 @@ const STRINGS = {
     allChapters: "全部章节",
     chapterQuestion: "本章题目",
     difficulty: "难度",
-    status: "状态",
-    name: "署名",
-    namePh: "你的名字（可选）",
-    hintReview: "快捷键：← → 翻题 · R 随机 · P 通过 · 1–6 选报错原因 · Enter 提交",
     hintBrowse: "快捷键：← → 翻题 · R 随机 · / 搜索",
     navigationButton: "目录 / 搜索",
     navigationTitle: "目录与搜索",
@@ -255,11 +193,6 @@ const STRINGS = {
     readerFocus: "专注模式",
     readerFocusTitle: "切换专注阅读 (F)",
     shortcutEscape: "关闭弹窗或图片",
-    reviewShortcuts: "审阅模式",
-    shortcutPass: "通过当前题目",
-    shortcutReasons: "选择报错原因",
-    shortcutSubmit: "提交评论或已选问题",
-    shortcutNewline: "在评论中换行",
     prev: "上一题 (←)",
     next: "下一题 (→)",
     random: "随机",
@@ -276,52 +209,12 @@ const STRINGS = {
     medium: "中等",
     hard: "困难",
     simulation: "仿真",
-    unseen: "我未审过",
-    hasIssue: "有人报错",
-    hasNotes: "有评论",
-    fQuestion: "题目有误",
-    fAnswer: "答案有误",
-    fFigure: "题图有误/缺图",
-    fRender: "公式/排版问题",
-    fLevel: "难度不当",
-    fOther: "其他",
-    progress: (p, f, l) => `我：<b>${p}</b> 通过 · <b>${f}</b> 报错 · <b>${l}</b> 未审`,
-    youPassed: "✓ 你已通过",
-    youFlagged: "✕ 你已报错",
-    stats: (p, i, c) => `${p} 通过 · ${i} 报错 · ${c} 评论`,
-    notePh: "评论或说明哪里有问题（可选）。Enter 提交，Shift+Enter 换行",
-    pass: "✓ 通过",
-    passTitle: "题目和答案都没问题 (P)",
-    issue: "✕ 报错",
-    issueTitleNone: "先在下面选原因",
-    issueTitle: "提交报错原因和说明",
-    reasons: "报错原因",
-    othersLoading: "其他人的审阅（加载中）",
-    othersFailed: "审阅记录加载失败",
-    othersCount: (n) => `其他人的审阅（${n}）`,
-    othersNone: "还没有人审阅这道题",
-    anonymous: "匿名",
-    vPass: "✓ 通过",
-    vIssue: "✕ 报错",
-    vComment: "💬 评论",
-    del: "删除",
-    delTitle: "删除我的这条",
     question: "题目",
     answer: "参考答案",
     grading: "评分说明",
     refFig: "参考图",
     fig: (n) => `图 ${n}`,
-    pickReason: "先选一个报错原因（1–6）。",
-    commented: "评论已发布。",
-    failed: (e) => `提交失败：${e}`,
-    keyTitle: "审阅模式（维护者）",
-    keyAsk: "审阅模式用来通过、报错、评论，需要维护者口令。",
-    keyWrong: "口令不对，请重新输入。",
-    keyBrowse: '只想看题，请用 <a href="/browse">浏览模式</a>。',
-    keyPh: "维护者口令",
-    keyGo: "进入审阅",
     earlier: "↑ 显示前面的题",
-    reviewThis: "审阅这题 ↗",
     focus: "单题阅读",
     listView: "连续浏览",
     singleQuestion: "单题",
@@ -391,7 +284,6 @@ const STRINGS = {
     feedbackGrading: "评分说明",
     feedbackNotice: "这会打开一个公开的 GitHub Issue。反馈由维护者核对，不会自动改变答案的审核状态。",
     feedbackContinue: "前往 GitHub 提交",
-    reviewThisTitle: "进入这道题的审阅：通过、报错、评论（维护者）",
     bookName: { razavi: "Razavi", gray: "Gray", allen: "Allen" },
   },
 };
@@ -406,20 +298,6 @@ const BOOKS = [
   { key: "allen" },
 ];
 const LEVELS = ["all", "easy", "medium", "hard", "simulation"];
-const STATUSES = [
-  { key: "all", label: "all" },
-  { key: "unseen", label: "unseen" },
-  { key: "issue", label: "hasIssue" },
-  { key: "notes", label: "hasNotes" },
-];
-const FLAGS = [
-  { key: "question", label: "fQuestion", hotkey: "1" },
-  { key: "answer", label: "fAnswer", hotkey: "2" },
-  { key: "figure", label: "fFigure", hotkey: "3" },
-  { key: "render", label: "fRender", hotkey: "4" },
-  { key: "level", label: "fLevel", hotkey: "5" },
-  { key: "other", label: "fOther", hotkey: "6" },
-];
 const FEEDBACK_CATEGORIES = [
   { key: "conceptual", label: "feedbackConceptual" },
   { key: "math", label: "feedbackMath" },
@@ -439,11 +317,10 @@ const store = {
   get(key) { try { return localStorage.getItem(key); } catch { return null; } },
   set(key, value) { try { localStorage.setItem(key, value); } catch { /* private window */ } },
 };
-const client = store.get("ab.client") || (() => {
-  const id = crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now();
-  store.set("ab.client", id);
-  return id;
-})();
+// Remove credentials and review metadata left by older versions.
+try {
+  for (const key of ["ab.key", "ab.client", "ab.mineIds", "ab.author"]) localStorage.removeItem(key);
+} catch { /* storage unavailable */ }
 
 const params = new URLSearchParams(location.search);
 // A link's ?lang= wins, then the reader's last choice; English otherwise.
@@ -454,13 +331,6 @@ const t = (key, ...args) => {
 };
 const bookName = (book) => STRINGS[lang].bookName[book] || book;
 
-// /browse (and /) only shows the questions; /review is the maintainers' mode,
-// behind the review key that the Worker checks on every API call.
-const mode = location.pathname.startsWith("/review") ? "review" : "browse";
-document.body.dataset.mode = mode;
-let reviewKey = store.get("ab.key") || "";
-const apiHeaders = () => ({ "x-review-key": reviewKey });
-
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const num = (n) => n.toLocaleString("en-US");
@@ -468,27 +338,21 @@ const num = (n) => n.toLocaleString("en-US");
 const state = {
   all: [],
   shuffled: [],
-  summary: {},
-  mine: {},
   scope: BOOKS.some((b) => b.key === params.get("scope")) ? params.get("scope") : "all",
   chapter: params.get("chapter") || "",
   level: LEVELS.includes(params.get("level")) ? params.get("level") : "all",
-  status: mode === "review" && STATUSES.some((s) => s.key === params.get("status")) ? params.get("status") : "all",
   search: "",
   // Browse opens one question at a time (question left, answer right); the
   // scrolling list of cards is the alternative, ?view=list.
-  focus: mode === "browse" && params.get("view") !== "list",
+  focus: params.get("view") !== "list",
   distractionFree: false,
-  studyMode: mode === "browse" && (params.get("study") === "1" || store.get("ab.studyMode") === "1"),
+  studyMode: params.get("study") === "1" || store.get("ab.studyMode") === "1",
   studyQuestionId: null,
   revealedSolutions: new Set(),
   sidebarClosed: store.get("ab.sidebarClosed") === "1",
   cards: [],
   index: 0,
-  flags: [],
-  busy: false,
   ready: false,
-  keyPrompt: null,
   missingQuestionId: null,
 };
 
@@ -735,14 +599,13 @@ $("lang-switch").addEventListener("click", () => {
   store.set("ab.lang", lang);
   applyLanguage();
   if (state.search && searchReference(state.search)) loadSearch(lang === "zh");
-  if (state.keyPrompt !== null) askForKey(state.keyPrompt);
-  else if (state.missingQuestionId !== null) {
+  if (state.missingQuestionId !== null) {
     const url = new URL(location.href);
     url.searchParams.set("lang", lang);
     history.replaceState(null, "", url);
     renderMissingQuestion();
   } else if (!state.ready) syncUrl();
-  else if (mode === "review" || state.focus) renderItem(true);
+  else if (state.focus) renderItem();
   else {
     // The same place in the list, in the other language.
     const y = window.scrollY;
@@ -849,8 +712,8 @@ function bundle(q) {
 const asset = (q, file) => `/q/${encodeURIComponent(q.id)}/${encodeURIComponent(file)}${q.v ? `?v=${q.v}` : ""}`;
 
 async function getJSON(url) {
-  const response = await fetch(url, { credentials: "same-origin", headers: apiHeaders() });
-  if (!response.ok) throw Object.assign(new Error(`${url}: ${response.status}`), { status: response.status });
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`${url}: ${response.status}`);
   return response.json();
 }
 
@@ -865,14 +728,10 @@ function shuffle(list) {
 
 const chapterOf = (q) => `${q.book}:${q.ch}`;
 
-function matches(q, { scope = state.scope, level = state.level, status = state.status, chapter = state.chapter } = {}) {
+function matches(q, { scope = state.scope, level = state.level, chapter = state.chapter } = {}) {
   if (scope !== "random" && scope !== "all" && q.book !== scope) return false;
   if (chapter && chapterOf(q) !== chapter) return false;
   if (level !== "all" && q.level !== level) return false;
-  const s = state.summary[q.id];
-  if (status === "unseen" && state.mine[q.id]) return false;
-  if (status === "issue" && !(s && s[1])) return false;
-  if (status === "notes" && !(s && s[2])) return false;
   if (state.search) {
     const needle = state.search.toLowerCase();
     const reference = searchReference(state.search);
@@ -1068,32 +927,13 @@ function renderSide() {
       state.all.filter((q) => matches(q, { scope: b.key, chapter: b.key === state.scope ? state.chapter : "" })).length, "scope")).join("");
   $("levels").innerHTML = LEVELS.map((l) =>
     row(l, t(l), l === state.level, state.all.filter((q) => matches(q, { level: l })).length, "level")).join("");
-  $("statuses").innerHTML = STATUSES.map((s) =>
-    row(s.key, t(s.label), s.key === state.status, state.all.filter((q) => matches(q, { status: s.key })).length, "status")).join("");
   renderChapterPicker();
   renderSearchResults();
 }
 
-function renderProgress() {
-  const total = state.cards.length;
-  let passed = 0;
-  let flagged = 0;
-  for (const q of state.cards) {
-    if (state.mine[q.id] === "pass") passed++;
-    else if (state.mine[q.id] === "issue") flagged++;
-  }
-  const w = (n) => `${(100 * n) / Math.max(1, total)}%`;
-  $("progress").innerHTML =
-    `<div class="bar" aria-hidden="true"><span class="p" style="width:${w(passed)}"></span><span class="i" style="width:${w(flagged)}"></span></div>` +
-    `<span>${t("progress", num(passed), num(flagged), num(total - passed - flagged))}</span>`;
-  updatePosition();
-}
-
 function syncUrl() {
   const q = state.cards[state.index];
-  if (mode === "browse") {
-    document.title = q ? `${q.id} · ${bookName(q.book)} ${t("exercise", q.ex)} · Analog Bibles` : "Analog Bibles";
-  }
+  document.title = q ? `${q.id} · ${bookName(q.book)} ${t("exercise", q.ex)} · Analog Bibles` : "Analog Bibles";
   if (state.studyMode && state.focus && state.studyQuestionId !== q?.id) state.revealedSolutions.clear();
   state.studyQuestionId = q?.id;
   updateSearchCurrent();
@@ -1101,34 +941,30 @@ function syncUrl() {
   const parts = [`scope=${state.scope}`];
   if (state.chapter) parts.push(`chapter=${encodeURIComponent(state.chapter)}`);
   if (state.level !== "all") parts.push(`level=${state.level}`);
-  if (state.status !== "all") parts.push(`status=${state.status}`);
   if (q) parts.push(`id=${encodeURIComponent(q.id)}`);
   if (lang === "zh") parts.push("lang=zh");
-  const focusPart = mode === "browse" && !state.focus ? "&view=list" : "";
-  history.replaceState(null, "", `/${mode}?${parts.join("&")}${focusPart}`);
+  const focusPart = !state.focus ? "&view=list" : "";
+  history.replaceState(null, "", `/browse?${parts.join("&")}${focusPart}`);
   const readingView = $("reading-view");
   readingView.textContent = t(state.focus ? "multipleQuestions" : "singleQuestion");
   readingView.title = t("readingViewTitle", state.focus);
   readingView.setAttribute("aria-label", readingView.title);
   $("mobile-reading-view").textContent = readingView.textContent;
   updateReaderFocus();
-  // The mode switch keeps the question, filters and language (status is review's own).
-  $("mode-browse").href = `/browse?${parts.filter((p) => !p.startsWith("status=")).join("&")}${mode === "review" ? "" : focusPart}`;
-  $("mode-review").href = `/review?${parts.join("&")}`;
 }
 
 function updateReaderFocus() {
-  if (!state.focus || mode !== 'browse') state.distractionFree = false;
+  if (!state.focus) state.distractionFree = false;
   document.body.classList.toggle('distraction-free', state.distractionFree);
   const button = $('reader-focus');
-  button.hidden = mode !== 'browse' || !state.focus;
+  button.hidden = !state.focus;
   button.textContent = t('readerFocus');
   button.title = t('readerFocusTitle');
   button.setAttribute('aria-pressed', String(state.distractionFree));
 }
 
 function toggleReaderFocus() {
-  if (mode !== 'browse' || !state.focus) return;
+  if (!state.focus) return;
   const question = document.querySelector('.question-panel');
   const answer = document.querySelector('.solution-panel');
   if (!question || !answer) return;
@@ -1173,7 +1009,6 @@ function updateSolutionVisibility(card) {
 }
 
 function toggleStudyMode() {
-  if (mode !== "browse") return;
   state.studyMode = !state.studyMode;
   state.revealedSolutions.clear();
   store.set("ab.studyMode", state.studyMode ? "1" : "0");
@@ -1185,11 +1020,7 @@ function toggleStudyMode() {
 
 // ---------- the question ----------
 
-let shownId = null;
-
-// keepFlags: a re-render of the same question (a language switch) keeps
-// the reasons picked and the note typed.
-async function renderItem(keepFlags = false) {
+async function renderItem() {
   saveReaderPosition();
   if (state.studyMode) closeAnswerZoom();
   document.querySelector('.question-peek[open]')?.close();
@@ -1197,41 +1028,27 @@ async function renderItem(keepFlags = false) {
   disposeImageViews($("item"));
   cardSizes.disconnect();
   pin.el = null;
-  const reviewing = mode === "review";
   document.body.classList.add("single-reading");
   renderSide();
-  renderProgress();
+  updatePosition();
   syncUrl();
   const q = state.cards[state.index];
   const item = $("item");
   item.className = "item reader";
   if (q && document.documentElement.dataset) document.documentElement.dataset.book = q.book;
   if (!q) {
-    shownId = null;
     delete item.dataset.qid;
     item.removeAttribute("data-solution-hidden");
     item.innerHTML = `<p class="empty">${searchMessage()}</p>`;
     return;
   }
-  const note = keepFlags && $("note") ? $("note").value : "";
-  if (shownId !== q.id) state.flags = [];
-  shownId = q.id;
-  const s = state.summary[q.id] || [0, 0, 0];
-  const mine = state.mine[q.id];
   item.dataset.qid = q.id;
-  item.innerHTML = `
-    ${cardHead(q, reviewing ? `
-      ${mine ? `<span class="mine-${mine}">${mine === "pass" ? t("youPassed") : t("youFlagged")}</span>` : ""}
-      <span class="stats">${t("stats", num(s[0]), num(s[1]), num(s[2]))}</span>` : "")}
-    ${reviewing ? reviewControls(mine) : ""}
-    ${cardBody(q, reviewing)}`;
-  if (!reviewing) updateSolutionVisibility(item);
-  if ($("note")) $("note").value = note;
-  if (reviewing) renderFlags();
-  if (await fillCard(item, q) && reviewing) loadOthers(q.id);
+  item.innerHTML = cardHead(q) + cardBody(q);
+  updateSolutionVisibility(item);
+  await fillCard(item, q);
 }
 
-function cardHead(q, extra = "") {
+function cardHead(q) {
   const repo = "https://github.com/cascode-ai/analog-bibles";
   const historyUrl = `${repo}/commits/main/${encodeURIComponent(q.book)}/${encodeURIComponent(q.id)}/`;
   return `
@@ -1241,7 +1058,7 @@ function cardHead(q, extra = "") {
       ${q.reviewStatus !== "APPROVED" ? `<span class="review-status">${t("unreviewed")}</span>` : ""}
       <span class="tag lv-${q.level}">${t(q.level)}</span>
       <a class="revision-history" href="${historyUrl}" target="_blank" rel="noopener">${t("revisionHistory")}</a>
-      ${extra}${exportMenu()}
+      ${exportMenu()}
     </div>`;
 }
 
@@ -1256,27 +1073,27 @@ function exportMenu() {
   </details>`;
 }
 
-function cardBody(q, reviewing = false) {
+function cardBody(q) {
   return `
     <div class="cols">
       <section class="panel question-panel" tabindex="-1" role="region" aria-label="${esc(t("question"))}">
         <h4>${t("question")}</h4>
         <div class="md q-question"><p class="empty">${t("loading")}</p></div>
         <div class="pics">${q.figs.map((f, i) => picture(q, f, t("fig", i + 1))).join("")}</div>
-        ${q.sim && !reviewing ? `<a class="btn simulation-link" data-simulation href="/sim/?q=${encodeURIComponent(q.id)}">${lang === "zh" ? "打开仿真" : "Open simulation"}</a>` : ""}
+        ${q.sim ? `<a class="btn simulation-link" data-simulation href="/sim/?q=${encodeURIComponent(q.id)}">${lang === "zh" ? "打开仿真" : "Open simulation"}</a>` : ""}
       </section>
       <div class="pane-resizer" role="separator" tabindex="0" aria-label="${esc(t("solution"))}" aria-orientation="vertical" aria-valuemin="25" aria-valuemax="70" aria-valuenow="40"></div>
       <section class="panel solution-panel" tabindex="-1" role="region" aria-label="${esc(t("solution"))}">
-        ${!reviewing ? `<div class="study-prompt" hidden>
+        <div class="study-prompt" hidden>
           <p>${t("solutionHidden")}</p>
           <button type="button" class="btn" data-reveal-solution>${t("revealSolution")}</button>
-        </div>` : ""}
+        </div>
         <div class="solution-tabs">
           <div class="solution-tablist" role="tablist" aria-label="${esc(t("solution"))}">
             ${["answer", "detailed", "grading"].map((key) => `<button type="button" role="tab" id="${q.id}-tab-${key}" aria-controls="${q.id}-panel-${key}" aria-selected="${key === "answer"}" tabindex="${key === "answer" ? 0 : -1}" data-solution-tab="${key}"${key !== "answer" ? " hidden" : ""}><span class="tab-label">${t(key)}</span>${key === "detailed" ? '<span class="tab-steps"></span>' : ""}</button>`).join("")}
           </div>
-        ${!reviewing ? `<button type="button" class="btn feedback-open" aria-haspopup="dialog" aria-controls="feedback-dialog" disabled>${t("feedback")}</button>` : ""}
-        ${!reviewing ? `<button type="button" class="btn" data-hide-solution hidden>${t("hideSolution")}</button>` : ""}
+          $<button type="button" class="btn feedback-open" aria-haspopup="dialog" aria-controls="feedback-dialog" disabled>${t("feedback")}</button>
+          $<button type="button" class="btn" data-hide-solution hidden>${t("hideSolution")}</button>
         </div>
         <div class="solution-content" role="tabpanel" id="${q.id}-panel-answer" aria-labelledby="${q.id}-tab-answer" tabindex="-1" data-solution-content="answer" data-print-label="${esc(t("answer"))}">
         <div class="md q-answer"><p class="empty">${t("loading")}</p></div>
@@ -1299,7 +1116,6 @@ function cardBody(q, reviewing = false) {
           <div class="md q-steps"><p class="empty">${t("loading")}</p></div>
         </div>` : ""}
         <div class="solution-content grading" role="tabpanel" id="${q.id}-panel-grading" aria-labelledby="${q.id}-tab-grading" tabindex="-1" data-solution-content="grading" data-print-label="${esc(t("grading"))}" hidden><div class="md"></div></div>
-        ${reviewing ? `<details class="others" id="others"><summary>${t("othersLoading")}</summary></details>` : ""}
       </section>
     </div>`;
 }
@@ -1358,8 +1174,7 @@ async function fillCard(el, q) {
     const count = box.querySelectorAll(":scope > [data-step-number]").length;
     tab.querySelector(".tab-steps").textContent = count ? t("tabSteps", count) : "";
   }
-  // Keep the existing availability rule: only notes supplied in the answer
-  // and actually nonempty are exposed. Review API authorization is unchanged.
+  // Expose the grading tab only when the answer supplies nonempty notes.
   const gradingTab = el.querySelector('[data-solution-tab="grading"]');
   gradingTab.hidden = !gradingText.trim();
   gradingTab.querySelector(".tab-label").textContent =
@@ -1629,7 +1444,7 @@ function renderFeed(from = 0) {
 function onFeedScroll() {
   const sentinel = $("sentinel");
   const cards = $("cards");
-  if (mode !== "browse" || state.focus || !sentinel || !cards) return;
+  if (state.focus || !sentinel || !cards) return;
   if (!sentinel.hidden && sentinel.getBoundingClientRect().top < window.innerHeight + 1500) appendCards();
   // Near the top of a list that starts later in the book: the questions
   // before it load above, keeping the reader's place.
@@ -1665,7 +1480,7 @@ const pin = { el: null, top: 0, adjusting: false };
 
 function setPin() {
   const cards = $("cards");
-  if (mode !== "browse" || state.focus || !cards) return;
+  if (state.focus || !cards) return;
   let el = cards.firstElementChild;
   const line = readingLine();
   for (const card of cards.children) {
@@ -1760,7 +1575,7 @@ function renderPosition() {
 
 // Browse shows one question unless the reader switches to the list of cards.
 function render(from) {
-  if (mode === "browse" && !state.focus) {
+  if (!state.focus) {
     const id = state.cards[from ?? 0]?.id;
     if (id !== state.studyQuestionId) state.revealedSolutions.delete(id);
     renderFeed(from ?? 0);
@@ -1771,39 +1586,6 @@ function render(from) {
   }
 }
 
-function reviewControls(mine) {
-  return `
-    <div class="review-controls">
-    <div class="actions">
-      <textarea class="note" id="note" rows="1" maxlength="2000" placeholder="${esc(t("notePh"))}"></textarea>
-      <button type="button" class="btn pass${mine === "pass" ? " on" : ""}" id="pass" title="${esc(t("passTitle"))}">${t("pass")} <kbd>P</kbd></button>
-      <button type="button" class="btn issue" id="issue"></button>
-    </div>
-    <div class="flags" role="group" aria-label="${esc(t("reasons"))}">
-      ${FLAGS.map((f) => `<button type="button" class="flag" data-flag="${f.key}"><kbd>${f.hotkey}</kbd>${esc(t(f.label))}</button>`).join("")}
-    </div>
-    <p class="message" id="message"></p>
-    </div>`;
-}
-
-// Review mode without a working key: ask for it instead of the question.
-function askForKey(wrong) {
-  state.keyPrompt = wrong;
-  $("item").innerHTML = `
-    <form class="keyform" id="keyform">
-      <h3>${t("keyTitle")}</h3>
-      <p>${wrong ? t("keyWrong") : t("keyAsk")} ${t("keyBrowse")}</p>
-      <input id="keyinput" class="search" type="password" autocomplete="current-password" placeholder="${esc(t("keyPh"))}">
-      <button type="submit" class="btn">${t("keyGo")}</button>
-    </form>`;
-  $("keyinput").focus();
-  $("keyform").addEventListener("submit", (event) => {
-    event.preventDefault();
-    reviewKey = $("keyinput").value.trim();
-    store.set("ab.key", reviewKey);
-    location.reload();
-  });
-}
 
 function picture(q, file, label) {
   const src = asset(q, file);
@@ -2208,53 +1990,6 @@ document.addEventListener("click", (event) => {
   }
 }, true);
 
-function renderFlags() {
-  document.querySelectorAll(".flag").forEach((b) => {
-    const on = state.flags.includes(b.dataset.flag);
-    b.classList.toggle("on", on);
-    b.setAttribute("aria-pressed", String(on));
-  });
-  const issue = $("issue");
-  if (!issue) return;
-  issue.classList.toggle("on", state.flags.length > 0 || state.mine[shownId] === "issue");
-  issue.innerHTML = `${t("issue")}${state.flags.length ? " <kbd>Enter</kbd>" : ""}`;
-  issue.title = state.flags.length ? t("issueTitle") : t("issueTitleNone");
-}
-
-async function loadOthers(id) {
-  let rows;
-  try {
-    rows = await getJSON(`/api/reviews?qid=${encodeURIComponent(id)}`);
-  } catch {
-    rows = null;
-  }
-  if (shownId !== id) return;
-  const box = $("others");
-  if (!rows) {
-    box.innerHTML = `<summary>${t("othersFailed")}</summary>`;
-    return;
-  }
-  box.open = rows.some((r) => r.verdict !== "pass");
-  box.innerHTML = `<summary>${rows.length ? t("othersCount", rows.length) : t("othersNone")}</summary>` +
-    (rows.length ? `<ul>${rows.map(otherRow).join("")}</ul>` : "");
-}
-
-function otherRow(r) {
-  const flagLabel = (key) => t(FLAGS.find((f) => f.key === key)?.label || "fOther");
-  const verdict = r.verdict === "pass"
-    ? `<span class="v-pass">${t("vPass")}</span>`
-    : r.verdict === "issue"
-      ? `<span class="v-issue">${t("vIssue")}</span>${r.flags.map((f) => `<span class="ftag">${esc(flagLabel(f))}</span>`).join("")}`
-      : `<span>${t("vComment")}</span>`;
-  const when = (r.created_at || "").replace("T", " ").replace("Z", "").slice(0, 16);
-  const own = mineIds.has(r.id) ? `<button type="button" class="del" data-del="${r.id}" title="${esc(t("delTitle"))}">${t("del")}</button>` : "";
-  return `<li>${own}<span class="who">${esc(r.author || t("anonymous"))}</span><span class="when">${esc(when)} UTC</span> · ${verdict}` +
-    (r.note ? `<div class="txt">${esc(r.note)}</div>` : "") + `</li>`;
-}
-
-// Rows this browser wrote, so it can take them back.
-const mineIds = new Set(JSON.parse(store.get("ab.mineIds") || "[]"));
-
 // ---------- actions ----------
 
 let toastTimer = null;
@@ -2411,81 +2146,21 @@ function printQuestion(card) {
   setTimeout(restore, 1000);
 }
 
-function message(text, err = false) {
-  const m = $("message");
-  if (!m) return;
-  m.textContent = text;
-  m.classList.toggle("err", err);
-}
-
-async function submit(verdict) {
-  const q = state.cards[state.index];
-  if (!q || state.busy) return;
-  const note = $("note").value.trim();
-  if (verdict === "issue" && !state.flags.length) {
-    message(t("pickReason"), true);
-    return;
-  }
-  if (verdict === "comment" && !note) return;
-  state.busy = true;
-  try {
-    const response = await fetch("/api/reviews", {
-      method: "POST",
-      headers: { "content-type": "application/json", ...apiHeaders() },
-      body: JSON.stringify({
-        qid: q.id,
-        verdict,
-        flags: state.flags,
-        note,
-        author: $("author").value.trim(),
-        client,
-      }),
-    });
-    if (!response.ok) throw new Error((await response.json().catch(() => ({}))).error || response.status);
-    const { id } = await response.json();
-    mineIds.add(id);
-    store.set("ab.mineIds", JSON.stringify([...mineIds]));
-    const s = (state.summary[q.id] ||= [0, 0, 0]);
-    if (verdict === "pass") s[0]++;
-    if (verdict === "issue") s[1]++;
-    if (note) s[2]++;
-    if (verdict !== "comment") state.mine[q.id] = verdict;
-    state.flags = [];
-    if (verdict === "comment") {
-      $("note").value = "";
-      await renderItem();
-      message(t("commented"));
-    } else {
-      // A verdict moves on to the next question, as in Analog Canvas review.
-      go(state.index + 1);
-    }
-  } catch (error) {
-    message(t("failed", error.message), true);
-  } finally {
-    state.busy = false;
-  }
-}
-
 function go(index) {
   if (!state.cards.length) return;
-  if (mode === "browse" && !state.focus) return scrollToCard(index);
+  if (!state.focus) return scrollToCard(index);
   state.index = Math.max(0, Math.min(state.cards.length - 1, index));
   renderItem();
   window.scrollTo({ top: 0 });
 }
 
 function jumpRandom() {
-  const left = state.cards.map((q, i) => [q, i]).filter(([q, i]) => !state.mine[q.id] && i !== state.index);
-  const pool = left.length ? left : state.cards.map((q, i) => [q, i]);
-  if (!pool.length) return;
-  const at = pool[Math.floor(Math.random() * pool.length)][1];
-  if (mode === "browse" && !state.focus) render(at);
+  if (!state.cards.length) return;
+  // Choose from all positions except the current one when possible.
+  let at = Math.floor(Math.random() * Math.max(1, state.cards.length - 1));
+  if (state.cards.length > 1 && at >= state.index) at++;
+  if (!state.focus) render(at);
   else go(at);
-}
-
-function toggleFlag(key) {
-  state.flags = state.flags.includes(key) ? state.flags.filter((f) => f !== key) : [...state.flags, key];
-  renderFlags();
 }
 
 // ---------- position and chapters ----------
@@ -2569,7 +2244,7 @@ function resizePanes(handle, percent) {
   const value = Math.max(25, Math.min(70, Math.round(percent)));
   handle.closest(".cols").style.setProperty("--question-width", `${value}%`);
   handle.setAttribute("aria-valuenow", String(value));
-  if (mode === 'browse') store.set('ab.questionWidth', String(value));
+  store.set('ab.questionWidth', String(value));
 }
 
 document.addEventListener("pointerdown", (event) => {
@@ -2671,20 +2346,13 @@ document.addEventListener("click", async (event) => {
     // A new filter starts the list from its top.
     render(0);
   } else if (target.id === "reading-view" || target.dataset.focusId) {
-    if (mode !== "browse") return;
-    if (target.dataset.focusId) {
+        if (target.dataset.focusId) {
       const at = state.cards.findIndex((q) => q.id === target.dataset.focusId);
       if (at < 0) return;
       state.index = at;
       state.focus = true;
     } else state.focus = !state.focus;
     render(state.index);
-  } else if (target.dataset.flag) {
-    toggleFlag(target.dataset.flag);
-  } else if (target.id === "pass") {
-    submit("pass");
-  } else if (target.id === "issue") {
-    submit("issue");
   } else if (target.id === "prev-ch") {
     jumpChapter(-1);
   } else if (target.id === "next-ch") {
@@ -2699,15 +2367,6 @@ document.addEventListener("click", async (event) => {
   } else if (target.dataset.zoom) {
     event.preventDefault();
     openZoom(target.dataset.zoom, target);
-  } else if (target.dataset.del) {
-    const id = Number(target.dataset.del);
-    const r = await fetch(`/api/reviews/${id}?client=${encodeURIComponent(client)}`, { method: "DELETE", headers: apiHeaders() });
-    if (r.ok) {
-      mineIds.delete(id);
-      store.set("ab.mineIds", JSON.stringify([...mineIds]));
-      [state.summary, state.mine] = await Promise.all([getJSON("/api/summary"), getJSON(`/api/mine?client=${encodeURIComponent(client)}`)]);
-      renderItem();
-    }
   }
 });
 
@@ -2748,7 +2407,7 @@ document.addEventListener("keydown", (event) => {
     selectSolutionTab(tabs[next]);
     return;
   }
-  // Let native Enter/Space activate tabs without triggering review shortcuts.
+  // Let native Enter/Space activate tabs.
   if (tab) return;
   const stepMenu = event.target.closest(".step-menu[open]");
   if (stepMenu && event.key === "Escape") {
@@ -2760,12 +2419,6 @@ document.addEventListener("keydown", (event) => {
   if (event.target.closest(".solution-tools, .export-menu, .formula-copy-button, #chapter-select-control") && ["Enter", " "].includes(event.key)) return;
   if (event.target.closest(".image-view, .image-download") && ["Enter", " "].includes(event.key)) return;
   if (event.target.closest("#search-results") && ["Enter", " "].includes(event.key)) return;
-  const inNote = event.target.id === "note";
-  if (inNote && event.key === "Enter" && !event.shiftKey) {
-    event.preventDefault();
-    submit(state.flags.length ? "issue" : "comment");
-    return;
-  }
   if (event.key === "Escape") {
     $("zoom").hidden = true;
     if (event.target.blur) event.target.blur();
@@ -2779,21 +2432,16 @@ document.addEventListener("keydown", (event) => {
   }
   if (event.target.closest("input, textarea, select, [data-reader-overflow]")) return;
   if (event.target.isContentEditable) return;
-  if (event.key.toLowerCase() === 'f' && mode === 'browse' && state.focus) {
+  if (event.key.toLowerCase() === 'f' && state.focus) {
     event.preventDefault();
     toggleReaderFocus();
     return;
   }
-  const reviewing = mode === "review" && $("pass");
-  const flag = reviewing ? FLAGS.find((f) => f.hotkey === event.key) : null;
-  if (flag) toggleFlag(flag.key);
-  else if (event.key === "ArrowLeft" && event.shiftKey) jumpChapter(-1);
+  if (event.key === "ArrowLeft" && event.shiftKey) jumpChapter(-1);
   else if (event.key === "ArrowRight" && event.shiftKey) jumpChapter(1);
   else if (event.key === "ArrowLeft") go(state.index - 1);
   else if (event.key === "ArrowRight") go(state.index + 1);
   else if (event.key === "r" || event.key === "R") jumpRandom();
-  else if (reviewing && (event.key === "p" || event.key === "P")) submit("pass");
-  else if (reviewing && event.key === "Enter" && state.flags.length) submit("issue");
   else if (event.key === "/") { event.preventDefault(); openNavigation(true); }
   else return;
   event.preventDefault();
@@ -2884,7 +2532,7 @@ $("chapter-question").addEventListener("change", (event) => {
   const at = state.cards.findIndex((q) => q.id === id);
   if (at < 0) return;
   if (navigationDialog.open) closeNavigation();
-  if (mode === "browse" && !state.focus) render(at);
+  if (!state.focus) render(at);
   else go(at);
 });
 $("search-matches").addEventListener("click", (event) => {
@@ -2893,7 +2541,7 @@ $("search-matches").addEventListener("click", (event) => {
   if (at < 0) return;
   if (navigationDialog.open) closeNavigation();
   go(at);
-  const card = mode === "browse" && !state.focus ? $(`card-${id}`) : $("item");
+  const card = !state.focus ? $(`card-${id}`) : $("item");
   card?.querySelector(".question-panel")?.focus({ preventScroll: true });
 });
 $("search-more").addEventListener("click", () => {
@@ -2908,18 +2556,14 @@ $("search-retry").addEventListener("click", () => {
   renderSearchResults();
 });
 
-$("author").value = store.get("ab.author") || "";
-$("author").addEventListener("change", (event) => store.set("ab.author", event.target.value.trim()));
-
 // ---------- reading context and session bookmarks ----------
-// Bookmarks belong to this tab, content version and language. They never
-// contain review drafts, and are bounded so reading does not fill storage.
+// Bookmarks belong to this tab, content version and language, and are bounded.
 let activeReader = null;
 let readerFrame = null;
 const readerText = (en, zh) => lang === 'zh' ? zh : en;
 const readerBounded = panel => ['auto', 'scroll'].includes(getComputedStyle(panel).overflowY);
 function readerContentTop(panel) {
-  return headerBottom() + (panel.closest('.reader') && mode === 'browse' ? panel.querySelector('.solution-tabs').getBoundingClientRect().height : 0);
+  return headerBottom() + (panel.closest('.reader') ? panel.querySelector('.solution-tabs').getBoundingClientRect().height : 0);
 }
 function readerBookmarks() {
   try {
@@ -2972,7 +2616,7 @@ document.addEventListener('scroll', (event) => {
   }
 }, { capture: true, passive: true });
 function prepareReaderExperience(card, q) {
-  if (mode !== 'browse' || !card.classList.contains('reader')) return;
+  if (!card.classList.contains('reader')) return;
   card.querySelectorAll('.reader-context, .question-peek').forEach(el => el.remove());
   const panel = card.querySelector('.solution-panel');
   const question = card.querySelector('.question-panel');
@@ -3222,7 +2866,7 @@ function renderMissingQuestion() {
   }
   const wanted = params.get("id");
   const linkedQuestion = state.all.find(q => q.id === wanted);
-  if (mode === "browse" && wanted !== null && !linkedQuestion) {
+  if (wanted !== null && !linkedQuestion) {
     state.missingQuestionId = wanted;
     renderMissingQuestion();
     trackVisit();
@@ -3230,29 +2874,16 @@ function renderMissingQuestion() {
   }
   state.shuffled = shuffle(state.all);
   if (state.chapter && !chapterChoices().has(state.chapter)) state.chapter = "";
-  if (mode === "review") {
-    if (!reviewKey) return askForKey(false);
-    try {
-      [state.summary, state.mine] = await Promise.all([
-        getJSON("/api/summary"),
-        getJSON(`/api/mine?client=${encodeURIComponent(client)}`),
-      ]);
-    } catch (error) {
-      if (error.status === 401) return askForKey(true);
-      // Reviews are extra: the questions still show if the API is down.
-    }
-  }
   refilter(wanted);
   if (wanted && state.cards[state.index]?.id !== wanted) {
     // The linked question is outside the filters in the link: show it among all.
     state.level = "all";
-    state.status = "all";
     if (linkedQuestion && state.scope !== "all" && state.scope !== "random") state.scope = linkedQuestion.book;
     if (!linkedQuestion || chapterOf(linkedQuestion) !== state.chapter) state.chapter = "";
     refilter(wanted);
   }
   state.ready = true;
-  if (mode === "browse" && !state.focus) renderFeed(wanted ? state.index : 0);
+  if (!state.focus) renderFeed(wanted ? state.index : 0);
   else renderItem();
   // After the questions are up, so counting never delays the first paint.
   trackVisit();

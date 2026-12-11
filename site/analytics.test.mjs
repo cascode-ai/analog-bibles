@@ -138,3 +138,14 @@ test("paths and sources are normalized as on Analog Canvas", () => {
 test("the analytics routes leave every other path to the host", async () => {
   assert.equal(await routeAnalyticsRequest(new Request(`${SITE}/api/reviews`), fakeEnv()), null);
 });
+
+test("retired review routes return 404 without a database binding", async () => {
+  const { default: worker } = await import("./worker.js");
+  for (const [path, method] of [
+    ["/api/summary", "GET"], ["/api/mine", "GET"], ["/api/reviews", "GET"],
+    ["/api/reviews", "POST"], ["/api/reviews/1", "DELETE"], ["/api/export", "GET"],
+  ]) {
+    const response = await worker.fetch(new Request(SITE + path, { method }), fakeEnv());
+    assert.equal(response.status, 404, method + " " + path);
+  }
+});

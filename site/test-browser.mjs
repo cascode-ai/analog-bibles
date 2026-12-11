@@ -1,4 +1,4 @@
-// Local browser harness. Review writes are held in memory, never sent to D1.
+// Local browser harness. Analytics requests do not leave the local server.
 import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
@@ -7,6 +7,7 @@ import crypto from "node:crypto";
 import { spawn } from "node:child_process";
 import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
+import worker from "./worker.js";
 
 export async function startBrowser() {
   const executable = [process.env.BROWSER_PATH,
@@ -17,22 +18,23 @@ export async function startBrowser() {
   ].find((name) => name && fs.existsSync(name));
   if (!executable) throw new Error("Set BROWSER_PATH to a Chromium browser to run the reading tests.");
   const root = fileURLToPath(new URL("../dist/", import.meta.url));
-  const requests = [], reviews = [], errors = [];
+  const requests = [], errors = [];
   const vendorCache = path.join(os.tmpdir(), "analog-bibles-test-cdn");
   fs.mkdirSync(vendorCache, { recursive: true });
   const mime = { ".html": "text/html", ".js": "application/javascript", ".mjs": "application/javascript", ".wasm": "application/wasm", ".json": "application/json",
     ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".woff2": "font/woff2" };
   const server = http.createServer(async (req, res) => {
-    const url = new URL(req.url, "http://localhost");
+    const url = new URL(req.url, `http://${req.headers.host}`);
     requests.push({ method: req.method, path: url.pathname });
-    if (url.pathname.startsWith("/api/")) {
+    if (["/api/track", "/api/stats", "/api/analytics", "/api/track/load"].includes(url.pathname)) {
       res.setHeader("content-type", "application/json");
-      if (req.method === "POST" && url.pathname === "/api/reviews") {
-        let body = "";
-        for await (const chunk of req) body += chunk;
-        reviews.push(JSON.parse(body));
-        res.end(JSON.stringify({ id: reviews.length }));
-      } else res.end(url.pathname === "/api/reviews" ? "[]" : "{}");
+      res.end("{}");
+      return;
+    }
+    if (url.pathname.startsWith("/api/") || url.pathname === "/review" || url.pathname === "/review/") {
+      const response = await worker.fetch(new Request(url, { method: req.method }), {});
+      res.writeHead(response.status, Object.fromEntries(response.headers));
+      res.end(await response.text());
       return;
     }
     if (req.method !== "GET") { res.writeHead(405).end(); return; }
@@ -50,7 +52,7 @@ export async function startBrowser() {
         }
         content = fs.readFileSync(cache);
       } else {
-        const reader = ["/browse", "/review"].includes(url.pathname);
+        const reader = url.pathname === "/browse";
         const file = decodeURIComponent(url.pathname.slice(1));
         const name = reader ? "browse.html" : file + (url.pathname.endsWith("/") ? "index.html" : "");
         const target = path.resolve(root, name);
@@ -58,7 +60,7 @@ export async function startBrowser() {
         content = fs.readFileSync(target);
         if (reader) content = Buffer.from(content.toString().replaceAll("https://cdnjs.cloudflare.com/", "/__cdn/"));
       }
-      const htmlRoute = ["/browse", "/review"].includes(url.pathname) || url.pathname.endsWith("/");
+      const htmlRoute = url.pathname === "/browse" || url.pathname.endsWith("/");
       res.setHeader("content-type", mime[ext] || (htmlRoute ? "text/html" : "text/plain"));
       if (/^\/(assets|b)\//.test(url.pathname)) res.setHeader("cache-control", "public, max-age=31536000, immutable");
       res.end(content);
@@ -133,7 +135,6 @@ export async function startBrowser() {
     };
     await cdp("Runtime.enable");
     await cdp("Page.enable");
-    await cdp("Page.addScriptToEvaluateOnNewDocument", { source: 'localStorage.setItem("ab.key", "local-test-only");' });
     async function viewport(width, height) {
       await cdp("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: false });
     }
@@ -148,6 +149,6 @@ export async function startBrowser() {
       const { data } = await cdp("Page.captureScreenshot", { format: "png" });
       fs.writeFileSync(filename, Buffer.from(data, "base64"));
     }
-    return { cdp, evaluate, waitFor, viewport, open, screenshot, requests, reviews, errors, close };
+    return { cdp, evaluate, waitFor, viewport, open, screenshot, requests, errors, close };
   } catch (error) { await close(); throw error; }
 }

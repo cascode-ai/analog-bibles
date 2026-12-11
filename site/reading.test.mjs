@@ -253,7 +253,7 @@ test("reading layout and existing browser behavior", { timeout: 180000 }, async 
   await t.test("Tab skips passive reading containers and reaches actionable controls", async () => {
     for (const [url, width, height] of [
       ["/browse?scope=random&level=hard&id=R453&view=focus", 1440, 960],
-      ["/review?scope=razavi&id=R050&lang=zh", 1440, 960],
+      ["/browse?scope=razavi&id=R050&lang=zh", 1440, 960],
       ["/browse?scope=gray&id=G001&view=focus", 390, 844],
     ]) {
       await b.viewport(width, height);
@@ -297,9 +297,9 @@ test("reading layout and existing browser behavior", { timeout: 180000 }, async 
   });
 
   await t.test("tabs switch cached content, reset only solution scrolling, and support keyboard navigation", async () => {
-    for (const url of ["/review?scope=razavi&id=R050&lang=en", "/browse?scope=razavi&id=R050&view=focus&lang=zh", "/browse?scope=razavi&id=R050&lang=en&view=list"]) {
+    for (const url of ["/browse?scope=razavi&id=R050&lang=en", "/browse?scope=razavi&id=R050&view=focus&lang=zh", "/browse?scope=razavi&id=R050&lang=en&view=list"]) {
       await b.open(url);
-      const card = url.includes("view=focus") || url.includes("review") ? "#item" : "#card-R050";
+      const card = url.includes("view=list") ? "#card-R050" : "#item";
       const tab = (key) => `${card} [data-solution-tab="${key}"]`;
       await b.waitFor(`!document.querySelector(${JSON.stringify(tab("grading"))}).hidden`);
       const contentRequests = () => b.requests.filter((r) => /^\/(b\/R050\.|q\/R050\/|api\/)/.test(r.path)).length;
@@ -323,18 +323,17 @@ test("reading layout and existing browser behavior", { timeout: 180000 }, async 
     }
   });
 
-  await t.test("short review questions use the available height with answer visible by default", async () => {
-    await b.open("/review?scope=razavi&id=R650");
+  await t.test("short questions use the available height with answer visible by default", async () => {
+    await b.open("/browse?scope=razavi&id=R650");
     await split();
     assert.equal(await b.evaluate('document.querySelector(".steps-sol").hidden'), true);
     assert.ok(await b.evaluate('document.querySelector(".q-answer").textContent.length > 20'));
-    assert.ok(await b.evaluate('document.getElementById("pass").getBoundingClientRect().bottom < document.querySelector(".cols").getBoundingClientRect().top'));
   });
 
   await t.test("unavailable tabs stay hidden and a new question starts with its reference answer", async () => {
     await b.open("/browse?scope=allen&id=alsim-09-5-06&view=focus&lang=en");
     assert.equal(await b.evaluate('document.querySelector("[data-solution-tab=detailed]").hidden'), true);
-    await b.open("/review?scope=razavi&id=R050&lang=en");
+    await b.open("/browse?scope=razavi&id=R050&lang=en");
     await click('[data-solution-tab="grading"]');
     await click("#next");
     await b.waitFor('document.querySelector("#item").dataset.qid === "R051" && document.querySelector(".q-answer").textContent.length > 20');
@@ -352,7 +351,7 @@ test("reading layout and existing browser behavior", { timeout: 180000 }, async 
   });
 
   await t.test("pane divider supports pointer and keyboard resizing without changing questions", async () => {
-    await b.open("/review?scope=razavi&id=R050&lang=en");
+    await b.open("/browse?scope=razavi&id=R050&lang=en");
     const rect = await b.evaluate('(() => { const r=document.querySelector(".pane-resizer").getBoundingClientRect(); return {x:r.x+4,y:r.y+40}; })()');
     await b.cdp("Input.dispatchMouseEvent", {type:"mousePressed",x:rect.x,y:rect.y,button:"left",clickCount:1});
     await b.cdp("Input.dispatchMouseEvent", {type:"mouseMoved",x:rect.x+100,y:rect.y,button:"left",buttons:1});
@@ -364,7 +363,7 @@ test("reading layout and existing browser behavior", { timeout: 180000 }, async 
   });
 
   await t.test("three circuit figures, KaTeX and independent pane scrolling", async () => {
-    await b.open("/review?scope=razavi&id=R050");
+    await b.open("/browse?scope=razavi&id=R050");
     await b.waitFor('Array.from(document.querySelectorAll(".question-panel img")).every(i => i.complete && i.naturalWidth > 0)');
     assert.equal(await b.evaluate('document.querySelectorAll(".question-panel img").length'), 3);
     assert.ok(await b.evaluate('document.querySelectorAll(".katex").length > 0'));
@@ -394,7 +393,7 @@ test("reading layout and existing browser behavior", { timeout: 180000 }, async 
   });
 
   await t.test("long problems, oversized formulas, Markdown images and tables stay contained", async () => {
-    await b.open("/review?scope=razavi&id=R377");
+    await b.open("/browse?scope=razavi&id=R377");
     await click('[data-solution-tab="answer"]');
     await b.evaluate(`(() => {
       const answer=document.querySelector('.q-answer');
@@ -413,31 +412,22 @@ test("reading layout and existing browser behavior", { timeout: 180000 }, async 
     assert.ok(widths[2] <= widths[3]);
   });
 
-  await t.test("language and review controls remain usable", async () => {
-    await b.open("/review?scope=razavi&id=R050");
-    await b.evaluate('document.getElementById("note").value="local review note"');
-    await click('[data-flag="question"]');
-    await b.evaluate('document.querySelector("[data-solution-tab=detailed]").focus()');
-    const submitted = b.reviews.length;
-    await b.cdp("Input.dispatchKeyEvent", { type: "keyDown", key: "Enter", code: "Enter" });
-    assert.equal(b.reviews.length, submitted);
-    assert.equal(await b.evaluate('document.querySelector("#item").dataset.qid'), "R050");
-    await click("#lang-switch");
+  await t.test("old review bookmarks open the localized reader and clear the saved password", async () => {
+    await b.open("/browse?id=R050&lang=en");
+    await b.evaluate('localStorage.setItem("ab.key", "obsolete-review-setting")');
+    await b.open("/review?scope=razavi&id=R050&lang=zh&status=unseen&key=obsolete");
     await b.waitFor('document.documentElement.lang === "zh-CN" && document.querySelector(".q-question")?.lang === "zh"');
+    assert.equal(await b.evaluate('location.pathname'), "/browse");
+    assert.equal(await b.evaluate('document.querySelector("#item").dataset.qid'), "R050");
     assert.equal(await b.evaluate('document.querySelector(".question-panel > h4").textContent.trim()'), "题目");
-    assert.equal(await b.evaluate('document.getElementById("note").value'), "local review note");
-    assert.equal(await b.evaluate('document.querySelector("[data-flag=question]").getAttribute("aria-pressed")'), "true");
+    assert.equal(await b.evaluate('localStorage.getItem("ab.key")'), null);
+    assert.equal(await b.evaluate('location.search.includes("status=") || location.search.includes("key=")'), false);
+    assert.equal(await b.evaluate('document.querySelector(".review-controls")'), null);
     await split();
-    await click("#issue");
-    await b.waitFor('document.getElementById("item").dataset.qid !== "R050"');
-    assert.equal(b.reviews.at(-1).verdict, "issue");
-    assert.equal(b.reviews.at(-1).note, "local review note");
-    assert.deepEqual(b.reviews.at(-1).flags, ["question"]);
-    assert.equal(await b.evaluate('document.querySelector(".question-panel").scrollTop'), 0);
   });
 
-  await t.test("next, previous, goto, chapter navigation and local comment submission", async () => {
-    await b.open("/review?scope=razavi&id=R050&lang=en");
+  await t.test("next, previous, goto, chapter navigation", async () => {
+    await b.open("/browse?scope=razavi&id=R050&lang=en");
     await click("#next");
     await b.waitFor('document.getElementById("item").dataset.qid === "R051"');
     await click("#prev");
@@ -446,12 +436,6 @@ test("reading layout and existing browser behavior", { timeout: 180000 }, async 
     await b.waitFor('document.getElementById("item").dataset.qid === "R001"');
     await click("#next-ch");
     await b.waitFor('state.cards[state.index].ch === 3');
-    await b.evaluate('const note=document.getElementById("note");note.value="mock comment";note.dispatchEvent(new KeyboardEvent("keydown",{key:"Enter",bubbles:true}))');
-    await b.waitFor('document.getElementById("message").textContent === "Comment posted."');
-    assert.equal(b.reviews.at(-1).verdict, "comment");
-    await click("#pass");
-    await b.waitFor('state.mine[' + JSON.stringify(b.reviews.at(-1).qid) + '] === "pass"');
-    assert.equal(b.reviews.at(-1).verdict, "pass");
   });
 
   await t.test("Browse keeps ordinary document scrolling and incremental loading", async () => {
@@ -472,7 +456,7 @@ test("reading layout and existing browser behavior", { timeout: 180000 }, async 
     await b.waitFor('state.focus && document.getElementById("item").dataset.qid === "R050"');
     await split();
     assert.equal(await b.evaluate('document.querySelectorAll(".cols").length'), 1);
-    assert.equal(await b.evaluate('document.getElementById("cards") === null && document.getElementById("pass") === null'), true);
+    assert.equal(await b.evaluate('document.getElementById("cards") === null'), true);
     assert.ok(await b.evaluate('!location.search.includes("view=list")'));
     assert.equal(b.requests.filter((r) => r.path.startsWith("/api/")).length, apiBefore);
     await click("#next");
@@ -502,19 +486,19 @@ test("reading layout and existing browser behavior", { timeout: 180000 }, async 
     assert.match(await b.evaluate('document.getElementById("item").textContent'), /没有符合条件/);
   });
 
-  await t.test("textbook search works together with Review, focus reading and the Browse feed", async () => {
+  await t.test("textbook search works together with focused reading and the Browse feed", async () => {
     await b.viewport(1440,960);
     async function search(query) {
       await b.evaluate(`(() => { const input=document.getElementById('search'); input.value=${JSON.stringify(query)}; input.dispatchEvent(new Event('input',{bubbles:true})); })()`);
       await b.waitFor(`state.search === ${JSON.stringify(query)}`);
       return b.evaluate('state.cards.map(q => q.id).sort()');
     }
-    for (const url of ["/review?scope=random&id=R050&lang=en", "/browse?scope=random&id=R050&view=focus&lang=en", "/browse?scope=random&id=R050&lang=en&view=list"]) {
+    for (const url of ["/browse?scope=random&id=R050&lang=en", "/browse?scope=random&id=R050&view=focus&lang=en", "/browse?scope=random&id=R050&lang=en&view=list"]) {
       await b.open(url);
       assert.deepEqual(await search("Allen 5.3-3"), ["A168"]);
       assert.deepEqual(await search("ALLEN PROBLEMS 5.3-3"), ["A168"]);
       assert.deepEqual(await search("razavi problems 7.6"), ["R333","R334","R335","R336","R337","R338"]);
-      if (url.includes("review") || url.includes("view=focus")) await split();
+      if (!url.includes("view=list")) await split();
       else assert.equal(await b.evaluate('getComputedStyle(document.querySelector(".question-panel")).overflowY'), "visible");
       assert.deepEqual(await search("Razavi 7.600"), []);
       assert.equal(await b.evaluate('document.querySelector(".cols") === null'), true);
@@ -589,9 +573,9 @@ test("reading layout and existing browser behavior", { timeout: 180000 }, async 
 
   await t.test("sidebar folding expands reading space, persists, and keeps search accessible", async () => {
     await b.viewport(1440,960);
-    await b.open("/review?scope=razavi&id=R050&lang=en");
+    await b.open("/browse?scope=razavi&id=R050&lang=en");
     await click('[data-solution-tab="detailed"]');
-    await b.evaluate('document.getElementById("note").value="keep my draft";document.querySelector(".solution-panel").scrollTop=100');
+    await b.evaluate('document.querySelector(".solution-panel").scrollTop=100');
     const width = await b.evaluate('document.querySelector(".main").getBoundingClientRect().width');
     assert.equal(await b.evaluate('document.querySelector(".sidebar-shell > #sidebar-toggle") !== null'), true);
     assert.equal(await b.evaluate('document.querySelector(".toolbar #sidebar-toggle") === null'), true);
@@ -601,7 +585,6 @@ test("reading layout and existing browser behavior", { timeout: 180000 }, async 
     assert.equal(await b.evaluate('document.getElementById("sidebar-toggle").getAttribute("aria-expanded")'), "false");
     assert.ok(await b.evaluate('document.querySelector(".main").getBoundingClientRect().width') > width + 180);
     assert.equal(await b.evaluate('document.getElementById("sidebar-toggle").getBoundingClientRect().width > 0'), true);
-    assert.equal(await b.evaluate('document.getElementById("note").value'), "keep my draft");
     assert.equal(await b.evaluate('!document.querySelector(".steps-sol").hidden'), true);
     assert.equal(await b.evaluate('document.querySelector(".solution-panel").scrollTop'), 100);
     await split();
@@ -625,7 +608,7 @@ test("reading layout and existing browser behavior", { timeout: 180000 }, async 
   });
 
   await t.test("resizing and mobile use a single column without page-width overflow", async () => {
-    await b.open("/review?scope=razavi&id=R050&lang=en");
+    await b.open("/browse?scope=razavi&id=R050&lang=en");
     await click('[data-solution-tab="detailed"]');
     for (const [width, height] of [[1280,720],[1024,768],[999,700],[768,1024],[390,844],[320,640],[1440,500]]) {
       await b.viewport(width, height);
@@ -645,7 +628,7 @@ test("reading layout and existing browser behavior", { timeout: 180000 }, async 
 
   await t.test("final desktop screenshot and no browser exceptions", async () => {
     await b.viewport(1440,960);
-    await b.open("/review?scope=razavi&id=R050&lang=en");
+    await b.open("/browse?scope=razavi&id=R050&lang=en");
     await click('[data-solution-tab="detailed"]');
     await b.waitFor('Array.from(document.querySelectorAll(".question-panel img")).every(i=>i.complete && i.naturalWidth>0)');
     if (screenshotDir) await b.screenshot(path.join(screenshotDir,"reading-after.png"));
@@ -697,7 +680,7 @@ test("reading layout and existing browser behavior", { timeout: 180000 }, async 
   await t.test("reading measures survive sidebar and pane width extremes without coupling scroll positions", async () => {
     for (const width of [1000,1440,2560]) {
       await b.viewport(width,960);
-      await b.open('/review?scope=razavi&id=R377&lang=zh');
+      await b.open('/browse?scope=razavi&id=R377&lang=zh');
       await click('[data-solution-tab="detailed"]');
       for (const side of [180,480]) for (const closed of [false,true]) for (const percent of [25,70]) {
         const m = await b.evaluate('(() => { setSideWidth(' + side + ',false);setSidebar(' + closed + ');resizePanes(document.querySelector(".pane-resizer"),' + percent + ');const left=document.querySelector(".question-panel"),right=document.querySelector(".solution-panel"),md=document.querySelector(".q-steps");left.scrollTop=80;const before=left.scrollTop;right.scrollTop=200;return {before,after:left.scrollTop,page:scrollY,overflow:document.documentElement.scrollWidth>innerWidth,width:md.getBoundingClientRect().width,pane:right.clientWidth,limit:parseFloat(getComputedStyle(md).maxWidth)}; })()');
@@ -758,14 +741,14 @@ test("reading layout and existing browser behavior", { timeout: 180000 }, async 
           const tabs=panel.querySelector('.solution-tabs'),tools=panel.querySelector('.solution-tools');
           const step=card.querySelector('[data-step-number="3"]');
           const bounded=getComputedStyle(panel).overflowY === 'auto';
-          const top=bounded ? panel.getBoundingClientRect().top+tabs.getBoundingClientRect().height : headerBottom() + (mode === "browse" && panel.closest(".reader") ? tabs.getBoundingClientRect().height : 0);
+          const top=bounded ? panel.getBoundingClientRect().top+tabs.getBoundingClientRect().height : headerBottom() + (panel.closest(".reader") ? tabs.getBoundingClientRect().height : 0);
           const delta=step.getBoundingClientRect().top-top-tools.getBoundingClientRect().height-4;
           if (bounded) panel.scrollTop+=delta; else window.scrollBy(0,delta);
         })()`);
         await b.waitFor(`document.querySelector('${card} .solution-tools').dataset.currentStep === '3'`);
         const position = await b.evaluate(`(() => {
           const p=document.querySelector('${card} .solution-panel'),tools=p.querySelector('.solution-tools');
-          const top=getComputedStyle(p).overflowY === 'auto' ? p.getBoundingClientRect().top+p.querySelector('.solution-tabs').getBoundingClientRect().height : headerBottom() + (mode === "browse" && p.closest(".reader") ? p.querySelector(".solution-tabs").getBoundingClientRect().height : 0);
+          const top=getComputedStyle(p).overflowY === 'auto' ? p.getBoundingClientRect().top+p.querySelector('.solution-tabs').getBoundingClientRect().height : headerBottom() + (p.closest(".reader") ? p.querySelector(".solution-tabs").getBoundingClientRect().height : 0);
           return {actual:tools.getBoundingClientRect().top,expected:top,overflow:document.documentElement.scrollWidth>innerWidth};
         })()`);
         assert.ok(Math.abs(position.actual-position.expected)<2,`${width}/${mode}: ${JSON.stringify(position)}`);
@@ -809,10 +792,10 @@ test("reading layout and existing browser behavior", { timeout: 180000 }, async 
     assert.deepEqual(b.errors,[]);
   });
 
-  await t.test("tabs stay quiet and current-step actions preserve other folds and review drafts", async () => {
+  await t.test("tabs stay quiet and current-step actions preserve other folds", async () => {
     for (const language of ["en","zh"]) {
       await b.viewport(1440,960);
-      await b.open('/review?scope=razavi&id=R006&lang=' + language);
+      await b.open('/browse?scope=razavi&id=R006&lang=' + language);
       await b.waitFor('!document.querySelector("[data-solution-tab=detailed]").hidden');
       const contentRequests = () => b.requests.filter(({path}) => /^(?:\/b\/|\/q\/.*\.md$)/.test(path)).length;
       const requests = contentRequests();
@@ -825,7 +808,7 @@ test("reading layout and existing browser behavior", { timeout: 180000 }, async 
       const initialOpen = await b.evaluate('document.querySelectorAll("[data-step-number][open]").length');
       const initialResult = await b.evaluate('document.querySelector(".result-section")?.open ?? null');
       assert.ok(initialOpen > 1, 'fixture has multiple independent folds');
-      await b.evaluate('document.querySelector(".question-panel").scrollTop=70;window.leftBeforeToggle=document.querySelector(".question-panel").scrollTop;document.getElementById("note").value="keep draft"');
+      await b.evaluate('document.querySelector(".question-panel").scrollTop=70;window.leftBeforeToggle=document.querySelector(".question-panel").scrollTop');
       await click('[data-current-step-toggle]');
       assert.equal(await b.evaluate(`document.querySelector('[data-step-number="1"]').open`),false);
       assert.equal(await b.evaluate('document.querySelectorAll("[data-step-number][open]").length'),initialOpen - 1);
@@ -838,12 +821,6 @@ test("reading layout and existing browser behavior", { timeout: 180000 }, async 
       assert.equal(await b.evaluate('document.querySelectorAll("[data-step-number][open]").length'),initialOpen);
       assert.equal(await b.evaluate('document.querySelector(".question-panel").scrollTop === leftBeforeToggle'),true);
       assert.equal(contentRequests(),requests);
-      await click('[data-flag=question]');
-      const submissions=b.reviews.length;
-      await b.evaluate('document.querySelector("[data-current-step-toggle]").focus()');
-      for (const type of ["keyDown","keyUp"]) await b.cdp("Input.dispatchKeyEvent",{type,key:"Enter",code:"Enter"});
-      assert.equal(b.reviews.length,submissions);
-      assert.equal(await b.evaluate('document.getElementById("note").value'),"keep draft");
       await click('.step-menu > summary');
       await click('[data-steps-open=false]');
       assert.equal(await b.evaluate('document.querySelector(".step-menu").open'),false);
@@ -871,7 +848,7 @@ test("reading layout and existing browser behavior", { timeout: 180000 }, async 
         const tools=panel.querySelector('.solution-tools'),tabs=panel.querySelector('.solution-tabs');
         const step=card.querySelector('[data-step-number="2"]');
         const bounded=getComputedStyle(panel).overflowY === 'auto';
-        const top=bounded ? panel.getBoundingClientRect().top+tabs.getBoundingClientRect().height : headerBottom() + (mode === "browse" && panel.closest(".reader") ? tabs.getBoundingClientRect().height : 0);
+        const top=bounded ? panel.getBoundingClientRect().top+tabs.getBoundingClientRect().height : headerBottom() + (panel.closest(".reader") ? tabs.getBoundingClientRect().height : 0);
         const delta=step.getBoundingClientRect().top-top-tools.getBoundingClientRect().height+80;
         if (bounded) panel.scrollTop+=delta; else window.scrollBy(0,delta);
       })()`);
@@ -939,8 +916,8 @@ test("reading layout and existing browser behavior", { timeout: 180000 }, async 
 
   await t.test("drawer filters, lazy search, random action and desktop sidebar preference stay connected", async () => {
     await b.viewport(1440,960);
-    await b.open('/review?scope=razavi&id=R005&lang=zh');
-    await b.evaluate('setSidebar(true);document.getElementById("note").value="drawer draft"');
+    await b.open('/browse?scope=razavi&id=R005&lang=zh');
+    await b.evaluate('setSidebar(true)');
     await b.viewport(390,800);
     const before=b.requests.filter(r=>/\/assets\/search\./.test(r.path)).length;
     await click('#navigation-trigger');
@@ -973,16 +950,15 @@ test("reading layout and existing browser behavior", { timeout: 180000 }, async 
     await b.waitFor('!document.getElementById("navigation-dialog").open && state.cards[state.index].id !== "R005"');
   });
 
-  await t.test("shortcut help is discoverable, keyboard accessible and protects review actions", async () => {
+  await t.test("shortcut help is discoverable, keyboard accessible", async () => {
     async function pressEnter() {
       const key = { key: "Enter", code: "Enter", windowsVirtualKeyCode: 13, nativeVirtualKeyCode: 13 };
       await b.cdp("Input.dispatchKeyEvent", { ...key, type: "keyDown", text: "\r", unmodifiedText: "\r" });
       await b.cdp("Input.dispatchKeyEvent", { ...key, type: "keyUp" });
     }
-    for (const width of [320,1440]) for (const language of ["en","zh"]) for (const mode of ["browse","review"]) {
+    for (const width of [320,1440]) for (const language of ["en","zh"]) {
       await b.viewport(width,800);
-      await b.open('/'+mode+'?scope=razavi&id=R005&lang='+language);
-      if (mode === "review") await b.evaluate('document.getElementById("note").value="keep help draft"');
+      await b.open('/browse?scope=razavi&id=R005&lang='+language);
       assert.ok(await b.evaluate('document.getElementById("keyboard-help").getClientRects().length > 0 && document.getElementById("lang-switch").getClientRects().length > 0'));
       await b.evaluate('document.getElementById("keyboard-help").focus()');
       await pressEnter();
@@ -992,10 +968,8 @@ test("reading layout and existing browser behavior", { timeout: 180000 }, async 
       assert.match(text,/Shift/);
       assert.match(text,/←/);
       assert.match(text,language === "zh" ? /随机/ : /Random/);
-      const submissions=b.reviews.length;
       for (const key of ["p","r","ArrowRight"]) await b.cdp("Input.dispatchKeyEvent",{type:"keyDown",key});
       assert.equal(await b.evaluate('state.cards[state.index].id'),"R005");
-      assert.equal(b.reviews.length,submissions);
       for (let i=0;i<8;i++) {
         await b.cdp("Input.dispatchKeyEvent",{type:"keyDown",key:"Tab",code:"Tab"});
         assert.equal(await b.evaluate('document.getElementById("shortcuts-dialog").contains(document.activeElement)'),true);
@@ -1004,7 +978,6 @@ test("reading layout and existing browser behavior", { timeout: 180000 }, async 
       await b.waitFor('!document.getElementById("shortcuts-dialog").open && document.activeElement.id === "keyboard-help"');
       assert.equal(await b.evaluate('document.activeElement.id'),"keyboard-help");
       await b.cdp("Input.dispatchKeyEvent",{type:"keyDown",key:"Escape",code:"Escape"});
-      if (mode === "review") assert.equal(await b.evaluate('document.getElementById("note").value'),"keep help draft");
       await b.evaluate('document.activeElement.blur()');
       await b.cdp("Input.dispatchKeyEvent",{type:"keyDown",key:"?",code:"Slash",modifiers:8});
       assert.equal(await b.evaluate('document.getElementById("shortcuts-dialog").open'),true);

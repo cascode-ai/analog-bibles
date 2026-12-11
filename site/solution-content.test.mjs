@@ -79,8 +79,8 @@ test('localized answers and grading notes use the same language', { timeout: 180
   await b.waitFor(`document.querySelector('.q-answer')?.lang === 'zh'`);
   assert.equal(await b.evaluate(`document.querySelector('[data-solution-tab="grading"]').textContent.trim()`), '评分说明（英文）');
   assert.equal(await b.evaluate(`document.querySelector('.grading .md').lang`), 'en');
-  for (const [route, view] of [['browse', 'list'], ['review', 'focus']]) {
-    await b.open(`/${route}?scope=razavi&id=R001&view=${view}&lang=zh`);
+  for (const view of ['list', 'focus']) {
+    await b.open(`/browse?scope=razavi&id=R001&view=${view}&lang=zh`);
     const text = await b.evaluate('document.querySelector(\'[data-qid="R001"] .q-answer\').textContent');
     assert.doesNotMatch(text, /(?:评分说明|\+2\s*[:：])/u);
   }
@@ -93,13 +93,12 @@ test('R001–R005 actual bilingual answers and plots', { timeout: 300000 }, asyn
   const screenshots = process.env.AB_SCREENSHOTS_DIR;
   if (screenshots) fs.mkdirSync(screenshots, { recursive: true });
   const click = selector => b.evaluate(`document.querySelector(${JSON.stringify(selector)}).click()`);
-  for (const mode of ['browse', 'focus', 'review']) {
+  for (const mode of ['browse', 'focus']) {
     for (const width of [1440, 390, 320]) {
       for (const id of Array.from({length:5}, (_, i) => `R${String(i+1).padStart(3,'0')}`)) {
         await t.test(`${id} ${mode} ${width}px, English → Chinese`, async () => {
           await b.viewport(width, 960);
-          const route = mode === 'review' ? 'review' : 'browse';
-          await b.open(`/${route}?scope=razavi&id=${id}&lang=en&view=${mode === 'browse' ? 'list' : 'focus'}`);
+          await b.open(`/browse?scope=razavi&id=${id}&lang=en&view=${mode === 'browse' ? 'list' : 'focus'}`);
           // List view renders more than one card. Scope to the selected question.
           const card = `[data-qid="${id}"]`;
           for (const language of ['en', 'zh']) {

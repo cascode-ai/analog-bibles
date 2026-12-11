@@ -152,10 +152,6 @@ test('Study mode keeps solutions hidden until each question is revealed', { time
       assert.equal(await b.evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
       if (book === 'gray') await click('#study-mode');
     }
-    await b.open('/review?id=A001&lang=zh');
-    assert.equal(await visible('#study-mode'), false);
-    assert.equal(await visible('.q-answer'), true);
-    assert.equal(await visible('.export-menu'), true);
   });
   assert.deepEqual(b.errors, []);
 });

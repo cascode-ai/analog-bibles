@@ -7,7 +7,6 @@
     "review:check": "node site/check-reviews.mjs",
     "build": "node site/build.mjs",
     "dev": "node site/build.mjs && wrangler dev",
-    "db:init": "wrangler d1 execute analog-bibles --remote --file site/schema.sql",
     "deploy": "node site/build.mjs && wrangler deploy"
   },
   "devDependencies": {
