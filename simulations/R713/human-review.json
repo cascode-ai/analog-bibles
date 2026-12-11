@@ -1,0 +1,12 @@
+{
+  "version": "0dbaf7ecdfa7ca5643b261c100c7c2f5de003e5711d42507ab9147b5ec452e5b",
+  "status": "passed",
+  "reviewer": "lmm2024",
+  "date": "2026-12-11T02:08:55.604Z",
+  "note": "Explicit human approval in the project chat: 这三道题和R713我都审核通过了，你更新在网站上。",
+  "provenance": {
+    "kind": "explicit-chat-confirmation",
+    "reviewedVersion": "e21690d13b947da26879f8b3c65d9b4468592cd6843e16657332b00ce02a160b",
+    "releaseVerification": "Revalidated on main; approved question, simulation, drawing and teaching content is unchanged."
+  }
+}

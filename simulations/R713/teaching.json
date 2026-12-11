@@ -1,0 +1,56 @@
+{
+  "model": {
+    "en": "Four equal π sections approximate the wire: each end has Cwire/8 and each internal node Cwire/4. The two branches compare driven step responses. Their 50% crossing delays are different from Elmore delay and the lumped RC time constant.",
+    "zh": "用四段等长 π 网络近似导线：两端各为 Cwire/8，中间节点各为 Cwire/4。两支路用于比较含驱动电阻的阶跃响应；50% 交越延迟不同于 Elmore 延迟，也不同于集总 RC 时间常数。"
+  },
+  "parameterSource": {
+    "en": "Geometry, resistance, capacitance and nominal driver come from Razavi 19.9. Section count, input step and parameter range are experiment settings.",
+    "zh": "几何、电阻、电容和标称驱动电阻来自 Razavi 19.9；分段数、输入阶跃和参数范围是实验设置。"
+  },
+  "coverage": [
+    {
+      "id": "geometry",
+      "status": "theory",
+      "en": "Derive wire resistance and capacitance from geometry",
+      "zh": "由几何与工艺参数推导导线总电阻、总电容"
+    },
+    {
+      "id": "wire-only",
+      "status": "uncovered",
+      "en": "Isolated wire response with an ideal zero-resistance driver (RS = 0 is outside the page range)",
+      "zh": "理想零阻驱动下的导线自身响应（页面参数范围不含 RS = 0）"
+    },
+    {
+      "id": "lumped-time-constant",
+      "status": "partial",
+      "en": "Lumped step response; RC time constant derived in the solution, without a direct numeric readout here",
+      "zh": "展示集总阶跃响应；RC 时间常数由题解推导，页面不直接读出数值"
+    },
+    {
+      "id": "driven-response",
+      "status": "covered",
+      "en": "Compare distributed and lumped responses with driver resistance; inspect 50% crossings",
+      "zh": "比较含驱动电阻的分布式与集总阶跃响应及其 50% 交越"
+    },
+    {
+      "id": "elmore-and-ratio",
+      "status": "theory",
+      "en": "Wire-only and total Elmore delays, and their comparison with the lumped time constant",
+      "zh": "导线自身与总 Elmore 延迟，以及与集总时间常数的比值"
+    }
+  ],
+  "drawing": {
+    "nodes": {
+      "net1": "in",
+      "net3": "n0",
+      "net2": "n1",
+      "net4": "n2",
+      "net0": "n3"
+    },
+    "summary": "Both decks use two branches with separate source resistors. Canvas internal wire nodes map to n0 through n3 and the labeled far-end node."
+  },
+  "canvasInstructions": {
+    "en": "Canvas: open “R713 TRAN Testbench”, edit .param RS in testbench.cir, then rerun. This changes both RS1 and RS2. The bundled source circuit.cir is executed; editing the drawing alone does not change this Testbench. The drawing shows the default 500 Ω values. Downloaded projects start at the default; enter your desired RS in the Testbench.",
+    "zh": "Canvas：打开“R713 TRAN Testbench”，在 testbench.cir 中修改 .param RS，再重新运行；这会同时改变 RS1 和 RS2。内置 Testbench 执行随附的源网表 circuit.cir，单独修改图纸不会改变此次仿真。图纸显示默认 500 Ω；下载工程从默认工况开始，请在 Testbench 中填写所需 RS。"
+  }
+}

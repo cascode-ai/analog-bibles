@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 90,
+  "schemaVersion": 91,
   "id": "project-b06e9e5e-7105-45b2-bf43-e9b744ead445",
   "name": "Gray 3.4 — Common-source amplifier",
   "topDocumentId": "main",
@@ -84,10 +84,7 @@
           "variant": "textbook-3terminal",
           "coordinate": [100, 100],
           "parameters": { "l": "1u", "w": "10u" },
-          "target": {
-            "definitionId": "external-subcircuit-e5ee3d17d0c7c89a",
-            "kind": "external-subcircuit"
-          },
+          "target": { "deviceClass": "mos", "kind": "model", "name": "nch" },
           "labels": [
             {
               "alignment": "start",
@@ -146,11 +143,11 @@
         {
           "type": "vdd-port",
           "id": "vdd",
-          "coordinate": [110, -20],
+          "coordinate": [110, 10],
           "labels": [
             {
               "alignment": "start",
-              "anchor": { "fallback": [130, -10], "offset": [20, 10] },
+              "anchor": { "fallback": [130, 20], "offset": [20, 10] },
               "bind": { "kind": "cell-terminal-name", "terminalId": "terminal-e625360ab37c189a" },
               "format": {
                 "runs": [
@@ -179,11 +176,11 @@
         {
           "type": "port",
           "id": "instance-4da12dec-8034-48a2-bf24-c69c4e8fd595",
-          "coordinate": [40, 100],
+          "coordinate": [60, 100],
           "labels": [
             {
               "alignment": "end",
-              "anchor": { "fallback": [20, 105], "offset": [-20, 5] },
+              "anchor": { "fallback": [50, 110], "offset": [-10, 10] },
               "bind": { "kind": "cell-terminal-name", "terminalId": "terminal-9640b5936fba57df" },
               "format": {
                 "runs": [
@@ -206,12 +203,12 @@
         {
           "type": "port",
           "id": "instance-5513af9a-3147-4a1a-974f-4b5559d4a68f",
-          "coordinate": [170, 70],
+          "coordinate": [140, 70],
           "rotation": 180,
           "labels": [
             {
               "alignment": "start",
-              "anchor": { "fallback": [190, 75], "offset": [20, 5] },
+              "anchor": { "fallback": [155, 80], "offset": [15, 10] },
               "bind": { "kind": "cell-terminal-name", "terminalId": "terminal-8bfbcfe260d1354e" },
               "format": {
                 "runs": [
@@ -258,10 +255,10 @@
           "start": { "junction": "wire-4b359986-9093-4951-a662-9ac30ef3045e-from-junction" }
         },
         {
-          "end": { "terminal": ["instance-bc37b08e-96fa-4007-895f-64421e76d444", "1"] },
-          "id": "wire-60d5c2ea-3240-40d0-9022-50f284576c9d-route",
-          "legId": "route-leg-b50d9001184485e6",
-          "start": { "terminal": ["vdd", "P"] }
+          "end": { "terminal": ["vdd", "P"] },
+          "id": "route-2d6421f0a6c55afb",
+          "legId": "route-leg-3dbbb2b9eefeee5a",
+          "start": { "terminal": ["instance-bc37b08e-96fa-4007-895f-64421e76d444", "1"] }
         }
       ],
       "connections": {
@@ -311,7 +308,20 @@
           "role": "branch"
         }
       ],
-      "annotations": [],
+      "annotations": [
+        {
+          "alignment": "start",
+          "anchor": {
+            "kind": "free",
+            "position": { "x": 30, "y": 185 }
+          },
+          "id": "model-caption",
+          "kind": "instance-value",
+          "order": 5,
+          "sizeScale": 0.9,
+          "text": "nch: Level 1; W/L = 10 µm / 1 µm"
+        }
+      ],
       "drafting": { "objects": [] },
       "mosBulkDefaults": {
         "nmosNetId": "net-power-gnd",
@@ -329,7 +339,7 @@
         }
       ],
       "sourceStatus": "connectivity-modified",
-      "revision": 2
+      "revision": 8
     }
   ],
   "componentDefinitions": [
@@ -759,55 +769,24 @@
       }
     }
   ],
-  "externalSubcircuitDefinitions": [
-    {
-      "formalParameters": [
-        {
-          "defaultValue": "1",
-          "name": "w"
-        },
-        {
-          "defaultValue": "0.15",
-          "name": "l"
-        },
-        {
-          "defaultValue": "1",
-          "name": "nf"
-        },
-        {
-          "defaultValue": "1",
-          "name": "m"
-        }
-      ],
-      "id": "external-subcircuit-e5ee3d17d0c7c89a",
-      "interfaceStatus": "declared",
-      "name": "sky130_fd_pr__nfet_01v8",
-      "terminals": [
-        {
-          "direction": "passive",
-          "id": "external-subcircuit-terminal-353df4da271bcc2b",
-          "name": "D"
-        },
-        {
-          "direction": "passive",
-          "id": "external-subcircuit-terminal-353df3da271bca78",
-          "name": "G"
-        },
-        {
-          "direction": "passive",
-          "id": "external-subcircuit-terminal-353df6da271bcf91",
-          "name": "S"
-        },
-        {
-          "direction": "passive",
-          "id": "external-subcircuit-terminal-353df5da271bcdde",
-          "name": "B"
-        }
-      ]
-    }
-  ],
+  "externalSubcircuitDefinitions": [],
   "simulationFolders": [],
   "source": { "dialect": "none", "entry": null, "files": [], "sourcePolicy": "copy" },
   "symbolLibrary": { "hash": "razavi-reference-v1", "id": "razavi-symbols", "version": "1" },
-  "structureRevision": 1
+  "structureRevision": 1,
+  "modelSources": [
+    {
+      "dependencies": [],
+      "entry": "textbook-model.cir",
+      "files": [
+        {
+          "path": "textbook-model.cir",
+          "text": ".model nch nmos level=1 kp=200u vto=0.6 lambda=0\n"
+        }
+      ],
+      "id": "textbook-model",
+      "language": "spice",
+      "revision": 0
+    }
+  ]
 }

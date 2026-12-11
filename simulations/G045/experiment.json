@@ -11,7 +11,7 @@
       "label": "Discharge current",
       "zh": "放电电流",
       "unit": "µA",
-      "scale": 1e-06,
+      "scale": 0.000001,
       "value": 10,
       "min": 8,
       "max": 20,
@@ -49,7 +49,15 @@
     }
   ],
   "schematic": "schematic.svg",
-  "review": "passed",
+  "review": "pending",
   "project": "project.icproj.json",
-  "canvasVersion": "0.17.137"
+  "canvasVersion": "0.17.150",
+  "canvasInstructions": {
+    "en": "Canvas: open “G045 TRAN Testbench” and edit .param IDIS in testbench.cir. The Testbench executes the bundled circuit.cir; editing the drawing alone does not change it. The download starts with default parameters.",
+    "zh": "Canvas：打开“G045 TRAN Testbench”，在 testbench.cir 中修改 .param IDIS。内置 Testbench 执行随附 circuit.cir，单独修改图纸不会改变它；下载工程使用默认参数。"
+  },
+  "modelNotes": {
+    "en": "Main solution model: each fixed 19.9 fF node capacitance combines 16.4 fF junction capacitance and 3.5 fF gate overlap. Intrinsic gate-channel capacitance is omitted (tox is not set); body effect is ignored. The requested interval ends when VD reaches −1.5 V. The 16 ns window covers the 8 µA variant; later substrate-diode clamping is outside the requested interval. The capacitors connect to ground as an AC-equivalent for the fixed bulk/gate voltages and specified initial conditions.",
+    "zh": "沿用题解主模型：每个固定 19.9 fF 节点电容由 16.4 fF 结电容与 3.5 fF 栅交叠电容组成。省略本征栅沟道电容（未设置 tox），忽略体效应。题目区间止于 VD 达到 −1.5 V；16 ns 窗口用于覆盖 8 µA 变体，此后的衬底体二极管钳位不属于题目区间。固定栅极、衬底电压及显式初始条件下，电容接地用于交流等效。"
+  }
 }

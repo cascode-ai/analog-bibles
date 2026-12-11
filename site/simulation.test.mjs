@@ -80,7 +80,7 @@ test("display preserves mismatched transient samples, formats SI ticks, and reje
   assert.equal(formatSiUnit(1e10, "Hz"), "10 GHz");
 });
 
-test("reader runs all analysis types and keeps Study reference hidden", async (t) => {
+test("reader runs the four approved labs and keeps Study reference hidden", async (t) => {
   const page = await startBrowser();
   t.after(() => page.close());
   const dir = process.env.SIM_SCREENSHOTS;
@@ -244,61 +244,8 @@ test("reader runs all analysis types and keeps Study reference hidden", async (t
     await page.screenshot(join(dir, "simulation-tran-mobile.png"));
   }
 
-  await open("/sim/?q=grsim-07-43&lang=en&reference=1");
-  await page.evaluate(`(() => {
-    window.bodeLabels = [];
-    const fillText = CanvasRenderingContext2D.prototype.fillText;
-    CanvasRenderingContext2D.prototype.fillText = function (text, ...args) {
-      window.bodeLabels.push(String(text));
-      return fillText.call(this, text, ...args);
-    };
-  })()`);
-  await checkCanvasDownload("AC");
-  const ac = await run();
-  await page.evaluate("document.querySelector('#parameter-CL').value = 4");
-  await run();
-  assert.match(await page.evaluate("document.querySelector('#plot-key').textContent"), /CL 4 pF/);
-  assert.equal(await page.evaluate("document.querySelectorAll('.uplot').length"), 2);
-  assert.match(await page.evaluate("document.querySelector('#plots').textContent"), /Phase/);
-  const bodeEn = await page.evaluate("window.bodeLabels.slice()");
-  assert.ok(bodeEn.includes("10G") || bodeEn.includes("1G") || bodeEn.includes("100M"), "expected SI frequency ticks: " + bodeEn.join(", "));
-  assert.equal(bodeEn.some((t) => /B$/.test(t)), false, "unexpected compact 'B' tick: " + bodeEn.join(", "));
-  await page.evaluate("window.bodeLabels = []");
-  await click("#lang-switch");
-  const bodeZh = await page.evaluate("window.bodeLabels.slice()");
-  assert.equal(bodeZh.some((t) => /[万亿]/.test(t)), false, "unexpected Chinese compact frequency tick: " + bodeZh.join(", "));
-  await click("#lang-switch");
-  if (dir) {
-    await page.viewport(1366, 930);
-    await page.screenshot(join(dir, "simulation-ac-desktop.png"));
-  }
-  await open("/sim/?q=alsim-03-6-01&lang=en");
-  assert.equal(await page.evaluate("document.querySelector('.sim-table')"), null);
-  await checkCanvasDownload("OP");
-  await page.evaluate("document.querySelector('#parameter-MIRROR').value = 2");
-  await run();
-  assert.match(await page.evaluate("document.querySelector('.sim-table').textContent"), /4\.9582 V/);
-
-  await open("/sim/?q=alsim-03-6-02&lang=en&reference=1");
-  await checkCanvasDownload("DC");
-  assert.equal(await page.evaluate("document.querySelectorAll('.sim-group-plot .u-series').length"), 6);
-  await page.evaluate("document.querySelector('#parameter-MULTIPLIER').value = 1");
-  await run();
-  assert.match(await page.evaluate("document.querySelector('#plot-key').textContent"), /MULTIPLIER 1/);
-
-  await open("/sim/?q=grsim-03-10&lang=en&reference=1");
-  await checkCanvasDownload("OP");
-  await page.evaluate("document.querySelector('#parameter-RB').value = 0; document.querySelector('#parameter-VAF').value = 0");
-  await run();
-  const measurements = await page.evaluate("document.querySelector('.sim-table').textContent");
-  assert.match(measurements, /1\.6076 MΩ/);
-  assert.match(measurements, /1\.8996 MΩ/);
-  assert.match(measurements, /0\.48653 Ω/);
-
   await page.viewport(1366, 930);
   for (const [id, analysis, parameter, value, options] of [
-    ["alsim-03-6-04", "DC", "LAMBDA", 0, { group: true }],
-    ["alsim-03-6-05", "DC", "LAMBDA", 0, { group: true }],
     ["G045", "TRAN", "IDIS", 20, { question: true }],
     ["grsim-07-01", "AC", "CMU", 0.6, {}],
   ]) {
@@ -333,6 +280,17 @@ test("reader runs all analysis types and keeps Study reference hidden", async (t
     if (id === "G045") await page.waitFor("axisLabels.includes('10')");
     if (dir) await page.screenshot(join(dir, id + "-simulation-desktop.png"));
   }
+  assert.equal(await page.evaluate("document.querySelector('#verification').textContent"), "Human reviewed");
+  await click("#lang-switch");
+  assert.equal(await page.evaluate("document.querySelector('#verification').textContent"), "人工审核通过");
+  assert.equal(await page.evaluate("document.querySelectorAll('#teaching-notes dt').length"), 2);
+  await click("#lang-switch");
+  assert.equal(await page.evaluate("document.querySelectorAll('#teaching-notes dt').length"), 2);
+  assert.match(await page.evaluate("document.querySelector('#canvas-instructions').textContent"), /bundled circuit.cir/);
+  const catalog = await page.evaluate("fetch('/sim/experiments.json').then(r => r.json())");
+  assert.deepEqual(Object.keys(catalog).sort(), ["G045", "R713", "grsim-03-04", "grsim-07-01"]);
+  await open("/browse?scope=allen&id=alsim-03-6-01&lang=en");
+  assert.equal(await page.evaluate("document.querySelector('[data-simulation]')"), null);
   assert.deepEqual(page.errors, []);
-  console.log({ dcDesktopFirstSeconds: desktop, dcDesktopRepeatSeconds: rerun, tranMobileViewportSeconds: trans, acMobileViewportSeconds: ac });
+  console.log({ dcDesktopFirstSeconds: desktop, dcDesktopRepeatSeconds: rerun, tranMobileViewportSeconds: trans });
 });

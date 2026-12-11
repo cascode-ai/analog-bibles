@@ -33,7 +33,7 @@
           <p id="problem"></p>
           <h1 id="title"></h1>
         </div>
-        <span class="sim-analysis" id="analysis"></span>
+        <div><span class="sim-analysis" id="analysis"></span> <span id="verification" class="sim-status" hidden></span></div>
       </div>
       <div class="sim-grid">
         <section class="sim-panel sim-circuit" aria-labelledby="circuit-title">
@@ -64,6 +64,11 @@
           <div id="plots"></div>
         </section>
       </div>
+      <details class="sim-panel sim-files" id="teaching" hidden>
+        <summary id="teaching-title">Model and coverage</summary>
+        <dl id="teaching-notes"></dl>
+        <ul id="teaching-coverage"></ul>
+      </details>
       <details class="sim-panel sim-files">
         <summary id="files-title">SPICE files</summary>
         <div class="sim-file-actions">
@@ -72,6 +77,7 @@
           <a class="btn" id="deck-download" download>Download executable deck</a>
           <a class="btn" id="project-download" download hidden>Download Canvas project</a>
         </div>
+        <p id="canvas-instructions" class="sim-status" hidden></p>
         <h3 id="deck-title">Executable deck</h3>
         <button class="btn" id="copy" type="button">Copy deck</button>
         <pre id="deck"></pre>

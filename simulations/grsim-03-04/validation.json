@@ -1,13 +1,31 @@
 {
+  "version": 2,
   "engine": "ngspice-46",
   "automated": "passed",
-  "review": "pending",
-  "assumptions": "Gray problem 3.4 and its reference Level 1 MOS model. Av is ngspice's derivative of Vout against Vin. The peak uses the textbook 1 mV DC sweep.",
-  "inputHashes": {
-    "gray/grsim-03-04/instruction.md": "de35d88e5e47210bb46b07ee1c5b302fa6686ee8899182299b1dcd79183d5369",
-    "gray/grsim-03-04/detailed_solution.md": "12179524a04710841584150f49bd94e521e76691477e55317b9df08f6f1ce410"
+  "wasm": "passed",
+  "evidence": {
+    "inputHashes": {
+      "gray/grsim-03-04/instruction.md": "a3fbcbe88a3cd469b2cfa248c6cb0f7812487f87e2c0df269c5ed0f4766ffb42",
+      "gray/grsim-03-04/detailed_solution.md": "67a42e87fa68c6828e13f7eaecd83e80aa91133667ea2d17e91fc5dbda4782d1"
+    },
+    "sharedHashes": {
+      "site/public/sim/experiment.js": "0d7a8ff8c4c4625f31cfd822fb08da1a3dfcb27ce2843b599b81372e23805af6",
+      "site/public/sim/ngspice.js": "573ff91d0855e2ca722f1194c68f9772f895e5df469a958481529697e5fb5877",
+      "site/public/sim/worker.js": "c21ed06a9830c13348d843134de65d763896781a094e83535dfb92ec67f2f3cf",
+      "site/public/sim/vendor/ngspice.mjs": "7ad4676abb6b9858ff56f610427d6c7a6794122cef2afec0f8b203347d1ce5e3",
+      "site/public/sim/vendor/ngspice.wasm": "5545508b187d879f57aa45a55c93d8ca92ad1e131f20789cad366a7ab2d7de21",
+      "site/public/sim/vendor/spinit": "6088b2226ce6d47793ff6d829ae4a97ac43600bebe9b1cab699ff4cae985c3a2",
+      "tools/generate-simulations.mjs": "876ddb0f8f4e1301ede4f9a550e4fa0841688a2f7b970cbba5f01f902291b328",
+      "site/simulation-validation.mjs": "4d9568cb498385e93f425a30f9076edc52a4238f499ca90ab85f0a130d473a23",
+      "site/simulation-results.mjs": "a07d2cd89f1a6443ab67b7fbfc502666ed54c098d904456850713539456ae7f3"
+    },
+    "circuitSha256": "aaf2abdf25c412a78c9a43c55e6932df3b5d572c7b620339c937c7aa71cfa992",
+    "testbenchSha256": "a9e504a77dc1b0007903c1bf83482b963fa997bbd03b92add6eddbd44e346cec",
+    "setupSha256": "dad06a02ae3a56f13499c7d67882f7414c928c223a647728f087f855086aec58",
+    "checksSha256": "4236e68b42cc6f6b0ece9ce316c8fbb1efc3e54d96a57db5b7583759c87b51b3",
+    "deckSha256": "5835f4ab61249982f1c4db10bcef35847424d469fa9ae566da1e25f960801c1a",
+    "resultSha256": "a0dfa2c561540c5998cf68d53d491a01bd133e4ea5fb6c290bf83a8f884c8d26"
   },
-  "deckSha256": "e395e9b79ed66cd9d6b94289804b582db5c49db70110a10adbb097de40190422",
   "checks": [
     {
       "label": "Vout at Vin = 0.70 V",

@@ -1,13 +1,31 @@
 {
+  "version": 2,
   "engine": "ngspice-46",
   "automated": "passed",
-  "review": "pending",
-  "assumptions": "Razavi 19.9 specifies 40 ohm and 37 fF. Four equal pi sections approximate the distributed line. A 1 V, 20 fs rise is used to compare far-end and lumped 50% delays with the 500 ohm driver. The 18.5 ps lumped RC is a time constant.",
-  "inputHashes": {
-    "razavi/R713/instruction.md": "cbdac23047097b9e516dab7d2ed38462d2d22f764621405e7104e8abf7687025",
-    "razavi/R713/detailed_solution.md": "c4bdf45a7f37ed78c43e7d18dc6aadbabe91bf1747ee7212fb3b53038cb784ed"
+  "wasm": "passed",
+  "evidence": {
+    "inputHashes": {
+      "razavi/R713/instruction.md": "cbdac23047097b9e516dab7d2ed38462d2d22f764621405e7104e8abf7687025",
+      "razavi/R713/detailed_solution.md": "0e2440ac14803b540a0cab42d586c238c6ec45099fb945eb2eda9b55dcfb0ae8"
+    },
+    "sharedHashes": {
+      "site/public/sim/experiment.js": "0d7a8ff8c4c4625f31cfd822fb08da1a3dfcb27ce2843b599b81372e23805af6",
+      "site/public/sim/ngspice.js": "573ff91d0855e2ca722f1194c68f9772f895e5df469a958481529697e5fb5877",
+      "site/public/sim/worker.js": "c21ed06a9830c13348d843134de65d763896781a094e83535dfb92ec67f2f3cf",
+      "site/public/sim/vendor/ngspice.mjs": "7ad4676abb6b9858ff56f610427d6c7a6794122cef2afec0f8b203347d1ce5e3",
+      "site/public/sim/vendor/ngspice.wasm": "5545508b187d879f57aa45a55c93d8ca92ad1e131f20789cad366a7ab2d7de21",
+      "site/public/sim/vendor/spinit": "6088b2226ce6d47793ff6d829ae4a97ac43600bebe9b1cab699ff4cae985c3a2",
+      "tools/generate-simulations.mjs": "876ddb0f8f4e1301ede4f9a550e4fa0841688a2f7b970cbba5f01f902291b328",
+      "site/simulation-validation.mjs": "4d9568cb498385e93f425a30f9076edc52a4238f499ca90ab85f0a130d473a23",
+      "site/simulation-results.mjs": "a07d2cd89f1a6443ab67b7fbfc502666ed54c098d904456850713539456ae7f3"
+    },
+    "circuitSha256": "b56849624f964df0501632d1ce22e40c774be06eed07c935d2b8ad44a9c8f6c7",
+    "testbenchSha256": "affe448746fbf2e69f597daad909e06bad2d2ceb8bd46731bb3ee3471b24a9aa",
+    "setupSha256": "e096b0d82ef712f9b7397b7ab1d5de4d3db445e1d3bf888eb84e7edd830bc14e",
+    "checksSha256": "dcf2d394cd983f3dd8b4e217b328fd113b96ff3cae3170eb66ec0522d8d56809",
+    "deckSha256": "94a5dd37e9ab93ef4dff3d4cd1ec2a4d4840593d020843227ce7f791a4d5b596",
+    "resultSha256": "1a14230ed84d91b9e319b84ed043ce7a649f2c6bc39d02aeb26629c9716117ef"
   },
-  "deckSha256": "02ac55f46e165baefb4e58878395641995e6e2205a1b704832afac2ce857c513",
   "checks": [
     {
       "label": "Lumped 50% delay (s)",

@@ -1,4 +1,8 @@
 R713 TRAN experiment
+* Canvas: edit .param RS below to change BOTH source resistors.
+* Canvas runs the bundled circuit.cir; drawing edits do not change this Testbench.
+* Canvas: 修改下面的 .param RS 可同时改变两只源电阻。
+* 内置 Testbench 执行随附 circuit.cir，修改图纸不会自动改变它。
 .param RS = 500
 .include "circuit.cir"
 .options reltol=1e-7 abstol=1e-15 vntol=1e-8

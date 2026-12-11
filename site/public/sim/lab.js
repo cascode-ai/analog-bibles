@@ -22,6 +22,7 @@ const storedLang = getStored("ab.lang") || getStored("analog-bibles-lang");
 let zh = queryLang === "zh" || (queryLang !== "en" && storedLang === "zh");
 const label = (english, chinese) => zh ? chinese : english;
 const words = {
+  "teaching-title": ["Model and coverage", "模型与覆盖范围"],
   back: ["Back to problem", "返回题目"],
   "circuit-title": ["Circuit", "原理图"],
   run: ["Run", "运行"],
@@ -316,6 +317,42 @@ async function read(url, json = false) {
   return json ? response.json() : response.text();
 }
 
+function showTeaching(teaching, verification) {
+  if (verification) {
+    $("verification").textContent = verification === "reviewed"
+      ? label("Human reviewed", "人工审核通过") : label("Automatically verified", "自动验证通过");
+    $("verification").hidden = false;
+  }
+  const canvasNote = $("canvas-instructions");
+  if (canvasNote) {
+    canvasNote.hidden = !teaching?.canvasInstructions;
+    canvasNote.textContent = teaching?.canvasInstructions ? label(teaching.canvasInstructions.en, teaching.canvasInstructions.zh) : "";
+  }
+  $("teaching-notes").replaceChildren();
+  $("teaching-coverage").replaceChildren();
+  if (!teaching) return;
+  for (const [title, content] of [
+    [label("Model", "模型假设"), teaching.model],
+    [label("Parameter sources", "参数来源"), teaching.parameterSource],
+  ]) {
+    const term = document.createElement("dt");
+    const description = document.createElement("dd");
+    term.textContent = title;
+    description.textContent = zh ? content.zh : content.en;
+    $("teaching-notes").append(term, description);
+  }
+  const states = {
+    covered: label("Covered", "已覆盖"), partial: label("Partly covered", "部分覆盖"),
+    uncovered: label("Not included in this experiment", "本实验未覆盖"), theory: label("Worked solution", "见解答"),
+  };
+  for (const part of teaching.coverage) {
+    const item = document.createElement("li");
+    item.textContent = (zh ? part.zh : part.en) + " · " + states[part.status];
+    $("teaching-coverage").append(item);
+  }
+  $("teaching").hidden = false;
+}
+
 async function loadExperiment() {
   const id = query.get("q");
   const catalog = await read("/sim/experiments.json", true);
@@ -367,6 +404,7 @@ async function loadExperiment() {
   }
 
   function applyExperimentLanguage(shouldRedraw = true) {
+    showTeaching(config.teaching, config.verification);
     $("problem").textContent = bookName + " · " + label("Problem ", "习题 ") + ex;
     $("title").textContent = zh ? config.zh : config.title;
     document.title = $("title").textContent + " · Analog Bibles";

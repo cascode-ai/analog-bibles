@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { assessSimulation, isPublishable, readJson, sharedSimulationHashes } from "./simulation-validation.mjs";
 
 export function createCanvasDownload(source, manifest) {
   const read = (file) => fs.readFileSync(path.join(source, file), "utf8");
@@ -49,30 +50,64 @@ export function createCanvasDownload(source, manifest) {
   return project;
 }
 
+export function simulationRows(root, exercises, difficulty, sources = [path.join(root, "simulations")]) {
+  const shared = sharedSimulationHashes(root);
+  const rows = new Map();
+  for (const folder of sources) {
+    for (const entry of fs.readdirSync(folder, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      const id = entry.name;
+      const source = path.join(folder, id);
+      let manifest, notes, state;
+      try {
+        manifest = readJson(path.join(source, "experiment.json"));
+        if (!/^[a-zA-Z0-9-]+$/.test(id) || manifest.version !== 1 || manifest.id !== id || !exercises[id]
+            || !Object.values(difficulty[manifest.book] ?? {}).some((ids) => ids.includes(id))) {
+          throw new Error("Invalid experiment manifest or exercise index");
+        }
+        notes = readJson(path.join(source, "teaching.json"));
+        state = assessSimulation(root, source, manifest, notes, shared);
+      } catch (error) {
+        state = { automated: "incomplete", review: "pending", reasons: [error.code === "ENOENT" ? "Missing " + path.basename(error.path) : error.message] };
+      }
+      if (rows.has(id)) throw new Error("Duplicate simulation in review sources: " + id);
+      rows.set(id, { id, source, manifest, notes, state, question: exercises[id] });
+    }
+  }
+  return [...rows.values()];
+}
+
+export function readerSimulationManifest(manifest, notes, state) {
+  const { review, ...reader } = manifest;
+  return {
+    ...reader,
+    verification: isPublishable(state) ? "reviewed" : undefined,
+    teaching: notes && { model: notes.model, parameterSource: notes.parameterSource, coverage: notes.coverage, canvasInstructions: notes.canvasInstructions },
+  };
+}
+
 export function copySimulations(root, dist, exercises, difficulty) {
-  const folder = path.join(root, "simulations");
   const destination = path.join(dist, "sim");
   const catalog = {};
-  for (const entry of fs.readdirSync(folder, { withFileTypes: true })) {
-    if (!entry.isDirectory()) continue;
-    const id = entry.name;
-    const source = path.join(folder, id);
-    const manifest = JSON.parse(fs.readFileSync(path.join(source, "experiment.json"), "utf8"));
-    const question = exercises[id];
-    if (manifest.version !== 1 || manifest.id !== id || !question
-      || !Object.values(difficulty[manifest.book] ?? {}).some((ids) => ids.includes(id))) {
-      throw new Error("Invalid simulation manifest for " + id);
+  for (const row of simulationRows(root, exercises, difficulty)) {
+    const { id, source, manifest, notes, state, question } = row;
+    if (!isPublishable(state)) {
+      console.warn("Simulation " + id + " withheld: " + (state.reasons.join("; ") || state.review));
+      continue;
     }
+    const project = createCanvasDownload(source, manifest);
+    const files = {
+      "experiment.json": JSON.stringify(readerSimulationManifest(manifest, notes, state)),
+      "circuit.cir": fs.readFileSync(path.join(source, "circuit.cir")),
+      "testbench.cir": fs.readFileSync(path.join(source, "testbench.cir")),
+      "result.json": fs.readFileSync(path.join(source, "result.json")),
+      [manifest.schematic]: fs.readFileSync(path.join(source, manifest.schematic)),
+      [manifest.project]: JSON.stringify(project, null, 2) + "\n",
+    };
     catalog[id] = { book: manifest.book, ex: question.ex };
-    for (const file of ["experiment.json", "circuit.cir", "testbench.cir", "result.json", manifest.schematic, manifest.project]) {
-      if (!file || file.startsWith("/")) continue;
-      if (path.basename(file) !== file) throw new Error("Invalid simulation asset path for " + id);
-      const target = path.join(destination, "data", id, file);
-      fs.mkdirSync(path.dirname(target), { recursive: true });
-      if (file === manifest.project) {
-        fs.writeFileSync(target, JSON.stringify(createCanvasDownload(source, manifest), null, 2) + "\n");
-      } else fs.copyFileSync(path.join(source, file), target);
-    }
+    const target = path.join(destination, "data", id);
+    fs.mkdirSync(target, { recursive: true });
+    for (const [file, content] of Object.entries(files)) fs.writeFileSync(path.join(target, file), content);
   }
   fs.writeFileSync(path.join(destination, "experiments.json"), JSON.stringify(catalog));
   return catalog;

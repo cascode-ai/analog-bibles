@@ -1,15 +1,33 @@
 {
+  "version": 2,
   "engine": "ngspice-46",
   "automated": "passed",
-  "review": "passed",
-  "assumptions": "Uses the textbook's fixed 19.9 fF capacitors and level-1 approximation with explicit initial conditions. The sweep ends at 16 ns so the 8 µA variant also reaches −1.5 V.",
-  "inputHashes": {
-    "gray/G045/instruction.md": "910576af5f67adf7ea3d433e5896b5561d1c2d7a5e348c637f599e0609f8f0fe",
-    "gray/G045/detailed_solution.md": "62aaf711ba0aa86594536d5c68e9a284c4458d8e3cf25e7c26c1e28805f4d724",
-    "gray/G045/figure-01.png": "06a2d6be10c00881f9e415f3bb1e8fce9e609389efe4d31171b0283bfb555719",
-    "gray/G045/figure-02.png": "648cd9ba144817d4e006cedcf71bcfcd60da9a89635fa0610bd47c8a0264bc39"
+  "wasm": "passed",
+  "evidence": {
+    "inputHashes": {
+      "gray/G045/instruction.md": "e1f3bcc976590537ae6f8d6d297c38653bcc6d765ecff42b480d6a41151ad007",
+      "gray/G045/detailed_solution.md": "998d19889d466accf16a15f743f91b4379ef9b74840d710f57353c462a1a5234",
+      "gray/G045/figure-01.png": "06a2d6be10c00881f9e415f3bb1e8fce9e609389efe4d31171b0283bfb555719",
+      "gray/G045/figure-02.png": "648cd9ba144817d4e006cedcf71bcfcd60da9a89635fa0610bd47c8a0264bc39"
+    },
+    "sharedHashes": {
+      "site/public/sim/experiment.js": "0d7a8ff8c4c4625f31cfd822fb08da1a3dfcb27ce2843b599b81372e23805af6",
+      "site/public/sim/ngspice.js": "573ff91d0855e2ca722f1194c68f9772f895e5df469a958481529697e5fb5877",
+      "site/public/sim/worker.js": "c21ed06a9830c13348d843134de65d763896781a094e83535dfb92ec67f2f3cf",
+      "site/public/sim/vendor/ngspice.mjs": "7ad4676abb6b9858ff56f610427d6c7a6794122cef2afec0f8b203347d1ce5e3",
+      "site/public/sim/vendor/ngspice.wasm": "5545508b187d879f57aa45a55c93d8ca92ad1e131f20789cad366a7ab2d7de21",
+      "site/public/sim/vendor/spinit": "6088b2226ce6d47793ff6d829ae4a97ac43600bebe9b1cab699ff4cae985c3a2",
+      "tools/generate-simulations.mjs": "876ddb0f8f4e1301ede4f9a550e4fa0841688a2f7b970cbba5f01f902291b328",
+      "site/simulation-validation.mjs": "4d9568cb498385e93f425a30f9076edc52a4238f499ca90ab85f0a130d473a23",
+      "site/simulation-results.mjs": "a07d2cd89f1a6443ab67b7fbfc502666ed54c098d904456850713539456ae7f3"
+    },
+    "circuitSha256": "7d27b444f8ac2bc32a885026241e37f328d9600aa1a84ccc1cbd7d4a01aee7f9",
+    "testbenchSha256": "e930fbef6cd2069c039483a9277d38feda1e151ee0a2181dddced5ff170f02d9",
+    "setupSha256": "c4e06bd28804663556c0ea6af88a21ee78c690efa8395f60e916350174255b0b",
+    "checksSha256": "a8cd2fa5fdfff06a91733412ed89a1987001f3f9794290369a21ad4aa0cc34a5",
+    "deckSha256": "743c9725dcc44726b5e48581d43ada8979873b235dc284bcf5bbe1694c9bd13c",
+    "resultSha256": "b60bdbd9d8247d1c0763b32bbf127976e2a58b53bc475f7fe84b362103a1af80"
   },
-  "deckSha256": "9ef1eacfd2564531e4ed042bd3040454982b7c66f991d69eb3c735591ef7a09c",
   "checks": [
     {
       "label": "Source threshold crossing (s)",
@@ -54,7 +72,7 @@
       "parameters": {
         "IDIS": 20
       },
-      "deckSha256": "059afdbd7a2df4e6ef6838127e90669de222ae15ced2873b037fa88bf12806e3",
+      "deckSha256": "697ad1420d8086c8358d6ecdc681d15e83bc43cc29dbff22f2ba5395daa894d3",
       "checks": [
         {
           "label": "Source threshold time from CΔV/I (s)",
