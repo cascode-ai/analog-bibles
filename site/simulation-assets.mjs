@@ -104,7 +104,15 @@ export function copySimulations(root, dist, exercises, difficulty) {
       [manifest.schematic]: fs.readFileSync(path.join(source, manifest.schematic)),
       [manifest.project]: JSON.stringify(project, null, 2) + "\n",
     };
-    catalog[id] = { book: manifest.book, ex: question.ex };
+    catalog[id] = {
+      book: manifest.book,
+      ex: question.ex,
+      title: manifest.title,
+      zh: manifest.zh,
+      analysis: manifest.analysis,
+      schematic: manifest.schematic,
+      parameters: manifest.parameters.map(({ id, label, zh }) => ({ id, label, zh })),
+    };
     const target = path.join(destination, "data", id);
     fs.mkdirSync(target, { recursive: true });
     for (const [file, content] of Object.entries(files)) fs.writeFileSync(path.join(target, file), content);

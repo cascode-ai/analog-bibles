@@ -128,10 +128,53 @@ test("reader runs the four approved labs and keeps Study reference hidden", asyn
   assert.match(homeLinks.en, /lang=en/);
   assert.match(homeLinks.zh, /lang=zh/);
 
-  // Opening Chinese homepage link renders Chinese UI immediately.
-  await open(homeLinks.zh);
+  assert.equal(homeLinks.en, "/sim/?lang=en");
+  assert.equal(homeLinks.zh, "/sim/?lang=zh");
+
+  const root = await page.evaluate("location.origin");
+  const catalogStart = page.requests.length;
+  await page.cdp("Page.navigate", { url: root + homeLinks.zh });
+  await page.waitFor("document.querySelector('#directory-title')?.textContent === '仿真实验馆'");
+  const directory = await page.evaluate(`({
+    heading: document.querySelector(".sim-directory-intro").innerText,
+    text: document.querySelector("#directory").innerText,
+    runs: Array.from(document.querySelectorAll(".sim-card-run"), (link) => link.getAttribute("href")),
+    problems: Array.from(document.querySelectorAll(".sim-lab-card a[href^='/browse']"), (link) => link.getAttribute("href")),
+    canonical: document.querySelector('link[rel="canonical"]').href,
+    shareImage: document.querySelector('meta[property="og:image"]').content,
+  })`);
+  assert.equal(directory.heading, "仿真实验馆");
+  assert.doesNotMatch(directory.text, /人工审核|human reviewed/i);
+  const expected = ["grsim-03-04", "grsim-07-01", "G045", "R713"];
+  assert.deepEqual(directory.runs, expected.map((id) => "/sim/?q=" + id + "&lang=zh"));
+  assert.deepEqual(directory.problems, expected.map((id) =>
+    "/browse?scope=" + (id === "R713" ? "razavi" : "gray") + "&id=" + id + "&lang=zh"));
+  assert.equal(directory.canonical, "https://analog-bibles.tokenzhang.com/sim/");
+  assert.match(directory.shareImage, /\/brand\/share-card\.png$/);
+  assert.match(await page.evaluate("fetch('/sitemap.xml').then(r => r.text())"), /<loc>https:\/\/analog-bibles\.tokenzhang\.com\/sim\/<\/loc>/);
+  await page.waitFor("document.querySelector('.sim-card-diagram img')?.naturalWidth > 0");
+  assert.equal(page.requests.slice(catalogStart).some(({ path }) =>
+    /\/sim\/vendor\/|\.(?:wasm|icproj\.json|cir)$|\/result\.json$/.test(path)), false);
+
+  await page.viewport(320, 740);
+  assert.equal(await page.evaluate("getComputedStyle(document.querySelector('.sim-card-grid')).gridTemplateColumns.split(' ').length"), 1);
+  assert.equal(await page.evaluate("document.documentElement.scrollWidth <= innerWidth"), true);
+  await click("#lang-switch");
+  assert.equal(await page.evaluate("document.querySelector('#directory-title').textContent"), "Simulation Lab");
+  await click("#lang-switch");
+  await page.viewport(1366, 930);
+
+  await open(directory.runs[0]);
   assert.equal(await page.evaluate("document.documentElement.lang"), "zh-CN");
   assert.equal(await page.evaluate("document.querySelector('#run').textContent"), "运行");
+  assert.equal(await page.evaluate("document.querySelector('#all-labs').getAttribute('href')"), "/sim/?lang=zh");
+  await click("#all-labs");
+  await page.waitFor("document.querySelector('#directory-title')?.textContent === '仿真实验馆' && !document.documentElement.hasAttribute('data-sim-detail')");
+
+  await page.cdp("Page.navigate", { url: root + "/sim/?q=alsim-03-6-01&lang=zh" });
+  await page.waitFor("document.querySelector('#load-state')?.textContent.includes('暂不可用')");
+  assert.equal(await page.evaluate("getComputedStyle(document.querySelector('#directory')).display !== 'none'"), true);
+  await open(directory.runs[0]);
   assert.equal(await page.evaluate("document.querySelector('#lang-switch').getAttribute('aria-label')"), "Switch to English");
   assert.match(await page.evaluate("document.querySelector('#back').getAttribute('href')"), /lang=zh/);
 
@@ -280,9 +323,9 @@ test("reader runs the four approved labs and keeps Study reference hidden", asyn
     if (id === "G045") await page.waitFor("axisLabels.includes('10')");
     if (dir) await page.screenshot(join(dir, id + "-simulation-desktop.png"));
   }
-  assert.equal(await page.evaluate("document.querySelector('#verification').textContent"), "Human reviewed");
+  assert.doesNotMatch(await page.evaluate("document.querySelector('.sim-title').innerText"), /human reviewed/i);
   await click("#lang-switch");
-  assert.equal(await page.evaluate("document.querySelector('#verification').textContent"), "人工审核通过");
+  assert.doesNotMatch(await page.evaluate("document.querySelector('.sim-title').innerText"), /人工审核/);
   assert.equal(await page.evaluate("document.querySelectorAll('#teaching-notes dt').length"), 2);
   await click("#lang-switch");
   assert.equal(await page.evaluate("document.querySelectorAll('#teaching-notes dt').length"), 2);
