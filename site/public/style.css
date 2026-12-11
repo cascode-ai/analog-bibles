@@ -19,7 +19,6 @@
   --oxide-soft: #f1e2dc;
   --pass: #3d8069;
   --issue: #b65d45;
-  --issue-soft: #f1e2dc;
   --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
   --font-reading: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
   --shadow-sm: 0 1px 2px rgb(28 31 36 / .08);
@@ -69,18 +68,6 @@ button { font: inherit; color: inherit; }
 }
 .brand { font-weight: 700; font-size: 16px; color: var(--text); text-decoration: none; }
 .sub { color: var(--muted); font-size: 13px; }
-.modes { display: inline-flex; margin-left: auto; padding: 2px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface-muted); }
-.modes[hidden] { display: none !important; }
-.modes a { padding: 2px 12px; border-radius: 6px; color: var(--muted); font-size: 13px; text-decoration: none; }
-.modes a:hover { color: var(--text); }
-body[data-mode="browse"] #mode-browse, body[data-mode="review"] #mode-review { background: var(--surface); color: var(--text); font-weight: 600; box-shadow: var(--shadow-sm); }
-body[data-mode="browse"] .review-only, body[data-mode="review"] .browse-only { display: none !important; }
-body[data-mode="browse"] .steps { margin-left: auto; }
-.keyform { display: grid; gap: 10px; max-width: 26rem; padding: 12px 0; }
-.keyform h3 { margin: 0; font-size: 16px; }
-.keyform p { margin: 0; color: var(--muted); }
-.keyform a { color: var(--accent); }
-.keyform .btn { justify-self: start; }
 .lang-switch {
   display: inline-flex; align-items: center; justify-content: center; width: 2.35rem; height: 2.35rem;
   margin-left: 4px; padding: 0; border: none; border-radius: 0; background: none; box-shadow: none;
@@ -176,17 +163,6 @@ body[data-mode="browse"] .steps { margin-left: auto; }
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-bottom: 8px; }
 .toolbar-main, .toolbar-nav { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .toolbar-nav { margin-left: auto; }
-.progress {
-  display: flex; flex: 1 1 20rem; align-items: center; gap: 12px; min-width: 0;
-  color: var(--muted); font-size: 12px; white-space: nowrap;
-}
-.progress .bar {
-  display: flex; flex: 1; min-width: 3rem; height: 8px; overflow: hidden;
-  border-radius: 4px; background: var(--surface-muted);
-}
-.progress .bar .p { background: var(--pass); }
-.progress .bar .i { background: var(--issue); }
-.progress b { color: var(--text); font-variant-numeric: tabular-nums; }
 .steps { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; }
 .steps .position { min-width: 6em; color: var(--muted); font-size: 12px; text-align: center; font-variant-numeric: tabular-nums; }
 .steps button {
@@ -210,43 +186,13 @@ body[data-mode="browse"] .steps { margin-left: auto; }
 }
 .head .tag.lv-easy { color: var(--pass); }
 .head .tag.lv-hard { color: var(--issue); }
-.head .stats { margin-left: auto; color: var(--muted); font-size: 12px; }
-.head .mine-pass { color: var(--pass); }
-.head .mine-issue { color: var(--issue); }
 
-.actions { display: flex; gap: 6px; align-items: stretch; }
-.note {
-  flex: 1; min-height: 34px; padding: 6px 10px; resize: vertical;
-  border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); color: var(--text); font: inherit;
-}
 .btn {
   display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; min-height: 34px;
   border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--surface); cursor: pointer; white-space: nowrap;
 }
 .btn:hover { border-color: var(--text); }
 .btn:disabled { opacity: .5; color: var(--muted); cursor: not-allowed; background: var(--surface-muted); }
-.btn.pass.on { border-color: var(--pass); color: var(--pass); }
-.btn.issue.on { border-color: var(--issue); background: var(--issue-soft); color: var(--issue); }
-.flags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-.flag {
-  display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px;
-  border: 1px solid var(--border); border-radius: 14px; background: none; cursor: pointer; font-size: 13px;
-}
-.flag.on { border-color: var(--issue); background: var(--issue-soft); color: var(--issue); }
-.message { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
-.message.err { color: var(--issue); }
-
-.others { margin-top: 10px; border-top: 1px dashed var(--border); padding-top: 6px; }
-.others summary { cursor: pointer; color: var(--muted); font-size: 13px; }
-.others ul { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; }
-.others li { padding: 6px 10px; border-radius: 6px; background: var(--surface-muted); font-size: 13px; }
-.others .who { font-weight: 600; }
-.others .when { color: var(--muted); font-size: 12px; margin-left: 6px; }
-.others .v-pass { color: var(--pass); }
-.others .v-issue { color: var(--issue); }
-.others .ftag { margin-left: 6px; padding: 0 6px; border-radius: 8px; background: var(--issue-soft); color: var(--issue); font-size: 12px; }
-.others .txt { white-space: pre-wrap; margin-top: 2px; }
-.others .del { float: right; border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 12px; }
 
 .cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; max-width: 60rem; margin-top: 12px; }
 .cols .panel + .panel { padding-top: 16px; border-top: 1px solid var(--border); }
@@ -352,7 +298,7 @@ body[data-mode="browse"] .steps { margin-left: auto; }
   @page { margin: 16mm; }
   :root, :root[data-theme="dark"] { color-scheme: light; --bg: #fff; --surface: #fff; --surface-raised: #fff; --text: #111; --muted: #555; --border: #bbb; --accent: #234f68; }
   body { background: #fff; color: #111; font-size: 11pt; }
-  .top, .sidebar-shell, .toolbar, .site-foot, .review-controls, .others, .export-menu,
+  .top, .sidebar-shell, .toolbar, .site-foot, .export-menu,
   .solution-tabs, .solution-tools, .feedback-open, .image-download, .toast, .pane-resizer { display: none !important; }
   .layout { display: block; max-width: none; margin: 0; padding: 0; }
   .main, .item, .reader, .reader .cols, .reader .panel, .solution-panel { display: block !important; height: auto !important; max-height: none !important; overflow: visible !important; }
@@ -402,8 +348,6 @@ details.grading summary { cursor: pointer; color: var(--muted); font-size: 13px;
   .side { position: static; max-height: none; order: 2; }
   .sub { display: none; }
   .cols { grid-template-columns: minmax(0, 1fr); }
-  .actions { flex-wrap: wrap; }
-  .note { flex-basis: 100%; }
 }
 
 /* Browse: every question in one list; the toolbar stays on top while it scrolls. */
@@ -414,8 +358,6 @@ details.grading summary { cursor: pointer; color: var(--muted); font-size: 13px;
 .feed .earlier { justify-self: center; }
 .feed .earlier[hidden], .feed .sentinel[hidden] { display: none; }
 .feed .sentinel { height: 1px; }
-.head .review-this { margin-left: auto; min-height: 28px; padding: 0 10px; font-size: 13px; color: var(--muted); text-decoration: none; }
-.head .review-this:hover { color: var(--text); }
 
 /* The worked solution, under the short reference answer. */
 .steps-sol { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border); }
@@ -483,11 +425,9 @@ figure.diagram figcaption { margin-top: 4px; color: var(--muted); font-size: 12p
 .md img { max-width: 100%; height: auto; }
 .md pre { max-width: 100%; overflow-x: auto; }
 .md table, .md .katex-display { max-width: 100%; }
-.head .focus-this, .head .review-this { min-height: 28px; font-size: 12px; }
+.head .focus-this { min-height: 28px; font-size: 12px; }
 .head .focus-this { margin-left: auto; }
-.head .review-this { margin-left: 0; }
 #reading-view { color: var(--accent); font-size: 13px; }
-.note { min-width: 0; }
 
 @media (min-width: 1000px) and (min-height: 600px) {
   body.single-reading { height: 100vh; height: 100dvh; overflow: hidden; }
@@ -500,8 +440,7 @@ figure.diagram figcaption { margin-top: 4px; color: var(--muted); font-size: 12p
   .single-reading .main { display: flex; flex-direction: column; min-height: 0; }
   .single-reading .toolbar { position: static; flex: none; margin: 0 0 8px; padding: 0; }
   .single-reading .reader { display: flex; flex-direction: column; flex: 1; min-height: 0; padding-bottom: 0; overflow: hidden; }
-  .single-reading .head, .single-reading .review-controls { flex: none; }
-  .single-reading .note { max-height: 5rem; }
+  .single-reading .head { flex: none; }
   .single-reading .reader .cols {
     flex: 1; min-height: 0; max-width: none;
     grid-template-columns: minmax(0, var(--question-width, 40%)) 8px minmax(0, 1fr);
@@ -522,7 +461,6 @@ figure.diagram figcaption { margin-top: 4px; color: var(--muted); font-size: 12p
   }
   .single-reading .solution-label { display: block; }
   .single-reading .reader .answer-label { font-size: 12px; }
-  .single-reading .others { margin-top: 18px; }
 }
 
 /* Quiet textbook typography, shared by all three solution views. */
@@ -580,11 +518,10 @@ figure.diagram figcaption { margin-top: 4px; color: var(--muted); font-size: 12p
 }
 
 /* At narrow widths or short window heights, use normal page scrolling so
-   neither the text nor the review controls are squeezed into tiny panes. */
+   the text stays readable in both panes. */
 @media (max-width: 600px) {
   .top { gap: 8px; padding-left: 10px; padding-right: 10px; }
   .brand { font-size: 14px; }
-  .modes a { padding-left: 5px; padding-right: 5px; }
   .gh { display: none; }
   .theme-control select { width: 3.8rem; padding-inline: 2px; font-size: 10px; }
   .lang-switch { flex: none; margin-left: 0; }
@@ -592,7 +529,6 @@ figure.diagram figcaption { margin-top: 4px; color: var(--muted); font-size: 12p
   .item { padding: 10px; }
   .toolbar { margin-top: -8px; padding-top: 8px; }
   .steps { max-width: 100%; }
-  .progress { white-space: normal; }
   .cols { gap: 14px; }
   .head .focus-this { margin-left: 0; }
 }
@@ -971,11 +907,6 @@ body { background: var(--bg); }
   box-shadow: 0 1px 0 var(--border);
 }
 .brand { color: var(--accent); letter-spacing: -.01em; }
-.modes { border-color: var(--border); background: var(--surface-inset); }
-.modes a { color: var(--muted); }
-body[data-mode="browse"] #mode-browse, body[data-mode="review"] #mode-review {
-  background: var(--surface-raised); color: var(--text); box-shadow: var(--shadow-chrome);
-}
 .keyboard-help {
   display: inline-flex; align-items: center; justify-content: center; flex: none;
   width: 32px; height: 32px; margin-left: 4px; padding: 0;
@@ -1063,7 +994,6 @@ body[data-mode="browse"] #mode-browse, body[data-mode="review"] #mode-review {
 .pic { background: var(--image-surface); border-color: var(--border); }
 .figure, figure.diagram { scroll-margin-top: 72px; }
 .figure.diagram .pic, figure.diagram .pic { box-shadow: inset 0 0 0 1px var(--border); }
-.others li { background: var(--surface-inset); }
 .site-foot { background: var(--bg); border-top-color: var(--border); }
 
 @media (max-width: 900px) {
@@ -1119,8 +1049,8 @@ body[data-mode="browse"] #mode-browse, body[data-mode="review"] #mode-review {
 [data-reader-overflow] { border-bottom: 2px solid var(--border-strong); scrollbar-color: var(--muted) var(--surface-muted); }
 [data-reader-overflow]:focus-visible, .reader-context button:focus-visible, .question-peek :focus-visible, .step-jump:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 999px), (max-height: 599px) {
-  body[data-mode=browse].single-reading .solution-tabs { position: sticky; top: var(--reader-top, var(--top-h)); z-index: 3; }
-  body[data-mode=browse].single-reading .reader { padding-bottom: 84px; }
+  .single-reading .solution-tabs { position: sticky; top: var(--reader-top, var(--top-h)); z-index: 3; }
+  .single-reading .reader { padding-bottom: 84px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0s !important; animation-duration: 0s !important; }
@@ -1363,7 +1293,7 @@ figure.diagram .pic { box-shadow: none; }
 /* Shared surfaces and states for reader actions. */
 :is(.top-actions button, .toolbar .steps button, .btn, .export-menu > summary,
   .image-download, .formula-copy-button, .solution-tools button, .step-menu > summary,
-  .dialog-close, .flag),
+  .dialog-close),
 #sidebar-toggle {
   border: 1px solid var(--button-border, var(--control-border));
   border-radius: var(--control-radius);
@@ -1374,7 +1304,7 @@ figure.diagram .pic { box-shadow: none; }
 
 :is(.top-actions button, .toolbar .steps button, .btn, .export-menu > summary,
   .image-download, .formula-copy-button, .solution-tools button, .step-menu > summary,
-  .dialog-close, .flag):hover:not(:disabled),
+  .dialog-close):hover:not(:disabled),
 #sidebar-toggle:hover {
   border-color: var(--control-border-hover);
   background: var(--control-fill-hover);
@@ -1388,7 +1318,7 @@ figure.diagram .pic { box-shadow: none; }
 
 :is(.top-actions button, .toolbar .steps button, .btn, .export-menu > summary,
   .image-download, .formula-copy-button, .solution-tools button, .step-menu > summary,
-  .dialog-close, .flag):focus-visible,
+  .dialog-close):focus-visible,
 #sidebar-toggle:focus-visible,
 :is(.search, .chapter-picker select, .steps #goto):focus-visible {
   outline: 2px solid var(--accent);
@@ -1476,11 +1406,6 @@ body:not(.distraction-free) .toolbar :is(#prev, #next):enabled:hover {
 
 .row:hover { background: var(--control-fill-hover); }
 .row.on { box-shadow: inset 3px 0 var(--accent); }
-.review-controls .flag.on {
-  border-color: var(--issue);
-  background: var(--issue-soft);
-  color: var(--issue);
-}
 
 .export-menu > summary, .image-download { min-height: 32px; }
 
@@ -1583,8 +1508,6 @@ body:not(.distraction-free) .toolbar :is(#prev, #next):enabled:hover {
    fade at the right edge until scrolled to their end. */
 @media (max-width: 600px) {
   .toolbar { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; }
-  .toolbar .progress { flex-basis: 100%; }
-  .toolbar:has(.progress:not(:empty)) { flex-wrap: wrap; }
   .toolbar-main { flex: none; flex-wrap: nowrap; }
   .toolbar-main > :not(.mobile-nav-trigger) { display: none !important; }
   .toolbar-main .mobile-nav-trigger { width: 44px; height: 44px; min-height: 44px; padding: 0; justify-content: center; font-size: 0; }

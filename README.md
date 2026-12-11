@@ -2,7 +2,7 @@
 
 End-of-chapter problems from three classic analog IC textbooks, with reference answers and step-by-step worked solutions in English and Chinese. The problems come from the [did-ai-get-hired-today](https://github.com/Arcadia-1/did-ai-get-hired-today) benchmark.
 
-Browse online: **https://analog-bibles.tokenzhang.com/** (read-only). Maintainer review: https://analog-bibles.tokenzhang.com/review (password required).
+Browse online: **https://analog-bibles.tokenzhang.com/** (read-only).
 
 Each problem has its own folder:
 
@@ -24,12 +24,11 @@ Solutions are written, checked and reviewed according to the [solution style gui
 
 ## Website
 
-`site/` is the reader and review site (Cloudflare Worker + D1): the problem and its figures on the left, the answer on the right. Reviewers can approve a problem, report an error (6 reasons) or leave a comment.
+`site/` is the reader and review site (Cloudflare Worker): the problem and its figures on the left, the answer on the right. Readers can report errors through GitHub Issues.
 
 - `npm run build`: copies the three books' problems into `dist/` and generates `dist/index.json`. For fast loading it also emits content-hashed files (scripts, styles, a light index and search text in `assets/`, one `b/<id>.<hash>.json` per problem), which `dist/_headers` tells browsers to cache long-term.
 - `npm run deploy`: builds and deploys. Pushing to main also deploys automatically through GitHub Actions (needs the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`).
-- Review mode and every `/api/*` route need the maintainer password (Worker secret `REVIEW_KEY`; change it with `npx wrangler secret put REVIEW_KEY`).
-- `GET /api/export?key=<password>`: exports all review records as JSON, for handling reported errors in one place.
+- Maintainers review questions in the local workbench. The site reads the committed review records to display approval status.
 
 ## Related Projects
 

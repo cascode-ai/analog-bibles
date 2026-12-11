@@ -1,4 +1,4 @@
-// Writes dist/: the review page, index.json, and q/<id>/ for every question.
+// Writes dist/: the reader page, index.json, and q/<id>/ for every question.
 // For a fast page it also writes content-hashed files that browsers may cache
 // for good (see _headers below): the page's script and stylesheet, a light
 // index without the question texts, the texts for the search box apart, and
@@ -126,8 +126,8 @@ fs.writeFileSync(path.join(dist, files.index.slice(1)), light);
 fs.writeFileSync(path.join(dist, files.search.slice(1)), search);
 fs.writeFileSync(path.join(dist, files.searchZh.slice(1)), searchZh);
 
-// The library & review SPA script and stylesheet under content-hashed names,
-// written to dist/browse.html so /browse and /review load the SPA while / and
+// The reader script and stylesheet under content-hashed names,
+// written to dist/browse.html so /browse loads the reader while / and
 // /zh/ serve the Wafer Floorplan homepages. Supports either site/public/browse.html
 // (if renamed) or the existing site/public/index.html template.
 const spaTemplate = fs.existsSync(path.join(dist, "browse.html")) ? "browse.html" : "index.html";

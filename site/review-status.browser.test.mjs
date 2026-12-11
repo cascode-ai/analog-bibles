@@ -2,12 +2,12 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { startBrowser } from "./test-browser.mjs";
 
-test("review label in Browse, Review and focused reading, both languages and narrow layouts", { timeout: 120000 }, async (t) => {
+test("review label in Browse and focused reading, both languages and narrow layouts", { timeout: 120000 }, async (t) => {
   const b = await startBrowser();
   t.after(() => b.close());
   for (const [url, width, label] of [
     ["/browse?scope=razavi&id=R377&view=focus&lang=zh", 1440, "未审核"],
-    ["/review?scope=razavi&id=R377&lang=en", 390, "Unreviewed"],
+    ["/browse?scope=razavi&id=R377&lang=en", 390, "Unreviewed"],
     ["/browse?scope=razavi&id=R377&lang=zh&view=list", 320, "未审核"],
   ]) {
     await b.viewport(width, 960);

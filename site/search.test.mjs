@@ -16,7 +16,7 @@ const exercises = JSON.parse(fs.readFileSync(new URL("../exercises.json", import
 
 function app(fetchResponse = () => new Promise(() => {})) {
   // Load the actual browser script; leave its initial fetch pending so tests
-  // can exercise filtering without rendering cards or calling review APIs.
+  // can exercise filtering without rendering cards.
   const element = { dataset: {}, addEventListener() {}, setAttribute() {} };
   const requests = [];
   const context = vm.createContext({
@@ -244,16 +244,11 @@ test("question bundles still share one cached fetch and assets keep their versio
   assert.equal(requests.length, 1);
 });
 
-test("exercise search respects difficulty and review status filters", () => {
+test("exercise search respects difficulty filters", () => {
   const q = index.find((q) => q.id === "A168");
   const query = "Allen 5.3-3";
   assert.deepEqual(search(query, { level: q.level }), [q.id]);
   assert.deepEqual(search(query, { level: q.level === "easy" ? "hard" : "easy" }), []);
-  assert.deepEqual(search(query, { status: "unseen", mine: { [q.id]: "pass" } }), []);
-  for (const [status, summary] of [["issue", [0, 1, 0]], ["notes", [0, 0, 1]]]) {
-    assert.deepEqual(search(query, { status }), []);
-    assert.deepEqual(search(query, { status, summary: { [q.id]: summary } }), [q.id]);
-  }
 });
 
 test("refilter preserves book order, random order and the current question", () => {

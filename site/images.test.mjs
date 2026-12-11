@@ -13,7 +13,7 @@ test("inline image viewer in a real browser", { timeout: 180000 }, async (t) => 
   const scale = (selector = frame) => b.evaluate(`Number(document.querySelector(${JSON.stringify(selector)}).dataset.scale)`);
   const fit = (selector = frame) => b.evaluate(`document.querySelector(${JSON.stringify(selector)}).parentElement.querySelector('[data-image-fit]').click()`);
   const settle = () => b.evaluate('new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))');
-  async function open(url = "/review?scope=razavi&id=R050&lang=en", loaded = ".image-viewport") {
+  async function open(url = "/browse?scope=razavi&id=R050&lang=en", loaded = ".image-viewport") {
     await b.cdp("Emulation.setTouchEmulationEnabled", {enabled:false});
     await b.viewport(1440, 960);
     await b.open(url);
