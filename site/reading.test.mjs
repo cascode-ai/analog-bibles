@@ -52,7 +52,20 @@ test("chapter picker filters a textbook and opens a specific exercise", { timeou
   await b.evaluate(`document.querySelector('#scopes [data-key="razavi"]').click()`);
   const chooseChapter = (key) => b.evaluate(`$("chapter-select-trigger").click();
     document.querySelector(${JSON.stringify(`[data-chapter-value="${key}"]`)}).click()`);
-  await chooseChapter("razavi:3");
+  async function press(key, windowsVirtualKeyCode) {
+    const event = {key, code:key, windowsVirtualKeyCode};
+    const text = key === "Enter" ? "\r" : undefined;
+    await b.cdp("Input.dispatchKeyEvent", {...event, type:"keyDown", text});
+    await b.cdp("Input.dispatchKeyEvent", {...event, type:"keyUp"});
+  }
+  await b.evaluate('document.getElementById("chapter-select-trigger").focus()');
+  await press("ArrowDown", 40);
+  assert.equal(await b.evaluate("document.activeElement.dataset.chapterValue"), "");
+  await press("ArrowDown", 40);
+  assert.equal(await b.evaluate("document.activeElement.dataset.chapterValue"), "razavi:2");
+  await press("ArrowDown", 40);
+  await press("Enter", 13);
+  assert.equal(await b.evaluate("document.activeElement.id"), "chapter-select-trigger");
   assert.equal(await selectedLabel(), "Ch. 3 · Single-Stage Amplifiers (85)");
   await b.evaluate(`$("lang-switch").click()`);
   assert.equal(await selectedLabel(), "第 3 章 · 单级放大器 (85)");
@@ -73,6 +86,13 @@ test("chapter picker filters a textbook and opens a specific exercise", { timeou
   await b.waitFor(`$("chapter-question").value === ${JSON.stringify(choices[1])}`);
   await b.evaluate(`$("navigation-trigger").click()`);
   await b.waitFor(`$("navigation-dialog").open && $("navigation-dialog").contains($("chapter-select"))`);
+  await b.evaluate('document.getElementById("chapter-select-trigger").focus()');
+  await press("ArrowDown", 40);
+  assert.equal(await b.evaluate("document.activeElement.dataset.chapterValue"), "razavi:2");
+  await press("Escape", 27);
+  assert.equal(await b.evaluate('document.getElementById("chapter-select-menu").hidden'), true);
+  assert.equal(await b.evaluate('document.getElementById("navigation-dialog").open'), true);
+  assert.equal(await b.evaluate("document.activeElement.id"), "chapter-select-trigger");
   await chooseChapter("razavi:3");
   assert.equal(await selectedLabel(), "第 3 章 · 单级放大器 (85)");
   await b.evaluate(`$("chapter-question").selectedIndex = 1;
@@ -239,7 +259,10 @@ test("reading layout and existing browser behavior", { timeout: 180000 }, async 
       await b.viewport(width, height);
       await b.open(url);
       const stops = [];
-      for (let i = 0; i < 100; i++) {
+      // Every rendered formula can expose its own copy button.
+      const upperBound = await b.evaluate('document.querySelectorAll("*").length');
+      let completed = false;
+      for (let i = 0; i <= upperBound; i++) {
         await b.cdp("Input.dispatchKeyEvent", {type:"keyDown",key:"Tab",code:"Tab"});
         // Focus may wrap from the last control straight back to the first
         // without resting on BODY: one full cycle is the whole order.
@@ -250,11 +273,15 @@ test("reading layout and existing browser behavior", { timeout: 180000 }, async 
           return {tag:el.tagName, wrapped, passive:el.matches('.panel, .solution-content'),
             tab:el.dataset.solutionTab || null, selected:el.getAttribute('aria-selected'), id:el.id};
         })()`);
-        if (stop.tag === "BODY" || stop.wrapped) break;
+        if (stop.tag === "BODY" || stop.wrapped) {
+          completed = true;
+          break;
+        }
         stops.push(stop);
       }
-      assert.ok(stops.length > 0 && stops.length < 100);
+      assert.ok(completed && stops.length > 0, url);
       assert.equal(stops.some((s) => s.passive), false);
+      assert.equal(stops.some((s) => s.id === "chapter-select"), false);
       assert.deepEqual(stops.filter((s) => s.tab).map((s) => [s.tab,s.selected]), [["answer","true"]]);
       assert.ok(stops.some((s) => s.id === (width <= 900 ? "navigation-trigger" : "search")));
       assert.ok(stops.some((s) => s.id === "next"));
@@ -530,26 +557,29 @@ test("reading layout and existing browser behavior", { timeout: 180000 }, async 
 
   await t.test("mobile Chinese search loads on demand and can retry an unavailable index", async () => {
     await b.viewport(390, 844);
-    const before = b.requests.length;
     await b.open("/browse?scope=razavi&id=R002&lang=zh");
-    await click("#navigation-trigger");
-    assert.ok(!b.requests.slice(before).some(({ path }) => path.includes("/assets/searchZh.")));
+    // Warm-cache hits may skip the server, so count attempts at fetch.
     await b.evaluate(`(() => {
       const fetchIndex = window.fetch;
+      window.chineseIndexAttempts = 0;
       window.fetch = (url, options) => {
-        if (url !== window.AB.searchZh) return fetchIndex(url, options);
-        window.fetch = fetchIndex;
-        return Promise.resolve(new Response(null, {status:503}));
+        if (url === window.AB.searchZh && ++window.chineseIndexAttempts === 1) {
+          return Promise.resolve(new Response(null, {status:503}));
+        }
+        return fetchIndex(url, options);
       };
-      const input = document.getElementById("search");
-      input.focus();
-      input.value = "跨导";
-      input.dispatchEvent(new CompositionEvent("compositionend", {bubbles:true}));
     })()`);
+    await click("#navigation-trigger");
+    assert.equal(await b.evaluate('window.chineseIndexAttempts'), 0);
+    await b.evaluate('document.getElementById("search").focus()');
+    await b.cdp("Input.imeSetComposition", {text:"跨",selectionStart:1,selectionEnd:1});
+    assert.equal(await b.evaluate('window.chineseIndexAttempts'), 0);
+    await b.cdp("Input.insertText", {text:"跨导"});
     await b.waitFor('document.querySelector("#search-status").textContent.includes("加载失败")');
+    assert.equal(await b.evaluate('window.chineseIndexAttempts'), 1);
     await click("#search-retry");
     await b.waitFor('document.querySelector("[data-search-id=R002] .search-excerpt")?.textContent.includes("跨导")');
-    assert.equal(b.requests.slice(before).filter(({ path }) => path.includes("/assets/searchZh.")).length, 1);
+    assert.equal(await b.evaluate('window.chineseIndexAttempts'), 2);
     assert.equal(await b.evaluate('document.getElementById("search-retry").getClientRects().length'), 0);
     await click('[data-search-id="R002"]');
     assert.equal(await b.evaluate('document.getElementById("navigation-dialog").open'), false);
