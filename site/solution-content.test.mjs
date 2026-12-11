@@ -210,3 +210,46 @@ test("Markdown sanitizes the rendered HTML and preserves reader content", { time
     fallback: "<p>&lt;em&gt;literal&lt;/em&gt;</p>",
   });
 });
+
+test('copied Markdown and downloaded ZIP use the reader grading heading', { timeout: 30000 }, async t => {
+  const b = await startBrowser();
+  t.after(() => b.close());
+  for (const [id, language, heading] of [
+    ['R001', 'zh', '评分说明'],
+    ['R377', 'zh', '评分说明（英文）'],
+    ['R377', 'en', 'Grading notes'],
+  ]) {
+    await b.open('/browse?id=' + id + '&lang=' + language);
+    await b.waitFor('!document.querySelector("[data-export=zip]").disabled');
+    const result = await b.evaluate(`(async () => {
+      let copied;
+      let archive;
+      Object.defineProperty(navigator, 'clipboard', {
+        value: { writeText: async text => { copied = text; } },
+      });
+      downloadFile = (url, filename) => {
+        archive = fetch(url).then(async response => {
+          const file = await response.arrayBuffer();
+          const header = new DataView(file);
+          const size = header.getUint32(18, true);
+          const filenameLength = header.getUint16(26, true);
+          const start = 30 + filenameLength + header.getUint16(28, true);
+          const markdown = new TextDecoder().decode(file.slice(start, start + size));
+          return { filename, heading: markdown.match(/^## (评分说明.*|Grading notes)$/m)?.[1] };
+        });
+      };
+      document.querySelector('[data-export=markdown]').click();
+      document.querySelector('[data-export=zip]').click();
+      while (!archive && document.querySelector('[data-export=zip]').disabled) {
+        await new Promise(resolve => setTimeout(resolve, 25));
+      }
+      return {
+        reader: document.querySelector('[data-solution-tab=grading] .tab-label').textContent,
+        clipboard: copied?.match(/^## (评分说明.*|Grading notes)$/m)?.[1],
+        archive: await archive,
+      };
+    })()`);
+    assert.deepEqual(result, { reader: heading, clipboard: heading, archive: { filename: id + '.zip', heading } });
+  }
+  assert.deepEqual(b.errors, []);
+});

@@ -1,4 +1,6 @@
-// Offline, dependency-free plots for the R001–R004 examples. Run from any cwd.
+// Generates static plots for R001, R003 and R004.
+// Run from the repository root: node tools/generate-solution-plots.mjs
+// Regenerate and review the SVGs after changing equations, ticks or labels.
 import fs from 'node:fs';
 const root = new URL('../razavi/', import.meta.url);
 const colors = ['#1565c0', '#ad3c00', '#087f5b', '#7139a2'];
