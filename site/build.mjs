@@ -141,6 +141,10 @@ for (const name of ["app.js", "style.css"]) {
   hashedAssets[name] = hashed;
   html = html.replace(`"/${name}"`, `"${hashed}"`);
 }
+const sanitizer = fs.readFileSync(fileURLToPath(import.meta.resolve("dompurify/purify.min.js")));
+const sanitizerAsset = `/assets/purify.${hash(sanitizer)}.js`;
+fs.writeFileSync(path.join(dist, sanitizerAsset.slice(1)), sanitizer);
+html = html.replace('"/purify.js"', `"${sanitizerAsset}"`);
 // Content-hash the Simulation Lab's ngspice WASM and startup script under /assets/
 // so Cloudflare Serves them with immutable long-term caching.
 const simWasmSrc = path.join(dist, "sim/vendor/ngspice.wasm");

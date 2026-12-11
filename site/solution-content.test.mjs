@@ -164,3 +164,50 @@ test('R001–R005 actual bilingual answers and plots', { timeout: 300000 }, asyn
   }
   assert.deepEqual(b.errors, []);
 });
+
+test("Markdown sanitizes the rendered HTML and preserves reader content", { timeout: 30000 }, async (t) => {
+  const browser = await startBrowser();
+  t.after(() => browser.close());
+  await browser.open("/browse?id=R050&lang=zh");
+  await browser.waitFor('document.querySelector(".q-answer .katex")');
+  const result = await browser.evaluate(/* js */ `(() => {
+    const source = [
+      "中文 **答案** with $V_{GS}$",
+      "",
+      '<img src="/q/R050/diagram-1.svg" alt="Circuit" onload="">',
+      '<iframe title="unused"></iframe>',
+      '<svg viewBox="0 0 10 10"><path d="M0 0L10 10"></path></svg>',
+      "",
+      '<a href="/browse?id=R050">Question</a>',
+    ].join("\\n");
+    const template = document.createElement("template");
+    template.innerHTML = renderMarkdown(source);
+    const content = template.content;
+    const sanitizer = window.DOMPurify;
+    window.DOMPurify = undefined;
+    try {
+      return {
+        text: content.querySelector("strong")?.textContent,
+        math: content.querySelector(".katex math") !== null,
+        copy: content.querySelector("button[data-formula-tex]")?.dataset.formulaTex,
+        image: content.querySelector("img")?.getAttribute("src"),
+        svg: content.querySelector("svg path") !== null,
+        link: content.querySelector("a")?.getAttribute("href"),
+        unsafeMarkup: content.querySelector("iframe, [onload]") !== null,
+        fallback: renderMarkdown("<em>literal</em>"),
+      };
+    } finally {
+      window.DOMPurify = sanitizer;
+    }
+  })()`);
+  assert.deepEqual(result, {
+    text: "答案",
+    math: true,
+    copy: "V_{GS}",
+    image: "/q/R050/diagram-1.svg",
+    svg: true,
+    link: "/browse?id=R050",
+    unsafeMarkup: false,
+    fallback: "<p>&lt;em&gt;literal&lt;/em&gt;</p>",
+  });
+});

@@ -904,6 +904,8 @@ function refilter(keepId) {
 // ---------- markdown + math ----------
 
 function renderMarkdown(text) {
+  const sanitizer = window.DOMPurify;
+  if (!sanitizer?.isSupported) return `<p>${esc(text)}</p>`;
   const maths = [];
   const keep = (tex, display) => {
     maths.push({ tex, display });
@@ -915,7 +917,7 @@ function renderMarkdown(text) {
     .replace(/\\\(([\s\S]+?)\\\)/g, (_, m) => keep(m, false))
     .replace(/\$(?!\s)((?:\\\$|[^$\n])+?)\$/g, (_, m) => keep(m, false));
   const html = window.marked ? window.marked.parse(src) : `<p>${esc(src)}</p>`;
-  return html.replace(/<!--[\s\S]*?-->|<(?:[^"'<>]|"[^"]*"|'[^']*')+>|@@MATH(\d+)@@/g, (part, i) => {
+  const renderedHtml = html.replace(/<!--[\s\S]*?-->|<(?:[^"'<>]|"[^"]*"|'[^']*')+>|@@MATH(\d+)@@/g, (part, i) => {
     // Keep math in image descriptions and other HTML attributes as text.
     if (i === undefined) return part.replace(/@@MATH(\d+)@@/g, (_, j) => esc(maths[Number(j)].tex));
     const { tex, display } = maths[Number(i)];
@@ -928,6 +930,11 @@ function renderMarkdown(text) {
     const className = display ? "formula-display" : "formula-inline";
     const label = esc(t("copyFormula"));
     return `<span class="${className}">${rendered}<button type="button" class="formula-copy-button" data-formula-tex="${esc(tex)}" aria-label="${label}" title="${label}"></button></span>`;
+  });
+  // Sanitize the final HTML, including attributes restored during math rendering.
+  return sanitizer.sanitize(renderedHtml, {
+    USE_PROFILES: { html: true, mathMl: true, svg: true },
+    FORBID_TAGS: ["style", "form", "input", "select", "textarea"],
   });
 }
 
