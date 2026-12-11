@@ -1158,7 +1158,8 @@ async function fillCard(el, q) {
   const detailed = steps.replace(/^# .*\n/, "");
   const hasChineseGrading = Boolean(translated?.grading.trim());
   const gradingText = hasChineseGrading ? translated.grading : original.grading;
-  el.exportContent = { q, question, answer, detailed, grading: gradingText };
+  const gradingLabel = lang === "zh" && !hasChineseGrading ? "评分说明（英文）" : t("grading");
+  el.exportContent = { q, question, answer, detailed, grading: gradingText, gradingLabel };
   if (contentLang.instruction) {
     for (const button of exportButtons) button.disabled = false;
   }
@@ -1177,9 +1178,8 @@ async function fillCard(el, q) {
   // Expose the grading tab only when the answer supplies nonempty notes.
   const gradingTab = el.querySelector('[data-solution-tab="grading"]');
   gradingTab.hidden = !gradingText.trim();
-  gradingTab.querySelector(".tab-label").textContent =
-    zh && !hasChineseGrading && !gradingTab.hidden ? "评分说明（英文）" : t("grading");
-  el.querySelector('[data-solution-content="grading"]').dataset.printLabel = gradingTab.querySelector(".tab-label").textContent;
+  gradingTab.querySelector(".tab-label").textContent = gradingLabel;
+  el.querySelector('[data-solution-content="grading"]').dataset.printLabel = gradingLabel;
   const gradingBox = el.querySelector(".grading .md");
   gradingBox.lang = hasChineseGrading ? "zh" : "en";
   gradingBox.innerHTML = renderMarkdown(gradingText);
@@ -2038,7 +2038,7 @@ function exportMarkdown(q, content) {
     `## ${t("answer")}\n${clean(content.answer)}`,
   ];
   if (content.detailed.trim()) sections.push(`## ${t("detailed")}\n${clean(content.detailed)}`);
-  if (content.grading.trim()) sections.push(`## ${t("grading")}\n${clean(content.grading)}`);
+  if (content.grading.trim()) sections.push(`## ${content.gradingLabel}\n${clean(content.grading)}`);
   return `${sections.join("\n\n")}\n`;
 }
 
@@ -2083,6 +2083,7 @@ async function downloadQuestionZip(content, canDownload) {
     answer: rewriteSection(content.answer, q.refs, () => t("refFig")),
     detailed: rewriteSection(detail),
     grading: rewriteSection(content.grading),
+    gradingLabel: content.gradingLabel,
   });
   const [{ createZip }, imageEntries] = await Promise.all([
     import("/zip.js"),

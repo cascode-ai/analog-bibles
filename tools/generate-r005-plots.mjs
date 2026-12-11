@@ -1,4 +1,6 @@
-// Offline square-law plots for R005. No runtime or plotting dependencies.
+// Generates R005's static body-effect plots, including threshold shifts at fixed VDS and operating-region boundaries.
+// Run from the repository root: node tools/generate-r005-plots.mjs
+// Regenerate and review the SVGs after changing equations, ticks or labels.
 import fs from 'node:fs';
 const root = new URL('../razavi/', import.meta.url);
 const colors = ['#1565c0','#ad3c00','#087f5b','#7139a2'];
