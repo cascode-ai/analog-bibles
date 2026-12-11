@@ -73,10 +73,10 @@
     <div class="group-title" data-i18n="book">Book</div>
     <div class="list" id="scopes"></div>
     <div class="chapter-picker">
-      <label class="group-title" for="chapter-select" data-i18n="chapterPicker">Chapter</label>
+      <label class="group-title" for="chapter-select-trigger" data-i18n="chapterPicker">Chapter</label>
       <div class="custom-select" id="chapter-select-control">
-        <select id="chapter-select" class="native-chapter-select" disabled></select>
-        <button type="button" id="chapter-select-trigger" class="custom-select-trigger" aria-haspopup="listbox" aria-expanded="false" disabled>
+        <select id="chapter-select" hidden disabled></select>
+        <button type="button" id="chapter-select-trigger" class="custom-select-trigger" aria-haspopup="listbox" aria-controls="chapter-select-menu" aria-expanded="false" disabled>
           <span class="custom-select-value"></span><span class="custom-select-chevron" aria-hidden="true"></span>
         </button>
         <div id="chapter-select-menu" class="custom-select-menu" role="listbox" hidden></div>

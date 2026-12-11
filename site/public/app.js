@@ -2750,7 +2750,7 @@ document.addEventListener("keydown", (event) => {
     stepMenu.querySelector("summary").focus({ preventScroll: true });
     return;
   }
-  if (event.target.closest(".solution-tools, .export-menu, .formula-copy-button") && ["Enter", " "].includes(event.key)) return;
+  if (event.target.closest(".solution-tools, .export-menu, .formula-copy-button, #chapter-select-control") && ["Enter", " "].includes(event.key)) return;
   if (event.target.closest(".image-view, .image-download") && ["Enter", " "].includes(event.key)) return;
   if (event.target.closest("#search-results") && ["Enter", " "].includes(event.key)) return;
   const inNote = event.target.id === "note";
@@ -2819,28 +2819,58 @@ function selectChapter(chapter) {
 }
 
 $("chapter-select").addEventListener("change", (event) => selectChapter(event.target.value));
-$("chapter-select-trigger").addEventListener("click", () => {
-  const menu = $("chapter-select-menu");
-  if ($("chapter-select-trigger").disabled) return;
-  menu.hidden = !menu.hidden;
-  $("chapter-select-trigger").setAttribute("aria-expanded", String(!menu.hidden));
-  if (!menu.hidden) menu.querySelector(".is-selected")?.scrollIntoView({ block: "nearest" });
+const chapterTrigger = $("chapter-select-trigger");
+const chapterMenu = $("chapter-select-menu");
+const chapterControl = $("chapter-select-control");
+
+function setChapterMenu(open) {
+  chapterMenu.hidden = !open;
+  chapterTrigger.setAttribute("aria-expanded", String(open));
+}
+
+chapterTrigger.addEventListener("click", (event) => {
+  setChapterMenu(chapterMenu.hidden);
+  if (!chapterMenu.hidden) {
+    const selected = chapterMenu.querySelector(".is-selected");
+    if (event.detail === 0) selected?.focus();
+    else selected?.scrollIntoView({ block: "nearest" });
+  }
 });
-$("chapter-select-menu").addEventListener("click", (event) => {
+chapterControl.addEventListener("keydown", (event) => {
+  const { key } = event;
+  if (key === "Escape" && !chapterMenu.hidden) {
+    event.preventDefault();
+    event.stopPropagation();
+    setChapterMenu(false);
+    chapterTrigger.focus();
+    return;
+  }
+  if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(key)) return;
+  if (chapterMenu.hidden && (key === "Home" || key === "End")) return;
+  event.preventDefault();
+  setChapterMenu(true);
+  const options = [...chapterMenu.querySelectorAll("button:not(:disabled)")];
+  const at = options.indexOf(document.activeElement);
+  if (key === "Home") options[0]?.focus();
+  else if (key === "End") options.at(-1)?.focus();
+  else if (at < 0) chapterMenu.querySelector(".is-selected")?.focus();
+  else options[at + (key === "ArrowDown" ? 1 : -1)]?.focus();
+});
+chapterMenu.addEventListener("click", (event) => {
   const option = event.target.closest("[data-chapter-value]");
   if (!option) return;
   const select = $("chapter-select");
+  const restoreFocus = document.activeElement === option;
+  setChapterMenu(false);
+  if (restoreFocus) chapterTrigger.focus();
   select.value = option.dataset.chapterValue;
   select.dispatchEvent(new Event("change", { bubbles: true }));
-  $("chapter-select-menu").hidden = true;
-  $("chapter-select-trigger").setAttribute("aria-expanded", "false");
+});
+chapterControl.addEventListener("focusout", (event) => {
+  if (!chapterControl.contains(event.relatedTarget)) setChapterMenu(false);
 });
 document.addEventListener("click", (event) => {
-  const control = $("chapter-select-control");
-  if (!control.contains(event.target)) {
-    $("chapter-select-menu").hidden = true;
-    $("chapter-select-trigger").setAttribute("aria-expanded", "false");
-  }
+  if (!chapterControl.contains(event.target)) setChapterMenu(false);
 });
 $("chapter-question").addEventListener("change", (event) => {
   const id = event.target.value;

@@ -810,13 +810,6 @@ figure.diagram figcaption { margin-top: 4px; color: var(--muted); font-size: 12p
   cursor: pointer;
 }
 .custom-select { position: relative; }
-.native-chapter-select {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  opacity: 0;
-  pointer-events: none;
-}
 .custom-select-trigger {
   display: flex;
   align-items: center;
@@ -1538,7 +1531,7 @@ body:not(.distraction-free) .toolbar :is(#prev, #next):enabled:hover {
 .toolbar .btn:hover, .toolbar .steps button:hover { border-color: transparent; background: var(--surface-muted); color: var(--text); }
 .toolbar .btn[aria-pressed="true"] { color: var(--book); }
 .toolbar .steps #goto { border-color: var(--border-strong); background: transparent; }
-.search, .custom-select-trigger, .native-chapter-select, #sidebar-toggle { box-shadow: none; background: transparent; }
+.search, .custom-select-trigger, #sidebar-toggle { box-shadow: none; background: transparent; }
 .search:focus-visible { border-color: var(--book); }
 .row.on { background: var(--accent-soft); color: var(--text); }
 .row.on .n { color: var(--book); }
