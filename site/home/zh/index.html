@@ -60,10 +60,13 @@
   <section class="intro" id="introSection" aria-label="项目简介">
     <h1><span>Analog</span><span>Bibles</span></h1>
     <p class="desc">开源的模拟集成电路中英双语习题与题解库。</p>
-    <a class="metrics" id="metricsLink" href="/browse?lang=zh" title="浏览全部习题">
-      <strong id="total">1,824</strong>
-      <span id="metricsNote">道习题 · 3 部教材</span>
-    </a>
+    <div class="metrics">
+      <a id="metricsLink" href="/browse?lang=zh" title="浏览全部习题">
+        <strong id="total">1,824</strong>
+        <span>道习题<span id="metricsNote"> · 3 部教材</span></span>
+      </a>
+      <span id="reviewedNote" hidden>· <a id="reviewedLink" href="/browse?lang=zh&amp;reviewed=1"></a></span>
+    </div>
     <aside class="side" id="filterBar" aria-label="按教材筛选晶圆">
       <div class="filters" id="filters"></div>
     </aside>

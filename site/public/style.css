@@ -158,6 +158,9 @@ button { font: inherit; color: inherit; }
 .row:hover { background: var(--surface-muted); }
 .row.on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 .row .n { color: var(--muted); font-variant-numeric: tabular-nums; font-weight: 400; }
+.reviewed-filter { margin-top: 12px; }
+.reviewed-filter input { margin: 0; accent-color: var(--accent); }
+.reviewed-filter .n { margin-left: auto; }
 .hint { margin-top: 16px; color: var(--muted); font-size: 12px; }
 
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-bottom: 8px; }

@@ -448,12 +448,13 @@ function refreshFilters(){
   const options=[['all',tr('全部','All')],['razavi','Razavi'],['gray','Gray'],['allen','Allen']];
   $('filters').innerHTML=options.map(([b,label])=>`<button type="button" class="filter ${b===filter?'active':''}" data-book="${b}" aria-pressed="${b===filter}"><span class="label">${b==='all'?'':bookIcons[b]}${label}</span><span class="n">${format(DATA.filter(d=>b==='all'||d[0]===b).length)}</span></button>`).join('');
   $('filters').querySelectorAll('button').forEach(b=>b.onclick=()=>{filter=b.dataset.book;updateFilter()});
-  const ml=$('metricsLink');
-  if(ml)ml.href=filter==='all'?`${base}?lang=${lang}`:url(filter);
-  const note=$('metricsNote');
+  const browse=filter==='all'?`${base}?lang=${lang}`:url(filter);
+  $('metricsLink').href=browse;
+  $('metricsNote').textContent=' · '+(filter==='all'?tr('3 部教材','3 textbooks'):bookNames[filter]);
   const reviewed=filter==='all'?Object.values(reviewedCounts).reduce((a,b)=>a+b,0):(reviewedCounts[filter]||0);
-  const reviewedNote=Object.keys(reviewedCounts).length?tr(` · 已审核 ${format(reviewed)}`,` · ${format(reviewed)} reviewed`):'';
-  if(note)note.textContent=(filter==='all'?tr('道习题 · 3 部教材','problems · 3 textbooks'):tr('道习题 · ','problems · ')+bookNames[filter])+reviewedNote;
+  $('reviewedNote').hidden=!Object.keys(reviewedCounts).length;
+  $('reviewedLink').href=browse+'&reviewed=1';
+  $('reviewedLink').textContent=tr(`已审核 ${format(reviewed)}`,`${format(reviewed)} reviewed`);
 }
 
 function updateFilter(){
