@@ -402,3 +402,82 @@ test('Reviewed links and the directory share the effective review filter', { tim
   assert.equal(await b.evaluate('state.search'), 'R001');
   assert.deepEqual(b.errors, []);
 });
+
+test('Reader bookmarks retain language, study mode and campaign parameters', { timeout: 120000 }, async t => {
+  const b = await startBrowser();
+  t.after(() => b.close());
+  const query = () => b.evaluate('Object.fromEntries(new URLSearchParams(location.search))');
+  const click = selector => b.evaluate(`document.querySelector(${JSON.stringify(selector)}).click()`);
+  await b.viewport(1440, 900);
+  await b.open('/browse?id=R001&lang=en');
+  await click('#lang-switch');
+  assert.equal(await b.evaluate('localStorage.getItem("ab.lang")'), 'zh');
+
+  await b.open('/browse?scope=gray&id=G045&lang=en&study=1&reviewed=1&utm_source=reddit&utm_medium=post&utm_campaign=Gray%20%26%20Co&key=obsolete&status=old');
+  const expected = {
+    scope: 'gray', id: 'G045', lang: 'en', study: '1', reviewed: '1',
+    utm_source: 'reddit', utm_medium: 'post', utm_campaign: 'Gray & Co',
+  };
+  assert.deepEqual(await query(), expected);
+  assert.equal(await b.evaluate('localStorage.getItem("ab.lang")'), 'zh');
+  await b.open(await b.evaluate('location.pathname + location.search'));
+  assert.equal(await b.evaluate('document.documentElement.lang'), 'en');
+  assert.equal(await b.evaluate('document.querySelector("#item").hasAttribute("data-solution-hidden")'), true);
+  await click('#study-mode');
+  assert.equal((await query()).study, undefined);
+  await click('#study-mode');
+  await click('#lang-switch');
+  await click('#reading-view');
+  await b.waitFor('Boolean(document.querySelector("#card-G045 .q-question p"))');
+  assert.deepEqual(await query(), { ...expected, lang: 'zh', view: 'list' });
+  await click('#lang-switch');
+  assert.deepEqual(await query(), { ...expected, lang: 'en', view: 'list' });
+  assert.equal(await b.evaluate('localStorage.getItem("analog-bibles-lang")'), 'en');
+  assert.equal(await b.evaluate('document.querySelector(".top .brand").search'), '?lang=en');
+
+  // A translated list must stay on the linked question even after earlier cards load.
+  await b.open('/browse?scope=razavi&id=R050&lang=en&view=list');
+  await b.waitFor('feed.start < state.index && document.querySelector("#card-R050 .q-question")?.lang === "en"');
+  await click('#lang-switch');
+  await b.waitFor('document.querySelector("#card-R050 .q-question")?.lang === "zh"');
+  await b.waitFor('document.querySelector("#card-R050").previousElementSibling?.querySelector(".q-question")?.lang === "zh"');
+  await b.evaluate('document.fonts.ready.then(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r(true)))))');
+  assert.equal((await query()).id, 'R050');
+  assert.equal(await b.evaluate('document.querySelector("#card-R050").getBoundingClientRect().top <= readingLine()'), true);
+  assert.deepEqual(b.errors, []);
+});
+
+test('Homepage language redirects retain campaigns and Study mode follows the chosen book', { timeout: 120000 }, async t => {
+  const b = await startBrowser();
+  t.after(() => b.close());
+  await b.viewport(390, 844);
+  await b.open('/browse?lang=en');
+  const origin = await b.evaluate('location.origin');
+  await b.evaluate('localStorage.setItem("analog-bibles-lang", "zh")');
+  await b.cdp('Page.navigate', { url: origin + '/?utm_source=github&utm_campaign=launch%20day' });
+  await b.waitFor('location.pathname === "/zh/" && document.querySelector("#reviewedLink")?.textContent');
+  const campaign = () => b.evaluate('new URLSearchParams(location.search).get("utm_campaign")');
+  assert.equal(await campaign(), 'launch day');
+  await b.evaluate(`document.querySelector('[data-book="allen"]').click()`);
+  const study = () => b.evaluate('Object.fromEntries(new URL(document.querySelector("#studyLink").href).searchParams)');
+  assert.deepEqual(await study(), { scope: 'allen', lang: 'zh', study: '1' });
+  await b.evaluate('document.querySelector("#language").click()');
+  await b.waitFor('location.pathname === "/" && document.querySelector("#reviewedLink")?.textContent');
+  assert.equal(await campaign(), 'launch day');
+  assert.deepEqual(await study(), { scope: 'allen', lang: 'en', study: '1' });
+  await b.evaluate('document.querySelector("#studyLink").click()');
+  await b.waitFor('location.pathname === "/browse" && state.ready');
+  assert.equal(await b.evaluate('state.scope === "allen" && state.studyMode && state.cards[state.index].book === "allen"'), true);
+  await b.cdp('Page.navigate', { url: origin + '/zh/?lang=en&utm_campaign=lab' });
+  await b.waitFor('location.pathname === "/" && document.querySelector("#reviewedLink")?.textContent');
+  assert.equal(await campaign(), 'lab');
+
+  await b.cdp('Page.navigate', { url: origin + '/sim/?lang=en&study=1' });
+  await b.waitFor('document.querySelector("#back")?.search.includes("study=1")');
+  await b.evaluate('document.querySelector("#lang-switch").click()');
+  assert.equal(await b.evaluate('document.querySelector("#back").search'), '?lang=zh&study=1');
+  await b.evaluate('document.querySelector("#back").click()');
+  await b.waitFor('location.pathname === "/browse" && state.ready');
+  assert.equal(await b.evaluate('state.studyMode && document.documentElement.lang === "zh-CN"'), true);
+  assert.deepEqual(b.errors, []);
+});

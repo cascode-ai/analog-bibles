@@ -450,6 +450,7 @@ function refreshFilters(){
   $('filters').querySelectorAll('button').forEach(b=>b.onclick=()=>{filter=b.dataset.book;updateFilter()});
   const browse=filter==='all'?`${base}?lang=${lang}`:url(filter);
   $('metricsLink').href=browse;
+  $('studyLink').href=browse+'&study=1';
   $('metricsNote').textContent=' · '+(filter==='all'?tr('3 部教材','3 textbooks'):bookNames[filter]);
   const reviewed=filter==='all'?Object.values(reviewedCounts).reduce((a,b)=>a+b,0):(reviewedCounts[filter]||0);
   $('reviewedNote').hidden=!Object.keys(reviewedCounts).length;
@@ -645,14 +646,20 @@ function loop(t){
 }
 
 // Language station navigation: persist user choice & current wafer filter/view state
-$('language').addEventListener('click',e=>{
-  const targetLang=lang==='zh'?'en':'zh';
-  try{localStorage.setItem('analog-bibles-lang',targetLang)}catch{}
+const targetLang=lang==='zh'?'en':'zh';
+const languageUrl=new URL($('language').href);
+if(location.protocol==='file:')languageUrl.pathname=languageUrl.pathname.replace(/\/$/,'/index.html');
+languageUrl.searchParams.set('lang',targetLang);
+for(const [key,value] of new URLSearchParams(location.search)){
+  if(key.startsWith('utm_'))languageUrl.searchParams.append(key,value);
+}
+$('language').href=languageUrl.href;
+$('language').addEventListener('click',()=>{
+  try{
+    localStorage.setItem('ab.lang',targetLang);
+    localStorage.setItem('analog-bibles-lang',targetLang);
+  }catch{}
   try{sessionStorage.setItem('analog-hub-return',JSON.stringify({id:selected[1],filter,difficulty,lang:targetLang,view:viewTarget}))}catch{}
-  if(location.protocol==='file:'){
-    e.preventDefault();
-    location.assign(targetLang==='zh'?'./zh/index.html':'../index.html');
-  }
 });
 
 addEventListener('keydown',e=>{if(e.key==='Escape'&&run)resetOptics()});
