@@ -59,6 +59,9 @@ const STRINGS = {
     loadFailed: "Failed to load.",
     indexFailed: "Could not load the questions. Please refresh.",
     noMatch: "No questions match these filters.",
+    reviewedOnly: "Reviewed only",
+    noReviewed: "No reviewed questions match these filters.",
+    clearReviewed: "Show all review statuses",
     questionNotFound: "Question not found",
     bookAll: "All, in order",
     bookRandom: "Random",
@@ -202,6 +205,9 @@ const STRINGS = {
     loadFailed: "加载失败。",
     indexFailed: "题库加载失败，请刷新重试。",
     noMatch: "没有符合条件的题目。",
+    reviewedOnly: "仅看已审核",
+    noReviewed: "当前条件下暂无已审核题目。",
+    clearReviewed: "取消审核筛选",
     questionNotFound: "未找到题目",
     bookAll: "全部（按顺序）",
     bookRandom: "随机",
@@ -342,6 +348,7 @@ const state = {
   shuffled: [],
   scope: BOOKS.some((b) => b.key === params.get("scope")) ? params.get("scope") : "all",
   chapter: params.get("chapter") || "",
+  reviewedOnly: params.get("reviewed") === "1",
   level: LEVELS.includes(params.get("level")) ? params.get("level") : "all",
   search: "",
   // Browse opens one question at a time (question left, answer right); the
@@ -748,6 +755,7 @@ const chapterOf = (q) => `${q.book}:${q.ch}`;
 function matches(q, { scope = state.scope, level = state.level, chapter = state.chapter } = {}) {
   if (scope !== "random" && scope !== "all" && q.book !== scope) return false;
   if (chapter && chapterOf(q) !== chapter) return false;
+  if (state.reviewedOnly && q.reviewStatus !== "APPROVED") return false;
   if (level !== "all" && q.level !== level) return false;
   if (state.search) {
     const needle = state.search.toLowerCase();
@@ -849,10 +857,17 @@ function searchMessage() {
     if (chinese ? searchLoadZh : searchLoad) return t("searchIndexLoading");
     if (chinese ? searchFailedZh : searchFailed) return t("searchIndexFailed");
   }
-  if (!state.cards.length) return t("noMatch");
+  if (!state.cards.length) return t(state.reviewedOnly ? "noReviewed" : "noMatch");
   const count = t("searchCount", num(state.cards.length));
   const includesParent = reference?.subpart && state.cards.some(q => normalizeExercise(q.ex) === reference.number);
   return includesParent ? count + " · " + t("searchParent") : count;
+}
+
+function emptyResults() {
+  const message = searchMessage();
+  const clear = state.reviewedOnly && message === t("noReviewed")
+    ? ` <button type="button" class="btn" id="clear-reviewed">${t("clearReviewed")}</button>` : "";
+  return `<p class="empty">${message}${clear}</p>`;
 }
 
 function searchExcerpt(q) {
@@ -957,6 +972,9 @@ function renderSide() {
       state.all.filter((q) => matches(q, { scope: b.key, chapter: b.key === state.scope ? state.chapter : "" })).length, "scope")).join("");
   $("levels").innerHTML = LEVELS.map((l) =>
     row(l, t(l), l === state.level, state.all.filter((q) => matches(q, { level: l })).length, "level")).join("");
+  $("reviewed-only").disabled = false;
+  $("reviewed-only").checked = state.reviewedOnly;
+  $("reviewed-count").textContent = num(state.cards.filter(q => q.reviewStatus === "APPROVED").length);
   renderChapterPicker();
   renderSearchResults();
 }
@@ -971,6 +989,7 @@ function syncUrl() {
   const parts = [`scope=${state.scope}`];
   if (state.chapter) parts.push(`chapter=${encodeURIComponent(state.chapter)}`);
   if (state.level !== "all") parts.push(`level=${state.level}`);
+  if (state.reviewedOnly) parts.push("reviewed=1");
   if (q) parts.push(`id=${encodeURIComponent(q.id)}`);
   if (lang === "zh") parts.push("lang=zh");
   const focusPart = !state.focus ? "&view=list" : "";
@@ -1069,7 +1088,7 @@ async function renderItem() {
   if (!q) {
     delete item.dataset.qid;
     item.removeAttribute("data-solution-hidden");
-    item.innerHTML = `<p class="empty">${searchMessage()}</p>`;
+    item.innerHTML = emptyResults();
     return;
   }
   item.dataset.qid = q.id;
@@ -1469,7 +1488,7 @@ function renderFeed(from = 0) {
   delete item.dataset.qid;
   item.removeAttribute("data-solution-hidden");
   if (!state.cards.length) {
-    item.innerHTML = `<p class="empty">${searchMessage()}</p>`;
+    item.innerHTML = emptyResults();
     state.index = 0;
     syncUrl();
     renderPosition();
@@ -2389,6 +2408,8 @@ document.addEventListener("click", async (event) => {
   } else if (target.dataset.downloadImage) {
     event.preventDefault();
     downloadImage(target.dataset.downloadImage);
+  } else if (target.id === "clear-reviewed") {
+    setReviewedOnly(false);
   } else if (target.classList.contains("row")) {
     const keep = state.cards[state.index]?.id;
     if (target.dataset.kind === "scope" && target.dataset.key !== state.scope) state.chapter = "";
@@ -2517,6 +2538,15 @@ $("search").addEventListener("input", (event) => {
   if (!event.isComposing) searchTimer = setTimeout(() => setSearch(event.target.value), 150);
 });
 $("search").addEventListener("compositionend", (event) => setSearch(event.target.value));
+
+function setReviewedOnly(enabled) {
+  state.reviewedOnly = enabled;
+  refilter(state.cards[state.index]?.id);
+  render(state.index);
+}
+
+$("reviewed-only").addEventListener("change", (event) => setReviewedOnly(event.target.checked));
+
 function selectChapter(chapter) {
   const current = state.cards[state.index]?.id;
   state.chapter = chapter;
@@ -2932,7 +2962,9 @@ let indexReleaseCommit;
   state.shuffled = shuffle(state.all);
   if (state.chapter && !chapterChoices().has(state.chapter)) state.chapter = "";
   refilter(wanted);
-  if (wanted && state.cards[state.index]?.id !== wanted) {
+  // A bookmarked question can lose approval. Keep the reviewed scope in that case.
+  const excludedByReview = state.reviewedOnly && linkedQuestion?.reviewStatus !== "APPROVED";
+  if (wanted && !excludedByReview && state.cards[state.index]?.id !== wanted) {
     // The linked question is outside the filters in the link: show it among all.
     state.level = "all";
     if (linkedQuestion && state.scope !== "all" && state.scope !== "random") state.scope = linkedQuestion.book;
