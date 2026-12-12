@@ -48,8 +48,7 @@ for (const book of books) {
       const dir = path.join(root, book, id);
       const files = fs.readdirSync(dir).sort();
       fs.cpSync(dir, path.join(dist, "q", id), { recursive: true });
-      // Every file of the question goes into its hash, so a changed figure or
-      // diagram gets a new address too (the page asks for /q/ files with ?v=).
+      // Bind both Markdown and figures to the hash of the whole question.
       const h = crypto.createHash("sha256");
       for (const f of files) h.update(f).update("\0").update(fs.readFileSync(path.join(dir, f))).update("\0");
       const v = h.digest("hex").slice(0, 10);
@@ -57,8 +56,15 @@ for (const book of books) {
       for (const f of files) if (f.endsWith(".md")) md[f] = fs.readFileSync(path.join(dir, f), "utf8");
       if (md["instruction.zh.md"]) chineseQuestionTexts[id] = md["instruction.zh.md"];
       fs.writeFileSync(path.join(dist, "b", `${id}.${v}.json`), JSON.stringify(md));
+      const images = files.filter((f) => /\.(?:png|svg)$/i.test(f));
+      if (images.length) {
+        const versionDir = path.join(dist, "b", `${id}.${v}`);
+        fs.mkdirSync(versionDir);
+        for (const image of images) fs.copyFileSync(path.join(dir, image), path.join(versionDir, image));
+      }
       index.push({
         v,
+        versionedImages: true,
         id,
         reviewStatus: reviews.questions.get(id)?.status ?? "UNREVIEWED",
         book,
@@ -266,7 +272,7 @@ for (const rel of ["index.html", "zh/index.html"]) {
 }
 
 // Hashed files never change under their name; the page itself is always
-// checked. /q/ files are asked for with ?v=<hash>, but may be linked bare.
+// checked. Unversioned /q/ files remain available for direct links and fallback.
 fs.writeFileSync(path.join(dist, "_headers"), `/assets/*
   Cache-Control: public, max-age=31536000, immutable
 /b/*

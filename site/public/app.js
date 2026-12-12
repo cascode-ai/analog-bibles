@@ -123,6 +123,7 @@ const STRINGS = {
     downloadImage: "Download original",
     downloadFailed: "Could not download this image.",
     unreviewed: "Unreviewed",
+    versionUnverified: "Version unverified",
     revisionHistory: "Revision history",
     feedback: "Report a problem",
     feedbackPrompt: "Describe the problem",
@@ -265,6 +266,7 @@ const STRINGS = {
     downloadImage: "下载原图",
     downloadFailed: "图片下载失败。",
     unreviewed: "未审核",
+    versionUnverified: "版本未核实",
     revisionHistory: "修订历史",
     feedback: "反馈此题",
     feedbackPrompt: "请描述你发现的问题",
@@ -697,19 +699,34 @@ function loadSearch(chinese = false) {
   return pending;
 }
 
-// All of a question's Markdown files in one cached request (b/<id>.<v>.json),
-// or file by file from /q/ where there is no bundle.
+// All Markdown for a question version shares one cached request.
 const bundles = new Map();
 function bundle(q) {
   if (!q.v) return Promise.resolve(null);
-  if (!bundles.has(q.id)) {
-    bundles.set(q.id, fetch(`/b/${encodeURIComponent(q.id)}.${q.v}.json`)
-      .then((r) => (r.ok ? r.json() : null))
-      .catch(() => null));
+  const url = `/b/${encodeURIComponent(q.id)}.${encodeURIComponent(q.v)}.json`;
+  if (!bundles.has(url)) {
+    const pending = getJSON(url).then((files) => {
+      const required = ["instruction.md", "golden_solution.md"];
+      if (q.sol) required.push("detailed_solution.md");
+      if (q.zh) required.push(...required.map((file) => file.replace(/\.md$/, ".zh.md")));
+      return required.every((file) => typeof files?.[file] === "string") ? files : null;
+    }).catch(() => null).then((files) => {
+      if (!files) bundles.delete(url);
+      return files;
+    });
+    bundles.set(url, pending);
   }
-  return bundles.get(q.id);
+  return bundles.get(url);
 }
-const asset = (q, file) => `/q/${encodeURIComponent(q.id)}/${encodeURIComponent(file)}${q.v ? `?v=${q.v}` : ""}`;
+
+function asset(q, file) {
+  const id = encodeURIComponent(q.id);
+  const name = encodeURIComponent(file);
+  if (q.v && q.versionedImages && /\.(?:png|svg)$/i.test(file)) {
+    return `/b/${id}.${encodeURIComponent(q.v)}/${name}`;
+  }
+  return `/q/${id}/${name}`;
+}
 
 async function getJSON(url) {
   const response = await fetch(url);
@@ -795,6 +812,19 @@ function renderMarkdown(text) {
     USE_PROFILES: { html: true, mathMl: true, svg: true },
     FORBID_TAGS: ["style", "form", "input", "select", "textarea"],
   });
+}
+
+function renderCardMarkdown(box, text, q) {
+  const template = document.createElement("template");
+  template.innerHTML = renderMarkdown(text);
+  if (q.versionedImages) {
+    const prefix = `/q/${encodeURIComponent(q.id)}/`;
+    for (const img of template.content.querySelectorAll("img[src]")) {
+      const src = img.getAttribute("src");
+      if (src.startsWith(prefix)) img.src = asset(q, src.slice(prefix.length));
+    }
+  }
+  box.replaceChildren(template.content);
 }
 
 // The answer file: its title, the answer, then the grading notes.
@@ -1127,13 +1157,16 @@ async function fillCard(el, q) {
   const questionBox = el.querySelector(".q-question");
   const request = el.cardRequest = Symbol();
   el.exportContent = null;
+  delete el.dataset.contentVersion;
   const exportButtons = el.querySelectorAll('[data-export="markdown"], [data-export="zip"]');
   for (const button of exportButtons) button.disabled = true;
   const zh = lang === "zh" && q.zh;
   const files = await bundle(q);
+  const versionConfirmed = Boolean(files && q.versionedImages);
+  const contentQuestion = versionConfirmed ? q : { ...q, versionedImages: false };
   const get = (name) => (files
-    ? (name in files ? Promise.resolve(files[name]) : Promise.reject(404))
-    : fetch(`/q/${q.id}/${name}`).then((r) => (r.ok ? r.text() : Promise.reject(r.status))));
+    ? (typeof files[name] === "string" ? Promise.resolve(files[name]) : Promise.reject(404))
+    : fetch(asset(contentQuestion, name)).then((r) => (r.ok ? r.text() : Promise.reject(r.status))));
   // A Chinese file that fails falls back to its English original, alone.
   const contentLang = {};
   const read = (base, locale) => get(locale === "zh" ? `${base}.zh.md` : `${base}.md`).then((text) => {
@@ -1150,8 +1183,25 @@ async function fillCard(el, q) {
   if (!questionBox.isConnected || el.cardRequest !== request) return false;
   disposeSolutionNavigation(el);
   disposeImageViews(el);
+  if (versionConfirmed) {
+    el.dataset.contentVersion = q.v;
+  } else {
+    let badge = el.querySelector(".head > .review-status");
+    if (!badge) {
+      badge = document.createElement("span");
+      badge.className = "review-status";
+      el.querySelector(".head > .id").after(badge);
+    }
+    badge.textContent = t("versionUnverified");
+  }
+  if (!versionConfirmed && q.versionedImages) {
+    el.querySelector(".question-panel > .pics").innerHTML =
+      q.figs.map((f, i) => picture(contentQuestion, f, t("fig", i + 1))).join("");
+    el.querySelector(".solution-panel .pics").innerHTML =
+      q.refs.map((f) => picture(contentQuestion, f, t("refFig"))).join("");
+  }
   questionBox.lang = contentLang.instruction || lang;
-  questionBox.innerHTML = renderMarkdown(question);
+  renderCardMarkdown(questionBox, question, contentQuestion);
   const original = splitSolution(solution);
   const translated = answerZh ? splitSolution(answerZh) : null;
   const answer = (translated || original).body;
@@ -1159,16 +1209,16 @@ async function fillCard(el, q) {
   const hasChineseGrading = Boolean(translated?.grading.trim());
   const gradingText = hasChineseGrading ? translated.grading : original.grading;
   const gradingLabel = lang === "zh" && !hasChineseGrading ? "评分说明（英文）" : t("grading");
-  el.exportContent = { q, question, answer, detailed, grading: gradingText, gradingLabel };
+  el.exportContent = { q: contentQuestion, question, answer, detailed, grading: gradingText, gradingLabel };
   if (contentLang.instruction) {
     for (const button of exportButtons) button.disabled = false;
   }
   el.querySelector(".q-answer").lang = translated ? "zh" : "en";
-  el.querySelector(".q-answer").innerHTML = renderMarkdown(answer);
+  renderCardMarkdown(el.querySelector(".q-answer"), answer, contentQuestion);
   if (q.sol) {
     const box = el.querySelector(".q-steps");
     box.lang = contentLang.detailed_solution || lang;
-    box.innerHTML = renderMarkdown(withDiagrams(q, detailed));
+    renderCardMarkdown(box, withDiagrams(contentQuestion, detailed), contentQuestion);
     foldSteps(box);
     const tab = el.querySelector('[data-solution-tab="detailed"]');
     tab.hidden = !steps.trim();
@@ -1182,7 +1232,7 @@ async function fillCard(el, q) {
   el.querySelector('[data-solution-content="grading"]').dataset.printLabel = gradingLabel;
   const gradingBox = el.querySelector(".grading .md");
   gradingBox.lang = hasChineseGrading ? "zh" : "en";
-  gradingBox.innerHTML = renderMarkdown(gradingText);
+  renderCardMarkdown(gradingBox, gradingText, contentQuestion);
   const feedbackButton = el.querySelector(".feedback-open");
   if (feedbackButton) feedbackButton.disabled = false;
   const selected = el.querySelector('[role="tab"][aria-selected="true"]');
@@ -2773,7 +2823,8 @@ $("item").addEventListener("click", event => {
   const panel = card.querySelector(".solution-content:not([hidden])");
   const tab = panel.dataset.solutionContent;
   const contentLang = panel.querySelector(".md").lang;
-  feedbackContext = { card, question: q, key: [q.id, q.v, tab, contentLang].join("/") };
+  const version = card.dataset.contentVersion;
+  feedbackContext = { card, question: q, version, key: [q.id, version, tab, contentLang].join("/") };
   renderFeedbackChoices();
   const draft = feedbackDrafts.get(feedbackDraftKey()) || {};
   $("feedback-area").value = draft.area || tab;
@@ -2815,21 +2866,21 @@ $("feedback-form").addEventListener("formdata", event => {
   feedbackDialog.close();
   updateOverlayState();
   const category = selectedFeedbackCategory();
-  const { question: q } = feedbackContext;
+  const { question: q, version } = feedbackContext;
   const { area, contentLang, label } = feedbackLocation();
   const categoryLabel = FEEDBACK_CATEGORIES.find((item) => item.key === category) || FEEDBACK_CATEGORIES.at(-1);
   const link = new URL("https://analog-bibles.tokenzhang.com/browse");
   link.search = new URLSearchParams({ scope: q.book, id: q.id, lang: contentLang });
-  const releaseCommit = window.AB?.releaseCommit;
+  const releaseCommit = version && indexReleaseCommit;
   const metadata = [
     "qid=" + q.id,
     "section=" + area.key,
     "lang=" + contentLang,
-    "version=" + q.v,
     "category=" + category,
-    "reviewStatus=" + (q.reviewStatus || "UNREVIEWED"),
+    "reviewStatus=" + (version && q.reviewStatus || "UNREVIEWED"),
   ];
-  const details = [`[${label}](${link.href}) · ${q.v}`];
+  if (version) metadata.push("version=" + version);
+  const details = [`[${label}](${link.href})` + (version ? ` · ${version}` : "")];
   if (releaseCommit) {
     const snapshot = `https://github.com/cascode-ai/analog-bibles/tree/${releaseCommit}/${encodeURIComponent(q.book)}/${encodeURIComponent(q.id)}`;
     details.push(`[${t("feedbackSnapshot")} · ${releaseCommit.slice(0, 12)}](${snapshot})`);
@@ -2856,11 +2907,16 @@ function renderMissingQuestion() {
   </div>`;
 }
 
+let indexReleaseCommit;
 (async () => {
   applyLanguage();
   try {
-    // The page's head has already started fetching the light index.
-    state.all = await (window.AB?.indexP || Promise.reject()).catch(() => getJSON("/index.json"));
+    // Only the hashed index loaded by the page is tied to its release commit.
+    const index = window.AB?.indexP?.then((questions) => {
+      indexReleaseCommit = window.AB.releaseCommit;
+      return questions;
+    });
+    state.all = await (index ?? Promise.reject()).catch(() => getJSON("/index.json"));
   } catch {
     $("item").innerHTML = `<p class="empty">${t("indexFailed")}</p>`;
     return;
