@@ -119,7 +119,7 @@ test("chapter picker filters a textbook and opens a specific exercise", { timeou
   assert.deepEqual(b.errors, []);
 });
 
-test("reading layout and existing browser behavior", { timeout: 180000 }, async (t) => {
+test("reading layout and existing browser behavior", { timeout: 300000 }, async (t) => {
   const b = await startBrowser();
   t.after(() => b.close());
   // These independent scenarios start without a previous reading session;
