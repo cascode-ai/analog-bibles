@@ -73,7 +73,9 @@ export async function startBrowser() {
   const origin = `http://127.0.0.1:${server.address().port}`;
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), "analog-bibles-reading-"));
   const browser = spawn(executable, ["--headless=new", "--disable-gpu", "--no-first-run", "--disable-background-networking",
-    "--remote-debugging-port=0", `--user-data-dir=${profile}`, "about:blank"], { windowsHide: true, stdio: "ignore" });
+    "--remote-debugging-port=0", `--user-data-dir=${profile}`, "about:blank"], { windowsHide: true, stdio: ["ignore", "ignore", "pipe"] });
+  let browserLog = "";
+  browser.stderr.on("data", chunk => { browserLog = (browserLog + chunk).slice(-4000); });
   let ws;
   async function close() {
     if (ws?.readyState === WebSocket.OPEN) {
@@ -110,7 +112,7 @@ export async function startBrowser() {
     const portFile = path.join(profile, "DevToolsActivePort");
     // Windows may expose the file while Chromium still holds its write lock.
     let port;
-    for (let i = 0; i < 100; i++) {
+    for (let i = 0; i < 300; i++) {
       try {
         const candidate = fs.readFileSync(portFile, "utf8").split("\n")[0].trim();
         if (/^\d+$/.test(candidate)) { port = candidate; break; }
@@ -119,7 +121,7 @@ export async function startBrowser() {
       }
       await delay(100);
     }
-    if (!port) throw new Error("Browser debug port was not ready within 10 seconds.");
+    if (!port) throw new Error(`Browser debug port was not ready within 30 seconds. ${browserLog}`);
     const targets = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
     ws = new WebSocket(targets.find((target) => target.type === "page").webSocketDebuggerUrl);
     await new Promise((resolve, reject) => { ws.onopen = resolve; ws.onerror = reject; });
