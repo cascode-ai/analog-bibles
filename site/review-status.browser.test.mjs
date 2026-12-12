@@ -136,3 +136,48 @@ test("categorized feedback pre-fills a GitHub Issue for approved and unreviewed 
   assert.equal(await b.evaluate('document.querySelector(".feedback-open").textContent'), "Report a problem");
   assert.deepEqual(b.errors, []);
 });
+
+test("a missing question bundle keeps fallback readable without claiming its review or release", { timeout: 60000 }, async t => {
+  const b = await startBrowser();
+  t.after(() => b.close());
+  await b.open("/browse?id=R006&lang=en");
+  const version = await b.evaluate('document.querySelector("#item").dataset.contentVersion');
+  assert.match(version, /^[a-f0-9]{10}$/);
+  assert.equal(await b.evaluate('document.querySelector(".head .review-status")'), null);
+  const prefix = '/b/R006.' + version + '/';
+  const images = await b.evaluate('[...document.querySelectorAll(".question-panel img, .q-answer img")].map(img => img.getAttribute("src"))');
+  assert.ok(images.some(url => url.startsWith(prefix) && url.endsWith(".png")));
+  assert.ok(images.some(url => url.startsWith(prefix) && url.endsWith(".svg")));
+
+  await b.cdp("Page.addScriptToEvaluateOnNewDocument", { source: `
+    const testFetch = window.fetch;
+    window.fetch = (resource, ...args) => {
+      if (String(resource).startsWith("/b/R006.") && String(resource).endsWith(".json")) {
+        return Promise.resolve(new Response(null, { status: 404 }));
+      }
+      return testFetch(resource, ...args);
+    };
+  ` });
+  for (const [view, lang, label] of [
+    ["focus", "en", "Version unverified"],
+    ["list", "zh", "版本未核实"],
+  ]) {
+    await b.open("/browse?id=R006&scope=razavi&view=" + view + "&lang=" + lang);
+    const card = 'document.querySelector("[data-qid=R006]")';
+    assert.equal(await b.evaluate(card + '.querySelector(".head .review-status").textContent'), label);
+    assert.equal(await b.evaluate(card + '.querySelector(".q-answer").lang'), lang);
+    assert.equal(await b.evaluate(card + '.dataset.contentVersion ?? null'), null);
+    assert.equal(await b.evaluate(card + '.querySelector(".question-panel img").getAttribute("src").startsWith("/q/R006/")'), true);
+    const body = await b.evaluate(`(() => {
+      indexReleaseCommit = "f".repeat(40);
+      ${card}.querySelector(".feedback-open").click();
+      return new FormData($("feedback-form")).get("body");
+    })()`);
+    assert.match(body, /reviewStatus=UNREVIEWED/);
+    assert.doesNotMatch(body, /(?:version=|releaseCommit=|\/tree\/|reviewStatus=APPROVED)/);
+    assert.ok(!body.includes(version));
+  }
+  assert.ok(b.requests.some(({path}) => path === "/q/R006/golden_solution.md"));
+  assert.ok(b.requests.some(({path}) => path === "/q/R006/golden_solution.zh.md"));
+  assert.deepEqual(b.errors, []);
+});

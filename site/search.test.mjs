@@ -239,7 +239,14 @@ test("question bundles still share one cached fetch and assets keep their versio
   assert.equal(await first, content);
   assert.equal(content["instruction.md"], fullIndex.find((q) => q.id === "A168").t);
   assert.deepEqual(requests, [url]);
-  assert.equal(asset(q, "figure-1.png"), `/q/${q.id}/figure-1.png?v=${q.v}`);
+  const figure = q.figs[0];
+  const versioned = asset(q, figure);
+  assert.equal(versioned, `/b/${q.id}.${q.v}/${figure}`);
+  const legacy = `/q/${q.id}/${figure}`;
+  assert.equal(asset({ id: q.id }, figure), legacy);
+  const bytes = (name) => fs.readFileSync(new URL(`../dist${name}`, import.meta.url));
+  assert.deepEqual(bytes(versioned), bytes(legacy));
+  assert.ok(!fs.existsSync(new URL(`../dist/b/${q.id}.0000000000/${figure}`, import.meta.url)));
   assert.equal(await bundle({ id: "legacy" }), null);
   assert.equal(requests.length, 1);
 });

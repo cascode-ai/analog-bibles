@@ -75,7 +75,7 @@ test('Study mode keeps solutions hidden until each question is revealed', { time
     await b.evaluate(`const fetchOriginal = window.fetch;
       const gate = new Promise(resolve => { window.releaseImageFetches = resolve; });
       window.fetch = async (...args) => {
-        if (String(args[0]).startsWith('/q/R006/')) {
+        if (String(args[0]).startsWith('/b/R006.') && String(args[0]).includes('/figure-')) {
           window.imageFetchStarted = true;
           await gate;
         }
