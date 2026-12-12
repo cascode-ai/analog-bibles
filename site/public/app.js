@@ -332,7 +332,8 @@ try {
 
 const params = new URLSearchParams(location.search);
 // A link's ?lang= wins, then the reader's last choice; English otherwise.
-let lang = ["en", "zh"].includes(params.get("lang")) ? params.get("lang") : store.get("ab.lang") === "zh" ? "zh" : "en";
+const preferredLang = store.get("ab.lang") || store.get("analog-bibles-lang");
+let lang = ["en", "zh"].includes(params.get("lang")) ? params.get("lang") : preferredLang === "zh" ? "zh" : "en";
 const t = (key, ...args) => {
   const value = STRINGS[lang][key];
   return typeof value === "function" ? value(...args) : value;
@@ -384,6 +385,8 @@ function applyLanguage() {
   const button = $("lang-switch");
   button.title = t("switchLang");
   button.setAttribute("aria-label", t("switchLang"));
+  const brand = document.querySelector(".top .brand");
+  if (brand) brand.href = lang === "zh" ? "/zh/" : "/?lang=en";
   const home = $("homepage-link");
   if (home) home.href = lang === "zh" ? "https://www.tokenzhang.com/zh/" : "https://www.tokenzhang.com/";
   applyTheme();
@@ -606,6 +609,7 @@ function trackVisit() {
 $("lang-switch").addEventListener("click", () => {
   lang = lang === "en" ? "zh" : "en";
   store.set("ab.lang", lang);
+  store.set("analog-bibles-lang", lang);
   applyLanguage();
   if (state.search && searchReference(state.search)) loadSearch(lang === "zh");
   if (state.missingQuestionId !== null) {
@@ -616,11 +620,8 @@ $("lang-switch").addEventListener("click", () => {
   } else if (!state.ready) syncUrl();
   else if (state.focus) renderItem();
   else {
-    // The same place in the list, in the other language.
-    const y = window.scrollY;
-    renderFeed(feed.start);
-    while (feed.end <= state.index) appendCards();
-    window.scrollTo({ top: y });
+    // Pin the current question as earlier cards load at their translated heights.
+    renderFeed(state.index);
   }
 });
 
@@ -986,14 +987,17 @@ function syncUrl() {
   state.studyQuestionId = q?.id;
   updateSearchCurrent();
   if (state.chapter) $("chapter-question").value = q?.id || "";
-  const parts = [`scope=${state.scope}`];
-  if (state.chapter) parts.push(`chapter=${encodeURIComponent(state.chapter)}`);
-  if (state.level !== "all") parts.push(`level=${state.level}`);
-  if (state.reviewedOnly) parts.push("reviewed=1");
-  if (q) parts.push(`id=${encodeURIComponent(q.id)}`);
-  if (lang === "zh") parts.push("lang=zh");
-  const focusPart = !state.focus ? "&view=list" : "";
-  history.replaceState(null, "", `/browse?${parts.join("&")}${focusPart}`);
+  const search = new URLSearchParams({ scope: state.scope });
+  if (state.chapter) search.set("chapter", state.chapter);
+  if (state.level !== "all") search.set("level", state.level);
+  if (state.reviewedOnly) search.set("reviewed", "1");
+  if (q) search.set("id", q.id);
+  search.set("lang", lang);
+  if (state.studyMode) search.set("study", "1");
+  if (!state.focus) search.set("view", "list");
+  // Keep campaign attribution without carrying over obsolete review credentials.
+  for (const [key, value] of params) if (key.startsWith("utm_")) search.append(key, value);
+  history.replaceState(null, "", "/browse?" + search);
   const readingView = $("reading-view");
   readingView.textContent = t(state.focus ? "multipleQuestions" : "singleQuestion");
   readingView.title = t("readingViewTitle", state.focus);
@@ -1061,6 +1065,7 @@ function toggleStudyMode() {
   state.studyMode = !state.studyMode;
   state.revealedSolutions.clear();
   store.set("ab.studyMode", state.studyMode ? "1" : "0");
+  if (state.ready) syncUrl();
   for (const id of ["study-mode", "mobile-study-mode"]) $(id).setAttribute("aria-pressed", String(state.studyMode));
   document.querySelectorAll("#item[data-qid], #cards > [data-qid]").forEach(updateSolutionVisibility);
   refreshReaderExperience();
@@ -1488,6 +1493,7 @@ function renderFeed(from = 0) {
   delete item.dataset.qid;
   item.removeAttribute("data-solution-hidden");
   if (!state.cards.length) {
+    window.scrollTo({ top: 0 });
     item.innerHTML = emptyResults();
     state.index = 0;
     syncUrl();
@@ -1498,7 +1504,8 @@ function renderFeed(from = 0) {
     <div id="cards"></div>
     <div class="sentinel" id="sentinel"></div>`;
   appendCards();
-  // The first card shown is where the reader is.
+  // Reset before pinning the first card and inserting earlier ones above it.
+  window.scrollTo({ top: 0 });
   pin.el = $("cards").firstElementChild;
   pin.top = pin.el.getBoundingClientRect().top;
   pin.adjusting = false;
@@ -1585,8 +1592,12 @@ function feedCard(at) {
   el.id = `card-${q.id}`;
   el.innerHTML = cardHead(q) + cardBody(q);
   updateSolutionVisibility(el);
-  // Its text arrives later and makes it taller: look again for the list's end.
-  fillCard(el, q).then(onFeedScroll);
+  // Keep the current card in place before reading its position after content loads.
+  fillCard(el, q).then(() => {
+    if (!el.isConnected) return;
+    keepPlace();
+    onFeedScroll();
+  });
   cardSizes.observe(el);
   return el;
 }
@@ -1629,7 +1640,6 @@ function scrollToCard(at) {
   }
   if (at < feed.start || at > feed.end + BATCH) {
     renderFeed(at);
-    window.scrollTo({ top: 0 });
     return;
   }
   while (at >= feed.end) appendCards();
@@ -1648,7 +1658,6 @@ function render(from) {
     const id = state.cards[from ?? 0]?.id;
     if (id !== state.studyQuestionId) state.revealedSolutions.delete(id);
     renderFeed(from ?? 0);
-    window.scrollTo({ top: 0 });
   } else {
     renderItem();
     window.scrollTo({ top: 0 });

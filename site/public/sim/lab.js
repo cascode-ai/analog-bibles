@@ -81,7 +81,7 @@ function applyLanguage() {
     if (switchLabel) switchLabel.textContent = switchText;
   }
   const brand = $("brand");
-  if (brand) brand.href = zh ? "/zh/" : "/";
+  if (brand) brand.href = zh ? "/zh/" : "/?lang=en";
   $("load-state").textContent = loadStatus();
   $("run-state").textContent = runStatus();
   const rawText = rawError();
@@ -91,7 +91,9 @@ function applyLanguage() {
   else {
     const next = zh ? "zh" : "en";
     $("back").textContent = label("Browse problems", "浏览题目");
-    $("back").href = "/browse?lang=" + next;
+    const browse = new URLSearchParams({ lang: next });
+    if (query.get("study") === "1") browse.set("study", "1");
+    $("back").href = "/browse?" + browse;
     document.title = label("Simulation Lab", "仿真实验馆") + " · Analog Bibles";
     for (const element of $("directory").querySelectorAll("[data-en]")) {
       element.textContent = zh ? element.dataset.zh : element.dataset.en;

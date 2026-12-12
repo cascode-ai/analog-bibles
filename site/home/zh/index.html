@@ -32,8 +32,13 @@
     }
     var q=new URL(location.href).searchParams.get('lang');
     if(q&&/^en($|[-_])/i.test(q)){
-      try{localStorage.setItem('analog-bibles-lang','en')}catch(e){}
-      location.replace(location.protocol==='file:'?'../index.html':'../');
+      var target=new URL(location.protocol==='file:'?'../index.html':'../',location.href);
+      target.searchParams.set('lang','en');
+      for(const [key,value] of new URLSearchParams(location.search)){
+        if(key.startsWith('utm_'))target.searchParams.append(key,value);
+      }
+      target.hash=location.hash;
+      location.replace(target);
     }
   }catch(e){}
 })();
@@ -71,7 +76,7 @@
       <div class="filters" id="filters"></div>
     </aside>
     <nav class="features" aria-label="阅读功能">
-      <a href="/browse?lang=zh&amp;study=1" title="先自己做，答案点开才显示">自学模式 →</a>
+      <a id="studyLink" href="/browse?lang=zh&amp;study=1" title="先自己做，答案点开才显示">自学模式 →</a>
       <a href="/sim/?lang=zh" title="在浏览器里直接跑部分题目的 SPICE 仿真">仿真实验 →</a>
     </nav>
   </section>
