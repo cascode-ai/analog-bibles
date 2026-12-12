@@ -25,6 +25,35 @@ test("question titles and invalid question IDs", { timeout: 120000 }, async (t) 
   assert.deepEqual(b.errors, []);
 });
 
+test("reader headings omit figure references and solution controls have no stray text", { timeout: 120000 }, async (t) => {
+  const b = await startBrowser();
+  t.after(() => b.close());
+  for (const [url, id, heading, width] of [
+    ["/browse?id=R196&lang=zh&chapter=razavi%3A4", "R196", "Razavi · 习题 4.17(b)", 1440],
+    ["/browse?id=A218&lang=en&view=list", "A218", "Allen · Problem 5.5-8", 390],
+  ]) {
+    await b.viewport(width, 900);
+    await b.open(url);
+    const result = await b.evaluate(`(() => {
+      const card = document.querySelector('[data-qid="${id}"]');
+      const tabs = card.querySelector(".solution-tabs");
+      return {
+        heading: card.querySelector(".problem-title").textContent,
+        strayText: [...tabs.childNodes].filter(node => node.nodeType === Node.TEXT_NODE)
+          .map(node => node.textContent.trim()).join(""),
+      };
+    })()`);
+    assert.deepEqual(result, { heading, strayText: "" });
+    assert.equal(await b.evaluate("document.title"), `${id} · ${heading} · Analog Bibles`);
+    if (id === "R196") {
+      assert.match(await b.evaluate('$("chapter-question").selectedOptions[0].text'), /Fig\. 4\.45\(c\)/);
+      await b.evaluate('setSearch("R196")');
+      assert.match(await b.evaluate('document.querySelector("#search-matches strong").textContent'), /Fig\. 4\.45\(c\)/);
+    }
+  }
+  assert.deepEqual(b.errors, []);
+});
+
 test("all indexed textbook chapters have both titles", () => {
   const questions = JSON.parse(fs.readFileSync(new URL("../dist/index.json", import.meta.url), "utf8"));
   const indexed = new Set(questions.map(({ book, ch }) => `${book}:${ch}`));

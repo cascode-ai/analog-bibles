@@ -980,9 +980,15 @@ function renderSide() {
   renderSearchResults();
 }
 
+// Keep figure references in the index, search results and chapter picker.
+function problemTitle(q) {
+  const number = q.ex.replace(/(?:,\s*|\s+\()Fig\.\s+.*$/i, "");
+  return `${bookName(q.book)} · ${t("exercise", number)}`;
+}
+
 function syncUrl() {
   const q = state.cards[state.index];
-  document.title = q ? `${q.id} · ${bookName(q.book)} ${t("exercise", q.ex)} · Analog Bibles` : "Analog Bibles";
+  document.title = q ? `${q.id} · ${problemTitle(q)} · Analog Bibles` : "Analog Bibles";
   if (state.studyMode && state.focus && state.studyQuestionId !== q?.id) state.revealedSolutions.clear();
   state.studyQuestionId = q?.id;
   updateSearchCurrent();
@@ -1107,7 +1113,7 @@ function cardHead(q) {
   const historyUrl = `${repo}/commits/main/${encodeURIComponent(q.book)}/${encodeURIComponent(q.id)}/`;
   return `
     <div class="head">
-      <h2 class="problem-title">${esc(bookName(q.book))} · ${esc(t("exercise", q.ex))}</h2>
+      <h2 class="problem-title">${esc(problemTitle(q))}</h2>
       <span class="id">${esc(q.id)}</span>
       ${q.reviewStatus !== "APPROVED" ? `<span class="review-status">${t("unreviewed")}</span>` : ""}
       <span class="tag lv-${q.level}">${t(q.level)}</span>
@@ -1146,8 +1152,8 @@ function cardBody(q) {
           <div class="solution-tablist" role="tablist" aria-label="${esc(t("solution"))}">
             ${["answer", "detailed", "grading"].map((key) => `<button type="button" role="tab" id="${q.id}-tab-${key}" aria-controls="${q.id}-panel-${key}" aria-selected="${key === "answer"}" tabindex="${key === "answer" ? 0 : -1}" data-solution-tab="${key}"${key !== "answer" ? " hidden" : ""}><span class="tab-label">${t(key)}</span>${key === "detailed" ? '<span class="tab-steps"></span>' : ""}</button>`).join("")}
           </div>
-          $<button type="button" class="btn feedback-open" aria-haspopup="dialog" aria-controls="feedback-dialog" disabled>${t("feedback")}</button>
-          $<button type="button" class="btn" data-hide-solution hidden>${t("hideSolution")}</button>
+          <button type="button" class="btn feedback-open" aria-haspopup="dialog" aria-controls="feedback-dialog" disabled>${t("feedback")}</button>
+          <button type="button" class="btn" data-hide-solution hidden>${t("hideSolution")}</button>
         </div>
         <div class="solution-content" role="tabpanel" id="${q.id}-panel-answer" aria-labelledby="${q.id}-tab-answer" tabindex="-1" data-solution-content="answer" data-print-label="${esc(t("answer"))}">
         <div class="md q-answer"><p class="empty">${t("loading")}</p></div>
