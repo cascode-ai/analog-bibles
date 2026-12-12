@@ -26,11 +26,12 @@ h1,p{margin:0}
 .intro h1{display:flex;flex-direction:column;gap:.08em;font:400 clamp(50px,5.6vw,92px)/1.04 var(--display);letter-spacing:-.035em;color:#f3efe6;text-shadow:0 4px 28px #06101c}
 .intro h1 span:last-child{color:#e2c699}
 .intro .desc{color:var(--muted);font-size:14px;max-width:340px;margin-top:20px;line-height:1.68}
-.metrics{display:inline-flex;align-items:baseline;gap:12px;margin:22px 0 0;transition:opacity .15s}
+.metrics{display:inline-flex;align-items:baseline;gap:4px;margin:22px 0 0;white-space:nowrap;transition:opacity .15s}
+#metricsLink{display:inline-flex;align-items:baseline;gap:12px}
 .metrics strong{font:400 44px/1 var(--display);letter-spacing:-.03em;color:#e5dfce;transition:color .15s}
-.metrics span{font-size:12px;color:var(--muted);white-space:nowrap;transition:color .15s}
-.metrics:hover strong{color:#f7e4be}
-.metrics:hover span{color:#dce7ec}
+.metrics span{transition:color .15s}
+#metricsLink:hover strong{color:#f7e4be}
+#metricsLink:hover span{color:#dce7ec}
 
 .wafer-space{position:absolute;inset:0;height:auto;margin:0;display:block;isolation:isolate}
 .wafer-space:before{content:"";position:absolute;left:54%;top:50%;width:min(99%,calc(100svh - 100px));aspect-ratio:1;border:1px solid #9ed1e322;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 14px #a9c4c405,0 0 0 27px #a9c4c404,0 0 90px #52a5c014;pointer-events:none;z-index:-1}
@@ -89,9 +90,9 @@ h1,p{margin:0}
 .intro{left:clamp(28px,4vw,80px);top:44%;transform:translateY(-50%);max-width:min(32vw,420px);z-index:5}
 .intro h1{font-size:clamp(58px,6.4vw,116px);line-height:1.05;gap:.08em;letter-spacing:-.035em;text-shadow:0 5px 40px #091019}
 .intro .desc{max-width:340px;font-size:clamp(13.5px,1vw,15.5px);color:#a8bac6;margin-top:clamp(16px,2.4vh,26px)}
-.metrics{margin-top:clamp(18px,2.6vh,28px);gap:14px}
+.metrics{margin-top:clamp(18px,2.6vh,28px)}
+#metricsLink{gap:14px}
 .metrics strong{font-size:clamp(42px,4.2vw,68px)}
-.metrics span{font-size:12px}
 }
 @media(min-width:801px) and (max-width:1100px){
 .intro{max-width:34vw}
@@ -116,9 +117,9 @@ h1,p{margin:0}
 .hub{height:calc(100svh - 56px);min-height:520px;overflow:hidden;padding:12px 0 0;display:flex;flex-direction:column}
 .intro{position:relative;left:auto;top:auto;transform:none;width:100%;max-width:none;padding:0 20px;order:0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none}
 .intro h1,.intro .desc{display:none}
-.metrics{margin:0;gap:8px}
+.metrics{margin:0}
+#metricsLink{gap:8px}
 .metrics strong{font-size:26px}
-.metrics span{font-size:11.5px}
 .side{margin:0}
 .filter{padding:6px 11px;font-size:12px}
 .wafer-space{position:relative;inset:auto;order:1;width:100%;flex:1 1 auto;min-height:0;margin:0}
@@ -132,7 +133,12 @@ h1,p{margin:0}
 }
 @media(max-width:560px){
 .intro{justify-content:center;padding:0 14px}
-.metrics{display:none}
+.side{order:-1}
+.metrics{flex-basis:100%;justify-content:center}
+#metricsLink{gap:4px}
+#metricsNote{display:none}
+.metrics strong{font:inherit;letter-spacing:inherit;color:inherit}
+.features{justify-content:center}
 .filter{padding:6px 10px;font-size:12px}
 .site-foot{padding:8px 16px 12px;font-size:11.5px}
 }
@@ -141,12 +147,16 @@ h1,p{margin:0}
 .brand{font-size:14px}
 .brand svg{width:24px;height:24px}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){
+@view-transition{navigation:none}
+*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
 
 /* Entry points to reader features below the textbook filters. */
 .features{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px}
-.features a{font-size:12px;color:var(--muted);text-decoration:none;border-bottom:1px solid transparent;transition:color .15s,border-color .15s}
-.features a:hover,.features a:focus-visible{color:#f7e4be;border-bottom-color:currentColor}
+.features a,.metrics{font-size:12px;color:var(--muted)}
+.features a,#reviewedLink{text-decoration:none;border-bottom:1px solid transparent;transition:color .15s,border-color .15s}
+.features a:hover,.features a:focus-visible,#reviewedLink:hover,#reviewedLink:focus-visible{color:#f7e4be;border-bottom-color:currentColor}
 @media(max-width:800px){
 .intro{flex-wrap:wrap;row-gap:8px}
 .features{flex-basis:100%;margin-top:0;gap:6px 18px}

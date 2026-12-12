@@ -281,3 +281,18 @@ test("refilter preserves book order, random order and the current question", () 
   assert.equal(state.cards.length, 0);
   assert.equal(state.index, 0);
 });
+
+test("reviewed-only combines chapter, level and search without changing random order", () => {
+  const { state, refilter } = app();
+  const base = { book: "gray", ch: 2, level: "easy", reviewStatus: "APPROVED", t: "gain" };
+  state.all = [base, { ...base, reviewStatus: "UNREVIEWED" }, { ...base, ch: 3 },
+    { ...base, level: "hard" }, { ...base, t: "noise" }, { ...base, reviewStatus: undefined }, base]
+    .map((q, i) => ({ ...q, id: "G00" + i }));
+  Object.assign(state, { reviewedOnly: true, scope: "gray", chapter: "gray:2", level: "easy", search: "gain" });
+  refilter();
+  assert.deepEqual(state.cards.map(q => q.id), ["G000", "G006"]);
+  Object.assign(state, { scope: "random", chapter: "", shuffled: [...state.all].reverse() });
+  refilter("G000");
+  assert.deepEqual(state.cards.map(q => q.id), ["G006", "G002", "G000"]);
+  assert.equal(state.index, 2);
+});

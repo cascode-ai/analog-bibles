@@ -345,3 +345,60 @@ test('responsive reading context, navigation and bookmarks', { timeout: 120000 }
     assert.deepEqual(b.errors, []);
   });
 });
+
+test('Reviewed links and the directory share the effective review filter', { timeout: 120000 }, async t => {
+  const b = await startBrowser();
+  t.after(() => b.close());
+  const click = selector => b.evaluate(`document.querySelector(${JSON.stringify(selector)}).click()`);
+  await b.viewport(390, 844);
+  await b.open('/browse?lang=zh');
+  const origin = await b.evaluate('location.origin');
+  const counts = await b.evaluate(`['all', 'gray'].map(book => state.all.filter(q =>
+    (book === 'all' || q.book === book) && q.reviewStatus === 'APPROVED').length)`);
+  assert.equal(await b.evaluate('document.getElementById("reviewed-only").checked'), false);
+
+  await b.cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+  await b.cdp('Page.navigate', { url: origin + '/zh/' });
+  await b.waitFor('document.querySelector("#reviewedLink")?.textContent');
+  assert.equal(await b.evaluate('document.querySelector("#reviewedLink").textContent'), '已审核 ' + counts[0]);
+  assert.equal(await b.evaluate(`(() => {
+    const study = getComputedStyle(document.querySelector('.features a'));
+    return ['#total', '#metricsLink span', '#reviewedLink'].every(selector => {
+      const el = document.querySelector(selector);
+      const style = getComputedStyle(el);
+      return el.getBoundingClientRect().width > 0 && style.font === study.font && style.color === study.color;
+    });
+  })()`), true);
+  await click('[data-book="gray"]');
+  assert.equal(await b.evaluate('document.querySelector("#reviewedLink").textContent'), '已审核 ' + counts[1]);
+  await click('#reviewedLink');
+  await b.waitFor('location.pathname === "/browse" && state.ready && state.reviewedOnly');
+  assert.equal(await b.evaluate('state.scope'), 'gray');
+  assert.equal(await b.evaluate('state.cards.length'), counts[1]);
+  assert.equal(await b.evaluate('state.cards.every(q => q.book === "gray" && q.reviewStatus === "APPROVED")'), true);
+  const bookmark = await b.evaluate('location.pathname + location.search');
+  assert.match(bookmark, /[?&]reviewed=1\b/);
+  await b.open(bookmark + '&view=list');
+  await click('#navigation-trigger');
+  assert.equal(await b.evaluate('document.querySelector("#navigation-dialog #reviewed-only").checked'), true);
+  assert.equal(await b.evaluate('document.querySelector("#reviewed-count").textContent'), String(counts[1]));
+  await click('#reviewed-only');
+  assert.equal(await b.evaluate('location.search.includes("reviewed=")'), false);
+
+  await b.viewport(1440, 960);
+  await b.open('/browse?scope=razavi&id=R001&lang=en');
+  await click('#reviewed-only');
+  assert.equal(await b.evaluate('state.cards[state.index].id'), 'R001');
+  await click('#next');
+  assert.equal(await b.evaluate('state.cards[state.index].reviewStatus'), 'APPROVED');
+  await click('#prev');
+  await b.evaluate('setSearch("R001")');
+  assert.equal(await b.evaluate('document.querySelector("#reviewed-count").textContent'), '1');
+  // Simulate an approval becoming invalid without changing any question files.
+  await b.evaluate('state.cards[0].reviewStatus = "UNREVIEWED"; setSearch("R001")');
+  assert.equal(await b.evaluate('state.cards.length'), 0);
+  await click('#clear-reviewed');
+  assert.equal(await b.evaluate('state.cards[state.index].id'), 'R001');
+  assert.equal(await b.evaluate('state.search'), 'R001');
+  assert.deepEqual(b.errors, []);
+});
