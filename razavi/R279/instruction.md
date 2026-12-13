@@ -1,1 +1,25 @@
-In the circuit shown in [Fig. 1], the gate of $M_2$ is held at the constant voltage $V_1$, and the input $V_{in}$ is initially equal to $V_1$ and steps down by $\Delta V$ at $t = 0$. If $\Delta V$ is small enough that all of the transistors remain in saturation, determine the time constant and the initial and final values of $V_{out}$. Assume $M_1$, $M_2$ identical, $M_3$, $M_4$ identical, $I_{SS}$ ideal, $\lambda > 0$, and that the only significant capacitance is $C_L$. PMOS $V_{TH} = -0.8$ V; $V_{DD}$, $I_{SS}$ and the device sizes are left symbolic.
+If in Fig. 5.66, $\Delta V$ is small enough that all of the transistors remain in saturation, determine the time constant and the initial and final values of $V_{out}$.
+
+### Textbook defaults
+
+Unless otherwise stated, assume that $V_{DD}=3$ V where necessary. All device dimensions are effective values and in microns.
+
+Table 2.1: NMOS parameters applicable to this problem.
+
+| Parameter | Meaning | Value | Unit |
+|---|---|---|---|
+| VTO | threshold voltage with zero $V_{SB}$ | 0.7 | V |
+| GAMMA | body-effect coefficient | 0.45 | $\mathrm{V}^{1/2}$ |
+| PHI | $2\Phi_F$ | 0.9 | V |
+| UO | channel mobility | 350 | $\mathrm{cm}^2/\mathrm{V}/\mathrm{s}$ |
+| TOX | gate-oxide thickness | 9e−9 | m |
+| LAMBDA | channel-length modulation coefficient | 0.1 | $\mathrm{V}^{-1}$ |
+
+Table 2.1: PMOS parameters applicable to this problem.
+
+| Parameter | Meaning | Value | Unit |
+|---|---|---|---|
+| VTO | threshold voltage with zero $V_{SB}$ | −0.8 | V |
+| UO | channel mobility | 100 | $\mathrm{cm}^2/\mathrm{V}/\mathrm{s}$ |
+| TOX | gate-oxide thickness | 9e−9 | m |
+| LAMBDA | channel-length modulation coefficient | 0.2 | $\mathrm{V}^{-1}$ |

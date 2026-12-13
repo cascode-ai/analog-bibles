@@ -1,12 +1,12 @@
 # Detailed solution - R274
 
-**Approach.** Write the small-signal model of the five-transistor amplifier with $R_1$ between the diode node F and the output. KCL at the three internal nodes, plus one observation (with an ideal tail source, the two PMOS currents must cancel), gives an exact closed-form gain. Interpreted, it says that through the mirror $R_1$ loads the output as if it were $R_1/2$ to ground.
+**Approach:** Write the small-signal model of the five-transistor amplifier with $R_1$ between the diode node F and the output. KCL at the three internal nodes, plus one observation (with an ideal tail source, the two PMOS currents must cancel), gives an exact closed-form gain. Interpreted, it says that through the mirror $R_1$ loads the output as if it were $R_1/2$ to ground.
 
 ### Step 1 — Notation and bias point
 
 Call the drain of $M_1$ (gate/drain of $M_3$) node F and the common source node P. Notation: $g_N = g_{m1} = g_{m2}$, $r_N = r_{O1} = r_{O2}$, $g_P = g_{m3} = g_{m4}$, $r_P = r_{O3} = r_{O4}$, $v_d = v_1 - v_2$.
 
-With zero differential input, the defect-free amplifier has $V_F = V_{out}$ (the mirror devices carry equal currents and have equal $V_{SD}$). That state still satisfies all the equations with $R_1$ present, because $R_1$ then carries no current, so $R_1$ causes **no offset** and the bias point is unchanged.
+With zero differential input, the defect-free amplifier has $V_F = V_{out}$ (the mirror devices carry equal currents and have equal $V_{SD}$). That state still satisfies all the equations with $R_1$ present, because $R_1$ then carries no current, so $R_1$ causes no offset and the bias point is unchanged.
 
 ### Step 2 — Small-signal model and KCL
 
@@ -41,11 +41,11 @@ $$
 
 ### Step 4 — The tail node and node F
 
-**Node P** ($i_1 + i_2 = 0$), with $\alpha \equiv g_N + 1/r_N$:
+Node P ($i_1 + i_2 = 0$), with $\alpha \equiv g_N + 1/r_N$:
 
 $$g_N(v_1 + v_2) + \frac{v_F + v_{out}}{r_N} = 2\alpha v_P \quad\Longrightarrow\quad \alpha v_P = \frac{g_N(v_1 + v_2)}{2} + \frac{v_F + v_{out}}{2r_N}. \tag{2}$$
 
-**Node F** ($i_1 + i_3 = i_R$):
+Node F ($i_1 + i_3 = i_R$):
 
 $$g_Nv_1 - \alpha v_P + \frac{v_F}{r_N} + \left(g_P + \frac{1}{r_P}\right)v_F = \frac{v_{out} - v_F}{R_1}.$$
 
@@ -82,10 +82,10 @@ As $R_1 \to \infty$ this returns to the defect-free gain $g_{m1}(r_{O2}\|r_{O4})
 
 ### Step 6 — Why $R_1$ looks like $R_1/2$
 
-Think of the gain as $G_mR_{out}$.
+For $g_{m4}r_{O4}\gg1$ and $1/(2r_{O2})+1/R_1\ll g_{m4}+1/r_{O4}$, little current is diverted at F with the output shorted. Thus $G_m\approx g_{m1}$ and $R_{out}\approx r_{O2}\|r_{O4}\|(R_1/2)$.
 
-- **$G_m$ is unchanged** ($\approx g_{m1}$): with the output shorted, $R_1$ connects the low-impedance node F ($\approx 1/g_{m3}$) to ground and diverts only a tiny part of the signal current.
-- **$R_{out}$ drops.** A test voltage $v_x$ at the output drives $i \approx v_x/R_1$ through $R_1$ into F, where the diode $M_3$ absorbs it, so $M_3$'s current decreases by $i$. $M_4$ copies that change, so an extra $i$ is effectively drawn from the output. The test source supplies $2i$: $R_1$ behaves like $R_1/2$ from the output to ground, and
+- Under these conditions $G_m$ is approximately unchanged ($\approx g_{m1}$): with the output shorted, $R_1$ connects the low-impedance node F ($\approx 1/g_{m3}$) to ground and diverts only a tiny part of the signal current.
+- $R_{out}$ drops. A test voltage $v_x$ at the output drives $i \approx v_x/R_1$ through $R_1$ into F, where the diode $M_3$ absorbs it, so $M_3$'s current decreases by $i$. $M_4$ copies that change, so an extra $i$ is effectively drawn from the output. The test source supplies $2i$: $R_1$ behaves like $R_1/2$ from the output to ground, and
 $$R_{out} \approx r_{O2}\,\|\,r_{O4}\,\|\,\frac{R_1}{2}.$$
 
 ### Step 7 — Numerical example
@@ -106,10 +106,10 @@ The defect halves the gain in this case. Wrongly using $R_1$ instead of $R_1/2$ 
 
 $$|A_v| = g_{m1}\left(r_{O2}\,\Big\|\,r_{O4}\,\Big\|\,\frac{R_1}{2}\right)\cdot\frac{2g_{m4}r_{O4} + 1}{2(g_{m4}r_{O4} + 1)} \approx g_{m1}\left(r_{O2}\,\|\,r_{O4}\,\|\,\frac{R_1}{2}\right).$$
 
-$R_1$ loads the output as if it were $R_1/2$ to ground, because the current it injects into the diode node is copied by the mirror to the output. The transconductance is unchanged, and $R_1$ carries no dc current at the balanced bias point (no offset).
+$R_1$ loads the output as if it were $R_1/2$ to ground, because the current it injects into the diode node is copied by the mirror to the output. Under the conditions of Step 6 the transconductance is approximately unchanged, and $R_1$ carries no dc current at the balanced bias point (no offset).
 
-**Common mistake.** Concluding that the gain is unchanged because $V_F = V_{out}$ at the bias point. That only says $R_1$ carries no *dc* current; for signals, $v_F$ is tiny while $v_{out}$ is large, so $R_1$ carries about $v_{out}/R_1$.
+**Common mistake:** Concluding that the gain is unchanged because $V_F = V_{out}$ at the bias point. That only says $R_1$ carries no *dc* current; for signals, $v_F$ is tiny while $v_{out}$ is large, so $R_1$ carries about $v_{out}/R_1$.
 
-**Common mistake.** Using $r_{O2}\|r_{O4}\|R_1$, i.e. missing the factor 1/2. The current $R_1$ draws from the output is absorbed by the diode $M_3$ and then mirrored by $M_4$, so the output loses twice that current.
+**Common mistake:** Using $r_{O2}\|r_{O4}\|R_1$, i.e. missing the factor 1/2. The current $R_1$ draws from the output is absorbed by the diode $M_3$ and then mirrored by $M_4$, so the output loses twice that current.
 
-**Common mistake.** Placing $R_1$ between F and the tail node, or treating it as a load from the output to $V_{DD}$. It connects the diode node to the output, and its effect works through the mirror.
+**Common mistake:** Placing $R_1$ between F and the tail node, or treating it as a load from the output to $V_{DD}$. It connects the diode node to the output, and its effect works through the mirror.

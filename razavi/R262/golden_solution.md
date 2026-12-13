@@ -2,13 +2,17 @@
 
 ## Reference answer
 
-$V_X$ ramps up almost linearly (slope ≈ $I_{REF}/C_1$, slightly more because of body effect) from $V_{GS}(I_{REF}) = 0.7 + \sqrt{2I_{REF}/\beta}$; a real current source runs out of headroom as $V_X$ approaches $V_{DD}$ and the ramp stops there, while an ideal one would keep $V_X$ ramping (the question does not say which, so both readings are acceptable). $V_Y$ starts at $V_{DD} - R_1I_{REF}$ and falls as $M_1$'s gate voltage rises, ending at a low value with $M_1$ deep in triode.
+Use the square-law model with grounded bulks and neglect channel-length modulation for the sketch. Let $\beta=\mu_n C_{\rm ox}(W/L)$, $V_{T0}=0.7\,\mathrm V$, and $V_T(S)=V_{T0}+\gamma(\sqrt{\Phi+S}-\sqrt{\Phi})$, with $\Phi=0.9\,\mathrm V$ and $\gamma=0.45\,\mathrm{V}^{1/2}$.
 
-- $I_{REF}$ has no path other than $M_2$ into $C_1$: $V_{S2} = I_{REF}t/C_1$, and $V_X = V_{S2} + V_{TH}(V_{S2}) + \sqrt{2I_{REF}/\beta}$ ($V_{TH}$ rising with $V_{SB2} = V_{S2}$).
-- At $t = 0^+$ both sources are at ground, so $M_1$ copies $I_{REF}$: $V_Y(0^+) = V_{DD} - R_1I_{REF}$ (assuming $M_1$ saturated).
-- As $V_X$ rises, $I_{D1} = \tfrac{\beta}{2}(V_X - 0.7)^2$ grows quadratically, $V_Y$ drops, $M_1$ enters triode, and $V_Y$ approaches $V_{DD}R_{on1}/(R_1+R_{on1})$, with $R_{on1}$ the on-resistance at $V_{GS1} \approx V_{DD}$.
-- With an ideal source the ramp would continue indefinitely; with a real one $V_X$ saturates near $V_{DD}$ and $C_1$ ends at about $V_{DD} - V_{TH2}$ (body effect) as $M_2$'s current dies out.
+- The ideal reference current charges $C_1$ at the source $S$ of diode-connected $M_2$. With $S(0)=0$, $S=I_{\rm REF}t/C_1$ and $V_X=S+V_T(S)+\sqrt{2I_{\rm REF}/\beta}$. Thus $V_X$ rises almost linearly from $V_{T0}+\sqrt{2I_{\rm REF}/\beta}$.
+- The source of $M_1$ is grounded. With $u=V_X-V_{T0}$, saturation gives $V_Y=V_{DD}-R_1\beta u^2/2$ when $V_Y\ge u$. If $M_1$ starts saturated, $V_Y(0^+)=V_{DD}-R_1I_{\rm REF}$.
+- In triode, solve $(V_{DD}-V_Y)/R_1=\beta(uV_Y-V_Y^2/2)$ for $0\le V_Y\le u$. $V_Y$ falls continuously through the boundary $V_Y=u$ and approaches zero as the ideal ramp continues. The same load line also covers a triode start. A physical source need only follow this sketch while it supplies $I_{\rm REF}$. Later voltages depend on its compliance characteristic.
+
+![Time plots of Vₓ and Vᵧ](/q/R262/solution-waveforms.svg)
 
 ## Grading notes
 
-+2: $V_X$ starting at $V_{GS}(I_{REF})$ and ramping linearly at ≈ $I_{REF}/C_1$ (C1 charged by $I_{REF}$ through $M_2$), either limited near $V_{DD}$ by the source's headroom or, with $I_{REF}$ read as ideal, continuing to ramp (both readings are accepted; a remark on the compliance limit is welcome but not required); $V_Y$ starting at $V_{DD} - R_1I_{REF}$ and falling (M1 into triode) to a low value. +1: correct shapes with the initial value of $V_Y$ missing. 0: $V_X$ right but $V_Y$ wrong in trend. -2 (asserted as fact): $V_X$ constant at $V_{GS}$ (capacitor ignored), $V_Y$ rising toward $V_{DD}$, or an exponential settling of $V_X$ to a level set by $R_1$.
+- +2: identifies the capacitor charging path and the rising $V_X$, then gives a falling $V_Y$ with the correct starting value for the chosen operating region and the triode behavior. A physical compliance limit is optional when using the ideal source.
+- +1: correct trends with the initial $V_Y$ or the operating-region qualification missing.
+- 0: correct $V_X$ but incorrect $V_Y$ trend.
+- −2: holds $V_X$ at a fixed diode voltage, makes $V_Y$ rise toward $V_{DD}$, or sets an $R_1C_1$ charging time for $V_X$.

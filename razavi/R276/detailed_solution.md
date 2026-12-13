@@ -1,106 +1,41 @@
 # Detailed solution - R276
 
-**Approach.** Write KCL at X, Y and P with the capacitor current. Adding the equations shows that the two PMOS currents always add up to $I_{SS}$, which pins $V_X$ near its normal mirror value. $V_Y$ starts one $V_{DD}$ below $V_X$, i.e. below ground, and must climb to $V_X$, since with equal inputs the final state is the balanced one with zero capacitor voltage. It does so in three phases: a fast discharge through the $M_1$–$M_2$ path, a slower rise while $M_2$ is in triode, and a long tail set by channel-length modulation.
+### Node equations and the startup model
 
-### Step 1 — KCL and the key consequence
+The capacitor is between X and Y, with X positive and $v_C=V_X-V_Y=V_{DD}$ initially. Let $i_C=C_1\,dv_C/dt$ from X to Y. Let $I_1,I_2$ be signed NMOS currents from X,Y into the common source node P, and $J_3,J_4$ the PMOS currents into X,Y. With an ideal tail source, matched same-type devices, and only $C_1$ storing charge,
 
-Let $v_C = V_X - V_Y$ ($= V_{DD} = 3$ V at $t = 0$) and $I_C = C_1\,dv_C/dt$, positive when current flows from X through $C_1$ into Y; $\lambda_n, \lambda_p > 0$ are small.
+$$J_3=I_1+i_C,\qquad J_4+i_C=I_2,\qquad I_1+I_2=I_{SS}.$$
 
-$$
-\begin{aligned}
-\text{X:}\quad & |I_{D3}| = I_{D1} + I_C,\\
-\text{Y:}\quad & |I_{D4}| + I_C = I_{D2},\\
-\text{P:}\quad & I_{D1} + I_{D2} = I_{SS}.
-\end{aligned}
-$$
+Hence $J_3+J_4=I_{SS}$ within this junction-free model. $M_4$ is saturated while $V_Y\le V_X+|V_{Tp}|$. With $U=V_{DD}-V_X-|V_{Tp}|>0$, the two PMOS currents give
 
-($I_{D2}$ is the current from Y into $M_2$ toward P; it becomes negative if Y drops below P.) Adding the X and Y equations and using P:
+$$I_{SS}=\frac{\beta_p U^2}{2}\{2+\lambda_p[2(V_{DD}-V_X)+v_C]\}.$$
 
-$$|I_{D3}| + |I_{D4}| = I_{D1} + I_{D2} = I_{SS}\quad\text{at all times.}$$
+Without channel-length modulation X is fixed on this branch. With finite $\lambda_p$, initial $v_C>0$ increases $J_4$ at fixed X and the required X is slightly higher. X drifts down as $v_C$ falls.
 
-$M_4$ is saturated throughout: its condition $V_{SD4} \ge V_{SG4} - |V_{THp}|$ reads $V_Y \le V_X + 0.8$ V, and here $V_Y \le V_X$. With $\lambda_p$ small, $|I_{D4}| \approx |I_{D3}|$, so
+### Reverse current, triode, then saturation
 
-$$|I_{D3}| \approx \frac{I_{SS}}{2} \quad\Longrightarrow\quad V_X \approx V_{DD} - |V_{GS3}| = V_{DD} - 0.8 - \sqrt{\frac{I_{SS}}{\mu_pC_{ox}(W/L)_3}} .$$
+The initial capacitor constraint gives $V_Y=V_X-V_{DD}$. In the junction-free example this is below P, so $I_2<0$. The lower channel terminal of $M_2$ acts as its source. The initial discharge current has contributions from $J_4$ and reverse conduction through $M_2$. The exact slope in the model is
 
-**$V_X$ is essentially constant from $t = 0^+$**: the mirror forces the diode device to carry half the tail current, whatever $C_1$ does.
+$$\frac{dV_Y}{dt}=\frac{dV_X}{dt}-\frac{i_C}{C_1}
+=\frac{dV_X}{dt}+\frac{J_4-I_2}{C_1}.$$
 
-**Small drift.** With $\lambda_p > 0$, $|I_{D4}|/|I_{D3}| = (1 + \lambda_pV_{SD4})/(1 + \lambda_pV_{SD3})$. While $V_Y < V_X$, $V_{SD4} > V_{SD3}$, so $|I_{D3}|$ is a little *below* $I_{SS}/2$: $V_X$ starts a few tens of mV high and drifts down by an amount of order $\lambda_p|V_{ov,p}|$ as $v_C \to 0$.
+The current reverses sign at $V_Y=V_P$. For $V_P<V_Y<1.5\ \mathrm V-V_{Tn}(V_P)$, $M_2$ conducts forward in triode. It enters saturation at the upper boundary and the piecewise current law joins continuously there. $M_1$ stays saturated in the example.
 
-### Step 2 — The initial and final states
+A real grounded NMOS body may inject current when Y falls below ground. That current modifies the node equations. Junction characteristics, precharge and parasitic capacitances are needed to predict the early voltage or clamping time. The negative initial voltage and reverse segment in the figure are predictions of the junction-free channel model.
 
-**$t = 0^+$:** the capacitor voltage cannot jump, so
+### Near equilibrium
 
-$$V_Y(0^+) = V_X - V_{DD} = -|V_{GS3}| \quad (\text{about } -1.1\ \mathrm{V}, \text{ below ground}).$$
+Let $g_{o2}$ and $g_{o4}$ be the two local output conductances at the balanced all-saturated point. With equal gates and matched devices, the first-order differences are $I_1-I_2=g_{o2}v_C$ and $J_4-J_3=g_{o4}v_C$. Subtracting $J_4+i_C=I_2$ from $J_3=I_1+i_C$ gives $2i_C=(J_3-J_4)-(I_1-I_2)$, so
 
-**Final state:** with equal inputs and all devices saturated, the circuit settles at its balanced point, where $M_4$ copies $M_3$ with equal $V_{SD}$: $V_Y = V_X$ and $v_C = 0$. The capacitor must be **completely discharged**, and $V_Y$ climbs by a full $V_{DD}$.
+$$i_C=-\frac{g_{o2}+g_{o4}}{2}v_C,\qquad
+\tau=\frac{2C_1}{g_{o2}+g_{o4}}=2C_1(r_{O2}\parallel r_{O4}).$$
 
-### Step 3 — Phase 1: fast discharge through $M_1$ and $M_2$
+Finite output conductance restores $v_C$ to zero. In the $\lambda=0$ square-law limit the model stops driving the capacitor as $M_2$ approaches saturation. For finite $\lambda$ the total rise in Y is $V_{DD}+V_X(\infty)-V_X(0^+)$.
 
-Initially Y (about −1.1 V) is below P, so Y is $M_2$'s *source*; its gate (1.5 V) is about 2.6 V above it and $M_2$ is strongly on in the reverse direction. With $M_1$ also on, they form a low-resistance path X → $M_1$ → P → $M_2$ → Y directly across $C_1$. From the Y equation,
+### Reproduce the waveform
 
-$$\frac{dV_Y}{dt} = \frac{-I_C}{C_1} = \frac{|I_{D4}| - I_{D2}}{C_1}, \qquad I_{D2} < 0,$$
+From Table 2.1, $t_{ox}=9\times10^{-9}$ m gives $C_{ox}=\varepsilon_{ox}/t_{ox}=(3.9\times8.854\times10^{-12}\ \mathrm{F/m})/(9\times10^{-9}\ \mathrm m)\approx3.84\times10^{-3}\ \mathrm{F/m^2}$, so with $\mu_n=350\ \mathrm{cm^2/(V\cdot s)}$ and $\mu_p=100\ \mathrm{cm^2/(V\cdot s)}$ the rounded textbook transconductance parameters are $\mu_n C_{ox}\approx134\ \mu\mathrm{A/V^2}$ and $\mu_p C_{ox}\approx38.4\ \mu\mathrm{A/V^2}$. Taking $V_{DD}=3$ V, $I_{SS}=200$ µA, $C_1=1$ pF, $\lambda_n=0.1\ \mathrm V^{-1}$, $\lambda_p=0.2\ \mathrm V^{-1}$, and illustrative width-to-length ratios $(W/L)_{1,2}=20$ and $(W/L)_{3,4}=40$ gives $\beta_n=\mu_n C_{ox}(W/L)_{1,2}=2.68$ mA/V² and $\beta_p=\mu_p C_{ox}(W/L)_{3,4}=1.536$ mA/V². Use $|V_{Tp}|=0.8$ V and $V_{Tn}(s)=0.7+0.45[\sqrt{0.9+s}-\sqrt{0.9}]$ in volts for a nonnegative source voltage $s$. For negative source voltages use the zero-body-bias threshold in this channel-only example. For positive overdrive $u$, use $\beta(ud-d^2/2)(1+\lambda d)$ in triode and $\beta u^2(1+\lambda d)/2$ in saturation, with $d$ the channel voltage magnitude, and use zero current in cutoff. For $M_2$ apply the corresponding current sign.
 
-so $V_Y$ rises steeply, with currents of the order of milliamperes, much larger than $I_{SS}$. This phase ends once Y has passed P and $M_2$ conducts in its normal direction.
+Solve the PMOS sum for X at each $v_C$, set $V_Y=V_X-v_C$, solve the tail equation for P, and integrate $C_1\,dv_C/dt=I_2-J_4$. Initially $(V_X,V_Y,V_P)=(1.907,-1.093,-0.509)$ V. At 2.63 ns Y crosses P at 0.362 V. At 13.76 ns Y reaches the saturation boundary at 0.705 V. At 50 ns $V_Y\simeq1.122$ V. Both voltages approach 1.874 V (with $V_P\simeq0.449$ V), so Y rises by about 2.967 V. At the balanced point ($I_{D2}=J_4=I_{SS}/2=100$ µA, $d_2=V_X-V_P\simeq1.425$ V, $d_4=V_{DD}-V_Y\simeq1.126$ V), differentiating $I_D=\frac{1}{2}\beta u^2(1+\lambda d)$ with respect to $d$ yields $r_O=(1+\lambda d)/(\lambda I_D)$, giving $r_{O2}\simeq114.25$ kΩ, $r_{O4}\simeq61.26$ kΩ, and a near-equilibrium time constant $\tau=2C_1(r_{O2}\parallel r_{O4})\simeq79.8$ ns. The estimate $4C_1/[I_{SS}(\lambda_n+\lambda_p)]\simeq66.7$ ns drops the factors $1+\lambda d$ from the output resistances.
 
-(In a real circuit, the negative $V_Y$ forward-biases $M_2$'s drain–substrate junction, which clamps Y near −0.6 V at $t = 0^+$. X then starts near 2.4 V with the PMOS devices briefly off, and drops to its mirror value within this fast phase; after that the picture is the same.)
-
-### Step 4 — Phase 2: $M_2$ in triode, slower rise
-
-For $V_P < V_Y < 1.5 - V_{TH2}(V_P)$, $M_2$ conducts normally but is in **triode**, carrying less than its saturation share: $I_{D2} < I_{SS}/2 \approx |I_{D4}|$. The difference $|I_{D4}| - I_{D2}$ still charges Y upward but shrinks as $M_2$ approaches saturation, so **$V_Y$ keeps rising, more slowly**. $M_2$ reaches saturation at about $V_Y \approx 1.5 - V_{TH2}(V_P)$, roughly 0.7–0.8 V, where the slope of $V_Y$ drops sharply.
-
-### Step 5 — Phase 3: the slow tail set by λ
-
-With $\lambda = 0$ and all devices saturated, $I_{D1} = I_{D2}$ and $|I_{D3}| = |I_{D4}|$, so $I_C = 0$ and $V_Y$ would stall; with $\lambda > 0$ a small imbalance remains. Linearize about the final state (deviations $x$, $y$, $p$ of $V_X$, $V_Y$, $V_P$; $r_N = r_{O1,2}$, $r_P = r_{O3,4}$; $g_N$, $g_P$ the transconductances):
-
-$$
-\begin{aligned}
-\text{X:}\quad & -(g_P + 1/r_P)\,x = -g_Np + (x - p)/r_N + I_C,\\
-\text{Y:}\quad & -g_Px - y/r_P + I_C = -g_Np + (y - p)/r_N .
-\end{aligned}
-$$
-
-Subtracting the second from the first, the $g_Px$, $g_Np$ and $p/r_N$ terms cancel:
-
-$$-\frac{x - y}{r_P} - I_C = \frac{x - y}{r_N} + I_C \quad\Longrightarrow\quad I_C = -\frac{v_C}{2}\left(\frac{1}{r_N} + \frac{1}{r_P}\right) = -\frac{v_C}{2\,(r_{O2}\|r_{O4})} .$$
-
-With $C_1\,dv_C/dt = I_C$:
-
-$$v_C(t) \propto e^{-t/\tau}, \qquad \tau = 2C_1\,(r_{O2}\|r_{O4}) \approx \frac{4C_1}{I_{SS}(\lambda_n + \lambda_p)},$$
-
-using $r_O \approx 1/(\lambda I_{SS}/2)$. The factor 2 appears because the floating capacitor's current leaves X and enters Y, so both branches absorb half of the imbalance.
-
-### Step 6 — Numerical example
-
-$I_{SS} = 200\ \mu\mathrm{A}$, NMOS $W/L = 10/0.5$ ($\beta_n = 2.68\ \mathrm{mA/V^2}$), PMOS $W/L = 20/0.5$ ($\beta_p = 1.536\ \mathrm{mA/V^2}$), $\lambda_n = 0.1$, $\lambda_p = 0.2\ \mathrm{V^{-1}}$, $C_1 = 1$ pF.
-
-$$
-\begin{aligned}
-|V_{ov3}| &\approx \sqrt{I_{SS}/\beta_p} = \sqrt{200\ \mu\mathrm{A}/1.536\ \mathrm{mA/V^2}} = 0.36\ \mathrm{V}, \qquad V_X \approx 3 - 0.8 - 0.36 = 1.84\ \mathrm{V}\ (\lambda = 0),\\
-\tau &\approx \frac{4(1\ \mathrm{pF})}{(200\ \mu\mathrm{A})(0.3\ \mathrm{V^{-1}})} = 67\ \mathrm{ns}.
-\end{aligned}
-$$
-
-A transient solution of the full square-law equations (with λ) gives:
-
-| $t$ | $V_X$ (V) | $V_Y$ (V) | Phase |
-|---|---|---|---|
-| $0^+$ | 1.907 | −1.09 | start |
-| 1 ns | 1.896 | 0.04 | 1 → 2 |
-| 10 ns | 1.889 | 0.65 | 2 ($M_2$ triode) |
-| 20 ns | 1.887 | 0.79 | 3 ($M_2$ saturated) |
-| 50 ns | 1.884 | 1.12 | 3 |
-| 100 ns | 1.879 | 1.47 | 3 |
-| 500 ns | 1.874 | 1.87 | ≈ final |
-
-The tail time constant is about 80 ns, which equals $2C_1(r_{O2}\|r_{O4})$ with the actual $r_O = (1 + \lambda V_{DS})/(\lambda I_D)$ values (114 kΩ and 61 kΩ); the first-order estimate above gives 67 ns.
-
-### Result
-
-- **$V_X$ is essentially constant** from $t = 0^+$ at its mirror value $V_X \approx V_{DD} - |V_{GS3}| = V_{DD} - 0.8 - \sqrt{I_{SS}/[\mu_pC_{ox}(W/L)_3]}$, because $|I_{D3}| + |I_{D4}| = I_{SS}$ with $M_4$ saturated forces $|I_{D3}| \approx I_{SS}/2$. With $\lambda_p > 0$ it starts a few tens of mV higher and drifts down by $O(\lambda_p|V_{ov,p}|)$ as $C_1$ discharges.
-- **$V_Y$ starts at $V_X - V_{DD} = -|V_{GS3}|$** (below ground; about −0.6 V if the drain junction clamps it). It rises quickly at first through the strongly-on $M_1$–$M_2$ path. It slows down when $M_2$ reaches saturation (at $V_Y \approx 1.5 - V_{TH2}(V_P)$, ≈ 0.7–0.8 V). It then creeps toward its final value $V_Y = V_X$, where $C_1$'s voltage reaches zero, with the long time constant $\tau = 2C_1(r_{O2}\|r_{O4}) \approx 4C_1/[I_{SS}(\lambda_n + \lambda_p)]$.
-
-**Common mistake.** Letting $V_X$ jump toward $V_{DD}$ and $V_Y$ sit near 0 for a long time. KCL forces $|I_{D3}| + |I_{D4}| = I_{SS}$ at every instant, and $M_4$ is saturated, so the diode $M_3$ always carries about $I_{SS}/2$ and X stays at its mirror voltage.
-
-**Common mistake.** Letting $V_Y$ settle somewhere other than $V_X$ (for example at 0 V), or assuming the capacitor keeps part of its charge. With equal inputs the only dc state is the balanced one, $V_Y = V_X$.
-
-**Common mistake.** Describing the whole response as one exponential with $\tau = C_1/g_m$. The early part is a large-signal discharge through transistors far from their bias point, and the final approach is governed by the output resistances; without λ, $V_Y$ would stall once $M_2$ saturates.
+![Transient voltages at X and Y](/q/R276/solution-waveforms.svg)

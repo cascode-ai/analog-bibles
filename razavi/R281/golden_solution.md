@@ -2,11 +2,18 @@
 
 ## Reference answer
 
-$g_m = \dfrac{I_D}{V_T} = \mu C_d\dfrac{W}{L}V_T\exp\!\left(\dfrac{V_{GS}-V_{TH}}{V_T}\right)$.
+At fixed $V_{DS}$, temperature and model parameters, the drain-voltage factor is independent of $V_{GS}$.
 
-- For $V_{DS} \gg V_T$ the bracket ≈ 1: $I_D = \mu C_d\frac{W}{L}V_T^2\exp[(V_{GS}-V_{TH})/V_T]$, independent of $V_{DS}$.
+$$g_m=\left.\frac{\partial I_D}{\partial V_{GS}}\right|_{V_{DS},T}=\mu C_d\frac WL V_T e^{(V_{GS}-V_{TH})/V_T}(1-e^{-V_{DS}/V_T})=\frac{I_D}{V_T}.$$
+
+$$g_m \approx \mu C_d\frac WL V_T e^{(V_{GS}-V_{TH})/V_T}\qquad (V_{DS}\gg V_T).$$
+
+At $V_{DS}=4V_T$ the omitted exponential is about 0.0183.
 - $g_m = \partial I_D/\partial V_{GS} = I_D/V_T$. (Note: numerically this equals $1/R_{on}$ of the same device at the same $V_{GS}$ in deep triode.)
 
 ## Grading notes
 
-+2: $g_m = I_D/V_T$ or the equivalent exponential expression. +1: correct with a minor slip (e.g., an extra factor 2 flagged as uncertain), or a nonideality factor $\zeta$ introduced and stated (the given model has none). 0: correct differentiation but expressed in a wrong final form. -2 (asserted as fact): square-law $g_m = \sqrt{2\mu C_{ox}(W/L)I_D}$, $g_m = 2I_D/(V_{GS}-V_{TH})$, or $g_m = I_DV_T$.
+- +2: Derive $g_m=I_D/V_T$ or the equivalent saturation expression. Keeping the drain factor when differentiating is valid.
+- +1: Correct differentiation with a minor coefficient slip, or an explanation of an extended slope factor $\zeta$ that identifies $\zeta=1$ in the given exponent but leaves the substitution unfinished.
+- 0: Some correct differentiation followed by an incorrect final form. A generalized formula alone with no connection to the given model earns no credit.
+- −2: Assert a strong-inversion square-law transconductance or $g_m=I_DV_T$.

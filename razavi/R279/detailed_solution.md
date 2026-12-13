@@ -1,12 +1,12 @@
 # Detailed solution - R279
 
-**Approach.** For small $\Delta V$ the circuit is linear and the only capacitance is $C_L$ at the output, so the output responds as a single-pole system: it starts at the balanced dc value (a capacitor voltage cannot jump), ends at the old value plus (gain × input step), and moves between the two exponentially with $\tau = R_{out}C_L$. Find the initial value from the bias point, then derive the gain and $R_{out}$ of the five-transistor amplifier exactly, and simplify for $g_mr_O \gg 1$.
+**Approach:** For small $\Delta V$ the circuit is linear and the only capacitance is $C_L$ at the output, so the output responds as a single-pole system: it starts at the balanced dc value (a capacitor voltage cannot jump), ends at the old value plus (gain × input step), and moves between the two exponentially with $\tau = R_{out}C_L$. Find the initial value from the bias point, then derive the gain and $R_{out}$ of the five-transistor amplifier exactly, and simplify for $g_mr_O \gg 1$.
 
 ### Step 1 — Initial value
 
 Before the step, $V_{in} = V_1$ and the circuit is balanced: each side carries $I_{SS}/2$, and by symmetry $M_4$ has the same $V_{SD}$ as the diode $M_3$, so $V_{out} = V_X$:
 
-$$V_{out}(0^-) = V_{DD} - |V_{GS3}| = V_{DD} - |V_{THP}| - \sqrt{\frac{I_{SS}}{\mu_pC_{ox}(W/L)_3}},$$
+Let $S=|V_{SG3}|$ and $\beta_p=\mu_p C_{ox}(W/L)_3$. Each matched saturated branch carries $I_{SS}/2$, giving $V_Q=V_X=V_{DD}-S$. With channel-length modulation solve $I_{SS}=\beta_p(S-|V_{THP}|)^2(1+\lambda_p S)$ for $S$. Omitting the modulation factor in the dc current gives $S\approx |V_{THP}|+\sqrt{I_{SS}/\beta_p}$.
 
 with $|V_{THP}| = 0.8$ V. The voltage across $C_L$ cannot change instantly, so
 
@@ -73,19 +73,21 @@ $$A_v = \frac{v_{out}}{v_{in}} = \frac{g_N(2g_P + g_{oP})}{2(g_{oN} + g_{oP})(g_
 
 With the ideal tail the common-mode gain is zero, so driving one input gives the same result as a differential input $v_d = v_{in}$. The gain is positive: $M_1$'s current is mirrored to the output, so the output follows the input's direction. (Dividing, $G_m = A_v/R_{out} = g_N(2g_P + g_{oP})/(g_{oN} + 2g_P + 2g_{oP}) \approx g_{m1}$.)
 
-In terms of bias, $g_{m1} = \sqrt{\mu_nC_{ox}(W/L)_1I_{SS}}$ and $r_O = 1/(\lambda I_{SS}/2)$, so
+Using zeroth-order bias and first-order output conductance, $g_{m1} \approx \sqrt{\mu_nC_{ox}(W/L)_1I_{SS}}$ and $r_O \approx 1/(\lambda I_{SS}/2)$, so
 
-$$r_{O2}\|r_{O4} = \frac{2}{(\lambda_n + \lambda_p)I_{SS}} .$$
+$$r_{O2}\|r_{O4} \approx \frac{2}{(\lambda_n + \lambda_p)I_{SS}} .$$
 
 ### Step 5 — Final value and the complete waveform
 
-$V_{in}$ goes **down** by $\Delta V$, so the output goes down by $A_v\Delta V$:
+$V_{in}$ goes down by $\Delta V$, so the output goes down by $A_v\Delta V$:
 
-$$V_{out}(\infty) = V_{out}(0) - g_{m1}(r_{O2}\|r_{O4})\,\Delta V,$$
+$$V_{out}(\infty)=V_Q-A_v\Delta V,$$
 
-$$V_{out}(t) = V_{DD} - |V_{GS3}| - g_{m1}(r_{O2}\|r_{O4})\,\Delta V\left(1 - e^{-t/\tau}\right), \qquad \tau = (r_{O2}\|r_{O4})\,C_L .$$
+$$V_{out}(t)=V_Q-A_v\Delta V(1-e^{-t/\tau}),\qquad \tau=R_{out}C_L.$$
 
 ### Step 6 — Numerical example
+
+The example uses zeroth-order square-law bias and transconductance, with $r_O\approx1/(\lambda I_D)$ for small-signal output conductance. Take $V_1=1.5$ V for the headroom check. NMOS saturation requires $V_D\ge V_G-V_{THn}$ and PMOS saturation requires $V_D\le V_G+|V_{THp}|$. The output spans about 1.60–1.84 V, above the NMOS lower bound of at most 0.8 V. The mirror gate near 1.84 V sets a PMOS upper bound near 2.64 V, leaving headroom throughout the step.
 
 $I_{SS} = 200\ \mu\mathrm{A}$, NMOS $W/L = 10/0.5$ ($\mu_nC_{ox} = 134\ \mu\mathrm{A/V^2}$), PMOS $W/L = 20/0.5$ ($\mu_pC_{ox} = 38.4\ \mu\mathrm{A/V^2}$), $\lambda_n = 0.1$, $\lambda_p = 0.2\ \mathrm{V^{-1}}$, $V_{DD} = 3$ V, $C_L = 1$ pF, $\Delta V = 10$ mV:
 
@@ -96,20 +98,21 @@ r_{O2} &= \frac{1}{(0.1)(100\ \mu\mathrm{A})} = 100\ \mathrm{k}\Omega, \qquad r_
 V_{out}(0) &= 3 - 0.8 - \sqrt{200\ \mu\mathrm{A}/1.536\ \mathrm{mA/V^2}} = 2.2 - 0.361 = 1.839\ \mathrm{V},\\
 A_v &= (0.732\ \mathrm{mS})(33.3\ \mathrm{k}\Omega)\frac{2(27.7) + 1}{2(28.7)} = 24.4\times0.983 = 24.0,\\
 V_{out}(\infty) &= 1.839 - 24.0\times0.010 = 1.599\ \mathrm{V},\\
-\tau &= (33.3\ \mathrm{k}\Omega)(1\ \mathrm{pF}) = 33\ \mathrm{ns}\ \ (\text{exact formula: } 33.6\ \mathrm{ns}).
+\tau &\approx (33.3\ \mathrm{k}\Omega)(1\ \mathrm{pF}) = 33\ \mathrm{ns}\ \ (\text{using Step 3 with the estimated parameters: } 33.6\ \mathrm{ns}).
 \end{aligned}
 $$
 
 ### Result
 
-- **Initial value:** $V_{out}(0) = V_{DD} - |V_{GS3}| = V_{DD} - |V_{THP}| - \sqrt{I_{SS}/[\mu_pC_{ox}(W/L)_3]}$. With equal inputs the circuit is balanced and $V_{out} = V_X$, and $C_L$ keeps $V_{out}$ continuous at $t = 0^+$.
-- **Final value:** $V_{out}(\infty) = V_{out}(0) - g_{m1}(r_{O2}\|r_{O4})\Delta V$ (more precisely times $\frac{2g_{m4}r_{O4} + 1}{2(g_{m4}r_{O4} + 1)}$). The output moves down because the gate of $M_1$ went down.
-- **Time constant:** $\tau = (r_{O2}\|r_{O4})C_L$, the output resistance of the five-transistor amplifier times $C_L$ (exactly $\tau = C_L(g_{o2} + 2g_{m4} + 2g_{o4})/[2(g_{o2} + g_{o4})(g_{m4} + g_{o4})]$), so
-$$V_{out}(t) = V_{out}(0) - g_{m1}(r_{O2}\|r_{O4})\,\Delta V\left(1 - e^{-t/\tau}\right),$$
-with $g_{m1} = \sqrt{\mu_nC_{ox}(W/L)_1I_{SS}}$ and $r_{O2}\|r_{O4} = 2/[(\lambda_n + \lambda_p)I_{SS}]$.
+- $V_{out}(0^-)=V_{out}(0^+)=V_Q=V_{DD}-|V_{SG3}|$.
+- $V_{out}(\infty)=V_Q-A_v\Delta V$, $A_v=g_{m1}(r_{O2}\|r_{O4})(2g_{m4}r_{O4}+1)/[2(g_{m4}r_{O4}+1)]$.
+- $\tau=R_{out}C_L$. For $g_{m4}\gg g_{o2},g_{o4}$, $R_{out}\approx r_{O2}\|r_{O4}$.
 
-**Common mistake.** Using $\tau = C_L/g_m$. No transistor is diode-connected at the output, so the resistance seen by $C_L$ is $r_{O2}\|r_{O4}$, not $1/g_m$.
+$$V_{out}(t)=V_Q-A_v\Delta V(1-e^{-t/\tau}),\qquad \tau=R_{out}C_L.$$
 
-**Common mistake.** Taking only $r_{O4}$ or using half the gain, $(g_{m1}/2)(r_{O2}\|r_{O4})$. With the active mirror the single-ended output receives the full differential current $g_{m1}v_{in}$ (half directly through $M_2$, half through the mirror), and both $r_{O2}$ and $r_{O4}$ load the output.
 
-**Common mistake.** Letting $V_{out}$ jump at $t = 0$. The only capacitance is $C_L$, right at the output, so the output voltage is continuous.
+**Common mistake:** Using $\tau = C_L/g_m$. No transistor is diode-connected at the output, so the resistance seen by $C_L$ is approximately $r_{O2}\|r_{O4}$, not $1/g_m$.
+
+**Common mistake:** Taking only $r_{O4}$ or using half the gain, $(g_{m1}/2)(r_{O2}\|r_{O4})$. With the active mirror the single-ended output receives the full differential current $g_{m1}v_{in}$ (half directly through $M_2$, half through the mirror), and both $r_{O2}$ and $r_{O4}$ load the output.
+
+**Common mistake:** Letting $V_{out}$ jump at $t = 0$. The only capacitance is $C_L$, right at the output, so the output voltage is continuous.
