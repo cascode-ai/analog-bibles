@@ -1,19 +1,12 @@
-# analog-bibles
+# Analog Bibles
 
-End-of-chapter problems from three classic analog IC textbooks, with reference answers and step-by-step worked solutions in English and Chinese. The problems come from the [did-ai-get-hired-today](https://github.com/Arcadia-1/did-ai-get-hired-today) benchmark.
+Study analog IC design with **1,824 textbook problems in English and Chinese**. Work through a derivation, check a circuit diagram, or run a selected circuit in your browser with ngspice.
 
-Browse online: **https://analog-bibles.tokenzhang.com/** (read-only).
+[Project website](https://analog-bibles.tokenzhang.com/) · [Browse problems](https://analog-bibles.tokenzhang.com/browse?lang=en) · [中文题库](https://analog-bibles.tokenzhang.com/zh/) · [Simulation Lab](https://analog-bibles.tokenzhang.com/sim/?lang=en) · [Report a correction](https://github.com/cascode-ai/analog-bibles/issues)
 
-Each problem has its own folder:
+Search by textbook reference, problem ID, or keyword. Switch languages without losing your place, hide answers in study mode, copy equations as LaTeX, or export a problem for later study.
 
-- `instruction.md` / `instruction.zh.md`: the problem statement (English / Chinese)
-- `golden_solution.md` / `golden_solution.zh.md`: the reference answer, with grading notes
-- `detailed_solution.md` / `detailed_solution.zh.md`: the worked solution
-- `figure-*.png`: the problem's figures; `solution-*.svg` and `diagram-*.svg`: plots and step circuit diagrams used in the worked solution
-
-Difficulty is listed in each book's README and in `difficulty.json`. Hard = the original benchmark's final evaluation set (`tasks/`, the problems models scored lowest on) plus 12 problems whose answers are too long (`hard-questions/`).
-
-Solutions are written, checked and reviewed according to the [solution style guide](SOLUTION_STYLE.md) (in Chinese): reference answers are easy to check against, worked solutions keep every key derivation, and problems that ask for a sketch get an actual plot.
+## Textbook coverage
 
 | Book | Easy | Medium | Hard | Simulation | Total |
 |---|---|---|---|---|---|
@@ -22,13 +15,37 @@ Solutions are written, checked and reviewed according to the [solution style gui
 | [Allen & Holberg — CMOS Analog Circuit Design](allen/) | 266 | 228 | 63 | 27 | 584 |
 | **Total** | 820 | 718 | 174 | 112 | 1824 |
 
-## Website
+**Simulation** counts textbook exercises that call for simulation. The [lab directory](https://analog-bibles.tokenzhang.com/sim/?lang=en) lists the smaller set you can run in the browser, including examples from other difficulty levels.
 
-`site/` is the reader and review site (Cloudflare Worker): the problem and its figures on the left, the answer on the right. Readers can report errors through GitHub Issues.
+The collection draws on the *did-ai-get-hired-today* benchmark. Hard problems come from its final evaluation set (`tasks/`) plus 12 problems with long answers (`hard-questions/`). See [difficulty.json](difficulty.json) and [exercises.json](exercises.json) for the classifications and textbook references.
 
-- `npm run build`: copies the three books' problems into `dist/` and generates `dist/index.json`. For fast loading it also emits content-hashed files (scripts, styles, a light index and search text in `assets/`, one `b/<id>.<hash>.json` per problem), which `dist/_headers` tells browsers to cache long-term.
-- `npm run deploy`: builds and deploys. Pushing to main also deploys automatically through GitHub Actions (needs the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`).
-- Maintainers review questions in the local workbench. The site reads the committed review records to display approval status.
+## Review and corrections
+
+AI assists with solution drafts. Maintainers review individual problem versions, including translations and figures. [Browse reviewed problems](https://analog-bibles.tokenzhang.com/browse?lang=en&reviewed=1) or read [how review works](REVIEW_STATUS.md#how-review-works). Even reviewed solutions can contain errors.
+
+Use **Report a problem** in the reader to open a prefilled GitHub issue. Include the step in question and your reasoning. To propose a correction, edit the files in the problem's folder and check both languages against the [solution style guide](SOLUTION_STYLE.md) (Chinese).
+
+## Repository layout
+
+Each problem has its own folder:
+
+- `instruction.md` / `instruction.zh.md`: the problem statement (English / Chinese)
+- `golden_solution.md` / `golden_solution.zh.md`: the reference answer, with grading notes
+- `detailed_solution.md` / `detailed_solution.zh.md`: the worked solution, where available
+- `figure-*.png`: the problem's figures; `solution-*.svg` and `diagram-*.svg`: plots and step circuit diagrams used in the worked solution
+
+## Run locally
+
+With Node.js 22.13 or newer and npm installed, run these commands from the repository root.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Wrangler. The reader and Worker live in [site/](site/). Run `npm run build` to generate `dist/` and `npm test` to rebuild and run the test suite. Browser tests require a Chromium browser. Set `BROWSER_PATH` if it is installed outside the usual locations.
+
+The build generates a lightweight problem index and content-hashed assets for caching. Maintainers review changes in a local workbench. The [deployment workflow](.github/workflows/deploy.yml) rebuilds the site on pushes to `main` and deploys when the required Cloudflare credentials are configured.
 
 ## Related Projects
 
