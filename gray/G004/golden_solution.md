@@ -2,11 +2,15 @@
 
 ## Reference answer
 
-$BV \approx 70$ V (70.2 V; about 69.4 V if the built-in potential of 0.75 V is subtracted).
+At avalanche breakdown the peak depletion-region field reaches $\mathcal E_{\mathrm{crit}}$. The two-sided planar abrupt-junction model gives the total depletion voltage $V_{j,\mathrm{BR}}$. Subtract the built-in potential $\psi_0$ to get the applied reverse breakdown magnitude $BV$.
 
-Setting the maximum field of the abrupt junction, $|\mathcal{E}_{max}| = \left[\dfrac{2qN_AN_DV_R}{\epsilon(N_A+N_D)}\right]^{1/2}$, equal to $\mathcal{E}_{crit}$:
-$BV = \dfrac{\epsilon\,\mathcal{E}_{crit}^2}{2q}\left(\dfrac{1}{N_A}+\dfrac{1}{N_D}\right) = \dfrac{(1.04\times10^{-12})(1.6\times10^{11})}{2(1.6\times10^{-19})}(1.25\times10^{-16} + 10^{-17}) = 70.2$ V.
-The lightly doped p side sets the breakdown; the one-sided approximation (only $N_A$) gives 65 V.
+$$
+ V_{j,\mathrm{BR}}=\frac{\epsilon_{Si}\mathcal E_{\mathrm{crit}}^2}{2q}
+ \left(\frac1{N_A}+\frac1{N_D}\right)=70.2\ \mathrm V,\qquad
+ BV=V_{j,\mathrm{BR}}-\psi_0\approx70\ \mathrm V.
+ $$
+
+The built-in correction is negligible at the requested precision of about 70 V. The one-sided approximation using only the lightly doped p side gives about 65 V.
 
 ## Grading notes
 

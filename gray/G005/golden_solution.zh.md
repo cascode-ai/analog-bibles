@@ -1,6 +1,20 @@
-轻掺杂一侧的掺杂浓度须为 $N \approx 8.7\times10^{14}$ atoms/cm³（或更低）。
+# 参考答案 - G005
 
-- 单边突变结（one-sided junction）：平面结最大电场 $|\mathcal{E}_{max}| = \sqrt{2qNV_R/\epsilon}$。
-- 当 $1.5\sqrt{2qN\,BV/\epsilon} = \mathcal{E}_{crit}$ 时实际结发生击穿，即平面结电场达到 $\mathcal{E}_{crit}/1.5 = 2\times10^5$ V/cm 时。
-- $N = \dfrac{\epsilon(\mathcal{E}_{crit}/1.5)^2}{2q\,BV} = \dfrac{(1.04\times10^{-12})(4\times10^{10})}{2(1.6\times10^{-19})(150)} = 8.67\times10^{14}$ cm⁻³。
-- （等价地说，结弯曲使击穿电压按因子 $1.5^2 = 2.25$ 降低：同样的掺杂对平面结可得到 337 V。）
+## 参考答案
+
+令 $N$ 为轻掺杂侧浓度，$BV$ 为外加反向击穿电压幅值，$\psi_0$ 为内建电势。单边突变结的平面峰值场在击穿时为 $\mathcal E_{\mathrm{crit}}/1.5$。在 $BV=150\ \mathrm V$ 且 $BV\gg\psi_0$ 时有
+
+$$
+ \mathcal E_{\mathrm{crit}}=1.5\sqrt{\frac{2qN(\psi_0+BV)}{\epsilon_{Si}}},\qquad
+ N\approx \frac{\epsilon_{Si}(\mathcal E_{\mathrm{crit}}/1.5)^2}{2q\,BV}
+ =8.67\times10^{14}\ \mathrm{cm^{-3}}.
+ $$
+
+该浓度对应约 150 V 击穿。若要求至少耐受 150 V，所得浓度是该模型下的上限。
+
+## 评分说明
+
+- +2：由临界场条件求轻掺杂侧浓度，且将 1.5 施加在电场上。浓度为 (8.4–9.0)×10¹⁴ cm⁻³。
+- +1：方法和结论正确，有小的算术疏漏。
+- 0：其余计算合理，但遗漏 1.5 倍因子（得 1.95×10¹⁵ cm⁻³），或未指出是轻掺杂侧。
+- -2（将错误结论当作确定结果）：把 1.5 倍用于电压（约得 1.3×10¹⁵ cm⁻³）、用反倍数方向（约得 4.4×10¹⁵ cm⁻³），或误用击穿关系式。

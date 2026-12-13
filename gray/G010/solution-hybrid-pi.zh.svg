@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" role="img" aria-labelledby="title desc" xml:lang="zh">
+<title id="title">完整的混合 π 小信号等效电路</title>
+<desc id="desc">基极、集电极和发射极通过串联电阻接入内部节点。受控源从内部集电极指向内部发射极。</desc>
+<rect width="920" height="420" fill="white"/>
+<g font-family="Arial, Microsoft YaHei, sans-serif" fill="#17263a">
+<text x="34" y="38" font-size="24">完整的混合 π 小信号等效电路</text>
+<path d="M61 155 H100 M178 155 H429 M441 155 H765 M843 155 H866" stroke="#17263a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M100 155 l9 0 5 -7 10 14 10 -14 10 14 10 -14 10 14 5 -7 9 0" stroke="#17263a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M765 155 l9 0 5 -7 10 14 10 -14 10 14 10 -14 10 14 5 -7 9 0" stroke="#17263a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M429 143 v24 M441 143 v24" stroke="#17263a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M340 155 V89 H395 M473 89 H510 V155" stroke="#17263a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M395 89 l9 0 5 -7 10 14 10 -14 10 14 10 -14 10 14 5 -7 9 0" stroke="#17263a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M215 155 V208 M215 220 V278 M290 155 V179 M290 257 V278 M215 278 H630" stroke="#17263a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M203 208 h24 M203 220 h24" stroke="#17263a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(290 179) rotate(90)"><path d="M0 0 l9 0 5 -7 10 14 10 -14 10 14 10 -14 10 14 5 -7 9 0" stroke="#17263a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path d="M535 155 V192 M535 226 V278 M630 155 V179 M630 257 V278" stroke="#17263a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="535" cy="209" r="17" fill="#fff" stroke="#17263a" stroke-width="2"/>
+<path d="M535 200 V217 m-5 -6 5 6 5 -6" stroke="#17263a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(630 179) rotate(90)"><path d="M0 0 l9 0 5 -7 10 14 10 -14 10 14 10 -14 10 14 5 -7 9 0" stroke="#17263a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path d="M422 278 V292 M422 370 V387" stroke="#17263a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(422 292) rotate(90)"><path d="M0 0 l9 0 5 -7 10 14 10 -14 10 14 10 -14 10 14 5 -7 9 0" stroke="#17263a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path d="M720 155 V208 M720 220 V242 M707 242 H733 M711 248 H729 M716 254 H724" stroke="#17263a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M708 208 h24 M708 220 h24" stroke="#17263a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="215" cy="155" r="3.5" fill="#17263a" stroke="#17263a" stroke-width="1.7"/>
+<circle cx="290" cy="155" r="3.5" fill="#17263a" stroke="#17263a" stroke-width="1.7"/>
+<circle cx="340" cy="155" r="3.5" fill="#17263a" stroke="#17263a" stroke-width="1.7"/>
+<circle cx="510" cy="155" r="3.5" fill="#17263a" stroke="#17263a" stroke-width="1.7"/>
+<circle cx="535" cy="155" r="3.5" fill="#17263a" stroke="#17263a" stroke-width="1.7"/>
+<circle cx="630" cy="155" r="3.5" fill="#17263a" stroke="#17263a" stroke-width="1.7"/>
+<circle cx="720" cy="155" r="3.5" fill="#17263a" stroke="#17263a" stroke-width="1.7"/>
+<circle cx="290" cy="278" r="3.5" fill="#17263a" stroke="#17263a" stroke-width="1.7"/>
+<circle cx="422" cy="278" r="3.5" fill="#17263a" stroke="#17263a" stroke-width="1.7"/>
+<circle cx="535" cy="278" r="3.5" fill="#17263a" stroke="#17263a" stroke-width="1.7"/>
+<circle cx="61" cy="155" r="4.5" fill="#fff" stroke="#17263a" stroke-width="1.7"/>
+<circle cx="866" cy="155" r="4.5" fill="#fff" stroke="#17263a" stroke-width="1.7"/>
+<circle cx="422" cy="387" r="4.5" fill="#fff" stroke="#17263a" stroke-width="1.7"/>
+<text x="61" y="139" font-size="16" text-anchor="middle">B</text>
+<text x="866" y="139" font-size="16" text-anchor="middle">C</text>
+<text x="447" y="393" font-size="16" >E</text>
+<text x="187" y="143" font-size="16" >B′</text>
+<text x="553" y="143" font-size="16" >C′</text>
+<text x="392" y="269" font-size="16" >E′</text>
+<text x="138" y="137" font-size="16" text-anchor="middle">r<tspan dy="3" font-size="12">b</tspan><tspan dy="-3"> · 200 Ω</tspan></text>
+<text x="804" y="137" font-size="16" text-anchor="middle">r<tspan dy="3" font-size="12">c</tspan><tspan dy="-3"> · 100 Ω</tspan></text>
+<text x="435" y="73" font-size="16" text-anchor="middle">r<tspan dy="3" font-size="12">μ</tspan><tspan dy="-3"> · 65 MΩ</tspan></text>
+<text x="435" y="134" font-size="16" text-anchor="middle">C<tspan dy="3" font-size="12">μ</tspan><tspan dy="-3"> · 3.94 fF</tspan></text>
+<text x="196" y="209" font-size="16" text-anchor="end">C<tspan dy="3" font-size="12">π</tspan></text>
+<text x="196" y="230" font-size="16" text-anchor="end">155 fF</text>
+<text x="307" y="208" font-size="16">r<tspan dy="3" font-size="12">π</tspan></text>
+<text x="307" y="229" font-size="16">13.0 kΩ</text>
+<text x="560" y="214" font-size="16">g<tspan dy="3" font-size="12">m</tspan><tspan dy="-3">v</tspan><tspan dy="3" font-size="12">1</tspan></text>
+<text x="647" y="210" font-size="16">r<tspan dy="3" font-size="12">o</tspan></text>
+<text x="647" y="231" font-size="16">130 kΩ</text>
+<text x="738" y="208" font-size="16">C<tspan dy="3" font-size="12">cs</tspan></text>
+<text x="738" y="229" font-size="16">6.95 fF</text>
+<text x="720" y="277" font-size="16" text-anchor="middle">衬底（交流地）</text>
+<text x="443" y="335" font-size="16">r<tspan dy="3" font-size="12">ex</tspan><tspan dy="-3"> · 4 Ω</tspan></text>
+<text x="58" y="337" font-size="16">v<tspan dy="3" font-size="12">1</tspan><tspan dy="-3"> = v(B′) − v(E′)</tspan></text>
+<text x="58" y="362" font-size="16">g<tspan dy="3" font-size="12">m</tspan><tspan dy="-3"> = 7.69 mS</tspan></text>
+</g>
+</svg>

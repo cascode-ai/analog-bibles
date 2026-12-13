@@ -1,5 +1,18 @@
-$BV \approx 70$ V（70.2 V；若扣除 0.75 V 的内建电势，约为 69.4 V）。
+# 参考答案 - G004
 
-令突变结的最大电场 $|\mathcal{E}_{max}| = \left[\dfrac{2qN_AN_DV_R}{\epsilon(N_A+N_D)}\right]^{1/2}$ 等于 $\mathcal{E}_{crit}$：
-$BV = \dfrac{\epsilon\,\mathcal{E}_{crit}^2}{2q}\left(\dfrac{1}{N_A}+\dfrac{1}{N_D}\right) = \dfrac{(1.04\times10^{-12})(1.6\times10^{11})}{2(1.6\times10^{-19})}(1.25\times10^{-16} + 10^{-17}) = 70.2$ V。
-击穿电压由轻掺杂的 p 侧决定；采用单边结（one-sided junction）近似（只考虑 $N_A$）得到 65 V。
+雪崩击穿时，耗尽区的峰值电场达到 $\mathcal E_{\mathrm{crit}}$。用双边平面突变结耗尽模型，得总耗尽电压 $V_{j,\mathrm{BR}}$，再由内建电势 $\psi_0$ 换算成外加反向击穿电压幅值 $BV$。
+
+$$
+ V_{j,\mathrm{BR}}=\frac{\epsilon_{Si}\mathcal E_{\mathrm{crit}}^2}{2q}
+ \left(\frac1{N_A}+\frac1{N_D}\right)=70.2\ \mathrm V,\qquad
+ BV=V_{j,\mathrm{BR}}-\psi_0\approx70\ \mathrm V.
+ $$
+
+在约 70 V 的电压尺度上可忽略内建电势修正。仅保留轻掺杂 p 侧的单边近似给出约 65 V。
+
+## 评分说明
+
+- +2：用正确的双边结公式，得到 67–72 V。是否扣除内建电势均可。
+- +1：明确采用仅保留 Nᴀ 的单边结近似，得到 64–66 V，或有小疏漏。
+- 0：公式正确，但算术错误导致数值有误。
+- -2（将错误结论当作确定结果）：认为由重掺杂侧控制（只用 Nᴅ 得约 5 V）、未对临界场平方，或公式错误导致结果相差很大的倍数。

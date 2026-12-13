@@ -1,6 +1,6 @@
 # Detailed solution - G001
 
-Use the depletion approximation for an abrupt junction: the space-charge region is fully depleted, with uniform charge $-qN_A$ on the p side and $+qN_D$ on the n side, and the neutral regions carry no field. Charge neutrality and Poisson's equation then fix the depletion depths and the peak field in terms of the total junction voltage $\psi_0+V_R$.
+Use the depletion approximation for an abrupt junction. The p- and n-side depletion depths are $W_1$ and $W_2$, with fixed volume charge densities $-qN_A$ and $+qN_D$, respectively. The neutral regions have zero field. Let $\epsilon=\epsilon_{Si}$ be the silicon permittivity and $V_R$ the applied reverse-bias magnitude. The total voltage across the depletion region is $\psi_0+V_R$.
 
 ### Step 1 — Built-in potential
 
@@ -45,12 +45,16 @@ The total depletion width is $W_1+W_2=1.00\ \mu$m. Most of it lies on the lightl
 
 ### Step 3 — Maximum field
 
-The field grows linearly through each depleted region (Gauss's law with uniform charge) and peaks at the metallurgical junction. Integrating from the p-side edge:
+By Gauss’s law, the field magnitude increases linearly from each neutral edge toward the metallurgical junction. Integration from the p-side edge gives
 
 $$
 |\mathcal E_{max}|=\frac{qN_AW_1}{\epsilon}=\frac{(1.6\times10^{-19}\ \mathrm C)(8\times10^{15}\ \mathrm{cm^{-3}})(9.30\times10^{-5}\ \mathrm{cm})}{1.04\times10^{-12}\ \mathrm{F/cm}}=1.14\times10^{5}\ \mathrm{V/cm}.
 $$
 
-The n side gives the same value, $qN_DW_2/\epsilon$, by charge neutrality. As a check, the triangular field profile gives $\tfrac12|\mathcal E_{max}|(W_1+W_2)=\tfrac12(1.14\times10^5\ \mathrm{V/cm})(1.005\times10^{-4}\ \mathrm{cm})=5.75$ V, the junction voltage.
+Charge neutrality gives the same peak field from the n side, $qN_DW_2/\epsilon$. The area under the triangular field-magnitude profile recovers the depletion-region voltage when the intermediate values are carried to more digits.
+
+$$
+\tfrac12|\mathcal E_{max}|(W_1+W_2)\approx\tfrac12(1.1449\times10^5\ \mathrm{V/cm})(1.00467\times10^{-4}\ \mathrm{cm})\approx5.751\ \mathrm V.
+$$
 
 Results: $\psi_0=0.751$ V, $W_1=0.93\ \mu$m (p side), $W_2=0.074\ \mu$m (n side), and $|\mathcal E_{max}|=1.14\times10^5$ V/cm at the junction.

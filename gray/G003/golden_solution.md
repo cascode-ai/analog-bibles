@@ -2,11 +2,16 @@
 
 ## Reference answer
 
-$C_{j0} \approx 0.57$ pF; $C_j \approx 0.21$ pF at 5 V reverse bias; $C_j \approx 0.74$ pF at 0.3 V forward bias.
+Take $V_D$ positive for forward bias and let $A$ be the junction area. The depletion-region voltage of the planar abrupt junction is $\psi_0-V_D$.
 
-- $\psi_0 = V_T\ln(N_AN_D/n_i^2) = 0.751$ V.
-- $C_{j0} = A\left[\dfrac{q\epsilon N_AN_D}{2(N_A+N_D)\psi_0}\right]^{1/2}$ (equivalently $\epsilon A/W_{tot}$ with $W_{tot} = 0.363\ \mu$m at zero bias) $= 5.73\times10^{-13}$ F.
-- $C_j = C_{j0}/\sqrt{1 - V_D/\psi_0}$: $V_D = -5$ V gives $0.573/\sqrt{7.65} = 0.207$ pF; $V_D = +0.3$ V gives $0.573/\sqrt{0.601} = 0.739$ pF (0.3 V is below $\psi_0/2$, so the depletion formula is still a fair approximation).
+$$V_T=\frac{kT}{q},\qquad \psi_0=V_T\ln\frac{N_A N_D}{n_i^2}=(0.026\ \mathrm V)\ln(3.556\times10^{12})\approx0.751\ \mathrm V.$$
+
+$$
+ C_j(V_D)=A\sqrt{\frac{q\epsilon_{Si}N_A N_D}{2(N_A+N_D)(\psi_0-V_D)}}
+ =\frac{C_{j0}}{\sqrt{1-V_D/\psi_0}},\qquad C_{j0}=C_j(0).
+ $$
+
+For $A=2\times10^{-5}\ \mathrm{cm^2}$, the depletion capacitances at $V_D=0,-5,+0.3\ \mathrm V$ are $0.573,\ 0.207,\ 0.739\ \mathrm{pF}$, respectively.
 
 ## Grading notes
 

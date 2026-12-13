@@ -1,6 +1,6 @@
 # 详细步骤 - G001
 
-对突变结采用耗尽近似（depletion approximation）：空间电荷区完全耗尽，p 侧为均匀电荷 $-qN_A$，n 侧为均匀电荷 $+qN_D$，中性区内没有电场。由电荷中性（charge neutrality）和泊松方程（Poisson's equation）即可用结上总电压 $\psi_0+V_R$ 确定耗尽深度和峰值电场。
+对突变结采用耗尽近似。p、n 两侧的耗尽深度分别为 $W_1$、$W_2$，固定空间电荷密度分别为 $-qN_A$、$+qN_D$，中性区内的电场为零。令 $\epsilon=\epsilon_{Si}$ 为硅的介电常数，$V_R$ 为外加反向电压的幅值，则耗尽区上的总电压为 $\psi_0+V_R$。
 
 ### 第 1 步 — 内建电势
 
@@ -45,12 +45,16 @@ $$
 
 ### 第 3 步 — 最大电场
 
-由高斯定律，均匀电荷使电场在每个耗尽区内线性增大，并在冶金结处达到峰值。从 p 侧边缘积分：
+由高斯定律，电场幅值从两侧各自的中性区边界向冶金结线性增加，并在结处达到峰值。从 p 侧边界积分得到
 
 $$
 |\mathcal E_{max}|=\frac{qN_AW_1}{\epsilon}=\frac{(1.6\times10^{-19}\ \mathrm C)(8\times10^{15}\ \mathrm{cm^{-3}})(9.30\times10^{-5}\ \mathrm{cm})}{1.04\times10^{-12}\ \mathrm{F/cm}}=1.14\times10^{5}\ \mathrm{V/cm}.
 $$
 
-由电荷中性，n 侧给出相同的值 $qN_DW_2/\epsilon$。验算：三角形电场分布给出 $\tfrac12|\mathcal E_{max}|(W_1+W_2)=\tfrac12(1.14\times10^5\ \mathrm{V/cm})(1.005\times10^{-4}\ \mathrm{cm})=5.75$ V，正好等于结电压。
+由电荷中性，n 侧给出相同的峰值 $qN_DW_2/\epsilon$。将电场幅值的三角形分布积分，并用未过早舍入的数值验算。
+
+$$
+\tfrac12|\mathcal E_{max}|(W_1+W_2)\approx\tfrac12(1.1449\times10^5\ \mathrm{V/cm})(1.00467\times10^{-4}\ \mathrm{cm})\approx5.751\ \mathrm V.
+$$
 
 结果：$\psi_0=0.751$ V，$W_1=0.93\ \mu$m（p 侧），$W_2=0.074\ \mu$m（n 侧），$|\mathcal E_{max}|=1.14\times10^5$ V/cm，位于冶金结处。

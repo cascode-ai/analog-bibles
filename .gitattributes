@@ -339,3 +339,15 @@ razavi/R281/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at
 razavi/R282/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 razavi/R283/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 razavi/R284/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Workbench release: preserve exact approved bytes.
+gray/G001/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+gray/G002/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+gray/G003/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+gray/G004/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+gray/G005/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+gray/G006/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+gray/G007/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+gray/G008/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+gray/G009/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+gray/G010/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

@@ -2,15 +2,24 @@
 
 ## Reference answer
 
-$g_m = 7.69$ mA/V, $r_\pi = 13$ kΩ, $r_o = 130$ kΩ, $r_\mu = 65$ MΩ, $C_\pi = 0.155$ pF ($C_b = 0.115$ pF + $C_{je} = 40$ fF), $C_\mu \approx 3.9$ fF, $C_{cs} \approx 7.0$ fF, $r_b = 200\ \Omega$, $r_c = 100\ \Omega$, $r_{ex} = 4\ \Omega$.
+Use the forward-active hybrid-$\pi$ model with the room-temperature thermal voltage $V_T=26\,\mathrm{mV}$. The controlling voltage is $v_1=v_{B'}-v_{E'}$, and the dependent current $g_mv_1$ flows from C′ to E′.
 
-Circuit: external base B – $r_b$ – internal base B′; $r_\pi \parallel C_\pi$ from B′ to the internal emitter E′ (the voltage across them is $v_1$); $r_{ex}$ from E′ to the emitter terminal E; $r_\mu \parallel C_\mu$ from B′ to the internal collector C′; current source $g_mv_1$ and $r_o$ from C′ to E′; $r_c$ from C′ to the collector terminal C; $C_{cs}$ from C′ to the substrate (ac ground).
+| Relation | Value |
+|---|---|
+| $g_m=I_C/V_T$, $r_\pi=\beta_0/g_m$ | 7.69 mS, 13.0 kΩ |
+| $r_o=1/(\eta g_m)$, $r_\mu=5\beta_0r_o$ | 130 kΩ, 65 MΩ |
+| $C_\pi=\tau_F g_m+C_{je}$, $C_{je}\approx2C_{je0}$ | 155 fF |
+| $C_\mu=C_{\mu0}/\sqrt{1+V_{CB}/\psi_0}$ | 3.94 fF |
+| $C_{cs}=C_{cs0}/\sqrt{1+V_{CS}/\psi_0}$ | 6.95 fF |
+| $r_b$, $r_c$, $r_{ex}$ | 200 Ω, 100 Ω, 4 Ω |
 
-- $g_m = I_C/V_T = 0.2/26 = 7.69$ mA/V; $r_\pi = \beta_0/g_m = 13$ kΩ.
-- $r_o = 1/(\eta g_m) = V_A/I_C$ with $V_A = V_T/\eta = 26$ V: 130 kΩ; $r_\mu = 5\beta_0r_o = 65$ MΩ.
-- $C_b = \tau_Fg_m = 15\ \mathrm{ps}\times7.69\ \mathrm{mA/V} = 0.115$ pF; $C_\pi = C_b + 2C_{je0} = 0.155$ pF.
-- $C_\mu = 10/\sqrt{1+3/0.55} = 10/2.54 = 3.9$ fF; $C_{cs} = 20/\sqrt{1+4/0.55} = 20/2.88 = 7.0$ fF.
+Use the forward-bias approximation $C_{je}\approx2C_{je0}$ for the emitter junction and the abrupt-junction square-root law for the two reverse-biased junctions.
+
+![Hybrid-π circuit with internal nodes, current-source direction and element values](/q/G010/solution-hybrid-pi.svg)
 
 ## Grading notes
 
-+2: correct topology and all element values within ±5% ($g_m$, $r_\pi$, $r_o$, $r_\mu$, $C_\pi$, $C_\mu$, $C_{cs}$, plus the given $r_b$, $r_c$, $r_{ex}$). +1: correct topology with one value wrong through a slip, or one parasitic element omitted. 0: topology right but two or three values wrong (e.g. $r_o$ from misreading η as $1/V_A$, or $C_\mu$, $C_{cs}$ left at their zero-bias values). -2 (asserted as fact): wrong topology (e.g. $C_\mu$/$r_\mu$ to the emitter, $r_b$ in the emitter lead, $C_{cs}$ across collector–emitter), or several values off by formula errors ($r_\pi = g_m/\beta_0$, $C_b = \tau_F/g_m$, $r_o = \eta/g_m$). Drawing $C_{cs}$ from the external collector terminal C (outside $r_c$) to the substrate instead of from C′ is a minor modelling variant, not a wrong topology (the collector–substrate junction is distributed along the buried layer, and lumping it at C or C′ are both approximations; here $r_cC_{cs} \approx 0.7$ ps): +1 if everything else is right.
+- +2: correct topology and all values within ±5%, including $g_m$, $r_\pi$, $r_o$, $r_\mu$, $C_\pi$, $C_\mu$, $C_{cs}$ and the given $r_b$, $r_c$, $r_{ex}$.
+- +1: correct topology with one value wrong through a slip, or with one parasitic element omitted. Award +1 if the only difference is tying $C_{cs}$ to the substrate from terminal C outside $r_c$. This is a minor difference in how a distributed junction is lumped, with $r_c C_{cs}\approx0.7\,\mathrm{ps}$ here.
+- 0: correct topology with two or three wrong values, for example treating $\eta$ as $1/V_A$ in the $r_o$ calculation or using the zero-bias capacitances for $C_\mu$ and $C_{cs}$.
+- −2 (asserted as fact): wrong topology, such as tying $C_\mu$ or $r_\mu$ to the emitter, putting $r_b$ in the emitter lead, or putting $C_{cs}$ across collector and emitter, or several values wrong through formula errors such as $r_\pi=g_m/\beta_0$, $C_b=\tau_F/g_m$, or $r_o=\eta/g_m$.
