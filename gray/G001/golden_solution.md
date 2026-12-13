@@ -2,13 +2,17 @@
 
 ## Reference answer
 
-$\psi_0 \approx 0.751$ V; depletion depth on the p side $W_1 \approx 0.93\ \mu$m, on the n side $W_2 \approx 0.074\ \mu$m (total ≈ 1.00 µm); $|\mathcal{E}_{max}| \approx 1.14\times10^5$ V/cm (at the metallurgical junction).
+Use the planar abrupt-junction depletion approximation. $W_1$ and $W_2$ are the p- and n-side depletion depths and $V_j$ is the depletion-region voltage.
 
-- $\psi_0 = V_T\ln(N_AN_D/n_i^2) = 0.026\ln\big(8\times10^{32}/2.25\times10^{20}\big) = 0.026\times28.9 = 0.751$ V.
-- Total junction voltage $\psi_0 + V_R = 5.751$ V.
-- $W_1 = \left[\dfrac{2\epsilon(\psi_0+V_R)}{qN_A(1+N_A/N_D)}\right]^{1/2} = \left[\dfrac{2(1.04\times10^{-12})(5.751)}{(1.6\times10^{-19})(8\times10^{15})(1.08)}\right]^{1/2} = 9.30\times10^{-5}$ cm.
-- $W_2 = W_1N_A/N_D = 7.44\times10^{-6}$ cm (the depletion region lies mostly in the lightly doped p side).
-- $|\mathcal{E}_{max}| = qN_AW_1/\epsilon = (1.6\times10^{-19})(8\times10^{15})(9.30\times10^{-5})/(1.04\times10^{-12}) = 1.14\times10^5$ V/cm.
+$$V_T=\frac{kT}{q},\qquad \psi_0=V_T\ln\frac{N_A N_D}{n_i^2}=(0.026\ \mathrm V)\ln(3.556\times10^{12})\approx0.751\ \mathrm V.$$
+
+$$
+ W_1=\sqrt{\frac{2\epsilon_{Si}V_j}{qN_A(1+N_A/N_D)}},\qquad
+ W_2=\frac{N_A}{N_D}W_1,\qquad
+ |\mathcal E_{\max}|=\frac{qN_AW_1}{\epsilon_{Si}}.
+ $$
+
+With $V_R=5\ \mathrm V$, $V_j=\psi_0+V_R=5.751\ \mathrm V$. The depths are $W_1\approx0.930\ \mu\mathrm m$ and $W_2\approx0.0744\ \mu\mathrm m$, for about $1.00\ \mu\mathrm m$ in total. The peak field at the metallurgical junction is $1.14\times10^5\ \mathrm{V/cm}$.
 
 ## Grading notes
 

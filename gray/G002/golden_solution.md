@@ -2,11 +2,22 @@
 
 ## Reference answer
 
-$\psi_0 \approx 0.751$ V in both cases.
-- Zero bias (junction voltage 0.751 V): $W_1 \approx 0.336\ \mu$m (p side), $W_2 \approx 0.027\ \mu$m (n side), $|\mathcal{E}_{max}| \approx 4.1\times10^4$ V/cm.
-- 0.3 V forward bias (junction voltage $\psi_0 - 0.3 = 0.451$ V): $W_1 \approx 0.261\ \mu$m, $W_2 \approx 0.021\ \mu$m, $|\mathcal{E}_{max}| \approx 3.2\times10^4$ V/cm.
+Use the planar abrupt-junction depletion approximation. $W_1$ and $W_2$ are the p- and n-side depletion depths and $V_j$ is the depletion-region voltage.
 
-Derivation: $\psi_0 = V_T\ln(N_AN_D/n_i^2) = 0.751$ V. $W_1 = [2\epsilon(\psi_0 - V_D)/(qN_A(1+N_A/N_D))]^{1/2}$, $W_2 = W_1N_A/N_D$, $|\mathcal{E}_{max}| = qN_AW_1/\epsilon$, with $V_D = 0$ and $V_D = +0.3$ V. The widths and field scale as $\sqrt{\psi_0 - V_D}$: forward bias narrows the depletion region and lowers the field.
+$$V_T=\frac{kT}{q},\qquad \psi_0=V_T\ln\frac{N_A N_D}{n_i^2}=(0.026\ \mathrm V)\ln(3.556\times10^{12})\approx0.751\ \mathrm V.$$
+
+$$
+ W_1=\sqrt{\frac{2\epsilon_{Si}V_j}{qN_A(1+N_A/N_D)}},\qquad
+ W_2=\frac{N_A}{N_D}W_1,\qquad
+ |\mathcal E_{\max}|=\frac{qN_AW_1}{\epsilon_{Si}}.
+ $$
+
+Take $V_D$ positive for forward bias, so $V_j=\psi_0-V_D$. The built-in potential is 0.751 V in both cases.
+
+| Bias | Depletion-region voltage (V) | p side (µm) | n side (µm) | Peak field (V/cm) |
+|---|---:|---:|---:|---:|
+| Zero | 0.751 | 0.336 | 0.0269 | 4.14×10⁴ |
+| 0.3 V forward | 0.451 | 0.261 | 0.0208 | 3.21×10⁴ |
 
 ## Grading notes
 

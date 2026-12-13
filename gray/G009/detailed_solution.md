@@ -1,45 +1,34 @@
 # Detailed solution - G009
 
-The model multiplies the Early factor $1+V_{CE}/V_A$ by the avalanche factor $M\alpha_F/(1-M\alpha_F)$. First check how large the multiplication is at the top of the 0–10 V range; if it is negligible, the curves are the straight Early-effect lines $I_C=\beta_FI_B(1+V_{CE}/V_A)$.
+### Avalanche correction at low voltage
 
-### Step 1 — Size of the avalanche term
-
-With $V_{CB}\approx V_{CE}$ and $n=4$, the multiplication at the largest voltage, 10 V, is
+Let $v=V_{CE}$ and use $V_{CB}\approx v$. Substitute $\alpha_F$ and $M$ into the given current and multiply the numerator and denominator of its avalanche term by $1/M$:
 
 $$
-M-1=\frac{(V_{CE}/BV_{CBO})^4}{1-(V_{CE}/BV_{CBO})^4}=\frac{(10/120)^4}{1-(10/120)^4}=4.8\times10^{-5}.
+\alpha_F=\frac{\beta_F}{1+\beta_F},\qquad
+M^{-1}=1-\left(\frac{v}{BV_{CBO}}\right)^4,\qquad
+I_C(v)=I_B\frac{\beta_F(1+v/V_A)}{1-(1+\beta_F)(v/BV_{CBO})^4}.
 $$
 
-Its effect on the gain factor is amplified by about $\beta_F$, because $1-M\alpha_F$ is a small difference: $M\alpha_F/(1-M\alpha_F)=100.49$ at 10 V instead of $\beta_F=100$, a 0.5% increase (and 0.003% at 5 V). Breakdown, $M\alpha_F=1$, occurs only near $BV_{CBO}/\beta_F^{1/4}=37.9$ V, far outside this range. Avalanche multiplication is therefore negligible here.
-
-### Step 2 — Early-effect lines
-
-Dropping the avalanche term,
+Let $\delta=(1+\beta_F)(v/BV_{CBO})^4$. Relative to the Early line $I_{C,\mathrm{Early}}=\beta_F I_B(1+v/V_A)$, the fractional increase due to avalanche is
 
 $$
-I_C=\beta_FI_B\left(1+\frac{V_{CE}}{V_A}\right),\qquad
-\frac{dI_C}{dV_{CE}}=\frac{\beta_FI_B}{V_A},\qquad r_o=\frac{V_A}{\beta_FI_B}.
+\frac{I_C-I_{C,\mathrm{Early}}}{I_{C,\mathrm{Early}}}=\frac{\delta}{1-\delta}.
 $$
 
-Each line starts at $100I_B$ and rises by $V_{CE}/V_A=10\ \mathrm V/50\ \mathrm V=20\%$ by 10 V. Setting $I_C=0$ gives $V_{CE}=-V_A=-50$ V for every line, so all extrapolate to the same intercept. For $I_B=10\ \mu$A:
+At 10 V, $\delta=101(10/120)^4=0.004871$, giving a 0.489% increase. At 5 V the increase is 0.0305%. The common avalanche asymptote is at $BV_{CBO}/(1+\beta_F)^{1/4}\approx37.85\,\mathrm V$, outside this window.
 
-$$
-I_C(0)=100(10\ \mu\mathrm A)=1.00\ \mathrm{mA},\quad
-\frac{dI_C}{dV_{CE}}=\frac{1.00\ \mathrm{mA}}{50\ \mathrm V}=20\ \mu\mathrm{A/V},\quad
-r_o=50\ \mathrm{k\Omega},\quad I_C(10\ \mathrm V)=1.20\ \mathrm{mA}.
-$$
+### Early slopes and end points
 
-| $I_B$ (µA) | $I_C$ at 0 V (mA) | $I_C$ at 10 V (mA) | Slope (µA/V) | $r_o$ (kΩ) |
-|---|---|---|---|---|
-| 1 | 0.100 | 0.120 (0.121) | 2 | 500 |
-| 10 | 1.00 | 1.20 (1.21) | 20 | 50 |
-| 30 | 3.00 | 3.60 (3.62) | 60 | 16.7 |
-| 60 | 6.00 | 7.20 (7.24) | 120 | 8.3 |
+Dropping the small avalanche correction gives $dI_{C,\mathrm{Early}}/dv=\beta_F I_B/V_A$. Setting $I_{C,\mathrm{Early}}=0$ gives the common extrapolated intercept $v=-V_A=-50\,\mathrm V$. For $I_B=10\,\mu\mathrm A$, the Early slope is $(1.00\,\mathrm{mA})/(50\,\mathrm V)=20\,\mu\mathrm{A/V}$. The full expression gives a 10 V current of $(1.00\,\mathrm{mA})(1.2)/(1-0.004871)=1.2059\,\mathrm{mA}$.
 
-The values in parentheses include the 0.5% avalanche term from Step 1.
+| $I_B$ (µA) | Extrapolated $I_C(0)$ (mA) | 5 V (mA) | 10 V (mA) | Early slope (µA/V) |
+|---:|---:|---:|---:|---:|
+| 1 | 0.100 | 0.11003 | 0.12059 | 2 |
+| 10 | 1.00 | 1.1003 | 1.2059 | 20 |
+| 30 | 3.00 | 3.3010 | 3.6176 | 60 |
+| 60 | 6.00 | 6.6020 | 7.2352 | 120 |
 
-### Step 3 — The characteristics
+![Collector characteristics for four base currents](/q/G009/solution-curves.svg)
 
-![IC–VCE straight lines for IB = 1, 10, 30 and 60 µA, each rising 20% from 0 to 10 V](/q/G009/solution-curves.svg)
-
-The plot uses the full given expression; it is indistinguishable from the straight lines. The slope is proportional to the current, so higher-current curves are steeper while all share the −50 V intercept. The model does not cover saturation near $V_{CE}\approx0$.
+The plot samples the full expression. Both the positive Early factor and the positive avalanche correction factor $1/(1-\delta)$ increase with voltage. The latter curves upward for positive voltage, giving the traces slight upward curvature. The Early-only rise is 20%, and the full model gives about 20.59% relative to the zero-voltage extrapolation. The dashed low-voltage portions extrapolate the active-region model to zero voltage. The shaded band uses $V_{BE}\approx0.7\,\mathrm V$ as an illustrative boundary. The saturation characteristics depend on base bias and device parameters.

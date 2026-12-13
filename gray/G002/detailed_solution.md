@@ -1,16 +1,16 @@
 # Detailed solution - G002
 
-Apply the depletion approximation to the abrupt junction. The built-in potential depends only on the dopings; an applied bias $V_D$ (positive for forward bias) changes the voltage across the depletion region from $\psi_0$ to $\psi_0-V_D$, and the depths and peak field follow from charge neutrality and Poisson's equation.
+Use the depletion approximation for the abrupt junction. Let $V_D=V_p-V_n$ be the applied bias, positive in forward bias. The equilibrium built-in potential is $\psi_0$, and the bias-dependent depletion-region voltage is $\psi_0-V_D$. The p- and n-side depletion depths are $W_1$ and $W_2$, respectively, and the silicon permittivity is $\epsilon=\epsilon_{Si}$.
 
 ### Step 1 — Built-in potential
 
-From the Boltzmann relations for the majority carriers, $p_{p0}=N_A$ and $n_{n0}=N_D$:
+Use the equilibrium Boltzmann relations for the majority carriers, $p_{p0}=N_A$ and $n_{n0}=N_D$, together with $np=n_i^2$ and the specified thermal voltage $kT/q$.
 
 $$
 \psi_0=\frac{kT}{q}\ln\frac{N_AN_D}{n_i^2}=(0.026\ \mathrm V)\ln\frac{(8\times10^{15})(10^{17})}{(1.5\times10^{10})^2}=(0.026\ \mathrm V)(28.90)=0.751\ \mathrm V .
 $$
 
-It is the same in both cases, since bias does not change the dopings.
+Both bias points use the same temperature and doping, so they share this equilibrium built-in potential.
 
 ### Step 2 — Depletion-region formulas
 

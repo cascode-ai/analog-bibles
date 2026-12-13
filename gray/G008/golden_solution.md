@@ -2,16 +2,30 @@
 
 ## Reference answer
 
-Four curves that start at $I_C = \beta_FI_B$ = 0.1, 1, 3 and 6 mA at $V_{CE} \approx 0$, rise slowly (Early effect), then turn sharply upward and all become vertical at the same voltage $BV_{CEO} = BV_{CBO}(1-\alpha_F)^{1/4} \approx 120/100^{1/4} \approx 37.9$ V. No forward-active solution exists beyond that ($M\alpha_F > 1$), so nothing is drawn between ≈ 38 V and 50 V.
+Let $v=V_{CE}$ and use the given multiplication law with $V_{CB}\approx v$.
 
-$I_C$ (mA) at $V_{CE}$ = 0, 10, 20, 30, 35, 37 V:
-- $I_B$ = 1 µA: 0.100, 0.121, 0.152, 0.264, 0.632, 2.0
-- $I_B$ = 10 µA: 1.00, 1.21, 1.52, 2.64, 6.32, (20, off scale)
-- $I_B$ = 30 µA: 3.00, 3.62, 4.56, 7.93, (19, off scale)
-- $I_B$ = 60 µA: 6.00, 7.24, 9.11, (15.9, off scale)
+$$
+\alpha_F=\frac{\beta_F}{1+\beta_F},\qquad
+M^{-1}=1-\left(\frac{v}{BV_{CBO}}\right)^4,\qquad
+I_C(v)=I_B\frac{\beta_F(1+v/V_A)}{1-(1+\beta_F)(v/BV_{CBO})^4}.
+$$
 
-Each curve leaves the top of the plot (10 mA) at $V_{CE}$ ≈ 22.7 V (60 µA), 32.0 V (30 µA), 36.1 V (10 µA) and 37.7 V (1 µA). The effective gain $I_C/I_B$ is 100 at $V_{CE} = 0$, 121 at 10 V, 152 at 20 V, 264 at 30 V, 632 at 35 V. At low $V_{CE}$ the slope is the Early slope ($\beta_FI_B/V_A$, 2 µA/V to 120 µA/V); the multiplication term only matters above ≈ 20 V. (The equation does not describe saturation; real curves fall to zero for $V_{CE}$ below a few hundred mV. Taking $V_{CB} = V_{CE} - 0.7$ V shifts the breakdown to ≈ 38.6 V.)
+Write the denominator as $D(v)=1-(1+\beta_F)(v/BV_{CBO})^4$. The common asymptote is where $D(v)=0$, at $BV_{CEO}=BV_{CBO}(1+\beta_F)^{-1/4}=37.85\,\mathrm V$. The curves start with slope $\beta_F I_B/V_A$, bend upward, and leave the window at the listed solutions of $I_C(v)=10\,\mathrm{mA}$.
+
+| Base current $I_B$ (µA) | Extrapolated $I_C(0)$ (mA) | Low-voltage slope (µA/V) | $V_{CE}$ at $I_C=10$ mA (V) |
+|---:|---:|---:|---:|
+| 1 | 0.100 | 2 | 37.69 |
+| 10 | 1.00 | 20 | 36.11 |
+| 30 | 3.00 | 60 | 31.96 |
+| 60 | 6.00 | 120 | 22.65 |
+
+![Collector characteristics for four base currents](/q/G008/solution-curves.svg)
+
+The dashed low-voltage portions extrapolate the active-region model to zero voltage. The shaded band uses $V_{BE}\approx0.7\,\mathrm V$ as an illustrative boundary. The saturation characteristics depend on base bias and device parameters.
 
 ## Grading notes
 
-+2: curves starting at $100I_B$, a gentle linear (Early) rise at low $V_{CE}$, a sharp upturn with a common vertical asymptote at $BV_{CEO}$ ≈ 37–39 V, and values or crossing points roughly consistent with the reference (±10%). +1: shape and $BV_{CEO}$ right but values only rough or one curve misplaced. 0: Early slope right but breakdown omitted or misplaced (e.g. near 50 V), or $BV_{CEO}$ right with no Early slope. -2 (asserted as fact): breakdown placed at $BV_{CBO} = 120$ V or curves drawn up to 50 V without breakdown, currents not proportional to $I_B$, or $I_C$ decreasing with $V_{CE}$.
+- +2: curves extrapolate to $100I_B$ at 0 V, rise gently with the Early slope at low voltage, and turn upward toward a common asymptote at 37–39 V. Currents or crossings agree with the reference within ±10%.
+- +1: correct shape and $BV_{CEO}$, with rough values or one misplaced curve.
+- 0: correct Early slope with breakdown omitted or misplaced (for example, near 50 V), or correct $BV_{CEO}$ with the Early slope missing.
+- −2 (asserted as fact): breakdown at $BV_{CBO}=120$ V, traces continued to 50 V without breakdown, current failing to scale with $I_B$, or declining current with increasing $V_{CE}$.
