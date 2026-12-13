@@ -46,10 +46,15 @@ test("reader headings omit figure references and solution controls have no stray
     assert.deepEqual(result, { heading, strayText: "" });
     assert.equal(await b.evaluate("document.title"), `${id} · ${heading} · Analog Bibles`);
     if (id === "R196") {
-      assert.match(await b.evaluate('$("chapter-question").selectedOptions[0].text'), /Fig\. 4\.45\(c\)/);
-      await b.evaluate('setSearch("R196")');
-      assert.match(await b.evaluate('document.querySelector("#search-matches strong").textContent'), /Fig\. 4\.45\(c\)/);
+      assert.equal(await b.evaluate('$("chapter-question").selectedOptions[0].text'), "习题 4.17(b) · R196");
     }
+    const [query, ids] = id === "R196"
+      ? ["拉扎维 4.17(b)", ["R192", "R194", "R196"]]
+      : ["Allen 5.5-8", ["A218", "A219"]];
+    await b.evaluate(`setSearch(${JSON.stringify(query)})`);
+    const matches = await b.evaluate(`Array.from(document.querySelectorAll("#search-matches .search-match"),
+      button => [button.querySelector("strong").textContent, button.querySelector(".search-match-id").textContent])`);
+    assert.deepEqual(matches, ids.map(matchId => [heading, matchId]));
   }
   assert.deepEqual(b.errors, []);
 });
