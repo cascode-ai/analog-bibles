@@ -276,10 +276,39 @@ test('responsive reading context, navigation and bookmarks', { timeout: 120000 }
   });
   await t.test('pane preference survives navigation and dark mobile surfaces remain bounded', async () => {
     await b.viewport(1440,960);
+    await ready();
+    assert.equal(await b.evaluate('activeReader?.card.dataset.qid'), 'R001');
     await b.evaluate('sessionStorage.removeItem("ab.reader.positions")');
     await b.evaluate('resizePanes(document.querySelector(".pane-resizer"),48)');
-    await click('#next');
+    await b.evaluate(`(() => {
+      const originalFetch = window.fetch.bind(window);
+      let release;
+      window.__releaseR002 = () => {
+        window.fetch = originalFetch;
+        release?.();
+      };
+      window.fetch = (input, init) => {
+        const url = typeof input === "string" ? input : input?.url || "";
+        if (/\\/(?:b|q)\\/R002[./]/.test(url)) {
+          window.fetch = originalFetch;
+          return new Promise((resolve) => { release = resolve; }).then(() => originalFetch(input, init));
+        }
+        return originalFetch(input, init);
+      };
+    })()`);
+    try {
+      await click('#next');
+      await b.waitFor('document.querySelector("#item")?.dataset.qid==="R002"');
+      const loading = await b.evaluate('({ hasActiveReader: activeReader !== null, activeKey: activeReader?.key ?? null, ready: Boolean(activeReader?.ready), value: document.querySelector(".pane-resizer").getAttribute("aria-valuenow") })');
+      assert.equal(loading.hasActiveReader, false);
+      assert.equal(loading.activeKey, null);
+      assert.equal(loading.ready, false);
+      assert.equal(loading.value, '48');
+    } finally {
+      await b.evaluate('window.__releaseR002?.(); delete window.__releaseR002');
+    }
     await b.waitFor('activeReader?.ready&&activeReader.card.dataset.qid==="R002"');
+    assert.equal(await b.evaluate('activeReader.key.startsWith("R002:")'), true);
     assert.equal(await b.evaluate('document.querySelector(".pane-resizer").getAttribute("aria-valuenow")'), '48');
     await b.cdp('Emulation.setEmulatedMedia',{features:[{name:'prefers-color-scheme',value:'dark'}]});
     await b.viewport(320,740);

@@ -1273,6 +1273,7 @@ function toggleStudyMode() {
 
 async function renderItem() {
   saveReaderPosition();
+  activeReader = null;
   if (state.studyMode) closeAnswerZoom();
   document.querySelector('.question-peek[open]')?.close();
   disposeSolutionNavigation($("item"));
@@ -1295,6 +1296,7 @@ async function renderItem() {
   }
   item.dataset.qid = q.id;
   item.innerHTML = cardHead(q) + cardBody(q);
+  restorePaneWidth(item);
   updateSolutionVisibility(item);
   await fillCard(item, q);
 }
@@ -1677,6 +1679,7 @@ function readingLine() {
 // Lays the list out again from the card at `from` (an index into cards).
 function renderFeed(from = 0) {
   saveReaderPosition();
+  activeReader = null;
   if (state.studyMode) closeAnswerZoom();
   disposeSolutionNavigation($("item"));
   disposeImageViews($("item"));
@@ -2515,11 +2518,17 @@ $("goto").addEventListener("blur", () => updatePosition());
 
 // ---------- wiring ----------
 
-function resizePanes(handle, percent) {
+function resizePanes(handle, percent, save = true) {
   const value = Math.max(25, Math.min(70, Math.round(percent)));
   handle.closest(".cols").style.setProperty("--question-width", `${value}%`);
   handle.setAttribute("aria-valuenow", String(value));
-  store.set('ab.questionWidth', String(value));
+  if (save) store.set('ab.questionWidth', String(value));
+}
+function restorePaneWidth(card) {
+  const handle = card.querySelector('.pane-resizer');
+  if (!handle) return;
+  const width = Number(store.get('ab.questionWidth'));
+  if (Number.isFinite(width) && width >= 25 && width <= 70) resizePanes(handle, width, false);
 }
 
 document.addEventListener("pointerdown", (event) => {
@@ -3029,9 +3038,7 @@ function prepareReaderExperience(card, q) {
       scheduleSolutionNavigation();
     };
   }
-  const handle = card.querySelector('.pane-resizer');
-  const width = Number(store.get('ab.questionWidth'));
-  if (Number.isFinite(width) && width >= 25 && width <= 70) resizePanes(handle, width);
+  restorePaneWidth(card);
   // Preserve the bookmark key used for the page language.
   const key = `${q.id}:${q.v || ''}:${lang}:`;
   const saved = readerBookmarks()[key];
@@ -3186,6 +3193,7 @@ $("feedback-form").addEventListener("formdata", event => {
 });
 
 function renderMissingQuestion() {
+  activeReader = null;
   const label = t("questionNotFound");
   const id = state.missingQuestionId.slice(0, 80);
   document.title = `${label} · Analog Bibles`;
