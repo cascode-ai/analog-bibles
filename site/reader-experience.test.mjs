@@ -481,3 +481,36 @@ test('Homepage language redirects retain campaigns and Study mode follows the ch
   assert.equal(await b.evaluate('state.studyMode && document.documentElement.lang === "zh-CN"'), true);
   assert.deepEqual(b.errors, []);
 });
+
+test('Interactive labs span difficulty levels and compose with other filters', { timeout: 120000 }, async t => {
+  const b = await startBrowser();
+  t.after(() => b.close());
+  const click = selector => b.evaluate(`document.querySelector(${JSON.stringify(selector)}).click()`);
+  await b.viewport(1440, 960);
+  await b.open('/browse?lang=en&id=G045');
+  const labs = await b.evaluate('state.all.filter(q => q.sim).map(q => q.id)');
+  assert.equal(await b.evaluate('document.getElementById("labs-count").textContent'), String(labs.length));
+  await click('#labs-only');
+  assert.deepEqual(await b.evaluate('state.cards.map(q => q.id)'), labs);
+  assert.equal(await b.evaluate('state.cards[state.index].id'), 'G045');
+  await click('#reviewed-only');
+  await click('[data-kind="level"][data-key="simulation"]');
+  assert.equal(await b.evaluate('state.cards.length > 0 && state.cards.every(q => q.sim && q.level === "simulation" && q.reviewStatus === "APPROVED")'), true);
+  await click('#lang-switch');
+  const bookmark = await b.evaluate('location.pathname + location.search');
+  assert.match(bookmark, /labs=1/);
+  await b.viewport(390, 844);
+  await b.open(bookmark);
+  await click('#navigation-trigger');
+  assert.equal(await b.evaluate('document.querySelector("#navigation-dialog #labs-only").checked'), true);
+  assert.equal(await b.evaluate('state.reviewedOnly && state.level === "simulation" && lang === "zh"'), true);
+  await click('#labs-only');
+  assert.equal(await b.evaluate('location.search.includes("labs=")'), false);
+
+  await b.viewport(1440, 960);
+  await b.open('/browse?lang=en&id=R001&labs=1');
+  assert.equal(await b.evaluate('state.cards.every(q => q.sim)'), true);
+  await b.evaluate('setSearch("R001")');
+  await click('#clear-labs');
+  assert.equal(await b.evaluate('state.cards[0].id'), 'R001');
+});
