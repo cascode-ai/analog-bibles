@@ -541,7 +541,7 @@ test("reading layout and existing browser behavior", { timeout: 300000 }, async 
       assert.deepEqual(await search("a168"), ["A168"]);
       assert.ok((await search("MOSFET")).length > 0);
       await b.waitFor('searchText !== null');
-      assert.equal(await b.evaluate('state.cards.every(q => searchText[q.id].includes("mosfet"))'), true);
+      assert.equal(await b.evaluate('state.cards.every(q => searchText[q.id].toLowerCase().includes("mosfet"))'), true);
     }
   });
 
@@ -1022,4 +1022,68 @@ test("reading layout and existing browser behavior", { timeout: 300000 }, async 
     assert.deepEqual(b.errors,[]);
   });
 
+});
+
+test("search survives slow startup, filters, keyboard input, refresh and a lab round trip", { timeout: 120000 }, async t => {
+  const b = await startBrowser();
+  t.after(() => b.close());
+  await b.viewport(1440, 960);
+  await b.open("/browse?id=G045&lang=en");
+  const { identifier } = await b.cdp("Page.addScriptToEvaluateOnNewDocument", { source: `
+    const originalFetch = window.fetch;
+    window.fetch = (url, options) => {
+      if (url !== window.AB?.index) return originalFetch(url, options);
+      return new Promise(resolve => {
+        window.releaseIndex = () => resolve(originalFetch(url, options));
+      });
+    };` });
+  await b.evaluate('location.href = "/browse?scope=gray&lang=zh"');
+  await b.waitFor('window.releaseIndex && typeof state !== "undefined" && !state.ready');
+  await b.cdp("Page.removeScriptToEvaluateOnNewDocument", { identifier });
+  await b.evaluate('document.querySelector("#search").focus()');
+  await b.cdp("Input.insertText", { text: "R196" });
+  await b.evaluate("new Promise(resolve => setTimeout(resolve, 250))");
+  await b.evaluate("window.releaseIndex()");
+  await b.waitFor('state.ready && state.search === "R196" && !$("search-all").hidden');
+  assert.equal(await b.evaluate("state.cards.length"), 0);
+  await b.evaluate('$("search-all").click()');
+  assert.deepEqual(await b.evaluate("state.cards.map(q => q.id)"), ["R196"]);
+  assert.equal(await b.evaluate('[...$("chapter-select-menu").children].every((o,i) => o.disabled === $("chapter-select").options[i].disabled)'), true);
+  await b.evaluate('$("chapter-select-menu").querySelector("button:disabled").click()');
+  assert.equal(await b.evaluate('state.chapter'), "");
+  await b.waitFor('document.querySelector(".search-excerpt")?.textContent.includes("V_DD")');
+  assert.doesNotMatch(await b.evaluate('$("search-matches").textContent'), /\$|Fig\./);
+  await b.evaluate('setSearch("拉扎维 4.17(b)"); $("lang-switch").click()');
+  await b.waitFor('document.querySelector("[data-search-id=R196] .search-excerpt")?.textContent.includes("Assuming")');
+  assert.deepEqual(await b.evaluate('state.cards.map(q => q.id)'), ["R192", "R194", "R196"]);
+  await b.evaluate('$("search").focus()');
+  for (const type of ["keyDown", "keyUp"]) {
+    await b.cdp("Input.dispatchKeyEvent", { type, key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 });
+  }
+  assert.equal(await b.evaluate('!state.search && !$("search").value && state.cards.length === state.all.length'), true);
+  await b.evaluate('setSearch("MOSFET")');
+  await b.waitFor("state.cards.length > 2");
+  await b.evaluate("go(2)");
+  const wanted = await b.evaluate("state.cards[state.index].id");
+  assert.doesNotMatch(await b.evaluate("location.href"), /mosfet/i);
+  await b.evaluate("window.beforeSearchReload = true");
+  await b.cdp("Page.reload");
+  await b.waitFor('typeof state !== "undefined" && !window.beforeSearchReload && state.ready && state.search === "MOSFET" && state.cards.length > 2');
+  assert.equal(await b.evaluate("state.cards[state.index].id"), wanted);
+  await b.evaluate(`searchText = { ...searchText, R196: 'safe-marker <img src=x onerror=alert(1)>' };
+    setSearch("safe marker")`);
+  assert.equal(await b.evaluate('$("search-matches").querySelector("img") === null && $("search-matches").textContent.includes("<img")'), true);
+
+  await b.open("/browse?scope=all&id=G045&labs=1&reviewed=1&lang=en");
+  await b.evaluate('setSearch("Gray 2.16")');
+  await b.waitFor('document.querySelector("[data-simulation]")?.href.includes("q=G045")');
+  await b.evaluate('document.querySelector("[data-simulation]").click()');
+  await b.waitFor('location.pathname === "/sim/" && document.querySelector("#back")?.search.includes("returnKey=")');
+  assert.doesNotMatch(await b.evaluate("location.href"), /2\.16/);
+  await b.evaluate('document.querySelector("#back").click()');
+  await b.waitFor('location.pathname === "/browse" && typeof state !== "undefined" && state.ready');
+  assert.deepEqual(await b.evaluate('[state.scope, state.reviewedOnly, state.labsOnly, state.search, state.cards[state.index]?.id]'),
+    ["all", true, true, "Gray 2.16", "G045"]);
+  assert.doesNotMatch(await b.evaluate("location.href"), /returnKey|2\.16/);
+  assert.deepEqual(b.errors, []);
 });

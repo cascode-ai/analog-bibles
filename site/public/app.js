@@ -16,6 +16,8 @@ const STRINGS = {
     searchIndexFailed: "Could not load question text.",
     searchMore: "Show more",
     searchRetry: "Retry search",
+    searchOutside: "Matches exist outside the current filters.",
+    searchAll: "Clear filters and search all books",
     sideWidth: "Sidebar width",
     analytics: "Analytics",
     analyticsTitle: "Open visitor analytics",
@@ -165,6 +167,8 @@ const STRINGS = {
     searchIndexFailed: "题干索引加载失败。",
     searchMore: "显示更多",
     searchRetry: "重试搜索",
+    searchOutside: "当前筛选范围之外有匹配的题目。",
+    searchAll: "清除筛选并搜索全部教材",
     sideWidth: "侧边栏宽度",
     analytics: "访问统计",
     analyticsTitle: "打开访问统计",
@@ -644,53 +648,218 @@ let searchLoadZh = null;
 let searchFailedZh = false;
 const hasHan = (query) => /\p{Script=Han}/u.test(query);
 const bookAliases = {
-  razavi: "razavi", 拉扎维: "razavi", 拉札维: "razavi",
+  razavi: "razavi", 拉扎维: "razavi", 拉札维: "razavi", 拉扎維: "razavi", 拉札維: "razavi",
   gray: "gray", 格雷: "gray",
   allen: "allen", 艾伦: "allen", 艾倫: "allen",
 };
-const normalizeReference = (value) => value.normalize("NFKC").trim().toLowerCase()
-  .replace(/[‐‑–−]/g, "-").replace(/\s+/g, " ");
+const SEARCH_MAX = 256;
+const normalizeReference = (value) => value.normalize("NFKC").trim()
+  .replace(/[‐‑‒–—−]/g, "-").replace(/\s+/g, " ");
 const displayedExercise = (value) => value.replace(/(?:,\s*|\s+\()Fig\.\s+.*$/i, "");
-// A single textbook number can have multiple figures, circuits or stages.
-const normalizeExercise = (value) => normalizeReference(displayedExercise(value).split(",")[0]).replace(/\s*\(\s*([^()]+?)\s*\)$/, "($1)");
+const labelKey = value => value.toLowerCase().replace(/ /g, "");
 
+// Classify before folding case: V and A may be units. A-1 is an appendix, A1 an ID.
 function parseQuery(query) {
   const value = normalizeReference(query);
-  const id = value.match(/^([rga])(\d{1,3})$/);
-  if (id) return { id: id[1] + id[2].padStart(3, "0") };
-  const reference = value.match(/^(?:(razavi|gray|allen|拉扎维|拉札维|格雷|艾伦|艾倫)\s*(?:·\s*)?)?(?:problems?\s+|p\.?\s*|[习習][题題]\s*|第\s*)?(\d+(?:[.-]\d+)+|a-\d+)(?:\s*\(\s*([^()]+?)\s*\)|([a-z])|(\s*[,(].*))?\s*[题題]?$/);
+  const id = value.match(/^([rga]) ?(\d{1,3})$/i) || value.match(/^([rg])-(\d{1,3})$/i);
+  if (id) return { id: id[1].toLowerCase() + id[2].padStart(3, "0") };
+  if (/^(?:gr|al)sim-\d+(?:-\d+)+$/i.test(value)) return { id: value.toLowerCase() };
+  if (/^\d+(?:\.\d+)? ?(?:[vVWHFS]|A|K|C|T)$/.test(value)) return null;
+  const reference = value.match(/^(?:(razavi|gray|allen|拉[扎札][维維]|格雷|艾[伦倫]) ?(?:· ?)?)?(?:problems? |p\.? ?|[习習][题題] ?|第 ?)?(\d+(?: ?[.-] ?\d+)+|a ?- ?\d+)(.*?) ?[题題]?$/i);
   if (!reference) return null;
-  const [, alias, number, inParens, suffix, detail] = reference;
-  // Preserve exact lookup for compound labels such as 11.7(a)(ii) and 7.21(a), circuit (b).
-  if (detail) return { book: bookAliases[alias], label: number + detail };
-  return { book: bookAliases[alias], number, subpart: inParens || suffix || "" };
+  const [, alias, rawNumber, rest] = reference;
+  const book = bookAliases[alias?.toLowerCase()];
+  const number = labelKey(rawNumber);
+  let suffix = labelKey(rest);
+  if (/^[a-z]$/.test(suffix)) suffix = "(" + suffix + ")";
+  if (!suffix) return { book, number };
+  if (/^(?:\([a-z]+\))+$/.test(suffix)) return { book, number, suffix };
+  if (/^[,(]/.test(suffix)) return { book, label: number + suffix };
+  return null;
+}
+
+// Build groups once per metadata index. Keep explicit figure/circuit labels
+// separate from the prefix tree of textbook numbers and nested subparts.
+let referenceIndex;
+function referenceGroups(index) {
+  if (referenceIndex?.index === index) return referenceIndex;
+  const groups = new Map();
+  const whole = new Map();
+  function add(map, key, q) {
+    if (!map.has(key)) map.set(key, new Set());
+    map.get(key).add(q);
+  }
+  for (const q of index) {
+    const label = labelKey(normalizeReference(q.ex || ""));
+    const number = label.match(/^(?:\d+(?:[.-]\d+)+|a-\d+)/)?.[0];
+    if (!number) continue;
+    add(groups, label, q);
+    add(groups, number, q);
+    if (label === number) add(whole, number, q);
+    let prefix = number;
+    for (const part of label.slice(number.length).matchAll(/\([a-z]+\)/g)) {
+      if (part.index !== prefix.length - number.length) break;
+      prefix += part[0];
+      add(groups, prefix, q);
+    }
+  }
+  referenceIndex = { index, groups, whole };
+  return referenceIndex;
 }
 
 let referenceCache;
-function searchReference(query) {
-  if (referenceCache?.query === query && referenceCache.index === state.all) return referenceCache.reference;
-  const reference = parseQuery(query);
-  if (reference?.subpart) {
-    const exact = reference.number + "(" + reference.subpart + ")";
-    reference.exactBooks = new Set(state.all.filter(q => normalizeExercise(q.ex) === exact).map(q => q.book));
+function searchReference(query, index = state.all) {
+  if (referenceCache?.query === query && referenceCache.index === index) return referenceCache.reference;
+  const reference = query && query.length <= SEARCH_MAX ? parseQuery(query) : null;
+  if (reference && !reference.id) {
+    const { groups, whole } = referenceGroups(index);
+    const { label, number, suffix = "" } = reference;
+    reference.exact = groups.get(label || number + suffix);
+    if (/^\([a-z]\)$/.test(suffix)) {
+      const books = new Set(Array.from(reference.exact || [], q => q.book));
+      reference.parents = new Set(Array.from(whole.get(number) || []).filter(q => !books.has(q.book)));
+    }
   }
-  referenceCache = { query, index: state.all, reference };
+  referenceCache = { query, index, reference };
   return reference;
 }
 
-const usesChineseIndex = (query) => hasHan(query) || (lang === "zh" && Boolean(searchReference(query)));
+// Plain text only. Snippets still go through esc() at the HTML boundary.
+const mathSymbols = new Map(Object.entries({
+  mu: "μ", Omega: "Ω", omega: "ω", alpha: "α", beta: "β", gamma: "γ",
+  pi: "π", lambda: "λ", Delta: "Δ", sigma: "σ", approx: "≈", times: "×",
+  cdot: "·", le: "≤", ge: "≥", leq: "≤", geq: "≥", pm: "±", infty: "∞",
+}));
+function plainSearchText(raw) {
+  return raw.normalize("NFKC")
+    .replace(/^#[^\r\n]*[\r\n]+/, "")
+    .replace(/^[ \t]*#{1,6}[ \t]+/gm, "").replace(/\*\*/g, "")
+    .replace(/!?\[([^\]\n]{1,256})\]\([^)\n]*\)/g, "$1")
+    // Preserve token boundaries in fractions and implicit products such as
+    // g_mR_D. Handle a nested subscript without evaluating arbitrary TeX.
+    .replace(/\\d?frac\{((?:[^{}]|\{[^{}]*\})*)\}\{((?:[^{}]|\{[^{}]*\})*)\}/g, "($1)/($2)")
+    .replace(/\\(?:d?frac|overline|bar)\b/g, " ").replace(/\}\{/g, "} {")
+    .replace(/(\d)(?=[a-zA-Z]_)/g, "$1 ")
+    .replace(/([gG]_m|\})(?=[a-zA-Z]|\\Delta)/g, "$1 ")
+    .replace(/\\(?:mathrm|text|mathit|mathbf|operatorname|left|right|displaystyle)\b/g, "")
+    .replace(/\\[ ,;:!]|\\(?:quad|qquad)\b/g, " ")
+    .replace(/\\([a-zA-Z]+)/g, (_, name) => mathSymbols.get(name) || name)
+    .replace(/[$\\{}\x60]/g, "").replace(/\s+/g, " ").trim();
+}
+
+// Keep the vocabulary small and explicit. Aliases never generate regexes.
+function searchKey(line) {
+  return line
+    .replace(/\b([vig])_(?=[a-z0-9])/gi, "$1")
+    .replace(/([a-zA-Z])[‐‑‒–—-](?=[a-zA-Z])/g, "$1 ")
+    .replace(/(\d) ?([fpnuμmkMG]?) ?(Hz|ohms?|Ω|[VAFWsHm])(?![a-z])/gi, (_, n, prefix, unit) => {
+      const scale = prefix === "M" ? "mega" : prefix === "u" ? "μ" : prefix;
+      return n + " " + scale + (/^(?:Ω|ohms?)$/i.test(unit) ? "ohm" : unit);
+    })
+    .toLowerCase()
+    .replace(/\b(mosfet|nmos|pmos|bjt|amp|transistor|amplifier|capacitor|resistor|circuit|stage|pair)s\b/g, "$1")
+    .replace(/差[動动][對对]|差分對/g, "差分对")
+    .replace(/運算放大器/g, "运算放大器")
+    .replace(/跨導/g, "跨导").replace(/小信號/g, "小信号")
+    .replace(/(\p{Script=Han}) | (?=\p{Script=Han})/gu, "$1")
+    .replace(/\s+/g, " ").trim();
+}
+
+const documents = new WeakMap();
+function searchDocument(q, chinese) {
+  const raw = chinese ? searchTextZh?.[q.id] : q.t ?? searchText?.[q.id];
+  if (typeof raw !== "string") return null;
+  if (!documents.has(q)) documents.set(q, {});
+  const cache = documents.get(q);
+  const language = chinese ? "zh" : "en";
+  if (cache[language]?.raw !== raw) {
+    const line = plainSearchText(raw);
+    cache[language] = { raw, line, key: searchKey(line) };
+  }
+  return cache[language];
+}
+
+// Expand only whole queries. Replacing phrases in documents would hide
+// "common mode" inside "common mode rejection ratio", for example.
+const searchAliases = new Map();
+for (const group of [
+  ["op amp", "opamp", "opamps", "operational amplifier"],
+  ["cmrr", "common mode rejection ratio"],
+  ["gbw", "gbwp", "gain bandwidth product"],
+  ["运放", "運放", "运算放大器"],
+]) {
+  for (const key of group) searchAliases.set(key, group);
+}
+// The generic device term includes both polarities, never the reverse.
+searchAliases.set("mos管", ["mos管", "nmos管", "pmos管"]);
+
+let textQuery;
+function currentTextQuery() {
+  if (textQuery?.query !== state.search) {
+    const query = state.search;
+    const key = query.length <= SEARCH_MAX ? searchKey(plainSearchText(query)) : "";
+    textQuery = { query, terms: searchAliases.get(key) || [key], chinese: hasHan(query), offsets: new WeakMap() };
+  }
+  return textQuery;
+}
+
+function findTerm(text, key) {
+  if (!key) return -1;
+  const word = /[a-z0-9α-ω]/;
+  for (let i = text.indexOf(key); i >= 0; i = text.indexOf(key, i + 1)) {
+    const end = i + key.length;
+    if (word.test(key[0]) && word.test(text.charAt(i - 1))) continue;
+    if (word.test(key.at(-1)) && word.test(text.charAt(end))) continue;
+    if (/^\d/.test(key) && text[i - 1] === "." && /\d/.test(text[i - 2])) continue;
+    if (/\d$/.test(key) && text[end] === "." && /\d/.test(text[end + 1])) continue;
+    return i;
+  }
+  return -1;
+}
+
+function matchOffset(doc) {
+  if (!doc) return -1;
+  const { offsets, terms } = currentTextQuery();
+  if (!offsets.has(doc)) {
+    let first = -1;
+    for (const term of terms) {
+      const at = findTerm(doc.key, term);
+      if (at >= 0 && (first < 0 || at < first)) first = at;
+    }
+    offsets.set(doc, first);
+  }
+  return offsets.get(doc);
+}
+
+function searchMatches(q) {
+  if (!state.search) return true;
+  const reference = searchReference(state.search, state.all.length ? state.all : [q]);
+  if (reference?.id) return q.id.toLowerCase() === reference.id;
+  if (reference) {
+    if (reference.book && reference.book !== q.book) return false;
+    return Boolean(reference.exact?.has(q) || reference.parents?.has(q));
+  }
+  return matchOffset(searchDocument(q, currentTextQuery().chinese)) >= 0;
+}
+
+const usesChineseIndex = (query) => searchReference(query) ? lang === "zh" : hasHan(query);
 
 function loadSearch(chinese = false) {
   const url = chinese ? window.AB?.searchZh : window.AB?.search;
   const loaded = chinese ? searchTextZh : searchText;
   const loading = chinese ? searchLoadZh : searchLoad;
   if (loaded || loading || !url) return loading;
-  const pending = fetch(url)
+  const signal = typeof AbortSignal !== "undefined" ? AbortSignal.timeout?.(20000) : undefined;
+  const pending = fetch(url, { signal })
     .then((response) => {
       if (!response.ok) throw new Error(`Search index: ${response.status}`);
       return response.json();
     })
     .then((texts) => {
+      if (!texts || typeof texts !== "object" || Array.isArray(texts) ||
+          state.all.some(q => typeof texts[q.id] !== "string")) {
+        throw new Error("Incomplete search index");
+      }
       if (chinese) {
         searchTextZh = texts;
         searchFailedZh = false;
@@ -698,7 +867,7 @@ function loadSearch(chinese = false) {
         searchText = texts;
         searchFailed = false;
       }
-    }, () => {
+    }).catch(() => {
       if (chinese) searchFailedZh = true;
       else searchFailed = true;
     })
@@ -708,7 +877,8 @@ function loadSearch(chinese = false) {
       if (state.ready && state.search && usesChineseIndex(state.search) === chinese) {
         if (searchReference(state.search)) renderSearchResults();
         else {
-          refilter(state.cards[state.index]?.id);
+          refilter(pendingSearchId || state.cards[state.index]?.id);
+          if (chinese ? searchTextZh : searchText) pendingSearchId = undefined;
           render(state.index);
         }
       }
@@ -764,32 +934,14 @@ function shuffle(list) {
 
 const chapterOf = (q) => `${q.book}:${q.ch}`;
 
-function matches(q, { scope = state.scope, level = state.level, chapter = state.chapter } = {}) {
+function matches(q, { scope = state.scope, level = state.level, chapter = state.chapter,
+  reviewedOnly = state.reviewedOnly, labsOnly = state.labsOnly } = {}) {
   if (scope !== "random" && scope !== "all" && q.book !== scope) return false;
   if (chapter && chapterOf(q) !== chapter) return false;
-  if (state.reviewedOnly && q.reviewStatus !== "APPROVED") return false;
-  if (state.labsOnly && !q.sim) return false;
+  if (reviewedOnly && q.reviewStatus !== "APPROVED") return false;
+  if (labsOnly && !q.sim) return false;
   if (level !== "all" && q.level !== level) return false;
-  if (state.search) {
-    const needle = state.search.toLowerCase();
-    const reference = searchReference(state.search);
-    if (reference?.id) return q.id.toLowerCase() === reference.id;
-    if (reference) {
-      if (reference.book && q.book !== reference.book) return false;
-      if (reference.label) return normalizeReference(q.ex) === reference.label;
-      const exercise = normalizeExercise(q.ex);
-      if (reference.subpart) {
-        const exact = reference.number + "(" + reference.subpart + ")";
-        // Each book can list subparts separately or only under the whole problem.
-        return exercise === exact || (exercise === reference.number && !reference.exactBooks.has(q.book));
-      }
-      return exercise.replace(/\s*\(.*$/, "") === reference.number;
-    } else {
-      const text = hasHan(needle) ? searchTextZh?.[q.id]?.toLowerCase() : q.t?.toLowerCase() ?? searchText?.[q.id];
-      if (!q.id.toLowerCase().includes(needle) && !text?.includes(needle)) return false;
-    }
-  }
-  return true;
+  return searchMatches(q);
 }
 
 function refilter(keepId) {
@@ -871,15 +1023,26 @@ function searchMessage() {
     if (chinese ? searchLoadZh : searchLoad) return t("searchIndexLoading");
     if (chinese ? searchFailedZh : searchFailed) return t("searchIndexFailed");
   }
+  if (!state.cards.length && state.search && state.all.some(searchMatches)) return t("searchOutside");
+  if (!state.cards.length && state.search) return t("noMatch");
   if (!state.cards.length && state.labsOnly) return t("noLabs");
   if (!state.cards.length) return t(state.reviewedOnly ? "noReviewed" : "noMatch");
   const count = t("searchCount", num(state.cards.length));
-  const includesParent = reference?.subpart && state.cards.some(q => normalizeExercise(q.ex) === reference.number);
+  const includesParent = reference?.parents && state.cards.some(q => reference.parents.has(q));
   return includesParent ? count + " · " + t("searchParent") : count;
 }
 
 function emptyResults() {
   const message = searchMessage();
+  if (message === t("searchOutside")) {
+    if (state.reviewedOnly && state.all.some(q => matches(q, { reviewedOnly: false }))) {
+      return `<p class="empty">${message} <button type="button" class="btn" id="clear-reviewed">${t("clearReviewed")}</button></p>`;
+    }
+    if (state.labsOnly && state.all.some(q => matches(q, { labsOnly: false }))) {
+      return `<p class="empty">${message} <button type="button" class="btn" id="clear-labs">${t("clearLabs")}</button></p>`;
+    }
+    return `<p class="empty">${message} <button type="button" class="btn" id="clear-search-filters">${t("searchAll")}</button></p>`;
+  }
   if (state.labsOnly && message === t("noLabs")) {
     return `<p class="empty">${message} <button type="button" class="btn" id="clear-labs">${t("clearLabs")}</button></p>`;
   }
@@ -889,13 +1052,11 @@ function emptyResults() {
 }
 
 function searchExcerpt(q) {
-  const text = (hasHan(state.search) || lang === "zh" ? searchTextZh?.[q.id] : undefined) ?? q.t ?? searchText?.[q.id];
-  if (!text) return "";
-  const line = text.replace(/^#[^\r\n]*[\r\n]+/, "")
-    .replace(/!\[([^\]]*)\]\([^)]+\)/g, "$1")
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
-    .replace(/\s+/g, " ").trim();
-  const at = Math.max(0, line.toLowerCase().indexOf(state.search.toLowerCase()) - 24);
+  const reference = searchReference(state.search);
+  const doc = searchDocument(q, usesChineseIndex(state.search));
+  if (!doc) return "";
+  const { line } = doc;
+  const at = reference ? 0 : Math.max(0, matchOffset(doc) - 24);
   const end = at + 100;
   return `${at ? "…" : ""}${line.slice(at, end)}${line.length > end ? "…" : ""}`;
 }
@@ -921,6 +1082,7 @@ function renderSearchResults() {
   if (focused) [...list.querySelectorAll("button")].find((button) => button.dataset.searchId === focused)?.focus({ preventScroll: true });
   $("search-more").hidden = state.cards.length <= searchLimit;
   $("search-retry").hidden = message !== t("searchIndexFailed");
+  $("search-all").hidden = message !== t("searchOutside");
 }
 
 function updateSearchCurrent() {
@@ -971,7 +1133,7 @@ function renderChapterPicker() {
   trigger.setAttribute("aria-label", selected?.textContent || t("allChapters"));
   trigger.setAttribute("aria-expanded", String(!menu.hidden));
   menu.innerHTML = [...select.options].map((option) =>
-    `<button type="button" role="option" class="custom-select-option${option.value === select.value ? " is-selected" : ""}" data-chapter-value="${esc(option.value)}" aria-selected="${option.value === select.value}">${esc(option.textContent)}</button>`
+    `<button type="button" role="option" class="custom-select-option${option.value === select.value ? " is-selected" : ""}" data-chapter-value="${esc(option.value)}"${option.disabled ? " disabled" : ""} aria-selected="${option.value === select.value}">${esc(option.textContent)}</button>`
   ).join("");
 
   const questions = $("chapter-question");
@@ -1006,6 +1168,16 @@ function problemTitle(q) {
   return `${bookName(q.book)} · ${t("exercise", number)}`;
 }
 
+function readerFilters() {
+  const search = new URLSearchParams({ scope: state.scope });
+  if (state.chapter) search.set("chapter", state.chapter);
+  if (state.level !== "all") search.set("level", state.level);
+  if (state.reviewedOnly) search.set("reviewed", "1");
+  if (state.labsOnly) search.set("labs", "1");
+  if (!state.focus) search.set("view", "list");
+  return search;
+}
+
 function syncUrl() {
   const q = state.cards[state.index];
   document.title = q ? `${q.id} · ${problemTitle(q)} · Analog Bibles` : "Analog Bibles";
@@ -1013,18 +1185,15 @@ function syncUrl() {
   state.studyQuestionId = q?.id;
   updateSearchCurrent();
   if (state.chapter) $("chapter-question").value = q?.id || "";
-  const search = new URLSearchParams({ scope: state.scope });
-  if (state.chapter) search.set("chapter", state.chapter);
-  if (state.level !== "all") search.set("level", state.level);
-  if (state.reviewedOnly) search.set("reviewed", "1");
-  if (state.labsOnly) search.set("labs", "1");
+  const search = readerFilters();
   if (q) search.set("id", q.id);
+  else if (pendingSearchId) search.set("id", pendingSearchId);
   search.set("lang", lang);
   if (state.studyMode) search.set("study", "1");
-  if (!state.focus) search.set("view", "list");
   // Keep campaign attribution without carrying over obsolete review credentials.
   for (const [key, value] of params) if (key.startsWith("utm_")) search.append(key, value);
-  history.replaceState(null, "", "/browse?" + search);
+  // Keep the free-form query private to this history entry.
+  history.replaceState(state.search ? { readerSearch: state.search } : null, "", "/browse?" + search);
   const readingView = $("reading-view");
   readingView.textContent = t(state.focus ? "multipleQuestions" : "singleQuestion");
   readingView.title = t("readingViewTitle", state.focus);
@@ -1080,6 +1249,7 @@ function updateSolutionVisibility(card) {
       search.set("study", "1");
       if (!hidden) search.set("reference", "1");
     }
+    for (const [key, value] of readerFilters()) search.set(key, value);
     simulation.href = "/sim/?" + search;
   }
   if (hidden) {
@@ -2338,7 +2508,6 @@ $("goto").addEventListener("keydown", (event) => {
     return;
   }
   openNavigation(true);
-  $("search").value = value;
   setSearch(value);
 });
 $("goto").addEventListener("focus", (event) => event.target.select());
@@ -2383,6 +2552,17 @@ document.addEventListener("click", async (event) => {
   if (target.closest("[data-solution-hidden] :is(.solution-tabs, .solution-content, .export-menu)")) {
     event.preventDefault();
     return;
+  }
+  // Pass only an opaque, per-tab lookup key to the lab. A copied link
+  // without the matching session still opens the same question and filters.
+  if (target.matches("[data-simulation]") && state.search) {
+    try {
+      const url = new URL(target.href);
+      const token = crypto.randomUUID();
+      sessionStorage.setItem("ab.labSearch", JSON.stringify({ token, id: url.searchParams.get("q"), query: state.search }));
+      url.searchParams.set("returnKey", token);
+      target.href = url.href;
+    } catch { /* storage unavailable: filters still travel in the link */ }
   }
   if (target.dataset.proxy) {
     // Phone menu: the same action as the toolbar button it stands in for.
@@ -2444,6 +2624,11 @@ document.addEventListener("click", async (event) => {
   } else if (target.dataset.downloadImage) {
     event.preventDefault();
     downloadImage(target.dataset.downloadImage);
+  } else if (target.id === "clear-search-filters" || target.id === "search-all") {
+    Object.assign(state, { scope: "all", chapter: "", level: "all", reviewedOnly: false, labsOnly: false });
+    refilter();
+    render(state.index);
+    $("search").focus();
   } else if (target.id === "clear-reviewed") {
     setFilter("reviewedOnly", false);
   } else if (target.id === "clear-labs") {
@@ -2484,6 +2669,7 @@ $("zoom").addEventListener("click", () => { $("zoom").hidden = true; });
 
 document.addEventListener("keydown", (event) => {
   if (event.metaKey || event.ctrlKey || event.altKey) return;
+  if (event.isComposing || event.keyCode === 229) return;
   // Dialog controls work while loading, and own Escape before reader shortcuts.
   const activeDialog = document.querySelector("dialog[open]");
   if (activeDialog) {
@@ -2494,6 +2680,12 @@ document.addEventListener("keydown", (event) => {
       if (activeDialog === navigationDialog) closeNavigation();
       else activeDialog.close();
     }
+    return;
+  }
+  if (event.key === "Escape" && event.target === $("search") && (event.target.value || state.search)) {
+    event.preventDefault();
+    event.target.value = "";
+    setSearch("");
     return;
   }
   if (!state.ready) return;
@@ -2558,24 +2750,51 @@ document.addEventListener("keydown", (event) => {
 });
 
 let searchTimer;
+let composingSearch = false;
+let pendingSearchId;
+
+// A cold index temporarily produces an empty list. Retain the selected
+// question until we can decide if it belongs to the new results.
+function applySearch(value, keepId) {
+  state.search = value.trim().slice(0, SEARCH_MAX);
+  searchLimit = SEARCH_PAGE_SIZE;
+  pendingSearchId = undefined;
+  if (state.search) {
+    const chinese = usesChineseIndex(state.search);
+    if (!searchReference(state.search) && !(chinese ? searchTextZh : searchText || state.all[0]?.t)) {
+      pendingSearchId = keepId;
+    }
+    loadSearch(chinese);
+  }
+  refilter(keepId);
+}
+
 function setSearch(value) {
   clearTimeout(searchTimer);
+  value = value.slice(0, SEARCH_MAX);
+  $("search").value = value;
   if (!state.ready) return;
-  state.search = value.trim();
-  searchLimit = SEARCH_PAGE_SIZE;
-  if (state.search) loadSearch(usesChineseIndex(state.search));
-  refilter(state.cards[state.index]?.id);
+  applySearch(value, state.cards[state.index]?.id ?? pendingSearchId);
   render(state.index);
 }
 
 $("search").addEventListener("focus", () => {
-  if (!state.search) loadSearch();
+  if (!state.search && !composingSearch) loadSearch();
+});
+$("search").addEventListener("compositionstart", () => {
+  composingSearch = true;
+  clearTimeout(searchTimer);
 });
 $("search").addEventListener("input", (event) => {
   clearTimeout(searchTimer);
-  if (!event.isComposing) searchTimer = setTimeout(() => setSearch(event.target.value), 150);
+  if (!event.isComposing && !composingSearch && event.target.value.trim() !== state.search) {
+    searchTimer = setTimeout(() => setSearch(event.target.value), 150);
+  }
 });
-$("search").addEventListener("compositionend", (event) => setSearch(event.target.value));
+$("search").addEventListener("compositionend", (event) => {
+  composingSearch = false;
+  setSearch(event.target.value);
+});
 
 function setFilter(key, enabled) {
   state[key] = enabled;
@@ -2587,6 +2806,7 @@ $("reviewed-only").addEventListener("change", (event) => setFilter("reviewedOnly
 $("labs-only").addEventListener("change", (event) => setFilter("labsOnly", event.target.checked));
 
 function selectChapter(chapter) {
+  if (chapter && chapter !== state.chapter && !chapterChoices().get(chapter)?.count) return;
   const current = state.cards[state.index]?.id;
   state.chapter = chapter;
   refilter(current);
@@ -2633,7 +2853,7 @@ chapterControl.addEventListener("keydown", (event) => {
 });
 chapterMenu.addEventListener("click", (event) => {
   const option = event.target.closest("[data-chapter-value]");
-  if (!option) return;
+  if (!option || option.disabled) return;
   const select = $("chapter-select");
   const restoreFocus = document.activeElement === option;
   setChapterMenu(false);
@@ -2976,9 +3196,24 @@ function renderMissingQuestion() {
   </div>`;
 }
 
+function restoreSearch() {
+  let query = window.history?.state?.readerSearch;
+  if (params.has("returnKey")) {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem("ab.labSearch"));
+      if (saved?.token === params.get("returnKey") && saved.id === params.get("id")) {
+        query = saved.query;
+        sessionStorage.removeItem("ab.labSearch");
+      }
+    } catch { /* storage unavailable */ }
+  }
+  if (typeof query === "string" && query.length <= SEARCH_MAX) $("search").value = query;
+}
+
 let indexReleaseCommit;
 (async () => {
   applyLanguage();
+  restoreSearch();
   try {
     // Only the hashed index loaded by the page is tied to its release commit.
     const index = window.AB?.indexP?.then((questions) => {
@@ -3012,6 +3247,10 @@ let indexReleaseCommit;
     refilter(wanted);
   }
   state.ready = true;
+  if (!composingSearch && $("search").value) {
+    clearTimeout(searchTimer);
+    applySearch($("search").value, wanted);
+  }
   if (!state.focus) renderFeed(wanted ? state.index : 0);
   else renderItem();
   // After the questions are up, so counting never delays the first paint.
