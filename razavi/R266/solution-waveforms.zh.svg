@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 728 575" role="img" aria-labelledby="title description">
+<title id="title">节点电压随时间变化</title>
+<desc id="description">Vₓ = 3.00 V；Vᵧ = 48.4 mV · 此示例中 M₁ 处于线性区</desc>
+<rect width="728" height="575" fill="#ffffff"/>
+<g font-family="Arial, Microsoft YaHei, sans-serif">
+<text x="26.000" y="37.000" text-anchor="start" font-size="25" fill="#17283b" >节点电压随时间变化</text>
+<text x="26.000" y="66.000" text-anchor="start" font-size="16" fill="#43596b" >此示例中 M₁ 处于线性区</text>
+<text x="116.000" y="95.000" text-anchor="start" font-size="16" fill="#185596" >Vₓ = 3.00 V</text>
+<line x1="116.000" y1="252.000" x2="678.000" y2="252.000" stroke="#dbe4ec" stroke-width="1"/><text x="103.000" y="257.000" text-anchor="end" font-size="15" fill="#17283b" >0</text>
+<line x1="116.000" y1="208.061" x2="678.000" y2="208.061" stroke="#dbe4ec" stroke-width="1"/><text x="103.000" y="213.061" text-anchor="end" font-size="15" fill="#17283b" >1</text>
+<line x1="116.000" y1="164.121" x2="678.000" y2="164.121" stroke="#dbe4ec" stroke-width="1"/><text x="103.000" y="169.121" text-anchor="end" font-size="15" fill="#17283b" >2</text>
+<line x1="116.000" y1="120.182" x2="678.000" y2="120.182" stroke="#dbe4ec" stroke-width="1"/><text x="103.000" y="125.182" text-anchor="end" font-size="15" fill="#17283b" >3</text>
+<line x1="116.000" y1="107.000" x2="116.000" y2="252.000" stroke="#e3eaf0" stroke-width="1"/><text x="116.000" y="274.000" text-anchor="middle" font-size="15" fill="#17283b" >0</text>
+<line x1="256.500" y1="107.000" x2="256.500" y2="252.000" stroke="#e3eaf0" stroke-width="1"/><text x="256.500" y="274.000" text-anchor="middle" font-size="15" fill="#17283b" >25</text>
+<line x1="397.000" y1="107.000" x2="397.000" y2="252.000" stroke="#e3eaf0" stroke-width="1"/><text x="397.000" y="274.000" text-anchor="middle" font-size="15" fill="#17283b" >50</text>
+<line x1="537.500" y1="107.000" x2="537.500" y2="252.000" stroke="#e3eaf0" stroke-width="1"/><text x="537.500" y="274.000" text-anchor="middle" font-size="15" fill="#17283b" >75</text>
+<line x1="678.000" y1="107.000" x2="678.000" y2="252.000" stroke="#e3eaf0" stroke-width="1"/><text x="678.000" y="274.000" text-anchor="middle" font-size="15" fill="#17283b" >100</text>
+
+<line x1="116.000" y1="252.000" x2="678.000" y2="252.000" stroke="#32475a" stroke-width="1.4"/>
+<line x1="116.000" y1="252.000" x2="116.000" y2="107.000" stroke="#32475a" stroke-width="1.4"/>
+
+<path d="M116.000 120.182 L678.000 120.182" fill="none" stroke="#185596" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="116.000" cy="120.182" r="4.1" fill="white" stroke="#185596" stroke-width="2.4"/>
+
+<text x="397.000" y="301.000" text-anchor="middle" font-size="16" fill="#17283b" >时间 t（ns）</text>
+<text x="48.000" y="179.000" text-anchor="middle" font-size="17" fill="#17283b" transform="rotate(-90 48 179)" dominant-baseline="middle">Vₓ (V)</text>
+<text x="116.000" y="325.000" text-anchor="start" font-size="16" fill="#9b421a" >Vᵧ = 48.4 mV</text>
+<line x1="116.000" y1="482.000" x2="678.000" y2="482.000" stroke="#dbe4ec" stroke-width="1"/><text x="103.000" y="487.000" text-anchor="end" font-size="15" fill="#17283b" >0</text>
+<line x1="116.000" y1="433.667" x2="678.000" y2="433.667" stroke="#dbe4ec" stroke-width="1"/><text x="103.000" y="438.667" text-anchor="end" font-size="15" fill="#17283b" >0.02</text>
+<line x1="116.000" y1="385.333" x2="678.000" y2="385.333" stroke="#dbe4ec" stroke-width="1"/><text x="103.000" y="390.333" text-anchor="end" font-size="15" fill="#17283b" >0.04</text>
+<line x1="116.000" y1="337.000" x2="678.000" y2="337.000" stroke="#dbe4ec" stroke-width="1"/><text x="103.000" y="342.000" text-anchor="end" font-size="15" fill="#17283b" >0.06</text>
+<line x1="116.000" y1="337.000" x2="116.000" y2="482.000" stroke="#e3eaf0" stroke-width="1"/><text x="116.000" y="504.000" text-anchor="middle" font-size="15" fill="#17283b" >0</text>
+<line x1="256.500" y1="337.000" x2="256.500" y2="482.000" stroke="#e3eaf0" stroke-width="1"/><text x="256.500" y="504.000" text-anchor="middle" font-size="15" fill="#17283b" >25</text>
+<line x1="397.000" y1="337.000" x2="397.000" y2="482.000" stroke="#e3eaf0" stroke-width="1"/><text x="397.000" y="504.000" text-anchor="middle" font-size="15" fill="#17283b" >50</text>
+<line x1="537.500" y1="337.000" x2="537.500" y2="482.000" stroke="#e3eaf0" stroke-width="1"/><text x="537.500" y="504.000" text-anchor="middle" font-size="15" fill="#17283b" >75</text>
+<line x1="678.000" y1="337.000" x2="678.000" y2="482.000" stroke="#e3eaf0" stroke-width="1"/><text x="678.000" y="504.000" text-anchor="middle" font-size="15" fill="#17283b" >100</text>
+
+<line x1="116.000" y1="482.000" x2="678.000" y2="482.000" stroke="#32475a" stroke-width="1.4"/>
+<line x1="116.000" y1="482.000" x2="116.000" y2="337.000" stroke="#32475a" stroke-width="1.4"/>
+
+<path d="M116.000 365.049 L678.000 365.049" fill="none" stroke="#9b421a" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="116.000" cy="365.049" r="4.1" fill="white" stroke="#9b421a" stroke-width="2.4"/>
+
+<text x="397.000" y="531.000" text-anchor="middle" font-size="16" fill="#17283b" >时间 t（ns）</text>
+<text x="48.000" y="409.000" text-anchor="middle" font-size="17" fill="#17283b" transform="rotate(-90 48 409)" dominant-baseline="middle">Vᵧ (V)</text>
+<text x="26.000" y="550.000" text-anchor="start" font-size="14" fill="#43596b" >β = 2.68 mA/V² · 两支路均取 R₁ = 10 kΩ</text>
+<text x="678" y="37" text-anchor="end" font-size="16" fill="#43596b">λ ≈ 0</text>
+</g>
+</svg>

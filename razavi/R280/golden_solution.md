@@ -5,7 +5,7 @@
 $R_{on} = \dfrac{1}{\mu C_d\frac{W}{L}V_T\exp\!\left(\frac{V_{GS}-V_{TH}}{V_T}\right)}$.
 
 - With $V_{DS} \ll V_T$: $1 - \exp(-V_{DS}/V_T) \approx V_{DS}/V_T$, so $I_D \approx \mu C_d\frac{W}{L}V_T\exp\!\left(\frac{V_{GS}-V_{TH}}{V_T}\right)V_{DS}$, linear in $V_{DS}$.
-- $R_{on} = V_{DS}/I_D$ as above; it falls exponentially (by $e$ per $V_T$) as $V_{GS}$ rises.
+- $R_{on} = \lim_{V_{DS}\to0}V_{DS}/I_D$ as above; it falls exponentially (by $e$ per $V_T$) as $V_{GS}$ rises.
 
 ## Grading notes
 

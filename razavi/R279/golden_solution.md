@@ -2,10 +2,11 @@
 
 ## Reference answer
 
-- Initial value: $V_{out}(0) = V_{DD} - |V_{GS3}| = V_{DD} - |V_{THP}| - \sqrt{I_{SS}/[\mu_pC_{ox}(W/L)_3]}$ (with equal inputs the circuit is balanced and $V_{out} = V_X$; $C_L$ keeps $V_{out}$ continuous at $t = 0^+$).
-- Final value: $V_{out}(\infty) = V_{out}(0) - g_{m1}(r_{O2}\|r_{O4})\Delta V$ (more precisely times $\frac{2g_{m4}r_{O4}+1}{2(g_{m4}r_{O4}+1)}$); the output moves down because the gate of $M_1$ went down.
-- Time constant: $\tau = (r_{O2}\|r_{O4})C_L$, the output resistance of the five-transistor OTA times $C_L$; $V_{out}(t) = V_{out}(0) - g_{m1}(r_{O2}\|r_{O4})\Delta V(1 - e^{-t/\tau})$.
-- In terms of bias: $g_{m1} = \sqrt{\mu_nC_{ox}(W/L)_1I_{SS}}$, $r_{O2}\|r_{O4} = \dfrac{2}{(\lambda_n+\lambda_p)I_{SS}}$.
+Let $S=|V_{SG3}|$ and $\beta_p=\mu_p C_{ox}(W/L)_3$. Each matched saturated branch carries $I_{SS}/2$, giving $V_Q=V_X=V_{DD}-S$. With channel-length modulation solve $I_{SS}=\beta_p(S-|V_{THP}|)^2(1+\lambda_p S)$ for $S$. Omitting the modulation factor in the dc current gives $S\approx |V_{THP}|+\sqrt{I_{SS}/\beta_p}$.
+- Capacitor continuity gives $V_{out}(0^+)=V_Q$. The input falls by $\Delta V$, giving the final value $V_Q-A_v\Delta V$.
+- $A_v=g_{m1}(r_{O2}\|r_{O4})(2g_{m4}r_{O4}+1)/[2(g_{m4}r_{O4}+1)]$. For $g_{m4}\gg g_{o2},g_{o4}$, $A_v\approx g_{m1}(r_{O2}\|r_{O4})$, $R_{out}\approx r_{O2}\|r_{O4}$.
+
+$$V_{out}(t)=V_Q-A_v\Delta V(1-e^{-t/\tau}),\qquad \tau=R_{out}C_L.$$
 
 ## Grading notes
 

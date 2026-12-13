@@ -1,1 +1,14 @@
-Sketch $V_X$ and $V_Y$ as a function of time for the circuit shown in [Fig. 1]. At $t = 0$ the voltage across $C_1$ is $V_0 > 0$ with the polarity shown. Assume the transistors are identical, $V_{DD} = 3$ V, and use the square-law model with $\lambda = 0$; NMOS $V_{TH} = 0.7$ V (sources and bulks grounded). $V_0$, $R_1$, $C_1$ and the device size are not specified; describe the waveforms in terms of them ($\beta = \mu_nC_{ox}W/L$).
+Sketch $V_X$ and $V_Y$ as a function of time for the circuit in Fig. 5.59(c). Assume the transistors in the circuit are identical.
+
+### Textbook defaults
+
+Unless otherwise stated, assume that $V_{DD}=3$ V where necessary. All device dimensions are effective values and in microns.
+
+Table 2.1: NMOS parameters applicable to this problem.
+
+| Parameter | Meaning | Value | Unit |
+|---|---|---|---|
+| VTO | threshold voltage with zero $V_{SB}$ | 0.7 | V |
+| UO | channel mobility | 350 | $\mathrm{cm}^2/\mathrm{V}/\mathrm{s}$ |
+| TOX | gate-oxide thickness | 9e−9 | m |
+| LAMBDA | channel-length modulation coefficient | 0.1 | $\mathrm{V}^{-1}$ |

@@ -1,1 +1,14 @@
-Sketch $V_X$ and $V_Y$ as a function of time for the circuit shown in [Fig. 1]. At $t = 0$ the voltage across $C_1$ is $V_0 > 0$ with the polarity shown ($C_1$ connects the source of $M_2$, at its minus terminal, to the gate node, at its plus terminal). Assume the transistors are identical, $V_{DD} = 3$ V, and use the square-law model with $\lambda = 0$; NMOS $V_{TH0} = 0.7$ V, $\gamma = 0.45\ \mathrm{V^{1/2}}$, $2|\phi_F| = 0.9$ V; bulks at ground. $V_0$ (assume $V_0 < V_{DD}$), $R_1$, $C_1$ and the device size are not specified.
+Sketch $V_X$ and $V_Y$ as a function of time for the circuit in Fig. 5.59(e). Assume the transistors in the circuit are identical.
+
+### Textbook defaults
+
+Unless otherwise stated, assume that $V_{DD}=3$ V where necessary. All device dimensions are effective values and in microns.
+
+Table 2.1: NMOS parameters applicable to this problem.
+
+| Parameter | Meaning | Value | Unit |
+|---|---|---|---|
+| VTO | threshold voltage with zero $V_{SB}$ | 0.7 | V |
+| UO | channel mobility | 350 | $\mathrm{cm}^2/\mathrm{V}/\mathrm{s}$ |
+| TOX | gate-oxide thickness | 9e−9 | m |
+| LAMBDA | channel-length modulation coefficient | 0.1 | $\mathrm{V}^{-1}$ |

@@ -1,1 +1,16 @@
-Sketch $V_X$ and $V_Y$ as a function of time for the circuit shown in [Fig. 1]. In this circuit $C_1$ is connected between node Y and the bulk (body) terminal of $M_1$, and at $t = 0$ the voltage across $C_1$ is $V_{DD}$, positive at Y, as shown; assume node Y starts at $V_{DD}$ (bulk of $M_1$ at 0 V). Node Y has no other connection besides the drain of $M_3$. Assume the transistors are identical, $I_{REF}$ is ideal, $V_{DD} = 3$ V, and $V_b$ is a constant bias. Use the square-law model with $\lambda = 0$; NMOS $V_{TH0} = 0.7$ V, $\gamma = 0.45\ \mathrm{V^{1/2}}$, $2|\phi_F| = 0.9$ V; the bulk of $M_2$ and $M_3$ is at ground. Device size, $I_{REF}$ and $V_b$ are not specified.
+Sketch $V_X$ and $V_Y$ as a function of time for the circuit in Fig. 5.60(c). Assume the transistors in the circuit are identical.
+
+### Textbook defaults
+
+Unless otherwise stated, assume that $V_{DD}=3$ V where necessary. All device dimensions are effective values and in microns.
+
+Table 2.1: NMOS parameters applicable to this problem.
+
+| Parameter | Meaning | Value | Unit |
+|---|---|---|---|
+| VTO | threshold voltage with zero $V_{SB}$ | 0.7 | V |
+| GAMMA | body-effect coefficient | 0.45 | $\mathrm{V}^{1/2}$ |
+| PHI | $2\Phi_F$ | 0.9 | V |
+| UO | channel mobility | 350 | $\mathrm{cm}^2/\mathrm{V}/\mathrm{s}$ |
+| TOX | gate-oxide thickness | 9e−9 | m |
+| LAMBDA | channel-length modulation coefficient | 0.1 | $\mathrm{V}^{-1}$ |

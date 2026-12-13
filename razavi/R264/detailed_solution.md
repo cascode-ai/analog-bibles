@@ -1,104 +1,64 @@
 # Detailed solution - R264
 
-**Approach.** Node X holds only $C_1$, the diode-connected $M_2$ and the gate of $M_1$, and there is no current source: $C_1$ discharges through $M_2$, whose current follows the square law in $V_X$. Solve that nonlinear differential equation exactly. $M_1$ has the same gate–source voltage as $M_2$, so it mirrors the decaying discharge current into $R_1$, which gives $V_Y(t)$.
+### Capacitor discharge at X
 
-### Step 1 — The trivial case $V_0 \le V_{TH}$
+In Fig. 5.59(c), $C_1$ connects X to ground, $M_2$ has its gate and drain at X, and X also drives the gate of $M_1$. Both sources are grounded. Use $\lambda\approx0$, $\beta=\mu_n C_{\rm ox}(W/L)$ and $V_T=0.7\,\mathrm V$. With no subthreshold current, if $V_X(0)=V_0\le V_T$, the capacitor voltage stays at $V_0$ and the unloaded node Y stays at $V_{DD}$.
 
-If $V_0 \le V_{TH}$, both transistors are off from the start (square law, no subthreshold current), so nothing discharges $C_1$:
-
-$$V_X(t) = V_0, \qquad V_Y(t) = V_{DD} \quad\text{(no current in } R_1).$$
-
-From here on assume $V_0 > V_{TH}$.
-
-### Step 2 — The discharge equation for $V_X$
-
-The only current leaving the capacitor is $M_2$'s drain current, and the diode-connected $M_2$ is saturated whenever it conducts ($\lambda = 0$, $V_{TH} = 0.7$ V):
-
-$$-C_1\frac{dV_X}{dt} = I_{D2} = \frac{\beta}{2}\left(V_X - V_{TH}\right)^2 .$$
-
-With the overdrive $u = V_X - V_{TH}$, $u(0) = V_0 - V_{TH}$ and $du = dV_X$:
-
-$$\frac{du}{dt} = -\frac{\beta}{2C_1}u^2 .$$
-
-### Step 3 — Solving it
-
-Separating variables and integrating from 0 to $t$:
+For $V_0>V_T$, only $M_2$ draws current from X. Its diode connection guarantees saturation while it conducts. Setting $u=V_X-V_T$ gives $C_1\,du/dt=-\beta u^2/2$. Separating variables from $u(0)=V_0-V_T$,
 
 $$
-\begin{aligned}
-\frac{du}{u^2} &= -\frac{\beta}{2C_1}\,dt\\
-\left[-\frac{1}{u}\right]_{u(0)}^{u(t)} &= -\frac{\beta}{2C_1}\,t\\
-\frac{1}{u(t)} &= \frac{1}{V_0 - V_{TH}} + \frac{\beta t}{2C_1}\\
-u(t) &= \frac{V_0 - V_{TH}}{1 + \dfrac{\beta(V_0 - V_{TH})}{2C_1}t} .
-\end{aligned}
+\frac{1}{u(t)}-\frac{1}{V_0-V_T}=\frac{\beta t}{2C_1}.
 $$
 
-So
-
-$$V_X(t) = V_{TH} + \frac{V_0 - V_{TH}}{1 + t/\tau}, \qquad \tau = \frac{2C_1}{\beta(V_0 - V_{TH})}.$$
-
-**Shape.** $V_X$ starts at $V_0$ and falls fast at first, with initial slope
-
-$$\left.\frac{dV_X}{dt}\right|_{0} = -\frac{V_0 - V_{TH}}{\tau} = -\frac{\beta(V_0 - V_{TH})^2}{2C_1} = -\frac{I_{D2}(0)}{C_1}.$$
-
-It then slows down and approaches **$V_{TH}$, not zero**, as $1/t$, never quite reaching it in the square-law model. The decay is hyperbolic, not exponential, because the discharge conductance $g_m = \beta u$ falls with $u$.
-
-### Step 4 — $M_1$'s current and $V_Y(t)$
-
-$M_1$ has the same gate–source voltage as $M_2$, so while saturated it carries the same current:
-
-$$I_{D1}(t) = \frac{\beta}{2}\left(V_X - V_{TH}\right)^2 = \frac{\beta}{2}\frac{(V_0 - V_{TH})^2}{(1 + t/\tau)^2},$$
-
-$$V_Y(t) = V_{DD} - R_1I_{D1}(t) = V_{DD} - \frac{R_1\beta(V_0 - V_{TH})^2}{2\,(1 + t/\tau)^2}.$$
-
-- **Initial value:** $V_Y(0) = V_{DD} - R_1\tfrac{\beta}{2}(V_0 - V_{TH})^2$, a low value.
-- **Then** $V_Y$ **rises toward $V_{DD}$** as the mirrored current dies out, quickly at first and then with a slow $1/t^2$ tail.
-
-**Saturation check for $M_1$.** It needs $V_Y \ge V_X - V_{TH} = u$. If $V_{DD} - R_1\tfrac{\beta}{2}(V_0 - V_{TH})^2 < V_0 - V_{TH}$ (large $R_1$ or large $V_0$), $M_1$ starts in **triode**, and $V_Y$ starts even lower, at the solution of
-
-$$\frac{V_{DD} - V_Y}{R_1} = \beta\left[(V_X - V_{TH})V_Y - \tfrac12V_Y^2\right].$$
-
-As $u$ shrinks, $M_1$ moves back into saturation and the formula above takes over; either way $V_Y$ rises monotonically toward $V_{DD}$. $M_1$ in triode does not affect $V_X$, which depends only on $C_1$ and $M_2$.
-
-### Step 5 — Numerical example
-
-Take $\beta = 2.68\ \mathrm{mA/V^2}$ ($W/L = 10/0.5$, $\mu_nC_{ox} = 134\ \mu\mathrm{A/V^2}$), $C_1 = 10$ pF, $V_0 = 1.5$ V and $R_1 = 2\ \mathrm{k}\Omega$:
+Therefore
 
 $$
-\begin{aligned}
-V_0 - V_{TH} &= 0.8\ \mathrm{V},\\
-\tau &= \frac{2(10\ \mathrm{pF})}{(2.68\ \mathrm{mA/V^2})(0.8\ \mathrm{V})} = \frac{20\times10^{-12}}{2.144\times10^{-3}}\ \mathrm{s} = 9.33\ \mathrm{ns},\\
-I_{D1}(0) &= \tfrac12(2.68\ \mathrm{mA/V^2})(0.8\ \mathrm{V})^2 = 0.858\ \mathrm{mA},\\
-V_Y(0) &= 3 - (2\ \mathrm{k}\Omega)(0.858\ \mathrm{mA}) = 1.28\ \mathrm{V} \ \ (> 0.8\ \mathrm{V}, \text{ so } M_1 \text{ is saturated}).
-\end{aligned}
+V_X(t)=V_T+\frac{V_0-V_T}{1+t/\tau},\qquad
+\tau=\frac{2C_1}{\beta(V_0-V_T)}.
 $$
 
-| $t$ | $1 + t/\tau$ | $V_X$ (V) | $I_{D1}$ | $V_Y$ (V) |
-|---|---|---|---|---|
-| 0 | 1 | 1.500 | 858 μA | 1.28 |
-| 4.7 ns ($\tau/2$) | 1.5 | 1.233 | 381 μA | 2.24 |
-| 9.3 ns ($\tau$) | 2 | 1.100 | 214 μA | 2.57 |
-| 18.7 ns ($2\tau$) | 3 | 0.967 | 95 μA | 2.81 |
-| 47 ns ($5\tau$) | 6 | 0.833 | 24 μA | 2.95 |
-| 93 ns ($10\tau$) | 11 | 0.773 | 7.1 μA | 2.99 |
+The initial slope is $-\beta(V_0-V_T)^2/(2C_1)$. As $u$ decreases, the current falls quadratically, so $V_X-V_T$ tends to zero as $1/t$.
 
-For example, at $t = \tau$: $V_X = 0.7 + 0.8/2 = 1.1$ V, $I_{D1} = 858\ \mu\mathrm{A}/2^2 = 214\ \mu\mathrm{A}$, and $V_Y = 3 - (2\ \mathrm{k}\Omega)(214\ \mu\mathrm{A}) = 2.57$ V.
+### Load line at Y
 
-With $R_1 = 10\ \mathrm{k}\Omega$ instead, $M_1$ would start in triode at $V_Y(0) \approx 0.15$ V and return to saturation when $u = 0.437$ V, i.e. at $1 + t/\tau = 0.8/0.437 = 1.83$, about $0.8\tau$; after that it follows the same kind of rising curve.
+The output branch obeys $(V_{DD}-V_Y)/R_1=I_{D1}$. While $M_1$ is saturated it copies the current of $M_2$. Its saturation trial is $Y_{\rm sat}=V_{DD}-R_1\beta u^2/2$ and requires $Y_{\rm sat}\ge u$. If $Y_{\rm sat}<u$, solve the triode quadratic
 
-### Result
+$$
+V_{DD}-V_Y=a(uV_Y-V_Y^2/2),\qquad a=R_1\beta.
+$$
 
-For $V_0 > V_{TH}$:
+Rewriting this in standard quadratic form gives
 
-$$V_X(t) = V_{TH} + \frac{V_0 - V_{TH}}{1 + t/\tau}, \qquad \tau = \frac{2C_1}{\beta(V_0 - V_{TH})},$$
+$$
+\frac{a}{2}V_Y^2-(1+au)V_Y+V_{DD}=0.
+$$
 
-- **$V_X$** starts at $V_0$ and decays toward $V_{TH} = 0.7$ V (not toward 0) as the diode-connected $M_2$ discharges $C_1$: fast at first, then slowly, never quite reaching $V_{TH}$ in the square-law model.
-- **$V_Y$** starts low, at $V_{DD} - R_1\tfrac{\beta}{2}(V_0 - V_{TH})^2$ (or lower, with $M_1$ in triode, if that value would be below $V_0 - V_{TH}$), and rises toward $V_{DD}$ as $M_1$'s mirrored current $\tfrac{\beta}{2}(V_X - V_{TH})^2 = \tfrac{\beta}{2}(V_0 - V_{TH})^2/(1 + t/\tau)^2$ dies out.
+Taking the smaller physical root ($0<V_Y<u$) and rationalizing the numerator to avoid subtracting nearly equal quantities yields
 
-If $V_0 \le V_{TH}$, nothing happens: $V_X = V_0$ and $V_Y = V_{DD}$ for all $t$.
+$$
+V_Y=\frac{(1+au)-\sqrt{(1+au)^2-2aV_{DD}}}{a}=\frac{2V_{DD}}{1+au+\sqrt{(1+au)^2-2aV_{DD}}},\qquad a=R_1\beta.
+$$
 
-**Common mistake.** Letting $V_X$ decay to 0 V. The discharge path is the diode-connected $M_2$, which stops conducting at $V_X = V_{TH}$, so the capacitor creeps toward about 0.7 V ever more slowly.
+At the same $u$, $I_{D1}$ is smaller than $\beta u^2/2$ in triode, so the actual $V_Y=V_{DD}-R_1I_{D1}$ is higher than the saturation extrapolation. As $u$ decreases, $I_{D1}$ falls at each trial $V_Y$ and the load-line intersection rises. Any initial triode branch joins the saturation branch at $V_Y=u$, with $V_{DD}=u+R_1\beta u^2/2$. Differentiating $V_{DD}-V_Y=a(uV_Y-V_Y^2/2)$ implicitly with respect to $u$ gives
 
-**Common mistake.** Calling the decay exponential with an RC time constant. $M_2$'s current is proportional to $(V_X - V_{TH})^2$, which gives the hyperbolic $1/(1 + t/\tau)$ law, with a characteristic time that itself depends on the initial overdrive.
+$$
+\frac{dV_Y}{du}=-\frac{aV_Y}{1+a(u-V_Y)},
+$$
 
-**Common mistake.** Drawing $V_Y$ falling with time. $M_1$ copies $M_2$'s current, which is largest at $t = 0$ and then decays, so $V_Y$ *rises* back to $V_{DD}$.
+which equals $-au$ at $V_Y=u$ and matches the saturation derivative $dY_{\rm sat}/du=-au$. Because $u(t)$ is smooth, the left and right time slopes $dV_Y/dt=(dV_Y/du)(du/dt)$ are strictly equal across the boundary (a $C^1$ smooth S-shaped transition where concavity changes from upward to downward). The final voltage loss $V_{DD}-V_Y$ falls as $1/t^2$ in saturation.
+
+### Examples and waveforms
+
+From Table 2.1, $\mu_n=350\,\mathrm{cm^2/(V\cdot s)}=0.035\,\mathrm{m^2/(V\cdot s)}$ and $t_{\rm ox}=9\times10^{-9}\,\mathrm m$. With $\varepsilon_{\rm ox}=3.9\varepsilon_0\approx3.45\times10^{-11}\,\mathrm{F/m}$,
+
+$$
+\mu_n C_{\rm ox}=\mu_n\frac{\varepsilon_{\rm ox}}{t_{\rm ox}}\approx 134\,\mu\mathrm{A/V^2}.
+$$
+
+Choosing an illustrative aspect ratio $W/L=20$ gives $\beta=\mu_n C_{\rm ox}(W/L)\approx 2.68\,\mathrm{mA/V^2}$. Take $C_1=10\,\mathrm{pF}$, $V_0=1.50\,\mathrm V$, and $V_{DD}=3\,\mathrm V$. Then $u(0)=0.80\,\mathrm V$ and $\tau=9.328\,\mathrm{ns}$.
+
+- With $R_1=2\,\mathrm{k\Omega}$, $V_Y(0)=1.2848\,\mathrm V>0.80\,\mathrm V$. Saturation persists. At $t=\tau$, $u=0.40\,\mathrm V$, $V_X=1.100\,\mathrm V$ and $V_Y=2.5712\,\mathrm V$.
+- The solid traces use $R_1=10\,\mathrm{k\Omega}$. The saturated trial is $-5.576\,\mathrm V$ at $t=0$, while the triode root gives $V_Y(0)=0.14651\,\mathrm V$. Solving $3\,\mathrm V=u+(13.4\,\mathrm{V^{-1}})u^2$ gives $u=0.43732\,\mathrm V$. This occurs at $t=\tau(0.80\,\mathrm V/u-1)=7.74\,\mathrm{ns}$, where $(V_X,V_Y)=(1.13732,0.43732)\,\mathrm V$. At $16\,\mathrm{ns}$, the saturation load line gives $V_Y=1.83673\,\mathrm V$.
+- The dashed traces illustrate cutoff with $V_0=0.50\,\mathrm V$. They are horizontal at $0.50\,\mathrm V$ and $3.00\,\mathrm V$.
+
+![Time plots of V_X and V_Y, including cutoff](/q/R264/solution-waveforms.svg)

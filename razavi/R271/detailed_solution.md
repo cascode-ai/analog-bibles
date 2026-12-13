@@ -1,79 +1,55 @@
 # Detailed solution - R271
 
-**Approach.** $C_1$ links the n-well of the PMOS $M_3$ to the p-type bulk of the NMOS $M_1$. With $C_1$ uncharged, the two bulks start at the same potential, which opens a path of two forward-biased pn junctions in series with $C_1$ between $V_{DD}$ and ground; that path charges $C_1$ and temporarily forward-biases the bodies of both transistors. Meanwhile the positive-feedback loop $M_1 \to M_3 \to M_2 \to M_1$ latches, sending $V_X$ to $V_{DD}$, and $V_Y$ follows the body biases as they relax. The node capacitances of X and Y are taken as small (X, Y quasi-static) and the junctions are modelled as diodes (about 0.7 V at large current).
+**Approach:** Read the three-terminal MOS connections in Fig. 5.61(b): $C_1$ bridges node $Y$ (shared PMOS gate and $M_3$ drain) and node $X$ ($M_1$ gate and $M_2$ drain) with zero initial voltage difference. Formulate the differential–algebraic equations for the $C_1$-only model, solve explicitly for the common initial voltage $V_0 = V_X(0^+) = V_Y(0^+)$, track the two operating-region transitions as $V_X$ rises to $V_{DD}$ and $V_Y$ falls to the $M_3$/$M_1$ equilibrium, and verify the waveform numerically using Table 2.1 parameters.
 
-### Step 1 — $t = 0$: a forward-biased junction path charges $C_1$
+### Step 1 — Read the connections
 
-Follow the path from $V_{DD}$ to ground:
+Figure 5.61(b) uses standard three-terminal MOSFET symbols (bodies tied to their supply rails). The upper wire of capacitor $C_1$ connects to the shared gate of PMOS devices $M_2$ and $M_3$, which is tied to $M_3$'s drain at node $Y$. The lower wire of $C_1$ connects to the gate of NMOS $M_1$ and the drain of $M_2$ at node $X$. Defining $v = V_Y - V_X$, the marked initial capacitor voltage gives $v(0^+) = 0\ \mathrm{V}$, i.e., $V_Y(0^+) = V_X(0^+)$. That specifies the initial voltage difference; the common initial voltage level follows from instantaneous current balance in the startup model.
 
-$$V_{DD} \xrightarrow{\ \text{p+ source of } M_3 \to \text{n-well}\ } \text{plus plate of } C_1 \xrightarrow{\ C_1\ } \text{p-bulk of } M_1 \xrightarrow{\ \text{p-bulk} \to \text{n+ source of } M_1\ } \text{ground}.$$
+### Step 2 — Solve the transient with only $C_1$ storing charge
 
-Both junctions point "forward" along this path, and since $V_{C1} = 0$ their forward voltages add up to the full supply:
+Assume a stiff $V_{DD} = 3\ \mathrm{V}$ supply, negligible gate and junction leakage currents, and neglect parasitic node capacitances compared with $C_1$. Let $I_{D2}$ and $I_{D3}$ be the PMOS drain currents delivered into nodes $X$ and $Y$, and let $I_{D1}$ be the NMOS drain current drawn from node $Y$. Define the capacitor current $i_C = C_1\,dv/dt$ flowing from $Y$ to $X$. KCL at nodes $X$, $Y$, and the $(X, Y)$ supernode gives
 
-$$V_{F3} + V_{F1} = V_{DD} - V_{C1} = 3\ \mathrm{V}.$$
+$$I_{D2} + i_C = 0, \qquad I_{D3} = I_{D1} + i_C, \qquad I_{D1} = I_{D2} + I_{D3}.$$
 
-The common bulk potential starts somewhere in between, around mid-supply for comparable junctions. With roughly 1.5 V of forward bias on each junction, a **large current** charges $C_1$ rapidly, slowing once each junction is back to a normal diode drop:
+At $t = 0^+$, $v(0^+) = 0$ sets $V_X(0^+) = V_Y(0^+) = V_0$. Test the region $V_{Tn} < V_0 < V_{DD} - |V_{Tp}|$ ($0.7\ \mathrm{V} < V_0 < 2.2\ \mathrm{V}$):
 
-$$V_{C1} \approx V_{DD} - 2V_{D,on} \approx 3 - 2(0.7) = 1.6\ \mathrm{V}, \qquad V_{well} \approx 2.3\ \mathrm{V}, \qquad V_{B1} \approx 0.7\ \mathrm{V}.$$
+- $M_1$ has $V_{GS1} = V_{DS1} = V_0 > 0.7\ \mathrm{V}$, so $V_{DS1} > V_0 - 0.7\ \mathrm{V}$ and $M_1$ is in saturation.
+- Identical PMOS devices $M_2$ and $M_3$ both have $V_{SG2} = V_{SG3} = V_{SD2} = V_{SD3} = 3 - V_0 > 0.8\ \mathrm{V}$, so both are in saturation and carry equal currents $I_{D2}(0^+) = I_{D3}(0^+)$.
 
-After that the junction current decays exponentially with the shrinking forward voltage, and $C_1$ **creeps very slowly toward $V_{DD}$** (well → 3 V, $M_1$'s bulk → 0): for an exponential diode, a logarithmic-in-time tail (tens of millivolts per decade of time). A fixed-drop diode model simply stops near 1.6 V; the exact tail depends on the junction model and on leakage.
+With Table 2.1 parameters ($V_{Tn} = 0.7\ \mathrm{V}$, $|V_{Tp}| = 0.8\ \mathrm{V}$, $\lambda_n = 0.1\ \mathrm{V}^{-1}$, $\lambda_p = 0.2\ \mathrm{V}^{-1}$), the supernode balance $I_{D1}(0^+) = 2I_{D3}(0^+)$ yields the explicit initial-level equation
 
-Other junctions may also conduct briefly ($M_3$'s drain–well junction if $V_Y$ exceeds the well voltage by 0.7 V, or $M_1$'s bulk–drain junction if $M_1$'s bulk exceeds $V_Y$ by 0.7 V). They inject current into or out of Y early on and help trigger the loop.
+$$\frac{\beta_n}{2}(V_0 - 0.7)^2(1 + 0.1V_0) = \beta_p(2.2 - V_0)^2\left[1 + 0.2(3 - V_0)\right].$$
 
-### Step 2 — Both transistors are temporarily forward body-biased
+Because all three transistors have identical dimensions and $t_{ox}$, $\beta_n/\beta_p = \mu_n/\mu_p = 350/100 = 3.5$ (independent of $W/L$ and $C_1$). Solving on $(0.7, 2.2)\ \mathrm{V}$ gives
 
-While $C_1$ is charging, $M_3$'s well is *below* its source and $M_1$'s bulk is *above* its source: both are **forward body biases**, which **lower** the threshold magnitudes and make both transistors stronger than normal. With $V_{SB}$ for the NMOS and $V_{BS} = V_{well} - V_S$ for the PMOS (negative values mean forward bias),
+$$V_X(0^+) = V_Y(0^+) = V_0 \approx 1.374\ \mathrm{V}\ (1.3740\ \mathrm{V}),$$
 
-$$V_{TH1} = 0.7 + 0.45\left(\sqrt{0.9 + V_{SB1}} - \sqrt{0.9}\right), \qquad |V_{TH3}| = 0.8 + 0.4\left(\sqrt{0.8 + V_{BS3}} - \sqrt{0.8}\right).$$
+which satisfies $0.7\ \mathrm{V} < 1.374\ \mathrm{V} < 2.2\ \mathrm{V}$, confirming that all three devices start in saturation (if $\lambda_n = \lambda_p = 0$, the root is $V_0 \approx 1.346\ \mathrm{V}$).
 
-These are meaningless during the first, strong-forward-bias moment; once each junction is at about 0.7 V or less they give
+Since $M_2$ is conducting at $t = 0^+$, $dv/dt = -I_{D2}/C_1 < 0$. For a fixed $V_Y$, increasing $V_X$ increases $I_{D1}$ and decreases (or leaves unchanged) $I_{D2}$; for a fixed $V_X$, increasing $V_Y$ increases (or leaves unchanged) $I_{D1}$ and decreases $I_{D2} + I_{D3}$. Maintaining $I_{D1} = I_{D2} + I_{D3}$ as $v = V_Y - V_X$ becomes more negative therefore requires $V_X$ to rise monotonically and $V_Y$ to fall monotonically. Along this trajectory:
 
-$$
-\begin{aligned}
-V_{TH1} &= 0.7 + 0.45\left(\sqrt{0.9 - 0.7} - \sqrt{0.9}\right) = 0.7 + 0.45(0.447 - 0.949) = 0.47\ \mathrm{V},\\
-|V_{TH3}| &= 0.8 + 0.4\left(\sqrt{0.8 - 0.7} - \sqrt{0.8}\right) = 0.8 + 0.4(0.316 - 0.894) = 0.57\ \mathrm{V}.
-\end{aligned}
-$$
+1. $M_1$ starts saturated and enters triode when $V_{DS1} = V_{GS1} - V_{Tn}$, i.e., $V_X - V_Y = V_{Tn} = 0.7\ \mathrm{V}$ ($v = -0.7\ \mathrm{V}$).
+2. $M_2$ starts saturated and enters triode when $V_{SD2} = V_{SG2} - |V_{Tp}|$, i.e., $V_{DD} - V_X = V_{DD} - V_Y - |V_{Tp}| \iff V_X - V_Y = |V_{Tp}| = 0.8\ \mathrm{V}$ ($v = -0.8\ \mathrm{V}$). Because $V_X - V_Y$ increases monotonically from $0\ \mathrm{V}$, $M_1$ always enters triode before $M_2$.
+3. Diode-connected $M_3$ ($V_{SD3} = V_{SG3} = 3 - V_Y > 0.8\ \mathrm{V}$ since $V_Y \le 1.374\ \mathrm{V} < 2.2\ \mathrm{V}$) remains saturated throughout.
 
-As $C_1$ charges toward $V_{DD}$, both relax to their nominal values (0.7 V and 0.8 V).
+At steady state ($dv/dt = 0$), $I_{D2} = 0$. Because $V_Y(\infty) < 2.2\ \mathrm{V}$ keeps $M_2$'s channel inverted, zero channel current requires $V_{SD2} = 0$, so $V_X(\infty) = V_{DD} = 3.000\ \mathrm{V}$. With $M_1$ in triode ($V_Y < 2.3\ \mathrm{V}$) and $M_3$ saturated, $I_{D1} = I_{D3}$ gives
 
-### Step 3 — The loop latches: $V_X \to V_{DD}$
+$$\beta_n\left[(V_{DD} - V_{Tn})V_Y - \frac{1}{2}V_Y^2\right](1 + \lambda_n V_Y) = \frac{\beta_p}{2}(V_{DD} - V_Y - |V_{Tp}|)^2\left[1 + \lambda_p(V_{DD} - V_Y)\right].$$
 
-More current in $M_3$ lowers $V_Y$; $M_2$ then pushes more current into X, which connects only to $M_2$'s drain and $M_1$'s gate (**no dc load**); X rises, and $M_1$ conducts more and lowers $V_Y$ further: positive feedback.
+### Step 3 — Reproduce the sketch
 
-- The **off state** ($V_X \le V_{TH1}$, no current) is a dc solution.
-- In the **latched state**, $M_2$ is on but has no dc load, so its current must be zero, which for a conducting device means $V_{SD2} = 0$: **$V_X = V_{DD}$**. $M_1$ then has $V_{GS1} = 3$ V and conducts strongly, and $M_3$ supplies its current.
+First convert Table 2.1 parameters: `UO` gives $\mu_n = 350\ \mathrm{cm^2/(V\cdot s)} = 0.035\ \mathrm{m^2/(V\cdot s)}$ and `TOX` gives $t_{ox} = 9\times 10^{-9}\ \mathrm{m}$. With $\varepsilon_{ox} = 3.9\varepsilon_0 = 3.9\times 8.854\times 10^{-12}\ \mathrm{F/m} \approx 3.45\times 10^{-11}\ \mathrm{F/m}$,
 
-The junction currents into and out of Y at $t = 0$ make $M_3$ (and hence $M_2$) conduct, which triggers the loop, so **$V_X$ rises quickly to $V_{DD}$ and stays there**. (Start-up is not strictly guaranteed for arbitrary initial node voltages and capacitances, but the latched state is the expected outcome.)
+$$\mu_n C_{ox} = \frac{\mu_n\varepsilon_{ox}}{t_{ox}} = \frac{(0.035\ \mathrm{m^2/(V\cdot s)})(3.45\times 10^{-11}\ \mathrm{F/m})}{9\times 10^{-9}\ \mathrm{m}} \approx 134\ \mu\mathrm{A/V^2}.$$
 
-### Step 4 — The level of $V_Y$ and its slow drift
+For a representative example with $W/L = 20$ for each transistor and $C_1 = 1\ \mathrm{pF}$, we obtain $\beta_n = \mu_n C_{ox}(W/L) \approx (134\ \mu\mathrm{A/V^2})(20) = 2.68\ \mathrm{mA/V^2}$ and $\beta_p = (100/350)\beta_n \approx 0.766\ \mathrm{mA/V^2}$. Using the continuous square-law model—for overdrive $u > 0$ and drain–source magnitude $d \ge 0$, current is $\beta(ud - d^2/2)(1 + \lambda d)$ when $0 \le d < u$ and $\tfrac{1}{2}\beta u^2(1 + \lambda d)$ when $d \ge u$—solve $I_{D1} = I_{D2} + I_{D3}$ with $V_Y = V_X + v$ at each $v$ and integrate $dt = -(C_1/I_{D2})\,dv$:
 
-In the latched state, $M_3$ (diode, saturated) and $M_1$ (in triode, since $V_Y < V_{DD} - V_{TH1}$) carry the same current. KCL at Y:
+- $t = 0^+$ ($v = 0\ \mathrm{V}$): $V_X(0^+) = V_Y(0^+) = 1.374\ \mathrm{V}$ (all three devices saturated).
+- Transition 1 ($V_X - V_Y = V_{Tn} = 0.7\ \mathrm{V}$, $M_1$ enters triode): occurs at $t_1 \approx 1.42\ \mathrm{ns}$ ($1.420\ \mathrm{ns}$), where $V_X \approx 1.699\ \mathrm{V}$ and $V_Y \approx 0.999\ \mathrm{V}$ (confirming $M_2$ is still saturated since $V_{SD2} = 1.301\ \mathrm{V} > V_{SG2} - |V_{Tp}| = 1.201\ \mathrm{V}$).
+- Transition 2 ($V_X - V_Y = |V_{Tp}| = 0.8\ \mathrm{V}$, $M_2$ enters triode): occurs at $t_2 \approx 1.56\ \mathrm{ns}$ ($1.558\ \mathrm{ns}$), where $V_X \approx 1.748\ \mathrm{V}$ and $V_Y \approx 0.948\ \mathrm{V}$.
+- Late transient and steady state: at $t = 5\ \mathrm{ns}$, $V_X \approx 2.928\ \mathrm{V}$ and $V_Y \approx 0.364\ \mathrm{V}$; as $t \to \infty$, $V_X(\infty) = 3.000\ \mathrm{V}$ and $V_Y(\infty) \approx 0.343\ \mathrm{V}$ ($0.3428\ \mathrm{V}$, below the NMOS triode limit of $2.3\ \mathrm{V}$ and the PMOS cutoff threshold of $2.2\ \mathrm{V}$; if $\lambda = 0$, $V_Y(\infty) \approx 0.250\ \mathrm{V}$).
 
-$$\frac{\beta_p}{2}\left(V_{DD} - V_Y - |V_{TH3}|\right)^2 = \beta_n\left[(V_{DD} - V_{TH1})V_Y - \tfrac12V_Y^2\right]. \tag{1}$$
+Supply sequencing, node parasitics, and precharge can alter the physical startup instant, which the problem does not specify. The figure shows the self-consistent trajectory for a stiff $3\ \mathrm{V}$ supply with only $C_1$ storing charge.
 
-**Which way does $V_Y$ drift as the thresholds recover?** Raising $V_{TH1}$ weakens $M_1$ and tends to raise $V_Y$; raising $|V_{TH3}|$ weakens $M_3$ and tends to lower $V_Y$. Differentiate (1), and use (1) itself to replace $\beta_p(V_{DD} - V_Y - |V_{TH3}|)$ by $\beta_nV_Y[2(V_{DD} - V_{TH1}) - V_Y]/(V_{DD} - V_Y - |V_{TH3}|)$:
-
-$$dV_Y = \frac{\beta_nV_Y}{D}\left[dV_{TH1} - \frac{2(V_{DD} - V_{TH1}) - V_Y}{V_{DD} - V_Y - |V_{TH3}|}\,d|V_{TH3}|\right], \qquad D = \beta_p(V_{DD} - V_Y - |V_{TH3}|) + \beta_n(V_{DD} - V_{TH1} - V_Y) > 0 .$$
-
-The fraction multiplying $d|V_{TH3}|$ exceeds 1, because $2(V_{DD} - V_{TH1}) - V_Y - (V_{DD} - V_Y - |V_{TH3}|) = V_{DD} - 2V_{TH1} + |V_{TH3}| > 0$. The two junctions are in series and carry the same current, so (for similar junctions) their forward voltages recover at the same rate, and the PMOS threshold is even a bit more sensitive: at 0.7 V forward bias, $dV_{TH}/dV_F = 0.4/(2\sqrt{0.1}) = 0.63$ against $0.45/(2\sqrt{0.2}) = 0.50$ for the NMOS. Hence $d|V_{TH3}| \gtrsim dV_{TH1}$ and the bracket is negative: **$V_Y$ drifts down**, because the weakening of the saturated $M_3$ (current $\propto$ overdrive²) outweighs that of the triode $M_1$.
-
-**Examples** (solve (1) with the thresholds at the start and the end of the slow tail):
-
-- $\beta_p = \beta_n$, early ($V_{TH1} = 0.47$, $|V_{TH3}| = 0.57$ V): $\tfrac12(2.43 - V_Y)^2 = 2.53V_Y - \tfrac12V_Y^2$, i.e. $V_Y^2 - 4.96V_Y + 2.95 = 0$, so $V_Y = 0.69$ V. Final (0.7 V, 0.8 V): $V_Y^2 - 4.5V_Y + 2.42 = 0$, so $V_Y = 0.62$ V.
-- $\beta_p = 10\beta_n$: early, $5.5V_Y^2 - 26.84V_Y + 29.55 = 0$ gives $V_Y = 1.68$ V; final, $5.5V_Y^2 - 24.3V_Y + 24.2 = 0$ gives $V_Y = 1.52$ V.
-
-Very early, before the forward biases have settled, $V_Y$ may be held briefly by a conducting drain junction, so its first motion depends on the sizes.
-
-### Result
-
-- **$C_1$** links the n-well of $M_3$ to the p-bulk of $M_1$. At $t = 0$ the two bulks are at the same potential, and the path $V_{DD}$ → (source–well junction of $M_3$) → $C_1$ → (bulk–source junction of $M_1$) → ground is forward-biased. A large current charges $C_1$ quickly to about $V_{DD} - 2V_{D,on} \approx 1.6$ V (well ≈ $V_{DD} - 0.7$ V, $M_1$'s bulk ≈ +0.7 V). Afterwards the junction currents decay and $C_1$ creeps very slowly toward $V_{DD}$ (a fixed-drop model stops near 1.6 V).
-- During this time **both transistors are forward body-biased**: $|V_{TH3}|$ and $V_{TH1}$ are lowered (≈ 0.57 V and ≈ 0.47 V at 0.7 V of forward bias), and they relax to 0.8 V and 0.7 V as $C_1$ charges.
-- **$V_X$ goes to $V_{DD}$ almost at once and stays there**: the junction currents trigger the positive-feedback loop $M_1$–$M_3$–$M_2$, and $M_2$ pulls X (no dc load) to $V_{DD}$.
-- **$V_Y$ settles at the $M_3$/$M_1$ balance**, $\tfrac{\beta_p}{2}(V_{DD} - V_Y - |V_{TH3}|)^2 = \beta_n[(V_{DD} - V_{TH1})V_Y - V_Y^2/2]$, and **drifts slowly down** while $C_1$ charges (e.g. ≈ 0.69 → 0.62 V for $\beta_p = \beta_n$, 1.68 → 1.52 V for $\beta_p = 10\beta_n$).
-
-**Common mistake.** Treating $C_1$ as connected to Y, X or ground. It sits between two bulk terminals, so it is charged by junction (diode) currents, not channel currents, and it acts on the transistors only through the body effect.
-
-**Common mistake.** Claiming that $C_1$ stays at 0 V because "no transistor drives it". The two body junctions in series form a forward-biased diode path across the full supply at $t = 0$, so $C_1$ charges immediately.
-
-**Common mistake.** Letting $V_X$ settle at an intermediate mirror voltage. X has no dc load, so once $M_2$ conducts at all, X goes to $V_{DD}$ and the loop latches.
+![Transient voltages at X and Y](/q/R271/solution-waveforms.svg)

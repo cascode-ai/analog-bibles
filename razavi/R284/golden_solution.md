@@ -2,13 +2,31 @@
 
 ## Reference answer
 
-$\Delta V_{out}/\Delta V_{DD} = 1$: the output follows the supply one-for-one, i.e., the circuit provides no supply rejection by itself. The power-supply rejection ratio is therefore just the differential gain, PSRR $= |A_{DM}|/|A_{sup}| = \dfrac{g_{m1}}{2}\,[(2r_{O2})\,\|\,r_{O4}]$.
+At low frequency with ideal bias and tail current sources, an unloaded output, and matched operating-point small-signal parameters for $M_1,M_2$, the supply-to-output gain is $A_{sup}=v_{out}/v_{dd}=1$. Use a saturation bias point and fixed PMOS source-to-body voltages during the supply perturbation.
 
-- $M_3$ carries a fixed current from an ideal source, so $V_{SG3}$ is constant: the gates of $M_3$, $M_4$ move with $V_{DD}$, and $M_4$ looks like $r_{O4}$ from $V_{DD}$ to $V_{out}$ with no change in its controlled current.
-- Try $\Delta V_{out} = \Delta V_{DD}$: $M_4$'s current is unchanged; the drains of $M_1$ (at $V_{DD}$) and $M_2$ (at $V_{out}$) both move by $\Delta V_{DD}$, so by symmetry node P moves by $\Delta V_{DD}/[1+(g_m+g_{mb})r_O]$ and both drain currents stay unchanged, satisfying the ideal tail. This solution is unique, so the supply gain is exactly 1 (for matched devices).
-- Small-signal check: with $g_m$, $r_O$ for $M_{1,2}$, $i_{D2} = (v_{out} - v_{dd})/(2r_O)$ and $i_{D4} = (v_{dd} - v_{out})/r_{O4}$; KCL $i_{D2} = i_{D4}$ gives $v_{out} = v_{dd}$.
-- Differential gain: only $M_2$'s half of the signal current reaches the output ($M_1$'s drain is tied to $V_{DD}$), $G_m = g_{m1}/2$, $R_{out} = (2r_{O2})\|r_{O4}$.
+The $M_1$ drain connects directly to the supply. The ideal bias source fixes the current in diode-connected $M_3$, so its gate–drain node, also the $M_4$ gate, tracks the supply. With $v_{sg4}=0$, $M_4$ injects output current through its finite output conductance $g_4=1/r_{O4}$.
+
+Ground both inputs for the supply test. Let the two NMOS output conductances be $g=1/r_O$ and their source-node coefficients be $a=g_m+g_{mb}+g$, with $g_{mb}$ the body transconductance for fixed bulks. Take $i_1,i_2$ from the respective drains toward common source P and $i_4=g_4(v_{dd}-v_{out})$ into the output from the PMOS. The ideal tail has zero incremental current.
+
+$$
+ i_1=g v_{dd}-a v_P,\qquad i_2=g v_{out}-a v_P,\qquad
+ i_1+i_2=0,\qquad i_2=i_4.
+ $$
+
+$$
+v_P=\frac{g(v_{dd}+v_{out})}{2a},\qquad
+i_2=\frac{g}{2}(v_{out}-v_{dd}),\qquad
+(g_4+g/2)(v_{out}-v_{dd})=0.
+$$
+
+$$
+R_{out}=\frac{1}{g_4+g/2}=(2r_O)\|r_{O4},\qquad
+|A_{DM}|=\frac{g_m}{2}R_{out},\qquad
+\mathrm{PSRR}=\frac{|A_{DM}|}{|A_{sup}|}=|A_{DM}|.
+$$
+
+Supply ripple appears at full amplitude at the output. The input-referred PSRR is the ratio |ADM|/|Asup|. A supply ripple of amplitude vdd corresponds to a differential input of amplitude vdd/PSRR.
 
 ## Grading notes
 
-+2: supply gain $\Delta V_{out}/\Delta V_{DD} = 1$ (output tracks the supply, no rejection), with a correct argument (constant $V_{SG4}$ because $M_3$'s current is fixed, symmetry of $M_1$/$M_2$ drains); PSRR expressed as the differential gain $(g_{m1}/2)[(2r_{O2})\|r_{O4}]$ or simply stated to equal $|A_v|$. +1: supply gain ≈ 1 with an approximate argument, PSRR not related to $A_v$. 0: correct setup with an algebra slip giving a value near but not equal to 1, stated with doubt. -2 (asserted as fact): supply gain ≈ 0 or ≈ $1/(g_mr_O)$ (claiming the current-source load rejects supply noise), or a supply gain much larger than 1.
++2: obtain unit supply transfer under stated assumptions, explain it by current balance, and relate input-referred PSRR to differential gain. Accept equivalent results with clear assumptions. +1: correct supply result but no PSRR. 0: substantially correct equations with an algebra slip. −2: assert near-complete rejection of supply disturbances at the output in this model.

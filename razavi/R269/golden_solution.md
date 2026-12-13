@@ -2,19 +2,37 @@
 
 ## Reference answer
 
-$C_1$ has no dc discharge path: its lower plate connects only to the bulk of $M_1$, whose junctions are reverse biased. So the series $C_1$ cannot keep supplying a current through $M_3$/$M_1$. Instead Y and the bulk of $M_1$ drop together, with $V_Y - V_{B1} \approx V_{DD}$ held by $C_1$. The negative bulk raises $V_{TH1}$, and the current dies out. The drop is fast: its speed is set only by the small parasitic capacitances of the bulk and of Y (about $I_{REF}/C_{par}$, not $I_{REF}/C_1$), and in the ideal circuit it is a step at $t = 0$. $V_X$ and $V_Y$ then stay at constant final levels.
+In Fig. 5.60(c), the positive plate of $C_1$ connects to $Y$ and the negative plate connects along the common-gate line to $G$ (gate of $M_1$ and gate-drain of $M_2$), with $V_Y(0) - V_G(0) = V_{DD}$ and all NMOS substrates grounded. Neglecting device parasitics relative to $C_1$, supernode and node KCL give
 
-- Let $u = \sqrt{2I_{REF}/\beta}$, so $V_{G1} = V_{GS2} = 0.7 + u$. The current stops when either $M_1$ is cut off by its reverse body bias or Y and X reach 0. Here $s(u) = (\sqrt{0.9} + u/0.45)^2 - 0.9$ is the $V_{SB1}$ at which $V_{TH1} = V_{G1}$.
-- Case A, $u < 0.46$ V ($V_{G1} < V_{TH1}(V_{SB} = 3\ \mathrm{V}) \approx 1.16$ V): $M_1$ cuts off first. The bulk settles at $-s(u)$, $V_Y \to V_{DD} - s(u)$ (e.g. ≈ 1.96 V for $u$ = 0.2 V) and $V_X \to \min[V_Y,\ x_s]$, where $x_s$ solves $x_s + V_{TH3}(x_s) = V_b$. With a square-law model the approach has a slow $1/t$-like tail as $M_1$'s overdrive vanishes.
-- Case B, $u > 0.46$ V: $M_1$ stays on, Y and X are pulled to ≈ 0 and the bulk goes to ≈ $-V_{DD}$.
-- If $V_b \le V_{TH0}$ = 0.7 V, $M_3$ is off from the start: $V_Y$ stays at $V_{DD}$ and $V_X = 0$; nothing moves.
-- In the strict ideal model (no parasitic capacitance), $C_1$ alone only fixes $V_Y - V_{B1}$, so the zero-current final state is not unique. The levels above are the limit of small parasitics, where the current decays continuously and stops at the first zero-current state. With a bulk capacitance $C_B$, $C_1$ loses only a fraction ≈ $C_B/C_1$ of the bulk's swing ($V_Y \approx V_{DD} + (1 + C_B/C_1)V_{B1}$). There is no slow $I_{REF}/C_1$ discharge.
-- Transient simulation (square law, $I_{REF}$ = 100 μA, $V_b$ = 2 V, $C_1$ = 1 pF, 10 fF on the bulk, Y and X): $u$ = 0.2 V → $V_Y$ 3 → 2.30 V in 0.4 ns, 1.98 V at 8 ns (→ 1.95 V), bulk → −1.0 V, $V_X \approx$ 1.08 V ($= x_s$); $u$ = 0.6 V → $V_Y$, $V_X$ → 0 within ≈ 4 ns, bulk → −2.97 V, $C_1$ still at 2.97 V.
+$$
+I_{D1} + I_{D2} = I_{\mathrm{REF}}, \qquad I_{D3} = I_{D1}, \qquad C_1\frac{d(V_Y - V_G)}{dt} = -I_{D1}.
+$$
+
+Let $\beta = \mu_n C_{ox}(W/L)$, $\Delta V_{1/2} = \sqrt{I_{\mathrm{REF}}/\beta}$, and $V_{TH3}(V_X) = V_{TH0} + \gamma\left(\sqrt{2\Phi_F + V_X} - \sqrt{2\Phi_F}\right)$ with $V_{TH0} = 0.7\ \mathrm{V}$, $\gamma = 0.45\ \mathrm{V}^{1/2}$, $2\Phi_F = 0.9\ \mathrm{V}$, $V_{DD} = 3\ \mathrm{V}$, and $\lambda \approx 0$.
+
+For normal cascode bias $V_b \ge 2\Delta V_{1/2} + V_{TH3}(\Delta V_{1/2})$:
+
+- Stage 1 ($0 \le t \le t_1$, $M_1$, $M_2$, $M_3$ saturated): $I_{D1} = I_{D2} = I_{D3} = I_{\mathrm{REF}}/2$ and $V_G = V_{TH0} + \Delta V_{1/2}$. Node $X$ stays flat at $V_{X0}$ from $V_{X0} + V_{TH3}(V_{X0}) = V_b - \Delta V_{1/2}$ (or $V_b - V_{TH0} - \Delta V_{1/2}$ if $\gamma = 0$), while $V_Y$ ramps linearly until $M_3$ enters triode at $V_Y(t_1) = V_{X0} + \Delta V_{1/2}$:
+
+$$
+V_Y(t) = V_{DD} + V_{TH0} + \Delta V_{1/2} - \frac{I_{\mathrm{REF}}}{2C_1}\,t, \qquad t_1 = \frac{2C_1(V_{DD} + V_{TH0} - V_{X0})}{I_{\mathrm{REF}}}.
+$$
+
+- Stage 2 ($t_1 < t \le t_2$, $M_3$ in triode, $M_1$ saturated): $I_{D1} = I_{\mathrm{REF}}/2$ and $V_Y$'s slope $-I_{\mathrm{REF}}/(2C_1)$ remain unchanged; $V_X$ leaves $V_{X0}$ with $\dot{V}_X(t_1^+) = 0$ and bends concave downward until $M_1$ enters triode at $V_X(t_2) = \Delta V_{1/2}$ and $V_Y(t_2) = \Delta V_{1/2} + w_{32} - \sqrt{w_{32}^2 - \Delta V_{1/2}^2}$, where $w_{32} = V_b - \Delta V_{1/2} - V_{TH3}(\Delta V_{1/2})$.
+- Stage 3 ($t > t_2$, $M_1$ and $M_3$ in triode): both $V_Y$ and $V_X$ turn smoothly concave upward ($C^1$ continuous at $t_2$) and decay monotonically to $0\ \mathrm{V}$ as $I_{D1} \to 0$ and $V_G \to V_{TH0} + \sqrt{2I_{\mathrm{REF}}/\beta}$:
+
+$$
+V_Y(\infty) = V_X(\infty) = 0\ \mathrm{V}, \qquad \tau_{\mathrm{tail}} = C_1(2R_{1,\mathrm{on}} + R_{3,\mathrm{on}}), \qquad R_{1,\mathrm{on}} = \frac{1}{\sqrt{2\beta I_{\mathrm{REF}}}}, \quad R_{3,\mathrm{on}} = \frac{1}{\beta(V_b - V_{TH0})}.
+$$
+
+- Other $V_b$ ranges: if $V_{TH0} < V_b < 2\Delta V_{1/2} + V_{TH3}(\Delta V_{1/2})$, $M_1$ starts in triode with constant $0 < I_0 < I_{\mathrm{REF}}/2$ ($V_X$ flat, $V_Y$ slope $-I_0/C_1$) before both decay to $0\ \mathrm{V}$; if $V_b \le V_{TH0}$, $M_3$ stays off, $V_X(t) = 0\ \mathrm{V}$, and $V_Y(t) = V_{DD} + V_{TH0} + \sqrt{2I_{\mathrm{REF}}/\beta}$.
+- Plotted example ($I_{\mathrm{REF}} = 100\ \mu\mathrm{A}$, $\beta = 0.625\ \mathrm{mA/V^2}$, $V_b = 2.5\ \mathrm{V}$, $C_1 = 1\ \mathrm{pF}$): $V_Y(0^+) = 4.10\ \mathrm{V}$, $V_{X0} = 1.18\ \mathrm{V}$, slope $-0.050\ \mathrm{V/ns}$, $t_1 = 50.4\ \mathrm{ns}$ ($V_Y = 1.58\ \mathrm{V}$), $t_2 = 72.8\ \mathrm{ns}$ ($V_Y = 0.46\ \mathrm{V}$, $V_X = 0.40\ \mathrm{V}$), $\tau_{\mathrm{tail}} = 6.55\ \mathrm{ns}$, and $V_Y(\infty) = V_X(\infty) = 0\ \mathrm{V}$.
+
+![Sketch of node voltages V_X and V_Y vs. time](/q/R269/solution-waveforms.svg)
 
 ## Grading notes
 
-Grade the mechanism and the final levels; the exact time scale is not determined by the givens.
-+2: recognizes that $C_1$ goes to the bulk of $M_1$ so it has no dc discharge path; Y and the bulk drop together quickly (in a time set by parasitic or body/depletion capacitance, or instantly in the ideal model), the reverse body bias raises $V_{TH1}$ and the current stops; final $V_X$, $V_Y$ constant (≈ 0, or an intermediate level $V_{DD} - s(u)$ if $M_1$ is cut off by the body effect). A model that charges the body/depletion capacitance and gives a decaying transient with a $1/t$ tail and these final levels is correct. Covering only one of cases A/B with the other merely flagged as a caveat is acceptable. The $V_b \le 0.7$ V branch (nothing happens) is an optional extra.
-+1: no-discharge-path argument and the body-effect cut-off right, but the final levels incomplete or one case mishandled.
-0: the floating-bulk constraint ($V_Y - V_{B1}$ fixed, no sustained current) stated correctly but no waveform or final levels drawn from it; or the floating-bulk analysis offered only as one of several unresolved alternatives.
--2 (asserted as fact): $C_1$ treated as connected to ground or to the source of $M_1$ (or the bulk of $M_1$ as grounded), giving a sustained discharge of $V_Y$ at about $I_{REF}/C_1$; $V_Y$ held at $V_{DD}$ with current flowing.
++2: Identifies $C_1$ between $Y$ and the common gate $G$ with grounded substrates, uses $I_{D1} + I_{D2} = I_{\mathrm{REF}}$ and $I_{D3} = I_{D1}$, and for normal cascode bias obtains $I_{D1} = I_{\mathrm{REF}}/2$, $V_Y(0^+) = V_{DD} + V_{TH0} + \sqrt{I_{\mathrm{REF}}/\beta}$, linear ramp of $V_Y$ at $-I_{\mathrm{REF}}/(2C_1)$ with constant $V_X$ until $M_3$ enters triode, and smooth triode decay of both $V_X$ and $V_Y$ to $0\ \mathrm{V}$. Accept qualitative symbolic sketches, neglecting $\gamma$ on $M_3$, or small $\lambda$ tilt; low-$V_b$ and $V_b \le V_{TH0}$ branches are optional.
++1: Correct common-gate KCL and initial $-I_{\mathrm{REF}}/(2C_1)$ ramp or current split, but misses a triode transition or gives an incomplete initial or final level.
+0: States only $V_Y(0) - V_G(0) = V_{DD}$ without deriving currents, waveform trends, or final levels.
+−2: Violates KCL for the common-gate topology, such as treating the bottom plate of $C_1$ as grounded, holding $V_Y$ constant while $M_3$ conducts, or driving $V_Y$ and $V_X$ continuously negative below $0\ \mathrm{V}$.

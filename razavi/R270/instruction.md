@@ -1,1 +1,23 @@
-Sketch $V_X$ and $V_Y$ as a function of time for the circuit shown in [Fig. 1]. In this circuit $C_1$ is connected between the n-well (bulk) of the PMOS device $M_3$ and ground, and at $t = 0$ the voltage across $C_1$ is zero. Assume $M_2$ and $M_3$ are identical PMOS devices (bulk of $M_2$ at $V_{DD}$), $V_{DD} = 3$ V, and use the square-law model with $\lambda = 0$; NMOS $V_{TH} = 0.7$ V (source and bulk of $M_1$ grounded), PMOS $V_{TH0} = -0.8$ V, $\gamma = 0.4\ \mathrm{V^{1/2}}$, $2|\phi_F| = 0.8$ V. Device sizes and $C_1$ are not specified; describe the waveforms qualitatively, including any junction conduction.
+Sketch $V_X$ and $V_Y$ as a function of time for the circuit in Fig. 5.61(a). Assume the transistors in the circuit are identical.
+
+### Textbook defaults
+
+Unless otherwise stated, assume that $V_{DD}=3$ V where necessary. All device dimensions are effective values and in microns.
+
+Table 2.1: NMOS parameters applicable to this problem.
+
+| Parameter | Meaning | Value | Unit |
+|---|---|---|---|
+| VTO | threshold voltage with zero $V_{SB}$ | 0.7 | V |
+| UO | channel mobility | 350 | $\mathrm{cm}^2/\mathrm{V}/\mathrm{s}$ |
+| TOX | gate-oxide thickness | 9e−9 | m |
+| LAMBDA | channel-length modulation coefficient | 0.1 | $\mathrm{V}^{-1}$ |
+
+Table 2.1: PMOS parameters applicable to this problem.
+
+| Parameter | Meaning | Value | Unit |
+|---|---|---|---|
+| VTO | threshold voltage with zero $V_{SB}$ | −0.8 | V |
+| UO | channel mobility | 100 | $\mathrm{cm}^2/\mathrm{V}/\mathrm{s}$ |
+| TOX | gate-oxide thickness | 9e−9 | m |
+| LAMBDA | channel-length modulation coefficient | 0.2 | $\mathrm{V}^{-1}$ |

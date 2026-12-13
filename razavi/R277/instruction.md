@@ -1,1 +1,25 @@
-Sketch $V_X$ and $V_Y$ as a function of time for the circuit shown in [Fig. 1]. Both inputs are held at +1.5 V, $I_{SS}$ is ideal, and $C_1$ (connected between the gate/drain node of $M_3$ and node P) has zero initial voltage, as shown. Assume $M_1$, $M_2$ identical and $M_3$, $M_4$ identical; $V_{DD} = 3$ V; square-law model with a small but nonzero λ; NMOS $V_{TH0} = 0.7$ V, $\gamma = 0.45\ \mathrm{V^{1/2}}$, $2|\phi_F| = 0.9$ V (bulk at ground); PMOS $V_{TH0} = -0.8$ V (bulk at $V_{DD}$). $I_{SS}$, $C_1$ and the device sizes are not specified; describe the waveforms in terms of them.
+Sketch $V_X$ and $V_Y$ for the circuit in Fig. 5.65(b) as a function of time. The initial voltage across $C_1$ is shown.
+
+### Textbook defaults
+
+Unless otherwise stated, assume that $V_{DD}=3$ V where necessary. All device dimensions are effective values and in microns.
+
+Table 2.1: NMOS parameters applicable to this problem.
+
+| Parameter | Meaning | Value | Unit |
+|---|---|---|---|
+| VTO | threshold voltage with zero $V_{SB}$ | 0.7 | V |
+| GAMMA | body-effect coefficient | 0.45 | $\mathrm{V}^{1/2}$ |
+| PHI | $2\Phi_F$ | 0.9 | V |
+| UO | channel mobility | 350 | $\mathrm{cm}^2/\mathrm{V}/\mathrm{s}$ |
+| TOX | gate-oxide thickness | 9e−9 | m |
+| LAMBDA | channel-length modulation coefficient | 0.1 | $\mathrm{V}^{-1}$ |
+
+Table 2.1: PMOS parameters applicable to this problem.
+
+| Parameter | Meaning | Value | Unit |
+|---|---|---|---|
+| VTO | threshold voltage with zero $V_{SB}$ | −0.8 | V |
+| UO | channel mobility | 100 | $\mathrm{cm}^2/\mathrm{V}/\mathrm{s}$ |
+| TOX | gate-oxide thickness | 9e−9 | m |
+| LAMBDA | channel-length modulation coefficient | 0.2 | $\mathrm{V}^{-1}$ |

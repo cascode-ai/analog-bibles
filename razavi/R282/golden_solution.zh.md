@@ -1,6 +1,22 @@
-$R_{on,R}\,g_{m,B} = \dfrac{(W/L)_B}{(W/L)_R}\exp\!\left(\dfrac{V_{GS,B} - V_{GS,R}}{V_T}\right) = \dfrac{(W/L)_B}{(W/L)_R}\exp\!\left(\dfrac{2V_B - V_G}{V_T}\right)$。这里假设两管的阈值电压（threshold voltage）相等；若阈值电压不同，指数变为 $[(V_{GS,B}-V_{TH,B}) - (V_{GS,R}-V_{TH,R})]/V_T$。
+# 参考答案 - R282
 
-- $M_B$：$V_{GS,B} = V_B$（其漏极/栅极节点的电压），$g_{m,B} = I_B/V_T = \mu C_d(W/L)_BV_T\exp[(V_B - V_{TH})/V_T]$。
-- $M_R$：沟道两端都处于 $V_B$（没有直流电流，$M_1$ 的栅极也不取电流），因此 $V_{GS,R} = V_G - V_B$，$R_{on,R} = 1/\{\mu C_d(W/L)_RV_T\exp[(V_G - V_B - V_{TH})/V_T]\}$。
-- 两式相乘即得上述乘积。若选择 $V_G$ 使 $V_{GS,R} = V_{GS,B}$（即 $V_G = 2V_B$），则 $R_{on,R} = \dfrac{(W/L)_B}{(W/L)_R}\cdot\dfrac{1}{g_{m,B}}$。由于指数关系使 $R_{on,R}$ 对 $V_G - V_B$ 非常敏感，要得到一个大而确定的电阻，就需要 $V_G$ 跟踪 $V_B$；较小的 $(W/L)_R$ 和较大的 $(W/L)_B$ 会使 $R_{on,R}$ 增大。
-- 另外，$M_R$ 的源极处于 $V_B$ 而衬底（bulk）接地，因此其阈值电压略高于 $M_B$；这会引入一个因子 $\exp[(V_{TH,R}-V_{TH,B})/V_T]$。
+令 $V_B$ 是二极管连接的 $M_B$ 的栅漏电压，其源极接地。$C_B$ 隔断直流，$M_1$ 栅极忽略漏电。有限导通的 $M_R$ 无直流电流，故 $V_X=V_B$、$V_{DS,R}=0$。于是 $V_{GS,R}=V_G-V_B$，$V_{GS,B}=V_{DS,B}=V_B$。
+
+定义 $K_j=\mu_j C_{d,j}(W/L)_j$，其中 $C_{d,j}$ 为式 (5.64) 的单位面积耗尽层电容参数，$j=B,R$。$V_T=kT/q$ 为热电压，$V_{TH,j}$ 是计入各管实际体偏置的有效阈值。
+
+$$R_{on,R}^{-1}=K_R V_T e^{(V_G-V_B-V_{TH,R})/V_T}.$$
+
+$$g_{m,B}=\left.\frac{\partial I_B}{\partial V_{GS,B}}\right|_{V_{DS,B}}
+=\frac{I_B}{V_T}
+=K_BV_T e^{(V_B-V_{TH,B})/V_T}(1-e^{-V_B/V_T}).$$
+
+$$R_{on,R}g_{m,B}
+=\frac{K_B}{K_R}
+ e^{(2V_B-V_G+V_{TH,R}-V_{TH,B})/V_T}
+ (1-e^{-V_B/V_T}).$$
+
+当 $V_B\gg V_T$ 时，末尾的漏压因子可近似为 1。仅当两管的 $\mu C_d$ 相同时，$K_B/K_R$ 化为宽长比之比。仅当有效阈值相同时，指数分子的阈值项才抵消。指数为零的条件是两管过驱动相等，此时 $V_G=2V_B+V_{TH,R}-V_{TH,B}$。在阈值也相等时才简化为 $V_G=2V_B$。
+
+## 评分说明
+
++2：给出含器件前因子和过驱动差的通式，或注明简化假设后给出等价式。+1：只给出满足条件的尺寸比例特例。0：分别求得电阻和跨导但未建立关系。−2：颠倒尺寸比、无条件断言电阻是跨导倒数，或套用强反型平方律。
