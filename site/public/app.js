@@ -643,15 +643,19 @@ const bookAliases = {
 };
 const normalizeReference = (value) => value.normalize("NFKC").trim().toLowerCase()
   .replace(/[‐‑–−]/g, "-").replace(/\s+/g, " ");
-const normalizeExercise = (value) => normalizeReference(value).replace(/\s*\(\s*([^()]+?)\s*\)$/, "($1)");
+const displayedExercise = (value) => value.replace(/(?:,\s*|\s+\()Fig\.\s+.*$/i, "");
+// A single textbook number can have multiple figures, circuits or stages.
+const normalizeExercise = (value) => normalizeReference(displayedExercise(value).split(",")[0]).replace(/\s*\(\s*([^()]+?)\s*\)$/, "($1)");
 
 function parseQuery(query) {
   const value = normalizeReference(query);
   const id = value.match(/^([rga])(\d{1,3})$/);
   if (id) return { id: id[1] + id[2].padStart(3, "0") };
-  const reference = value.match(/^(?:(razavi|gray|allen|拉扎维|拉札维|格雷|艾伦|艾倫)\s*)?(?:problems?\s+|p\.?\s*|[习習][题題]\s*|第\s*)?(\d+(?:[.-]\d+)+|a-\d+)(?:\s*\(\s*([^()]+?)\s*\)|([a-z]))?\s*[题題]?$/);
+  const reference = value.match(/^(?:(razavi|gray|allen|拉扎维|拉札维|格雷|艾伦|艾倫)\s*(?:·\s*)?)?(?:problems?\s+|p\.?\s*|[习習][题題]\s*|第\s*)?(\d+(?:[.-]\d+)+|a-\d+)(?:\s*\(\s*([^()]+?)\s*\)|([a-z])|(\s*[,(].*))?\s*[题題]?$/);
   if (!reference) return null;
-  const [, alias, number, inParens, suffix] = reference;
+  const [, alias, number, inParens, suffix, detail] = reference;
+  // Preserve exact lookup for compound labels such as 11.7(a)(ii) and 7.21(a), circuit (b).
+  if (detail) return { book: bookAliases[alias], label: number + detail };
   return { book: bookAliases[alias], number, subpart: inParens || suffix || "" };
 }
 
@@ -764,6 +768,7 @@ function matches(q, { scope = state.scope, level = state.level, chapter = state.
     if (reference?.id) return q.id.toLowerCase() === reference.id;
     if (reference) {
       if (reference.book && q.book !== reference.book) return false;
+      if (reference.label) return normalizeReference(q.ex) === reference.label;
       const exercise = normalizeExercise(q.ex);
       if (reference.subpart) {
         const exact = reference.number + "(" + reference.subpart + ")";
@@ -894,7 +899,7 @@ function renderSearchResults() {
   const currentId = state.cards[state.index]?.id;
   if (currentId && state.index >= searchLimit) results.push(state.cards[state.index]);
   list.innerHTML = results.map((q) => {
-    const title = `${bookName(q.book)} · ${t("exercise", q.ex)}`;
+    const title = problemTitle(q);
     const excerpt = searchExcerpt(q);
     return `<li><button type="button" class="search-match" data-search-id="${esc(q.id)}"${q.id === currentId ? ' aria-current="true"' : ""}>
       <strong>${esc(title)}</strong> <span class="search-match-id">${esc(q.id)}</span>
@@ -960,7 +965,7 @@ function renderChapterPicker() {
   const questions = $("chapter-question");
   $("chapter-questions").hidden = !state.chapter;
   questions.replaceChildren(...(state.chapter ? state.cards.map(q =>
-    new Option(`${t("exercise", q.ex)} · ${q.id}`, q.id)) : []));
+    new Option(`${t("exercise", displayedExercise(q.ex))} · ${q.id}`, q.id)) : []));
   questions.disabled = !state.chapter || !state.cards.length;
 }
 
@@ -980,9 +985,9 @@ function renderSide() {
   renderSearchResults();
 }
 
-// Keep figure references in the index, search results and chapter picker.
+// Reader headings and search results share a title. IDs distinguish variants.
 function problemTitle(q) {
-  const number = q.ex.replace(/(?:,\s*|\s+\()Fig\.\s+.*$/i, "");
+  const number = displayedExercise(q.ex);
   return `${bookName(q.book)} · ${t("exercise", number)}`;
 }
 

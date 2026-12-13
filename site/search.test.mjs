@@ -35,7 +35,7 @@ function app(fetchResponse = () => new Promise(() => {})) {
     fetch: (url) => { requests.push(url); return fetchResponse(url); },
   });
   vm.runInContext(source + `\nglobalThis.filtering = {
-    state, matches, refilter, loadSearch, bundle, asset,
+    state, matches, refilter, loadSearch, bundle, asset, problemTitle,
     setSearchText: (texts) => { searchText = texts; },
     setRender: (fn) => { render = fn; },
   };`, context);
@@ -333,4 +333,25 @@ test("reviewed-only combines chapter, level and search without changing random o
   refilter("G000");
   assert.deepEqual(state.cards.map(q => q.id), ["G006", "G002", "G000"]);
   assert.equal(state.index, 2);
+});
+
+test("figure and circuit variants share a number while keeping distinct index labels", () => {
+  for (const query of ["Razavi 4.17(b)", "拉扎维 4.17(b)", "Razavi · 习题 4.17(b)"]) {
+    assert.deepEqual(search(query), ["R192", "R194", "R196"]);
+  }
+  assert.deepEqual(search("4.17(b)", { scope: "razavi" }), ["R192", "R194", "R196"]);
+  assert.deepEqual(search("Razavi 4.16(a)"), ["R181", "R183", "R185", "R187", "R189"]);
+  assert.deepEqual(search("Razavi 4.18"), ["R197", "R198", "R199", "R200", "R201", "R202", "R203", "R204"]);
+  assert.deepEqual(search("Gray 7.21(a)"), ["G204", "G205"]);
+  assert.deepEqual(search("Gray 7.21(a), circuit (b)"), ["G205"]);
+  assert.deepEqual(search("Razavi 4.17(b), Fig. 4.45(c)"), ["R196"]);
+});
+
+test("every displayed problem title finds its own record without full-text search", () => {
+  const { state, matches, problemTitle } = app();
+  state.all = index;
+  for (const q of index) {
+    state.search = problemTitle(q);
+    assert.ok(matches(q), q.id + " " + state.search);
+  }
 });
