@@ -108,7 +108,8 @@ index.sort((a, b) => {
 fs.writeFileSync(path.join(dist, "index.json"), JSON.stringify(index));
 
 const siteOrigin = "https://analog-bibles.tokenzhang.com";
-const publicPaths = ["/", "/zh/", "/browse", "/sim/", ...index.map(q => `/browse?id=${encodeURIComponent(q.id)}`)];
+const publicPaths = ["/", "/zh/", "/browse", "/sim/", ...index.flatMap(q =>
+  ["en", "zh"].map(lang => `/browse?id=${encodeURIComponent(q.id)}&amp;lang=${lang}`))];
 fs.writeFileSync(path.join(dist, "sitemap.xml"), [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
@@ -132,12 +133,9 @@ fs.writeFileSync(path.join(dist, files.index.slice(1)), light);
 fs.writeFileSync(path.join(dist, files.search.slice(1)), search);
 fs.writeFileSync(path.join(dist, files.searchZh.slice(1)), searchZh);
 
-// The reader script and stylesheet under content-hashed names,
-// written to dist/browse.html so /browse loads the reader while / and
-// /zh/ serve the Wafer Floorplan homepages. Supports either site/public/browse.html
-// (if renamed) or the existing site/public/index.html template.
-const spaTemplate = fs.existsSync(path.join(dist, "browse.html")) ? "browse.html" : "index.html";
-let html = fs.readFileSync(path.join(dist, spaTemplate), "utf8");
+// Keep the template off /browse so the existing assets-first routing sends
+// that path to the Worker for per-problem metadata, even without JavaScript.
+let html = fs.readFileSync(path.join(dist, "index.html"), "utf8");
 const hashedAssets = {};
 for (const name of ["app.js", "style.css"]) {
   const data = fs.readFileSync(path.join(dist, name));
@@ -180,7 +178,7 @@ const boot = `<script>window.AB=${JSON.stringify(files)};AB.chapterTitles=${chap
   (releaseCommit ? `AB.releaseCommit=${JSON.stringify(releaseCommit)};` : "") +
   `AB.indexP=fetch(AB.index).then((r)=>{if(!r.ok)throw new Error(r.status);return r.json()});AB.indexP.catch(()=>{});</script>`;
 html = html.replace("<meta charset=\"utf-8\">", `<meta charset="utf-8">\n${boot}\n<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>`);
-fs.writeFileSync(path.join(dist, "browse.html"), html);
+fs.writeFileSync(path.join(dist, "reader-shell.html"), html);
 
 // Wafer Floorplan homepages (/ -> dist/index.html, /zh/ -> dist/zh/index.html),
 // with content-hashed CSS/JS under /assets/ and DATA synced from difficulty.json.
