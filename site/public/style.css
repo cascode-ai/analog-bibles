@@ -821,7 +821,8 @@ figure.diagram figcaption { margin-top: 4px; color: var(--muted); font-size: 12p
   text-align: start;
   cursor: pointer;
 }
-.custom-select-option:hover,
+.custom-select-option:disabled { opacity: .55; cursor: default; }
+.custom-select-option:enabled:hover,
 .custom-select-option:focus-visible {
   border-color: var(--border);
   background: var(--control-fill-hover);

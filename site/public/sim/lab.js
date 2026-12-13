@@ -437,6 +437,10 @@ async function loadExperiment() {
     diagram.alt = label("Circuit schematic", "电路原理图") + " · " + $("title").textContent;
     const lang = zh ? "zh" : "en";
     const browse = new URLSearchParams({ scope: book, id, lang });
+    // Only forward known reader fields to a fixed local path.
+    for (const key of ["scope", "chapter", "level", "reviewed", "labs", "view", "returnKey"]) {
+      if (query.has(key)) browse.set(key, query.get(key));
+    }
     const directory = new URLSearchParams({ lang });
     if (query.get("study") === "1") {
       browse.set("study", "1");

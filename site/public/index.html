@@ -63,11 +63,12 @@
     </button>
     <div class="side-resizer" id="side-resizer" role="separator" tabindex="0" aria-orientation="vertical" aria-controls="side" aria-valuemin="180" aria-valuemax="480" aria-valuenow="260" aria-label="Sidebar width" title="Drag to resize; double-click to reset"></div>
   <aside class="side" id="side">
-    <input id="search" class="search" type="search" data-i18n-ph="search" data-i18n-aria="searchLabel" aria-label="Search questions" placeholder="Search ID, problem no. or text (/)" autocomplete="off">
+    <input id="search" class="search" type="search" maxlength="256" data-i18n-ph="search" data-i18n-aria="searchLabel" aria-label="Search questions" placeholder="Search ID, problem no. or text (/)" autocomplete="off">
     <section id="search-results" class="search-results" data-i18n-aria="searchResults" aria-label="Search results" hidden>
       <p id="search-status" class="search-status" role="status"></p>
       <ul id="search-matches" class="search-matches"></ul>
       <button type="button" id="search-more" class="btn" data-i18n="searchMore" hidden>Show more</button>
+      <button type="button" id="search-all" class="btn" data-i18n="searchAll" hidden>Clear filters and search all books</button>
       <button type="button" id="search-retry" class="btn" data-i18n="searchRetry" hidden>Retry search</button>
     </section>
     <div class="group-title" data-i18n="book">Book</div>

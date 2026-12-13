@@ -121,7 +121,7 @@ fs.writeFileSync(path.join(dist, "sitemap.xml"), [
 // The page loads a light index (no question texts: they are most of the
 // bytes) and fetches the texts only when someone searches.
 const light = JSON.stringify(index.map(({ t, ...rest }) => rest));
-const search = JSON.stringify(Object.fromEntries(index.map((q) => [q.id, q.t.toLowerCase()])));
+const search = JSON.stringify(Object.fromEntries(index.map((q) => [q.id, q.t])));
 const searchZh = JSON.stringify(chineseQuestionTexts);
 const files = {
   index: `/assets/index.${hash(light)}.json`,

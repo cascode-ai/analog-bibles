@@ -36,7 +36,8 @@ function app(fetchResponse = () => new Promise(() => {})) {
   });
   vm.runInContext(source + `\nglobalThis.filtering = {
     state, matches, refilter, loadSearch, bundle, asset, problemTitle,
-    setSearchText: (texts) => { searchText = texts; },
+    searchExcerpt,
+    setSearchText: (texts, zh = null) => { searchText = texts; searchTextZh = zh; },
     setRender: (fn) => { render = fn; },
   };`, context);
   return { ...context.filtering, requests };
@@ -264,7 +265,7 @@ test("hashed startup assets and immutable cache headers are preserved", () => {
   assert.match(html, /AB\.indexP=fetch\(AB\.index\)/);
   assert.match(distFile("_headers"), /\/assets\/\*\n  Cache-Control: public, max-age=31536000, immutable/);
   assert.match(distFile("_headers"), /\/b\/\*\n  Cache-Control: public, max-age=31536000, immutable/);
-  for (const q of fullIndex) assert.equal(texts[q.id], q.t.toLowerCase());
+  for (const q of fullIndex) assert.equal(texts[q.id], q.t);
 });
 
 test("question bundles still share one cached fetch and assets keep their version", async () => {
@@ -353,5 +354,171 @@ test("every displayed problem title finds its own record without full-text searc
   for (const q of index) {
     state.search = problemTitle(q);
     assert.ok(matches(q), q.id + " " + state.search);
+  }
+});
+
+test("every ID, full label, parent and first subpart returns the entire ordered group", () => {
+  const { state, matches } = app();
+  state.all = index;
+  const groups = new Map();
+  const check = (term, expected) => {
+    state.search = term;
+    assert.deepEqual(index.filter(q => matches(q)).map(q => q.id), expected, term);
+  };
+  for (const q of index) {
+    check(q.id, [q.id]);
+    check(q.book + " " + q.ex, [q.id]);
+    const [, parent, part] = q.ex.match(/^(\d+(?:[-.]\d+)+|A-\d+)(\([a-z]\))?/i);
+    for (const number of part ? [parent, parent + part] : [parent]) {
+      const key = q.book + " " + number;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(q.id);
+    }
+  }
+  for (const [term, ids] of groups) check(term, ids);
+});
+
+test("nested references, explicit variants and appendix IDs remain distinct", () => {
+  assert.deepEqual(search("格雷 第１１．７ （ａ） （ｉｉ）題"), ["G347"]);
+  assert.deepEqual(search("Gray 11.18 b"), ["G367", "G368"]);
+  assert.deepEqual(search("拉扎維 4.17 b"), ["R192", "R194", "R196"]);
+  assert.deepEqual(search("Razavi 4.18(z)"), []);
+  assert.deepEqual(search("R-196"), ["R196"]);
+  assert.deepEqual(search("R 196"), ["R196"]);
+  assert.deepEqual(search("A-1"), ["A041"]);
+  assert.deepEqual(search("A1"), ["A001"]);
+  assert.deepEqual(search("GRSIM—03—04"), ["grsim-03-04"]);
+});
+
+test("standalone symbols and units cannot be fragments of unrelated words or problem numbers", () => {
+  const sample = [
+    { id: "G003", ex: "1.2", t: "source circuit having sigma segments" },
+    { id: "R061", ex: "3.1", t: "RC $V_{in}$, $g_m$, $1.2\\,\\mathrm{V}$, 10 μA, 20 MHz, 100 kΩ, 65 nm" },
+    { id: "R062", ex: "3.2", t: "11.2 V, 110 uA, 20 mHz, 65 nms" },
+  ];
+  for (const query of ["RC", "Vin", "gm", "1.2V", "1.2 V", "10uA", "20MHz", "100kΩ", "65nm"]) {
+    assert.deepEqual(search(query, {}, sample), ["R061"], query);
+  }
+  for (const query of ["$","{}", ".*", "[", "__proto__", "(a+)+$", "x".repeat(50000)]) {
+    assert.deepEqual(search(query, {}, sample), []);
+  }
+});
+
+test("equivalent notation and bilingual terminology work on real question text", () => {
+  const { state, matches, setSearchText } = app();
+  state.all = index;
+  setSearchText(texts, chineseTexts);
+  const find = query => {
+    state.search = query;
+    return index.filter(q => matches(q)).map(q => q.id);
+  };
+  for (const [term, ...variants] of [
+    ["VDD", "V_DD", "V_{DD}"], ["Vout", "V_out", "V_{out}"], ["Vin", "V_in", "V_{in}"], ["gm", "g_m"],
+    ["common-mode", "common mode"], ["small-signal", "small signal"],
+    ["op amp", "op-amp", "operational amplifier"], ["差分对", "差动对", "差動對"],
+    ["跨导", "跨導"], ["MOS 管", "MOS管"], ["小信号", "小信號"],
+  ]) {
+    const ids = find(term);
+    assert.ok(ids.length > 0, term);
+    for (const variant of variants) assert.deepEqual(find(variant), ids, variant);
+  }
+  assert.ok(find("1.2V").includes("R061"));
+});
+
+test("snippets keep the matching language, letter case and plain notation as indexes arrive", () => {
+  const { state, setSearchText, searchExcerpt } = app();
+  const q = { id: "R001", ex: "2.1" };
+  state.all = [q];
+  state.search = "vdd";
+  const english = { R001: "# Example\nSet $V_{DD}=1.2\\,\\mathrm{V}$." };
+  setSearchText(english);
+  const first = searchExcerpt(q);
+  assert.match(first, /V_?DD/);
+  assert.doesNotMatch(first, /[$\\{}]/);
+  setSearchText(english, { R001: "另一种语言" });
+  assert.equal(searchExcerpt(q), first);
+});
+
+test("malformed indexes are retryable and cannot hide indexed IDs", async () => {
+  const invalid = [null, [], { R001: 123 }, { R001: "incomplete" }];
+  const { state, matches, loadSearch, requests } = app(async () => ({
+    ok: true, json: async () => invalid.length ? invalid.shift() : texts,
+  }));
+  state.all = index;
+  state.search = "grsim-03-04";
+  const lab = index.find(q => q.id === state.search);
+  for (let i = 0; i < 5; i++) {
+    await loadSearch();
+    assert.ok(matches(lab));
+  }
+  assert.equal(requests.length, 5);
+  state.search = "MOSFET";
+  assert.ok(index.some(q => matches(q)));
+});
+
+test("aliases preserve shorter phrases, device polarity, and literal circuit symbols", () => {
+  const data = [
+    {id:"R001", t:"common-mode rejection ratio, operational amplifiers, r_c"},
+    {id:"R002", t:"CMRR of the op amp, RC network"},
+  ];
+  assert.deepEqual(search("common mode", {}, data), ["R001"]);
+  assert.deepEqual(search("CMRR", {}, data), ["R001", "R002"]);
+  assert.deepEqual(search("op amp", {}, data), ["R001", "R002"]);
+  assert.deepEqual(search("amplifier", {}, data), ["R001"]);
+  assert.deepEqual(search("RC", {}, data), ["R002"]);
+  const {state, matches, setSearchText} = app();
+  setSearchText({}, { R001: "NMOS 管", R002: "PMOS管" });
+  state.all = data;
+  state.search = "MOS管";
+  assert.equal(data.filter(q => matches(q)).length, 2);
+  state.search = "NMOS 管";
+  assert.deepEqual(data.filter(q => matches(q)).map(q => q.id), ["R001"]);
+});
+
+test("fractions, implicit products and coefficients preserve the individual variables", () => {
+  const sample = [
+    { id: "R001", t: "$\\frac{g_m}{2\\pi(C_{GD}+C_{GS})}$" },
+    { id: "R002", t: "$g_mR_D$" },
+    { id: "R003", t: "$g_mr_{ds}$" },
+    { id: "R004", t: "$8kT/(3g_m)$" },
+    { id: "R005", t: "$\\dfrac{V_{out}}{V_{in}}$" },
+    { id: "R006", t: "$\\overline{V_{out}}$" },
+    { id: "R007", t: "segment, sigma, having, giving" },
+  ];
+  assert.deepEqual(search("gm", {}, sample), ["R001", "R002", "R003", "R004"]);
+  assert.deepEqual(search("Vout", {}, sample), ["R005", "R006"]);
+  assert.deepEqual(search("Vin", {}, sample), ["R005"]);
+});
+
+test("search composes with scope, level, review, labs and chapter without reordering", () => {
+  const { state, refilter, setSearchText } = app();
+  state.all = index;
+  state.shuffled = [...index].reverse();
+  setSearchText(texts, chineseTexts);
+  for (const search of ["R196", "Gray 11.7(a)", "Razavi 4.17(b)", "7.6", "2.16(a)", "VDD",
+    "跨导", "RC", "1.2V", "MOSFET", "grsim-03-04", "A-1"]) {
+    Object.assign(state, { search, scope: "all", level: "all", chapter: "", reviewedOnly: false, labsOnly: false });
+    refilter();
+    const found = new Set(state.cards);
+    assert.ok(found.size, search);
+    for (const scope of ["all", "random", "razavi", "allen", "gray"]) {
+      const order = scope === "random" ? state.shuffled : index;
+      const selected = order.filter(q => found.has(q) && (["all", "random"].includes(scope) || scope === q.book));
+      for (const level of ["all", "easy", "medium", "hard", "simulation"]) {
+        for (const chapter of ["", "gray:11", "razavi:4"]) {
+          for (const reviewedOnly of [false, true]) {
+            for (const labsOnly of [false, true]) {
+              Object.assign(state, { scope, level, chapter, reviewedOnly, labsOnly });
+              refilter();
+              const expected = selected.filter(q => (level === "all" || q.level === level)
+                && (!chapter || chapter === q.book + ":" + q.ch)
+                && (!reviewedOnly || q.reviewStatus === "APPROVED") && (!labsOnly || q.sim));
+              assert.deepEqual(state.cards.map(q => q.id), expected.map(q => q.id),
+                [search, scope, level, chapter, reviewedOnly, labsOnly].join(" "));
+            }
+          }
+        }
+      }
+    }
   }
 });
