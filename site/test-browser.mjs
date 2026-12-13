@@ -54,11 +54,16 @@ export async function startBrowser() {
       } else {
         const reader = url.pathname === "/browse";
         const file = decodeURIComponent(url.pathname.slice(1));
-        const name = reader ? "browse.html" : file + (url.pathname.endsWith("/") ? "index.html" : "");
+        const name = reader ? "reader-shell.html" : file + (url.pathname.endsWith("/") ? "index.html" : "");
         const target = path.resolve(root, name);
         if (!target.startsWith(path.resolve(root) + path.sep)) { res.writeHead(403).end(); return; }
         content = fs.readFileSync(target);
-        if (reader) content = Buffer.from(content.toString().replaceAll("https://cdnjs.cloudflare.com/", "/__cdn/"));
+        if (reader) {
+          const response = await worker.fetch(new Request(url), {
+            ASSETS: { fetch: async () => new Response(content) },
+          });
+          content = Buffer.from((await response.text()).replaceAll("https://cdnjs.cloudflare.com/", "/__cdn/"));
+        }
       }
       const htmlRoute = url.pathname === "/browse" || url.pathname.endsWith("/");
       res.setHeader("content-type", mime[ext] || (htmlRoute ? "text/html" : "text/plain"));

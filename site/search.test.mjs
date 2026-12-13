@@ -6,7 +6,7 @@ import { test } from "node:test";
 
 const source = fs.readFileSync(new URL("public/app.js", import.meta.url), "utf8");
 const distFile = (name) => fs.readFileSync(new URL(`../dist/${name.replace(/^\//, "")}`, import.meta.url), "utf8");
-const html = distFile("browse.html");
+const html = distFile("reader-shell.html");
 const boot = JSON.parse(html.match(/window\.AB=(\{[^;]+\});/)[1]);
 const index = JSON.parse(distFile(boot.index));
 const texts = JSON.parse(distFile(boot.search));
@@ -213,6 +213,44 @@ test("failed search-text fetches can retry and never block metadata searches", a
   assert.equal(attempts, 2);
   state.search = "MOSFET";
   assert.ok(index.some((q) => matches(q)));
+});
+
+test("the Worker returns localized problem metadata before JavaScript runs", async () => {
+  const { default: worker } = await import("./worker.js");
+  const site = "https://analog-bibles.tokenzhang.com";
+  const env = { ASSETS: { fetch: async request => {
+    assert.equal(request.url, site + "/reader-shell");
+    return new Response(html, { headers: { "content-type": "text/html", etag: "shared" } });
+  } } };
+  const read = (query, method) => worker.fetch(new Request(site + "/browse?" + query, { method }), env);
+  const sitemap = distFile("sitemap.xml");
+  for (const [id, lang, title, chapter] of [
+    ["R196", "zh", "Razavi · 习题 4.17(b)", "差动放大器"],
+    ["G045", "en", "Gray · Problem 2.16", "Bipolar, MOS &amp; BiCMOS Technology"],
+    ["grsim-03-04", "en", "Gray · Problem 3.4", "Single- &amp; Multi-Transistor Amplifiers"],
+    ["alsim-09-5-06", "zh", "Allen · 习题 9.5-6", "数模与模数转换器"],
+  ]) {
+    const response = await read(`id=${id}&lang=${lang}&utm_source=discardme&study=1`);
+    assert.equal(response.headers.has("etag"), false);
+    const page = await response.text();
+    const canonical = site + "/browse?id=" + id + "&amp;lang=" + lang;
+    assert.ok(page.includes(`<html lang="${lang}">`));
+    assert.ok(page.includes(`<title>${title} · ${id} | Analog Bibles</title>`));
+    assert.ok(page.includes(`property="og:title" content="${title}`));
+    assert.ok(page.includes(`name="twitter:title" content="${title}`));
+    assert.ok(page.includes(`name="description" content="${title.split(" ")[0]}`));
+    assert.ok(page.includes(chapter));
+    assert.ok(page.includes(`rel="canonical" href="${canonical}"`));
+    assert.ok(page.includes(`property="og:url" content="${canonical}"`));
+    assert.ok(sitemap.includes(`<loc>${canonical}</loc>`));
+    assert.equal(page.match(/property="og:title"/g).length, 1);
+    assert.doesNotMatch(page, /discardme|Fig\. 4\.45/);
+    for (const alternate of ["en", "zh", "x-default"]) assert.ok(page.includes(`hreflang="${alternate}"`));
+  }
+  assert.equal(await (await read("id=R196", "HEAD")).text(), "");
+  for (const query of ["", "id=__proto__", "id=constructor", "id=%22%3E%3Cscript%3E"]) {
+    assert.equal(await (await read(query)).text(), html);
+  }
 });
 
 test("hashed startup assets and immutable cache headers are preserved", () => {
