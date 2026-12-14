@@ -4,7 +4,7 @@ $R_3$ bridges the internal node $v_1$ and the output, and the output is set by a
 
 ### Step 1 — The node-to-node gain $K$
 
-Let $v_1$ be the voltage of the node joining $R_1$, $R_2$ and $R_3$. The current flowing down through $R_2$ is $i_a=v_1/R_2$. The source has its − terminal at the output and + at ground, so
+Let $v_1$ be the voltage of the node joining $R_1$, $R_2$ and $R_3$. The inner loop arrow $i_a$ traverses $R_2$ downward. The outer loop arrow $i_b$ runs along the path through $R_1$, $R_3$ and the dependent source, so the current in $R_2$ is $i_a=v_1/R_2$. The source has its − terminal at the output and + at ground, so
 
 $$
 v_{out}=-r_mi_a=-\frac{r_m}{R_2}\,v_1,
@@ -16,7 +16,7 @@ This ratio holds whatever current flows in $R_3$, because the ideal source fixes
 
 ### Step 2 — Miller replacement of $R_3$
 
-Miller's theorem: an impedance $Z$ connected between two nodes whose voltages satisfy $v_b=Kv_a$ is equivalent to $Z/(1-K)$ from node a to ground plus $ZK/(K-1)$ from node b to ground, since each carries the same current $(v_a-v_b)/Z$ out of its node. With $Z=R_3$ and $K=-r_m/R_2$:
+Miller's theorem: an impedance $Z$ connected between two nodes whose voltages satisfy $v_b=Kv_a$ is equivalent to $Z/(1-K)$ from node a to ground plus $ZK/(K-1)$ from node b to ground, since the currents leaving a and b must match the original branch currents $(v_a-v_b)/Z$ and $(v_b-v_a)/Z$, respectively. With $Z=R_3$ and $K=-r_m/R_2$:
 
 $$
 R_{3a}=\frac{R_3}{1-K}=\frac{R_3}{1+r_m/R_2}=\frac{R_2R_3}{R_2+r_m},

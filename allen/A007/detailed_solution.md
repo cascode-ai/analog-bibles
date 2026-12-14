@@ -34,6 +34,6 @@ v_1=i_1R_L+\frac{i_1}{g_m}
 \frac{v_1}{i_1}=R_L+\frac1{g_m}.
 $$
 
-### Step 4 — Interpretation
+### Step 4 — Equivalent series resistance
 
-The controlling voltage $v_1-v_2$ is the voltage across the source itself, so the source behaves as a resistance $1/g_m$ in series with $R_L$. The circuit is therefore a voltage divider of $1/g_m$ and $R_L$, which reproduces both results: $v_2/v_1=R_L/(R_L+1/g_m)$ and $v_1/i_1=R_L+1/g_m$. This is the small-signal model of a follower: for $g_mR_L\gg1$ the gain approaches 1 from below and the input resistance is about $R_L$.
+The controlling voltage $v_1-v_2$ is the voltage across the source itself, so the source behaves as a resistance $1/g_m$ in series with $R_L$. The circuit is therefore a voltage divider of $1/g_m$ and $R_L$, which reproduces both results: $v_2/v_1=R_L/(R_L+1/g_m)$ and $v_1/i_1=R_L+1/g_m$. For $g_m>0$ and $g_mR_L\gg1$, the gain approaches 1 from below and the input resistance approaches $R_L$.

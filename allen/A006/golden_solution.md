@@ -2,12 +2,14 @@
 
 ## Reference answer
 
-$\dfrac{i_{out}}{i_{in}} = -\dfrac{r_mR_1}{R_3(R_1 + R_2 - r_m)}$.
+$$
+\frac{i_{out}}{i_{in}}=-\frac{r_mR_1}{R_3(R_1+R_2-r_m)},
+\qquad R_1+R_2\ne r_m.
+$$
 
-- Rearrangement: slide the source $r_mi$ through the node between $R_2$ and $R_3$ into series with $R_2$ and with $R_3$; that node is then shorted to ground. In each branch the source keeps the far end of the resistor at $-r_mi$.
-- Substitution: in the $R_2$ branch the source carries its own controlling current $i$ and adds $-r_mi$ to the drop in the direction of $i$, so it is a resistor $-r_m$: the branch becomes $R_2 - r_m$.
-- Chain: current divider at the input, $i = i_{in}\dfrac{R_1}{R_1 + R_2 - r_m}$; output branch, $i_{out} = \dfrac{-r_mi}{R_3}$ ($R_3$ is directly across the ideal source, so it does not load the rest of the circuit). Hence $i_{out}/i_{in} = -r_mR_1/[R_3(R_1 + R_2 - r_m)]$.
-(Check by KCL: $v_A = iR_2 - r_mi$, $i_{in} = v_A/R_1 + i$.)
+1. Move the ideal source at the $R_2$–$R_3$ junction into both resistor branches and ground the original junction. In each branch the source holds the terminal formerly at the junction at $-r_mi$.
+2. The copy in the $R_2$ branch carries $i$ and contributes a drop of $-r_mi$ in the direction of $i$. Replace it with $-r_m$, so the branch resistance is $R_2-r_m$.
+3. The input current divider gives $i/i_{in}=R_1/(R_1+R_2-r_m)$. The output loop gives $i_{out}/i=-r_m/R_3$ by Ohm's law in the indicated downward direction. The product gives the stated gain.
 
 ## Grading notes
 

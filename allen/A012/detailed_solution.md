@@ -18,7 +18,15 @@ $$
 R_{\text{in},M}=\frac{R}{1-K}.
 $$
 
-The output-side element $RK/(K-1)=(50\ \mathrm{k\Omega})(0.99)/(-0.01)=-4.95$ MΩ is across the ideal zero-resistance output and has no effect on any node voltage.
+The bridge current leaving the output is $(v_o-v_i)/R=(1-1/K)v_o/R$. Its output-side Miller resistance is
+
+$$
+R_{\text{out},M}=\frac{RK}{K-1}
+=\frac{(50\ \mathrm{k\Omega})(0.99)}{0.99-1}
+=-4.95\ \mathrm{M\Omega}.
+$$
+
+This equivalent branch changes the current supplied by the ideal output. The voltage at that output remains fixed at $A_vv_i$.
 
 ### Step 3 — Input resistance
 
@@ -28,4 +36,4 @@ $$
 R_{in}=\frac{R}{1-A_v}=\frac{50\ \mathrm{k\Omega}}{1-0.99}=5\ \mathrm{M\Omega}.
 $$
 
-Directly, $i_{in}=(v_i-0.99v_i)/R=0.01v_i/R$, so $R_{in}=v_i/i_{in}=100R=5$ MΩ. Because the output follows the input almost exactly, only 1 % of $v_i$ appears across $R$; this bootstrapping multiplies the apparent value of $R$ by $1/(1-A_v)=100$. The result is very sensitive to the gain: $A_v=0.999$ would give 50 MΩ.
+Directly, $i_{in}=(v_i-0.99v_i)/R=0.01v_i/R$, so $R_{in}=v_i/i_{in}=100R=5$ MΩ. Because the output follows the input almost exactly, only 1 % of $v_i$ appears across $R$; this bootstrapping multiplies the apparent value of $R$ by $1/(1-A_v)=100$.

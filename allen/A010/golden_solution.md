@@ -2,12 +2,16 @@
 
 ## Reference answer
 
-Simplified circuit: $\dfrac{v_{out}}{i_{in}} = -\dfrac{g_mR_1R_2R_3}{R_1 + R_2 + g_mR_1R_3}$. Exact: $\dfrac{v_{out}}{i_{in}} = \dfrac{R_1R_3(1 - g_mR_2)}{R_1 + R_2 + R_3 + g_mR_1R_3}$. They agree when $g_mR_2 \gg 1$ and $R_3 \ll R_2$. For $g_m > G_2$ the simplified result always overstates the magnitude, only slightly when both conditions hold; if $g_mR_2 < 1$ the exact transresistance even changes sign while the simplified one stays negative.
+$$
+\left.\frac{v_{out}}{i_{in}}\right|_{\text{Fig. 1}}
+=-\frac{g_mR_1R_2R_3}{R_1+R_2+g_mR_1R_3},\qquad
+\left.\frac{v_{out}}{i_{in}}\right|_{\text{Fig. 2}}
+=\frac{R_1R_3(1-g_mR_2)}{R_1+R_2+R_3+g_mR_1R_3}.
+$$
 
-- [Fig. 1]: $v_1 = i_{in}(R_1 \parallel R_2')$ with $R_1 \parallel \dfrac{R_2}{1 + g_mR_3} = \dfrac{R_1R_2}{R_1 + R_2 + g_mR_1R_3}$, and $v_{out} = -g_mR_3v_1$, hence the result.
-- Exact result in resistance form: multiply numerator and denominator by $R_1R_2R_3$.
-- Differences: (1) numerator $1 - g_mR_2$ versus $-g_mR_2$: the simplified circuit drops the feedforward current that $R_2$ carries directly from input to output (negligible when $g_mR_2 \gg 1$); (2) the extra $R_3$ in the exact denominator: the simplified circuit ignores the current $R_2$ draws from the output node, i.e. the loading of $R_3$ by $R_2$ (negligible when $R_3 \ll R_2$, more precisely $R_3 \ll R_1 + R_2 + g_mR_1R_3$). These are exactly the assumptions $R_2 \gg R_3$ and $v_{out} \approx -g_mR_3v_1$ used to build [Fig. 1].
-- Example: $R_1 = 10$ kΩ, $R_2 = 100$ kΩ, $R_3 = 10$ kΩ, $g_m = 1$ mS: exact −45.0 kΩ, simplified −47.6 kΩ (≈ 6 % high); with $R_3 = 1$ kΩ: −8.18 kΩ versus −8.33 kΩ (≈ 2 %).
+In Fig. 1, $v_1=i_{in}(R_1\parallel R_2')$, where $R_2'=R_2/(1+g_mR_3)$, and $v_{out}=-g_mR_3v_1$. The exact resistance form follows by multiplying the given conductance fraction by $R_1R_2R_3$ in both numerator and denominator.
+
+Dropping the $1$ from $1-g_mR_2$ neglects feedforward through $R_2$. Dropping the $R_3$ term in the denominator neglects the additional output loading term. For $g_mR_2\gg1$ and $R_3\ll R_2$, the two results are close. For $g_mR_2>1$, Fig. 1 overstates the magnitude. For $0<g_mR_2<1$, the simplified and exact results have opposite signs.
 
 ## Grading notes
 

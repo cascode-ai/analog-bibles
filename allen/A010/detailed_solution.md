@@ -18,9 +18,17 @@ $$
 \left.\frac{v_{out}}{i_{in}}\right|_{\text{Fig. 1}}=-\frac{g_mR_1R_2R_3}{R_1+R_2+g_mR_1R_3}.
 $$
 
-### Step 2 — Exact result in resistance form
+### Step 2 — Exact result from the original circuit
 
-Multiplying numerator and denominator of the given exact result by $R_1R_2R_3$:
+In Fig. 2, the bridge $R_2$ connects node A ($v_1$) to node B ($v_{out}$). With $G_k=1/R_k$, KCL gives
+
+$$
+i_{in}=(G_1+G_2)v_1-G_2v_{out},
+\qquad
+(G_2+G_3)v_{out}=(G_2-g_m)v_1.
+$$
+
+The second equation follows by writing the current entering node B through $R_2$ as $G_2(v_1-v_{out})$ and equating it to the sum $G_3v_{out}+g_mv_1$ leaving that node. Multiply the first equation by $G_2-g_m$ and use the second equation to eliminate $v_1$. The resulting coefficient of $v_{out}$ is $(G_1+G_2)(G_2+G_3)-G_2(G_2-g_m)$. Expand it and multiply the resulting fraction's numerator and denominator by $R_1R_2R_3$:
 
 $$
 \left.\frac{v_{out}}{i_{in}}\right|_{\text{Fig. 2}}=\frac{(G_2-g_m)R_1R_2R_3}{(G_1G_2+G_1G_3+G_2G_3+g_mG_2)R_1R_2R_3}
@@ -36,10 +44,10 @@ The two results differ in two places.
 | Exact [Fig. 2] | $R_1R_3(1-g_mR_2)$ | $R_1+R_2+R_3+g_mR_1R_3$ |
 | Simplified [Fig. 1] | $R_1R_3(-g_mR_2)$ | $R_1+R_2+g_mR_1R_3$ |
 
-1. **Numerator.** The term $1$ in $1-g_mR_2$ is the feedforward current that $R_2$ carries directly from node A to node B, of opposite sign to $g_mv_1$. [Fig. 1] drops it by assuming $v_{out}\approx-g_mR_3v_1$. It is negligible when $g_mR_2\gg1$, i.e. $g_m\gg G_2$.
-2. **Denominator.** The extra $R_3$ in the exact result reflects the current $R_2$ draws from the output node, which loads $R_3$. [Fig. 1] adds nothing at the output and so ignores it. It is negligible when $R_3\ll R_1+R_2+g_mR_1R_3$, which the stated assumption $R_2\gg R_3$ guarantees.
+1. The numerator term $1$ comes from the feedforward coefficient $G_2$ in $(G_2-g_m)v_1$. Fig. 1 omits this path. It is negligible compared with the controlled-source term when $g_mR_2\gg1$.
+2. In the exact denominator, $R_3$ comes from the term $G_1G_2$ after conversion to resistances. It reflects the extra output conductance $G_2$: the output-node equation has $G_2+G_3$ in Fig. 2 and only $G_3$ in Fig. 1. The $R_3$ term is negligible when $R_3\ll R_1+R_2+g_mR_1R_3$. In particular, $R_3\ll R_2$ ensures this for positive resistances and $g_m\ge0$.
 
-So the two agree when $g_mR_2\gg1$ and $R_3\ll R_2$, exactly the assumptions used to build [Fig. 1].
+The two results are close when both contributions are small.
 
 ### Step 4 — Size and direction of the error
 
@@ -49,7 +57,7 @@ $$
 \frac{|\text{simplified}|}{|\text{exact}|}=\frac{g_mR_2}{g_mR_2-1}\cdot\frac{R_1+R_2+R_3+g_mR_1R_3}{R_1+R_2+g_mR_1R_3}>1,
 $$
 
-since both factors exceed 1: the simplified circuit always overstates the magnitude. If $g_mR_2<1$, the exact transresistance changes sign (the feedforward through $R_2$ dominates), while the simplified one stays negative, so the simplification fails qualitatively.
+since both factors exceed 1: the simplified circuit always overstates the magnitude. At $g_mR_2=1$ the exact transresistance is zero. For $0<g_mR_2<1$ the exact result is positive because feedforward through $R_2$ dominates. The simplified result is negative throughout this positive-$g_m$ range.
 
 Numerical example with $R_1=10$ kΩ, $R_2=100$ kΩ, $g_m=1$ mS ($g_mR_2=100$):
 

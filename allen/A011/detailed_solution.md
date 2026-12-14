@@ -16,25 +16,28 @@ This $K$ is exact for the test excitation, so Miller's theorem will introduce no
 
 ### Step 2 — Output resistance by Miller's theorem
 
-Miller's theorem replaces $R_2$, connected between $v_1$ and $v_o=Kv_1$, by $R_2/(1-K)$ from $v_1$ to ground and $R_2K/(K-1)$ from the output to ground. The output-side element is
+The original current in $R_2$ directed from the output toward $v_1$ is $(v_o-v_1)/R_2$. With $v_1=v_o/K$, the same current is drawn from the output by a grounded Miller resistance
 
 $$
-\frac{R_2K}{K-1}=\frac{R_2\left(1+R_2/R_{13}\right)}{R_2/R_{13}}=R_2+R_{13}.
+\frac{v_o}{(v_o-v_1)/R_2}
+=\frac{R_2K}{K-1}
+=R_2+R_{13}.
 $$
 
-(The input-side element $R_2/(1-K)=-R_{13}$ cancels $R_{13}$ in parallel, consistent with node $v_1$ drawing no net current except through $R_2$.)
-
-The controlled source draws from the output node
+The companion element at $v_1$ has value $R_2/(1-K)=-R_{13}$. The two shunts at $v_1$ cancel, so use the original divider relation from Step 1 to evaluate the controlled-source current after the replacement:
 
 $$
-g_mv_1=\frac{g_mR_{13}}{R_2+R_{13}}\,v_o ,
+g_mv_1=\frac{g_m}{K}v_o
+=\frac{g_mR_{13}}{R_2+R_{13}}v_o .
 $$
 
-so it behaves as a resistance $(R_2+R_{13})/(g_mR_{13})$ to ground. The output node thus sees three resistances in parallel:
+The test source supplies the $R_4$ current, the output Miller current and the controlled-source current. Adding their contributions gives
 
 $$
-R_{out}=R_4\parallel(R_2+R_{13})\parallel\frac{R_2+R_{13}}{g_mR_{13}}
-=R_4\,\Big\|\,\frac{R_2+R_{13}}{1+g_mR_{13}}.
+\frac{i_o}{v_o}
+=\frac{1}{R_4}+\frac{1}{R_2+R_{13}}+\frac{g_mR_{13}}{R_2+R_{13}},
+\qquad
+R_{out}=R_4\parallel\frac{R_2+R_{13}}{1+g_mR_{13}}.
 $$
 
 ### Step 3 — Output resistance by direct nodal analysis
@@ -71,4 +74,4 @@ $$
 \frac{R_2+R_{13}}{1+g_mR_{13}}=\frac{R_1R_2+R_1R_3+R_2R_3}{R_1+R_3+g_mR_1R_3},
 $$
 
-and its parallel combination with $R_4$ is exactly the nodal result. The two methods agree identically because $K$ in Step 1 is the true ratio of the two node voltages under the same excitation; Miller's theorem is exact whenever that holds, and becomes an approximation only when $K$ is estimated from a different condition. For $g_mR_{13}\gg1$ and large $R_4$, $R_{out}\approx(1+R_2/R_{13})/g_m$.
+and its parallel combination with $R_4$ is exactly the nodal result. The two methods agree exactly because Step 1 uses the true ratio of the two node voltages under the output test excitation with the input grounded.

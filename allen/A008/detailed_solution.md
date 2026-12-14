@@ -40,8 +40,7 @@ $$
 Hence
 
 $$
-\frac{v_{out}}{v_{in}}=-\frac{A_vR_2}{R_2+(1+A_v)R_1}
-=-\frac{R_2}{R_1}\cdot\frac{1}{1+\dfrac{R_1+R_2}{A_vR_1}}.
+\frac{v_{out}}{v_{in}}=-\frac{A_vR_2}{R_2+(1+A_v)R_1}.
 $$
 
 ### Step 4 — Interpretation and limits
@@ -52,4 +51,4 @@ $$
 \frac{v_{out}}{v_{in}}\to-\frac{R_2}{R_1}.
 $$
 
-The second form above shows the fractional gain error, approximately $(R_1+R_2)/(A_vR_1)$ for large $A_v$. As a check at the other extreme, $A_v=0$ leaves no source in the loop and the output is zero, as the formula gives.
+At the other extreme, $A_v=0$ makes the drive term vanish and the same formula gives zero output.
