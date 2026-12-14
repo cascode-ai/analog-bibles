@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 622" width="940" height="622" role="img" aria-labelledby="title desc" xml:lang="zh">
+<title id="title">完整的混合 π 小信号等效电路</title>
+<desc id="desc">集成 npn 晶体管在 V_CB = 2 V、V_CS = 15 V 及 I_C = 0.1 mA、1 mA、5 mA 时的完整混合 π 小信号等效电路，取 r_ex = 0，衬底 S 交流接地。</desc>
+<rect width="940" height="622" fill="white"/>
+<g font-family="Arial, Microsoft YaHei, sans-serif">
+<text x="32" y="36" font-size="22" fill="#1e293b" text-anchor="start">完整的混合 π 小信号等效电路</text>
+<text x="32" y="62" font-size="14.5" fill="#475569" text-anchor="start">V<tspan dy="3.4" font-size="11">CB</tspan><tspan dy="-3.4"> = 2 V，V</tspan><tspan dy="3.4" font-size="11">CS</tspan><tspan dy="-3.4"> = 15 V，r</tspan><tspan dy="3.4" font-size="11">ex</tspan><tspan dy="-3.4"> = 0（随电流变化的元件数值见下表）</tspan></text>
+<path d="M 44 166 H 82 M 147 166 H 342 M 358 166 H 774 M 839 166 H 892" fill="none" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 192 166 V 108 H 294 M 369 108 H 472 V 166" fill="none" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 222 166 V 230 M 222 290 V 354 H 604 V 290 M 604 230 V 166" fill="none" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 322 166 V 253 M 322 267 V 354 M 472 166 V 233 M 472 287 V 354" fill="none" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 406 354 V 396" fill="none" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 732 166 V 253 M 732 267 V 354" fill="none" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 342 151 V 181 M 358 151 V 181" fill="none" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 82 166 l 5 -7 l 9 14 l 9 -14 l 9 14 l 9 -14 l 9 14 l 9 -14 l 6 7" fill="none" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 294 108 l 6 -7 l 10 14 l 10 -14 l 10 14 l 10 -14 l 10 14 l 10 -14 l 9 7" fill="none" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 774 166 l 5 -7 l 9 14 l 9 -14 l 9 14 l 9 -14 l 9 14 l 9 -14 l 6 7" fill="none" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 222 230 l -7 5 l 14 8 l -14 8 l 14 8 l -14 8 l 14 8 l -14 8 l 7 7" fill="none" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 604 230 l -7 5 l 14 8 l -14 8 l 14 8 l -14 8 l 14 8 l -14 8 l 7 7" fill="none" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 307 253 H 337 M 307 267 H 337 M 717 253 H 747 M 717 267 H 747" fill="none" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 472 233 L 496 260 L 472 287 L 448 260 Z M 472 246 V 272 M 465 265 L 472 272 L 479 265" fill="none" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 718 354 H 746 M 722 360 H 742 M 726 366 H 738" fill="none" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="192" cy="166" r="4" fill="#1e293b" stroke="#1e293b" stroke-width="1.6"/>
+<circle cx="222" cy="166" r="4" fill="#1e293b" stroke="#1e293b" stroke-width="1.6"/>
+<circle cx="322" cy="166" r="4" fill="#1e293b" stroke="#1e293b" stroke-width="1.6"/>
+<circle cx="472" cy="166" r="4" fill="#1e293b" stroke="#1e293b" stroke-width="1.6"/>
+<circle cx="604" cy="166" r="4" fill="#1e293b" stroke="#1e293b" stroke-width="1.6"/>
+<circle cx="732" cy="166" r="4" fill="#1e293b" stroke="#1e293b" stroke-width="1.6"/>
+<circle cx="322" cy="354" r="4" fill="#1e293b" stroke="#1e293b" stroke-width="1.6"/>
+<circle cx="406" cy="354" r="4" fill="#1e293b" stroke="#1e293b" stroke-width="1.6"/>
+<circle cx="472" cy="354" r="4" fill="#1e293b" stroke="#1e293b" stroke-width="1.6"/>
+<circle cx="44" cy="166" r="3.5" fill="white" stroke="#1e293b" stroke-width="1.6"/>
+<circle cx="892" cy="166" r="3.5" fill="white" stroke="#1e293b" stroke-width="1.6"/>
+<circle cx="406" cy="396" r="3.5" fill="white" stroke="#1e293b" stroke-width="1.6"/>
+<text x="44" y="148" font-size="15" fill="#1e293b" text-anchor="middle">B</text>
+<text x="180" y="148" font-size="15" fill="#1e293b" text-anchor="end">B′</text>
+<text x="486" y="150" font-size="15" fill="#1e293b" text-anchor="start">C′</text>
+<text x="892" y="148" font-size="15" fill="#1e293b" text-anchor="middle">C</text>
+<text x="406" y="420" font-size="15" fill="#1e293b" text-anchor="middle">E</text>
+<text x="114.5" y="198" font-size="15" fill="#1e293b" text-anchor="middle">r<tspan dy="3.5" font-size="11.25">b</tspan><tspan dy="-3.5"> = 100 Ω</tspan></text>
+<text x="331.5" y="93" font-size="15" fill="#1e293b" text-anchor="middle">r<tspan dy="3.5" font-size="11.25">μ</tspan></text>
+<text x="352" y="206" font-size="15" fill="#1e293b" text-anchor="start">C<tspan dy="3.5" font-size="11.25">μ</tspan><tspan dy="-3.5"> = 0.305 pF</tspan></text>
+<text x="806.5" y="198" font-size="15" fill="#1e293b" text-anchor="middle">r<tspan dy="3.5" font-size="11.25">c</tspan><tspan dy="-3.5"> = 100 Ω</tspan></text>
+<text x="186" y="226" font-size="15" fill="#1e293b" text-anchor="middle">+</text>
+<text x="186" y="265" font-size="15" fill="#1e293b" text-anchor="middle">v<tspan dy="3.5" font-size="11.25">1</tspan></text>
+<text x="186" y="308" font-size="15" fill="#1e293b" text-anchor="middle">−</text>
+<text x="238" y="265" font-size="15" fill="#1e293b" text-anchor="start">r<tspan dy="3.5" font-size="11.25">π</tspan></text>
+<text x="346" y="265" font-size="15" fill="#1e293b" text-anchor="start">C<tspan dy="3.5" font-size="11.25">π</tspan></text>
+<text x="506" y="265" font-size="15" fill="#1e293b" text-anchor="start">g<tspan dy="3.5" font-size="11.25">m</tspan><tspan dy="-3.5">v</tspan><tspan dy="3.5" font-size="11.25">1</tspan></text>
+<text x="620" y="265" font-size="15" fill="#1e293b" text-anchor="start">r<tspan dy="3.5" font-size="11.25">o</tspan></text>
+<text x="756" y="265" font-size="15" fill="#1e293b" text-anchor="start">C<tspan dy="3.5" font-size="11.25">cs</tspan><tspan dy="-3.5"> = 0.824 pF</tspan></text>
+<text x="732" y="389" font-size="15" fill="#1e293b" text-anchor="middle">S</text>
+<text x="732" y="412" font-size="14" fill="#475569" text-anchor="middle">衬底（交流地）</text>
+<rect x="32" y="446" width="876" height="140" rx="6" fill="white" stroke="#cbd5e1" stroke-width="1.2"/>
+<path d="M 32 482 H 908" fill="none" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="33" y="447" width="874" height="34" rx="5" fill="#f1f5f9"/>
+<path d="M 32 517 H 908 M 32 552 H 908" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+<path d="M 164 446 V 586 M 304 446 V 586 M 434 446 V 586 M 564 446 V 586 M 694 446 V 586" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+<text x="98" y="469" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="middle">I<tspan dy="3.2" font-size="10.5">C</tspan></text>
+<text x="234" y="469" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="middle">g<tspan dy="3.2" font-size="10.5">m</tspan></text>
+<text x="369" y="469" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="middle">r<tspan dy="3.2" font-size="10.5">π</tspan></text>
+<text x="499" y="469" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="middle">r<tspan dy="3.2" font-size="10.5">o</tspan></text>
+<text x="629" y="469" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="middle">r<tspan dy="3.2" font-size="10.5">μ</tspan></text>
+<text x="801" y="469" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="middle">C<tspan dy="3.2" font-size="10.5">π</tspan><tspan dy="-3.2"> = τ</tspan><tspan dy="3.2" font-size="10.5">F</tspan><tspan dy="-3.2">g</tspan><tspan dy="3.2" font-size="10.5">m</tspan><tspan dy="-3.2"> + C</tspan><tspan dy="3.2" font-size="10.5">je</tspan></text>
+<text x="98" y="505" font-size="14" fill="#1e293b" text-anchor="middle">0.1 mA</text>
+<text x="234" y="505" font-size="14" fill="#1e293b" text-anchor="middle">3.85 mA/V</text>
+<text x="369" y="505" font-size="14" fill="#1e293b" text-anchor="middle">26 kΩ</text>
+<text x="499" y="505" font-size="14" fill="#1e293b" text-anchor="middle">500 kΩ</text>
+<text x="629" y="505" font-size="14" fill="#1e293b" text-anchor="middle">250 MΩ</text>
+<text x="801" y="505" font-size="14" fill="#1e293b" text-anchor="middle">4.95 pF</text>
+<text x="98" y="540" font-size="14" fill="#1e293b" text-anchor="middle">1 mA</text>
+<text x="234" y="540" font-size="14" fill="#1e293b" text-anchor="middle">38.5 mA/V</text>
+<text x="369" y="540" font-size="14" fill="#1e293b" text-anchor="middle">2.6 kΩ</text>
+<text x="499" y="540" font-size="14" fill="#1e293b" text-anchor="middle">50 kΩ</text>
+<text x="629" y="540" font-size="14" fill="#1e293b" text-anchor="middle">25 MΩ</text>
+<text x="801" y="540" font-size="14" fill="#1e293b" text-anchor="middle">10.05 pF</text>
+<text x="98" y="575" font-size="14" fill="#1e293b" text-anchor="middle">5 mA</text>
+<text x="234" y="575" font-size="14" fill="#1e293b" text-anchor="middle">192 mA/V</text>
+<text x="369" y="575" font-size="14" fill="#1e293b" text-anchor="middle">520 Ω</text>
+<text x="499" y="575" font-size="14" fill="#1e293b" text-anchor="middle">10 kΩ</text>
+<text x="629" y="575" font-size="14" fill="#1e293b" text-anchor="middle">5 MΩ</text>
+<text x="801" y="575" font-size="14" fill="#1e293b" text-anchor="middle">32.7 pF</text>
+<text x="32" y="608" font-size="13.5" fill="#475569" text-anchor="start">控制电压：v<tspan dy="3.1" font-size="10.2">1</tspan><tspan dy="-3.1"> = v(B′) − v(E)；提取参数：τ</tspan><tspan dy="3.1" font-size="10.2">F</tspan><tspan dy="-3.1"> = 147.4 ps，C</tspan><tspan dy="3.1" font-size="10.2">je</tspan><tspan dy="-3.1"> = 4.38 pF，V</tspan><tspan dy="3.1" font-size="10.2">A</tspan><tspan dy="-3.1"> = 50 V。</tspan></text>
+</g>
+</svg>

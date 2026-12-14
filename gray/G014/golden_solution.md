@@ -2,14 +2,21 @@
 
 ## Reference answer
 
-$f_T = \dfrac{1}{2\pi[\tau_F + (C_{je}+C_\mu)/g_m]}$ with $\tau_F \approx 147$ ps, $C_{je} \approx 4.38$ pF, $C_\mu(2\ \mathrm{V}) \approx 0.305$ pF, so $C_{je}+C_\mu \approx 4.69$ pF.
+The curve rises with log–log slope near +1 at low current, bends smoothly near $0.83$ mA, and approaches 1.08 GHz.
 
-- Low currents: $f_T \approx I_C/[2\pi V_T(C_{je}+C_\mu)]$, a straight line of slope +1 on log–log axes: ≈ 1.3 MHz at 1 µA, 12.9 MHz at 10 µA, 116 MHz at 100 µA.
-- Corner where $(C_{je}+C_\mu)/g_m = \tau_F$: $I_C \approx 0.83$ mA, where $f_T$ is half its maximum (≈ 540 MHz).
-- High currents: $f_T \to 1/(2\pi\tau_F) \approx 1.08$ GHz; 591 MHz at 1 mA, 847 MHz at 3 mA, ≈ 1.0 GHz at 10 mA.
-- (Real devices show a drop in $f_T$ at high current from high-level injection and Kirk effect; this model does not include it.)
+With $V_T=26$ mV, fit $1/(2\pi f_T)=\tau_F+(C_{je}+C_\mu)V_T/I_C$ to the two frequencies measured at $V_{CB}=10$ V. The two delays, 265.3 and 159.2 ps, give $C_{je}+C_\mu(10\ \mathrm V)=4.53$ pF and $\tau_F=147.4$ ps. Thus $C_{je}=4.38$ pF. Reverse-bias scaling gives $C_\mu(2\ \mathrm V)=(0.15\ \mathrm{pF})\sqrt{(0.55+10)/(0.55+2)}=0.305$ pF.
 
-Extraction: $\tau_T = 1/(2\pi f_T)$ = 265.3 ps (1 mA) and 159.2 ps (10 mA); $\tau_T = \tau_F + (C_{je}+C_\mu)/g_m$ with $1/g_m$ = 26 Ω and 2.6 Ω gives $C_{je}+C_\mu(10\ \mathrm{V}) = 4.53$ pF, $C_{je} = 4.38$ pF, $\tau_F = 147.4$ ps; $C_{\mu0} = 0.15\sqrt{1+10/0.55} = 0.657$ pF → $C_\mu(2\ \mathrm{V}) = 0.305$ pF.
+$$
+f_T=f_\infty\frac{I_C}{I_C+I_k},\qquad
+f_\infty=\frac1{2\pi\tau_F}=1.08\ \mathrm{GHz},\qquad
+I_k=\frac{V_T(C_{je}+C_\mu)}{\tau_F}\approx0.83\ \mathrm{mA}.
+$$
+
+| $I_C$ | 1 µA | 100 µA | $I_k$ | 1 mA | 10 mA |
+|---|---|---|---|---|---|
+| $f_T$ (MHz) | 1.30 | 116 | 540 | 591 | 997 |
+
+![Transition frequency versus collector current on log–log axes](/q/G014/solution-curves.svg)
 
 ## Grading notes
 

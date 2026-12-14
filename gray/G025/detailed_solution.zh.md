@@ -1,99 +1,69 @@
 # 详细解答 - G025
 
-### 1. 沿沟道积分求电流
+### 第 1 步：对低场段沿沟道积分
 
-题设 $V_{SB}=0$，阈值电压为 $V_{t0}$。定义过驱动电压 $V_{ov}=V_{GS}-V_{t0}$ 和系数 $K=\tfrac{k'}2(W/L)$。令 $y$ 为沿沟道距源极的距离，$V(y)$ 为相对于源极的沟道电势。
+题给偏置对应 NMOS。因 $V_{SB}=0$，阈值取 $V_t=V_{t0}=0.6\ \mathrm V$。定义 $V_{ov}=V_{GS}-V_t$、$K=(k'/2)(W/L)$、$V_c=\mathcal E_cL$。令 $y$ 为距源极的沟道距离，$V(y)$ 为相对源极的沟道电势。在缓变沟道近似下，单位长度反型电荷的大小为 $Q(y)=WC_{ox}[V_{ov}-V(y)]$，其中 $C_{ox}$ 为单位面积氧化层电容。纵向电场大小为 $\mathcal E=dV/dy$。
 
-在缓变沟道近似下，单位长度反型电荷的大小为 $Q(y)=WC_{ox}[V_{ov}-V(y)]$。在稳态下，$I_D=Q(y)v_d(y)$ 沿沟道保持不变。沟道电势沿 $y$ 增大时，电场大小为 $\mathcal E=dV/dy$。代入题给的漂移速度关系并整理，得到
-
-$$
-I_D\left(1+\frac{1}{\mathcal E_c}\frac{dV}{dy}\right)
-  =k'W[V_{ov}-V(y)]\frac{dV}{dy}.
-$$
-
-从 $y=0$（$V=0$）积分到 $y=L$（$V=V_{DS}$），得到
+采用 Gray 本章的分段漂移速度模型，设 $\mu_n$ 为迁移率且 $k'=\mu_n C_{ox}$：
 
 $$
-I_D\left(L+\frac{V_{DS}}{\mathcal E_c}\right)
-  = k'W\int_0^{V_{DS}}(V_{ov}-V)\,dV
-  = k'W\left(V_{ov}V_{DS}-\frac{V_{DS}^2}{2}\right).
+v_d(\mathcal E)=
+\begin{cases}
+\mu_n\mathcal E/(1+\mathcal E/\mathcal E_c), & 0\le\mathcal E\le\mathcal E_c,\\
+v_{scl}=\mu_n\mathcal E_c/2, & \mathcal E\ge\mathcal E_c.
+\end{cases}
 $$
 
-因此，计入速度饱和时的电流上升段为
+两段在 $\mathcal E_c$ 处相等。将第一段代入沿沟道恒定的电流 $I_D=Q(y)v_d(y)$，整理后从源端 $(y,V)=(0,0)$ 积分至漏端 $(L,V_{DS})$，得到
 
 $$
-I_D=\frac{K(2V_{ov}V_{DS}-V_{DS}^2)}{1+V_{DS}/(\mathcal E_cL)}.
+I_D\left(1+\frac{\mathcal E}{\mathcal E_c}\right)
+ = k'W[V_{ov}-V(y)]\mathcal E
+\quad\Longrightarrow\quad
+I_D\left(L+\frac{V_{DS}}{\mathcal E_c}\right)=k'W\left(V_{ov}V_{DS}-\frac{V_{DS}^2}{2}\right).
 $$
 
-$\mathcal E_cL$ 的单位是电压。$V_{DS}/(\mathcal E_cL)$ 等于沟道平均电场与临界电场之比。去掉分母中的电场修正项后，分子即为平方律上升段。
+因此，整个沟道处在低场段时，$I_D=K(2V_{ov}V_{DS}-V_{DS}^2)/(1+V_{DS}/V_c)$。
 
-### 2. 求两种模型的饱和起点
+### 第 2 步：确定饱和起点
 
-固定 $V_{GS}$，以上升段斜率首次为零的位置作为饱和起点。将计入速度饱和的电流对 $V_{DS}$ 求导，得到
-
-$$
-\frac{dI_D}{dV_{DS}}
-  =K\frac{2V_{ov}-2V_{DS}-V_{DS}^2/(\mathcal E_cL)}
-             {[1+V_{DS}/(\mathcal E_cL)]^2}.
-$$
-
-分子中的因子 $2V_{ov}-2V_{DS}-V_{DS}^2/(\mathcal E_cL)$ 在 $V_{DS}=0$ 处为正，随 $V_{DS}\ge 0$ 增大而减小，到 $V_{DS}=V_{ov}$ 时为负。因此，正根满足 $0<V_{DS(act)}<V_{ov}$：
+电流固定时，反型电荷向漏端减小。因此在低场段内，电场在漏端最大。饱和起点 $v_a=V_{DS(act)}$ 对应漏端电场达到 $\mathcal E_c$。在漏端代入饱和速度得 $I_{D(act)}=WC_{ox}(V_{ov}-v_a)v_{scl}=KV_c(V_{ov}-v_a)$。将其与 $V_{DS}=v_a$ 时的积分电流相等，两边乘以 $1+v_a/V_c$ 并除以 $K$，得到 $2V_{ov}v_a-v_a^2=(V_c+v_a)(V_{ov}-v_a)$。解出 $v_a$ 并代回，有
 
 $$
-V_{DS(act)}=\mathcal E_cL\left(\sqrt{1+\frac{2V_{ov}}{\mathcal E_cL}}-1\right).
+v_a=\frac{V_{ov}V_c}{V_{ov}+V_c},\qquad
+I_{D(act)}=\frac{KV_{ov}^2}{1+V_{ov}/V_c}.
 $$
 
-在根处，$2V_{ov}=2V_{DS(act)}+V_{DS(act)}^2/(\mathcal E_cL)$。将此关系代入上升段电流的分子，得到 $KV_{DS(act)}^2[1+V_{DS(act)}/(\mathcal E_cL)]$。约去分母后，得到起点电流
+各栅压下的饱和起点均介于零与 $V_{ov}$ 之间。题设 $\lambda=0$，所以 $V_{DS}\ge v_a$ 后电流保持为 $I_{D(act)}$。上升段的二阶导数为 $-2K(1+2V_{ov}/V_c)/(1+V_{DS}/V_c)^3$，曲线下凹。到达 $v_a$ 前的斜率为 $KV_{ov}^2/(V_c+2V_{ov})>0$，水平段斜率为零，两段连续并形成折角。
+
+不计速度饱和时，上升段为 $I_D=K(2V_{ov}V_{DS}-V_{DS}^2)$。在 $V_{DS}=V_{ov}$ 处，电流达到 $KV_{ov}^2$，斜率 $2K(V_{ov}-V_{DS})$ 降为零，与水平段相切。
+
+### 第 3 步：计算各曲线
+
+宽长比为 $W/L=10$，所以公共参数为
 
 $$
-I_{D(act)}=KV_{DS(act)}^2.
+K=\tfrac12(194\ \mu\mathrm{A/V^2})(10)=0.970\ \mathrm{mA/V^2},\qquad
+V_c=(1.5\times10^6\ \mathrm{V/m})(0.5\times10^{-6}\ \mathrm m)=0.750\ \mathrm V.
 $$
 
-在饱和起点，二次方程还给出 $V_{ov}-V_{DS(act)}=I_{D(act)}/(k'W\mathcal E_c)$。若从第 1 步的局部电流方程解出 $dV/dy$，其分母 $k'W[V_{ov}-V(y)]-I_D/\mathcal E_c$ 此时在漏端为零。因此，这一点是缓变沟道模型上升段的极限。
-
-当 $V_{DS}\ge V_{DS(act)}$ 时，按题设 $\lambda=0$，取该电流为饱和区的恒定值。上升段与恒定段在起点处的电流相同，斜率也同为零。
-
-平方律上升段 $K(2V_{ov}V_{DS}-V_{DS}^2)$ 的斜率为 $2K(V_{ov}-V_{DS})$，在 $V_{DS}=V_{ov}$ 处降为零，电流为 $KV_{ov}^2$。当 $V_{DS}\ge V_{ov}$ 时，取该恒定值。由于 $V_{ov}-V_{DS(act)}=V_{DS(act)}^2/(2\mathcal E_cL)$，固定 $V_{ov}$ 并增大 $\mathcal E_cL$ 时，计入速度饱和的结果趋于平方律结果。
-
-### 3. 计算并比较曲线
-
-先计算公共参数。
+当 $V_{GS}=3\ \mathrm V$ 时，过驱动电压为 $2.4\ \mathrm V$。代入可得
 
 $$
-\begin{aligned}
-K &= \tfrac12(194\ \mathrm{\mu A/V^2})(5/0.5)
-     =0.970\ \mathrm{mA/V^2},\\
-\mathcal E_cL &= (1.5\times10^6\ \mathrm{V/m})(0.5\times10^{-6}\ \mathrm m)
-     =0.750\ \mathrm V.
-\end{aligned}
+v_a = \frac{(2.4\ \mathrm V)(0.750\ \mathrm V)}{(2.4+0.750)\ \mathrm V}=0.5714\ \mathrm V,\qquad
+I_{D(act)}=\frac{(0.970\ \mathrm{mA/V^2})(2.4\ \mathrm V)^2}{1+2.4/0.750}=1.3303\ \mathrm{mA}.
 $$
 
-当 $V_{GS}=3\ \mathrm V$ 时，$V_{ov}=3.0\ \mathrm V-0.6\ \mathrm V=2.4\ \mathrm V$。代入第 2 步的饱和起点和饱和电流公式，得到
+同一栅压下，取 $V_{DS}=0.25\ \mathrm V$。此时两种模型均处于上升段，平方律电流为 $K[2(2.4\ \mathrm V)(0.25\ \mathrm V)-(0.25\ \mathrm V)^2]=1.1034\ \mathrm{mA}$。将其除以 $1+0.25/0.750$，得计入速度饱和后的电流 0.8275 mA。当 $V_{DS}=1.0\ \mathrm V$ 时，平方律曲线仍处于上升段，电流为 3.686 mA。计入速度饱和的曲线处于 1.3303 mA 的水平段。
 
-$$
-\begin{aligned}
-V_{DS(act)}&=(0.750\ \mathrm V)
- \left(\sqrt{1+\frac{2(2.4\ \mathrm V)}{0.750\ \mathrm V}}-1\right)
- \approx 1.2902\ \mathrm V,\\
-I_{D(act)}&\approx (0.970\ \mathrm{mA/V^2})(1.2902\ \mathrm V)^2
- \approx 1.615\ \mathrm{mA},\\
-KV_{ov}^2&=(0.970\ \mathrm{mA/V^2})(2.4\ \mathrm V)^2
- \approx 5.587\ \mathrm{mA}.
-\end{aligned}
-$$
-
-在同一栅压下，取 $V_{DS}=0.25\ \mathrm V$ 作为上升段的算例。它低于两个饱和起点。按平方律，电流为 $K[2(2.4\ \mathrm V)(0.25\ \mathrm V)-(0.25\ \mathrm V)^2]\approx 1.1034\ \mathrm{mA}$。将其除以 $1+(0.25\ \mathrm V)/(0.750\ \mathrm V)$，得到计入速度饱和后的电流约为 $0.8275\ \mathrm{mA}$。$V_{DS}=1.0\ \mathrm V$ 时仍低于两个起点，用同样的公式分别得到 $3.6860\ \mathrm{mA}$ 和 $1.5797\ \mathrm{mA}$。
-
-对三个栅压均应用第 2 步的公式。饱和电流的相对降幅为 $1-I_{D(act)}/(KV_{ov}^2)$。
-
-| $V_{GS}$（V） | $V_{ov}$，即平方律起点（V） | 平方律饱和电流（mA） | 计入速度饱和后的起点（V） | 计入速度饱和后的饱和电流（mA） | 降幅 |
+| $V_{GS}$（V） | 平方律起点（V） | 平方律饱和电流（mA） | 计入速度饱和的起点（V） | 计入速度饱和的电流（mA） | 降幅 |
 |---|---|---|---|---|---|
-| 1 | 0.4 | 0.1552 | 0.3282 | 0.1045 | 33% |
-| 2 | 1.4 | 1.901 | 0.8817 | 0.7541 | 60% |
-| 3 | 2.4 | 5.587 | 1.290 | 1.615 | 71% |
+| 1 | 0.4 | 0.1552 | 0.2609 | 0.1012 | 34.8% |
+| 2 | 1.4 | 1.901 | 0.4884 | 0.6632 | 65.1% |
+| 3 | 2.4 | 5.587 | 0.5714 | 1.33 | 76.2% |
 
-六个饱和起点均在题设的 $0$ 至 $3\ \mathrm V$ 扫描范围内。每条曲线从原点沿上升段到达图中标出的起点，之后保持水平。
+六条曲线均从原点出发，六个饱和起点均在 $0$ 至 $3\ \mathrm V$ 的扫描范围内。
 
-![栅压为 1、2、3 V 时两种模型的漏极电流随漏源电压的变化。圆圈标出各曲线的饱和起点。](/q/G025/solution-curves.zh.svg)
+![三个栅压下的漏极电流随漏源电压变化曲线。实线计入速度饱和，圆圈标出饱和起点。](/q/G025/solution-curves.zh.svg)
 
-将表中相邻的饱和电流相减，得到每次将 $V_{GS}$ 提高 1 V 时的电流增量。计入速度饱和时，增量约为 $0.650$ 和 $0.861\ \mathrm{mA}$，平方律下则约为 $1.75$ 和 $3.69\ \mathrm{mA}$。在大过驱动电压下，饱和起点公式的主导项为 $V_{DS(act)}\approx\sqrt{2\mathcal E_cLV_{ov}}$，故 $I_{D(act)}\approx k'W\mathcal E_cV_{ov}$。这一大过驱动极限下近似线性的关系，解释了计入速度饱和后电流增量为何更均匀。
+栅压每提高 1 V，计入速度饱和时相邻饱和电流的增量分别为 0.562 和 0.667 mA，平方律下则为 1.75 和 3.69 mA。过驱动电压很大时，$I_{D(act)}\sim KV_cV_{ov}=WC_{ox}v_{scl}V_{ov}$，因而趋于线性依赖过驱动电压。

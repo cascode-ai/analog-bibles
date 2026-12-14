@@ -10,12 +10,13 @@ Extracted device data: $\tau_F \approx 147$ ps, $C_{je} \approx 4.38$ pF, $V_A =
 | 1 mA | 38.5 mA/V | 2.6 kΩ | 50 kΩ | 25 MΩ | 5.67 + 4.38 = 10.05 pF |
 | 5 mA | 192 mA/V | 520 Ω | 10 kΩ | 5 MΩ | 28.3 + 4.38 = 32.7 pF |
 
-At all three currents: $r_b = 100\ \Omega$, $r_c = 100\ \Omega$, $C_\mu = 0.305$ pF, $C_{cs} = 0.824$ pF ($r_{ex}$ not given, taken as zero). Topology: B – $r_b$ – B′; $r_\pi \parallel C_\pi$ B′–E; $r_\mu \parallel C_\mu$ B′–C′; $g_mv_1$ and $r_o$ C′–E; $r_c$ C′–C; $C_{cs}$ C′–substrate.
+At all three currents: $r_b = 100\ \Omega$, $r_c = 100\ \Omega$, $C_\mu = 0.305$ pF, $C_{cs} = 0.824$ pF ($r_{ex}$ not given, taken as zero). Topology: B – $r_b$ – B′; $r_\pi \parallel C_\pi$ B′–E; $r_\mu \parallel C_\mu$ B′–C′; $g_mv_1$ directed C′→E in parallel with $r_o$, where $v_1=v_{B'}-v_E$; $r_c$ C′–C; $C_{cs}$ C′–substrate.
 
-Derivation:
-- $\tau_T = 1/(2\pi f_T)$ = 265.3 ps at 1 mA and 159.2 ps at 10 mA. With $\tau_T = \tau_F + (C_{je}+C_\mu)/g_m$ and $1/g_m$ = 26 Ω and 2.6 Ω: $(C_{je}+C_\mu)(26 - 2.6)\ \Omega = 106.1$ ps → $C_{je}+C_\mu = 4.53$ pF; with $C_\mu(10\ \mathrm{V}) = 0.15$ pF, $C_{je} = 4.38$ pF; $\tau_F = 159.2 - 2.6\times4.53 = 147.4$ ps.
-- $V_A = r_oI_C = 50$ V, so $r_o = 50\ \mathrm{V}/I_C$.
-- $C_{\mu0} = 0.15\sqrt{1+10/0.55} = 0.657$ pF → $C_\mu(2\ \mathrm{V}) = 0.657/\sqrt{1+2/0.55} = 0.305$ pF; $C_{cs0} = 1\times\sqrt{19.18} = 4.38$ pF → $C_{cs}(15\ \mathrm{V}) = 4.38/\sqrt{1+15/0.55} = 0.824$ pF.
+Use the forward-active model with $V_T=26$ mV and constant $\tau_F$ over the measured current range. At 10 V, fitting $\tau_T=1/(2\pi f_T)=\tau_F+(C_{je}+C_\mu)/g_m$ against $1/g_m=V_T/I_C$ gives $(265.3-159.2)\ \mathrm{ps}/[(26-2.6)\ \Omega]=4.53$ pF for $C_{je}+C_\mu$ and a 147.4 ps intercept. Subtract 0.15 pF to find $C_{je}$. Rescale either reverse-biased capacitance by $C(V_R)/C(10\ \mathrm{V})=\sqrt{(\psi_0+10\ \mathrm{V})/(\psi_0+V_R)}$.
+
+The current-dependent elements follow from $g_m=I_C/V_T$, $r_\pi=\beta_0/g_m$, $r_o=V_A/I_C$ with $V_A=r_o I_C$ at the measured bias, and $r_\mu=5\beta_0r_o$.
+
+![Complete hybrid-π small-signal equivalent circuit at I_C = 0.1, 1, and 5 mA](/q/G013/solution-hybrid-pi.svg)
 
 ## Grading notes
 

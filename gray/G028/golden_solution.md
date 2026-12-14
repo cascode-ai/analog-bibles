@@ -2,13 +2,35 @@
 
 ## Reference answer
 
-The short-channel curve starts at $V_t$ = 0.7 V with the same initial slope as the long-channel line, 5.2 (µA)^½/V, but bends downward (concave) as $V_{GS}$ increases: at $V_{GS}$ = 5 V, $\sqrt{I_D} \approx 12.4$ (µA)^½ ($I_D \approx 155$ µA) versus ≈ 22.3 (µA)^½ ($I_D \approx 499$ µA) on the straight line of [Fig. 1]. The main difference is velocity saturation: with $\mathcal{E}_cL = 1.5$ V comparable to the overdrive, the current grows more slowly than the square law (tending toward linear in $V_{ov}$, so $\sqrt{I_D}$ tends toward $\sqrt{V_{ov}}$).
+For $V_{GS}\le V_{t0}=0.7\ \mathrm V$ (subthreshold conduction ignored), $\sqrt{I_D}=0$. Above $V_t=0.7\ \mathrm V$, the $1\ \mu\mathrm m$ curve starts with the same initial slope as the long-channel line of Fig. 1.44*a* ($5.20\ \sqrt{\mu\mathrm A}/\mathrm V$) and bends downward (concave), reaching $\sqrt{I_D}\approx 12.4\ \sqrt{\mu\mathrm A}$ ($I_D\approx 155\ \mu\mathrm A$) at $V_{GS}=5\ \mathrm V$ versus $\approx 22.3\ \sqrt{\mu\mathrm A}$ ($I_D\approx 499\ \mu\mathrm A$) on the square-law line.
 
-- $V_{DS(act)} = \mathcal{E}_cL(\sqrt{1+2V_{ov}/\mathcal{E}_cL} - 1) \le 2.39$ V < 5 V, so the device is in the active region throughout; $I_D = \tfrac{k'}{2}\tfrac{W}{L}V_{DS(act)}^2$, hence $\sqrt{I_D} = \sqrt{27\ \mu\mathrm{A/V^2}}\,V_{DS(act)} = 5.20\,V_{DS(act)}$ (µA)^½.
-- Values ($V_{GS}$: short-channel / square-law line): 1 V: 1.43 / 1.56; 1.5 V: 3.41 / 4.16; 2 V: 5.09 / 6.76; 3 V: 7.92 / 11.95; 4 V: 10.3 / 17.1; 5 V: 12.4 / 22.3 (µA)^½.
-- Local slope $d\sqrt{I_D}/dV_{GS} = 5.20/\sqrt{1+2V_{ov}/\mathcal{E}_cL}$: 5.2 at threshold, 3.4 at $V_{ov}$ = 1 V, 2.0 at $V_{ov}$ = 4.3 V. The long device in [Fig. 1] has $\mathcal{E}_cL$ = 30 V, so it stays on the square-law line.
-- A straight-line fit to the short-channel plot would underestimate $k'$ and misplace the extrapolated threshold.
+### Equations and operating region
+
+With $V_{SB}=0$, $V_t=0.7\ \mathrm V$, $\lambda=0$, $K=\tfrac{k'}{2}(W/L)=27\ \mu\mathrm{A/V^2}$ ($\sqrt{K}=5.20\ \sqrt{\mu\mathrm A}/\mathrm V$), and $\mathcal E_c L=1.50\ \mathrm V$. Under the chapter drift-velocity model $v_d(\mathcal E)=\mu_n\mathcal E/(1+\mathcal E/\mathcal E_c)$, $V_{DS(act)}=\mathcal E_c L\bigl(\sqrt{1+2V_{ov}/(\mathcal E_c L)}-1\bigr)\le 2.39\ \mathrm V<V_{DS}=5\ \mathrm V$, so the device stays in the active region for $0.7\ \mathrm V<V_{GS}\le 5\ \mathrm V$:
+
+$$
+\sqrt{I_D}=5.20\,V_{DS(act)}\ \sqrt{\mu\mathrm A}\quad\text{(velocity saturation)},\qquad
+\sqrt{I_D}=5.20\,V_{ov}\ \sqrt{\mu\mathrm A}\quad\text{(square law)}.
+$$
+
+### Key values
+
+| $V_{GS}$ (V) | 1.0 | 1.5 | 2.0 | 3.0 | 4.0 | 5.0 |
+|---|---|---|---|---|---|---|
+| Short-channel $\sqrt{I_D}$ ($\sqrt{\mu\mathrm A}$) | 1.43 | 3.41 | 5.09 | 7.92 | 10.3 | 12.4 |
+| Square-law $\sqrt{I_D}$ ($\sqrt{\mu\mathrm A}$) | 1.56 | 4.16 | 6.76 | 11.95 | 17.1 | 22.3 |
+
+### Comparison with Fig. 1.44*a*
+
+- Local slope: $d\sqrt{I_D}/dV_{GS}=5.20/\sqrt{1+2V_{ov}/(\mathcal E_c L)}$ falls from $5.20\ \sqrt{\mu\mathrm A}/\mathrm V$ at threshold to $3.40$ at $V_{ov}=1\ \mathrm V$ and $2.00\ \sqrt{\mu\mathrm A}/\mathrm V$ at $V_{ov}=4.3\ \mathrm V$.
+- Main difference at large $V_{GS}$: Fig. 1.44*a* has $W=L=20\ \mu\mathrm m$ (same $W/L=1$, $V_{DS}=5\ \mathrm V$, $V_t=0.7\ \mathrm V$), giving $\mathcal E_c L=30\ \mathrm V\gg V_{ov}$ so velocity saturation is negligible. At $L=1\ \mu\mathrm m$, $\mathcal E_c L=1.50\ \mathrm V$ is comparable to $V_{ov}$; velocity saturation pushes $I_D$ toward linear in $V_{ov}$ ($\sqrt{I_D}\propto\sqrt{V_{ov}}$), bending the curve downward.
+- Fitting a straight line to the short-channel curve would underestimate $k'$ and shift the extrapolated threshold voltage.
+
+![Comparison of sqrt(ID) versus VGS for the W = L = 1 um NMOS with velocity saturation (solid) and the square-law line of Fig. 1.44(a) (dashed)](/q/G028/solution-curves.svg)
 
 ## Grading notes
 
-+2: curve zero below 0.7 V, starting with the long-channel slope and bending downward, $\sqrt{I_D}(5\ \mathrm{V})$ ≈ 11.8–13.0 (µA)^½ (or $I_D$ ≈ 140–170 µA), and the difference attributed to velocity saturation (current below the square law, more nearly linear in overdrive). +1: correct shape and explanation with values only roughly right (±15%), or the first-order form $I_D \approx \tfrac{k'}{2}\tfrac{W}{L}V_{ov}^2/(1+V_{ov}/\mathcal{E}_cL)$ used and stated (≈ 11.4 (µA)^½ at 5 V). 0: values right but the explanation missing or wrong, or correct explanation with no plot features. -2 (asserted as fact): short-channel curve above the long-channel line, a straight line claimed for this device, or the difference attributed to subthreshold conduction (excluded by the question) or to the W/L difference (both devices have W/L = 1).
+- +2: Curve is zero for $V_{GS}\le 0.7\ \mathrm V$, starts at $V_t=0.7\ \mathrm V$ with the long-channel slope and bends downward, reaches $\sqrt{I_D}(5\ \mathrm V)\approx 11.8$–$13.0\ \sqrt{\mu\mathrm A}$ (or $I_D\approx 140$–$170\ \mu\mathrm A$), and attributes the large-$V_{GS}$ difference to velocity saturation (current below square law, tending toward linear in $V_{ov}$).
+- +1: Correct shape and explanation with values only roughly right ($\pm 15\%$), or uses and explicitly states the first-order approximation $I_D\approx K V_{ov}^2/[1+V_{ov}/(\mathcal E_c L)]$ ($\sqrt{I_D}\approx 11.4\ \sqrt{\mu\mathrm A}$ at $5\ \mathrm V$).
+- 0: Correct values without a valid explanation, or correct explanation without plot features.
+- -2 (asserted as fact): Short-channel curve above the long-channel line, a straight line claimed for the $1\ \mu\mathrm m$ device, or the difference attributed to subthreshold conduction (excluded by the problem) or to a $W/L$ difference (both devices have $W/L=1$).

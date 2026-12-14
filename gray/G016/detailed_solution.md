@@ -1,23 +1,23 @@
 # Detailed solution - G016
 
-The Early effect in a uniformly doped base comes from base-width modulation: a larger $|V_{CE}|$ widens the collector–base depletion region, narrows the neutral base, and raises the minority-carrier gradient. Express $\partial I_C/\partial V_{CE}$ through $dW_B/dV_{CE}$, identify the Early voltage, and divide by the current. Magnitudes are used for the $pnp$ quantities.
+The Early effect in a uniformly doped base comes from base-width modulation: a larger $|V_{CE}|$ widens the collector–base depletion region, narrows the neutral base, and raises the minority-carrier gradient. For the $pnp$ device use the magnitudes $|I_C|$ and $|V_{CE}|$. Their local derivative at fixed $V_{BE}$ gives the output conductance.
 
 ### Step 1 — Current versus base width
 
-For a uniform base the collector current is a diffusion current with a linear profile:
+In forward-active operation with a uniform base, the excess hole concentration drops approximately linearly from $\Delta p_E$ at the emitter edge of the neutral base to zero at its collector edge. The diffusion current is
 
 $$
-|I_C|=\frac{qAD_pn_i^2}{N_DW_B}\,e^{|V_{BE}|/V_T}\ \propto\ \frac1{W_B}.
+|I_C|\approx qAD_p\frac{\Delta p_E}{W_B}\ \propto\ \frac1{W_B}.
 $$
 
-At fixed $V_{BE}$, only $W_B$ changes with $V_{CE}$, so
+Here $q$ is the elementary charge, $A$ the junction area, and $D_p$ the hole diffusion coefficient. Fixed $V_{BE}$ fixes $\Delta p_E$, so only $W_B$ changes with $V_{CE}$, so
 
 $$
 \frac{\partial|I_C|}{\partial|V_{CE}|}=-\frac{|I_C|}{W_B}\frac{dW_B}{d|V_{CE}|}=\frac{|I_C|}{V_A},\qquad
 V_A=\frac{W_B}{\left|dW_B/dV_{CE}\right|}.
 $$
 
-The depletion edge moves into the base by 0.11 µm per volt, which is the rate at which the neutral base width shrinks.
+Use 0.11 µm/V as the motion of the depletion edge on the base side. As $|V_{CE}|$ rises, $W_B$ shrinks at that rate. A total depletion-width rate would require knowing how much of the change occurs on the base side.
 
 ### Step 2 — Early voltage and output resistance
 

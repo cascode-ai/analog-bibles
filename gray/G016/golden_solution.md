@@ -2,10 +2,18 @@
 
 ## Reference answer
 
-$r_o \approx 182$ kΩ ($V_A \approx 91$ V).
+$r_o\approx182$ kΩ, with local Early-voltage magnitude $V_A\approx90.9$ V.
 
-- For a uniform base, $\partial I_C/\partial V_{CE} = -\dfrac{I_C}{W_B}\dfrac{dW_B}{dV_{CE}}$, so the Early voltage is $V_A = W_B\big/\left|dW_B/dV_{CE}\right| = 10/0.11 = 90.9$ V.
-- $r_o = V_A/|I_C| = 90.9\ \mathrm{V}/0.5\ \mathrm{mA} = 182$ kΩ.
+At fixed $V_{BE}$, a uniform base gives $|I_C|\propto1/W_B$. Interpret the stated depletion-width change as the advance into the neutral base, so $dW_B/d|V_{CE}|=-0.11\ \mu\mathrm{m/V}$. Then
+
+$$
+g_o=\frac{\partial|I_C|}{\partial|V_{CE}|}
+=\frac{|I_C|}{W_B}\left|\frac{dW_B}{d|V_{CE}|}\right|,
+\quad
+V_A=\frac{10\ \mu\mathrm m}{0.11\ \mu\mathrm{m/V}}=90.9\ \mathrm V,
+\quad
+r_o=\frac{1}{g_o}=\frac{90.9\ \mathrm V}{0.5\ \mathrm{mA}}\approx182\ \mathrm{k\Omega}.
+$$
 
 ## Grading notes
 

@@ -2,12 +2,16 @@
 
 ## Reference answer
 
-Only the area-dependent parasitics change: the junction capacitances $C_{je}$, $C_\mu$, $C_{cs}$ double, and the parasitic resistances $r_b$, $r_c$, $r_{ex}$ halve. $g_m$, $r_\pi$, $r_o$, $r_\mu$ and the base-charging capacitance $C_b$ are unchanged.
+Tie the corresponding terminals of two matched transistors. At the same total $I_C$, each carries $I_C/2$. Use the forward-active hybrid-π model with fixed $\beta_0$, $V_A$, $\tau_F$ and compare depletion capacitances at the same junction biases, or with their bias dependence neglected.
 
-- Each device carries $I_C/2$, so each has half the $g_m$, $C_b = \tau_Fg_m$, and twice $r_\pi$, $r_o$, $r_\mu$; two in parallel restore the original totals: $g_m = I_C/V_T$, $r_\pi = \beta_0/g_m$, $r_o = V_A/I_C$, $r_\mu$, $C_b = \tau_Fg_m$ depend only on the total current (same β, $V_A$, $\tau_F$).
-- Depletion capacitances scale with junction area: $C_{je}' = 2C_{je}$, $C_\mu' = 2C_\mu$, $C_{cs}' = 2C_{cs}$ (so $C_\pi' = C_b + 2C_{je}$).
-- Ohmic parasitics are two equal resistances in parallel: $r_b' = r_b/2$, $r_c' = r_c/2$, $r_{ex}' = r_{ex}/2$.
-- Consequences: $f_T$ falls at low currents, where $(C_{je}+C_\mu)/g_m$ dominates $\tau_T$, and is unchanged at high currents; $I_S$ doubles, so $V_{BE}$ drops by $V_T\ln2 \approx 18$ mV (a dc effect). Second-order: the lower current density can change β and $\tau_F$ slightly (less high-level injection).
+| Composite element | Relative to the original device |
+|---|---|
+| $g_m,\ r_\pi,\ r_o,\ r_\mu,\ C_b$ | Same |
+| $C_{je},\ C_\mu,\ C_{cs}$ | Twice the original values |
+| $r_b,\ r_c,\ r_{ex}$ | Half the original values |
+| $C_\pi$ | $C_b+2C_{je}$ |
+
+Per device, $g_m=I_C/V_T$ and $C_b=\tau_Fg_m$ scale with branch current, while $r_\pi=\beta_0/g_m$, $r_o=V_A/I_C$ and $r_\mu=5\beta_0r_o$ scale inversely. The two branch transconductances and capacitances add, and two equal resistances in parallel halve. Depletion capacitance scales with total junction area.
 
 ## Grading notes
 

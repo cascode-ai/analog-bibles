@@ -4,7 +4,7 @@ With the output shorted, the hybrid-π model reduces to $r_\pi\parallel(C_\pi+C_
 
 ### Step 1 — Short-circuit current gain
 
-With the collector shorted to the emitter for ac, $C_\mu$ appears from base to ground in parallel with $C_\pi$, and the collector current is $g_mv_1$ (the feedforward current through $C_\mu$ is negligible below $f_T$). Thus
+Use the intrinsic forward-active hybrid-π circuit for short-circuit current gain. Neglect $r_b$, $r_c$, and $r_{ex}$ in the terminal-to-internal voltages and take $r_\mu\gg r_\pi$. The ac short sets $v_{ce}=0$ in this approximation, shunting $r_o$ and $C_{cs}$, and places $C_\mu$ in parallel with $C_\pi$ at the input. With $v_1$ the internal base–emitter voltage, the output current is approximately $g_mv_1$. The omitted $C_\mu$ feedforward current relative to $g_mv_1$ has magnitude $\omega C_\mu/g_m$, at most 0.33% over the plotted range and 2.5% at the estimated $f_T$ for the two biases. The input current is $i_b=v_1[1/r_\pi+j\omega(C_\pi+C_\mu)]$, with $r_\pi=\beta_0/g_m$ and $\omega=2\pi f$. Solving gives
 
 $$
 v_1=\frac{i_b\,r_\pi}{1+j\omega r_\pi(C_\pi+C_\mu)},\qquad
@@ -15,12 +15,12 @@ $$
 Well above $\omega_\beta$, $|\beta|\approx\beta_0\omega_\beta/\omega$, which reaches unity at
 
 $$
-\omega_T=\beta_0\omega_\beta=\frac{g_m}{C_\pi+C_\mu},\qquad f_T=\frac{g_m}{2\pi(C_\pi+C_\mu)},\qquad f_\beta=\frac{f_T}{\beta_0}.
+\omega_T\approx\beta_0\omega_\beta=\frac{g_m}{C_\pi+C_\mu},\qquad f_T\approx\frac{g_m}{2\pi(C_\pi+C_\mu)},\qquad f_\beta\approx\frac{f_T}{\beta_0}.
 $$
 
 ### Step 2 — Element values at each bias point
 
-$g_m=I_C/V_T$; $C_\pi=\tau_Fg_m+C_{je}$ is the base-charging capacitance plus the emitter–base depletion capacitance $2C_{je0}=40$ fF; $C_\mu=C_{\mu0}/(1+V_{CB}/\psi_0)^{1/2}$. For case 1:
+At room temperature take $V_T=26$ mV and use $g_m=I_C/V_T$. With the forward-bias approximation $C_{je}\approx2C_{je0}$, $C_\pi=\tau_Fg_m+C_{je}$ is the base-charging capacitance plus the emitter–base depletion capacitance of $40$ fF; $C_\mu=C_{\mu0}/(1+V_{CB}/\psi_0)^{1/2}$. For case 1:
 
 $$
 \begin{aligned}
@@ -47,6 +47,6 @@ $|\beta(jf)|=\beta_0/\sqrt{1+(f/f_\beta)^2}$. Representative values:
 | Case 1 | 100 | 99.2 | 70.7 | 60.9 | 7.66 |
 | Case 2 | 100 | 99.5 | 70.7 | 70.1 | 9.78 |
 
-![Log–log plot of the current-gain magnitude: flat at 100, −3 dB at 77 and 98 MHz, falling at −20 dB/decade to about 7.7 and 9.8 at 1000 MHz](/q/G012/solution-curves.svg)
+![Log–log plot of the current-gain magnitude: near 100 at low frequency, −3 dB at 77 and 98 MHz, approaching −20 dB/decade to about 7.7 and 9.8 at 1000 MHz](/q/G012/solution-curves.svg)
 
-Both curves are flat at $\beta_0=100$ up to about 10 MHz, pass 70.7 at $f_\beta$, and then fall with slope −1 on the log–log axes (−20 dB/decade). Neither reaches unity within 1000 MHz; extending the −1 slope gives $|\beta|=1$ at $f_T=7.7$ GHz and 9.8 GHz.
+Both curves are nearly flat at $\beta_0=100$ up to about 10 MHz, pass 70.7 at $f_\beta$, and then smoothly approach slope −1 on the log–log axes (−20 dB/decade). The log–log slope is $-(f/f_\beta)^2/[1+(f/f_\beta)^2]$, so it is −1/2 at the pole. Neither reaches unity within 1000 MHz; extending the −1 slope gives the approximate unity-gain frequencies of 7.7 and 9.8 GHz.

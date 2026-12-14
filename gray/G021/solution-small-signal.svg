@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 455" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">G021: Four-terminal NMOS small-signal equivalent circuit</title>
+<desc id="desc">Four-terminal NMOS small-signal equivalent circuit: Cgs between G and S, Cgd between G and D, Cgb between G and B; dependent sources gmvgs and gmbvbs (both pointing D to S) in parallel with ro between D and S; Csb between S and B; Cdb between D and B.</desc>
+<rect width="920" height="455" fill="white"/>
+<g font-family="Arial, Microsoft YaHei, sans-serif" fill="#17263a">
+<text x="34" y="38" font-size="22">G021: Four-terminal NMOS small-signal equivalent circuit</text>
+<text x="34" y="64" font-size="14" fill="#475569">Bias point: VGS = 1 V, VDS = 2 V, VSB = 1 V (active region, Vt = 0.646 V, Vov = 0.354 V)</text>
+<path d="M70 135 H396 M408 135 H868" stroke="#17263a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M396 123 v24 M408 123 v24" stroke="#17263a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M165 135 V235 M165 247 V350" stroke="#17263a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M153 235 h24 M153 247 h24" stroke="#17263a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M300 135 V192 M300 204 V265" stroke="#17263a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M288 192 h24 M288 204 h24" stroke="#17263a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M235 265 H720" stroke="#17263a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M470 135 V183 M470 217 V265" stroke="#17263a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="470" cy="200" r="17" fill="#fff" stroke="#17263a" stroke-width="2"/>
+<path d="M470 191 V208 m-5 -6 5 6 5 -6" stroke="#17263a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M595 135 V183 M595 217 V265" stroke="#17263a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="595" cy="200" r="17" fill="#fff" stroke="#17263a" stroke-width="2"/>
+<path d="M595 191 V208 m-5 -6 5 6 5 -6" stroke="#17263a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M720 135 V161 M720 239 V265" stroke="#17263a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(720 161) rotate(90)"><path d="M0 0 l9 0 5 -7 10 14 10 -14 10 14 10 -14 10 14 5 -7 9 0" stroke="#17263a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path d="M540 265 V301 M540 313 V350" stroke="#17263a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M528 301 h24 M528 313 h24" stroke="#17263a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M820 135 V235 M820 247 V350" stroke="#17263a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M808 235 h24 M808 247 h24" stroke="#17263a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M165 350 H820 M470 350 V388" stroke="#17263a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="165" cy="135" r="3.5" fill="#17263a"/>
+<circle cx="300" cy="135" r="3.5" fill="#17263a"/>
+<circle cx="470" cy="135" r="3.5" fill="#17263a"/>
+<circle cx="595" cy="135" r="3.5" fill="#17263a"/>
+<circle cx="720" cy="135" r="3.5" fill="#17263a"/>
+<circle cx="820" cy="135" r="3.5" fill="#17263a"/>
+<circle cx="300" cy="265" r="3.5" fill="#17263a"/>
+<circle cx="470" cy="265" r="3.5" fill="#17263a"/>
+<circle cx="540" cy="265" r="3.5" fill="#17263a"/>
+<circle cx="595" cy="265" r="3.5" fill="#17263a"/>
+<circle cx="470" cy="350" r="3.5" fill="#17263a"/>
+<circle cx="540" cy="350" r="3.5" fill="#17263a"/>
+<circle cx="70" cy="135" r="4.5" fill="#fff" stroke="#17263a" stroke-width="1.8"/>
+<circle cx="868" cy="135" r="4.5" fill="#fff" stroke="#17263a" stroke-width="1.8"/>
+<circle cx="235" cy="265" r="4.5" fill="#fff" stroke="#17263a" stroke-width="1.8"/>
+<circle cx="470" cy="388" r="4.5" fill="#fff" stroke="#17263a" stroke-width="1.8"/>
+<text x="70" y="119" font-size="16" text-anchor="middle">G</text>
+<text x="868" y="119" font-size="16" text-anchor="middle">D</text>
+<text x="220" y="270" font-size="16" text-anchor="end">S</text>
+<text x="490" y="394" font-size="16">B</text>
+<text x="402" y="112" font-size="15" text-anchor="middle">C<tspan dy="3" font-size="11">gd</tspan><tspan dy="-3"> · 2 fF</tspan></text>
+<text x="144" y="237" font-size="15" text-anchor="end">C<tspan dy="3" font-size="11">gb</tspan></text>
+<text x="144" y="258" font-size="15" text-anchor="end">5 fF</text>
+<text x="279" y="194" font-size="15" text-anchor="end">C<tspan dy="3" font-size="11">gs</tspan></text>
+<text x="279" y="215" font-size="15" text-anchor="end">30.8 fF</text>
+<text x="355" y="164" font-size="15" fill="#40536c">+</text>
+<text x="348" y="204" font-size="15" fill="#40536c">v<tspan dy="3" font-size="11">gs</tspan></text>
+<text x="355" y="246" font-size="15" fill="#40536c">−</text>
+<text x="494" y="205" font-size="15">g<tspan dy="3" font-size="11">m</tspan><tspan dy="-3">v</tspan><tspan dy="3" font-size="11">gs</tspan></text>
+<text x="619" y="205" font-size="15">g<tspan dy="3" font-size="11">mb</tspan><tspan dy="-3">v</tspan><tspan dy="3" font-size="11">bs</tspan></text>
+<text x="738" y="194" font-size="15">r<tspan dy="3" font-size="11">o</tspan></text>
+<text x="738" y="215" font-size="15">343 kΩ</text>
+<text x="560" y="303" font-size="15">C<tspan dy="3" font-size="11">sb</tspan></text>
+<text x="560" y="324" font-size="15">12.8 fF</text>
+<text x="400" y="287" font-size="15" fill="#40536c">−</text>
+<text x="394" y="313" font-size="15" fill="#40536c">v<tspan dy="3" font-size="11">bs</tspan></text>
+<text x="400" y="340" font-size="15" fill="#40536c">+</text>
+<text x="838" y="237" font-size="15">C<tspan dy="3" font-size="11">db</tspan></text>
+<text x="838" y="258" font-size="15">8.7 fF</text>
+<text x="34" y="432" font-size="14" fill="#475569">gm = 0.719 mA/V (0.686 mA/V without CLM), gmb = 26.9 µA/V, ro = 343 kΩ (328 kΩ with CLM in ID)</text>
+</g>
+</svg>

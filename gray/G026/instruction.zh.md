@@ -1,1 +1,3 @@
-考虑一个 NMOS 晶体管，$W = 2\ \mu$m，$L = 0.5\ \mu$m，$k' = \mu_nC_{ox} = 194\ \mu\mathrm{A/V^2}$，$\lambda = 0$，$V_{t0} = 0.6$ V，临界电场（critical field）$\mathcal{E}_c = 1.5\times10^6$ V/m。[图 1] 给出了速度饱和（velocity saturation）的一个简单模型：一个理想平方律晶体管（有源区中 $I_D = \tfrac{k'}{2}\tfrac{W}{L}(V'_{GS}-V_t)^2$），其源极串联一个电阻 $R_{SX} = 1/(\mathcal{E}_c\,k'W)$。在 $V_{GS}$ 从 0 到 3 V 的范围内，将该模型预测的漏极电流（求解模型电路得到 $I_D$）与由计入速度饱和（漂移速度 $v_d = \mu_n\mathcal{E}/(1+\mathcal{E}/\mathcal{E}_c)$）的缓变沟道方程直接计算出的漏极电流进行比较。假设 $V_{DS} = 3$ V，$V_{SB} = 0$。在什么 $V_{GS}$ 范围内该模型的误差在 10% 以内？
+考虑一个 NMOS 晶体管，$W = 2\ \mu\text{m}$，$L = 0.5\ \mu\text{m}$，$k' = 194\ \mu\text{A/V}^2$，$\lambda = 0$，$V_{t0} = 0.6\ \text{V}$，$\mathcal{E}_c = 1.5 \times 10^6\ \text{V/m}$。在 $V_{GS}$ 从 $0$ 到 $3\ \text{V}$ 的范围内，将图 1.41 所示模型预测的漏极电流与使用计入速度饱和的方程直接计算出的漏极电流进行比较。假设 $V_{DS} = 3\ \text{V}$，$V_{SB} = 0$。在什么 $V_{GS}$ 范围内图 1.41 的模型误差在 $10\%$ 以内？
+
+图 1.41 图注：通过在理想平方律器件的源极串联电阻来对 MOSFET 的速度饱和进行建模。

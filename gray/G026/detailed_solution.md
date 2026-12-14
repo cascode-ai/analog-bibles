@@ -1,60 +1,64 @@
 # Detailed solution - G026
 
-Compute the drain current two ways: directly, from the gradual-channel result with velocity saturation, and from the model of [Fig. 1], by solving the square-law transistor together with its source resistor. Writing both in terms of $\mathcal E_cL$ shows that they reduce to the same quadratic, so the model is exact for this velocity–field law. Body effect on the internal transistor is not part of the model and is ignored, as is $\lambda$.
+### 1. Set the common bias and device parameters
 
-### Step 1 — Parameters
-
-$$
-K=\frac{k'}2\frac WL=\frac{194\ \mu\mathrm{A/V^2}}2\cdot\frac{2}{0.5}=388\ \mu\mathrm{A/V^2},\qquad
-\mathcal E_cL=(1.5\times10^6\ \mathrm{V/m})(0.5\ \mu\mathrm m)=0.75\ \mathrm V,
-$$
-$$
-R_{SX}=\frac1{\mathcal E_ck'W}=\frac1{(1.5\times10^6\ \mathrm{V/m})(194\ \mu\mathrm{A/V^2})(2\ \mu\mathrm m)}=1.72\ \mathrm{k\Omega}=\frac1{2K\mathcal E_cL}.
-$$
-
-### Step 2 — Direct calculation from the gradual-channel equations
-
-Integrating $I_D=WC_{ox}[V_{ov}-V(y)]\,v_d$ along the channel with $v_d=\mu_n\mathcal E/(1+\mathcal E/\mathcal E_c)$ gives the triode current
+With $V_{SB}=0$, $V_t=V_{t0}=0.60\ \mathrm V$. Define $V_{ov}=V_{GS}-V_t$, $K=(k'/2)(W/L)$ and $V_c=\mathcal E_cL$. The parameters give
 
 $$
-I_D=\frac{K\left(2V_{ov}V_{DS}-V_{DS}^2\right)}{1+V_{DS}/(\mathcal E_cL)} .
+K=\tfrac12(194\ \mu\mathrm{A/V^2})(2/0.5)=388\ \mu\mathrm{A/V^2},\qquad
+V_c=(1.5\times10^6\ \mathrm{V/m})(0.5\times10^{-6}\ \mathrm m)=0.750\ \mathrm V.
 $$
 
-It reaches its maximum where $dI_D/dV_{DS}=0$, that is at the root of $V_{DS}^2/(\mathcal E_cL)+2V_{DS}-2V_{ov}=0$:
+Both models give $I_D=0$ from $V_{GS}=0$ to $0.60$ V. The analysis below is for $V_{ov}>0$.
+
+### 2. Calculate the direct current with velocity saturation
+
+Use the chapter's drift-speed law $v_d=\mu_n\mathcal E/(1+\mathcal E/\mathcal E_c)$ through $\mathcal E=\mathcal E_c$, capped at $v_{scl}=\mu_n\mathcal E_c/2$ above that field. Here $\mu_n$ is mobility, $\mathcal E=dV/dy$ is the longitudinal field magnitude, $V(y)$ is the channel potential measured from the source, and $k'=\mu_n C_{ox}$ with $C_{ox}$ the oxide capacitance per area. In the low-field branch, rearrange $I_D=WC_{ox}(V_{ov}-V)v_d$ and integrate across the channel to obtain
 
 $$
-V_{DS(act)}=\mathcal E_cL\left(\sqrt{1+\frac{2V_{ov}}{\mathcal E_cL}}-1\right),\qquad I_D=K\,V_{DS(act)}^2 .
+I_D(L+V_{DS}/\mathcal E_c)=k'W(V_{ov}V_{DS}-V_{DS}^2/2).
 $$
 
-The largest value, at $V_{GS}=3$ V, is $V_{DS(act)}=1.29$ V, below $V_{DS}=3$ V, so the device is in the active region over the whole sweep. For $V_{GS}\le V_t=0.6$ V, $I_D=0$.
-
-### Step 3 — Solving the model circuit
-
-Let $V'_{ov}=V'_{GS}-V_t$ be the overdrive of the internal square-law device. Then
+The drain reaches the critical field first because its inversion charge is smallest. At $v_a=V_{DS(act)}$ the local current is $I_D=WC_{ox}(V_{ov}-v_a)v_{scl}=KV_c(V_{ov}-v_a)$. Equate this to the integrated expression at $v_a$ and divide by $K$:
 
 $$
-I_D=K{V'_{ov}}^2,\qquad V_{GS}=V'_{GS}+I_DR_{SX}\ \Rightarrow\ V_{ov}=V'_{ov}+I_DR_{SX}.
+2V_{ov}v_a-v_a^2=(V_c+v_a)(V_{ov}-v_a)
+\quad\Longrightarrow\quad
+v_a=\frac{V_cV_{ov}}{V_c+V_{ov}},\qquad
+I_{\rm dir}=\frac{KV_{ov}^2}{1+V_{ov}/V_c}.
 $$
 
-With $R_{SX}=1/(2K\mathcal E_cL)$, the drop is $I_DR_{SX}={V'_{ov}}^2/(2\mathcal E_cL)$, so
+The largest onset in the sweep occurs at $V_{ov}=2.4$ V and is $0.5714$ V. Since the applied $V_{DS}=3$ V is higher, the conducting device is saturated throughout the sweep. With $\lambda=0$ its current is the onset value above.
+
+### 3. Solve the series-source-resistance circuit
+
+Fig. 1.41 puts $R_{SX}$ between the ideal square-law transistor's internal source and the external source S. Its gate and drain connect directly to G and D. The resistor carries $I_D$, so the internal overdrive is $w=V'_{GS}-V_t=V_{ov}-I_D R_{SX}$. The equivalent circuit uses a fixed threshold. Since $V'_{DS}=V_{DS}-I_D R_{SX}$, the saturation margin is $V'_{DS}-w=V_{DS}-V_{ov}\ge0.60$ V throughout conduction.
+
+In saturation the circuit equation is $I_D=K(V_{ov}-I_D R_{SX})^2$. Expanding it and dropping the term $K(I_D R_{SX})^2$ gives $I_D\approx KV_{ov}^2/(1+2KV_{ov}R_{SX})$. Matching that approximation to the direct saturation formula determines $R_{SX}=1/(2KV_c)=1/(\mathcal E_c k'W)=1.718\ \mathrm{k\Omega}$.
+
+For the actual circuit calculation keep the full square. Substituting $I_{\rm fig}=Kw^2$ into $V_{ov}=w+I_{\rm fig}R_{SX}$ gives
 
 $$
-V_{ov}=V'_{ov}+\frac{{V'_{ov}}^2}{2\mathcal E_cL}
-\quad\Longleftrightarrow\quad
-\frac{{V'_{ov}}^2}{\mathcal E_cL}+2V'_{ov}-2V_{ov}=0 .
+V_{ov}=w+\frac{w^2}{2V_c},\qquad
+w=V_c\left(\sqrt{1+2V_{ov}/V_c}-1\right)>0.
 $$
 
-This is the same quadratic as in Step 2, so $V'_{ov}=V_{DS(act)}$ and the model current $K{V'_{ov}}^2$ equals the direct result exactly. The internal device is saturated, since its drain–source voltage $3\ \mathrm V-I_DR_{SX}\ge1.89$ V exceeds $V'_{ov}\le1.29$ V.
+### 4. Compare currents and locate the 10% boundary
 
-### Step 4 — Comparison and accuracy range
+At $V_{GS}=2.0$ V, $V_{ov}=1.4$ V. Direct substitution gives $I_{\rm dir}=(388\ \mu\mathrm{A/V^2})(1.4\ \mathrm V)^2/(1+1.4/0.750)=265.3\ \mu\mathrm A$. The circuit root is $w=0.8817$ V, giving $I_{\rm fig}=(388\ \mu\mathrm{A/V^2})(0.8817\ \mathrm V)^2=301.6\ \mu\mathrm A$.
 
-At $V_{GS}=2$ V ($V_{ov}=1.4$ V): $V'_{ov}=(0.75\ \mathrm V)\left(\sqrt{1+2.8/0.75}-1\right)=0.882$ V and $I_D=(388\ \mu\mathrm{A/V^2})(0.882\ \mathrm V)^2=0.302$ mA; check: $0.882\ \mathrm V+(0.302\ \mathrm{mA})(1.72\ \mathrm{k\Omega})=1.40$ V.
-
-| $V_{GS}$ (V) | 1 | 1.5 | 2 | 2.5 | 3 |
+| $V_{GS}$ (V) | 1.0 | 1.5 | 2.0 | 2.5 | 3.0 |
 |---|---|---|---|---|---|
-| Direct, with v-sat (mA) | 0.0418 | 0.155 | 0.302 | 0.467 | 0.646 |
-| Model of [Fig. 1] (mA) | 0.0418 | 0.155 | 0.302 | 0.467 | 0.646 |
-| Square law, no v-sat (mA) | 0.062 | 0.314 | 0.760 | 1.40 | 2.23 |
-| First-order $KV_{ov}^2/(1+V_{ov}/\mathcal E_cL)$ (mA) | 0.0405 | 0.143 | 0.265 | 0.396 | 0.532 |
+| Direct current (µA) | 40.5 | 142.9 | 265.3 | 396.4 | 532.1 |
+| Fig. 1.41 current (µA) | 41.8 | 155.4 | 301.6 | 467.2 | 645.9 |
+| Relative error | 3.2% | 8.8% | 13.7% | 17.8% | 21.4% |
 
-The model therefore agrees with the direct calculation within 10%, in fact exactly, for all $V_{GS}$ from 0 to 3 V. Two approximations are not exact. Dropping the $(I_DR_{SX})^2$ term gives the closed form in the last row, which is 8% low at 1.5 V, 12% low at 2 V and 18% low at 3 V, i.e. within 10% only for $V_{GS}\lesssim1.7$ V. The same closed form is what the direct calculation gives if the active-region current is taken, as in the textbook derivation, by substituting $V_{DS}=V_{ov}$ into the triode expression instead of using its maximum; compared against that, the model is high by 14% at 2 V and 21% at 3 V and is within 10% only for $V_{GS}\lesssim1.6$–1.7 V.
+For $V_{ov}>0$, define $z=w/V_c$, so $V_{ov}/V_c=z+z^2/2$. Using $I_{\rm dir}$ as the denominator, substitution gives
+
+$$
+\frac{I_{\rm fig}-I_{\rm dir}}{I_{\rm dir}}
+=\frac{1+z+z^2/2}{(1+z/2)^2}-1
+=\left(\frac{z}{z+2}\right)^2.
+$$
+
+This error increases with $z$, and $z$ increases with $V_{GS}$. At 10%, $z=2\sqrt{0.10}/(1-\sqrt{0.10})=0.9250$. Hence $V_{GS}=0.60\ \mathrm V+V_c(z+z^2/2)=1.6145\ \mathrm V$. The conducting interval within tolerance is $0.60\ \mathrm V<V_{GS}\le 1.6145\ \mathrm V$ to the stated precision. On $0\le V_{GS}\le0.60$ V, both currents are zero and agree exactly; percentage error there is undefined.

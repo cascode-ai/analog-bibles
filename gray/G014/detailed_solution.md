@@ -10,7 +10,7 @@ $$
 \tau_T=\frac1{2\pi f_T}=\tau_F+\frac{(C_{je}+C_\mu)V_T}{I_C}.
 $$
 
-$\tau_F$ is independent of current and $C_{je}$ is constant in forward bias, as the problem states.
+Use $V_T=26$ mV at room temperature. The problem takes $C_{je}$ as constant in forward bias. The fit also treats $\tau_F$ as independent of current.
 
 ### Step 2 — Extract $\tau_F$ and $C_{je}$
 
@@ -51,7 +51,7 @@ $$
 I_C=\frac{V_T(C_{je}+C_\mu)}{\tau_F}=\frac{(26\ \mathrm{mV})(4.69\ \mathrm{pF})}{147.4\ \mathrm{ps}}=0.83\ \mathrm{mA},
 $$
 
-where $f_T$ is half its maximum, 540 MHz. The full expression gives:
+where $f_T$ equals 540 MHz, half the high-current asymptote. Denote this current by $I_k$ and the asymptote by $f_\infty$. Then $f_T=f_\infty I_C/(I_C+I_k)$, with log–log slope $I_k/(I_C+I_k)$. The slope decreases smoothly from near +1 to near zero and is 1/2 at $I_k$. The full expression gives the following values.
 
 | $I_C$ | 1 µA | 10 µA | 100 µA | 0.83 mA | 1 mA | 3 mA | 10 mA |
 |---|---|---|---|---|---|---|---|
@@ -61,4 +61,4 @@ where $f_T$ is half its maximum, 540 MHz. The full expression gives:
 
 ![Log–log plot of fT versus IC: slope +1 from 1.3 MHz at 1 µA, corner at 0.83 mA, leveling toward 1.08 GHz](/q/G014/solution-curves.svg)
 
-$f_T$ rises in proportion to $I_C$ up to a few hundred microamperes, bends over around 0.83 mA, and approaches 1.08 GHz at 10 mA. Real transistors show a fall-off of $f_T$ at high current from high-level injection and the Kirk effect; this model does not include it, so the curve is not extended beyond its saturating form.
+$f_T$ is approximately proportional to $I_C$ well below 0.83 mA and reaches 997 MHz at 10 mA. The 1.08 GHz line is the model asymptote. High-level injection and the Kirk effect can lower the actual high-current value and are outside this fit.

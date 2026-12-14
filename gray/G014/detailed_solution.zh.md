@@ -10,7 +10,7 @@ $$
 \tau_T=\frac1{2\pi f_T}=\tau_F+\frac{(C_{je}+C_\mu)V_T}{I_C}.
 $$
 
-按题意，$\tau_F$ 与电流无关，$C_{je}$ 在正向偏置区内恒定。
+室温取 $V_T=26$ mV。题设给定 $C_{je}$ 在正向偏置区内恒定，拟合还将 $\tau_F$ 视为与电流无关。
 
 ### 第 2 步 — 提取 $\tau_F$ 和 $C_{je}$
 
@@ -42,16 +42,16 @@ $$
 小电流时电容项占主导，$f_T$ 与 $I_C$ 成正比：
 
 $$
-f_T\approx\frac{I_C}{2\pi V_T(C_{je}+C_\mu)}=\frac{1\ \mu\mathrm A}{2\pi(26\ \mathrm{mV})(4.69\ \mathrm{pF})}=1.31\ \mathrm{MHz}\ \text{at}\ 1\ \mu\mathrm A,
+f_T\approx\frac{I_C}{2\pi V_T(C_{je}+C_\mu)}=\frac{1\ \mu\mathrm A}{2\pi(26\ \mathrm{mV})(4.69\ \mathrm{pF})}=1.31\ \mathrm{MHz},
 $$
 
-在双对数坐标上是斜率为 +1 的直线。大电流时 $f_T\to1/(2\pi\tau_F)=1/[2\pi(147.4\ \mathrm{ps})]=1.08$ GHz。两项相等的电流为
+这是 1 µA 处的渐近线值。在双对数坐标上，小电流渐近线的斜率为 +1。大电流时 $f_T\to1/(2\pi\tau_F)=1/[2\pi(147.4\ \mathrm{ps})]=1.08$ GHz。两项相等的电流为
 
 $$
 I_C=\frac{V_T(C_{je}+C_\mu)}{\tau_F}=\frac{(26\ \mathrm{mV})(4.69\ \mathrm{pF})}{147.4\ \mathrm{ps}}=0.83\ \mathrm{mA},
 $$
 
-此处 $f_T$ 为最大值的一半，即 540 MHz。完整表达式给出：
+此处 $f_T$ 为高电流渐近值的一半，即 540 MHz。将该电流记为 $I_k$，渐近值记为 $f_\infty$，则 $f_T=f_\infty I_C/(I_C+I_k)$。双对数斜率为 $I_k/(I_C+I_k)$，从接近 +1 平滑降至接近零，在 $I_k$ 处为 1/2。用完整表达式计算如下。
 
 | $I_C$ | 1 µA | 10 µA | 100 µA | 0.83 mA | 1 mA | 3 mA | 10 mA |
 |---|---|---|---|---|---|---|---|
@@ -61,4 +61,4 @@ $$
 
 ![fT 随 IC 变化的双对数曲线：从 1 µA 处的 1.3 MHz 起斜率为 +1，在 0.83 mA 处转折，趋于 1.08 GHz](/q/G014/solution-curves.zh.svg)
 
-$f_T$ 在几百微安以下与 $I_C$ 成正比上升，在 0.83 mA 附近弯折，到 10 mA 时接近 1.08 GHz。实际晶体管在大电流下由于大注入（high-level injection）和基区展宽效应（Kirk effect）会出现 $f_T$ 下降；本模型不包含这一效应，因此曲线不超出其饱和形状外推。
+$I_C$ 远低于 0.83 mA 时，$f_T$ 近似与 $I_C$ 成正比；10 mA 时达到 997 MHz。1.08 GHz 是模型的渐近值。大注入与基区展宽效应可能使实际的大电流 $f_T$ 下降，超出本拟合的适用范围。

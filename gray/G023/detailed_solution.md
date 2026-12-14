@@ -1,53 +1,70 @@
 # Detailed solution - G023
 
-Derive the drain current from the gradual-channel analysis with the given velocity–field relation, find where the current stops rising, and compare with the square law. The key parameter is $\mathcal E_cL$, the drain–source voltage that would produce the critical field along the whole channel: velocity saturation matters only when the overdrive is comparable to it.
+### Step 1 — Derive the triode current
 
-### Step 1 — Triode current with velocity saturation
-
-In the gradual-channel approximation the channel charge per unit length is $Q(y)=WC_{ox}[V_{GS}-V(y)-V_t]$ and $I_D=Q(y)v_d(y)$, with $\mathcal E=dV/dy$. Substituting $v_d=\mu_n\mathcal E/(1+\mathcal E/\mathcal E_c)$ and rearranging,
+Use the chapter's piecewise velocity–field model with the specified critical field $\mathcal E_c$. With $V_{SB}=0$, take $V_t=V_{t0}=0.6\ \mathrm V$. Let $V_{ov}=V_{GS}-V_t$, $K=(k'/2)(W/L)$ and $V_c=\mathcal E_cL$. Let $y$ measure distance from the source and $V(y)$ be the local channel voltage relative to the source. The field magnitude is $\mathcal E=dV/dy$. With electron mobility $\mu_n$ and oxide capacitance per area $C_{ox}$, $k'=\mu_n C_{ox}$ and the drift speed is
 
 $$
-I_D\left(1+\frac1{\mathcal E_c}\frac{dV}{dy}\right)=\mu_nC_{ox}W\,[V_{ov}-V]\frac{dV}{dy}.
+v_d(\mathcal E)=
+\begin{cases}
+\mu_n\mathcal E/(1+\mathcal E/\mathcal E_c), & 0\le\mathcal E\le\mathcal E_c,\\
+v_{scl}=\mu_n\mathcal E_c/2, & \mathcal E\ge\mathcal E_c.
+\end{cases}
 $$
 
-Integrating from $y=0$ ($V=0$) to $y=L$ ($V=V_{DS}$):
+The two branches give the same speed at $\mathcal E_c$. In the gradual-channel approximation, the inversion-charge magnitude per unit length is $Q(y)=WC_{ox}[V_{ov}-V(y)]$, and $I_D=Q(y)v_d(y)$ is constant along the channel. With the low-field branch,
 
 $$
-I_D=\frac{\dfrac{k'}2\dfrac WL\left(2V_{ov}V_{DS}-V_{DS}^2\right)}{1+V_{DS}/(\mathcal E_cL)} .
+I_D\left(1+\frac{\mathcal E}{\mathcal E_c}\right)=k'W[V_{ov}-V(y)]\mathcal E .
 $$
 
-The numerator is the square-law triode current; velocity saturation divides it by $1+V_{DS}/(\mathcal E_cL)$.
-
-### Step 2 — Where the current stops rising
-
-Setting $dI_D/dV_{DS}=0$ gives $V_{DS}^2/(\mathcal E_cL)+2V_{DS}-2V_{ov}=0$, so
+Integrate from the source $(y,V)=(0,0)$ to the drain $(L,V_{DS})$:
 
 $$
-V_{DS(act)}=\mathcal E_cL\left(\sqrt{1+\frac{2V_{ov}}{\mathcal E_cL}}-1\right),\qquad
-I_{D(act)}=\frac{k'}2\frac WL\,V_{DS(act)}^2 ,
+I_D\left(L+\frac{V_{DS}}{\mathcal E_c}\right)=k'W\int_0^{V_{DS}}(V_{ov}-V)\,dV
+=k'W\left(V_{ov}V_{DS}-\frac{V_{DS}^2}{2}\right).
 $$
 
-where the second form follows by substituting the quadratic back into the triode expression. For larger $V_{DS}$ the current stays at this value ($\lambda=0$). Without velocity saturation ($\mathcal E_c\to\infty$), $V_{DS(act)}\to V_{ov}$ and $I_{D(act)}\to\tfrac12k'(W/L)V_{ov}^2$.
+Thus, up to the critical-field onset, $I_D=K(2V_{ov}V_{DS}-V_{DS}^2)/(1+V_{DS}/V_c)$.
 
-### Step 3 — Numerical values
+### Step 2 — Determine the saturation onsets
 
-Here $W/L=10$, so $\tfrac12k'(W/L)=0.97\ \mathrm{mA/V^2}$, and $\mathcal E_cL=(1.5\times10^6\ \mathrm{V/m})(10\ \mu\mathrm m)=15$ V. For $V_{GS}=3$ V ($V_{ov}=2.4$ V):
+At fixed current the inversion charge decreases toward the drain, so the drift speed required to carry the current rises toward the drain. On the low-field branch, the field rises along with the speed. The drain therefore reaches $\mathcal E_c$ first. Write $v_a=V_{DS(act)}$. At onset the local drain current is
 
 $$
-V_{DS(act)}=(15\ \mathrm V)\left(\sqrt{1+\frac{4.8}{15}}-1\right)=2.23\ \mathrm V,\qquad
-I_{D(act)}=(0.97\ \mathrm{mA/V^2})(2.23\ \mathrm V)^2=4.84\ \mathrm{mA}.
+I_{D(act)}=WC_{ox}(V_{ov}-v_a)v_{scl}=KV_c(V_{ov}-v_a).
 $$
 
-| $V_{GS}$ (V) | $V_{ov}$ (V) | Square law: $I_D$ (mA) at $V_{DS}\ge V_{ov}$ | With v-sat: $V_{DS(act)}$ (V) | With v-sat: $I_D$ (mA) | Ratio |
+Equate this to the integrated current at $V_{DS}=v_a$. Multiplying through by $1+v_a/V_c$ and dividing by $K$ gives $2V_{ov}v_a-v_a^2=(V_c+v_a)(V_{ov}-v_a)$. Solving and substituting back gives
+
+$$
+v_a=\frac{V_cV_{ov}}{V_c+V_{ov}},\qquad I_{D(act)}=\frac{KV_{ov}^2}{1+V_{ov}/V_c}.
+$$
+
+Every $v_a$ lies between zero and $V_{ov}$. With $\lambda=0$ the current stays at $I_{D(act)}$ for $V_{DS}\ge v_a$. Before $v_a$, the rising branch is concave down. Differentiation gives its left-hand slope at the boundary as $KV_{ov}^2/(V_c+2V_{ov})>0$. The slope to the right is zero, so the curve is continuous with a corner.
+
+The square-law triode current is $K(2V_{ov}V_{DS}-V_{DS}^2)$. Its slope $2K(V_{ov}-V_{DS})$ falls to zero at $V_{DS}=V_{ov}$, where the rising branch joins the plateau $KV_{ov}^2$ tangentially.
+
+### Step 3 — Compute and compare the curves
+
+From $W/L=10$ and the given $k'$, $K=0.970\ \mathrm{mA/V^2}$. The critical-field scale is $V_c=(1.5\times10^6\ \mathrm{V/m})(10\times10^{-6}\ \mathrm m)=15\ \mathrm V$. At $V_{GS}=3\ \mathrm V$, $V_{ov}=2.4\ \mathrm V$, so
+
+$$
+\begin{aligned}
+v_a &= \frac{(15\ \mathrm V)(2.4\ \mathrm V)}{15\ \mathrm V+2.4\ \mathrm V}=2.069\ \mathrm V,\\
+I_{D(act)} &= \frac{(0.970\ \mathrm{mA/V^2})(2.4\ \mathrm V)^2}{1+(2.4\ \mathrm V)/(15\ \mathrm V)}
+=4.817\ \mathrm{mA}.
+\end{aligned}
+$$
+
+At the same gate bias, $V_{DS}=1.0\ \mathrm V$ lies below both onsets. The square-law current is $K[2(2.4\ \mathrm V)(1.0\ \mathrm V)-(1.0\ \mathrm V)^2]=3.686\ \mathrm{mA}$. Dividing by $1+1/15$ gives $3.456\ \mathrm{mA}$ with velocity saturation.
+
+| $V_{GS}$ (V) | Square-law onset (V) | Square-law plateau (mA) | Velocity-saturation onset (V) | Velocity-saturation plateau (mA) | Reduction |
 |---|---|---|---|---|---|
-| 1 | 0.4 | 0.155 | 0.395 | 0.151 | 0.97 |
-| 2 | 1.4 | 1.90 | 1.34 | 1.74 | 0.92 |
-| 3 | 2.4 | 5.59 | 2.23 | 4.84 | 0.87 |
+| 1 | 0.4 | 0.1552 | 0.3896 | 0.1512 | 2.6% |
+| 2 | 1.4 | 1.901 | 1.2805 | 1.739 | 8.5% |
+| 3 | 2.4 | 5.587 | 2.0690 | 4.817 | 13.8% |
 
-In the triode region at $V_{GS}=3$ V the reduction is smaller: 1.09 vs 1.10 mA at $V_{DS}=0.25$ V, 3.46 vs 3.69 mA at 1 V, and 4.79 vs 5.43 mA at 2 V.
+![Drain current at the three gate biases. Solid and dashed curves show the velocity-saturation and square-law models. Filled and open markers locate their respective saturation onsets.](/q/G023/solution-curves.svg)
 
-### Step 4 — The curves
-
-![ID–VDS curves for VGS = 1, 2 and 3 V with and without velocity saturation for the 100/10 device; the two families nearly coincide](/q/G023/solution-curves.svg)
-
-Because $\mathcal E_cL=15$ V is much larger than every overdrive, the lateral field stays well below $\mathcal E_c$, and the two families nearly coincide. The difference grows with $V_{ov}$ and $V_{DS}$, from 3% at $V_{GS}=1$ V to 13% at 3 V, and the velocity-saturated curves flatten at slightly lower $V_{DS}$. For a 10-µm channel the square law is an adequate model.
+Each curve starts at zero and reaches its plateau within the 0–3 V sweep. The overdrives are small compared with $V_c$, so the current reductions are modest. This scale comparison is compatible with the local drain field reaching $\mathcal E_c$ at each marked onset.

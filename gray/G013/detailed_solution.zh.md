@@ -4,7 +4,7 @@
 
 ### 第 1 步 — 由两个 $f_T$ 测量值求 $\tau_F$ 和 $C_{je}$
 
-由 $C_\pi=\tau_Fg_m+C_{je}$ 和 $f_T=g_m/[2\pi(C_\pi+C_\mu)]$，渡越时间 $\tau_T=1/(2\pi f_T)$ 是 $1/g_m$ 的线性函数：
+用正向放大区混合 π 近似计算短路电流增益的单位增益频率。室温取 $V_T=26$ mV，拟合采用恒定的 $\tau_F$。由 $C_\pi=\tau_Fg_m+C_{je}$ 和 $f_T=g_m/[2\pi(C_\pi+C_\mu)]$，渡越时间 $\tau_T=1/(2\pi f_T)$ 是 $1/g_m$ 的线性函数：
 
 $$
 \tau_T=\frac1{2\pi f_T}=\tau_F+\frac{C_{je}+C_\mu}{g_m}.
@@ -60,10 +60,10 @@ $$
 三个电流下拓扑相同，只有第 3 步的数值改变。题目未给出发射极电阻，因此取 $r_{ex}$ 为零：
 
 - $r_b=100\ \Omega$ 接在 B 与内部基极 B′ 之间；
-- $r_\pi\parallel C_\pi$ 接在 B′ 与发射极 E 之间，其上电压为 $v_1$；
+- $r_\pi\parallel C_\pi$ 接在 B′ 与发射极 E 之间，控制电压为 $v_1=v_{B'}-v_E$；
 - $r_\mu\parallel C_\mu$（$C_\mu=0.305$ pF）接在 B′ 与内部集电极 C′ 之间；
-- $g_mv_1$ 与 $r_o$ 接在 C′ 与 E 之间；
+- $g_mv_1$ 从 C′ 指向 E，与 $r_o$ 并联；
 - $r_c=100\ \Omega$ 接在 C′ 与 C 之间；
 - $C_{cs}=0.824$ pF 接在 C′ 与衬底（交流地）之间。
 
-<!-- diagram: diagram-01.cir -->
+![I_C = 0.1、1 与 5 mA 时的完整混合 π 小信号等效电路](/q/G013/solution-hybrid-pi.zh.svg)

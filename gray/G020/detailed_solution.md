@@ -4,13 +4,13 @@ Compute the body-effect coefficient $\gamma$ from the substrate doping and oxide
 
 ### Step 1 — Body-effect coefficient
 
-The oxide capacitance per unit area and $\gamma$ are
+Using the standard silicon and oxide constants $\epsilon_{ox}=3.45\times10^{-13}\ \mathrm{F/cm}$, $\epsilon_{Si}=1.04\times10^{-12}\ \mathrm{F/cm}$, and $q=1.6\times10^{-19}\ \mathrm C$ (with $1\,\text{Å}=10^{-8}\ \mathrm{cm}$), the oxide capacitance per unit area and $\gamma$ are
 
 $$
 C_{ox}=\frac{\epsilon_{ox}}{t_{ox}}=\frac{3.45\times10^{-13}\ \mathrm{F/cm}}{80\times10^{-8}\ \mathrm{cm}}=4.31\times10^{-7}\ \mathrm{F/cm^2},
 $$
 $$
-\gamma=\frac{\sqrt{2q\epsilon_{Si}N_A}}{C_{ox}}=\frac{\sqrt{2(1.6\times10^{-19}\ \mathrm C)(1.04\times10^{-12}\ \mathrm{F/cm})(5\times10^{15}\ \mathrm{cm^{-3}})}}{4.31\times10^{-7}\ \mathrm{F/cm^2}}=\frac{4.08\times10^{-8}}{4.31\times10^{-7}}\ \mathrm{V^{1/2}}=0.0946\ \mathrm{V^{1/2}}.
+\gamma=\frac{\sqrt{2q\epsilon_{Si}N_A}}{C_{ox}}=\frac{\sqrt{2(1.6\times10^{-19}\ \mathrm C)(1.04\times10^{-12}\ \mathrm{F/cm})(5\times10^{15}\ \mathrm{cm^{-3}})}}{4.31\times10^{-7}\ \mathrm{F/cm^2}}=\frac{4.08\times10^{-8}\ \mathrm{F\cdot V^{1/2}/cm^2}}{4.31\times10^{-7}\ \mathrm{F/cm^2}}=0.0946\ \mathrm{V^{1/2}}.
 $$
 
 The thin oxide and light substrate doping make $\gamma$ small.

@@ -4,7 +4,7 @@ For each gate voltage, compare $V_{GS}$ with $V_t$ to decide whether the device 
 
 ### Step 1 — Model and region boundaries
 
-With $V_{SB}=0$, $V_t=V_{t0}=0.6$ V and $k'(W/L)=(194\ \mu\mathrm{A/V^2})(10)=1.94\ \mathrm{mA/V^2}$. The square-law model with channel-length modulation is
+With $V_{SB}=0$, there is no body effect (the parameters $t_{ox}$, $\phi_f$, and $N_A$ do not enter here), so $V_t=V_{t0}=0.6$ V and $k'(W/L)=(194\ \mu\mathrm{A/V^2})(10)=1.94\ \mathrm{mA/V^2}$. The square-law model with channel-length modulation is
 
 $$
 I_D=
@@ -40,7 +40,7 @@ $V_{ov}=2.4$ V, so the device stays in triode up to $V_{DS}=2.4$ V, with an init
 | $I_D$ at $V_{GS}=1.5$ V (mA) | 0.378 | 0.638 | 0.803 | 0.805 | 0.814 | 0.823 | 0.831 | 0.842 |
 | $I_D$ at $V_{GS}=3$ V (mA) | 1.11 | 2.11 | 3.48 | 3.77 | 4.97 | 5.69 | 5.91 | 5.99 |
 
-Without the $\lambda$ factor in triode, the 3-V curve reads 1.10, 2.09, 3.69, 4.80, 5.43 and 5.59 mA at 0.25–2.4 V.
+Without the $(1+\lambda V_{DS})$ factor in triode, the 3-V curve reads 1.10, 2.09, 3.40, 3.69, 4.80, 5.43, and 5.59 mA at $V_{DS} = 0.25, 0.5, 0.9, 1, 1.5, 2,$ and $2.4$ V, respectively.
 
 ### Step 5 — The characteristics
 
