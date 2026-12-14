@@ -1,9 +1,9 @@
-忽略 λ（与图中所画的模型一致）：极点位于 $\omega_{p1} \approx 2.46\times10^9$ rad/s（$f \approx 392$ MHz）和 $\omega_{p2} \approx 3.33\times10^{10}$ rad/s（$f \approx 5.3$ GHz），都在左半平面；零点位于 $s = +g_m/C_{GD} \approx +2.59\times10^{11}$ rad/s（$f \approx 41$ GHz），在右半平面。低频增益为 $-g_mR_D = -10.4$。
-计入 $r_O = 1/(\lambda I_D) = 10\ \mathrm{k\Omega}$（$R_D\|r_O = 1.67\ \mathrm{k\Omega}$）时：极点 ≈ $2.84\times10^9$ rad/s（453 MHz）和 $3.47\times10^{10}$ rad/s（5.5 GHz）；零点相同；增益为 −8.6。
+按漏扩散长度 $E=1.5\ \mu\mathrm m$ 的示例矩形及零偏结电容估算，题图电路的两个左半平面极点是 $-2.46\times10^9$ 和 $-3.34\times10^{10}\ \mathrm{s^{-1}}$（392 MHz 和 5.31 GHz）。计入 $r_O\simeq1/(\lambda I_D)$ 后为 $-2.84\times10^9$ 和 $-3.47\times10^{10}\ \mathrm{s^{-1}}$。右半平面零点为 $s_z=g_m/C_{GD}=+2.59\times10^{11}\ \mathrm{s^{-1}}$（41.2 GHz）。
 
-推导：
-- $g_m = \sqrt{2(134\ \mu)(100)(1\ \mathrm{mA})} = 5.18$ mS（$V_{GS} - V_{TH} = 0.386$ V）。
-- $WLC_{ox} = 96$ fF；$C_{GS} = \tfrac23(96) + 50(0.4) = 84.0$ fF；$C_{GD} = 50(0.4) = 20.0$ fF；$C_{DB} = 50(1.5)(0.56) + 2(51.5)(0.0035) = 42.4$ fF。
-- 精确传递函数（λ = 0）：$\dfrac{V_{out}}{V_{in}} = \dfrac{(C_{GD}s - g_m)R_D}{R_SR_D\xi s^2 + [R_S(1 + g_mR_D)C_{GD} + R_SC_{GS} + R_D(C_{GD} + C_{DB})]s + 1}$，$\xi = C_{GS}C_{GD} + C_{GS}C_{DB} + C_{GD}C_{DB} = 6.08\times10^{-27}\ \mathrm{F^2}$。
-- 系数：$s^2$ 项：$R_SR_D\xi = 1.22\times10^{-20}\ \mathrm{s^2}$；$s$ 项：$2.27\times10^{-10} + 0.84\times10^{-10} + 1.25\times10^{-10} = 4.36\times10^{-10}$ s。根：$2.46\times10^9$ 和 $3.33\times10^{10}$ rad/s。
-- 主极点（dominant pole）近似给出 $\omega_{p1} \approx 1/(4.36\times10^{-10}) = 2.29\times10^9$ rad/s 和 $\omega_{p2} \approx 3.6\times10^{10}$ rad/s，与精确根相近。（单纯用密勒节点估算，输入极点为 0.51 GHz，输出极点为 1.24 GHz；后者与真实的第二个极点相差很远。）
+由平方律 $g_m=\sqrt{2\mu_nC_{ox}(W/L)I_D}\simeq5.18$ mS。用对称交叠近似，$C_{GS}=\tfrac23WLC_{ox}+WC_{GSO}$ 和 $C_{GD}=WC_{GDO}$ 分别为 84 和 20 fF。结电容估算为 $C_D=WEC_J+2(W+E)C_{JSW}=42.4$ fF。两节点方程给出分母 $1+bs+as^2$，其中 $a=R_SR[C_{GS}C_{GD}+(C_{GS}+C_{GD})C_D]$，$b=R_S[C_{GS}+(1+g_mR)C_{GD}]+R(C_{GD}+C_D)$。$R$ 取 $R_D$ 或 $R_D\parallel r_O$。
+
+按实际结反偏 1 V、同一几何假设，$C_D\simeq30.3$ fF。仅计题图 $R_D$ 时，极点为 $-2.59\times10^9$ 和 $-4.00\times10^{10}\ \mathrm{s^{-1}}$（约 411 MHz 和 6.37 GHz）；使用有限的 $r_O$ 及同一 $g_m$ 估算时，极点为 $-2.97\times10^9$ 和 $-4.18\times10^{10}\ \mathrm{s^{-1}}$（约 473 MHz 和 6.66 GHz）。精确极点数值取决于漏区面积和周长。
+
+## 评分说明
+
++2：电容计算正确（对称交叠下 $C_{GS}\approx84$ fF，或明确说明不计源侧交叠时约 64 fF；$C_{GD}=20$ fF；$C_{DB}$ 在零偏估算下约 42 fF，或按表 2.1 的 `PB`、`MJ`、`MJSW` 在实际 $V_{DB}=1$ V 反偏下约 30.3 fF，或与另行说明的漏扩散几何一致），两个极点在对应模型结果的 ±15% 内（零偏：忽略 $r_O$ 时约 392 MHz 和 5.3 GHz，计入时约 453 MHz 和 5.5 GHz；1 V 反偏：忽略 $r_O$ 时约 411 MHz 和 6.37 GHz，计入时约 473 MHz 和 6.66 GHz；接受主极点近似），并指出零点 $+g_m/C_{GD}$ 约为 41 GHz、位于右半平面。+1：极点正确且零点数值正确但未标明右半平面（或反之），或方法正确但有一项电容略有偏差。0：仅把密勒节点估计（约 0.51 GHz 和 1.24 GHz）当成两个极点，或极点正确但遗漏零点。−2（将错误结论断言为正确）：左半平面零点、零点取为 $g_m/C_{GS}$、完全漏掉密勒效应而把主极点置于数 GHz，或声称只有一个极点。

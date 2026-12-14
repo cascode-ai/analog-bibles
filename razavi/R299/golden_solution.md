@@ -2,14 +2,36 @@
 
 ## Reference answer
 
-$$Z_{in} = \frac{r_{O2}}{1 - g_{m1}r_{O1}g_{m2}r_{O2}} \approx -\frac{1}{g_{m1}g_{m2}r_{O1}}\quad\text{(a negative resistance)}$$
-$$\frac{V_{out}}{V_{in}} = \frac{-g_{m1}r_{O1}r_{O2}}{R_S + r_{O2} - g_{m1}g_{m2}r_{O1}r_{O2}R_S}$$
-- Output node: $I_1$ ideal, gate of $M_2$ open: $g_{m1}v_X + v_{out}/r_{O1} = 0 \Rightarrow v_{out} = -g_{m1}r_{O1}v_X$.
-- Node X: $M_2$ (source at $V_{DD}$, gate at $V_{out}$) injects $-g_{m2}v_{out} - v_X/r_{O2}$; with $I_2$ ideal: $i_{in} = g_{m2}v_{out} + v_X/r_{O2} = v_X(1/r_{O2} - g_{m1}g_{m2}r_{O1})$.
-- The loop X → $M_1$ (inverting) → $M_2$ (inverting) → X is positive feedback, hence the negative input resistance.
-- $V_{out}/V_{in} = -g_{m1}r_{O1}\,Z_{in}/(Z_{in} + R_S)$, which gives the expression above; for $g_{m1}g_{m2}r_{O1}r_{O2} \gg 1$ and $g_{m1}g_{m2}r_{O1}R_S \gg 1$ it is ≈ $+1/(g_{m2}R_S)$ (the $Z_{in}$ approximation likewise needs $g_{m1}g_{m2}r_{O1}r_{O2} \gg 1$).
-- Remark: when $R_S > |Z_{in}|$ the net resistance at X is negative and the circuit is not stable in practice (it latches); the formulas above are the formal small-signal results.
+Both $M_1$ (common-source NMOS, gate at X, drain at $V_{out}$, source at ground) and $M_2$ (common-source PMOS, source at $V_{DD}$, gate at $V_{out}$, drain at X) operate in saturation with ideal current sources $I_1$, $I_2$ (AC opens). Fig. 6.60(b) specifies $\lambda \ne 0$, so finite output resistances $r_{O1}$ and $r_{O2}$ are retained; both sources are at AC ground, so body effect does not enter ($g_{mb1} = g_{mb2} = 0$).
+
+### Low-frequency result
+
+$$
+Z_{in}(0) = \frac{r_{O2}}{1 - g_{m1}r_{O1}g_{m2}r_{O2}}, \qquad H(0) = \frac{V_{out}}{V_{in}}(0) = \frac{-g_{m1}r_{O1}r_{O2}}{r_{O2} + R_S(1 - g_{m1}r_{O1}g_{m2}r_{O2})}.
+$$
+
+The two inverting common-source stages form a positive-feedback loop ($V_{out} = -g_{m1}r_{O1}V_X$ and $I_x = V_X/r_{O2} + g_{m2}V_{out}$). When $g_{m1}r_{O1}g_{m2}r_{O2} > 1$, the low-frequency input resistance is negative; at large loop gain $Z_{in}(0) \approx -1/(g_{m1}g_{m2}r_{O1})$.
+
+### Including device capacitances
+
+With the bulks at AC ground, group the grounded and bridge capacitances as
+
+$$
+C_X = C_{GS1} + C_{DB2}, \qquad C_F = C_{GD1} + C_{GD2}, \qquad C_Y = C_{DB1} + C_{GS2}, \qquad \Xi = C_X C_Y + C_X C_F + C_Y C_F.
+$$
+
+Solving the nodal KCL equations at $V_{out}$ and X and canceling $\pm s^2 C_F^2$ yields the explicit rational functions:
+
+$$
+Z_{in}(s) = \frac{\dfrac{1}{r_{O1}} + s(C_Y + C_F)}{\left(\dfrac{1}{r_{O1}r_{O2}} - g_{m1}g_{m2}\right) + s\left[\dfrac{C_X + C_F}{r_{O1}} + \dfrac{C_Y + C_F}{r_{O2}} + (g_{m1} + g_{m2})C_F\right] + s^2 \Xi},
+$$
+
+$$
+H(s) = \frac{V_{out}}{V_{in}}(s) = \frac{sC_F - g_{m1}}{\left[\dfrac{1}{r_{O1}} + R_S\!\left(\dfrac{1}{r_{O1}r_{O2}} - g_{m1}g_{m2}\right)\right] + s\left[(C_Y + C_F)\!\left(1 + \dfrac{R_S}{r_{O2}}\right) + R_S\!\left(\dfrac{C_X + C_F}{r_{O1}} + (g_{m1} + g_{m2})C_F\right)\right] + s^2 R_S \Xi}.
+$$
+
+If $r_{O2} + R_S(1 - g_{m1}r_{O1}g_{m2}r_{O2}) < 0$, the constant term of the transfer denominator is negative while the $s^2$ coefficient $R_S\Xi$ is positive, so the small-signal model has a right-half-plane (positive real) pole.
 
 ## Grading notes
 
-+2: $Z_{in} = r_{O2}/(1 - g_{m1}g_{m2}r_{O1}r_{O2})$ (negative, ≈ $-1/(g_{m1}g_{m2}r_{O1})$) and the transfer function in any equivalent form. Noting positive feedback or the stability issue is a plus. +1: correct $Z_{in}$ and a transfer function with a sign slip, or both right without simplification errors but with a wrong remark. 0: one of the two results right. With $L = g_{m1}r_{O1}g_{m2}r_{O2}$, $Z_{in}$ is negative for $L > 1$ (always, in practice, since $L$ is a product of two intrinsic gains); a conditional discussion of $L < 1$ or $L = 1$ based on the exact formula is not an error. -2 (asserted as fact): a positive $Z_{in}$ such as $1/g_{m2}$ or $r_{O2}$ given as the general result, $M_2$ treated as an NMOS follower or as a current source, or λ ignored so that $Z_{in}$ is claimed to be zero.
++2: Correct frequency-domain $Z_{in}(s)$ and $H(s)$ in any equivalent rational form (including the $C_X$, $C_Y$, $C_F$, $\Xi$ definitions with finite $r_{O1}, r_{O2}$), or—when evaluated under the low-frequency limit—correct $Z_{in}(0) = r_{O2}/(1 - g_{m1}r_{O1}g_{m2}r_{O2})$ and $H(0) = -g_{m1}r_{O1}r_{O2}/[r_{O2} + R_S(1 - g_{m1}r_{O1}g_{m2}r_{O2})]$ in any equivalent form. Noting the large-loop-gain limit $Z_{in}(0) \approx -1/(g_{m1}g_{m2}r_{O1})$, positive feedback, or the RHP-pole instability criterion $r_{O2} + R_S(1 - g_{m1}r_{O1}g_{m2}r_{O2}) < 0$ is a plus; discussing $L = g_{m1}r_{O1}g_{m2}r_{O2} < 1$ or $L = 1$ from the exact formula is valid. +1: Correct $Z_{in}$ and a transfer function with a minor sign/algebraic slip, missing cancellation/expansion step, or both expressions correct with an incorrect remark. 0: Only one of $Z_{in}$ or $H$ correct. -2 (asserted as fact): Claiming a positive impedance such as $1/g_{m2}$ or $r_{O2}$ as the general result, treating $M_2$ as an NMOS follower or a plain current source, or ignoring $\lambda$ and claiming $Z_{in} = 0$.

@@ -1,6 +1,8 @@
-$(W/L)_P \approx 326$（例如 $163\ \mu\mathrm{m}/0.5\ \mu\mathrm{m}$）；最大峰峰值摆幅 ≈ 2.2 V（输出在 ≈ 0.39 V 与 2.6 V 之间）。
-- 只要 $V_{SD} \ge |V_{GS}| - |V_{TH}|$，PMOS 就保持饱和，因此 $V_{out,max} = V_{DD} - |V_{GS,P} - V_{TH,P}|$；要使 $V_{out,max} = 2.6$ V，过驱动电压（overdrive voltage）需为 0.4 V。
-- $1\ \mathrm{mA} = \tfrac12(38.4\ \mu\mathrm{A/V^2})(W/L)_P(0.4)^2 \Rightarrow (W/L)_P = 325.5$。
-- 下限：$M_1$ 饱和要求 $V_{out} \ge V_{GS1} - V_{TH1} = \sqrt{2I_D/[\mu_nC_{ox}(W/L)_1]} = \sqrt{2(1\ \mathrm{mA})/(13.4\ \mathrm{mA/V^2})} = 0.386$ V（输入信号很小）。
-- 摆幅：$2.6 - 0.386 \approx 2.21$ V（峰峰值）。
-（若在 $V_{SD} = 0.4$ V 处计入 $(1 + \lambda_P V_{SD})$，宽长比将降至 ≈ 301。）
+采用饱和平方律模型，所需 PMOS 宽长比为 $(W/L)_P\simeq326$，可用摆幅约为 $2.21\ \mathrm{V_{pp}}$（从 $0.386$ 到 $2.6$ V）。
+
+- PMOS 饱和要求 $V_{SD}\ge V_{ov,P}=V_{SG}-|V_{TP}|$。在输出上限，$V_{ov,P}=V_{DD}-V_{out,\max}=3.0-2.6=0.40\ \mathrm V$。由 $C_{ox}=\epsilon_{ox}/t_{ox}$ 和题给参数得到 $\mu_pC_{ox}\simeq38.4\ \mathrm{\mu A/V^2}$，所以 $(W/L)_P=2I_D/(\mu_pC_{ox}V_{ov,P}^2)\simeq326$。
+- 源极接地的 NMOS 饱和要求 $V_{out}\ge V_{ov,1}$。在 $I_D=1$ mA 时，$V_{ov,1}=\sqrt{2I_D/[\mu_nC_{ox}(W/L)_1]}\simeq0.386\ \mathrm V$。用 2.6 V 减去此值即得摆幅。
+
+## 评分说明
+
++2：PMOS 过驱动为 0.4 V，$(W/L)_P$ 在 326 的 ±8% 内（约 300–350，涵盖忽略 CLM 的 326 与上限点计入 CLM 的约 302），由 $M_1$ 约 0.39 V 的过驱动得到约 2.2 V（2.1–2.3 V）的峰峰值摆幅。若明确指定静态工作点 $V_Q$ 并计入 CLM 自洽定标（例如 $V_Q=1.5$ V 时得 $(W/L)_P\approx251$、$V_{out,\min}\approx0.41$ V、摆幅约 $2.19\ \mathrm{V_{pp}}$），也得 +2。+1：宽长比正确，摆幅取 2.6 V 减去略有差异的下限并说明理由（例如保留零点几伏余量），或仅有一处小差错。0：宽长比正确但摆幅有误（例如把下限取 0 V 或 $V_{TH}$），或摆幅正确但因公式笔误得到错误宽长比。−2（将错误结论断言为正确）：因模型错误使两个结果都错，例如把过驱动取为 $V_{DD}-2.6-|V_{TH}|$ 或类似的阈值错误而导致尺寸不同，或者对 PMOS 误用 $\mu_nC_{ox}$。

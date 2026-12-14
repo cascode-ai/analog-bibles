@@ -1,89 +1,41 @@
 # Detailed solution - R288
 
-**Approach.** Write KCL at the output node Y in the Laplace domain, with $V_X = V_{in}$ (ideal source), the capacitors as admittances $sC_F$ and $sC_L$, and the amplifier as $-AV_X$ behind $R_{out}$; one equation gives $V_Y/V_{in}$. The step response follows from a partial-fraction expansion of $H(s)\,\Delta V/s$.
+### Output-node equation and transfer function
 
-### Step 1 — KCL at Y
+The ideal input voltage source fixes $V_X=V_{in}$. An ideal controlled source $-AV_{in}$ ($A>0$) drives Y through $R_{out}>0$. The feedback capacitor $C_F$ connects X to Y. The load capacitor $C_L$ connects Y to ground. Voltages are changes from the initial operating point.
 
 <!-- diagram: diagram-01.cir -->
 
-The three currents leaving Y sum to zero:
+Write KCL for the currents leaving Y and use zero initial changes in the Laplace transform.
 
-$$\underbrace{\frac{V_Y - (-AV_{in})}{R_{out}}}_{\text{through } R_{out}} + \underbrace{(V_Y - V_{in})\,sC_F}_{\text{through } C_F} + \underbrace{V_Y\,sC_L}_{\text{through } C_L} = 0 .$$
+$$
+\frac{V_Y+AV_{in}}{R_{out}}+sC_F(V_Y-V_{in})+sC_LV_Y=0,
+\qquad
+V_Y(1+s\tau)=V_{in}(sR_{out}C_F-A),
+\qquad
+\tau=R_{out}(C_F+C_L).
+$$
 
-Multiplying by $R_{out}$ and collecting terms:
+The voltage ratio is $H(s)=(sR_{out}C_F-A)/(1+s\tau)$. The pole is at $-1/\tau$, and the feedback capacitor contributes a numerator term that cancels the amplifier term at the right-half-plane zero $s_z=+A/(R_{out}C_F)$. The DC gain is $-A$, and the high-frequency gain is $\frac{C_F}{C_F+C_L}$.
 
-$$V_Y + AV_{in} + sR_{out}C_F\,V_Y - sR_{out}C_F\,V_{in} + sR_{out}C_L\,V_Y = 0 \quad\Longrightarrow\quad V_Y\left[1 + sR_{out}(C_F + C_L)\right] = V_{in}\left(sR_{out}C_F - A\right).$$
+### Step response
 
-### Step 2 — Transfer function, pole and zero
-
-$$\boxed{\frac{V_Y}{V_{in}}(s) = \frac{R_{out}C_Fs - A}{1 + R_{out}(C_F + C_L)s}}$$
-
-- **Pole:** $s_p = -\dfrac{1}{R_{out}(C_F + C_L)}$: $R_{out}$ drives the total capacitance at Y, with $C_F$ counting fully because its other end is held by an ideal source.
-- **Zero:** $s_z = +\dfrac{A}{R_{out}C_F}$, a **right-half-plane zero** that depends only on the feedforward element $C_F$, not on $C_L$.
-- **dc gain:** $-A$. **High-frequency gain:** $\dfrac{R_{out}C_F}{R_{out}(C_F + C_L)} = \dfrac{C_F}{C_F + C_L}$, positive: the input is fed forward through $C_F$ and divided against $C_L$.
-
-(Miller's theorem would place $(1 + 1/A)C_F$ at the output and give a single pole and **no zero**, missing the feedforward path.)
-
-### Step 3 — Step response by partial fractions
-
-Let $\tau = R_{out}(C_F + C_L)$ and $\tau_F = R_{out}C_F$. For $V_{in}(s) = \Delta V/s$:
-
-$$V_Y(s) = \frac{\Delta V}{s}\cdot\frac{\tau_Fs - A}{1 + \tau s} = \Delta V\left[\frac{a}{s} + \frac{b}{1 + \tau s}\right],$$
+For the ideal step $V_{in}(s)=\Delta V/s$, multiply $H(s)$ by $\Delta V/s$. In the partial-fraction expansion the coefficient of $1/s$ is $-A$ after factoring out $\Delta V$. Matching the coefficient of $s$ in the combined numerator gives the other coefficient $R_{out}C_F+A\tau$.
 
 $$
 \begin{aligned}
-a &= \left.\frac{\tau_Fs - A}{1 + \tau s}\right|_{s = 0} = -A,\\
-b &= \left.\frac{\tau_Fs - A}{s}\right|_{s = -1/\tau} = \frac{-\tau_F/\tau - A}{-1/\tau} = \tau_F + A\tau .
+V_Y(s)
+&=\Delta V\frac{sR_{out}C_F-A}{s(1+s\tau)}\\
+&=\Delta V\left[-\frac{A}{s}+\frac{R_{out}C_F+A\tau}{1+s\tau}\right]\\
+&=\Delta V\left[-\frac{A}{s}+\frac{A+\frac{C_F}{C_F+C_L}}{s+1/\tau}\right].
 \end{aligned}
 $$
 
-Hence
-
-$$V_Y(s) = \Delta V\left[-\frac{A}{s} + \frac{\tau_F + A\tau}{1 + \tau s}\right] = \Delta V\left[-\frac{A}{s} + \frac{A + \tau_F/\tau}{s + 1/\tau}\right],$$
-
-and with $\tau_F/\tau = C_F/(C_F + C_L)$, inverting term by term:
-
-$$\boxed{V_Y(t) = \Delta V\left[-A + \left(A + \frac{C_F}{C_F + C_L}\right)e^{-t/\tau}\right], \qquad \tau = R_{out}(C_F + C_L),\ \ t \ge 0 .}$$
-
-### Step 4 — Checking the result
-
-- **$t = 0^+$:** $V_Y = \Delta V\,C_F/(C_F + C_L)$, a jump in the direction of the input, in agreement with $H(\infty)\Delta V$ and with charge conservation at Y: the finite $R_{out}$ cannot deliver charge instantly, so the step reaches Y only through the capacitive divider $C_F$–$C_L$.
-- **$t \to \infty$:** $V_Y = -A\Delta V = H(0)\Delta V$.
-- **Special case $C_L = 0$:** $V_Y(t) = \Delta V[-A + (1 + A)e^{-t/(R_{out}C_F)}]$, the unloaded result.
-- **Zero crossing:** $e^{-t/\tau} = A/[A + C_F/(C_F + C_L)]$, i.e. $t = \tau\ln\left[1 + \frac{C_F}{A(C_F + C_L)}\right]$, a very short time when $A$ is large.
-
-### Step 5 — Numerical example
-
-$A = 10$, $R_{out} = 10\ \mathrm{k}\Omega$, $C_F = 1$ pF, $C_L = 4$ pF, $\Delta V = 0.1$ V:
+The inverse transform of $1/(s+1/\tau)$ is $e^{-t/\tau}$ for $t\ge 0$. Thus
 
 $$
-\begin{aligned}
-\tau &= (10\ \mathrm{k}\Omega)(5\ \mathrm{pF}) = 50\ \mathrm{ns}, \qquad \frac{C_F}{C_F + C_L} = 0.2,\\
-V_Y(t) &= 0.1\left[-10 + 10.2\,e^{-t/50\,\mathrm{ns}}\right]\ \mathrm{V} = -1 + 1.02\,e^{-t/50\,\mathrm{ns}}\ \mathrm{V},\\
-s_p &= -2\times10^7\ \mathrm{s^{-1}}, \qquad s_z = +\frac{10}{(10\ \mathrm{k}\Omega)(1\ \mathrm{pF})} = +10^9\ \mathrm{s^{-1}}.
-\end{aligned}
+V_Y(t)=\Delta V\left[-A+\left(A+\frac{C_F}{C_F+C_L}\right)e^{-t/\tau}\right],
+\qquad t\ge0 .
 $$
 
-| $t$ | 0⁺ | 5 ns | 10 ns | 50 ns | 150 ns | ∞ |
-|---|---|---|---|---|---|---|
-| $V_Y$ (V) | +0.020 | −0.077 | −0.165 | −0.625 | −0.949 | −1.000 |
-
-The output starts 20 mV *above* its initial value, crosses zero after about 1 ns, and settles at −1 V with a 50 ns time constant.
-
-### Result
-
-$$\frac{V_Y}{V_{in}}(s) = \frac{R_{out}C_Fs - A}{1 + R_{out}(C_F + C_L)s},$$
-
-with a pole at $s = -1/[R_{out}(C_F + C_L)]$ and a right-half-plane zero at $s = +A/(R_{out}C_F)$; the dc gain is $-A$ and the high-frequency gain is $C_F/(C_F + C_L)$.
-
-Step response ($t \ge 0$), with $\tau = R_{out}(C_F + C_L)$:
-
-$$V_Y(t) = \Delta V\left[-A + \left(A + \frac{C_F}{C_F + C_L}\right)e^{-t/\tau}\right].$$
-
-It starts at $\Delta V\,C_F/(C_F + C_L)$ and decays to $-A\Delta V$.
-
-**Common mistake.** Leaving $C_L$ out of the pole, i.e. using $\tau = R_{out}C_F$. Both capacitors hang on node Y with their other ends held fixed after the step (the ideal source and ground), so $R_{out}$ sees $C_F + C_L$.
-
-**Common mistake.** Putting $C_L$ into the zero, or placing the zero in the left half plane. The zero comes from the cancellation of the feedforward current $sC_FV_{in}$ and the amplifier current $AV_{in}/R_{out}$; it involves only $C_F$, and since the two currents have opposite signs it lies at positive $s$.
-
-**Common mistake.** Using Miller's theorem, which gives a single pole with $(1 + 1/A)C_F + C_L$ and no zero, and so a step response that starts at 0 and goes straight down, missing the initial jump.
+At $t=0^+$ the output is $\Delta V\frac{C_F}{C_F+C_L}$ and at $t\to\infty$ it is $-A\Delta V$. The initial value also follows by integrating KCL across the step. The sum of the charges on the capacitor plates connected to Y is continuous, giving the capacitive-divider ratio. Setting $C_L=0$ gives the full jump and the time constant $R_{out}C_F$.

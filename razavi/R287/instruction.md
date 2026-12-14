@@ -1,1 +1,3 @@
-In the circuit shown in [Fig. 1], an inverting amplifier with voltage gain $-A$ (input X, output Y) has a capacitor $C_F$ connected between X and Y, and a voltage step $\Delta V$ is applied at X by an ideal voltage source. The amplifier has a finite output resistance $R_{out}$ (model: ideal voltage-controlled source $-AV_X$ in series with $R_{out}$), and node Y drives a load capacitance $C_L$ to ground. Explain why the output jumps up before it begins to go down, and determine the size of the initial jump. What does this behaviour indicate about the transfer function?
+In the circuit of Fig. 6.3(c), suppose the amplifier has an output resistance $R_{out}$ and the circuit drives a load capacitance $C_L$.
+
+Explain why the output jumps *up* before it begins to go down. This indicates the existence of a zero in the transfer function.

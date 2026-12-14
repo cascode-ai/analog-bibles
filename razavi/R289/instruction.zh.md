@@ -1,3 +1,17 @@
-[图 1] 所示的共源级（common-source stage）设计参数为 $(W/L)_1 = 50\ \mu\mathrm{m}/0.5\ \mu\mathrm{m}$（有效尺寸），$R_S = 1\ \mathrm{k\Omega}$，$R_D = 2\ \mathrm{k\Omega}$。若 $I_{D1} = 1$ mA，求该电路的极点和零点。图中所画的电容都是 $M_1$ 的电容；没有其他负载。采用平方律（square law）模型，$M_1$ 处于饱和区（saturation region）。
+图 6.13 所示的共源级设计参数为 $(W/L)_1 = 50/0.5$，$R_S = 1\ \mathrm{k\Omega}$，$R_D = 2\ \mathrm{k\Omega}$。若 $I_{D1} = 1\ \mathrm{mA}$，求该电路的极点和零点。
 
-NMOS 参数：$\mu_nC_{ox} = 134\ \mu\mathrm{A/V^2}$，$C_{ox} = 3.84\ \mathrm{fF/\mu m^2}$，$\lambda = 0.1\ \mathrm{V^{-1}}$；栅源和栅漏交叠电容（overlap capacitance）各为 $0.4\ \mathrm{fF/\mu m}$；源/漏结电容（junction capacitance）$C_j = 0.56\ \mathrm{fF/\mu m^2}$（底面），$C_{jsw} = 0.35\times10^{-11}$ F/m（侧壁）。漏区取为 $W \times E$，其中 $E = 1.5\ \mu$m（四条边都计为侧壁），并采用零偏结电容。
+**教材共用条件：** 除非另有说明，采用表 2.1 给出的器件参数，并在需要时假设 $V_{DD} = 3\ \mathrm{V}$。同时假设所有晶体管均工作在饱和区。所有器件尺寸均为有效值，单位为微米。
+
+**表 2.1（Level 1 SPICE 模型——本题用到的 NMOS 参数）：**
+
+| 参数 | NMOS | 单位 | 含义 |
+| --- | --- | --- | --- |
+| UO | 350 | $\mathrm{cm^2/V/s}$ | 沟道迁移率 |
+| LAMBDA | 0.1 | $\mathrm{V^{-1}}$ | 沟道长度调制系数 |
+| TOX | 9e-9 | $\mathrm{m}$ | 栅氧化层厚度 |
+| PB | 0.9 | $\mathrm{V}$ | 源/漏结内建电势 |
+| CJ | 0.56e-3 | $\mathrm{F/m^2}$ | 单位面积源/漏底面结电容 |
+| CJSW | 0.35e-11 | $\mathrm{F/m}$ | 单位长度源/漏侧壁结电容 |
+| MJ | 0.45 | 无量纲 | CJ 公式中的指数 |
+| MJSW | 0.2 | 无量纲 | CJSW 公式中的指数 |
+| CGDO | 0.4e-9 | $\mathrm{F/m}$ | 单位宽度栅漏交叠电容 |

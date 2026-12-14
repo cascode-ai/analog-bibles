@@ -1,80 +1,107 @@
 # Detailed solution - R299
 
-**Approach.** With the ideal current sources open, KCL at the output gives $v_{out}$ in terms of $v_X$, and KCL at X gives the input current, hence $Z_{in}$. The transfer function follows from the divider formed by $R_S$ and $Z_{in}$. The input resistance is *negative*, because the loop through the two transistors is positive feedback.
+### Identify the input port and transistor connections
 
-### Step 1 — Small-signal model
+The input impedance $Z_{in}$ is measured looking into node X, to the right of $R_S$. Take $I_x$ positive into that port. With the signal generator attached, $V_{in} = V_X + R_S I_x$.
 
-Call the input node (right of $R_S$) X. $M_1$ is a common-source stage from X to the output; $M_2$, with its source at $V_{DD}$, gate at the output and drain at X, is a second common-source stage from the output back to X. The loop inverts twice: **positive feedback**. With $V_{DD}$ at ac ground and $I_1$, $I_2$ open:
-
-- **$M_1$:** a current $g_{m1}v_X$ from the output to ground, with $r_{O1}$ from the output to ground.
-- **$M_2$:** $v_{gs2} = v_{out}$, so a current $g_{m2}v_{out}$ flows **from X to ac ground**, with $r_{O2}$ from X to ac ground.
+Both transistors operate in saturation. $M_1$ is an NMOS common-source stage from X to the output ($V_{out}$) with its source at ground. $M_2$ is a PMOS common-source stage with its source at $V_{DD}$ (AC ground), gate at $V_{out}$, and drain at X. Because both sources are tied to AC ground, body effect does not enter ($g_{mb1} = g_{mb2} = 0$). The ideal current sources $I_1$ and $I_2$ are AC opens. Fig. 6.60(b) specifies $\lambda \ne 0$, so finite output resistances $r_{O1}$ (from $V_{out}$ to ground) and $r_{O2}$ (from X to AC ground) are retained. A positive $V_{out}$ reduces the PMOS current injected into X, which corresponds to an incremental current $g_{m2}V_{out}$ leaving X.
 
 <!-- diagram: diagram-01.cir -->
 
-Let $i_{in}$ be the current entering X through $R_S$.
+The small-signal diagram above shows the low-frequency (capacitance-free) core; the device capacitances $C_X$, $C_Y$, and $C_F$ are added in parallel with the corresponding nodes in the frequency-response step below.
 
-### Step 2 — KCL at the output node
+### Low-frequency current balances
 
-$I_1$ is open and the gate of $M_2$ draws no current, so
+At $s = 0$, KCL at the output node gives
 
-$$g_{m1}v_X + \frac{v_{out}}{r_{O1}} = 0 \quad\Longrightarrow\quad v_{out} = -g_{m1}r_{O1}\,v_X ,$$
+$$
+g_{m1}V_X + \frac{V_{out}}{r_{O1}} = 0 \quad\Longrightarrow\quad V_{out} = -g_{m1}r_{O1}V_X.
+$$
 
-the CS gain of $M_1$ with load $r_{O1}$.
+KCL at node X gives
 
-### Step 3 — KCL at node X and the input impedance
+$$
+I_x = \frac{V_X}{r_{O2}} + g_{m2}V_{out} = \left(\frac{1}{r_{O2}} - g_{m1}g_{m2}r_{O1}\right)V_X = \frac{1 - g_{m1}r_{O1}g_{m2}r_{O2}}{r_{O2}}\,V_X.
+$$
 
-$i_{in}$ leaves X through $M_2$'s controlled source and $r_{O2}$ ($I_2$ and the gate of $M_1$ carry no signal current):
+Therefore
 
-$$i_{in} = g_{m2}v_{out} + \frac{v_X}{r_{O2}} .$$
+$$
+Z_{in}(0) = \frac{V_X}{I_x} = \frac{r_{O2}}{1 - g_{m1}r_{O1}g_{m2}r_{O2}}.
+$$
 
-Substitute $v_{out}$ from Step 2:
+Substituting $I_x$ into $V_{in} = V_X + R_S I_x$ yields
+
+$$
+V_{in} = V_X\left[1 + \frac{R_S(1 - g_{m1}r_{O1}g_{m2}r_{O2})}{r_{O2}}\right] = \frac{r_{O2} + R_S(1 - g_{m1}r_{O1}g_{m2}r_{O2})}{r_{O2}}\,V_X,
+$$
+
+and combining this with $V_{out} = -g_{m1}r_{O1}V_X$ gives
+
+$$
+H(0) = \frac{V_{out}}{V_{in}}(0) = \frac{-g_{m1}r_{O1}r_{O2}}{r_{O2} + R_S(1 - g_{m1}r_{O1}g_{m2}r_{O2})}.
+$$
+
+For the sign and stability regimes, let $L = g_{m1}r_{O1}g_{m2}r_{O2}$. The low-frequency input resistance $Z_{in}(0)$ is negative for $L > 1$, infinite at $L = 1$, and positive for $L < 1$. For large loop gain ($L \gg 1$), $Z_{in}(0) \approx -1/(g_{m1}g_{m2}r_{O1})$; if additionally $R_S g_{m1}g_{m2}r_{O1} \gg 1$, the formal DC ratio approaches $+1/(g_{m2}R_S)$. At $r_{O2} + R_S(1 - L) = 0$ the DC equations are singular, and for $r_{O2} + R_S(1 - L) < 0$ the frequency-domain transfer denominator derived below has a negative constant term and a positive $s^2$ coefficient, giving a positive real (RHP) pole.
+
+### Include the transistor capacitances
+
+Take the substrates at AC ground. In saturation ($C_{GB}$ neglected), the device capacitances group into grounded shunts $C_X$, $C_Y$ and a floating bridge $C_F$ between X and $V_{out}$:
+
+$$
+C_X = C_{GS1} + C_{DB2}, \qquad C_F = C_{GD1} + C_{GD2}, \qquad C_Y = C_{DB1} + C_{GS2}.
+$$
+
+The shunt currents are $sC_X V_X$ and $sC_Y V_{out}$, and the bridge draws $sC_F(V_X - V_{out})$ from X (and the opposite current from $V_{out}$). Adding these to KCL at both nodes gives:
+
+- Output node ($V_{out}$): $g_{m1}V_X + V_{out}/r_{O1} + sC_Y V_{out} + sC_F(V_{out} - V_X) = 0 \Rightarrow B V_{out} = N V_X$.
+- Input node (X): $I_x = V_X/r_{O2} + g_{m2}V_{out} + sC_X V_X + sC_F(V_X - V_{out}) = P V_X + Q V_{out}$.
+
+Here
 
 $$
 \begin{aligned}
-i_{in} &= g_{m2}(-g_{m1}r_{O1}v_X) + \frac{v_X}{r_{O2}}\\
-&= v_X\left(\frac{1}{r_{O2}} - g_{m1}g_{m2}r_{O1}\right)\\
-&= v_X\,\frac{1 - g_{m1}r_{O1}g_{m2}r_{O2}}{r_{O2}},
+N &= sC_F - g_{m1}, & B &= \frac{1}{r_{O1}} + s(C_Y + C_F),\\
+P &= \frac{1}{r_{O2}} + s(C_X + C_F), & Q &= g_{m2} - sC_F.
 \end{aligned}
 $$
 
-$$Z_{in} = \frac{v_X}{i_{in}} = \frac{r_{O2}}{1 - g_{m1}r_{O1}g_{m2}r_{O2}} .$$
+Eliminating $V_{out} = (N/B)V_X$ gives $B I_x = (PB + QN)V_X = D(s)V_X$, so $Z_{in}(s) = B/D$. Expanding $D(s) = PB + QN$ explicitly:
 
-**Sign.** The loop gain $L = g_{m1}r_{O1}\,g_{m2}r_{O2}$ is a product of two intrinsic gains (each typically 10–100), so $L\gg1$ and
+$$
+\begin{aligned}
+PB &= \left[\frac{1}{r_{O2}} + s(C_X + C_F)\right]\left[\frac{1}{r_{O1}} + s(C_Y + C_F)\right]\\
+   &= \frac{1}{r_{O1}r_{O2}} + s\left(\frac{C_X + C_F}{r_{O1}} + \frac{C_Y + C_F}{r_{O2}}\right) + s^2(C_X C_Y + C_X C_F + C_Y C_F + C_F^2),\\
+QN &= (g_{m2} - sC_F)(sC_F - g_{m1})\\
+   &= -g_{m1}g_{m2} + s(g_{m1} + g_{m2})C_F - s^2 C_F^2.
+\end{aligned}
+$$
 
-$$Z_{in}\approx -\frac{r_{O2}}{g_{m1}r_{O1}g_{m2}r_{O2}} = -\frac{1}{g_{m1}g_{m2}r_{O1}} ,$$
+When $PB$ and $QN$ are added, $\pm s^2 C_F^2$ cancels identically. Defining $\Xi = C_X C_Y + C_X C_F + C_Y C_F$, we obtain
 
-a **negative resistance** of small magnitude: when $v_X$ rises, $M_1$ pulls the output (the gate of $M_2$) down, and $M_2$ pushes *more* current into X.
+$$
+D(s) = \left(\frac{1}{r_{O1}r_{O2}} - g_{m1}g_{m2}\right) + s\left[\frac{C_X + C_F}{r_{O1}} + \frac{C_Y + C_F}{r_{O2}} + (g_{m1} + g_{m2})C_F\right] + s^2 \Xi.
+$$
 
-### Step 4 — Transfer function
+Therefore the input impedance is
 
-$R_S$ and $Z_{in}$ divide $V_{in}$ onto X:
+$$
+Z_{in}(s) = \frac{\dfrac{1}{r_{O1}} + s(C_Y + C_F)}{\left(\dfrac{1}{r_{O1}r_{O2}} - g_{m1}g_{m2}\right) + s\left[\dfrac{C_X + C_F}{r_{O1}} + \dfrac{C_Y + C_F}{r_{O2}} + (g_{m1} + g_{m2})C_F\right] + s^2 \Xi}.
+$$
 
-$$v_X = V_{in}\,\frac{Z_{in}}{Z_{in} + R_S}, \qquad v_{out} = -g_{m1}r_{O1}\,v_X .$$
+Substituting $I_x = (D/B)V_X$ and $V_X = (B/N)V_{out}$ into $V_{in} = V_X + R_S I_x$ gives $(B + R_S D)V_{out} = N V_{in}$. Expanding the transfer denominator:
 
-With $Z_{in} = r_{O2}/(1 - L)$, multiplying numerator and denominator by $(1 - L)$:
+$$
+B(s) + R_S D(s) = \left[\frac{1}{r_{O1}} + R_S\!\left(\frac{1}{r_{O1}r_{O2}} - g_{m1}g_{m2}\right)\right] + s\left[(C_Y + C_F)\!\left(1 + \frac{R_S}{r_{O2}}\right) + R_S\!\left(\frac{C_X + C_F}{r_{O1}} + (g_{m1} + g_{m2})C_F\right)\right] + s^2 R_S \Xi.
+$$
 
-$$\frac{Z_{in}}{Z_{in} + R_S} = \frac{r_{O2}}{r_{O2} + R_S(1 - L)} = \frac{r_{O2}}{R_S + r_{O2} - g_{m1}g_{m2}r_{O1}r_{O2}R_S},$$
+Hence
 
-$$\frac{V_{out}}{V_{in}} = \frac{-g_{m1}r_{O1}r_{O2}}{R_S + r_{O2} - g_{m1}g_{m2}r_{O1}r_{O2}R_S} .$$
+$$
+H(s) = \frac{V_{out}}{V_{in}}(s) = \frac{sC_F - g_{m1}}{\left[\dfrac{1}{r_{O1}} + R_S\!\left(\dfrac{1}{r_{O1}r_{O2}} - g_{m1}g_{m2}\right)\right] + s\left[(C_Y + C_F)\!\left(1 + \dfrac{R_S}{r_{O2}}\right) + R_S\!\left(\dfrac{C_X + C_F}{r_{O1}} + (g_{m1} + g_{m2})C_F\right)\right] + s^2 R_S \Xi}.
+$$
 
-If $L\gg1$ and also $g_{m1}g_{m2}r_{O1}R_S\gg1$ (i.e. $R_S\gg|Z_{in}|$), the last term of the denominator dominates:
+### Limiting checks
 
-$$\frac{V_{out}}{V_{in}}\approx\frac{-g_{m1}r_{O1}r_{O2}}{-g_{m1}g_{m2}r_{O1}r_{O2}R_S} = +\frac{1}{g_{m2}R_S}.$$
-
-### Step 5 — A remark on stability
-
-The total conductance from X to ac ground is $1/R_S + 1/Z_{in} = 1/R_S + 1/r_{O2} - g_{m1}g_{m2}r_{O1}$. When $R_S > |Z_{in}|$, the normal situation since $|Z_{in}|$ is tiny, it is **negative**, so any capacitance at X gives a right-half-plane pole and the two inverters **latch** (a bistable loop, like an SRAM cell). The formulas above are then formal small-signal results at a bias point the circuit cannot hold. This is also why the gain in Step 4 changes sign: its denominator becomes negative exactly when $R_S > |Z_{in}|$.
-
-### Result
-
-$$Z_{in} = \frac{r_{O2}}{1 - g_{m1}r_{O1}g_{m2}r_{O2}}\approx -\frac{1}{g_{m1}g_{m2}r_{O1}}\quad\text{(a negative resistance)},$$
-
-$$\frac{V_{out}}{V_{in}} = -g_{m1}r_{O1}\,\frac{Z_{in}}{Z_{in} + R_S} = \frac{-g_{m1}r_{O1}r_{O2}}{R_S + r_{O2} - g_{m1}g_{m2}r_{O1}r_{O2}R_S}\ \left(\approx +\frac{1}{g_{m2}R_S}\ \text{for large loop gain and } R_S\gg|Z_{in}|\right).$$
-
-The two inverting CS stages form a positive-feedback loop, so the input resistance is negative; with $R_S > |Z_{in}|$ the circuit is unstable (it latches) and these are formal small-signal results.
-
-**Common mistake.** Treating $M_2$ as a source follower. It is a PMOS with its *source* at $V_{DD}$ and *drain* at X, i.e. a common-source amplifier, which turns the loop into positive feedback and makes $Z_{in}$ negative rather than near zero.
-
-**Common mistake.** Quoting a positive $Z_{in}$ such as $r_{O2}$ or $1/g_{m2}$. $r_{O2}$ is the resistance at X only with $M_2$'s gate held fixed; here the gate is driven by $M_1$ with gain $-g_{m1}r_{O1}$, which adds the large negative conductance $-g_{m1}g_{m2}r_{O1}$.
-
-**Common mistake.** Ignoring $\lambda$ and concluding $Z_{in} = 0$ or $\infty$. With $\lambda = 0$ the output node would have no resistive path and $M_1$'s gain would be infinite; the finite $r_{O1}$, $r_{O2}$ set $Z_{in}$ here.
+- DC limit ($s = 0$): Evaluating $Z_{in}(0)$ and $H(0)$ directly recovers $r_{O2}/(1 - g_{m1}r_{O1}g_{m2}r_{O2})$ and $-g_{m1}r_{O1}r_{O2}/[r_{O2} + R_S(1 - g_{m1}r_{O1}g_{m2}r_{O2})]$.
+- High-frequency limit ($s \to \infty$): $Z_{in}(s) \to \dfrac{C_Y + C_F}{s\Xi} = \dfrac{1}{s\big[C_X + C_Y C_F/(C_Y + C_F)\big]}$, matching the purely capacitive network seen from X.

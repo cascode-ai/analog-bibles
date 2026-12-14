@@ -1,1 +1,3 @@
-Calculate the input impedance $Z_{in}$ (seen looking into the node to the right of $R_S$, as marked) and the transfer function $V_{out}/V_{in}$ of the circuit shown in [Fig. 1]. $M_1$ is an NMOS and $M_2$ a PMOS transistor, both in saturation with $\lambda \ne 0$ (output resistances $r_{O1}$, $r_{O2}$); $I_1$ and $I_2$ are ideal current sources. No capacitances are included: analyse the circuit with only the elements shown.
+Calculate the input impedance and the transfer function of the circuit in Fig. 6.60(b).
+
+**Textbook defaults:** Assume that all transistors are in saturation.

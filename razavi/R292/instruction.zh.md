@@ -1,3 +1,14 @@
-一个源极跟随器（source follower）采用 $W/L = 50\ \mu\mathrm{m}/0.5\ \mu\mathrm{m}$（有效尺寸）的 NFET，偏置电流为 1 mA，由 $10\ \mathrm{k\Omega}$ 的信号源阻抗（即与栅极串联的电阻）驱动。计算从输出端看到的等效电感。只考虑晶体管的栅源电容 $C_{GS}$，忽略 $C_{GD}$ 和各结电容（junction capacitance），并忽略沟道长度调制（channel-length modulation）和体效应（body effect）。
+一个源极跟随器采用 $W/L = 50/0.5$、偏置电流为 $1\ \mathrm{mA}$ 的 NFET，由 $10\ \mathrm{k\Omega}$ 的信号源阻抗驱动。计算从输出端看到的等效电感。
 
-NMOS 参数：$\mu_nC_{ox} = 134\ \mu\mathrm{A/V^2}$，$C_{ox} = 3.84\ \mathrm{fF/\mu m^2}$，栅源交叠电容（overlap capacitance）为 $0.4\ \mathrm{fF/\mu m}$。
+**教材共用条件：** 除非另有说明，采用表 2.1 给出的器件参数，并在需要时假设 $V_{DD} = 3\ \mathrm{V}$。同时假设所有晶体管均工作在饱和区。所有器件尺寸均为有效值，单位为微米。
+
+**表 2.1（Level 1 SPICE 模型——本题用到的 NMOS 参数）：**
+
+| 参数 | NMOS | 单位 | 含义 |
+| --- | --- | --- | --- |
+| GAMMA | 0.45 | $\mathrm{V^{1/2}}$ | 体效应系数 |
+| PHI | 0.9 | $\mathrm{V}$ | $2\Phi_F$ |
+| UO | 350 | $\mathrm{cm^2/V/s}$ | 沟道迁移率 |
+| LAMBDA | 0.1 | $\mathrm{V^{-1}}$ | 沟道长度调制系数 |
+| TOX | 9e-9 | $\mathrm{m}$ | 栅氧化层厚度 |
+| CGDO | 0.4e-9 | $\mathrm{F/m}$ | 单位宽度栅漏交叠电容 |

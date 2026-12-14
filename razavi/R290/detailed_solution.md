@@ -1,70 +1,45 @@
 # Detailed solution - R290
 
-**Approach.** The output can rise only until the PMOS current source leaves saturation, and fall only until $M_1$ leaves saturation. The upper limit fixes the PMOS overdrive and, through the square law at $I_D = 1$ mA, its aspect ratio. The lower limit is the overdrive of $M_1$, and the difference between the two limits is the maximum peak-to-peak swing.
+### Upper limit and PMOS sizing
 
-### Step 1 — The two saturation conditions
+The PMOS source and bulk are at $V_{DD}=3\ \mathrm V$, and its drain is the output. The NMOS source and bulk are grounded and its drain shares the output, so both devices carry $I_D$ in DC. Use the long-channel saturation square law with channel-length modulation neglected for sizing.
 
-Both transistors carry $I_{D1} = 1$ mA ($R_S$ does not affect the dc levels).
+The PMOS saturation condition is $V_{DD}-V_{out}=V_{SD}\ge V_{ov,P}$, where $V_{ov,P}=V_{SG}-|V_{TP}|$. The upper endpoint fixes $V_{ov,P}=3.0\ \mathrm V-2.6\ \mathrm V=0.40\ \mathrm V$. The corresponding gate bias is $V_{DD}-|V_{TP}|-V_{ov,P}=3.0-0.8-0.4=1.8\ \mathrm V$.
 
-- **PMOS saturated:** $V_{SD} \ge V_{SG} - |V_{THP}|$, i.e. $V_{DD} - V_{out} \ge |V_{ov,P}|$, so
-$$V_{out} \le V_{DD} - |V_{ov,P}|.$$
-- **$M_1$ saturated:** $V_{DS1} \ge V_{GS1} - V_{TH1}$, i.e.
-$$V_{out} \ge V_{ov1} = V_{GS1} - V_{TH1}.$$
-
-### Step 2 — PMOS overdrive from the upper limit
-
-The maximum allowable output is 2.6 V, so
-
-$$|V_{ov,P}| = V_{DD} - V_{out,max} = 3\ \mathrm{V} - 2.6\ \mathrm{V} = 0.4\ \mathrm{V}.$$
-
-The threshold does not enter this condition; it only sets where the PMOS gate must be biased:
-
-$$V_{G,P} = V_{DD} - |V_{THP}| - |V_{ov,P}| = 3 - 0.8 - 0.4 = 1.8\ \mathrm{V}.$$
-
-### Step 3 — PMOS aspect ratio
-
-From $I_D = \tfrac12\mu_pC_{ox}(W/L)_P|V_{ov,P}|^2$ (λ neglected):
+With $\epsilon_{ox}\simeq3.9\epsilon_0$, the table gives $C_{ox}=\epsilon_{ox}/t_{ox}\simeq3.84\ \mathrm{fF/\mu m^2}$, $\mu_pC_{ox}\simeq38.4\ \mathrm{\mu A/V^2}$ and $\mu_nC_{ox}\simeq134\ \mathrm{\mu A/V^2}$. Inverting $I_D=\tfrac12\mu_pC_{ox}(W/L)_P V_{ov,P}^2$ gives
 
 $$
-\begin{aligned}
-\left(\frac{W}{L}\right)_P &= \frac{2I_D}{\mu_pC_{ox}|V_{ov,P}|^2} = \frac{2(1\ \mathrm{mA})}{(38.4\ \mu\mathrm{A/V^2})(0.4\ \mathrm{V})^2}\\
-&= \frac{2\times10^{-3}\ \mathrm{A}}{(38.4\times10^{-6}\ \mathrm{A/V^2})(0.16\ \mathrm{V^2})} = \frac{2\times10^{-3}}{6.144\times10^{-6}} = 325.5 .
-\end{aligned}
+(W/L)_P=\frac{2(1\ \mathrm{mA})}{(38.4\ \mathrm{\mu A/V^2})(0.40\ \mathrm V)^2}\simeq326 .
 $$
 
-With $L = 0.5\ \mu\mathrm{m}$ this is $W \approx 163\ \mu\mathrm{m}$, i.e. $(W/L)_P \approx 163/0.5$: large, because holes have about 3.5 times lower mobility than electrons and a small overdrive was demanded.
+If $L_P=0.5\ \mu\mathrm m$ is chosen, $W_P\simeq163\ \mu\mathrm m$.
 
-(If channel-length modulation were included with $\lambda_P = 0.2\ \mathrm{V^{-1}}$ at $V_{SD} = 0.4$ V, the current would be larger by $1 + 0.08$, and the required ratio would drop to about $325.5/1.08 \approx 301$.)
+### Lower limit and peak-to-peak swing
 
-### Step 4 — Lower output limit from $M_1$
-
-$M_1$ carries 1 mA with $(W/L)_1 = 50/0.5 = 100$:
+In the same model the PMOS supplies constant current while saturated. The NMOS overdrive is fixed by that current, and the lower endpoint occurs at $V_{DS1}=V_{ov,1}$. The source is at ground, so
 
 $$
-\begin{aligned}
-V_{ov1} &= \sqrt{\frac{2I_D}{\mu_nC_{ox}(W/L)_1}} = \sqrt{\frac{2(1\ \mathrm{mA})}{(134\ \mu\mathrm{A/V^2})(100)}}\\
-&= \sqrt{\frac{2\times10^{-3}}{1.34\times10^{-2}}}\ \mathrm{V} = \sqrt{0.149}\ \mathrm{V} = 0.386\ \mathrm{V}.
-\end{aligned}
+V_{out,\min}=V_{ov,1}
+=\sqrt{\frac{2I_D}{\mu_n C_{ox}(W/L)_1}}
+=\sqrt{\frac{2(1\ \mathrm{mA})}{(134\ \mathrm{\mu A/V^2})(100)}}
+\simeq0.386\ \mathrm V .
 $$
 
-The stage has high gain, so for a full output swing $V_{GS1}$ stays essentially at its bias value, and $M_1$ remains saturated as long as
+The available swing is $V_{out,\max}-V_{out,\min}=2.6-0.386\simeq2.21\ \mathrm{V_{pp}}$. Both devices are saturated within this range. To use the range symmetrically, its midpoint is approximately 1.49 V.
 
-$$V_{out} \ge V_{ov1} = 0.386\ \mathrm{V}.$$
+### If channel-length modulation is included in sizing
 
-### Step 5 — Maximum peak-to-peak swing
+At fixed overdrive the PMOS current gains the factor $1+\lambda_P V_{SD}$, so divide the square-law aspect ratio by this factor at the output level where $I_D=1$ mA is specified. For example, if 1 mA is required at the upper endpoint, $V_{SD}=0.40\ \mathrm V$ gives a ratio of about $326/1.08\simeq302$. If 1 mA instead refers to a quiescent output of 1.5 V, $V_{SD}=1.5\ \mathrm V$ gives $326/1.30\simeq251$. The current then varies during the swing. Let $V_Q$ be the output at which 1 mA is specified. At the NMOS boundary, $V_{ov,1}=V_{out,\min}=v$. Equate the two saturation currents:
 
-$$V_{out,max} - V_{out,min} = 2.6\ \mathrm{V} - 0.386\ \mathrm{V} = 2.21\ \mathrm{V}\ \text{peak-to-peak}.$$
+$$
+\tfrac12\mu_nC_{ox}(W/L)_1v^2(1+\lambda_n v)
+=I_D\,\frac{1+\lambda_P(V_{DD}-v)}{1+\lambda_P(V_{DD}-V_Q)} .
+$$
 
-To use the whole range symmetrically, the quiescent output should sit at the midpoint, $(2.6 + 0.386)/2 \approx 1.49$ V.
+Let $k_n=\tfrac12\mu_nC_{ox}(W/L)_1\simeq6.72\ \mathrm{mA/V^2}$ and $D_Q=1+\lambda_P(V_{DD}-V_Q)$. Substituting $I_D=1\ \mathrm{mA}$, $\lambda_n=0.1\ \mathrm{V^{-1}}$, $\lambda_P=0.2\ \mathrm{V^{-1}}$, and $V_{DD}=3\ \mathrm V$, then dividing by $k_n$, rearranges the condition into the cubic
 
-### Result
+$$
+0.1v^3+v^2+\frac{0.2\,I_D}{k_n D_Q}\,v-\frac{1.6\,I_D}{k_n D_Q}=0.
+$$
 
-- **PMOS aspect ratio:** $(W/L)_P \approx 326$ (e.g. $163\ \mu\mathrm{m}/0.5\ \mu\mathrm{m}$). It follows from a PMOS overdrive of $|V_{ov,P}| = V_{DD} - 2.6\ \mathrm{V} = 0.4$ V and $1\ \mathrm{mA} = \tfrac12(38.4\ \mu\mathrm{A/V^2})(W/L)_P(0.4\ \mathrm{V})^2$. The PMOS gate is biased at about 1.8 V.
-- **Lower limit:** $M_1$ saturated requires $V_{out} \ge V_{GS1} - V_{TH1} = \sqrt{2I_D/[\mu_nC_{ox}(W/L)_1]} = 0.386$ V.
-- **Maximum swing:** $2.6 - 0.386 \approx 2.2$ V peak-to-peak (output between ≈ 0.39 V and 2.6 V).
-
-**Common mistake.** Including the threshold in the headroom, e.g. taking the PMOS overdrive as $V_{DD} - 2.6\ \mathrm{V} - |V_{THP}|$. The drain may come within one *overdrive*, not one threshold, of the supply; including $V_{TH}$ would give a negative overdrive here.
-
-**Common mistake.** Using $\mu_nC_{ox}$ for the PMOS. The current source is a p-channel device, so $\mu_pC_{ox} = 38.4\ \mu\mathrm{A/V^2}$ applies, which makes it about 3.5 times wider than an NMOS of the same overdrive.
-
-**Common mistake.** Taking the lower limit as 0 V or as $V_{TH}$. $M_1$ leaves saturation when its drain falls below its overdrive, 0.386 V.
+For $V_Q=1.5\ \mathrm V$ ($D_Q=1.30$), this becomes $0.1v^3+v^2+0.0229v-0.1833=0$; starting from $v_0=0.386\ \mathrm V$ and iterating numerically gives $v\simeq0.409\ \mathrm V$ and a swing of $2.6-0.409\simeq2.19\ \mathrm{V_{pp}}$. For $V_Q=2.6\ \mathrm V$ ($D_Q=1.08$), it becomes $0.1v^3+v^2+0.0276v-0.2206=0$, giving $v\simeq0.447\ \mathrm V$ and $2.15\ \mathrm{V_{pp}}$.
