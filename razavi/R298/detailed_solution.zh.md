@@ -1,86 +1,92 @@
 # 详细步骤 - R298
 
-**思路。** 当 $\lambda = \gamma = 0$ 时，每个晶体管都只是一个受控电流源，而理想电流源相当于开路。仅凭输出节点的 KCL 就能得出 $v_X = 0$，因此 $Z_{in} = 0$；再由输入节点 X 的 KCL 得到用输入电流表示的 $V_{out}$。
+### 确定输入端口和晶体管接法
 
-### 第 1 步 — 小信号模型（small-signal model）
+输入阻抗 $Z_{in}$ 从 $R_S$ 右侧的 X 节点看入，取流入该端口的电流 $I_x$ 为正。接入信号源时，$V_{in} = V_X + R_S I_x$。
 
-把输入节点（$R_S$ 右侧）记为 X。$M_1$ 是从 X 到输出端的共源级（common-source stage），$M_2$ 是从输出端回到 X 的源极跟随器，因此环路 X → $M_1$ → 输出 → $M_2$ → X 只反相一次：**负反馈**。$V_{DD}$ 为交流地，$I_1$、$I_2$ 开路，且没有 $r_O$：
-
-- **$M_1$：** 从输出端流向地的电流 $g_{m1}v_X$。
-- **$M_2$：** 从其漏极（交流地）流入其源极 X 的电流 $g_{m2}(v_{out} - v_X)$；由于 $\gamma = 0$，没有 $g_{mb2}$。
+两只晶体管均工作在饱和区。$M_1$ 是共源 NMOS，栅极接 X、漏极接输出 $V_{out}$、源极接地；$M_2$ 是 NMOS 源极跟随器，栅极接 $V_{out}$、源极接 X、漏极接电源 $V_{DD}$（交流地）。理想电流源 $I_1$、$I_2$ 在小信号下开路。图 6.60(a) 明确标注 $\lambda = \gamma = 0$，因此 $r_{O1}, r_{O2} \to \infty$ 且 $g_{mb2} = 0$。
 
 <!-- diagram: diagram-01.cir -->
 
-设 $i_{in}$ 为经 $R_S$ 流入 X 的小信号电流。
+上述小信号图给出的是低频（无电容）核心电路；下文频域分析中再在对应节点并入器件电容 $C_X$、$C_Y$ 与 $C_F$。
 
-### 第 2 步 — 输出节点的 KCL 迫使 $v_X = 0$
+### 低频节点电流
 
-在输出端，$I_1$ 开路，$M_2$ 的栅极不吸取电流，因此唯一的信号电流就是 $M_1$ 的电流：
+在 $s = 0$ 时，输出端对地电导为零且 $M_2$ 栅极不取电流，故输出 KCL 给出 $g_{m1}V_X = 0 \Rightarrow V_X = 0$。在 X 点，$M_2$ 向 X 注入电流 $g_{m2}(V_{out} - V_X)$，因此经 $M_2$ 流出 X 的电流与 $I_x$ 平衡：
 
-$$g_{m1}v_X = 0 \quad\Longrightarrow\quad v_X = 0$$
+$$
+I_x = g_{m2}(V_X - V_{out}) = -g_{m2}V_{out}.
+$$
 
-对任何输入电流都成立。输出节点没有到地的电阻性通路，因此 $M_1$ 的漏极电流不能变化，$v_X$ 也就不能变化：环路增益为无穷大，X 是理想的虚地（virtual ground），而输出端会移动到使这一点成立所需的任何电压。
+将 $V_X = 0$ 代入 $V_{in} = V_X + R_S I_x$ 得 $I_x = V_{in}/R_S$，于是
 
-### 第 3 步 — 由节点 X 的 KCL 求输出电压
+$$
+Z_{in}(0) = 0, \qquad H(0) = \frac{V_{out}}{V_{in}}(0) = -\frac{1}{g_{m2}R_S}.
+$$
 
-在 X 点，$I_2$ 开路，$M_1$ 的栅极不吸取电流，因此流入 X 的电流只有 $i_{in}$ 和 $M_2$ 的电流：
+作为有限输出电阻核对，临时保留 $r_{O1}$、$r_{O2}$（仍取 $\gamma = 0$）时，有 $V_{out} = -g_{m1}r_{O1}V_X$ 与 $Z_{in}^{-1}(0) = 1/r_{O2} + g_{m2}(1 + g_{m1}r_{O1})$。令 $r_{O1}, r_{O2} \to \infty$，即可还原 $Z_{in}(0) = 0$ 与 $H(0) = -1/(g_{m2}R_S)$。
 
-$$i_{in} + g_{m2}(v_{out} - v_X) = 0 .$$
+### 计入晶体管电容
 
-代入 $v_X = 0$：
+取衬底为交流地。图 6.60(a) 已限定 $\gamma = 0$，故体跨导 $g_{mb2} = 0$，而源-衬底 PN 结电容 $C_{SB2}$ 仍连接在 X 与交流地之间。饱和区忽略 $C_{GB}$ 时，器件电容可归并为两节点对地电容 $C_X$、$C_Y$ 以及跨接在 X 与 $V_{out}$ 之间的电容 $C_F$：
+
+$$
+C_X = C_{GS1} + C_{SB2}, \qquad C_F = C_{GD1} + C_{GS2}, \qquad C_Y = C_{DB1} + C_{GD2}.
+$$
+
+对地支路电流为 $sC_X V_X$ 与 $sC_Y V_{out}$，跨接支路从 X 吸取 $sC_F(V_X - V_{out})$、从输出端吸取反向电流。分别列两节点的 KCL：
+
+- 输出节点（$V_{out}$）：$g_{m1}V_X + sC_Y V_{out} + sC_F(V_{out} - V_X) = 0$，整理为 $B V_{out} = N V_X$。
+- 输入节点（X）：$I_x = g_{m2}(V_X - V_{out}) + sC_X V_X + sC_F(V_X - V_{out}) = P V_X + Q V_{out}$。
+
+其中四个中间多项式为
 
 $$
 \begin{aligned}
-i_{in} + g_{m2}v_{out} &= 0\\
-v_{out} &= -\frac{i_{in}}{g_{m2}}.
+N &= sC_F - g_{m1}, & B &= s(C_Y + C_F),\\
+P &= g_{m2} + s(C_X + C_F), & Q &= -(g_{m2} + sC_F).
 \end{aligned}
 $$
 
-全部输入电流都被 $M_2$ 吸收；为了吸收这一电流，它的栅极（即输出端）必须下降 $i_{in}/g_{m2}$。
-
-### 第 4 步 — 输入阻抗与传递函数
-
-$$Z_{in} = \frac{v_X}{i_{in}} = \frac{0}{i_{in}} = 0 ,$$
-
-因此 $R_S$ 右侧的节点是虚地。于是流过 $R_S$ 的电流只由 $V_{in}$ 决定：
-
-$$i_{in} = \frac{V_{in} - v_X}{R_S} = \frac{V_{in}}{R_S},$$
-
-代入 $v_{out} = -i_{in}/g_{m2}$ 得：
-
-$$\frac{V_{out}}{V_{in}} = -\frac{1}{g_{m2}R_S}.$$
-
-该电路是一个**跨阻放大器**（transimpedance amplifier），$v_{out}/i_{in} = -1/g_{m2}$；$R_S$ 把 $V_{in}$ 转换为输入电流。
-
-### 第 5 步 — 用有限输出电阻验证
-
-加入 $r_{O1}$（输出端到地）和 $r_{O2}$（从 $V_{DD}$，即交流地，到 X）。输出端的 KCL：
-
-$$g_{m1}v_X + \frac{v_{out}}{r_{O1}} = 0 \quad\Longrightarrow\quad v_{out} = -g_{m1}r_{O1}v_X .$$
-
-X 点的 KCL（经 $r_{O2}$ 流入 X 的电流为 $-v_X/r_{O2}$）：
-
-$$i_{in} + g_{m2}(v_{out} - v_X) - \frac{v_X}{r_{O2}} = 0 .$$
-
-代入 $v_{out}$：
+将 $V_{out} = (N/B)V_X$ 代入 $I_x = P V_X + Q V_{out}$，得 $B I_x = (PB + QN)V_X = D(s)V_X$，即 $Z_{in}(s) = B/D$。显式展开 $D(s) = PB + QN$：
 
 $$
 \begin{aligned}
-i_{in} &= g_{m2}v_X(1 + g_{m1}r_{O1}) + \frac{v_X}{r_{O2}},\\
-Z_{in} &= \frac{v_X}{i_{in}} = \frac{1}{g_{m2}(1 + g_{m1}r_{O1}) + 1/r_{O2}} = \frac{r_{O2}}{1 + g_{m2}r_{O2} + g_{m1}g_{m2}r_{O1}r_{O2}}\approx\frac{1}{g_{m1}g_{m2}r_{O1}}.
+PB &= \big[g_{m2} + s(C_X + C_F)\big]\,s(C_Y + C_F)\\
+   &= s\,g_{m2}C_Y + s\,g_{m2}C_F + s^2(C_X C_Y + C_X C_F + C_Y C_F + C_F^2),\\
+QN &= -(g_{m2} + sC_F)(sC_F - g_{m1})\\
+   &= g_{m1}g_{m2} + s\,g_{m1}C_F - s\,g_{m2}C_F - s^2 C_F^2.
 \end{aligned}
 $$
 
-这就是跟随器的输出电阻 $1/g_{m2}$ 除以“一加环路增益 $g_{m1}r_{O1}$”，正符合输入端并联反馈（shunt feedback）的预期。令 $r_{O1}, r_{O2}\to\infty$（$\lambda\to0$），得 $Z_{in}\to0$，与第 4 步一致。
+两式相加时，$\pm s^2 C_F^2$ 与 $\pm s\,g_{m2}C_F$ 恰好全部消去。记 $\Xi = C_X C_Y + C_X C_F + C_Y C_F$，则
 
-### 结果
+$$
+D(s) = g_{m1}g_{m2} + s(g_{m2}C_Y + g_{m1}C_F) + s^2 \Xi.
+$$
 
-$$Z_{in} = 0, \qquad \frac{V_{out}}{V_{in}} = -\frac{1}{g_{m2}R_S}.$$
+因此输入阻抗为
 
-输出端的 KCL（$I_1$ 理想，$\lambda = 0$，无栅极电流）迫使 $g_{m1}v_X = 0$，因此 X 是虚地。输入电流 $V_{in}/R_S$ 全部被 $M_2$ 吸收，这要求 $v_{out} = -i_{in}/g_{m2}$。（若 $r_O$ 有限：$Z_{in} = r_{O2}/(1 + g_{m2}r_{O2} + g_{m1}g_{m2}r_{O1}r_{O2})\approx 1/(g_{m1}g_{m2}r_{O1})$。）
+$$
+Z_{in}(s) = \frac{B(s)}{D(s)} = \frac{s(C_Y + C_F)}{g_{m1}g_{m2} + s(g_{m2}C_Y + g_{m1}C_F) + s^2 \Xi}.
+$$
 
-**常见错误。** 给出有限的 $Z_{in}$，例如 $1/g_{m2}$，这是栅极固定时从跟随器源极看进去的阻抗。而本题中 $M_2$ 的栅极由增益无穷大的 $M_1$ 驱动，反馈使 X 点的阻抗降为零。
+求传递函数时，将 $I_x = (D/B)V_X$ 与 $V_X = (B/N)V_{out}$ 代入 $V_{in} = V_X + R_S I_x$，得 $(B + R_S D)V_{out} = N V_{in}$。展开分母：
 
-**常见错误。** 符号或跨导（transconductance）用错，例如得到 $+1/(g_{m2}R_S)$ 或 $-g_{m1}/g_{m2}$。**流入** X 的电流必须由 $M_2$ 吸收，因此其栅极（即输出端）**下降**：增益为负，且只与 $g_{m2}$ 和 $R_S$ 有关。$g_{m1}$ 只决定 X 被维持在虚地的程度，而在 $\lambda = 0$ 时这种维持是完美的。
+$$
+\begin{aligned}
+B(s) + R_S D(s) &= s(C_Y + C_F) + R_S\big[g_{m1}g_{m2} + s(g_{m2}C_Y + g_{m1}C_F) + s^2 \Xi\big]\\
+                &= R_S g_{m1}g_{m2} + s\big[(1 + g_{m2}R_S)C_Y + (1 + g_{m1}R_S)C_F\big] + s^2 R_S \Xi.
+\end{aligned}
+$$
 
-**常见错误。** 把 $M_2$ 误认为 PMOS 或共源器件。它的漏极接 $V_{DD}$，栅极接输出端，源极接 X，因此它是一个把输出反馈回 X 的 NMOS 源极跟随器。
+从而
+
+$$
+H(s) = \frac{V_{out}}{V_{in}}(s) = \frac{sC_F - g_{m1}}{R_S g_{m1}g_{m2} + s\big[(1 + g_{m2}R_S)C_Y + (1 + g_{m1}R_S)C_F\big] + s^2 R_S \Xi}.
+$$
+
+### 物理意义与极限核对
+
+- 低频有源电感特性：当 $|s|$ 较小时，分母由常数项 $g_{m1}g_{m2}$ 主导，故 $Z_{in}(s) \approx s\,\dfrac{C_Y + C_F}{g_{m1}g_{m2}}$。反馈环路将输出端电容 $C_Y + C_F$ 变换为等效输入电感 $L_{eq} = (C_Y + C_F)/(g_{m1}g_{m2})$；在直流（$s = 0$）时退化为 $Z_{in}(0) = 0$、$H(0) = -1/(g_{m2}R_S)$。
+- 高频极限（$s \to \infty$）：分母由 $s^2\Xi$ 主导，得 $Z_{in}(s) \to \dfrac{C_Y + C_F}{s\Xi} = \dfrac{1}{s\big[C_X + C_Y C_F/(C_Y + C_F)\big]}$，恰好等于 $C_X$ 与 $C_F$、$C_Y$ 串联支路并联的纯电容阻抗。

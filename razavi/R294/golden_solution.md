@@ -2,11 +2,12 @@
 
 ## Reference answer
 
-With $R = r_{O1}\|r_{O2}$ and $g_m = g_{m1} + g_{m2}$:
-$$Z_{in} = \frac{1}{C_1s} + \frac{1 + RC_2s}{C_2s\,[1 + (g_{m1} + g_{m2})R]} = \frac{1}{C_1s} + \frac{1}{[1 + (g_{m1}+g_{m2})R]\,C_2s} + \frac{R}{1 + (g_{m1}+g_{m2})R}$$
-i.e. $C_1$ in series with a Miller-multiplied $C_2$, $[1 + (g_{m1}+g_{m2})(r_{O1}\|r_{O2})]C_2$, and a resistance $(r_{O1}\|r_{O2})/[1 + (g_{m1}+g_{m2})(r_{O1}\|r_{O2})] \approx 1/(g_{m1} + g_{m2})$.
+$$
+Z_{in}=\frac{1}{sC_1}+\frac{1}{sC_2(1+G_mR)}+\frac{R}{1+G_mR},
+\qquad G_m=g_{m1}+g_{m2},\quad R=r_{O1}\parallel r_{O2}.
+$$
 
-Derivation: node A (gates of $M_1$ and $M_2$) and node D (drains). The test current $I_x$ flows through $C_1$ and $C_2$ into D: $I_x = (V_A - V_D)C_2s$. KCL at D: $I_x = (g_{m1} + g_{m2})V_A + V_D/R$ (both transistors are driven by $V_A$; the inverter's transconductance is $g_{m1} + g_{m2}$). Eliminating $V_D = V_A - I_x/(C_2s)$: $I_x[1 + 1/(RC_2s)] = V_A(g_{m1} + g_{m2} + 1/R)$, so $V_A/I_x = (1 + RC_2s)/\{C_2s[1 + (g_{m1}+g_{m2})R]\}$; add $1/(C_1s)$.
+The tied gates at A draw no current. With D the common drain, the test current satisfies $I_x=sC_2(V_A-V_D)=G_mV_A+V_D/R$. Eliminate $V_D$ and add the $C_1$ drop. The last term tends to $1/G_m$ for $G_mR\gg1$.
 
 ## Grading notes
 

@@ -1,6 +1,12 @@
-$L \approx 159$ nH（若 $C_{GS}$ 中不计交叠电容，则 ≈ 121 nH）。
-- $g_m = \sqrt{2(134\ \mu\mathrm{A/V^2})(100)(1\ \mathrm{mA})} = 5.18$ mS，$1/g_m = 193\ \Omega$。
-- $C_{GS} = \tfrac23WLC_{ox} + WC_{ov} = 64 + 20 = 84$ fF。
-- 输出阻抗：$Z_{out} = \dfrac{1 + R_SC_{GS}s}{g_m + C_{GS}s}$，低频时等于 $1/g_m$，高频时等于 $R_S$；由于 $R_S > 1/g_m$，它随频率升高而增大，即呈感性（inductive）。
-- 等效网络：$R_2 = 1/g_m$ 与 $R_1 \| L$ 串联，其中 $R_1 = R_S - 1/g_m = 9.81\ \mathrm{k\Omega}$，$L = \dfrac{C_{GS}}{g_m}\left(R_S - \dfrac{1}{g_m}\right) = \dfrac{84\ \mathrm{fF}}{5.18\ \mathrm{mS}}(9807\ \Omega) \approx 1.59\times10^{-7}$ H。
-- 其他等效形式给出的值几乎相同：精确的并联形式 $R_S \| (R_x + sL)$ 中，$R_x = R_S/(g_mR_S - 1) \approx 197\ \Omega$，$L = R_S^2C_{GS}/(g_mR_S - 1) \approx 165$ nH；在近似 $R_S \gg 1/g_m$ 下，$L \approx R_SC_{GS}/g_m \approx 162$ nH。
+只计 $g_m$ 与 $C_{GS}$ 的小信号模型给出 $L\simeq159$ nH。将输入源置零后，栅极经 $R_S$ 接地，从源极看进去有
+
+$$
+Z_{out}=\frac{1+sR_SC_{GS}}{g_m+sC_{GS}},\qquad
+L=\frac{C_{GS}}{g_m}\left(R_S-\frac1{g_m}\right).
+$$
+
+代入 $g_m=\sqrt{2\mu_n C_{ox}(W/L)I_D}\simeq5.18$ mS、$C_{GS}=\tfrac23WLC_{ox}+WC_{GSO}\simeq84$ fF，得 159 nH，其中按对称交叠取 $C_{GSO}\simeq C_{GDO}$。若只用 64 fF 的本征电容，则得 121 nH。159 nH 是 $Z_{out}(s)$ 在低频处对 $s$ 的斜率，也是配图串并联等效网络中的电感值。
+
+## 评分说明
+
++2：在 $g_{mb}=0$ 下用正确的 $Z_{out}=(1+R_SC_{GS}s)/(g_m+C_{GS}s)$ 模型求得约 159 nH（±5%，即 151–167 nH）。可用 $1/g_m+(R_S-1/g_m)\parallel sL$ 和 $L=C_{GS}(R_S-1/g_m)/g_m$、低频展开 $Z\approx1/g_m+sL$、精确并联式 $R_S\parallel(R_x+sL)$ 及其 $L=R_S^2C_{GS}/(g_mR_S-1)\approx165$ nH，或近似式 $L\approx R_SC_{GS}/g_m\approx162$ nH。以下自洽解法也得 +2：明确说明 $C_{GS}$ 不含交叠得约 121 nH（±5%）；计入 $r_O$ 得约 153 nH（±5%）；或利用题表 `GAMMA`、`PHI` 并明确声明直流 $V_{SB}$ 假设而计入体效应 $g_{mb}$（例如取 $V_{SB}=0$ 得 $g_{mb}\approx1.23$ mS，由精确低频/串并联式 $C_{GS}(g_mR_S-1)/(g_m+g_{mb})^2$ 得约 104 nH，或由教材 $g_m+g_{mb}$ 替换近似得约 129–131 nH，在所声明模型的 ±5% 内）。+1：模型与公式正确，但算术偏差超过 ±5%。0：$Z_{out}$ 正确但未求电感，或饱和区误取完整的 $WLC_{ox}$ 再加交叠（约 220 nH）。−2（将错误结论断言为正确）：使用 $L=R_SC_{GS}$ 或 $C_{GS}/g_m^2$、称输出阻抗呈容性，或用错公式算得 $g_m$。

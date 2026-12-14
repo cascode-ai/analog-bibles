@@ -1,4 +1,11 @@
-输出先向上跳变 $\Delta V\,\dfrac{C_F}{C_F + C_L}$，然后以 $\tau = R_{out}(C_F + C_L)$ 向 $-A\Delta V$ 衰减；这一跳变表明在 $+A/(R_{out}C_F)$ 处存在一个右半平面零点（right-half-plane zero）。
-- 在 $t = 0^+$ 时，有限的 $R_{out}$ 无法提供改变电容电压所需的冲激电流，因此 X 处的阶跃只能经 $C_F$ 耦合到 Y，而该电容与 $C_L$ 构成电容分压器（capacitive divider）：同样的电荷 $\Delta Q$ 经 $C_F$ 流入 $C_L$，$C_F(\Delta V - \Delta V_Y) = C_L\Delta V_Y$，由此得 $\Delta V_Y = \Delta V\,C_F/(C_F + C_L)$。
-- 随后，放大器经 $R_{out}$ 输出的电流给两个电容充电，把 Y 拉低到 $-A\Delta V$。
-- 经 $C_F$ 的直接同相前馈（feedforward）与反相主通路相对抗，意味着存在一个右半平面零点，仍位于 $A/(R_{out}C_F)$（与 $C_L$ 无关）；$C_L$ 只是减小跳变并使衰减变慢。
+输出先向上跳变 $\Delta V\,\frac{C_F}{C_F+C_L}$，再以时间常数 $\tau=R_{out}(C_F+C_L)$ 向 $-A\Delta V$ 下降。阶跃瞬间，放大器经有限的 $R_{out}$ 无法提供冲激电荷。接在 Y 上的两个极板总电荷保持不变。 因而
+
+$$
+C_F(\Delta V_Y-\Delta V)+C_L\Delta V_Y=0.
+$$
+
+高频时 $C_F$ 提供同相馈通，反相放大器决定直流增益 $-A$。分子 $sR_{out}C_F-A$ 在右半平面零点 $s_z=+A/(R_{out}C_F)$ 处为零。
+
+## 评分说明
+
++2：用 $t=0^+$ 时的电容分压解释跳变量 $\Delta V C_F/(C_F+C_L)$，说明有限的 $R_{out}$ 无法瞬间向 Y 净注入电荷、之后输出衰减到 $-A\Delta V$，并关联到（右半平面）零点。+1：跳变机制及数值正确，但未提零点，或零点正确但衰减时间常数有误。0：机制正确，但忽略分压，将跳变写成 $\Delta V$。−2（将错误结论断言为正确）：认为输出立即下降，将跳变写成 $\Delta V C_L/(C_F+C_L)$ 或 $(1+A)\Delta V$，或将跳变归咎于放大器振铃。

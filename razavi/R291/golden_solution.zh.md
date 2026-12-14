@@ -1,9 +1,11 @@
-计入沟道长度调制（channel-length modulation）时：极点位于 ≈ $6.6\times10^8$ rad/s（$f \approx 105$ MHz）和 ≈ $1.29\times10^{10}$ rad/s（$f \approx 2.05$ GHz）；零点位于 $s = +g_{m1}/C_{GD1} \approx +2.59\times10^{11}$ rad/s（≈ 41 GHz，位于右半平面）。低频增益为 $-g_{m1}(r_{O1}\|r_{O2}) \approx -17$。
-若像理想电流源负载那样忽略 λ，则输出电阻（output resistance）为无穷大：一个极点位于原点，另一个位于 ≈ $1.27\times10^{10}$ rad/s ≈ 2.0 GHz；零点相同。
+采用一阶输出电导，示例取 $L_P=0.5\ \mu\mathrm m$、两管漏扩散区长度均为 $E=1.5\ \mu\mathrm m$、结电容取零偏值。
 
-推导：
-- $g_{m1} = 5.18$ mS；$r_{O1} = 1/(0.1 \times 1\ \mathrm{mA}) = 10\ \mathrm{k\Omega}$，$r_{O2} = 1/(0.2 \times 1\ \mathrm{mA}) = 5\ \mathrm{k\Omega}$，$R_{out} = 3.33\ \mathrm{k\Omega}$。
-- $M_1$：$C_{GS1} = 84$ fF，$C_{GD1} = 20$ fF，$C_{DB1} = 42.4$ fF。$M_2$（$W = 162.8\ \mu$m）：$C_{DB2} = 162.8(1.5)(0.94) + 2(164.3)(0.0032) = 230.6$ fF；$C_{GD2} = 162.8(0.3) = 48.8$ fF，接在输出与交流接地的栅极之间；$C_{GS2}$ 位于两个交流地之间，不起作用。
-- 输出端对地的总电容：$C_{out} = C_{DB1} + C_{DB2} + C_{GD2} \approx 322$ fF。
-- 在共源级传递函数中令 $R_D \to R_{out}$，$C_{DB} \to C_{out}$：分母为 $R_SR_{out}\xi s^2 + [R_S(1 + g_{m1}R_{out})C_{GD1} + R_SC_{GS1} + R_{out}(C_{GD1} + C_{out})]s + 1$，其中 $\xi = C_{GS1}C_{GD1} + C_{GS1}C_{out} + C_{GD1}C_{out} = 3.51\times10^{-26}\ \mathrm{F^2}$：即 $1.17\times10^{-19}s^2 + 1.59\times10^{-9}s + 1$，其根为 $6.6\times10^8$ 和 $1.29\times10^{10}$ rad/s。
-- 经 $C_{GD1}$ 的前馈（feedforward）产生零点：$s_z = +g_{m1}/C_{GD1}$。
+- 极点为 $s_1\simeq-6.61\times10^8$ 和 $s_2\simeq-1.29\times10^{10}\ \mathrm{s^{-1}}$（105 MHz 和 2.05 GHz）。
+- 右半平面零点为 $s_z=g_{m1}/C_{GD1}\simeq+2.59\times10^{11}\ \mathrm{s^{-1}}$（41.2 GHz）。
+- 若两管的 $\lambda$ 均取零，同一电容模型下得 $s_1=0$、$s_2\simeq-1.27\times10^{10}\ \mathrm{s^{-1}}$。
+
+PMOS 的栅、源、体均为交流地，对输出的贡献使 $R_{out}=r_{O1}\parallel r_{O2}\simeq3.33\ \mathrm{k\Omega}$、$C_{out}=C_{DB1}+C_{DB2}+C_{GD2}\simeq322$ fF（零偏示例）。将 $g_{m1}\simeq5.18$ mS、$C_{GS1}\simeq84$ fF 和 $C_{GD1}=20$ fF 代入两节点分母，得 $1+(1.59\ \mathrm{ns})s+(1.17\times10^{-19}\ \mathrm{s^2})s^2$。若取饱和静态工作点 $V_{out,Q}=1.5$ V（因 $V_{R1}+V_{R2}=V_{DD}=3$ V，两漏体结反偏均为 1.5 V）并保持上述一阶电导，则 $C_{out}\simeq218$ fF（$C_{DB1}\simeq27.3$ fF、$C_{DB2}\simeq141.5$ fF、$C_{GD2}\simeq48.9$ fF），极点为 $-8.53\times10^8$ 和 $-1.45\times10^{10}\ \mathrm{s^{-1}}$（约 136 MHz 和 2.30 GHz）。实际宽度、结几何和静态输出电压决定电容数值。
+
+## 评分说明
+
++2：将 $M_2$ 的漏体结电容（$C_{DB2}$）与栅漏交叠电容（$C_{GD2}$）同 $C_{DB1}$ 一并计入输出节点，取 $R_{out}=r_{O1}\parallel r_{O2}\approx3.33$ kΩ，两个极点在对应偏置模型结果的 ±15% 内，并指出 $g_{m1}/C_{GD1}\approx41$ GHz 位于右半平面。以下自洽模型均得 +2：（1）零偏结电容示例（$C_{out}\approx322$ fF ±10%，极点约 105 MHz、2.05 GHz）；（2）按表 2.1 的 `PB`、`MJ`、`MJSW` 在任一合理饱和静态点计算反偏结电容（例如 $V_{out,Q}=1.5$ V 时 $C_{out}\approx218$ fF ±10%，极点约 136 MHz、2.30 GHz）；（3）明确说明其他 $L_2$ 或漏扩散几何并自洽求解；（4）明确采用两管 $\lambda=0$ 与相应电容，得到原点极点及约 2.0–2.2 GHz 的第二极点。+1：方法正确但 PMOS 电容部分遗漏（例如只计 $C_{DB2}$），或未说明零点位于右半平面。0：完全漏掉 $M_2$ 电容（结果在约 0.23 GHz、5.4 GHz 的量级），或漏掉零点。−2（将错误结论断言为正确）：把输出电阻取作 $R_D=2$ kΩ 或 $1/g_m$，给出左半平面零点，或完全忽略 $C_{GD1}$ 的密勒及前馈作用。

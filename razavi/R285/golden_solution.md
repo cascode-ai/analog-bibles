@@ -2,9 +2,13 @@
 
 ## Reference answer
 
-At the instant of the step the voltage across $C_F$ cannot change, because the only path that could supply charge to Y is $R_{out}$, which carries a finite current. So $V_Y - V_X$ keeps its initial value and Y is dragged up together with X: $\Delta V_Y(0^+) = +\Delta V$. Only afterwards does the amplifier act: the current $[V_Y - (-A\Delta V)]/R_{out}$ through $R_{out}$ charges $C_F$, and Y decays exponentially from $+\Delta V$ toward $-A\Delta V$ with time constant $R_{out}C_F$.
-- Interpretation: $C_F$ is a feedforward path that couples the input directly to the output with a non-inverting gain of +1 at high frequencies, while the main path through the amplifier is inverting with gain $-A$. The two paths cancel at one (real, positive) complex frequency, which is a right-half-plane zero, $s_z = +A/(R_{out}C_F)$. The high-frequency gain (+1) has the opposite sign to the dc gain ($-A$), which is the signature of an RHP zero.
-- With $R_{out} = 0$ the amplifier would supply the impulsive charging current and the output would step directly to $-A\Delta V$; the jump is a consequence of the finite $R_{out}$.
+The output jumps up by $\Delta V$, then falls toward $-A\Delta V$ with $\tau=R_{out}C_F$. At the step, the amplifier current through the finite $R_{out}$ cannot supply an impulse of charge. The charge on the Y plate of $C_F$ stays constant. Thus
+
+$$
+C_F(\Delta V_Y-\Delta V)=0.
+$$
+
+At high frequency $C_F$ gives positive feedthrough. The inverting amplifier sets the DC gain $-A$. The numerator $sR_{out}C_F-A$ vanishes at the right-half-plane zero $s_z=+A/(R_{out}C_F)$.
 
 ## Grading notes
 

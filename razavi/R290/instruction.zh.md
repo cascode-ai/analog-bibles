@@ -1,3 +1,14 @@
-考虑 [图 1] 所示的共源级（common-source stage），其中电流源（current source）$I_1$ 由一个工作在饱和区（saturation region）的 PMOS 晶体管实现（源极接 $V_{DD} = 3$ V，栅极接固定的偏置电压）。假设 $(W/L)_1 = 50/0.5$（以微米为单位的有效尺寸），$I_{D1} = 1$ mA，$R_S = 1\ \mathrm{k\Omega}$。确定 PMOS 晶体管的宽长比（aspect ratio），使最大允许输出电平为 2.6 V。最大峰峰值输出摆幅（output swing）是多少？采用平方律（square law）模型，并在偏置计算中忽略沟道长度调制（channel-length modulation）。
+考虑图 6.16 所示的共源级，其中 $I_1$ 由工作在饱和区的 PMOS 器件实现。假设 $(W/L)_1 = 50/0.5$，$I_{D1} = 1\ \mathrm{mA}$，$R_S = 1\ \mathrm{k\Omega}$。
 
-器件参数：NMOS 的 $\mu_nC_{ox} = 134\ \mu\mathrm{A/V^2}$，$V_{TH0} = 0.7$ V；PMOS 的 $\mu_pC_{ox} = 38.4\ \mu\mathrm{A/V^2}$，$V_{TH0} = -0.8$ V。
+确定 PMOS 晶体管的宽长比，使最大允许输出电平为 $2.6\ \mathrm{V}$。最大峰峰值摆幅是多少？
+
+**教材共用条件：** 除非另有说明，采用表 2.1 给出的器件参数，并在需要时假设 $V_{DD} = 3\ \mathrm{V}$。同时假设所有晶体管均工作在饱和区。所有器件尺寸均为有效值，单位为微米。
+
+**表 2.1（Level 1 SPICE 模型——本题用到的参数）：**
+
+| 参数 | NMOS | PMOS | 单位 | 含义 |
+| --- | --- | --- | --- | --- |
+| VTO | 0.7 | -0.8 | $\mathrm{V}$ | $V_{SB} = 0$ 时的阈值电压 |
+| UO | 350 | 100 | $\mathrm{cm^2/V/s}$ | 沟道迁移率 |
+| LAMBDA | 0.1 | 0.2 | $\mathrm{V^{-1}}$ | 沟道长度调制系数 |
+| TOX | 9e-9 | 9e-9 | $\mathrm{m}$ | 栅氧化层厚度 |

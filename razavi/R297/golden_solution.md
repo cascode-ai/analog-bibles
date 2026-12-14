@@ -2,16 +2,22 @@
 
 ## Reference answer
 
-Three poles:
-- Input (source of $M_1$, a common-gate input): $\omega_{in} = \dfrac{1 + (g_{m1} + g_{mb1})R_S}{R_S(C_{GS1} + C_{SB1})} = \dfrac{1}{[R_S\|\tfrac{1}{g_{m1}+g_{mb1}}](C_{GS1} + C_{SB1})}$.
-- A pole at the origin: with $\lambda = 0$ and ideal $I_1$, $I_2$, node X (drain of $M_1$) and the output node have no resistive path to ac ground, so the dc gain is infinite.
-- A finite pole set by $C_{GD2}$ coupling X and the output: $\omega_2 = \dfrac{g_{m2}C_{GD2}}{C_XC_{DB2} + (C_X + C_{DB2})C_{GD2}}$, where $C_X = C_{GD1} + C_{DB1} + C_{GS2}$ is the grounded capacitance at X.
-(Zero: $+g_{m2}/C_{GD2}$, right half plane.)
+For the common-gate input and common-source output stages, define
 
-Exact transfer function for this capacitance set:
-$$\frac{V_{out}}{V_{in}} = \frac{-(g_{m1}+g_{mb1})(g_{m2} - C_{GD2}s)}{[1 + (g_{m1}+g_{mb1})R_S + R_S(C_{GS1}+C_{SB1})s]\; s\,[g_{m2}C_{GD2} + (C_XC_{DB2} + C_XC_{GD2} + C_{GD2}C_{DB2})s]}$$
-- With $\lambda = 0$ the drain current of $M_1$, $(g_{m1} + g_{mb1})(-V_S)$, does not depend on $V_X$, so the input node is isolated from the rest: its pole is exact.
-- The X/output pair is the classic Miller-integrator (pole-splitting) configuration: $C_{GD2}$ around $M_2$ makes the response an integrator, $\approx -\dfrac{g_{m1}+g_{mb1}}{1 + (g_{m1}+g_{mb1})R_S}\cdot\dfrac{1}{C_{GD2}s}$ at low frequencies, with the second pole above. A naive nodal estimate (infinite resistance at both X and the output, two poles at the origin) is wrong: only one pole is at the origin.
+$$
+G=g_{m1}+g_{mb1},\quad C_S=C_{GS1}+C_{SB1},\quad
+C_X=C_{GD1}+C_{DB1}+C_{GS2},\quad F=C_{GD2},\quad C_Y=C_{DB2}.
+$$
+
+The three poles are
+
+$$
+s_{\rm in}=-\frac{1/R_S+G}{C_S},\qquad
+s_0=0,\qquad
+s_2=-\frac{g_{m2}F}{\Xi},\quad \Xi=C_XC_Y+(C_X+C_Y)F .
+$$
+
+The input source node is isolated from the drain voltage at $\lambda=0$. The X/output determinant is $s(g_{m2}F+s\Xi)$, giving one origin pole and one finite pole.
 
 ## Grading notes
 

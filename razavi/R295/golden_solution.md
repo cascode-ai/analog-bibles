@@ -2,10 +2,11 @@
 
 ## Reference answer
 
-$$Z_{in} = \frac{1}{g_m + g_{mb}}\left(1 + \frac{g_m}{C_2s}\right) = \frac{1}{g_m + g_{mb}} + \frac{g_m}{g_m + g_{mb}}\cdot\frac{1}{C_2s}$$
-which reduces to $Z_{in} = \dfrac{1}{g_m} + \dfrac{1}{C_2s}$ if the body effect is neglected. $C_1$ does not appear.
+$$
+Z_{in}=\frac{1}{g_m+g_{mb}}\left(1+\frac{g_m}{sC_2}\right).
+$$
 
-Derivation: the test current $I_x$ enters the source of $M_1$ and must flow through the channel to the drain ($I_D = -I_x$ in the drain-to-source direction). At the drain node $I_1$ is ideal, so this current can only continue through $C_1$ into the gate node and then through $C_2$ to ground (the gate draws no current). Hence $V_G = I_x/(C_2s)$. The channel current is $g_m(V_G - V_S) - g_{mb}V_S = -I_x$, giving $V_S = [I_x + g_mV_G]/(g_m + g_{mb}) = \dfrac{I_x}{g_m + g_{mb}}\left(1 + \dfrac{g_m}{C_2s}\right)$.
+The source test current $I_x$ flows through the channel and then through $C_1$ and $C_2$, giving $V_G=I_x/(sC_2)$. With the bulk grounded, the drain-to-source current is $g_m(V_G-V_S)-g_{mb}V_S=-I_x$. Solve for $V_S/I_x$. For $g_{mb}=0$, the result is $1/g_m+1/(sC_2)$.
 
 ## Grading notes
 

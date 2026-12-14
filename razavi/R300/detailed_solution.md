@@ -1,67 +1,96 @@
 # Detailed solution - R300
 
-**Approach.** With $\lambda = \gamma = 0$ each transistor is a plain controlled current source, and the ideal current sources are open circuits. Write KCL at the output and at X. The output has no resistive path, so all of $M_1$'s signal current must come through $M_2$ from X, which makes X look like a diode-connected $M_1$. The transfer function follows from the divider $R_S$–$Z_{in}$ and the gain from X to the output.
+### Identify the input port and transistor connections
 
-### Step 1 — Small-signal model
+The input impedance $Z_{in}$ is measured looking into node X, to the right of $R_S$. Take $I_x$ positive into that port. With the signal generator attached, $V_{in} = V_X + R_S I_x$.
 
-Call the input node (right of $R_S$) X. $M_2$ has its gate at the fixed bias $V_b$, source at the output and drain at X, so it is a **common-gate** device passing current between the output and X. With $V_{DD}$ and $V_b$ at ac ground and $I_1$, $I_2$ open:
-
-- **$M_1$:** a current $g_{m1}v_X$ from the output to ground.
-- **$M_2$:** $v_{gs2} = 0 - v_{out}$, so the drain-to-source current from X to the output is $-g_{m2}v_{out}$; equivalently, **$M_2$ carries $g_{m2}v_{out}$ from the output to X** (a rising output increases its source–gate voltage).
+Both transistors operate in saturation. $M_1$ is a common-source NMOS with gate at X, drain at the output ($V_{out}$), and source at ground. $M_2$ is a common-gate PMOS with source at $V_{out}$, drain at X, and gate at the fixed bias $V_b$ (AC ground). The ideal current sources $I_1$ and $I_2$ are AC opens. Fig. 6.60(c) explicitly marks $\lambda = \gamma = 0$, so $r_{O1}, r_{O2} \to \infty$ and $g_{mb2} = 0$. Since $v_{sg2} = V_{out} - 0 = V_{out}$, the incremental PMOS source-to-drain current flowing from $V_{out}$ to X is $g_{m2}V_{out}$.
 
 <!-- diagram: diagram-01.cir -->
 
-Let $i_{in}$ be the current entering X through $R_S$.
+The small-signal diagram above shows the low-frequency (capacitance-free) core; the device capacitances $C_X$, $C_Y$, and $C_F$ are added in parallel with the corresponding nodes in the frequency-response step below.
 
-### Step 2 — KCL at the output node
+### Low-frequency current balances
 
-$g_{m1}v_X$ leaves through $M_1$ and $g_{m2}v_{out}$ through $M_2$; $I_1$ carries no signal current:
+At $s = 0$, KCL at the output node gives
 
-$$g_{m1}v_X + g_{m2}v_{out} = 0 \quad\Longrightarrow\quad v_{out} = -\frac{g_{m1}}{g_{m2}}\,v_X ,$$
+$$
+g_{m1}V_X + g_{m2}V_{out} = 0 \quad\Longrightarrow\quad V_{out} = -\frac{g_{m1}}{g_{m2}}\,V_X.
+$$
 
-the gain of the CS stage $M_1$ loaded by the input resistance $1/g_{m2}$ of the common-gate device $M_2$.
+At node X, the current $g_{m2}V_{out}$ entering from $M_2$ is balanced by $I_x$:
 
-### Step 3 — KCL at node X and the input impedance
+$$
+I_x + g_{m2}V_{out} = 0 \quad\Longrightarrow\quad I_x = -g_{m2}V_{out} = g_{m1}V_X.
+$$
 
-$i_{in}$ and $g_{m2}v_{out}$ enter X; $I_2$ and the gate of $M_1$ carry no signal current. With $g_{m2}v_{out} = -g_{m1}v_X$ from Step 2:
+Thus $V_{in} = V_X + R_S I_x = (1 + g_{m1}R_S)V_X$, yielding
+
+$$
+Z_{in}(0) = \frac{1}{g_{m1}}, \qquad H(0) = \frac{V_{out}}{V_{in}}(0) = -\frac{g_{m1}}{g_{m2}(1 + g_{m1}R_S)}.
+$$
+
+### Include the transistor capacitances
+
+Take the substrates at AC ground (NMOS bulk at ground, PMOS bulk at $V_{DD}$). Because Fig. 6.60(c) sets $\gamma = 0$, the body transconductance $g_{mb2}$ is zero, while the physical source–bulk junction capacitance $C_{SB2}$ still connects $V_{out}$ to AC ground. Moreover, because the gate of $M_2$ is at AC ground ($V_b$), $C_{GD2}$ shunts X to AC ground and $C_{GS2}$ shunts $V_{out}$ to AC ground; neither bridges X and $V_{out}$. In saturation ($C_{GB}$ neglected):
+
+$$
+C_X = C_{GS1} + C_{DB2} + C_{GD2}, \qquad C_F = C_{GD1}, \qquad C_Y = C_{DB1} + C_{SB2} + C_{GS2}.
+$$
+
+The shunt currents to AC ground are $sC_X V_X$ and $sC_Y V_{out}$, and the bridge draws $sC_F(V_X - V_{out})$ from X (and the opposite current from $V_{out}$). Adding these to KCL at both nodes gives:
+
+- Output node ($V_{out}$): $g_{m1}V_X + g_{m2}V_{out} + sC_Y V_{out} + sC_F(V_{out} - V_X) = 0 \Rightarrow B V_{out} = N V_X$.
+- Input node (X): $I_x = -g_{m2}V_{out} + sC_X V_X + sC_F(V_X - V_{out}) = P V_X + Q V_{out}$.
+
+Here
 
 $$
 \begin{aligned}
-i_{in} + g_{m2}v_{out} &= 0\\
-i_{in} - g_{m1}v_X &= 0\\
-i_{in} &= g_{m1}v_X ,
+N &= sC_F - g_{m1}, & B &= g_{m2} + s(C_Y + C_F),\\
+P &= s(C_X + C_F), & Q &= -(g_{m2} + sC_F).
 \end{aligned}
 $$
 
-$$Z_{in} = \frac{v_X}{i_{in}} = \frac{1}{g_{m1}} .$$
-
-$M_1$'s signal current $g_{m1}v_X$ can only come from $M_2$, which takes it from X, so X behaves like a **diode-connected** $M_1$ (through $M_2$) and $g_{m2}$ does not appear.
-
-### Step 4 — Transfer function
-
-$R_S$ in series with $Z_{in} = 1/g_{m1}$:
+Eliminating $V_{out} = (N/B)V_X$ gives $B I_x = (PB + QN)V_X = D(s)V_X$, so $Z_{in}(s) = B/D$. Expanding $D(s) = PB + QN$ explicitly:
 
 $$
 \begin{aligned}
-v_X &= V_{in}\,\frac{Z_{in}}{Z_{in} + R_S} = V_{in}\,\frac{1/g_{m1}}{1/g_{m1} + R_S}\\
-&= \frac{V_{in}}{1 + g_{m1}R_S}.
+PB &= s(C_X + C_F)\big[g_{m2} + s(C_Y + C_F)\big]\\
+   &= s\,g_{m2}C_X + s\,g_{m2}C_F + s^2(C_X C_Y + C_X C_F + C_Y C_F + C_F^2),\\
+QN &= -(g_{m2} + sC_F)(sC_F - g_{m1})\\
+   &= g_{m1}g_{m2} + s\,g_{m1}C_F - s\,g_{m2}C_F - s^2 C_F^2.
 \end{aligned}
 $$
 
-With $v_{out} = -(g_{m1}/g_{m2})\,v_X$ from Step 2:
+When $PB$ and $QN$ are added, both $\pm s^2 C_F^2$ and $\pm s\,g_{m2}C_F$ cancel identically. Defining $\Xi = C_X C_Y + C_X C_F + C_Y C_F$, we obtain
 
-$$\frac{V_{out}}{V_{in}} = -\frac{g_{m1}}{g_{m2}}\cdot\frac{1}{1 + g_{m1}R_S} = -\frac{g_{m1}}{g_{m2}(1 + g_{m1}R_S)} .$$
+$$
+D(s) = g_{m1}g_{m2} + s(g_{m2}C_X + g_{m1}C_F) + s^2 \Xi.
+$$
 
-**Check via currents.** $i_{in} = V_{in}/(R_S + 1/g_{m1}) = g_{m1}V_{in}/(1 + g_{m1}R_S)$ leaves through $M_2$, so $g_{m2}v_{out} = -i_{in}$, the same result. For $g_{m1}R_S\gg1$ the gain approaches $-1/(g_{m2}R_S)$: the input current $V_{in}/R_S$ is converted into a voltage through $1/g_{m2}$.
+Therefore the input impedance is
 
-### Result
+$$
+Z_{in}(s) = \frac{B(s)}{D(s)} = \frac{g_{m2} + s(C_Y + C_F)}{g_{m1}g_{m2} + s(g_{m2}C_X + g_{m1}C_F) + s^2 \Xi}.
+$$
 
-$$Z_{in} = \frac{1}{g_{m1}}, \qquad \frac{V_{out}}{V_{in}} = -\frac{g_{m1}}{g_{m2}\,(1 + g_{m1}R_S)} .$$
+For the transfer function, substituting $I_x = (D/B)V_X$ and $V_X = (B/N)V_{out}$ into $V_{in} = V_X + R_S I_x$ gives $(B + R_S D)V_{out} = N V_{in}$. Expanding the denominator:
 
-$M_2$ is a common-gate PMOS that carries $g_{m2}v_{out}$ from the output to X. Because $I_1$ is ideal, all of $M_1$'s signal current $g_{m1}v_X$ returns to X through $M_2$, so X looks like a diode-connected $M_1$.
+$$
+\begin{aligned}
+B(s) + R_S D(s) &= g_{m2} + s(C_Y + C_F) + R_S\big[g_{m1}g_{m2} + s(g_{m2}C_X + g_{m1}C_F) + s^2 \Xi\big]\\
+                &= g_{m2}(1 + g_{m1}R_S) + s\big[C_Y + g_{m2}R_S C_X + (1 + g_{m1}R_S)C_F\big] + s^2 R_S \Xi.
+\end{aligned}
+$$
 
-**Common mistake.** Taking $Z_{in} = 1/g_{m2}$, the impedance looking into the *source* of $M_2$. X is at the *drain* of $M_2$, where the impedance is set by the current $M_1$ demands, $g_{m1}v_X$.
+Hence
 
-**Common mistake.** Reversing $M_2$'s current. With its gate at ac ground, a rising source (the output) *increases* the current from the output down to X; the other direction gives the wrong sign, $+g_{m1}/[g_{m2}(1 + g_{m1}R_S)]$.
+$$
+H(s) = \frac{V_{out}}{V_{in}}(s) = \frac{sC_F - g_{m1}}{g_{m2}(1 + g_{m1}R_S) + s\big[C_Y + g_{m2}R_S C_X + (1 + g_{m1}R_S)C_F\big] + s^2 R_S \Xi}.
+$$
 
-**Common mistake.** Quoting $-g_{m1}/g_{m2}$, the gain from X to the output, as the overall gain. Since $Z_{in} = 1/g_{m1}$ is low, $R_S$ attenuates the input by $1 + g_{m1}R_S$.
+### Limiting checks
+
+- DC limit ($s = 0$): Evaluating $Z_{in}(0)$ and $H(0)$ directly recovers $1/g_{m1}$ and $-g_{m1}/[g_{m2}(1 + g_{m1}R_S)]$.
+- High-frequency limit ($s \to \infty$): $Z_{in}(s) \to \dfrac{C_Y + C_F}{s\Xi} = \dfrac{1}{s\big[C_X + C_Y C_F/(C_Y + C_F)\big]}$, matching the purely capacitive network seen from X.

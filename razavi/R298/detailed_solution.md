@@ -1,86 +1,92 @@
 # Detailed solution - R298
 
-**Approach.** With $\lambda = \gamma = 0$ each transistor is a plain controlled current source and the ideal current sources are open circuits. KCL at the output alone forces $v_X = 0$, so $Z_{in} = 0$; KCL at the input node X then gives $V_{out}$ in terms of the input current.
+### Identify the input port and transistor connections
 
-### Step 1 — Small-signal model
+The input impedance $Z_{in}$ is measured looking into node X, to the right of $R_S$. Take $I_x$ positive into that port. With the signal generator attached, $V_{in} = V_X + R_S I_x$.
 
-Call the input node (right of $R_S$) X. $M_1$ is a common-source stage from X to the output, and $M_2$ is a source follower from the output back to X, so the loop X → $M_1$ → output → $M_2$ → X inverts once: **negative feedback**. With $V_{DD}$ at ac ground, $I_1$, $I_2$ open and no $r_O$:
-
-- **$M_1$:** a current $g_{m1}v_X$ from the output to ground.
-- **$M_2$:** a current $g_{m2}(v_{out} - v_X)$ from its drain (ac ground) into its source, X; no $g_{mb2}$ since $\gamma = 0$.
+Both transistors operate in saturation. $M_1$ is a common-source NMOS with gate at X, drain at the output ($V_{out}$), and source at ground. $M_2$ is an NMOS source follower with gate at $V_{out}$, source at X, and drain at $V_{DD}$ (AC ground). The ideal current sources $I_1$ and $I_2$ are AC opens. Fig. 6.60(a) explicitly marks $\lambda = \gamma = 0$, so $r_{O1}, r_{O2} \to \infty$ and $g_{mb2} = 0$.
 
 <!-- diagram: diagram-01.cir -->
 
-Let $i_{in}$ be the small-signal current flowing through $R_S$ into X.
+The small-signal diagram above shows the low-frequency (capacitance-free) core; the device capacitances $C_X$, $C_Y$, and $C_F$ are added in parallel with the corresponding nodes in the frequency-response step below.
 
-### Step 2 — KCL at the output node forces $v_X = 0$
+### Low-frequency current balances
 
-At the output, $I_1$ is open and the gate of $M_2$ draws no current, so the only signal current is that of $M_1$:
+At $s = 0$, the output node has zero conductance to ground and no gate current into $M_2$, so output KCL gives $g_{m1}V_X = 0 \Rightarrow V_X = 0$. At node X, $M_2$ injects $g_{m2}(V_{out} - V_X)$ into X, so the current leaving X through $M_2$ balances $I_x$:
 
-$$g_{m1}v_X = 0 \quad\Longrightarrow\quad v_X = 0$$
+$$
+I_x = g_{m2}(V_X - V_{out}) = -g_{m2}V_{out}.
+$$
 
-for any input current. The output node has no resistive path to ground, so $M_1$'s drain current, and hence $v_X$, cannot change: the loop gain is infinite and X is a perfect virtual ground, with the output moving to whatever voltage makes that happen.
+Substituting $V_X = 0$ into $V_{in} = V_X + R_S I_x$ yields $I_x = V_{in}/R_S$, and therefore
 
-### Step 3 — KCL at node X gives the output voltage
+$$
+Z_{in}(0) = 0, \qquad H(0) = \frac{V_{out}}{V_{in}}(0) = -\frac{1}{g_{m2}R_S}.
+$$
 
-At X, $I_2$ is open and the gate of $M_1$ draws no current, so $i_{in}$ and $M_2$'s current are the only currents entering X:
+As a check via finite output resistance, temporarily restoring $r_{O1}$ and $r_{O2}$ (still with $\gamma = 0$) gives $V_{out} = -g_{m1}r_{O1}V_X$ and $Z_{in}^{-1}(0) = 1/r_{O2} + g_{m2}(1 + g_{m1}r_{O1})$. Taking $r_{O1}, r_{O2} \to \infty$ recovers $Z_{in}(0) = 0$ and $H(0) = -1/(g_{m2}R_S)$.
 
-$$i_{in} + g_{m2}(v_{out} - v_X) = 0 .$$
+### Include the transistor capacitances
 
-With $v_X = 0$:
+Take the substrates at AC ground. Because Fig. 6.60(a) sets $\gamma = 0$, the body transconductance $g_{mb2}$ is zero, while the physical source–bulk junction capacitance $C_{SB2}$ still connects node X to AC ground. In saturation ($C_{GB}$ neglected), the capacitances partition into grounded shunts $C_X$, $C_Y$ and a floating bridge $C_F$ between X and $V_{out}$:
+
+$$
+C_X = C_{GS1} + C_{SB2}, \qquad C_F = C_{GD1} + C_{GS2}, \qquad C_Y = C_{DB1} + C_{GD2}.
+$$
+
+The shunt currents to AC ground are $sC_X V_X$ and $sC_Y V_{out}$, and the bridge draws $sC_F(V_X - V_{out})$ from X (and the opposite current from $V_{out}$). Adding these to KCL at the output and at X gives:
+
+- Output node ($V_{out}$): $g_{m1}V_X + sC_Y V_{out} + sC_F(V_{out} - V_X) = 0$, which rearranges to $B V_{out} = N V_X$.
+- Input node (X): $I_x = g_{m2}(V_X - V_{out}) + sC_X V_X + sC_F(V_X - V_{out}) = P V_X + Q V_{out}$.
+
+Here the four intermediate polynomials are
 
 $$
 \begin{aligned}
-i_{in} + g_{m2}v_{out} &= 0\\
-v_{out} &= -\frac{i_{in}}{g_{m2}}.
+N &= sC_F - g_{m1}, & B &= s(C_Y + C_F),\\
+P &= g_{m2} + s(C_X + C_F), & Q &= -(g_{m2} + sC_F).
 \end{aligned}
 $$
 
-All of the input current is absorbed by $M_2$, whose gate (the output) must move down by $i_{in}/g_{m2}$ to sink it.
-
-### Step 4 — Input impedance and transfer function
-
-$$Z_{in} = \frac{v_X}{i_{in}} = \frac{0}{i_{in}} = 0 ,$$
-
-so the node to the right of $R_S$ is a virtual ground. The current through $R_S$ is therefore set by $V_{in}$ alone,
-
-$$i_{in} = \frac{V_{in} - v_X}{R_S} = \frac{V_{in}}{R_S},$$
-
-and substituting into $v_{out} = -i_{in}/g_{m2}$:
-
-$$\frac{V_{out}}{V_{in}} = -\frac{1}{g_{m2}R_S}.$$
-
-The circuit is a **transimpedance amplifier** with $v_{out}/i_{in} = -1/g_{m2}$; $R_S$ converts $V_{in}$ into the input current.
-
-### Step 5 — Check with finite output resistances
-
-Add $r_{O1}$ (output to ground) and $r_{O2}$ (from $V_{DD}$, ac ground, to X). KCL at the output:
-
-$$g_{m1}v_X + \frac{v_{out}}{r_{O1}} = 0 \quad\Longrightarrow\quad v_{out} = -g_{m1}r_{O1}v_X .$$
-
-KCL at X (the current through $r_{O2}$ into X is $-v_X/r_{O2}$):
-
-$$i_{in} + g_{m2}(v_{out} - v_X) - \frac{v_X}{r_{O2}} = 0 .$$
-
-Substitute $v_{out}$:
+Eliminating $V_{out} = (N/B)V_X$ in $I_x = P V_X + Q V_{out}$ gives $B I_x = (PB + QN)V_X = D(s)V_X$, so $Z_{in}(s) = B/D$. Expanding $D(s) = PB + QN$ explicitly:
 
 $$
 \begin{aligned}
-i_{in} &= g_{m2}v_X(1 + g_{m1}r_{O1}) + \frac{v_X}{r_{O2}},\\
-Z_{in} &= \frac{v_X}{i_{in}} = \frac{1}{g_{m2}(1 + g_{m1}r_{O1}) + 1/r_{O2}} = \frac{r_{O2}}{1 + g_{m2}r_{O2} + g_{m1}g_{m2}r_{O1}r_{O2}}\approx\frac{1}{g_{m1}g_{m2}r_{O1}}.
+PB &= \big[g_{m2} + s(C_X + C_F)\big]\,s(C_Y + C_F)\\
+   &= s\,g_{m2}C_Y + s\,g_{m2}C_F + s^2(C_X C_Y + C_X C_F + C_Y C_F + C_F^2),\\
+QN &= -(g_{m2} + sC_F)(sC_F - g_{m1})\\
+   &= g_{m1}g_{m2} + s\,g_{m1}C_F - s\,g_{m2}C_F - s^2 C_F^2.
 \end{aligned}
 $$
 
-This is the follower's output resistance $1/g_{m2}$ divided by one plus the loop gain $g_{m1}r_{O1}$, as expected for shunt feedback at the input. Letting $r_{O1}, r_{O2}\to\infty$ ($\lambda\to0$) gives $Z_{in}\to0$, in agreement with Step 4.
+When $PB$ and $QN$ are added, both $\pm s^2 C_F^2$ and $\pm s\,g_{m2}C_F$ cancel identically. Defining $\Xi = C_X C_Y + C_X C_F + C_Y C_F$, we obtain
 
-### Result
+$$
+D(s) = g_{m1}g_{m2} + s(g_{m2}C_Y + g_{m1}C_F) + s^2 \Xi.
+$$
 
-$$Z_{in} = 0, \qquad \frac{V_{out}}{V_{in}} = -\frac{1}{g_{m2}R_S}.$$
+Hence the input impedance is
 
-KCL at the output (ideal $I_1$, $\lambda = 0$, no gate current) forces $g_{m1}v_X = 0$, so X is a virtual ground. The input current $V_{in}/R_S$ is absorbed entirely by $M_2$, which requires $v_{out} = -i_{in}/g_{m2}$. (With finite $r_O$: $Z_{in} = r_{O2}/(1 + g_{m2}r_{O2} + g_{m1}g_{m2}r_{O1}r_{O2})\approx 1/(g_{m1}g_{m2}r_{O1})$.)
+$$
+Z_{in}(s) = \frac{B(s)}{D(s)} = \frac{s(C_Y + C_F)}{g_{m1}g_{m2} + s(g_{m2}C_Y + g_{m1}C_F) + s^2 \Xi}.
+$$
 
-**Common mistake.** Giving a finite $Z_{in}$ such as $1/g_{m2}$, the impedance looking into the source of a follower with a fixed gate. Here the gate of $M_2$ is driven by $M_1$ with infinite gain, and the feedback drives the impedance at X to zero.
+For the transfer function, substituting $I_x = (D/B)V_X$ and $V_X = (B/N)V_{out}$ into $V_{in} = V_X + R_S I_x$ yields $(B + R_S D)V_{out} = N V_{in}$. Expanding the denominator:
 
-**Common mistake.** Getting the sign or the transconductance wrong, e.g. $+1/(g_{m2}R_S)$ or $-g_{m1}/g_{m2}$. A current flowing *into* X must be sunk by $M_2$, so its gate (the output) goes *down*: the gain is negative and involves only $g_{m2}$ and $R_S$. $g_{m1}$ only sets how well X is held at virtual ground, which with $\lambda = 0$ is perfect.
+$$
+\begin{aligned}
+B(s) + R_S D(s) &= s(C_Y + C_F) + R_S\big[g_{m1}g_{m2} + s(g_{m2}C_Y + g_{m1}C_F) + s^2 \Xi\big]\\
+                &= R_S g_{m1}g_{m2} + s\big[(1 + g_{m2}R_S)C_Y + (1 + g_{m1}R_S)C_F\big] + s^2 R_S \Xi.
+\end{aligned}
+$$
 
-**Common mistake.** Misreading $M_2$ as a PMOS or a common-source device. With its drain at $V_{DD}$, gate at the output and source at X, it is an NMOS source follower feeding the output back to X.
+Therefore
+
+$$
+H(s) = \frac{V_{out}}{V_{in}}(s) = \frac{sC_F - g_{m1}}{R_S g_{m1}g_{m2} + s\big[(1 + g_{m2}R_S)C_Y + (1 + g_{m1}R_S)C_F\big] + s^2 R_S \Xi}.
+$$
+
+### Physical interpretation and limiting checks
+
+- Low-frequency active-inductor behavior: For small $|s|$, the constant term $g_{m1}g_{m2}$ dominates $D(s)$, so $Z_{in}(s) \approx s\,\dfrac{C_Y + C_F}{g_{m1}g_{m2}}$. The feedback loop turns the output capacitance $C_Y + C_F$ into an equivalent input inductance $L_{eq} = (C_Y + C_F)/(g_{m1}g_{m2})$, approaching $Z_{in}(0) = 0$ at DC while $H(0) = -1/(g_{m2}R_S)$.
+- High-frequency limit ($s \to \infty$): The $s^2\Xi$ term dominates $D(s)$, giving $Z_{in}(s) \to \dfrac{C_Y + C_F}{s\Xi} = \dfrac{1}{s\big[C_X + C_Y C_F/(C_Y + C_F)\big]}$, which is exactly $C_X$ in parallel with the series combination of $C_F$ and $C_Y$.

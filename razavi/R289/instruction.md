@@ -1,3 +1,17 @@
-The common-source stage shown in [Fig. 1] is designed with $(W/L)_1 = 50\ \mu\mathrm{m}/0.5\ \mu\mathrm{m}$ (effective dimensions), $R_S = 1\ \mathrm{k\Omega}$ and $R_D = 2\ \mathrm{k\Omega}$. If $I_{D1} = 1$ mA, determine the poles and the zero of the circuit. The capacitances drawn are those of $M_1$; there is no other load. Use the square-law model with $M_1$ in saturation.
+The CS stage of Fig. 6.13 is designed with $(W/L)_1 = 50/0.5$, $R_S = 1\ \mathrm{k\Omega}$, and $R_D = 2\ \mathrm{k\Omega}$. If $I_{D1} = 1\ \mathrm{mA}$, determine the poles and the zero of the circuit.
 
-NMOS data: $\mu_nC_{ox} = 134\ \mu\mathrm{A/V^2}$, $C_{ox} = 3.84\ \mathrm{fF/\mu m^2}$, $\lambda = 0.1\ \mathrm{V^{-1}}$; gate–source and gate–drain overlap capacitance $0.4\ \mathrm{fF/\mu m}$ each; S/D junction capacitance $C_j = 0.56\ \mathrm{fF/\mu m^2}$ (bottom) and $C_{jsw} = 0.35\times10^{-11}$ F/m (sidewall). Take the drain region as $W \times E$ with $E = 1.5\ \mu$m (all four sides counted as sidewall) and use zero-bias junction capacitances.
+**Textbook defaults:** Unless otherwise stated, use the device data shown in Table 2.1 and assume that $V_{DD} = 3\ \mathrm{V}$ where necessary. Also, assume that all transistors are in saturation. All device dimensions are effective values and in microns.
+
+**Table 2.1 (Level 1 SPICE model — NMOS parameters used in this problem):**
+
+| Parameter | NMOS | Unit | Meaning |
+| --- | --- | --- | --- |
+| UO | 350 | $\mathrm{cm^2/V/s}$ | channel mobility |
+| LAMBDA | 0.1 | $\mathrm{V^{-1}}$ | channel-length modulation coefficient |
+| TOX | 9e-9 | $\mathrm{m}$ | gate-oxide thickness |
+| PB | 0.9 | $\mathrm{V}$ | source/drain junction built-in potential |
+| CJ | 0.56e-3 | $\mathrm{F/m^2}$ | source/drain bottom-plate junction capacitance per unit area |
+| CJSW | 0.35e-11 | $\mathrm{F/m}$ | source/drain sidewall junction capacitance per unit length |
+| MJ | 0.45 | unitless | exponent in CJ equation |
+| MJSW | 0.2 | unitless | exponent in CJSW equation |
+| CGDO | 0.4e-9 | $\mathrm{F/m}$ | gate-drain overlap capacitance per unit width |

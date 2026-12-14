@@ -2,11 +2,11 @@
 
 ## Reference answer
 
-$$Z_{in} = \frac{1}{C_1s} + \frac{1}{g_m}$$
-($C_1$ in series with a resistance $1/g_m$; $C_2$ does not appear.)
-- Let A be the node between $C_1$ and $C_2$ (gate of $M_1$) and D the drain. The gate draws no current, so the test current $I_x$ flowing through $C_1$ also flows through $C_2$ into D.
-- At D, $I_1$ is ideal and $\lambda = 0$, so the only path out of D is the drain current: $I_x = g_mV_A$. Hence $V_A/I_x = 1/g_m$ regardless of $C_2$ (the drain voltage simply adjusts).
-- $Z_{in} = 1/(C_1s) + V_A/I_x$.
+$$
+Z_{in}=\frac{1}{sC_1}+\frac{1}{g_m}.
+$$
+
+The gate draws no signal current, so the test current $I_x$ passes through $C_1$ and $C_2$ into the drain. The ideal $I_1$ is open in the small-signal model and $\lambda=0$, so drain KCL gives $I_x=g_m V_A$, where $V_A$ is the gate voltage. Add the drop $I_x/(sC_1)$ to $V_A$ to find the port voltage.
 
 ## Grading notes
 

@@ -1,3 +1,19 @@
-Consider the common-source stage shown in [Fig. 1], where the current source $I_1$ is realized by a PMOS transistor $M_2$ operating in saturation (source at $V_{DD}$, gate at a fixed bias voltage) with $(W/L)_2 = 162.8/0.5$ (an aspect ratio of about 325), chosen so that its overdrive is 0.4 V at 1 mA. Assume $(W/L)_1 = 50/0.5$ (effective dimensions in microns), $I_{D1} = 1$ mA, and $R_S = 1\ \mathrm{k\Omega}$. Determine the poles and the zero of the circuit, including the capacitances of $M_1$ ($C_{GS1}$, $C_{GD1}$, $C_{DB1}$) and those of $M_2$ that load the output.
+Consider the CS stage of Fig. 6.16, where $I_1$ is realized by a PMOS device operating in saturation. Assume that $(W/L)_1 = 50/0.5$, $I_{D1} = 1\ \mathrm{mA}$, and $R_S = 1\ \mathrm{k\Omega}$, and that the aspect ratio of the PMOS transistor is determined such that the maximum allowable output level is $2.6\ \mathrm{V}$.
 
-Device data: NMOS $\mu_nC_{ox} = 134\ \mu\mathrm{A/V^2}$, $\lambda = 0.1\ \mathrm{V^{-1}}$, overlap capacitance $0.4\ \mathrm{fF/\mu m}$ (gate–source and gate–drain each), $C_j = 0.56\ \mathrm{fF/\mu m^2}$, $C_{jsw} = 0.35\times10^{-11}$ F/m; PMOS $\mu_pC_{ox} = 38.4\ \mu\mathrm{A/V^2}$, $\lambda = 0.2\ \mathrm{V^{-1}}$, overlap $0.3\ \mathrm{fF/\mu m}$, $C_j = 0.94\ \mathrm{fF/\mu m^2}$, $C_{jsw} = 0.32\times10^{-11}$ F/m; $C_{ox} = 3.84\ \mathrm{fF/\mu m^2}$ for both. Take the drain regions as $W \times E$ with $E = 1.5\ \mu$m (all four sides counted as sidewall) and use zero-bias junction capacitances.
+Determine the poles and the zero.
+
+**Textbook defaults:** Unless otherwise stated, use the device data shown in Table 2.1 and assume that $V_{DD} = 3\ \mathrm{V}$ where necessary. Also, assume that all transistors are in saturation. All device dimensions are effective values and in microns.
+
+**Table 2.1 (Level 1 SPICE models — parameters used in this problem):**
+
+| Parameter | NMOS | PMOS | Unit | Meaning |
+| --- | --- | --- | --- | --- |
+| UO | 350 | 100 | $\mathrm{cm^2/V/s}$ | channel mobility |
+| LAMBDA | 0.1 | 0.2 | $\mathrm{V^{-1}}$ | channel-length modulation coefficient |
+| TOX | 9e-9 | 9e-9 | $\mathrm{m}$ | gate-oxide thickness |
+| PB | 0.9 | 0.9 | $\mathrm{V}$ | source/drain junction built-in potential |
+| CJ | 0.56e-3 | 0.94e-3 | $\mathrm{F/m^2}$ | source/drain bottom-plate junction capacitance per unit area |
+| CJSW | 0.35e-11 | 0.32e-11 | $\mathrm{F/m}$ | source/drain sidewall junction capacitance per unit length |
+| MJ | 0.45 | 0.5 | unitless | exponent in CJ equation |
+| MJSW | 0.2 | 0.3 | unitless | exponent in CJSW equation |
+| CGDO | 0.4e-9 | 0.3e-9 | $\mathrm{F/m}$ | gate-drain overlap capacitance per unit width |
