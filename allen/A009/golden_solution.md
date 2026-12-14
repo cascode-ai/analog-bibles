@@ -2,12 +2,13 @@
 
 ## Reference answer
 
-$\dfrac{v_{out}}{v_{in}} = -\dfrac{r_mR_3}{R_1R_2 + R_1R_3 + R_1r_m + R_2R_3}$.
+$$
+\frac{v_{out}}{v_{in}}=-\frac{r_mR_3}{R_1R_2+R_1R_3+R_1r_m+R_2R_3}.
+$$
 
-- Let $v_1$ be the voltage of the node joining $R_1$, $R_2$ and $R_3$. Since $i_a = v_1/R_2$ and $v_{out} = -r_mi_a$ (ideal source), $K = v_{out}/v_1 = -r_m/R_2$ exactly.
-- Miller: the bridging resistor $R_3$ is replaced by $R_3/(1 - K) = R_2R_3/(R_2 + r_m)$ from $v_1$ to ground; the output-side element $R_3K/(K - 1) = r_mR_3/(R_2 + r_m)$ is across the ideal voltage source and has no effect.
-- Divider: $R_2 \parallel \dfrac{R_2R_3}{R_2 + r_m} = \dfrac{R_2R_3}{R_2 + R_3 + r_m}$, so $\dfrac{v_1}{v_{in}} = \dfrac{R_2R_3}{R_1(R_2 + R_3 + r_m) + R_2R_3}$.
-- $v_{out}/v_{in} = K\,v_1/v_{in} = -r_mR_3/(R_1R_2 + R_1R_3 + R_1r_m + R_2R_3)$. Because $K$ is exact (the output is set by an ideal source), the Miller result is exact; mesh or nodal analysis gives the same expression.
+Let $v_1$ be the junction voltage of $R_1$, $R_2$ and $R_3$. The inner loop arrow gives $i_a=v_1/R_2$ downward through $R_2$. The ideal source fixes $v_{out}=-r_mi_a$, so $K=v_{out}/v_1=-r_m/R_2$.
+
+The $v_1$-side Miller resistance is $R_3/(1-K)=R_2R_3/(R_2+r_m)$. The output-side equivalent only changes the ideal source current. The shunt at $v_1$ is $R_p=R_2\parallel[R_3/(1-K)]=R_2R_3/(R_2+R_3+r_m)$, giving $v_{out}/v_{in}=K R_p/(R_1+R_p)$.
 
 ## Grading notes
 

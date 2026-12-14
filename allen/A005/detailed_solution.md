@@ -1,10 +1,10 @@
 # Detailed solution - A005
 
-Mesh analysis needs voltage sources, so first convert the dependent current source $g_mv_1$ and its parallel resistor $R_4$ into a Thevenin equivalent. The circuit then has two meshes; write KVL around each, express the controlling voltage $v_1$ in mesh currents, solve, and form $v_{out}$.
+To write both mesh equations directly using Kirchhoff’s voltage law (KVL), first convert the dependent current source $g_mv_1$ and its parallel resistor $R_4$ into a Thévenin equivalent. The circuit then has two meshes; write KVL around each, express the controlling voltage $v_1$ in mesh currents, solve, and form $v_{out}$.
 
 ### Step 1 — Thevenin form of the output branch
 
-The source $g_mv_1$ draws current from the $v_{out}$ node to ground, in parallel with $R_4$. With nothing else connected, all of $g_mv_1$ flows up through $R_4$ and the open-circuit voltage is $-g_mR_4v_1$; the resistance seen with the source zeroed is $R_4$. The branch is therefore $R_4$ in series with a dependent voltage source $-g_mR_4v_1$ (positive terminal up, at the node marked x below $R_4$).
+The source $g_mv_1$ draws current from the $v_{out}$ node to ground, in parallel with $R_4$. With the branch open at its port and $v_1$ treated as its control input, all of $g_mv_1$ flows up through $R_4$. The port voltage is $-g_mR_4v_1$. At fixed $v_1$, the change in port voltage per unit of current entering the port is $R_4$. The branch is therefore $R_4$ in series with a dependent voltage source $-g_mR_4v_1$ (positive terminal up, at the node marked x below $R_4$).
 
 <!-- diagram: diagram-01.cir -->
 

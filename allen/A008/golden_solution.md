@@ -2,13 +2,14 @@
 
 ## Reference answer
 
-$\dfrac{v_{out}}{v_{in}} = -\dfrac{A_vR_2}{R_2 + (1 + A_v)R_1} = -\dfrac{R_2}{R_1}\cdot\dfrac{1}{1 + \dfrac{R_1 + R_2}{A_vR_1}}$, which tends to $-R_2/R_1$ for $A_v \to \infty$.
+$$
+\frac{v_{out}}{v_{in}}=-\frac{A_vR_2}{R_2+(1+A_v)R_1},
+\qquad
+\frac{v_{out}}{v_{in}}\longrightarrow-\frac{R_2}{R_1}
+\quad(A_v\to+\infty).
+$$
 
-Derivation: $R_1$, the source and $R_2$ form a single loop. Let $I$ flow from the top of $R_1$ through the source to the output node and down through $R_2$; then $v_{out} = IR_2$ and $v_1 = -IR_1$.
-- Split the source: $A_v(v_{in} - v_1) = A_vv_{in} + A_vR_1I$. The second part is a voltage proportional to the loop current through $R_1$, i.e. a resistance $A_vR_1$ in series. Circuit reduction: short the dependent part and multiply $R_1$ by $1 + A_v$; an independent source $A_vv_{in}$ remains in the loop.
-- Reduced loop: $A_vv_{in}$ in series with $(1 + A_v)R_1$ and $R_2$, so $I = -A_vv_{in}/[(1 + A_v)R_1 + R_2]$ (sign from $v_1 - v_{out} = A_v(v_{in} - v_1)$).
-- $v_{out} = IR_2 = -A_vR_2v_{in}/[R_2 + (1 + A_v)R_1]$.
-The circuit is a finite-gain inverting amplifier: for large $A_v$ the source forces $v_1 \to v_{in}$, the loop current becomes $-v_{in}/R_1$, and $v_{out} \to -(R_2/R_1)v_{in}$.
+Choose the loop current $I$ downward through $R_2$, giving $v_{out}=IR_2$ and $v_1=-IR_1$. From the source polarity, $v_1-v_{out}=A_v(v_{in}-v_1)=A_vv_{in}+A_vR_1I$. The $A_vR_1I$ term represents a drop in the direction of $I$. Absorb it into $R_1$ to obtain $(1+A_v)R_1$ in series with the source $A_vv_{in}$ and $R_2$. The reduced loop gives $I=-A_vv_{in}/[(1+A_v)R_1+R_2]$.
 
 ## Grading notes
 

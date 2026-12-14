@@ -8,9 +8,9 @@ $$
 y(t)=x(nT)\quad \text{for } nT\le t<(n+1)T.
 $$
 
-This is a zero-order hold. There are 11 complete hold intervals in the requested range, with $n=0,\ldots,10$. The sample at $n=11$ gives $y(11T)=x(11T)$ at the right endpoint.
+This is a zero-order hold. There are 11 complete hold intervals in the plotted range, with $n=0,\ldots,10$. The sample at $n=11$ gives $y(11T)=x(11T)$ at the right endpoint.
 
-### Step 2 — Estimate the input from Fig. 1
+### Step 2 — Estimate the input from Fig. P1.1-2
 
 To estimate the step heights consistently, fit a sinusoid to the figure. Its peak of about 14.5 and trough of about 1.5 give a midpoint of $(14.5+1.5)/2=8$ and an amplitude of $(14.5-1.5)/2=6.5$, both in amplitude units. The input reaches the midpoint on its way up near $t/T=0$ and again near $t/T=11$, giving a period of about $11T$. The fit uses the rising midpoint crossing at $t=0$ as its phase reference.
 

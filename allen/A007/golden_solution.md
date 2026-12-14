@@ -2,12 +2,13 @@
 
 ## Reference answer
 
-$\dfrac{v_2}{v_1} = \dfrac{g_mR_L}{1 + g_mR_L}$ and $\dfrac{v_1}{i_1} = R_L + \dfrac{1}{g_m}$.
+$$
+\frac{v_2}{v_1}=\frac{g_mR_L}{1+g_mR_L},
+\qquad
+\frac{v_1}{i_1}=R_L+\frac{1}{g_m}.
+$$
 
-- The input terminal connects only to the dependent source, so the input current is the source current: $i_1 = g_m(v_1 - v_2)$.
-- All of it flows into $R_L$: $v_2 = i_1R_L = g_mR_L(v_1 - v_2)$, hence $v_2(1 + g_mR_L) = g_mR_Lv_1$.
-- $v_1 = v_2 + i_1/g_m = i_1R_L + i_1/g_m$, hence $v_1/i_1 = R_L + 1/g_m$.
-(This is the small-signal model of a follower with a transconductance in series: gain just below 1 for $g_mR_L \gg 1$, input resistance $R_L + 1/g_m$.)
+The source carries the input current $i_1=g_m(v_1-v_2)$. With the output port open, the same current flows down through $R_L$, so $v_2=i_1R_L$. Substituting into $v_1=v_2+i_1/g_m$ gives the input resistance and, with $v_2=i_1R_L$, the voltage gain.
 
 ## Grading notes
 

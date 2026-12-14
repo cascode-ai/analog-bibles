@@ -371,3 +371,16 @@ gray/G026/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-e
 gray/G027/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 gray/G028/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 gray/G029/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Workbench release: preserve exact approved bytes.
+allen/A001/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+allen/A003/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+allen/A004/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+allen/A005/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+allen/A006/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+allen/A007/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+allen/A008/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+allen/A009/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+allen/A010/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+allen/A011/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+allen/A012/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

@@ -2,9 +2,13 @@
 
 ## Reference answer
 
-$R_{in} = \dfrac{R}{1 - A_v} = \dfrac{50\ \mathrm{k\Omega}}{1 - 0.99} = 5\ \mathrm{M\Omega}$.
+$$
+R_{in}=\frac{R}{1-A_v}
+=\frac{50\ \mathrm{k\Omega}}{1-0.99}
+=5\ \mathrm{M\Omega}.
+$$
 
-With $K = v_o/v_i = 0.99$, the bridging resistor seen from the input is $R/(1 - K)$; the amplifier's own input resistance is infinite, so this is the whole input resistance. (The output-side element $RK/(K - 1) = -4.95$ MΩ is across the ideal zero-impedance output and has no effect.) Directly: $i_{in} = (v_i - 0.99v_i)/R = 0.01v_i/R$. The near-unity gain bootstraps $R$, raising its apparent value 100 times.
+The ideal output gives $K=v_o/v_i=A_v$. The bridge draws $(v_i-v_o)/R=(1-K)v_i/R$ at the input, so its input-side Miller resistance is $R/(1-K)$. The ideal amplifier input draws zero current, making this the entire input resistance.
 
 ## Grading notes
 
