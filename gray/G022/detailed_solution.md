@@ -12,16 +12,18 @@ $$
 
 ### Step 2 — Gate capacitances
 
-$C_{ox}=\epsilon_{ox}/t_{ox}=(3.45\times10^{-13}\ \mathrm{F/cm})/(80\times10^{-8}\ \mathrm{cm})=4.31\ \mathrm{fF/\mu m^2}$. With $V_{DS}=3$ V larger than every overdrive considered (at most 1.4 V), the device is in the active region, where the channel contributes $\tfrac23WLC_{ox}$ to $C_{gs}$ and only the overlap remains in $C_{gd}$:
+Using the standard $\mathrm{SiO_2}$ permittivity $\epsilon_{ox}=3.45\times10^{-13}\ \mathrm{F/cm}$ and $t_{ox}=80\ \text{Å}=80\times10^{-8}\ \mathrm{cm}$ ($1\ \text{Å}=10^{-8}\ \mathrm{cm}$), we obtain $C_{ox}=\epsilon_{ox}/t_{ox}=4.3125\ \mathrm{fF/\mu m^2}\approx 4.31\ \mathrm{fF/\mu m^2}$. With $V_{DS}=3\ \mathrm{V}$ larger than every overdrive considered (at most $1.4\ \mathrm{V}$), the device is in the active region, where the channel contributes $\tfrac{2}{3}WLC_{ox}$ to $C_{gs}$ and only the overlap remains in $C_{gd}$:
 
 $$
-C_{gs}=\frac23(10\ \mu\mathrm m^2)(4.31\ \mathrm{fF/\mu m^2})+2\ \mathrm{fF}=30.75\ \mathrm{fF},\qquad
+C_{gs}=\frac{2}{3}(10\ \mu\mathrm{m}^2)(4.3125\ \mathrm{fF/\mu m^2})+2\ \mathrm{fF}=30.75\ \mathrm{fF},\qquad
 C_{gs}+C_{gd}+C_{gb}=30.75+2+5=37.75\ \mathrm{fF}.
 $$
 
+Because D, S, and B are all at ac ground, the junction capacitances $C_{sb}$ and $C_{db}$ are shorted out and do not enter $f_T$.
+
 ### Step 3 — Transconductance and $f_T$ at each $V_{GS}$
 
-With $V_{SB}=0$, $V_t=0.6$ V, and in the active region
+With $V_{SB}=0$, there is no body-effect shift (so $\phi_f$, $N_A$, and $\psi_0$ are not needed) and $V_t=V_{t0}=0.6\ \mathrm{V}$. In the active region,
 
 $$
 g_m=k'\frac WL(V_{GS}-V_t)(1+\lambda V_{DS})=(1.94\ \mathrm{mA/V^2})V_{ov}(1.072).

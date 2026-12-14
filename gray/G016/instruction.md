@@ -1,1 +1,1 @@
-A lateral $pnp$ transistor has an effective (uniformly doped) base width of 10 µm. If the collector–base depletion-layer width changes by 0.11 µm per volt of $V_{CE}$, calculate the small-signal output resistance $r_o$ of this transistor at $I_C = -0.5$ mA.
+A lateral $pnp$ transistor has an effective base width of $10\ \mu\text{m}$ ($1\ \mu\text{m} = 10^{-4}\ \text{cm}$). If the collector-base depletion layer width changes $0.11\ \mu\text{m}$ per volt of $V_{CE}$, calculate $r_o$ for this transistor at $I_C = -0.5\ \text{mA}$.

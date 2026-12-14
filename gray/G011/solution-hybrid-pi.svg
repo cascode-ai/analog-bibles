@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 570" width="940" height="570" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">Complete hybrid-π small-signal equivalent circuit</title>
+<desc id="desc">Base, collector, and emitter leads each connect through a series resistor to the internal circuit. The current source points from C′ to E′. Substrate S is at ac ground.</desc>
+<rect width="940" height="570" fill="white"/>
+<g font-family="Arial, Microsoft YaHei, sans-serif">
+<text x="32" y="36" font-size="23" fill="#1e293b" text-anchor="start">Complete hybrid-π small-signal equivalent circuit</text>
+<text x="32" y="62" font-size="15" fill="#475569" text-anchor="start">Bias: I<tspan dy="3.5" font-size="11.25">C</tspan><tspan dy="-3.5"> = 1 mA, V</tspan><tspan dy="3.5" font-size="11.25">CB</tspan><tspan dy="-3.5"> = 1 V, V</tspan><tspan dy="3.5" font-size="11.25">CS</tspan><tspan dy="-3.5"> = 2 V</tspan></text>
+<path d="M 39 174 H 80 M 145 174 H 337 M 353 174 H 780 M 845 174 H 895" fill="none" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 190 174 V 112 H 288 M 363 112 H 470 V 174" fill="none" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 215 174 V 254 M 215 314 V 398 H 610 V 318 M 610 258 V 174" fill="none" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 325 174 V 279 M 325 293 V 398 M 470 174 V 260 M 470 314 V 398" fill="none" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 405 398 V 426 M 405 476 V 509" fill="none" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 739 174 V 278 M 739 292 V 397" fill="none" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 337 159 V 189 M 353 159 V 189" fill="none" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 80 174 l 5 -7 l 9 14 l 9 -14 l 9 14 l 9 -14 l 9 14 l 9 -14 l 6 7" fill="none" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 288 112 l 6 -7 l 10 14 l 10 -14 l 10 14 l 10 -14 l 10 14 l 10 -14 l 9 7" fill="none" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 780 174 l 5 -7 l 9 14 l 9 -14 l 9 14 l 9 -14 l 9 14 l 9 -14 l 6 7" fill="none" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 215 254 l -7 5 l 14 8 l -14 8 l 14 8 l -14 8 l 14 8 l -14 8 l 7 7" fill="none" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 610 258 l -7 5 l 14 8 l -14 8 l 14 8 l -14 8 l 14 8 l -14 8 l 7 7" fill="none" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 405 426 l -7 5 l 14 7 l -14 7 l 14 7 l -14 7 l 14 7 l -7 10" fill="none" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 310 279 H 340 M 310 293 H 340 M 724 278 H 754 M 724 292 H 754" fill="none" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 470 260 L 494 287 L 470 314 L 446 287 Z M 470 273 V 299 M 463 292 L 470 299 L 477 292" fill="none" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 725 397 H 753 M 729 403 H 749 M 733 409 H 745" fill="none" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="190" cy="174" r="4" fill="#1e293b" stroke="#1e293b" stroke-width="1.6"/>
+<circle cx="215" cy="174" r="4" fill="#1e293b" stroke="#1e293b" stroke-width="1.6"/>
+<circle cx="325" cy="174" r="4" fill="#1e293b" stroke="#1e293b" stroke-width="1.6"/>
+<circle cx="470" cy="174" r="4" fill="#1e293b" stroke="#1e293b" stroke-width="1.6"/>
+<circle cx="610" cy="174" r="4" fill="#1e293b" stroke="#1e293b" stroke-width="1.6"/>
+<circle cx="739" cy="174" r="4" fill="#1e293b" stroke="#1e293b" stroke-width="1.6"/>
+<circle cx="325" cy="398" r="4" fill="#1e293b" stroke="#1e293b" stroke-width="1.6"/>
+<circle cx="405" cy="398" r="4" fill="#1e293b" stroke="#1e293b" stroke-width="1.6"/>
+<circle cx="470" cy="398" r="4" fill="#1e293b" stroke="#1e293b" stroke-width="1.6"/>
+<circle cx="39" cy="174" r="3.3" fill="white" stroke="#1e293b" stroke-width="1.6"/>
+<circle cx="895" cy="174" r="3.3" fill="white" stroke="#1e293b" stroke-width="1.6"/>
+<circle cx="405" cy="509" r="3.3" fill="white" stroke="#1e293b" stroke-width="1.6"/>
+<text x="39" y="156" font-size="15" fill="#1e293b" text-anchor="middle">B</text>
+<text x="178" y="156" font-size="15" fill="#1e293b" text-anchor="end">B′</text>
+<text x="484" y="158" font-size="15" fill="#1e293b" text-anchor="start">C′</text>
+<text x="895" y="156" font-size="15" fill="#1e293b" text-anchor="middle">C</text>
+<text x="405" y="533" font-size="15" fill="#1e293b" text-anchor="middle">E</text>
+<text x="112.5" y="206" font-size="15" fill="#1e293b" text-anchor="middle">r<tspan dy="3.5" font-size="11.25">b</tspan><tspan dy="-3.5"> = 200 Ω</tspan></text>
+<text x="325.5" y="96" font-size="15" fill="#1e293b" text-anchor="middle">r<tspan dy="3.5" font-size="11.25">μ</tspan><tspan dy="-3.5"> = 13.0 MΩ</tspan></text>
+<text x="348" y="214" font-size="15" fill="#1e293b" text-anchor="start">C<tspan dy="3.5" font-size="11.25">μ</tspan><tspan dy="-3.5"> = 5.96 fF</tspan></text>
+<text x="812.5" y="206" font-size="15" fill="#1e293b" text-anchor="middle">r<tspan dy="3.5" font-size="11.25">c</tspan><tspan dy="-3.5"> = 100 Ω</tspan></text>
+<text x="198" y="289" font-size="15" fill="#1e293b" text-anchor="end">r<tspan dy="3.5" font-size="11.25">π</tspan><tspan dy="-3.5"> = 2.60 kΩ</tspan></text>
+<text x="346" y="328" font-size="15" fill="#1e293b" text-anchor="start">C<tspan dy="3.5" font-size="11.25">π</tspan><tspan dy="-3.5"> = 0.617 pF</tspan></text>
+<text x="504" y="292" font-size="15" fill="#1e293b" text-anchor="start">g<tspan dy="3.5" font-size="11.25">m</tspan><tspan dy="-3.5">v</tspan><tspan dy="3.5" font-size="11.25">1</tspan></text>
+<text x="626" y="308" font-size="15" fill="#1e293b" text-anchor="start">r<tspan dy="3.5" font-size="11.25">o</tspan><tspan dy="-3.5"> = 26.0 kΩ</tspan></text>
+<text x="762" y="292" font-size="15" fill="#1e293b" text-anchor="start">C<tspan dy="3.5" font-size="11.25">cs</tspan><tspan dy="-3.5"> = 9.29 fF</tspan></text>
+<text x="424" y="456" font-size="15" fill="#1e293b" text-anchor="start">r<tspan dy="3.5" font-size="11.25">ex</tspan><tspan dy="-3.5"> = 4 Ω</tspan></text>
+<text x="429" y="388" font-size="15" fill="#1e293b" text-anchor="middle">E′</text>
+<text x="739" y="432" font-size="15" fill="#1e293b" text-anchor="middle">S</text>
+<text x="32" y="548" font-size="16" fill="#1e293b" text-anchor="start">v<tspan dy="3.7" font-size="12">1</tspan><tspan dy="-3.7"> = v(B′) − v(E′)</tspan></text>
+<text x="205" y="548" font-size="16" fill="#1e293b" text-anchor="start">g<tspan dy="3.7" font-size="12">m</tspan><tspan dy="-3.7"> = 38.5 mA/V</tspan></text>
+<text x="739" y="455" font-size="14" fill="#475569" text-anchor="middle">Substrate (ac ground)</text>
+</g>
+</svg>

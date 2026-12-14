@@ -2,13 +2,22 @@
 
 ## Reference answer
 
-(1) $f_T \approx 7.7$ GHz, $f_\beta = f_T/\beta_0 \approx 77$ MHz. (2) $f_T \approx 9.8$ GHz, $f_\beta \approx 98$ MHz.
+The approximate unity-gain frequencies are 7.68 GHz at 0.2 mA and 9.83 GHz at 1 mA. Use the forward-active, short-circuit hybrid-π approximation with $V_T=26$ mV, $C_{je}\approx2C_{je0}=40$ fF, and negligible terminal parasitic corrections.
 
-Curves: $|\beta(j\omega)| = \beta_0/|1 + jf/f_\beta|$. Both are flat at 100 from 0.1 MHz to ≈ 10 MHz, pass through 70.7 (−3 dB) at $f_\beta$, then fall at −20 dB/decade (slope −1 on log–log axes): case 1 reaches ≈ 61 at 100 MHz and ≈ 7.7 at 1000 MHz; case 2 ≈ 70 at 100 MHz and ≈ 9.8 at 1000 MHz. Neither reaches unity within the plotted range; extrapolating the −1 slope gives unity at $f_T$.
+$$
+g_m=\frac{I_C}{V_T},\quad C_\pi=\tau_Fg_m+C_{je},\quad C_\mu=\frac{C_{\mu0}}{\sqrt{1+V_{CB}/\psi_0}},\quad
+f_T\approx\frac{g_m}{2\pi(C_\pi+C_\mu)},\quad
+f_\beta\approx\frac{f_T}{\beta_0}.
+$$
 
-- Case 1: $g_m = 7.69$ mA/V, $C_\pi = \tau_Fg_m + C_{je} = 0.115 + 0.040 = 0.155$ pF, $C_\mu = 10/\sqrt{1+3/0.55} = 3.9$ fF; $f_T = g_m/[2\pi(C_\pi + C_\mu)] = 7.69\ \mathrm{mA/V}/(2\pi\times0.159\ \mathrm{pF}) = 7.68$ GHz (equivalently $\tau_T = \tau_F + (C_{je}+C_\mu)/g_m = 15 + 5.7 = 20.7$ ps).
-- Case 2: $g_m = 38.5$ mA/V, $C_\pi = 0.577 + 0.040 = 0.617$ pF, $C_\mu = 6.0$ fF; $f_T = 38.5\ \mathrm{mA/V}/(2\pi\times0.623\ \mathrm{pF}) = 9.83$ GHz ($\tau_T = 15 + 1.2 = 16.2$ ps).
-- $f_T$ is higher at the larger current because the depletion-capacitance term $(C_{je}+C_\mu)/g_m$ shrinks, leaving $\tau_F$ dominant.
+| Bias point | $g_m$ (mA/V) | $C_\pi+C_\mu$ (pF) | $f_T$ (GHz) | $f_\beta$ (MHz) | Gain at 1000 MHz |
+|---|---|---|---|---|---|
+| (1) 0.2 mA, 3 V | 7.69 | 0.159 | 7.68 | 76.8 | 7.66 |
+| (2) 1 mA, 1 V | 38.5 | 0.623 | 9.83 | 98.3 | 9.78 |
+
+On log–log axes, $|\beta|=\beta_0/\sqrt{1+(f/f_\beta)^2}$ starts near 100 at 0.1 MHz, passes through 70.7 at each pole, and approaches slope −1 (−20 dB/decade). Both unity crossings lie beyond 1000 MHz.
+
+![Log–log current-gain curves for the two bias points](/q/G012/solution-curves.svg)
 
 ## Grading notes
 

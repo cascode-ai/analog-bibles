@@ -2,13 +2,39 @@
 
 ## Reference answer
 
-For this long device $\mathcal{E}_cL = 15$ V ≫ the overdrives, so velocity saturation changes the curves only slightly (−3% to −13% in the active-region current).
+Use $V_{ov}=V_{GS}-0.6\ \mathrm V$, $K=(k'/2)(W/L)=0.970\ \mathrm{mA/V^2}$ and $V_c=\mathcal E_c L=15\ \mathrm V$. The triode square-law current is $I_0(V_{DS})=K(2V_{ov}V_{DS}-V_{DS}^2)$. With velocity saturation, the drain-end field reaches $\mathcal E_c$ at $V_{DS(act)}=V_cV_{ov}/(V_c+V_{ov})$. The plateaus are flat because $\lambda=0$.
 
-- Without velocity saturation (square law): triode $I_D = \tfrac{k'}{2}\tfrac{W}{L}(2V_{ov}V_{DS} - V_{DS}^2)$, flat for $V_{DS} \ge V_{ov}$ at $I_D = \tfrac{k'}{2}\tfrac{W}{L}V_{ov}^2$: 0.155, 1.90, 5.59 mA, reached at $V_{DS}$ = 0.4, 1.4, 2.4 V ($\tfrac{k'}{2}\tfrac{W}{L} = 0.97$ mA/V²).
-- With velocity saturation: triode $I_D = \dfrac{\tfrac{k'}{2}\tfrac{W}{L}(2V_{ov}V_{DS} - V_{DS}^2)}{1 + V_{DS}/(\mathcal{E}_cL)}$; the current stops rising at $V_{DS(act)} = \mathcal{E}_cL\left(\sqrt{1+2V_{ov}/(\mathcal{E}_cL)}-1\right)$ = 0.395, 1.34, 2.23 V, and is then constant at $I_D = \tfrac{k'}{2}\tfrac{W}{L}V_{DS(act)}^2$ = 0.151, 1.74, 4.84 mA (ratios 0.97, 0.92, 0.87 of the square-law values).
-- Triode-region example ($V_{GS}$ = 3 V): at $V_{DS}$ = 1 V, 3.46 mA vs 3.69 mA; at 2 V, 4.79 vs 5.43 mA.
-- The two families nearly coincide; the difference grows with overdrive and $V_{DS}$ (largest for $V_{GS}$ = 3 V).
+$$
+I_D =
+\begin{cases}
+I_0(V_{DS}), & 0\le V_{DS}<V_{ov},\\
+KV_{ov}^2, & V_{DS}\ge V_{ov}
+\end{cases}
+\quad\text{(square law)}
+$$
+
+$$
+I_D =
+\begin{cases}
+\displaystyle\frac{I_0(V_{DS})}{1+V_{DS}/V_c}, & 0\le V_{DS}<V_{DS(act)},\\[3pt]
+\displaystyle\frac{KV_{ov}^2}{1+V_{ov}/V_c}, & V_{DS}\ge V_{DS(act)}
+\end{cases}
+\quad\text{(velocity saturation)}
+$$
+
+| $V_{GS}$ (V) | Square-law onset (V) | Square-law plateau (mA) | Velocity-saturation onset (V) | Velocity-saturation plateau (mA) | Reduction |
+|---|---|---|---|---|---|
+| 1 | 0.4 | 0.1552 | 0.3896 | 0.1512 | 2.6% |
+| 2 | 1.4 | 1.901 | 1.2805 | 1.739 | 8.5% |
+| 3 | 2.4 | 5.587 | 2.0690 | 4.817 | 13.8% |
+
+Velocity saturation brings the onset forward. The relative plateau-current reduction grows with gate bias, from 2.6% to 13.8%.
+
+![Drain current at the three gate biases. Solid and dashed curves show the velocity-saturation and square-law models. Filled and open markers locate their respective saturation onsets.](/q/G023/solution-curves.svg)
 
 ## Grading notes
 
-+2: square-law curves (0.155/1.90/5.59 mA, saturating at $V_{DS} = V_{ov}$) and velocity-saturated curves slightly lower (≈ 0.151/1.74/4.84 mA, saturating at slightly smaller $V_{DS}$ ≈ 0.39/1.34/2.23 V), values within ±5%, with the reduction growing with overdrive (≈ 3% to 13%). How this reduction is described in words (small, modest, or noticeable at $V_{GS}$ = 3 V) does not affect the score when the numbers are right; only a large (> 30%) reduction claimed for this device is wrong (see −2). The first-order form $I_D \approx \tfrac{k'}{2}\tfrac{W}{L}V_{ov}^2/(1+V_{ov}/\mathcal{E}_cL)$ (0.151/1.74/4.82 mA) is within tolerance here. +1: correct comparison with one value slip, or active-region values right but triode region not discussed. 0: square-law curves right but velocity-saturated currents wrong by more than 10% or missing. -2 (asserted as fact): velocity saturation increasing the current, a large (> 30%) reduction claimed for this long device, or $I_D$ continuing to rise with $V_{DS}$ in the active region although λ = 0.
+- +2: Correct curves and trends for both models, with the onsets and plateau currents within ±5% of the table. Recognize that velocity saturation lowers current and the relative plateau reduction grows with overdrive. Wording used to describe the size of the reduction does not affect the score.
+- +1: Correct comparison with one arithmetic slip, or correct plateau values without discussion of the triode region.
+- 0: Correct square-law curves, with velocity-saturation currents missing or off by more than 10%.
+- -2 (asserted as fact): Velocity saturation raises the current, reduces this device's plateau current by more than 30%, or produces a rising plateau at $\lambda=0$.

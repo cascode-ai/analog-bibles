@@ -12,16 +12,18 @@ $$
 
 ### 第 2 步 — 栅电容
 
-$C_{ox}=\epsilon_{ox}/t_{ox}=(3.45\times10^{-13}\ \mathrm{F/cm})/(80\times10^{-8}\ \mathrm{cm})=4.31\ \mathrm{fF/\mu m^2}$。$V_{DS}=3$ V 大于所考虑的所有过驱动电压（最大 1.4 V），器件处于饱和区，此时沟道给 $C_{gs}$ 贡献 $\tfrac23WLC_{ox}$，$C_{gd}$ 只剩交叠部分：
+取标准 $\mathrm{SiO_2}$ 介电常数 $\epsilon_{ox}=3.45\times10^{-13}\ \mathrm{F/cm}$ 及 $t_{ox}=80\ \text{Å}=80\times10^{-8}\ \mathrm{cm}$（$1\ \text{Å}=10^{-8}\ \mathrm{cm}$），得 $C_{ox}=\epsilon_{ox}/t_{ox}=4.3125\ \mathrm{fF/\mu m^2}\approx 4.31\ \mathrm{fF/\mu m^2}$。$V_{DS}=3\ \mathrm{V}$ 大于所考虑的所有过驱动电压（最大 $1.4\ \mathrm{V}$），器件处于饱和区，此时沟道给 $C_{gs}$ 贡献 $\tfrac{2}{3}WLC_{ox}$，$C_{gd}$ 只剩交叠部分：
 
 $$
-C_{gs}=\frac23(10\ \mu\mathrm m^2)(4.31\ \mathrm{fF/\mu m^2})+2\ \mathrm{fF}=30.75\ \mathrm{fF},\qquad
+C_{gs}=\frac{2}{3}(10\ \mu\mathrm{m}^2)(4.3125\ \mathrm{fF/\mu m^2})+2\ \mathrm{fF}=30.75\ \mathrm{fF},\qquad
 C_{gs}+C_{gd}+C_{gb}=30.75+2+5=37.75\ \mathrm{fF}.
 $$
 
+由于 D、S、B 均接交流地，结电容 $C_{sb}$ 和 $C_{db}$ 被交流短路，不进入 $f_T$ 的表达式。
+
 ### 第 3 步 — 各 $V_{GS}$ 下的跨导与 $f_T$
 
-$V_{SB}=0$ 时 $V_t=0.6$ V，饱和区中
+$V_{SB}=0$ 时无体效应偏移（因此用不到 $\phi_f$、$N_A$ 和 $\psi_0$），$V_t=V_{t0}=0.6\ \mathrm{V}$。饱和区中，
 
 $$
 g_m=k'\frac WL(V_{GS}-V_t)(1+\lambda V_{DS})=(1.94\ \mathrm{mA/V^2})V_{ov}(1.072).

@@ -2,19 +2,23 @@
 
 ## Reference answer
 
-Operating point: $\gamma = 0.0946\ \mathrm{V^{1/2}}$, $V_t = 0.646$ V, $V_{ov} = 0.354$ V, active region ($V_{DS} > V_{ov}$), $I_D \approx 121$ µA (127 µA with $1+\lambda V_{DS}$).
+Using standard silicon/oxide constants ($\epsilon_{ox} = 3.45\times10^{-13}\,\mathrm{F/cm}$, $\epsilon_{Si} = 1.04\times10^{-12}\,\mathrm{F/cm}$, $q = 1.6\times10^{-19}\,\mathrm{C}$): $C_{ox} = 4.31\,\mathrm{fF/\mu m^2}$, $\gamma = \sqrt{2q\epsilon_{Si}N_A}/C_{ox} = 0.0946\,\mathrm{V^{1/2}}$, $V_t = V_{t0} + \gamma(\sqrt{2\phi_f+V_{SB}} - \sqrt{2\phi_f}) = 0.646\,\mathrm{V}$, $V_{ov} = V_{GS} - V_t = 0.354\,\mathrm{V}$. Since $V_{DS} = 2\,\mathrm{V} > V_{ov}$, the transistor is in the active region with $I_{D0} = \tfrac{1}{2}k'(W/L)V_{ov}^2 = 121.3\,\mu\mathrm{A}$ ($I_D = I_{D0}(1+\lambda V_{DS}) = 127.1\,\mu\mathrm{A}$).
 
-Elements: $g_m \approx 0.72$ mA/V (0.686 mA/V without the $1+\lambda V_{DS}$ factor), $g_{mb} \approx 27$ µA/V (≈ 26), $r_o \approx 343$ kΩ (≈ 328 kΩ if $I_D$ includes the CLM factor), $C_{gs} \approx 30.8$ fF, $C_{gd} = 2$ fF, $C_{gb} = 5$ fF, $C_{sb} \approx 12.8$ fF, $C_{db} \approx 8.7$ fF.
+| Element | Relation | Value |
+|---|---|---|
+| $g_m$ | $k'(W/L)V_{ov}(1+\lambda V_{DS})$ | $0.719\,\mathrm{mA/V}$ ($0.686\,\mathrm{mA/V}$ without CLM) |
+| $g_{mb}$ | $\chi g_m$, $\chi = \gamma/(2\sqrt{2\phi_f+V_{SB}}) = 0.0374$ | $26.9\,\mu\mathrm{A/V}$ ($25.7\,\mu\mathrm{A/V}$ without CLM) |
+| $r_o$ | $1/(\lambda I_{D0})$ | $343\,\mathrm{k\Omega}$ ($328\,\mathrm{k\Omega}$ using $I_D$ with CLM) |
+| $C_{gs}$ | $\tfrac{2}{3}WLC_{ox} + C_{ol}$ | $30.8\,\mathrm{fF}$ ($28.8\,\mathrm{fF} + 2\,\mathrm{fF}$) |
+| $C_{gd}$, $C_{gb}$ | Overlap only (active region); given | $2\,\mathrm{fF}$, $5\,\mathrm{fF}$ |
+| $C_{sb}$ | $C_{sb0}/\sqrt{1 + V_{SB}/\psi_0}$ ($V_{SB} = 1\,\mathrm{V}$) | $12.8\,\mathrm{fF}$ |
+| $C_{db}$ | $C_{db0}/\sqrt{1 + V_{DB}/\psi_0}$ ($V_{DB} = V_{DS}+V_{SB} = 3\,\mathrm{V}$) | $8.7\,\mathrm{fF}$ |
 
-Circuit: $C_{gs}$ G–S, $C_{gd}$ G–D, $C_{gb}$ G–B; current sources $g_mv_{gs}$ and $g_{mb}v_{bs}$ from D to S; $r_o$ D–S; $C_{sb}$ S–B; $C_{db}$ D–B.
-
-- $C_{ox} = 4.31$ fF/µm²; $\gamma = \sqrt{2q\epsilon_{Si}N_A}/C_{ox} = 0.0946$; $V_t = 0.6 + 0.0946(\sqrt{1.6} - \sqrt{0.6}) = 0.646$ V.
-- $I_D = \tfrac12(194\ \mu)(10)(0.354)^2 = 121.3$ µA; $g_m = k'(W/L)V_{ov}(1+\lambda V_{DS}) = 1.94\ \mathrm{mA/V^2}\times0.354\times1.048 = 0.719$ mA/V.
-- $\chi = \gamma/(2\sqrt{2\phi_f+V_{SB}}) = 0.0946/(2\times1.265) = 0.0374$; $g_{mb} = \chi g_m = 26.9$ µA/V.
-- $r_o = 1/(\lambda I_D) = 1/(0.024\times121.3\ \mu\mathrm{A}) = 343$ kΩ.
-- $C_{gs} = \tfrac23WLC_{ox} + C_{ol} = \tfrac23(10)(1)(4.31) + 2 = 28.8 + 2 = 30.8$ fF; $C_{gd}$ = overlap only (active region) = 2 fF.
-- $C_{sb} = 20/\sqrt{1 + 1/0.7} = 12.8$ fF; $V_{DB} = V_{DS} + V_{SB} = 3$ V → $C_{db} = 20/\sqrt{1+3/0.7} = 8.7$ fF.
+![Four-terminal NMOS small-signal equivalent circuit at VGS = 1 V, VDS = 2 V, VSB = 1 V](/q/G021/solution-small-signal.svg)
 
 ## Grading notes
 
-+2: correct topology; $V_t$ ≈ 0.646 V; $g_m$ 0.68–0.73 mA/V, $g_{mb}$ 24–28 µA/V, $r_o$ 320–350 kΩ, $C_{gs}$ 30–32 fF, $C_{gd}$ = 2 fF, $C_{gb}$ = 5 fF, $C_{sb}$ 12.3–13.4 fF, $C_{db}$ 8.3–9.1 fF. +1: one element wrong by a slip or $C_{db}$ computed with $V_{DS}$ instead of $V_{DB}$ (≈ 10.1 fF). 0: two or three elements wrong (e.g. overlap omitted and body effect neglected in $V_t$), topology right. -2 (asserted as fact): a typical γ assumed instead of computing it (giving $g_{mb}$ several times too large), triode capacitances ($C_{gd} = WLC_{ox}/2$) used in the active region, $C_{gs} = WLC_{ox}$ without the 2/3, wrong topology, or the device taken as in triode. These −2 cases are for wrong formulas, models or readings. A unit or arithmetic slip in an otherwise correct method (e.g. 80 Å converted to $8\times10^{-6}$ cm, so that γ ≈ 0.95 V^½ and $V_t$ ≈ 1.06 V) that leads the answer to call the device cut off and to drop $g_m$, $g_{mb}$ and $r_o$ is a computational slip: 0 (the junction, overlap and $C_{gb}$ elements right, the slip-affected elements wrong), not −2.
+- +2: correct topology; $V_t \approx 0.646\,\mathrm{V}$; $g_m$ in $0.68$–$0.73\,\mathrm{mA/V}$, $g_{mb}$ in $24$–$28\,\mu\mathrm{A/V}$, $r_o$ in $320$–$350\,\mathrm{k\Omega}$, $C_{gs}$ in $30$–$32\,\mathrm{fF}$, $C_{gd} = 2\,\mathrm{fF}$, $C_{gb} = 5\,\mathrm{fF}$, $C_{sb}$ in $12.3$–$13.4\,\mathrm{fF}$, $C_{db}$ in $8.3$–$9.1\,\mathrm{fF}$.
+- +1: one element wrong by a slip, or $C_{db}$ computed with $V_{DS}$ instead of $V_{DB}$ ($\approx 10.1\,\mathrm{fF}$).
+- 0: two or three elements wrong (e.g. overlap omitted and body effect neglected in $V_t$), topology right; or a unit/arithmetic slip in an otherwise correct method (e.g. $80\,\text{Å}$ converted to $8\times10^{-6}\,\mathrm{cm}$, giving $\gamma \approx 0.95\,\mathrm{V^{1/2}}$ and $V_t \approx 1.06\,\mathrm{V}$) that leads the answer to call the device cut off and drop $g_m$, $g_{mb}$, and $r_o$ while getting the junction, overlap, and $C_{gb}$ elements right (not −2).
+- −2 (asserted as fact): a typical $\gamma$ assumed instead of computing it (giving $g_{mb}$ several times too large), triode capacitances ($C_{gd} = WLC_{ox}/2$) used in the active region, $C_{gs} = WLC_{ox}$ without the $2/3$, wrong topology, or the device taken as in triode.

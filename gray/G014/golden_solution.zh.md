@@ -1,8 +1,24 @@
-$f_T = \dfrac{1}{2\pi[\tau_F + (C_{je}+C_\mu)/g_m]}$，其中 $\tau_F \approx 147$ ps，$C_{je} \approx 4.38$ pF，$C_\mu(2\ \mathrm{V}) \approx 0.305$ pF，因此 $C_{je}+C_\mu \approx 4.69$ pF。
+# 参考答案 - G014
 
-- 小电流：$f_T \approx I_C/[2\pi V_T(C_{je}+C_\mu)]$，在双对数坐标上是斜率为 +1 的直线：1 µA 时 ≈ 1.3 MHz，10 µA 时 12.9 MHz，100 µA 时 116 MHz。
-- 转折点为 $(C_{je}+C_\mu)/g_m = \tau_F$ 处：$I_C \approx 0.83$ mA，此时 $f_T$ 为其最大值的一半（≈ 540 MHz）。
-- 大电流：$f_T \to 1/(2\pi\tau_F) \approx 1.08$ GHz；1 mA 时 591 MHz，3 mA 时 847 MHz，10 mA 时 ≈ 1.0 GHz。
-- （实际器件在大电流下由于大注入和基区扩展效应，$f_T$ 会下降；本模型未包含这一点。）
+曲线在低电流端的双对数斜率接近 +1，在约 0.83 mA 处平滑转折，随后趋近 1.08 GHz。
 
-参数提取：$\tau_T = 1/(2\pi f_T)$ = 265.3 ps（1 mA）和 159.2 ps（10 mA）；由 $\tau_T = \tau_F + (C_{je}+C_\mu)/g_m$，且 $1/g_m$ 分别为 26 Ω 和 2.6 Ω，得 $C_{je}+C_\mu(10\ \mathrm{V}) = 4.53$ pF，$C_{je} = 4.38$ pF，$\tau_F = 147.4$ ps；$C_{\mu0} = 0.15\sqrt{1+10/0.55} = 0.657$ pF → $C_\mu(2\ \mathrm{V}) = 0.305$ pF。
+取 $V_T=26$ mV，用 $1/(2\pi f_T)=\tau_F+(C_{je}+C_\mu)V_T/I_C$ 拟合 $V_{CB}=10$ V 时测得的两个频率。延迟 265.3 和 159.2 ps 给出 $C_{je}+C_\mu(10\ \mathrm V)=4.53$ pF 及 $\tau_F=147.4$ ps，故 $C_{je}=4.38$ pF。按反偏结电容模型换算，$C_\mu(2\ \mathrm V)=(0.15\ \mathrm{pF})\sqrt{(0.55+10)/(0.55+2)}=0.305$ pF。
+
+$$
+f_T=f_\infty\frac{I_C}{I_C+I_k},\qquad
+f_\infty=\frac1{2\pi\tau_F}=1.08\ \mathrm{GHz},\qquad
+I_k=\frac{V_T(C_{je}+C_\mu)}{\tau_F}\approx0.83\ \mathrm{mA}.
+$$
+
+| $I_C$ | 1 µA | 100 µA | $I_k$ | 1 mA | 10 mA |
+|---|---|---|---|---|---|
+| $f_T$（MHz） | 1.30 | 116 | 540 | 591 | 997 |
+
+![渡越频率随集电极电流变化的双对数曲线](/q/G014/solution-curves.zh.svg)
+
+## 评分说明
+
+- +2：低电流端斜率为 +1，1 µA 处约为 1.3 MHz（±10%），逐渐趋于约 1.08 GHz（±7%）。转折点约在 0.8 mA（0.6–1.1 mA），与 1 mA 处约 590 MHz 一致。
+- +1：形状和渐近值正确，但低电流端数值或转折电流偏差不超过约 20%（例如沿用 10 V 时的 $C_\mu$）。
+- 0：定性形状正确但没有数值，或只有一个区间的数值正确。
+- −2（明确断言）：$f_T$ 在低电流端随电流增大而减小、全范围保持恒定、将大电流端峰后下降说成本模型算出的结果，或趋近值错一个数量级。

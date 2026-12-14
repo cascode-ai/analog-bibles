@@ -4,7 +4,7 @@ The measurements give the model parameters only indirectly. Extract the forward 
 
 ### Step 1 — $\tau_F$ and $C_{je}$ from the two $f_T$ measurements
 
-With $C_\pi=\tau_Fg_m+C_{je}$ and $f_T=g_m/[2\pi(C_\pi+C_\mu)]$, the transit time $\tau_T=1/(2\pi f_T)$ is linear in $1/g_m$:
+Use the forward-active hybrid-π approximation for the unity short-circuit current-gain frequency, with $V_T=26$ mV at room temperature and a constant fitted $\tau_F$. With $C_\pi=\tau_Fg_m+C_{je}$ and $f_T=g_m/[2\pi(C_\pi+C_\mu)]$, the transit time $\tau_T=1/(2\pi f_T)$ is linear in $1/g_m$:
 
 $$
 \tau_T=\frac1{2\pi f_T}=\tau_F+\frac{C_{je}+C_\mu}{g_m}.
@@ -60,10 +60,10 @@ At low current the depletion capacitance dominates $C_\pi$; at 5 mA the base-cha
 The same topology applies at all three currents; only the values of Step 3 change. No emitter resistance is given, so $r_{ex}$ is taken as zero:
 
 - $r_b=100\ \Omega$ from B to the internal base B′;
-- $r_\pi\parallel C_\pi$ from B′ to the emitter E, with voltage $v_1$;
+- $r_\pi\parallel C_\pi$ from B′ to the emitter E, with controlling voltage $v_1=v_{B'}-v_E$;
 - $r_\mu\parallel C_\mu$ ($C_\mu=0.305$ pF) from B′ to the internal collector C′;
-- $g_mv_1$ and $r_o$ from C′ to E;
+- $g_mv_1$ directed from C′ to E in parallel with $r_o$;
 - $r_c=100\ \Omega$ from C′ to C;
 - $C_{cs}=0.824$ pF from C′ to the substrate (ac ground).
 
-<!-- diagram: diagram-01.cir -->
+![Complete hybrid-π small-signal equivalent circuit at I_C = 0.1, 1, and 5 mA](/q/G013/solution-hybrid-pi.svg)

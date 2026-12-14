@@ -1,1 +1,3 @@
-对于 $W = 1\ \mu$m、$L = 1\ \mu$m、$k' = \mu_nC_{ox} = 54\ \mu\mathrm{A/V^2}$、$\lambda = 0$、$V_{DS} = 5$ V、$V_{SB} = 0$、$V_{t0} = 0.7$ V、临界电场（critical field）$\mathcal{E}_c = 1.5\times10^6$ V/m 的 $n$ 沟道 MOSFET，画出 $\sqrt{I_D}$ 随 $V_{GS}$ 变化的曲线（$V_{GS}$ 从 0 到 5 V）。在缓变沟道（gradual-channel）分析中用漂移速度（drift velocity）与电场的关系 $v_d = \mu_n\mathcal{E}/(1+\mathcal{E}/\mathcal{E}_c)$ 来模拟速度饱和（velocity saturation）。忽略亚阈值导电（subthreshold conduction）。将该曲线与 [图 1] 所示的具有相同 $k'$ 和 $V_t$ 的长沟道器件（$W = L = 20\ \mu$m）的实测特性进行比较，并解释大 $V_{GS}$ 时的主要差别。
+绘制 $n$ 沟道 MOSFET 的 $\sqrt{I_D}$ 随 $V_{GS}$ 变化的曲线，其中 $W = 1\ \mu\text{m}$，$L = 1\ \mu\text{m}$，$k' = 54\ \mu\text{A/V}^2$，$\lambda = 0$，$V_{DS} = 5\ \text{V}$，$V_{SB} = 0$，$V_{t0} = 0.7\ \text{V}$，$\mathcal{E}_c = 1.5 \times 10^6\ \text{V/m}$。忽略亚阈值导电。将该曲线与图 1.44(a) 进行比较，并解释大 $V_{GS}$ 时的主要差别。
+
+图 1.44(a) 图注：有源区内实测 NMOS 转移特性，在线性坐标上绘制 $\sqrt{I_D}$ 随 $V_{GS}$ 变化曲线，显示平方律特性。

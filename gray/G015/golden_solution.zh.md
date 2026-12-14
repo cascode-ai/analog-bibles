@@ -1,6 +1,15 @@
-$f_T \approx 4.1$ MHz；基区存储电荷 $Q_B \approx 19$ pC（$1.9\times10^{-11}$ C）。
+# 参考答案 - G015
 
-- 基区渡越时间（base transit time）$\tau_F = W_B^2/(2D_p) = (10^{-3}\ \mathrm{cm})^2/(2\times13\ \mathrm{cm^2/s}) = 38.5$ ns。
-- $g_m = |I_C|/V_T = 19.2$ mA/V；$C_{je}/g_m = 2\ \mathrm{pF}/19.2\ \mathrm{mA/V} = 0.104$ ns。
-- $\tau_T = \tau_F + C_{je}/g_m = 38.6$ ns → $f_T = 1/(2\pi\tau_T) = 4.13$ MHz（宽基区起主导作用；耗尽层项只增加 0.3%）。
-- $Q_B = \tau_F|I_C| = 38.5\ \mathrm{ns}\times0.5\ \mathrm{mA} = 1.92\times10^{-11}$ C。
+$f_T\approx4.13$ MHz，基区存储的少数载流子为空穴，其电荷为 $Q_B\approx19.2$ pC。
+
+采用扩散主导的均匀基区模型。三角形过剩空穴分布给出 $\tau_F=W_B^2/(2D_p)=(10^{-3}\ \mathrm{cm})^2/[2(13\ \mathrm{cm^2/s})]=38.46$ ns。取 $V_T=26$ mV，则 $g_m=|I_C|/V_T=19.2$ mA/V。
+
+- 忽略 $C_\mu$ 后，$f_T=[2\pi(\tau_F+C_{je}/g_m)]^{-1}$，其中 $C_{je}/g_m=0.104$ ns。
+- 存储电荷为 $Q_B=\tau_F|I_C|=(38.46\ \mathrm{ns})(0.5\ \mathrm{mA})=19.2$ pC。
+
+## 评分说明
+
+- +2：用 $\tau_F=W_B^2/(2D_p)$，得 $f_T$ 在 3.9–4.3 MHz 内且 $Q_B$ 在 18–20 pC 内。
+- +1：两个数值中一个有轻微失误，或忽略 $C_{je}$ 项而得 $f_T\approx4.14$ MHz（差异很小，可接受）。
+- 0：两个待求量只有一个正确，另一个错误或缺失。
+- −2（明确断言）：用 $\tau_F=W_B^2/D_p$（得到约 2.07 MHz 和 38.5 pC），仅用 $C_{je}$ 计算 $f_T$（约 1.5 GHz），或单位错误导致数量级偏差。

@@ -1,53 +1,69 @@
 # Detailed solution - G024
 
-Derive the drain current from the gradual-channel analysis with the given velocity–field relation, find where the current stops rising, and compare with the square law. The key parameter is $\mathcal E_cL$, the drain–source voltage that would produce the critical field along the whole channel: velocity saturation matters only when the overdrive is comparable to it.
+### 1. Integrate the low-field branch
 
-### Step 1 — Triode current with velocity saturation
+The given biases describe an NMOS. With $V_{SB}=0$, take $V_t=V_{t0}=0.6\ \mathrm V$. Define $V_{ov}=V_{GS}-V_t$, $K=(k'/2)(W/L)$ and $V_c=\mathcal E_cL$. Let $y$ measure distance from the source and $V(y)$ be the channel potential relative to it. In the gradual-channel approximation the inversion charge magnitude per unit length is $Q(y)=WC_{ox}[V_{ov}-V(y)]$, where $C_{ox}$ is oxide capacitance per unit area. The longitudinal field magnitude is $\mathcal E=dV/dy$.
 
-In the gradual-channel approximation the channel charge per unit length is $Q(y)=WC_{ox}[V_{GS}-V(y)-V_t]$ and $I_D=Q(y)v_d(y)$, with $\mathcal E=dV/dy$. Substituting $v_d=\mu_n\mathcal E/(1+\mathcal E/\mathcal E_c)$ and rearranging,
-
-$$
-I_D\left(1+\frac1{\mathcal E_c}\frac{dV}{dy}\right)=\mu_nC_{ox}W\,[V_{ov}-V]\frac{dV}{dy}.
-$$
-
-Integrating from $y=0$ ($V=0$) to $y=L$ ($V=V_{DS}$):
+Use Gray's chapter model with mobility $\mu_n$ and $k'=\mu_nC_{ox}$:
 
 $$
-I_D=\frac{\dfrac{k'}2\dfrac WL\left(2V_{ov}V_{DS}-V_{DS}^2\right)}{1+V_{DS}/(\mathcal E_cL)} .
+v_d(\mathcal E)=
+\begin{cases}
+\mu_n\mathcal E/(1+\mathcal E/\mathcal E_c), & 0\le\mathcal E\le\mathcal E_c,\\
+v_{scl}=\mu_n\mathcal E_c/2, & \mathcal E\ge\mathcal E_c.
+\end{cases}
 $$
 
-The numerator is the square-law triode current; velocity saturation divides it by $1+V_{DS}/(\mathcal E_cL)$.
-
-### Step 2 — Where the current stops rising
-
-Setting $dI_D/dV_{DS}=0$ gives $V_{DS}^2/(\mathcal E_cL)+2V_{DS}-2V_{ov}=0$, so
+The two expressions agree at $\mathcal E_c$. Substitute the first into the constant current $I_D=Q(y)v_d(y)$. After rearranging and integrating from the source $(y,V)=(0,0)$ to the drain $(L,V_{DS})$,
 
 $$
-V_{DS(act)}=\mathcal E_cL\left(\sqrt{1+\frac{2V_{ov}}{\mathcal E_cL}}-1\right),\qquad
-I_{D(act)}=\frac{k'}2\frac WL\,V_{DS(act)}^2 ,
+I_D\left(1+\frac{\mathcal E}{\mathcal E_c}\right)
+ = k'W[V_{ov}-V(y)]\mathcal E
+\quad\Longrightarrow\quad
+I_D\left(L+\frac{V_{DS}}{\mathcal E_c}\right)=k'W\left(V_{ov}V_{DS}-\frac{V_{DS}^2}{2}\right).
 $$
 
-where the second form follows by substituting the quadratic back into the triode expression. For larger $V_{DS}$ the current stays at this value ($\lambda=0$). Without velocity saturation ($\mathcal E_c\to\infty$), $V_{DS(act)}\to V_{ov}$ and $I_{D(act)}\to\tfrac12k'(W/L)V_{ov}^2$.
+Thus $I_D=K(2V_{ov}V_{DS}-V_{DS}^2)/(1+V_{DS}/V_c)$ while the whole channel is on the low-field branch.
 
-### Step 3 — Numerical values
+### 2. Find the onset and compare the branches
 
-Here $W/L=10$, so $\tfrac12k'(W/L)=0.97\ \mathrm{mA/V^2}$, and $\mathcal E_cL=(1.5\times10^6\ \mathrm{V/m})(1\ \mu\mathrm m)=1.5$ V. For $V_{GS}=3$ V ($V_{ov}=2.4$ V):
+At fixed current the inversion charge decreases toward the drain, so the field is highest there on the low-field branch. The onset $v_a=V_{DS(act)}$ occurs when the drain field reaches $\mathcal E_c$. Evaluating the local current at the drain gives $I_{D(act)}=WC_{ox}(V_{ov}-v_a)v_{scl}=KV_c(V_{ov}-v_a)$. Equate this to the integrated current at $V_{DS}=v_a$. Multiplying by $1+v_a/V_c$ and dividing by $K$ gives $2V_{ov}v_a-v_a^2=(V_c+v_a)(V_{ov}-v_a)$. Solving and substituting back,
 
 $$
-V_{DS(act)}=(1.5\ \mathrm V)\left(\sqrt{1+\frac{4.8}{1.5}}-1\right)=1.57\ \mathrm V,\qquad
-I_{D(act)}=(0.97\ \mathrm{mA/V^2})(1.57\ \mathrm V)^2=2.40\ \mathrm{mA}.
+v_a=\frac{V_{ov}V_c}{V_{ov}+V_c},\qquad
+I_{D(act)}=\frac{KV_{ov}^2}{1+V_{ov}/V_c}.
 $$
 
-| $V_{GS}$ (V) | $V_{ov}$ (V) | Square law: $I_D$ (mA) at $V_{DS}\ge V_{ov}$ | With v-sat: $V_{DS(act)}$ (V) | With v-sat: $I_D$ (mA) | Ratio |
+This onset lies between zero and $V_{ov}$ at each gate bias. With $\lambda=0$ the current stays at $I_{D(act)}$ for $V_{DS}\ge v_a$. The rising branch is concave down, with second derivative $-2K(1+2V_{ov}/V_c)/(1+V_{DS}/V_c)^3$. Its slope just before $v_a$ is $KV_{ov}^2/(V_c+2V_{ov})>0$, and the plateau slope is zero. The current is continuous with a corner.
+
+Without velocity saturation, the rising branch is $I_D=K(2V_{ov}V_{DS}-V_{DS}^2)$. It reaches $KV_{ov}^2$ at $V_{DS}=V_{ov}$, where its slope $2K(V_{ov}-V_{DS})$ reaches zero and joins the plateau tangentially.
+
+### 3. Evaluate and sketch the curves
+
+The aspect ratio is $W/L=10$, so the common parameters are
+
+$$
+K=\tfrac12(194\ \mu\mathrm{A/V^2})(10)=0.970\ \mathrm{mA/V^2},\qquad
+V_c=(1.5\times10^6\ \mathrm{V/m})(1\times10^{-6}\ \mathrm m)=1.50\ \mathrm V.
+$$
+
+At $V_{GS}=3\ \mathrm V$, the overdrive is $2.4\ \mathrm V$. Substitution gives
+
+$$
+v_a = \frac{(2.4\ \mathrm V)(1.50\ \mathrm V)}{(2.4+1.50)\ \mathrm V}=0.9231\ \mathrm V,\qquad
+I_{D(act)}=\frac{(0.970\ \mathrm{mA/V^2})(2.4\ \mathrm V)^2}{1+2.4/1.50}=2.1489\ \mathrm{mA}.
+$$
+
+At this gate voltage and $V_{DS}=0.25\ \mathrm V$, both models are on their rising branches. The square-law current is $K[2(2.4\ \mathrm V)(0.25\ \mathrm V)-(0.25\ \mathrm V)^2]=1.1034\ \mathrm{mA}$. Dividing by $1+0.25/1.50$ gives 0.9457 mA with velocity saturation. At $V_{DS}=1.0\ \mathrm V$, the square-law curve gives 3.686 mA on its rising branch. The velocity-saturation curve is on its 2.1489 mA plateau.
+
+| $V_{GS}$ (V) | Square-law onset (V) | Square-law plateau (mA) | Velocity-saturation onset (V) | Velocity-saturation plateau (mA) | Reduction |
 |---|---|---|---|---|---|
-| 1 | 0.4 | 0.155 | 0.357 | 0.124 | 0.80 |
-| 2 | 1.4 | 1.90 | 1.04 | 1.05 | 0.55 |
-| 3 | 2.4 | 5.59 | 1.57 | 2.40 | 0.43 |
+| 1 | 0.4 | 0.1552 | 0.3158 | 0.1225 | 21.1% |
+| 2 | 1.4 | 1.901 | 0.7241 | 0.9834 | 48.3% |
+| 3 | 2.4 | 5.587 | 0.9231 | 2.149 | 61.5% |
 
-In the triode region at $V_{GS}=3$ V the reduction is already visible: 0.95 vs 1.10 mA at $V_{DS}=0.25$ V and 2.21 vs 3.69 mA at 1 V.
+All six curves start at the origin and all six onsets are inside the $0$–$3\ \mathrm V$ sweep.
 
-### Step 4 — The curves
+![Drain current versus drain–source voltage at three gate biases. Solid curves include velocity saturation. Circles mark the saturation onsets.](/q/G024/solution-curves.svg)
 
-![ID–VDS curves for VGS = 1, 2 and 3 V with and without velocity saturation for the 10/1 device; the velocity-saturated currents are much lower](/q/G024/solution-curves.svg)
-
-With $\mathcal E_cL=1.5$ V, comparable to the overdrives, velocity saturation lowers the current substantially, by 20%, 45% and 57% at $V_{GS}$ = 1, 2 and 3 V, and the curves flatten at lower $V_{DS}$ (0.36, 1.04 and 1.57 V instead of 0.4, 1.4 and 2.4 V). The velocity-saturated currents are also spaced more evenly, closer to linear in $V_{ov}$ than the square law. At $L=1\ \mu$m velocity saturation is a strong effect.
+Successive 1 V gate steps raise the plateau current by 0.861 and 1.166 mA with velocity saturation, compared with 1.75 and 3.69 mA for the square law. At large overdrive, $I_{D(act)}\sim KV_cV_{ov}=WC_{ox}v_{scl}V_{ov}$, so the dependence approaches a linear one.
