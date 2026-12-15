@@ -1,14 +1,14 @@
 # Detailed solution - R307
 
-**Approach.** At very low frequency $C_1$ and $C_2$ are open circuits; at very high frequency they are short circuits. For each extreme, identify what $M_1$, $M_3$, $R_1$ and $R_2$ become and compute the gain by KCL at node X (source of $M_2$) and at the output. The capacitors change $M_1$ from a diode into a current source and turn $M_3$ from a current source into a second, signal-driven transconductor.
+**Approach:** At very low frequency $C_1$ and $C_2$ are open circuits; at very high frequency they are short circuits. For each extreme, identify what $M_1$, $M_3$, $R_1$ and $R_2$ become and compute the gain by KCL at node X (source of $M_2$) and at the output. The capacitors change $M_1$ from a diode into a current source and turn $M_3$ from a current source into a second, signal-driven transconductor.
 
 ### Step 1 — Very low frequencies: what the circuit becomes
 
 Call the source of $M_2$ (drain of $M_1$) node X, the gate of $M_1$ G1 and the gate of $M_3$ G3; $V_{DD}$, $V_b$ and ground are ac grounds. With $C_1$ and $C_2$ open, $R_1$ and $R_2$ carry no current, so:
 
-- **G1** sits at the voltage of X: $M_1$ is **diode-connected**, and the resistance from X to ground is
+- G1 sits at the voltage of X: $M_1$ is diode-connected, and the resistance from X to ground is
 $$R_X = \frac{1}{g_{m1}}\parallel r_{O1} = \frac{r_{O1}}{1 + g_{m1}r_{O1}}.$$
-- **G3** sits at $V_b$, an ac ground: $M_3$ is a **current source** with output resistance $r_{O3}$.
+- G3 sits at $V_b$, an ac ground: $M_3$ is a current source with output resistance $r_{O3}$.
 
 So $M_2$ is a common-source stage with source degeneration $R_X$ and load $r_{O3}$.
 
@@ -45,14 +45,14 @@ With $R_X\approx1/g_{m1}$ and $g_{m2}r_{O2}\gg1$, dividing the first form by $r_
 
 $$A_{v,low}\approx -\frac{g_{m2}r_{O3}}{1 + \dfrac{g_{m2}}{g_{m1}} + \dfrac{r_{O3}}{r_{O2}}}\ \approx\ -\frac{g_{m1}g_{m2}}{g_{m1} + g_{m2}}\,r_{O3}\quad(r_{O2}\gg r_{O3}).$$
 
-The diode-connected $M_1$ degenerates $M_2$ strongly: for $g_{m1} = g_{m2}$ the effective transconductance is halved.
+In the last approximation, equal $g_{m1}$ and $g_{m2}$ make the effective transconductance approximately $g_{m2}/2$.
 
 ### Step 3 — Very high frequencies: what the circuit becomes
 
 With $C_1$ and $C_2$ shorted:
 
-- **$C_1$ shorts G1 to ground.** $M_1$ is a **current source** ($r_{O1}$ from X to ground), and $R_1$, now from X to ac ground, **loads X**.
-- **$C_2$ shorts G3 to X.** $M_3$ becomes a **transconductor** driven by $V_X$, drawing $g_{m3}V_X$ from the output to ac ground in parallel with $r_{O3}$. $R_2$, now from X to $V_b$, **also loads X**.
+- $C_1$ shorts G1 to ground. $M_1$ is a current source ($r_{O1}$ from X to ground), and $R_1$, now from X to ac ground, loads X.
+- $C_2$ shorts G3 to X. $M_3$ becomes a transconductor driven by $V_X$, drawing $g_{m3}V_X$ from the output to ac ground in parallel with $r_{O3}$. $R_2$, now from X to $V_b$, also loads X.
 
 The total resistance from X to ground is
 
@@ -85,7 +85,7 @@ A_{v,high} &= -\frac{g_{m2}r_{O3}\left(g_{m3} + 1/R_X'\right)}{g_{m2} + 1/R_X' +
 \end{aligned}
 $$
 
-For $r_{O2}\to\infty$, multiplying numerator and denominator by $R_X'$:
+When $[1+(r_{O3})(g_{m3}+1/R_X')]/r_{O2}\ll g_{m2}+1/R_X'$, the terms due to finite $r_{O2}$ are negligible. Multiplying numerator and denominator by $R_X'$ then gives
 
 $$A_{v,high}\approx -g_{m2}r_{O3}\,\frac{1 + g_{m3}R_X'}{1 + g_{m2}R_X'} ,$$
 
@@ -93,28 +93,10 @@ and if also $g_{m2}R_X'\gg1$ and $g_{m3}R_X'\gg1$:
 
 $$A_{v,high}\approx -g_{m3}r_{O3}.$$
 
-With the high resistance $R_X'$ at X, $M_2$ acts almost as a source follower and X tracks $V_{in}$. Through $C_2$, $V_X$ drives $M_3$'s gate, so when $V_{in}$ rises $M_2$ pulls the output down harder *and* $M_3$ pushes less current up into it: this push–pull action makes $M_3$ the main source of gain at high frequency.
+Under those further conditions, X nearly follows $V_{in}$. Through $C_2$, a rise in $V_X$ reduces the current supplied by $M_3$ to the output, reinforcing the inversion due to $M_2$. The relative gain magnitudes at the two frequency limits depend on the component and device values.
 
-### Step 5 — Comparing the two extremes
+**Common mistake:** Treating $M_1$ as a current source at low frequency. With $C_1$ open, $R_1$ carries no current, so $M_1$'s gate follows its drain: it is diode-connected and degenerates $M_2$ by about $1/g_{m1}$.
 
-For comparable transconductances ($g_{m1}\approx g_{m2}\approx g_{m3} = g_m$) and $r_{O2}\gg r_{O3}$, the low-frequency gain is about $-\tfrac12g_mr_{O3}$ (degeneration by the diode $M_1$), while the high-frequency gain approaches $-g_mr_{O3}$ (push–pull through $M_3$). The gain therefore *rises* with frequency, by up to a factor of about 2 in this case; the exact ratio depends on the device values, and the gain can even fall if $g_{m3}$ is much smaller than $g_{m1}$, $g_{m2}$.
+**Common mistake:** Missing $M_3$'s transconductance at high frequency. $C_2$ connects $M_3$'s gate to X (not to the output), so $M_3$ is driven by $V_X$ and contributes $g_{m3}$; reading $C_2$ as going to the output would wrongly make $M_3$ diode-connected.
 
-### Result
-
-**Very low frequencies** ($C_1$, $C_2$ open; $M_1$ diode-connected through $R_1$, $R_X = (1/g_{m1})\parallel r_{O1}$; $M_3$ a current source):
-
-$$A_{v,low} = -\frac{g_{m2}r_{O2}r_{O3}}{r_{O2} + r_{O3} + (1 + g_{m2}r_{O2})R_X} = -\frac{g_{m2}r_{O2}r_{O3}(1 + g_{m1}r_{O1})}{r_{O1} + r_{O2} + r_{O3} + g_{m1}r_{O1}(r_{O2} + r_{O3}) + g_{m2}r_{O1}r_{O2}}$$
-
-$$\approx -\frac{g_{m2}r_{O3}}{1 + g_{m2}/g_{m1} + r_{O3}/r_{O2}}\approx -\frac{g_{m1}g_{m2}}{g_{m1} + g_{m2}}r_{O3}\quad(r_{O2}\gg r_{O3}).$$
-
-**Very high frequencies** ($C_1$, $C_2$ shorted; $M_1$ a current source, $R_1$ and $R_2$ load X, $M_3$ driven by $V_X$; $R_X' = r_{O1}\parallel R_1\parallel R_2$):
-
-$$A_{v,high} = -\frac{g_{m2}r_{O3}\left(g_{m3} + 1/R_X'\right)}{g_{m2} + 1/R_X' + 1/r_{O2} + (r_{O3}/r_{O2})\left(g_{m3} + 1/R_X'\right)}\approx -g_{m2}r_{O3}\,\frac{1 + g_{m3}R_X'}{1 + g_{m2}R_X'},$$
-
-which approaches $-g_{m3}r_{O3}$ for $g_{m2}R_X'\gg1$.
-
-**Common mistake.** Treating $M_1$ as a current source at low frequency. With $C_1$ open, $R_1$ carries no current, so $M_1$'s gate follows its drain: it is diode-connected and degenerates $M_2$ by about $1/g_{m1}$.
-
-**Common mistake.** Missing $M_3$'s transconductance at high frequency. $C_2$ connects $M_3$'s gate to X (not to the output), so $M_3$ is driven by $V_X\approx V_{in}$ and contributes $g_{m3}$; reading $C_2$ as going to the output would wrongly make $M_3$ diode-connected.
-
-**Common mistake.** Forgetting that $R_1$ and $R_2$ load X at high frequency. At dc they carry no current, but once $C_1$ and $C_2$ are shorts both connect X to ac grounds and appear in $R_X' = r_{O1}\parallel R_1\parallel R_2$.
+**Common mistake:** Forgetting that $R_1$ and $R_2$ load X at high frequency. At dc they carry no current, but once $C_1$ and $C_2$ are shorts both connect X to ac grounds and appear in $R_X' = r_{O1}\parallel R_1\parallel R_2$.

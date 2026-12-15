@@ -1,79 +1,113 @@
 # Detailed solution - R301
 
-**Approach.** With $\lambda = \gamma = 0$ each transistor is a plain controlled current source, and the ideal current sources are open circuits. KCL at the output, which has no resistive path, forces $M_1$'s current to zero and hence $v_X = 0$. KCL at X then shows that $M_2$ absorbs the input current, which fixes $v_{out}$.
+### Set up the input port and small-signal model
 
-### Step 1 — Small-signal model
+Call the input node to the right of $R_S$ node X, with small-signal voltage $V_X$. Define the small-signal port current entering X from $R_S$ as $I_x$ (labeled $i_{in}$ in the low-frequency equivalent circuit below), so $V_{in} = V_X + R_S I_x$ when the source is attached. The ideal bias current sources $I_1$ and $I_2$ are AC open circuits, and the fixed potentials $V_{DD}$ and $V_b$ are AC grounds. All transistors operate in saturation with $\lambda = \gamma = 0$.
 
-Call the input node (right of $R_S$) X. $M_1$ (gate at $V_b$, source at X, drain at the output) is a common-gate stage from X to the output, and $M_2$ (source at $V_{DD}$, gate at the output, drain at X) is a common-source stage from the output back to X. One inversion around the loop: **negative feedback**. With $V_{DD}$ and $V_b$ at ac ground and $I_1$, $I_2$ open:
-
-- **$M_1$:** $v_{gs1} = 0 - v_X$, so a current $-g_{m1}v_X$ flows from the output (drain) to X (source).
-- **$M_2$:** $v_{gs2} = v_{out} - 0$, so a current $g_{m2}v_{out}$ flows from X (drain) to ac ground; equivalently, $M_2$ injects $-g_{m2}v_{out}$ into X.
+- NMOS $M_1$ (common gate: source at X, gate at AC ground $V_b$, drain at $V_{out}$): $v_{gs1} = 0 - V_X = -V_X$. Its controlled source points downward from $V_{out}$ to X with value $g_{m1}v_{gs1} = -g_{m1}V_X$.
+- PMOS $M_2$ (common source: source at AC ground $V_{DD}$, gate at $V_{out}$, drain at X): $v_{gs2} = V_{out} - 0 = V_{out}$. Raising $V_{out}$ reduces its DC injection into X, so its controlled source points downward from X to AC ground with value $g_{m2}v_{out} = g_{m2}V_{out}$ (shown as $g_{m2}v_{out}$ in the low-frequency small-signal diagram below, which neglects device capacitances).
 
 <!-- diagram: diagram-01.cir -->
 
-Let $i_{in}$ be the current entering X through $R_S$.
+### Low-frequency current balances
 
-### Step 2 — KCL at the output node forces $v_X = 0$
+At low frequency (neglecting device capacitances), the output node connects only to $M_1$'s drain, the open current source $I_1$, and the open gate of $M_2$. Output KCL gives
 
-At the output, $I_1$ is open and the gate of $M_2$ draws no current, so the only signal current is $M_1$'s:
+$$
+g_{m1}v_{gs1} = -g_{m1}V_X = 0 \quad \Longrightarrow \quad V_X = 0.
+$$
 
-$$-g_{m1}v_X = 0 \quad\Longrightarrow\quad v_X = 0 .$$
+Writing KCL at node X (current entering from $R_S$ plus current arriving from $M_1$ equals current leaving through $M_2$):
 
-$M_1$'s current cannot change and its gate is fixed, so its source voltage cannot change either: the output node's infinite resistance makes the loop gain infinite and holds X at a perfect virtual ground. Hence, for any input current,
+$$
+I_x + (-g_{m1}V_X) = g_{m2}V_{out} \quad \Longrightarrow \quad I_x = g_{m1}V_X + g_{m2}V_{out} = g_{m2}V_{out}.
+$$
 
-$$Z_{in} = \frac{v_X}{i_{in}} = 0 .$$
+Since $V_X = 0$ for any finite input current $I_x$, the low-frequency input impedance is zero, all of $V_{in}$ drops across $R_S$ ($I_x = V_{in}/R_S$), and $V_{out} = I_x/g_{m2}$:
 
-### Step 3 — KCL at X gives the output voltage
+$$
+Z_{in}(0) = \frac{V_X}{I_x} = 0, \qquad H(0) = \frac{V_{out}}{V_{in}}\bigg|_{s=0} = +\frac{1}{g_{m2}R_S}.
+$$
 
-$i_{in}$ enters from $R_S$, $-g_{m1}v_X$ from $M_1$ (zero by Step 2) and $-g_{m2}v_{out}$ from $M_2$; $I_2$ is open:
+### Include the device capacitances
 
-$$i_{in} - g_{m1}v_X - g_{m2}v_{out} = 0 .$$
+In the standard Chapter 6 high-frequency model, the transistor bulks are tied to AC ground ($p$-substrate to ground and $n$-well to $V_{DD}$). Grouping every parasitic capacitance by the nodes it connects:
 
-With $v_X = 0$:
+- At node X to AC ground: $C_{GS1}$ (gate $V_b$ to source X), $C_{SB1}$ (source X to bulk), and $C_{DB2}$ (drain X to bulk).
+- At $V_{out}$ to AC ground: $C_{GD1}$ (gate $V_b$ to drain $V_{out}$), $C_{DB1}$ (drain $V_{out}$ to bulk), and $C_{GS2}$ (gate $V_{out}$ to source $V_{DD}$); note $C_{SB2}$ is shorted because both source and bulk of $M_2$ sit at AC ground.
+- Bridging node X and $V_{out}$: $C_{GD2}$ (gate $V_{out}$ to drain X).
+
+Define the three lumped capacitances:
 
 $$
 \begin{aligned}
-i_{in} - g_{m2}v_{out} &= 0\\
-v_{out} &= \frac{i_{in}}{g_{m2}}.
+C_X &= C_{GS1} + C_{SB1} + C_{DB2}, \\
+C_Y &= C_{GD1} + C_{DB1} + C_{GS2}, \\
+C_F &= C_{GD2}.
 \end{aligned}
 $$
 
-$M_2$ must absorb the input current, so it must push *less* current into X: its source–gate voltage shrinks and its gate, the output, rises by $i_{in}/g_{m2}$, in the **same direction** as the input current.
+The grounded capacitances draw $sC_X V_X$ from X and $sC_Y V_{out}$ from $V_{out}$, while the bridging capacitance draws $sC_F(V_X - V_{out})$ from X into $V_{out}$ (equivalently $sC_F(V_{out} - V_X)$ leaving $V_{out}$). Writing the raw KCL equations at $V_{out}$ (sum of currents leaving $V_{out}$ equals zero) and at node X (entering current $I_x$ equals sum of currents leaving X):
 
-### Step 4 — Transfer function
+$$
+-g_{m1}V_X + sC_Y V_{out} + sC_F(V_{out} - V_X) = 0,
+$$
 
-With $v_X = 0$,
+$$
+I_x = g_{m1}V_X + g_{m2}V_{out} + sC_X V_X + sC_F(V_X - V_{out}).
+$$
 
-$$i_{in} = \frac{V_{in} - v_X}{R_S} = \frac{V_{in}}{R_S},$$
+Collect the $V_{out}$ and $V_X$ terms in both equations:
 
-and substituting into $v_{out} = i_{in}/g_{m2}$:
+$$
+s(C_Y + C_F)V_{out} = (g_{m1} + sC_F)V_X \quad \Longrightarrow \quad V_{out} = \frac{g_{m1} + sC_F}{s(C_Y + C_F)}\,V_X,
+$$
 
-$$\frac{V_{out}}{V_{in}} = +\frac{1}{g_{m2}R_S}.$$
+$$
+I_x = \left[g_{m1} + s(C_X + C_F)\right]V_X + (g_{m2} - sC_F)V_{out}.
+$$
 
-The circuit is a transimpedance amplifier with transimpedance $+1/g_{m2}$, driven by the current $V_{in}/R_S$.
+Substitute $V_{out}$ into the X-node equation and place all terms over the common denominator $s(C_Y + C_F)$:
 
-### Step 5 — Check with finite output resistances
+$$
+I_x = \frac{\left[g_{m1} + s(C_X + C_F)\right]s(C_Y + C_F) + (g_{m2} - sC_F)(g_{m1} + sC_F)}{s(C_Y + C_F)}\,V_X.
+$$
 
-Add $r_{O1}$ (between the output and X) and $r_{O2}$ (from X to ac ground). KCL at the output (the current leaving through $M_1$ and $r_{O1}$ must be zero):
+Expand the numerator; both the $\pm C_F^2 s^2$ terms and the $\pm g_{m1}C_F s$ terms cancel identically:
 
-$$-g_{m1}v_X + \frac{v_{out} - v_X}{r_{O1}} = 0 \quad\Longrightarrow\quad v_{out} = (1 + g_{m1}r_{O1})\,v_X .$$
+$$
+\begin{aligned}
+&\left[g_{m1} + s(C_X + C_F)\right]s(C_Y + C_F) + (g_{m2} - sC_F)(g_{m1} + sC_F) \\
+&\quad = \left[C_X C_Y + (C_X + C_Y)C_F + C_F^2\right]s^2 + g_{m1}(C_Y + C_F)s \\
+&\qquad + g_{m1}g_{m2} + (g_{m2} - g_{m1})C_F s - C_F^2 s^2 \\
+&\quad = \left[C_X C_Y + (C_X + C_Y)C_F\right]s^2 + (g_{m1}C_Y + g_{m2}C_F)s + g_{m1}g_{m2}.
+\end{aligned}
+$$
 
-KCL at X, where the current from the output through $M_1$/$r_{O1}$ is zero:
+Hence the input impedance at node X is
 
-$$i_{in} = g_{m2}v_{out} + \frac{v_X}{r_{O2}} = v_X\left[g_{m2}(1 + g_{m1}r_{O1}) + \frac{1}{r_{O2}}\right],$$
+$$
+Z_{in}(s) = \frac{V_X}{I_x} = \frac{s(C_Y + C_F)}{\left[C_X C_Y + (C_X + C_Y)C_F\right]s^2 + (g_{m1}C_Y + g_{m2}C_F)s + g_{m1}g_{m2}}.
+$$
 
-$$Z_{in} = \frac{1}{g_{m2}(1 + g_{m1}r_{O1}) + 1/r_{O2}}\approx\frac{1}{g_{m1}g_{m2}r_{O1}} ,$$
+As $s \to 0$, $Z_{in}(s) \approx s\,\dfrac{C_Y + C_F}{g_{m1}g_{m2}} \to 0$, exhibiting an inductive input impedance at low frequency and recovering $Z_{in}(0) = 0$.
 
-which tends to 0 as $r_{O1}, r_{O2}\to\infty$, confirming Step 2.
+To obtain $H(s) = V_{out}/V_{in}$, substitute $I_x = V_X / Z_{in}(s)$ and $V_X = \dfrac{s(C_Y + C_F)}{g_{m1} + sC_F}V_{out}$ into $V_{in} = V_X + R_S I_x$:
 
-### Result
+$$
+\begin{aligned}
+V_{in} &= V_X\left(1 + \frac{R_S}{Z_{in}(s)}\right) \\
+&= \frac{s(C_Y + C_F)}{g_{m1} + sC_F}\left(1 + R_S\,\frac{\left[C_X C_Y + (C_X + C_Y)C_F\right]s^2 + (g_{m1}C_Y + g_{m2}C_F)s + g_{m1}g_{m2}}{s(C_Y + C_F)}\right)V_{out} \\
+&= \frac{s(C_Y + C_F) + R_S\left\{\left[C_X C_Y + (C_X + C_Y)C_F\right]s^2 + (g_{m1}C_Y + g_{m2}C_F)s + g_{m1}g_{m2}\right\}}{g_{m1} + sC_F}\,V_{out}.
+\end{aligned}
+$$
 
-$$Z_{in} = 0, \qquad \frac{V_{out}}{V_{in}} = +\frac{1}{g_{m2}R_S}.$$
+Collecting powers of $s$ in the denominator gives the transfer function:
 
-KCL at the output (ideal $I_1$, no gate current into $M_2$) forces the common-gate device's current $-g_{m1}v_X$ to be zero, so X is a virtual ground. The input current $V_{in}/R_S$ is absorbed by $M_2$, which requires $v_{out} = i_{in}/g_{m2}$.
+$$
+H(s) = \frac{V_{out}}{V_{in}} = \frac{g_{m1} + sC_F}{R_S\left[C_X C_Y + (C_X + C_Y)C_F\right]s^2 + \left[C_Y + C_F + R_S(g_{m1}C_Y + g_{m2}C_F)\right]s + g_{m1}g_{m2}R_S}.
+$$
 
-**Common mistake.** Quoting $Z_{in} = 1/g_{m1}$, the input impedance of an isolated common-gate stage, which assumes $M_1$'s drain current can change freely. Here the output has no resistive path and drives the gate of $M_2$, closing a negative-feedback loop of infinite gain that holds X at virtual ground.
+Setting $s = 0$ yields $H(0) = g_{m1}/(g_{m1}g_{m2}R_S) = +1/(g_{m2}R_S)$, consistent with the low-frequency analysis.
 
-**Common mistake.** Getting the sign wrong. $M_2$ is a PMOS with its source at $V_{DD}$: to *remove* current from X, its gate must go *up*, so the gain is $+1/(g_{m2}R_S)$, not $-1/(g_{m2}R_S)$.
-
-**Common mistake.** Misreading $M_2$ as an NMOS source follower, or giving a gain such as $g_{m1}/g_{m2}$. With $\lambda = 0$ the common-gate device carries no signal current, so $g_{m1}$ does not appear; only $M_2$ converts the input current to the output voltage.
+Sanity check with finite output resistances: If finite $r_{O1}$ and $r_{O2}$ are included in the low-frequency model, output KCL still forces the total current in the $M_1$ branch to be zero, so $V_{out} = (1 + g_{m1}r_{O1})V_X$. KCL at node X then yields $I_x/V_X = g_{m2}(1 + g_{m1}r_{O1}) + 1/r_{O2}$, whose reciprocal vanishes in the ideal $\lambda \to 0$ limit.

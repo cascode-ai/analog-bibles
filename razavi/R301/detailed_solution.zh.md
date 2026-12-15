@@ -1,79 +1,113 @@
 # 详细步骤 - R301
 
-**思路。** 当 $\lambda = \gamma = 0$ 时，每个晶体管都只是一个受控电流源，理想电流源则相当于开路。输出端没有电阻性通路，其 KCL 迫使 $M_1$ 的电流为零，从而 $v_X = 0$。再由 X 点的 KCL 可知，输入电流被 $M_2$ 吸收，由此确定 $v_{out}$。
+### 确定输入端口与小信号模型
 
-### 第 1 步 — 小信号模型（small-signal model）
+将 $R_S$ 右侧的输入节点记为 X，其小信号电压记为 $V_X$。定义经 $R_S$ 流入节点 X 的小信号端口电流为 $I_x$（在下方忽略器件电容的低频等效电路中标为 $i_{in}$），接入信号源时满足 $V_{in} = V_X + R_S I_x$。理想偏置电流源 $I_1$、$I_2$ 在小信号下开路，固定电位 $V_{DD}$ 与 $V_b$ 为交流地。所有晶体管均工作在饱和区，且题图给定 $\lambda = \gamma = 0$。
 
-把输入节点（$R_S$ 右侧）记为 X。$M_1$（栅极接 $V_b$，源极接 X，漏极接输出端）是从 X 到输出端的共栅级，$M_2$（源极接 $V_{DD}$，栅极接输出端，漏极接 X）是从输出端回到 X 的共源级（common-source stage）。环路中只有一次反相：**负反馈**。$V_{DD}$ 和 $V_b$ 为交流地，$I_1$、$I_2$ 开路：
-
-- **$M_1$：** $v_{gs1} = 0 - v_X$，因此电流 $-g_{m1}v_X$ 从输出端（漏极）流向 X（源极）。
-- **$M_2$：** $v_{gs2} = v_{out} - 0$，因此电流 $g_{m2}v_{out}$ 从 X（漏极）流向交流地；等价地说，$M_2$ 向 X 注入电流 $-g_{m2}v_{out}$。
+- NMOS $M_1$（共栅级：源极接 X、栅极接交流地 $V_b$、漏极接 $V_{out}$）：$v_{gs1} = 0 - V_X = -V_X$。其受控电流源由 $V_{out}$ 向下指向 X，大小为 $g_{m1}v_{gs1} = -g_{m1}V_X$。
+- PMOS $M_2$（共源级：源极接交流地 $V_{DD}$、栅极接 $V_{out}$、漏极接 X）：$v_{gs2} = V_{out} - 0 = V_{out}$。$V_{out}$ 升高会减小其向 X 注入的直流电流，故其受控电流源由 X 向下指向交流地，大小为 $g_{m2}v_{out} = g_{m2}V_{out}$（下方低频小信号图中标为 $g_{m2}v_{out}$，该图忽略器件电容）。
 
 <!-- diagram: diagram-01.cir -->
 
-设 $i_{in}$ 为经 $R_S$ 流入 X 的电流。
+### 低频节点电流平衡
 
-### 第 2 步 — 输出节点的 KCL 迫使 $v_X = 0$
+低频（忽略器件电容）时，输出节点除 $M_1$ 漏极外只连接开路的 $I_1$ 以及不取电流的 $M_2$ 栅极。输出端 KCL 给出
 
-在输出端，$I_1$ 开路，$M_2$ 的栅极不吸取电流，因此唯一的信号电流是 $M_1$ 的电流：
+$$
+g_{m1}v_{gs1} = -g_{m1}V_X = 0 \quad \Longrightarrow \quad V_X = 0.
+$$
 
-$$-g_{m1}v_X = 0 \quad\Longrightarrow\quad v_X = 0 .$$
+在节点 X 列写 KCL（由 $R_S$ 流入的电流加上经 $M_1$ 流来的电流等于经 $M_2$ 流出的电流）：
 
-$M_1$ 的电流不能变化，其栅极又是固定的，因此其源极电压也不能变化：输出节点的无穷大电阻使环路增益为无穷大，把 X 维持为理想的虚地（virtual ground）。因此，对任何输入电流，
+$$
+I_x + (-g_{m1}V_X) = g_{m2}V_{out} \quad \Longrightarrow \quad I_x = g_{m1}V_X + g_{m2}V_{out} = g_{m2}V_{out}.
+$$
 
-$$Z_{in} = \frac{v_X}{i_{in}} = 0 .$$
+由于对任意有限输入电流 $I_x$ 都有 $V_X = 0$，低频输入阻抗为零，输入电压 $V_{in}$ 全部降落在 $R_S$ 上（$I_x = V_{in}/R_S$），进而 $V_{out} = I_x/g_{m2}$：
 
-### 第 3 步 — 由 X 点的 KCL 求输出电压
+$$
+Z_{in}(0) = \frac{V_X}{I_x} = 0, \qquad H(0) = \frac{V_{out}}{V_{in}}\bigg|_{s=0} = +\frac{1}{g_{m2}R_S}.
+$$
 
-$i_{in}$ 从 $R_S$ 流入，$-g_{m1}v_X$ 从 $M_1$ 流入（由第 2 步知其为零），$-g_{m2}v_{out}$ 从 $M_2$ 流入；$I_2$ 开路：
+### 计入器件电容
 
-$$i_{in} - g_{m1}v_X - g_{m2}v_{out} = 0 .$$
+按第 6 章高频模型的常规约定，晶体管体端接交流地（NMOS $p$ 型衬底接地，PMOS $n$ 阱接 $V_{DD}$）。按电容两端所接节点对各寄生电容归类：
 
-代入 $v_X = 0$：
+- 节点 X 到交流地：$C_{GS1}$（栅极 $V_b$ 至源极 X）、$C_{SB1}$（源极 X 至体端）与 $C_{DB2}$（漏极 X 至体端）。
+- 输出节点 $V_{out}$ 到交流地：$C_{GD1}$（栅极 $V_b$ 至漏极 $V_{out}$）、$C_{DB1}$（漏极 $V_{out}$ 至体端）与 $C_{GS2}$（栅极 $V_{out}$ 至源极 $V_{DD}$）；由于 $M_2$ 的源极和体端均处于交流地，$C_{SB2}$ 被短路。
+- 跨接在节点 X 与 $V_{out}$ 之间：$C_{GD2}$（栅极 $V_{out}$ 至漏极 X）。
+
+定义三个归并电容：
 
 $$
 \begin{aligned}
-i_{in} - g_{m2}v_{out} &= 0\\
-v_{out} &= \frac{i_{in}}{g_{m2}}.
+C_X &= C_{GS1} + C_{SB1} + C_{DB2}, \\
+C_Y &= C_{GD1} + C_{DB1} + C_{GS2}, \\
+C_F &= C_{GD2}.
 \end{aligned}
 $$
 
-$M_2$ 必须吸收输入电流，因此它注入 X 的电流必须**减小**：其源栅电压减小，其栅极（即输出端）升高 $i_{in}/g_{m2}$，与输入电流**方向相同**。
+对地电容分别从 X 和 $V_{out}$ 抽取电流 $sC_X V_X$ 与 $sC_Y V_{out}$，跨接电容从 X 流向 $V_{out}$ 的电流为 $sC_F(V_X - V_{out})$（等价于流出 $V_{out}$ 的电流 $sC_F(V_{out} - V_X)$）。在输出端（流出电流之和为零）与节点 X（流入电流 $I_x$ 等于流出电流之和）分别列写原始 KCL 方程：
 
-### 第 4 步 — 传递函数
+$$
+-g_{m1}V_X + sC_Y V_{out} + sC_F(V_{out} - V_X) = 0,
+$$
 
-由于 $v_X = 0$，
+$$
+I_x = g_{m1}V_X + g_{m2}V_{out} + sC_X V_X + sC_F(V_X - V_{out}).
+$$
 
-$$i_{in} = \frac{V_{in} - v_X}{R_S} = \frac{V_{in}}{R_S},$$
+将两式分别按 $V_{out}$ 和 $V_X$ 合并同类项：
 
-代入 $v_{out} = i_{in}/g_{m2}$ 得：
+$$
+s(C_Y + C_F)V_{out} = (g_{m1} + sC_F)V_X \quad \Longrightarrow \quad V_{out} = \frac{g_{m1} + sC_F}{s(C_Y + C_F)}\,V_X,
+$$
 
-$$\frac{V_{out}}{V_{in}} = +\frac{1}{g_{m2}R_S}.$$
+$$
+I_x = \left[g_{m1} + s(C_X + C_F)\right]V_X + (g_{m2} - sC_F)V_{out}.
+$$
 
-该电路是一个跨阻放大器（transimpedance amplifier），跨阻为 $+1/g_{m2}$，由电流 $V_{in}/R_S$ 驱动。
+将 $V_{out}$ 代入 X 点方程并通分至公分母 $s(C_Y + C_F)$：
 
-### 第 5 步 — 用有限输出电阻验证
+$$
+I_x = \frac{\left[g_{m1} + s(C_X + C_F)\right]s(C_Y + C_F) + (g_{m2} - sC_F)(g_{m1} + sC_F)}{s(C_Y + C_F)}\,V_X.
+$$
 
-加入 $r_{O1}$（接在输出端与 X 之间）和 $r_{O2}$（从 X 到交流地）。输出端的 KCL（经 $M_1$ 和 $r_{O1}$ 流出的电流必须为零）：
+展开分子可见 $\pm C_F^2 s^2$ 与 $\pm g_{m1}C_F s$ 两组交叉项精确抵消：
 
-$$-g_{m1}v_X + \frac{v_{out} - v_X}{r_{O1}} = 0 \quad\Longrightarrow\quad v_{out} = (1 + g_{m1}r_{O1})\,v_X .$$
+$$
+\begin{aligned}
+&\left[g_{m1} + s(C_X + C_F)\right]s(C_Y + C_F) + (g_{m2} - sC_F)(g_{m1} + sC_F) \\
+&\quad = \left[C_X C_Y + (C_X + C_Y)C_F + C_F^2\right]s^2 + g_{m1}(C_Y + C_F)s \\
+&\qquad + g_{m1}g_{m2} + (g_{m2} - g_{m1})C_F s - C_F^2 s^2 \\
+&\quad = \left[C_X C_Y + (C_X + C_Y)C_F\right]s^2 + (g_{m1}C_Y + g_{m2}C_F)s + g_{m1}g_{m2}.
+\end{aligned}
+$$
 
-X 点的 KCL，其中从输出端经 $M_1$/$r_{O1}$ 流来的电流为零：
+由此得到节点 X 处的输入阻抗：
 
-$$i_{in} = g_{m2}v_{out} + \frac{v_X}{r_{O2}} = v_X\left[g_{m2}(1 + g_{m1}r_{O1}) + \frac{1}{r_{O2}}\right],$$
+$$
+Z_{in}(s) = \frac{V_X}{I_x} = \frac{s(C_Y + C_F)}{\left[C_X C_Y + (C_X + C_Y)C_F\right]s^2 + (g_{m1}C_Y + g_{m2}C_F)s + g_{m1}g_{m2}}.
+$$
 
-$$Z_{in} = \frac{1}{g_{m2}(1 + g_{m1}r_{O1}) + 1/r_{O2}}\approx\frac{1}{g_{m1}g_{m2}r_{O1}} ,$$
+当 $s \to 0$ 时，$Z_{in}(s) \approx s\,\dfrac{C_Y + C_F}{g_{m1}g_{m2}} \to 0$，低频下呈现感性输入阻抗并自然退化至 $Z_{in}(0) = 0$。
 
-当 $r_{O1}, r_{O2}\to\infty$ 时它趋于 0，证实了第 2 步的结论。
+为求传递函数 $H(s) = V_{out}/V_{in}$，将 $I_x = V_X / Z_{in}(s)$ 与 $V_X = \dfrac{s(C_Y + C_F)}{g_{m1} + sC_F}V_{out}$ 代入 $V_{in} = V_X + R_S I_x$：
 
-### 结果
+$$
+\begin{aligned}
+V_{in} &= V_X\left(1 + \frac{R_S}{Z_{in}(s)}\right) \\
+&= \frac{s(C_Y + C_F)}{g_{m1} + sC_F}\left(1 + R_S\,\frac{\left[C_X C_Y + (C_X + C_Y)C_F\right]s^2 + (g_{m1}C_Y + g_{m2}C_F)s + g_{m1}g_{m2}}{s(C_Y + C_F)}\right)V_{out} \\
+&= \frac{s(C_Y + C_F) + R_S\left\{\left[C_X C_Y + (C_X + C_Y)C_F\right]s^2 + (g_{m1}C_Y + g_{m2}C_F)s + g_{m1}g_{m2}\right\}}{g_{m1} + sC_F}\,V_{out}.
+\end{aligned}
+$$
 
-$$Z_{in} = 0, \qquad \frac{V_{out}}{V_{in}} = +\frac{1}{g_{m2}R_S}.$$
+将分母按 $s$ 的幂次合并同类项，得到传递函数：
 
-输出端的 KCL（$I_1$ 理想，$M_2$ 无栅极电流）迫使共栅器件的电流 $-g_{m1}v_X$ 为零，因此 X 是虚地。输入电流 $V_{in}/R_S$ 被 $M_2$ 吸收，这要求 $v_{out} = i_{in}/g_{m2}$。
+$$
+H(s) = \frac{V_{out}}{V_{in}} = \frac{g_{m1} + sC_F}{R_S\left[C_X C_Y + (C_X + C_Y)C_F\right]s^2 + \left[C_Y + C_F + R_S(g_{m1}C_Y + g_{m2}C_F)\right]s + g_{m1}g_{m2}R_S}.
+$$
 
-**常见错误。** 给出 $Z_{in} = 1/g_{m1}$，这是孤立共栅级的输入阻抗，它假设 $M_1$ 的漏极电流可以自由变化。而本题中输出端没有电阻性通路，并且驱动 $M_2$ 的栅极，从而闭合了一个增益为无穷大的负反馈环路，把 X 维持在虚地。
+令 $s = 0$ 得 $H(0) = g_{m1}/(g_{m1}g_{m2}R_S) = +1/(g_{m2}R_S)$，与低频分析完全一致。
 
-**常见错误。** 符号弄错。$M_2$ 是源极接 $V_{DD}$ 的 PMOS 管：要从 X **抽走**电流，其栅极必须**升高**，因此增益为 $+1/(g_{m2}R_S)$，而不是 $-1/(g_{m2}R_S)$。
-
-**常见错误。** 把 $M_2$ 误认为 NMOS 源极跟随器（source follower），或给出 $g_{m1}/g_{m2}$ 之类的增益。当 $\lambda = 0$ 时，共栅器件不流过信号电流，因此 $g_{m1}$ 不出现在结果中；只有 $M_2$ 把输入电流转换为输出电压。
+有限输出电阻校核：若在低频模型中计入有限的 $r_{O1}$、$r_{O2}$，输出端 KCL 仍迫使 $M_1$ 支路总电流为零，从而 $V_{out} = (1 + g_{m1}r_{O1})V_X$。节点 X 的 KCL 给出 $I_x/V_X = g_{m2}(1 + g_{m1}r_{O1}) + 1/r_{O2}$，其倒数在 $\lambda \to 0$ 的理想极限下趋于零。

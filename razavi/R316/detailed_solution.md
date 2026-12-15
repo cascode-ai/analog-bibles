@@ -1,134 +1,88 @@
 # Detailed solution - R316
 
-**Approach.** For differential signals the tail node is a virtual ground, so analyse one half circuit: $M_1$ drives the diode-connected PMOS $M_3$ (node X), $M_5$ mirrors $M_3$ with gain $K = 2$, and $M_5$ drives the output, loaded by the diode-connected NFET that implements $R_D$. With an ideal voltage source at the input, the gate of $M_1$ is an ac ground and there is no input pole, leaving two nodes, X and the output. Compute the bias, $g_m$'s and capacitances, estimate one pole per node, then solve the two-node circuit exactly and find the zeros.
+### 1. Bias the differential half circuit
 
-### Step 1 — Bias currents and transconductances
+By differential symmetry the tail node is at small-signal ground. Define the differential input as $V_{in,\mathrm{diff}} = V_{G1} - V_{G2} = 2v_1$ and the differential output as $V_{out,\mathrm{diff}} = V_{out1} - V_{out2} = 2V_{out}$. In the left half circuit, the ideal voltage source applies $v_1 = V_{in,\mathrm{diff}}/2$ to the gate of $M_1$. Its drain node X connects to the diode-connected PMOS $M_3$ and the gate of mirror device $M_5$. At output node Y (voltage $V_{out} = V_{out1}$), the NFET $D$ realizing $R_D$ is diode-connected with gate and drain tied to Y and source and bulk grounded. By antisymmetry, the differential transfer function equals the half-circuit ratio $H(s) = V_{out,\mathrm{diff}}/V_{in,\mathrm{diff}} = V_{out}/v_1$.
 
-$I_{SS} = 100\ \mu$A splits equally, so $M_1$ and $M_3$ carry 50 µA. $M_5$ has the same $V_{GS}$ as $M_3$ and is $K = 2$ times wider, so it carries $2\times50 = 100\ \mu$A, as does the diode NFET in series with it.
+Use nominal saturation currents without channel-length modulation: $I_1 = I_3 = I_{SS}/2 = 50\ \mu\mathrm{A}$ and $I_5 = I_D = K I_3 = 100\ \mu\mathrm{A}$. The stated dimensions are effective values. With $C_{ox} = \varepsilon_{ox}/t_{ox} \simeq 3.84\ \mathrm{fF/\mu m^2}$, Table 2.1 mobilities give $\mu_n C_{ox} \simeq 134\ \mu\mathrm{A/V^2}$ and $\mu_p C_{ox} \simeq 38.4\ \mu\mathrm{A/V^2}$. From the square-law model,
+
+$$
+V_{OV} = \sqrt{\frac{2I}{\mu C_{ox}(W/L)}}, \qquad
+g_m = \frac{2I}{V_{OV}}.
+$$
+
+For $M_1$, $g_{m1} = \sqrt{2(134\ \mu\mathrm{A/V^2})(100)(50\ \mu\mathrm{A})} \simeq 1.16\ \mathrm{mS}$. The same relation yields $g_{m3} \simeq 0.277\ \mathrm{mS}$, $g_{m5} = K g_{m3} \simeq 0.554\ \mathrm{mS}$, and $g_{mD} \simeq 1.64\ \mathrm{mS}$. The diode-connected conductances dominate both nodes: the omitted $\lambda I$ output conductances total only about $15\ \mu\mathrm{S}$ at X and $30\ \mu\mathrm{S}$ at Y, compared with $g_{m3} \simeq 277\ \mu\mathrm{S}$ and $g_{mD} \simeq 1640\ \mu\mathrm{S}$. Thus $R_D \simeq 1/g_{mD} \simeq 610\ \Omega$.
+
+### 2. Assemble the capacitances
+
+The two diode-connected voltages give $V_X = V_{DD} - |V_{TP}| - V_{OV3} \simeq 1.84\ \mathrm{V}$ and $V_Y = V_{TN} + V_{OV,D} \simeq 0.822\ \mathrm{V}$. Both diode-connected transistors are in saturation when conducting, and the mirror output transistor has $V_{SD5} = 3 - 0.822 = 2.178\ \mathrm{V} > V_{OV5} \simeq 0.361\ \mathrm{V}$. For $M_1$, the stated saturation assumption requires its DC source voltage to leave at least $V_{OV1} \simeq 0.086\ \mathrm{V}$ of drain headroom.
+
+Although external $C_L = 0$, the intrinsic device capacitances still load nodes X and Y. In saturation, $C_{GS} \simeq \tfrac{2}{3}C_{ox}WL + C_{ov}W$ and $C_{GD} \simeq C_{ov}W$, where $C_{ov}$ uses the Table 2.1 $C_{GDO}$ per unit width (assuming symmetric source/drain overlap). For example, for PMOS $M_3$ ($W_3 = 10\ \mu\mathrm{m}$, $L = 0.5\ \mu\mathrm{m}$, $C_{GDO,p} = 0.3\ \mathrm{fF/\mu m}$) and $M_5$ ($W_5 = 20\ \mu\mathrm{m}$):
+
+$$
+C_{GS3} \simeq \frac{2}{3}(3.835\ \mathrm{fF/\mu m^2})(10\ \mu\mathrm{m})(0.5\ \mu\mathrm{m}) + (0.3\ \mathrm{fF/\mu m})(10\ \mu\mathrm{m}) = 12.78 + 3.00 = 15.78\ \mathrm{fF},
+$$
+
+and $C_{GD5} = (0.3\ \mathrm{fF/\mu m})(20\ \mu\mathrm{m}) = 6.00\ \mathrm{fF}$.
+
+To estimate drain-bulk junction capacitances, assume an effective drain diffusion length $E = 1.5\ \mu\mathrm{m}$, giving area $A_D = W E$ and perimeter $P_D = 2(W + E)$. At reverse bias $V_R$,
+
+$$
+C_{DB} = \frac{C_j A_D}{(1 + V_R/P_B)^{M_J}} + \frac{C_{jsw} P_D}{(1 + V_R/P_B)^{M_{JSW}}}.
+$$
+
+For $M_1$, $V_R = V_X \simeq 1.84\ \mathrm{V}$, $A_D = 75\ \mu\mathrm{m^2}$, and $P_D = 103\ \mu\mathrm{m}$. In fF, the bottom and sidewall terms are $0.56(75)/(1 + 1.84/0.9)^{0.45}$ and $0.0035(103)/(1 + 1.84/0.9)^{0.2}$, totaling $25.74\ \mathrm{fF}$. Applying the same formulas to all four devices (with PMOS wells at $V_{DD}$ and NFET bulks at ground) yields:
+
+| Device | $V_R$ (V) | $C_{DB}$ (fF) | Relevant gate capacitances (fF) |
+|---|---:|---:|---|
+| $M_1$ | 1.84 | 25.74 | $C_{GD1}=20.00$ |
+| $M_3$ | 1.16 | 9.37 | $C_{GS3}=15.78$ |
+| $M_5$ | 2.18 | 15.34 | $C_{GS5}=31.57$, $C_{GD5}=6.00$ |
+| $D$ | 0.822 | 31.68 | $C_{GS,D}=83.92$ |
+
+The gate-to-drain capacitances of the diode-connected devices $M_3$ and $D$ are shorted. Let $C_{Xg}$ and $C_{Yg}$ denote the grounded nodal capacitance sums at X and Y (excluding the bridging capacitor $C_{GD5}$, while including $C_{GD1}$'s self-capacitance at X alongside its feedforward from the driven gate):
 
 $$
 \begin{aligned}
-g_{m1} &= \sqrt{2(134\ \mu\mathrm{A/V^2})(100)(50\ \mu\mathrm{A})} = \sqrt{1.34\times10^{-6}} = 1.16\ \mathrm{mS},\\
-g_{m3} &= \sqrt{2(38.4\ \mu\mathrm{A/V^2})(20)(50\ \mu\mathrm{A})} = \sqrt{7.68\times10^{-8}} = 0.277\ \mathrm{mS}\quad(1/g_{m3} = 3.61\ \mathrm{k\Omega}),\\
-g_{m5} &= \sqrt{2(38.4\ \mu\mathrm{A/V^2})(40)(100\ \mu\mathrm{A})} = \sqrt{3.07\times10^{-7}} = 0.554\ \mathrm{mS} = Kg_{m3},\\
-g_{mD} &= \sqrt{2(134\ \mu\mathrm{A/V^2})(100)(100\ \mu\mathrm{A})} = \sqrt{2.68\times10^{-6}} = 1.64\ \mathrm{mS}.
+C_{Xg} &= C_{GS3} + C_{GS5} + C_{DB3} + C_{DB1} + C_{GD1} \simeq 102.47\ \mathrm{fF}, \\
+C_{Yg} &= C_{DB5} + C_{GS,D} + C_{DB,D} \simeq 130.94\ \mathrm{fF}.
 \end{aligned}
 $$
 
-Without channel-length modulation the diode NFET is a resistance $1/g_{mD}$:
+### 3. Solve for poles and zeros
 
-$$R_D = \frac{1}{g_{mD}} = 611\ \Omega, \qquad g_{m5}R_D = \frac{0.554}{1.64} = 0.339 .$$
-
-### Step 2 — Low-frequency gain
-
-$M_1$ draws $g_{m1}v_{in}/2$ from X, where the diode $M_3$ presents $1/g_{m3}$, so $v_X = -g_{m1}(v_{in}/2)/g_{m3}$; $M_5$ turns $v_X$ into the current $-g_{m5}v_X$ into $R_D$:
-
-$$v_{out1} = -g_{m5}R_Dv_X = \frac{g_{m5}}{g_{m3}}\,g_{m1}R_D\,\frac{v_{in}}{2} = Kg_{m1}R_D\,\frac{v_{in}}{2}.$$
-
-The other half gives the opposite, so the differential gain is
-
-$$|A_v| = Kg_{m1}R_D = \frac{2g_{m1}}{g_{mD}} = \frac{2(1.16)}{1.64} = 1.41 .$$
-
-### Step 3 — Device capacitances
-
-In saturation $C_{GS} = \tfrac23WLC_{ox} + WC_{ov}$ and $C_{GD} = WC_{ov}$; $C_{DB} = WEC_j + 2(W + E)C_{jsw}$, with $C_{jsw} = 0.0035\ \mathrm{fF/\mu m}$ (NMOS) or $0.0032\ \mathrm{fF/\mu m}$ (PMOS).
-
-| Device | $W$ (µm) | $C_{GS}$ (fF) | $C_{GD}$ (fF) | $C_{DB}$ (fF) |
-|---|---|---|---|---|
-| $M_1$ (NMOS) | 50 | $64 + 20 = 84.0$ | 20.0 | $42.0 + 0.36 = 42.4$ |
-| $M_3$ (PMOS) | 10 | $12.8 + 3 = 15.8$ | 3.0 (shorted) | $14.1 + 0.07 = 14.2$ |
-| $M_5$ (PMOS) | 20 | $25.6 + 6 = 31.6$ | 6.0 | $28.2 + 0.14 = 28.3$ |
-| Diode NFET | 50 | 84.0 | 20.0 (shorted) | 42.4 |
-
-For example, $C_{GS3} = \tfrac23(10)(0.5)(3.84) + (10)(0.3) = 12.8 + 3.0 = 15.8$ fF and $C_{DB5} = (20)(1.5)(0.94) + 2(21.5)(0.0032) = 28.2 + 0.14 = 28.3$ fF.
-
-### Step 4 — Which capacitances sit at which node
-
-$V_{DD}$, ground, the tail node and the gate of $M_1$ (ideal voltage source) are all ac grounds.
-
-**Node X** (drain of $M_1$; gates of $M_3$, $M_5$; drain of $M_3$): $C_{GS3}$, $C_{GS5}$ and $C_{DB3}$ go to $V_{DD}$, $C_{DB1}$ to ground and $C_{GD1}$ to the gate of $M_1$ (ac ground); $C_{GD3}$ is shorted; $C_{GD5}$ bridges X and the output.
-
-$$C_{Xg} = 15.8 + 31.6 + 14.2 + 42.4 + 20.0 = 123.9\ \mathrm{fF}\ \text{(grounded part)}.$$
-
-**Output node** (drain of $M_5$; gate and drain of the diode NFET): $C_{DB5}$ goes to $V_{DD}$, and the diode NFET's $C_{GS,D}$ and $C_{DB,D}$ to ground; its $C_{GD}$ is shorted.
-
-$$C_{Yg} = 28.3 + 84.0 + 42.4 = 154.7\ \mathrm{fF}\ \text{(grounded part)}.$$
-
-### Step 5 — Pole estimates, one per node
-
-**Node X.** Resistance $1/g_{m3}$; $C_{GD5}$ is Miller-multiplied by $1 + g_{m5}R_D = 1.34$ (the gain from X to the output is only $-0.339$):
-
-$$C_X = 123.9 + 1.34(6.0) = 132\ \mathrm{fF},\qquad \omega_X = \frac{g_{m3}}{C_X} = \frac{0.277\ \mathrm{mS}}{132\ \mathrm{fF}} = 2.1\times10^{9}\ \mathrm{rad/s}\ \ (0.33\ \mathrm{GHz}).$$
-
-**Output node.** Resistance $R_D = 1/g_{mD}$, counting $C_{GD5}$ once:
-
-$$C_{out}\approx154.7 + 6.0 = 161\ \mathrm{fF},\qquad \omega_{out} = \frac{g_{mD}}{C_{out}} = \frac{1.64\ \mathrm{mS}}{161\ \mathrm{fF}} = 1.0\times10^{10}\ \mathrm{rad/s}\ \ (1.6\ \mathrm{GHz}).$$
-
-(A Miller factor of about 4 on $C_{GD5}$ at the output would change this by only about 10 %; Step 6 settles the value.)
-
-X has the large resistance $1/g_{m3} = 3.6\ \mathrm{k\Omega}$ (a narrow, low-current PMOS diode), against 611 Ω at the output, so the **mirror pole at X is dominant**; with $M_5$'s gain only 0.34, the Miller effect of $C_{GD5}$ is minor.
-
-### Step 6 — Exact two-node solution
+The small-signal half circuit matches the node and element labels below ($v_1$, $V_X$, $V_{out}$, $C_{GD1}$, $C_{GD5}$, $C_{Xg}$, and $C_{Yg}$):
 
 <!-- diagram: diagram-01.cir -->
 
-Let $v_1 = v_{in}/2$, and put the bridging $C_{GD5}$ into the node totals: $C_X = C_{Xg} + C_{GD5} = 129.9$ fF and $C_Y = C_{Yg} + C_{GD5} = 160.7$ fF. KCL at X ($M_3$ draws $g_{m3}V_X$, $M_1$ draws $g_{m1}v_1$) and at the output ($M_5$ draws $g_{m5}V_X$ toward $V_{DD}$, the diode NFET $g_{mD}V_{out}$):
-
-$$(g_{m3} + C_Xs)V_X - C_{GD5}s\,V_{out} = -g_{m1}v_1 ,$$
-
-$$(g_{m5} - C_{GD5}s)V_X + (g_{mD} + C_Ys)V_{out} = 0 .$$
-
-The poles are the roots of the determinant
-
-$$D(s) = (g_{m3} + C_Xs)(g_{mD} + C_Ys) + C_{GD5}s\,(g_{m5} - C_{GD5}s) = as^2 + bs + c,$$
+Define the total nodal self-capacitances $C_X = C_{Xg} + C_{GD5} \simeq 108.47\ \mathrm{fF}$ and $C_Y = C_{Yg} + C_{GD5} \simeq 136.94\ \mathrm{fF}$. Writing KCL at node X and output node Y ($V_{out}$) gives
 
 $$
 \begin{aligned}
-a &= C_XC_Y - C_{GD5}^2 = (129.9)(160.7) - 36\ \mathrm{fF^2} = 2.084\times10^{-26}\ \mathrm{F^2},\\
-b &= g_{m3}C_Y + g_{mD}C_X + g_{m5}C_{GD5} = (4.45 + 21.27 + 0.33)\times10^{-17} = 2.606\times10^{-16}\ \mathrm{S\,F},\\
-c &= g_{m3}g_{mD} = (0.277\ \mathrm{mS})(1.64\ \mathrm{mS}) = 4.537\times10^{-7}\ \mathrm{S^2}.
+(g_{m3} + sC_X)V_X - sC_{GD5}V_{out} &= (sC_{GD1} - g_{m1})v_1, \\
+(g_{m5} - sC_{GD5})V_X + (g_{mD} + sC_Y)V_{out} &= 0.
 \end{aligned}
 $$
 
+Eliminating $V_X$ yields the transfer function
+
 $$
-\begin{aligned}
-s_{1,2} &= \frac{-b\pm\sqrt{b^2 - 4ac}}{2a} = \frac{-2.606\times10^{-16}\pm\sqrt{6.790\times10^{-32} - 3.783\times10^{-32}}}{4.169\times10^{-26}}\\
-&= \frac{-2.606\times10^{-16}\pm1.734\times10^{-16}}{4.169\times10^{-26}},\\
-|s_1| &= 2.09\times10^{9}\ \mathrm{rad/s}\ (0.333\ \mathrm{GHz}), \qquad |s_2| = 1.04\times10^{10}\ \mathrm{rad/s}\ (1.66\ \mathrm{GHz}),
-\end{aligned}
+H(s) = \frac{V_{out,\mathrm{diff}}}{V_{in,\mathrm{diff}}} = \frac{V_{out}}{v_1} = \frac{(g_{m1} - sC_{GD1})(g_{m5} - sC_{GD5})}{D(s)},
 $$
 
-in close agreement with the node estimates of Step 5.
+where
 
-### Step 7 — The zeros
+$$
+D(s) = (g_{m3} + sC_X)(g_{mD} + sC_Y) + sC_{GD5}(g_{m5} - sC_{GD5}) = (C_X C_Y - C_{GD5}^2)s^2 + (g_{m3}C_Y + g_{mD}C_X + g_{m5}C_{GD5})s + g_{m3}g_{mD}.
+$$
 
-By Cramer's rule,
+Substituting $C_X = 108.47\ \mathrm{fF}$, $C_Y = 136.94\ \mathrm{fF}$, and $C_{GD5} = 6.00\ \mathrm{fF}$ gives coefficients of $s^2$, $s$, and $1$ equal to $1.482\times 10^{-26}\ \mathrm{F^2}$, $2.190\times 10^{-16}\ \mathrm{S\cdot F}$, and $4.538\times 10^{-7}\ \mathrm{S^2}$. The two roots are approximately $s_{p1} \approx -2.49\times 10^9\ \mathrm{rad/s}$ ($0.40\ \mathrm{GHz}$) and $s_{p2} \approx -1.23\times 10^{10}\ \mathrm{rad/s}$ ($1.96\ \mathrm{GHz}$). Mirror node X has the larger small-signal resistance $1/g_{m3} \simeq 3.61\ \mathrm{k\Omega}$ and therefore sets the dominant pole. Using zero-bias junction capacitances for comparison yields $0.33\ \mathrm{GHz}$ and $1.66\ \mathrm{GHz}$, showing the sensitivity of the pole estimate to junction geometry and reverse bias. Because the input is driven by an ideal voltage source, there is no independent input-node pole.
 
-$$V_{out} = \frac{g_{m1}v_1\,(g_{m5} - C_{GD5}s)}{D(s)} .$$
+The numerator factors vanish at two positive real (RHP) zeros:
 
-**Zero from $C_{GD5}$:** the feedforward current from X through $C_{GD5}$ cancels $M_5$'s current at
+$$
+s_{z1} = +\frac{g_{m1}}{C_{GD1}} \approx +5.79\times 10^{10}\ \mathrm{rad/s}\ (9.22\ \mathrm{GHz}), \qquad
+s_{z2} = +\frac{g_{m5}}{C_{GD5}} \approx +9.23\times 10^{10}\ \mathrm{rad/s}\ (14.7\ \mathrm{GHz}).
+$$
 
-$$s_{z1} = +\frac{g_{m5}}{C_{GD5}} = \frac{0.554\ \mathrm{mS}}{6.0\ \mathrm{fF}} = +9.2\times10^{10}\ \mathrm{rad/s}\ \ (15\ \mathrm{GHz}).$$
-
-**Zero from $C_{GD1}$:** $C_{GD1}$ also feeds the input forward to X, so the drive into X is $(g_{m1} - C_{GD1}s)v_1$ instead of $g_{m1}v_1$:
-
-$$s_{z2} = +\frac{g_{m1}}{C_{GD1}} = \frac{1.16\ \mathrm{mS}}{20\ \mathrm{fF}} = +5.8\times10^{10}\ \mathrm{rad/s}\ \ (9.2\ \mathrm{GHz}).$$
-
-Both are right-half-plane zeros, far above the two poles. The complete half-circuit transfer function is
-
-$$\frac{V_{out1}}{v_{in}/2} = \frac{(g_{m1} - C_{GD1}s)(g_{m5} - C_{GD5}s)}{(g_{m3} + C_Xs)(g_{mD} + C_Ys) + C_{GD5}s(g_{m5} - C_{GD5}s)},$$
-
-whose dc value $g_{m1}g_{m5}/(g_{m3}g_{mD}) = 1.41$ matches Step 2.
-
-### Result
-
-- Low-frequency differential gain: $Kg_{m1}R_D = 2g_{m1}/g_{mD}\approx1.41$, with $R_D = 1/g_{mD} = 611\ \Omega$.
-- **Poles:** mirror node X, $\omega_X\approx g_{m3}/C_X\approx2.1\times10^9$ rad/s (≈ 0.33 GHz), dominant; output node, $\omega_{out}\approx g_{mD}/C_{out}\approx1.0\times10^{10}$ rad/s (≈ 1.6 GHz). The exact two-node solution gives $2.09\times10^9$ rad/s (0.333 GHz) and $1.04\times10^{10}$ rad/s (1.66 GHz).
-- **Zeros:** right-half-plane zeros at $g_{m5}/C_{GD5}\approx9.2\times10^{10}$ rad/s (≈ 15 GHz) and $g_{m1}/C_{GD1}\approx5.8\times10^{10}$ rad/s (≈ 9 GHz).
-- No input pole, because the amplifier is driven by an ideal voltage source.
-
-**Common mistake.** Adding an input pole. With an ideal voltage source at the gates, $C_{GS1}$ creates no pole, and $C_{GD1}$ acts as a grounded capacitance at X plus a feedforward path (the zero at $g_{m1}/C_{GD1}$).
-
-**Common mistake.** Using $r_O$-type resistances, e.g. $R_D = r_O$ of the NFET or $r_O$ at the mirror node. Both nodes are loaded by diode-connected devices, so their resistances are $1/g_{mD} = 611\ \Omega$ and $1/g_{m3} = 3.6\ \mathrm{k\Omega}$.
-
-**Common mistake.** Placing the $C_{GD5}$ zero in the left half plane. $C_{GD5}$ passes the signal from X to the output without inversion while $M_5$ inverts it, so they cancel at $s = +g_{m5}/C_{GD5}$.
+At each zero, direct capacitive feedforward through $C_{GD1}$ or $C_{GD5}$ cancels the corresponding transconductance current at positive real $s$. At DC ($s = 0$), the transfer function reduces to $H(0) = g_{m1}g_{m5}/(g_{m3}g_{mD}) = g_{m1}K R_D \simeq +1.41$.

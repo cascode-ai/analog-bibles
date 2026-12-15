@@ -1,4 +1,18 @@
-$$C_{in} \approx \frac{C_{GS}}{1 + g_mR_S} + C_{GD}\left(1 + \frac{g_mR_D}{1 + g_mR_S}\right)$$
-- 源极以增益 $A_S = \dfrac{g_mR_S}{1 + g_mR_S}$ 跟随栅极，因此由密勒定理（Miller's theorem），$C_{GS}$ 在栅极处表现为 $C_{GS}(1 - A_S) = C_{GS}/(1 + g_mR_S)$（与源极跟随器一样的自举作用）。
-- 从栅极到漏极的增益为 $-g_mR_D/(1 + g_mR_S)$，因此 $C_{GD}$ 经密勒效应（Miller effect）倍增 $1 + g_mR_D/(1 + g_mR_S)$ 倍。
-- 这里使用的是低频增益，即采用密勒近似（Miller approximation）。若计入体效应，$C_{GS}$ 项将变为 $C_{GS}(1 + g_{mb}R_S)/[1 + (g_m + g_{mb})R_S]$。
+# R320 参考答案
+
+作低频估算时忽略 $g_{mb}$ 与 $1/r_O$。先将电容开路求增益，得 $A_S=v_S/v_{in}=g_mR_S/(1+g_mR_S)$、$A_D=v_D/v_{in}=-g_mR_D/(1+g_mR_S)$。栅端所见电容为 $(1-A_S)C_{GS}+(1-A_D)C_{GD}$，即
+
+$$
+C_{in}\simeq
+\frac{C_{GS}}{1+g_mR_S}
++C_{GD}\!\left(1+\frac{g_mR_D}{1+g_mR_S}\right).
+$$
+
+源极的正增益自举 $C_{GS}$，漏极负增益的幅值减小，使 $C_{GD}$ 的密勒倍增减弱。
+
+## 评分说明
+
+- +2：给出两个电容项及正确的源极和漏极增益因子。
+- +1：$C_{GS}$ 项正确，但对 $C_{GD}$ 使用无负反馈时的因子 $1+g_mR_D$，或明确限定只算 $C_{GS}$ 的贡献。
+- 0：仅定性说明 $C_{GS}$ 减小。
+- -2（作为事实断言）：把 $C_{GS}$ 乘以 $1+g_mR_S$，断言源极负反馈对它无影响，或把 $C_{GD}$ 除以增益。

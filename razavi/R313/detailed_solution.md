@@ -1,126 +1,90 @@
 # Detailed solution - R313
 
-**Approach.** Compute $g_m$ and the device capacitances and lump them into $C_S$ (source node) and $C_D$ (drain node). With $\lambda = 0$ and the gate at ac ground, no capacitor bridges the common-gate (CG) stage's input and output, so KCL at the two nodes gives an exactly factored transfer function, one pole per node. Then analyse the common-source (CS) stage built from the same parts, whose $C_{GD}$ bridges input and output (Miller effect), and compare.
+### Bias and capacitance assumptions
 
-### Step 1 — Transconductance and device capacitances
+The gate at fixed bias $V_b$ and the body are AC grounds. Use the listed effective dimensions $W = 50\ \mu\mathrm{m}$, $L = 0.5\ \mu\mathrm{m}$ and the long-channel saturation square law. With $\epsilon_{ox} \simeq 3.9\epsilon_0$ and the listed $t_{ox} = 9\ \mathrm{nm}$,
 
-With $W/L = 50/0.5 = 100$:
+$$
+C_{ox} = \frac{\epsilon_{ox}}{t_{ox}} \simeq 3.84\ \mathrm{fF/\mu m^2},
+\qquad
+g_m = \sqrt{2\mu_n C_{ox}(W/L)_1 I_D} \simeq 5.18\ \mathrm{mS}.
+$$
 
-$$g_m = \sqrt{2\,(134\ \mu\mathrm{A/V^2})(100)(1\ \mathrm{mA})} = \sqrt{26.8\times10^{-6}}\ \mathrm{A/V} = 5.18\ \mathrm{mS}, \qquad \frac{1}{g_m} = 193\ \Omega .$$
+The given $I_D = 1\ \mathrm{mA}$ and $R_D = 2\ \mathrm{k\Omega}$ set $V_{D,Q} = V_{DD} - I_D R_D = 1\ \mathrm{V}$. The DC source voltage is unspecified. For a grounded bulk, saturation requires $1\ \mathrm{V} - V_{S,Q} \ge V_{ov} = 2I_D/g_m \simeq 0.386\ \mathrm{V}$. A DC bias with $V_{S,Q} = 0$ is used below as an example meeting this condition. The body transconductance is
 
-In saturation, $C_{GS}$ is $\tfrac23WLC_{ox}$ plus the overlap $WC_{ov}$, and $C_{GD}$ is the overlap only:
+$$
+g_{mb} = \frac{\gamma g_m}{2\sqrt{\Phi + V_{SB}}}, \qquad \Phi = 2\Phi_F.
+$$
 
-$$C_{GS} = \tfrac23(50)(0.5)(3.84)\ \mathrm{fF} + (50)(0.4)\ \mathrm{fF} = 64 + 20 = 84\ \mathrm{fF}, \qquad C_{GD} = (50\ \mu\mathrm{m})(0.4\ \mathrm{fF/\mu m}) = 20\ \mathrm{fF}.$$
+For $V_{SB} = 0$, $g_{mb} \simeq 1.23\ \mathrm{mS}$ and $g_m + g_{mb} \simeq 6.41\ \mathrm{mS}$. Setting $\lambda = 0$ sets the channel output conductance to zero.
 
-The source and drain regions are $W\times E = 50\times1.5\ \mu\mathrm{m}^2$ with perimeter $2(W + E) = 103\ \mu$m, and $C_{jsw} = 0.35\times10^{-11}\ \mathrm{F/m} = 0.0035\ \mathrm{fF/\mu m}$:
+Use $C_{GD} = W C_{GDO} = 20\ \mathrm{fF}$ and $C_{GS} = \tfrac{2}{3}W L C_{ox} + W C_{GSO} \simeq 84.0\ \mathrm{fF}$, approximating the unlisted $C_{GSO}$ by $C_{GDO}$. For either source or drain junction with reverse voltage $V_R$, area $A$, and perimeter $P$,
 
-$$C_{SB} = C_{DB} = (75\ \mu\mathrm{m^2})(0.56\ \mathrm{fF/\mu m^2}) + (103\ \mu\mathrm{m})(0.0035\ \mathrm{fF/\mu m}) = 42.0 + 0.36 = 42.4\ \mathrm{fF}.$$
+$$
+C_j(V_R) = \frac{A C_J}{(1 + V_R/P_B)^{M_J}} + \frac{P C_{JSW}}{(1 + V_R/P_B)^{M_{JSW}}}.
+$$
 
-### Step 2 — Transfer function of the CG stage
+No junction diffusion length is specified in the problem statement. Adopting an illustrative rectangular diffusion of length $E = 1.5\ \mu\mathrm{m}$ and width $W = 50\ \mu\mathrm{m}$ gives $A = 75\ \mu\mathrm{m}^2$ and $P = 103\ \mu\mathrm{m}$. The Table 2.1 densities then yield $C_{SB}(0) \simeq 42.4\ \mathrm{fF}$ and $C_{DB}(1\ \mathrm{V}) \simeq 30.3\ \mathrm{fF}$, so $C_S = C_{GS} + C_{SB} \simeq 126.3\ \mathrm{fF}$ and $C_D = C_{GD} + C_{DB} \simeq 50.3\ \mathrm{fF}$.
 
-The gate is at $V_b$ (ac ground) and the bulk is grounded, so $C_{GS}$ and $C_{SB}$ load the source and $C_{GD}$ and $C_{DB}$ load the drain:
+### Solve the common-gate stage
 
-$$C_S = C_{GS} + C_{SB} = 84 + 42.4 = 126.4\ \mathrm{fF}, \qquad C_D = C_{GD} + C_{DB} = 20 + 42.4 = 62.4\ \mathrm{fF}.$$
+The incremental drain-to-source current is $-(g_m + g_{mb})V_S$. With $C_S = C_{GS} + C_{SB}$ and $C_D = C_{GD} + C_{DB}$ to AC ground as in Fig. 6.31, KCL at the source and drain nodes gives
 
-No capacitance connects the source to the drain, so there is **no Miller effect**. The transistor carries $g_mv_{gs} = g_m(0 - V_S) = -g_mV_S$ from the drain (output) to the source S, independent of $V_{out}$ ($\lambda = 0$, no body effect). KCL at S and at the output:
+$$
+\frac{V_{in} - V_S}{R_S} = (g_m + g_{mb} + sC_S)V_S, \qquad
+\left(\frac{1}{R_D} + sC_D\right)V_{out} = (g_m + g_{mb})V_S.
+$$
 
-$$\frac{V_{in} - V_S}{R_S} - g_mV_S = C_Ss\,V_S\quad\Longrightarrow\quad V_{in} = V_S\left(1 + g_mR_S + R_SC_Ss\right),$$
+Because $V_{out}$ does not feed back into the source equation ($\lambda = 0$ and $C_{GD}$ connects to the AC-grounded gate), the transfer function factors directly into two independent real poles:
 
-$$-\frac{V_{out}}{R_D} = C_Ds\,V_{out} - g_mV_S\quad\Longrightarrow\quad V_{out} = \frac{g_mR_D}{1 + R_DC_Ds}\,V_S .$$
+$$
+\frac{V_{out}}{V_{in}}(s) = \frac{(g_m + g_{mb})R_D}{\left[1 + (g_m + g_{mb})R_S + sR_S C_S\right](1 + sR_D C_D)}.
+$$
 
-Combining:
+Reading off the low-frequency gain and pole locations:
 
-$$\frac{V_{out}}{V_{in}} = \frac{g_mR_D}{\left(1 + g_mR_S + R_SC_Ss\right)\left(1 + R_DC_Ds\right)} = \frac{g_mR_D}{1 + g_mR_S}\cdot\frac{1}{\left(1 + \dfrac{s}{\omega_{in}}\right)\left(1 + \dfrac{s}{\omega_{out}}\right)}.$$
+$$
+A_0 = \frac{(g_m + g_{mb})R_D}{1 + (g_m + g_{mb})R_S}, \qquad
+s_S = -\frac{g_m + g_{mb} + 1/R_S}{C_S}, \qquad
+s_D = -\frac{1}{R_D C_D}.
+$$
 
-Since the output never feeds back to the input, the two poles are **exact**.
+For the example including body effect and reverse-biased drain junction ($g_m + g_{mb} = 6.41\ \mathrm{mS}$, $C_S = 126.3\ \mathrm{fF}$, $C_D = 50.3\ \mathrm{fF}$), the gain is $+1.73$, and the poles are $s_S = -5.87\times 10^{10}\ \mathrm{rad/s}$ and $s_D = -9.94\times 10^9\ \mathrm{rad/s}$, corresponding via $f = |s|/(2\pi)$ to $9.34\ \mathrm{GHz}$ and $1.58\ \mathrm{GHz}$. If both junctions are approximated by their zero-bias values and $g_{mb}$ is neglected ($g_m = 5.18\ \mathrm{mS}$, $C_S = 126.3\ \mathrm{fF}$, $C_D = 62.4\ \mathrm{fF}$), the same formulas yield $A_0 = +1.68$, $f_S = 7.79\ \mathrm{GHz}$, and $f_D = 1.28\ \mathrm{GHz}$.
 
-### Step 3 — CG numbers
+### Compare with the same-device common-source stage
 
-**Low-frequency gain:**
-
-$$A_0 = \frac{g_mR_D}{1 + g_mR_S} = \frac{(5.18\ \mathrm{mS})(2\ \mathrm{k\Omega})}{1 + (5.18\ \mathrm{mS})(1\ \mathrm{k\Omega})} = \frac{10.35}{6.18} = 1.68 .$$
-
-$R_S$ and the input resistance $1/g_m = 193\ \Omega$ form a divider that passes only $1/6.18$ of $V_{in}$ to the source.
-
-**Input pole** (the source sees $R_S\parallel(1/g_m)$):
-
-$$\omega_{in} = \frac{1 + g_mR_S}{R_SC_S} = \frac{g_m + 1/R_S}{C_S} = \frac{6.18\ \mathrm{mS}}{126.4\ \mathrm{fF}} = 4.89\times10^{10}\ \mathrm{rad/s}\quad(f = 7.8\ \mathrm{GHz}).$$
-
-**Output pole** (the dominant one):
-
-$$\omega_{out} = \frac{1}{R_DC_D} = \frac{1}{(2\ \mathrm{k\Omega})(62.4\ \mathrm{fF})} = 8.02\times10^{9}\ \mathrm{rad/s}\quad(f = 1.28\ \mathrm{GHz}).$$
-
-### Step 4 — The comparison CS stage
-
-Now $R_S$ is in series with the gate and the source is grounded, which removes $C_{SB}$. The remaining capacitances are $C_{GS} = 84$ fF (gate to ground), $C_{GD} = 20$ fF (gate to drain, **bridging input and output**) and $C_{DB} = 42.4$ fF (drain to ground).
+The textbook comparison refers to the common-source stage of 1st-edition Problem 6.9 (renumbered as Problem 6.3 in the 2nd edition, where Problem 6.9 was reassigned to a different exercise), which uses the same device and resistor values ($(W/L)_1 = 50/0.5$, $I_{D1} = 1\ \mathrm{mA}$, $R_D = 2\ \mathrm{k\Omega}$, $R_S = 1\ \mathrm{k\Omega}$) and is evaluated here with $\lambda = 0$ for an apples-to-apples comparison. Its source is grounded, $R_S$ drives the gate, and $C_{GD}$ bridges gate and drain:
 
 <!-- diagram: diagram-01.cir -->
 
-KCL at the gate and drain gives the standard CS result
-
-$$\frac{V_{out}}{V_{in}} = \frac{(C_{GD}s - g_m)R_D}{R_SR_D\xi s^2 + \left[R_S(1 + g_mR_D)C_{GD} + R_SC_{GS} + R_D(C_{GD} + C_{DB})\right]s + 1},$$
-
-with $\xi = C_{GS}C_{GD} + C_{GS}C_{DB} + C_{GD}C_{DB}$.
-
-**Gain:** $A_0 = -g_mR_D = -(5.18\ \mathrm{mS})(2\ \mathrm{k\Omega}) = -10.4$.
-
-**Coefficients:**
+At DC the gate draws no current, so the low-frequency gain is $A_0 = -g_m R_D \simeq -10.4$. To find the poles, write KCL at the gate and drain nodes:
 
 $$
 \begin{aligned}
-\xi &= (84)(20) + (84)(42.4) + (20)(42.4)\ \mathrm{fF^2} = 1680 + 3558 + 847 = 6085\ \mathrm{fF^2},\\
-R_SR_D\xi &= (1\ \mathrm{k\Omega})(2\ \mathrm{k\Omega})(6.085\times10^{-27}\ \mathrm{F^2}) = 1.217\times10^{-20}\ \mathrm{s^2},\\
-R_S(1 + g_mR_D)C_{GD} &= (1\ \mathrm{k\Omega})(11.35)(20\ \mathrm{fF}) = 227\ \mathrm{ps},\\
-R_SC_{GS} &= (1\ \mathrm{k\Omega})(84\ \mathrm{fF}) = 84\ \mathrm{ps},\\
-R_D(C_{GD} + C_{DB}) &= (2\ \mathrm{k\Omega})(62.4\ \mathrm{fF}) = 125\ \mathrm{ps},\\
-\text{sum} &= 436\ \mathrm{ps}.
+\frac{V_{in} - V_G}{R_S} &= sC_{GS}V_G + sC_{GD}(V_G - V_{out}), \\
+0 &= g_m V_G + \left(\frac{1}{R_D} + sC_{DB}\right)V_{out} + sC_{GD}(V_{out} - V_G).
 \end{aligned}
 $$
 
-**Poles** (roots of $1.217\times10^{-20}s^2 + 4.36\times10^{-10}s + 1 = 0$):
+Eliminating $V_G$ yields the normalized denominator $1 + bs + as^2$, where
 
 $$
 \begin{aligned}
-s_{1,2} &= \frac{-4.36\times10^{-10}\pm\sqrt{(4.36\times10^{-10})^2 - 4(1.217\times10^{-20})}}{2(1.217\times10^{-20})}\\
-&= \frac{-4.36\times10^{-10}\pm\sqrt{1.413\times10^{-19}}}{2.434\times10^{-20}} = \frac{-4.36\times10^{-10}\pm3.76\times10^{-10}}{2.434\times10^{-20}},\\
-|s_1| &= 2.46\times10^{9}\ \mathrm{rad/s}\ (0.39\ \mathrm{GHz}), \qquad |s_2| = 3.33\times10^{10}\ \mathrm{rad/s}\ (5.3\ \mathrm{GHz}).
+a &= R_S R_D\left[C_{GS}C_{GD} + (C_{GS} + C_{GD})C_{DB}\right], \\
+b &= R_S C_{GS} + R_S(1 + g_m R_D)C_{GD} + R_D(C_{GD} + C_{DB}), \\
+s_{1,2} &= \frac{-b \pm \sqrt{b^2 - 4a}}{2a}.
 \end{aligned}
 $$
 
-**Zero:** $s_z = +g_m/C_{GD} = 5.18\ \mathrm{mS}/20\ \mathrm{fF} = 2.59\times10^{11}$ rad/s (41 GHz), in the right half plane.
+Substituting the reverse-biased values ($R_S = 1\ \mathrm{k\Omega}$, $R_D = 2\ \mathrm{k\Omega}$, $g_m R_D = 10.37$, $C_{GS} \simeq 84.0\ \mathrm{fF}$, $C_{GD} = 20\ \mathrm{fF}$, $C_{DB} \simeq 30.3\ \mathrm{fF}$) gives
 
-The dominant pole is set mainly by $R_S(1 + g_mR_D)C_{GD}$: $C_{GD}$ is Miller-multiplied by $1 + g_mR_D = 11.4$.
+$$
+\begin{aligned}
+b &\simeq (1\ \mathrm{k\Omega})(84.0\ \mathrm{fF}) + (1\ \mathrm{k\Omega})(1 + 10.37)(20\ \mathrm{fF}) + (2\ \mathrm{k\Omega})(50.3\ \mathrm{fF}) \\
+&\simeq 84.0\ \mathrm{ps} + 227.3\ \mathrm{ps} + 100.6\ \mathrm{ps} \simeq 412\ \mathrm{ps} = 4.12\times 10^{-10}\ \mathrm{s},
+\end{aligned}
+$$
 
-### Step 5 — Comparison
+and $a \simeq 9.66\times 10^{-21}\ \mathrm{s^2}$, yielding pole frequencies of $0.41\ \mathrm{GHz}$ and $6.37\ \mathrm{GHz}$. Using the zero-bias drain capacitance $C_{DB} \simeq 42.4\ \mathrm{fF}$ increases $R_D(C_{GD} + C_{DB})$ to $124.8\ \mathrm{ps}$ ($b \simeq 436\ \mathrm{ps}$, $a \simeq 1.22\times 10^{-20}\ \mathrm{s^2}$), giving $0.39\ \mathrm{GHz}$ and $5.31\ \mathrm{GHz}$.
 
-| | CG stage | CS stage |
-|---|---|---|
-| Low-frequency gain | $+1.68$ | $-10.4$ |
-| Dominant pole | 1.28 GHz (output) | 0.39 GHz (Miller, input) |
-| Second pole | 7.8 GHz (input) | 5.3 GHz |
-| Zero | none | RHP, 41 GHz |
-| Gain × dominant-pole frequency | ≈ 2.1 GHz | ≈ 4.1 GHz |
-
-- **Gain.** The CS gain is larger by the factor $1 + g_mR_S = 6.2$, because the CG stage's low input resistance $1/g_m$ loads the source resistance.
-- **Bandwidth.** Without Miller multiplication, the CG stage's lowest pole (1.28 GHz) is about 3.3 times higher than the CS stage's dominant pole (0.39 GHz).
-- **Overall.** The CG stage trades gain for bandwidth; here its gain–bandwidth product is actually lower, so it is attractive for its wide bandwidth and non-inverting, low-input-impedance behaviour, not for raw gain.
-
-With the body effect, $g_m$ would become $g_m + g_{mb}$ in the CG gain (numerator and denominator) and in the input pole, raising the gain slightly and the input pole more noticeably; the problem asks us to neglect it.
-
-### Result
-
-**CG stage** ($g_m = 5.18$ mS, $C_S = C_{GS} + C_{SB} = 126.4$ fF, $C_D = C_{GD} + C_{DB} = 62.4$ fF):
-
-$$\frac{V_{out}}{V_{in}} = \frac{g_mR_D}{1 + g_mR_S}\cdot\frac{1}{(1 + s/\omega_{in})(1 + s/\omega_{out})},$$
-
-- low-frequency gain $g_mR_D/(1 + g_mR_S)\approx1.68$;
-- input pole $\omega_{in} = (g_m + 1/R_S)/C_S\approx4.9\times10^{10}$ rad/s (≈ 7.8 GHz);
-- output pole $\omega_{out} = 1/(R_DC_D)\approx8.0\times10^{9}$ rad/s (≈ 1.28 GHz); both exact for $\lambda = 0$.
-
-**CS stage with the same parts:** gain $-g_mR_D\approx-10.4$ (about 6.2 times larger); poles ≈ $2.5\times10^9$ rad/s (0.39 GHz) and ≈ $3.3\times10^{10}$ rad/s (5.3 GHz), with a right-half-plane zero at $g_m/C_{GD}\approx41$ GHz. The CS dominant pole is about 3 times lower because of the Miller-multiplied $C_{GD}$; the CG stage gives up gain for bandwidth.
-
-**Common mistake.** Computing the input pole with $R_S$ alone, $1/(R_SC_S)\approx1.26$ GHz. The source also sees $1/g_m = 193\ \Omega$ in parallel with $R_S$, so the pole is $(g_m + 1/R_S)/C_S$, more than six times higher.
-
-**Common mistake.** Quoting the CG gain as $g_mR_D = 10.4$, ignoring the divider formed by $R_S$ and the low input resistance $1/g_m$; the gain is $g_mR_D/(1 + g_mR_S)$.
-
-**Common mistake.** Applying Miller multiplication to the CG stage, or omitting the junction capacitances. In the CG stage $C_{GD}$ goes to the ac-grounded gate and simply adds to $C_D$; dropping $C_{SB}$ and $C_{DB}$ would put the poles near 11.7 GHz and 4 GHz, far too high.
+Notice that the Miller term $R_S(1 + g_m R_D)C_{GD} \simeq 227\ \mathrm{ps}$ alone accounts for more than half of $b$ and pushes the common-source dominant pole down to $\sim 0.4\ \mathrm{GHz}$. In the common-gate stage, $C_{GD}$ connects to the AC-grounded gate and merely adds directly to $C_D$ without Miller multiplication, raising the dominant pole frequency to $1.58\ \mathrm{GHz}$ (or $1.28\ \mathrm{GHz}$) at the expense of a roughly sixfold drop in low-frequency gain magnitude caused by $R_S$ loading at the source.

@@ -2,14 +2,26 @@
 
 ## Reference answer
 
-Because the Miller factor must be evaluated at the frequencies where $C_{GD1}$ matters, and there the large $C_L$ has already shorted the output: the impedance seen at the source of $M_2$ (node X) is
-$$Z_X \approx \frac{Z_L}{(g_{m2} + g_{mb2})r_{O2}} + \frac{1}{g_{m2} + g_{mb2}},\qquad Z_L = R_L\left\|\frac{1}{C_Ls}\right.$$
-($R_L$: the high output resistance of $I_1$).
-- At dc, $Z_L = R_L$ is large and $Z_X$ can be large, so the low-frequency gain from the gate of $M_1$ to X, $-g_{m1}Z_X$, is large.
-- But $C_L$ with the large $R_L$ (and the cascode's high output resistance) forms a very low-frequency output pole. Above about $1/(r_{O2}C_L)$, $|Z_L| = 1/(\omega C_L)$ falls below $r_{O2}$, the first term becomes negligible, and $Z_X \to 1/(g_{m2} + g_{mb2})$.
-- The input pole (where the Miller capacitance of $C_{GD1}$ acts, ~$1/\{R_S[C_{GS1} + \ldots]\}$) lies far above that frequency. There the gain from the gate of $M_1$ to X is only ≈ $-g_{m1}/(g_{m2} + g_{mb2})$, so the effective Miller capacitance is ≈ $[1 + g_{m1}/(g_{m2}+g_{mb2})]C_{GD1}$.
-- Put differently, using the low-frequency gain in Miller's theorem is not valid here: the gain from the gate of $M_1$ to X drops with frequency long before the input pole. The large dc Miller factor only affects frequencies already well below the dominant output pole, so it barely changes the overall transfer function. (Same reason that the input impedance of a CG stage tends to $1/(g_m + g_{mb})$ as its load capacitance increases.)
+Let X be the drain of $M_1$ and source of $M_2$. Set $g_T=g_{m2}+g_{mb2}$ and let $R_L$ be the small-signal output resistance of $I_1$. With the gate and body of $M_2$ at AC ground, a source test current $I_X$ flows into the drain load, so $V_{out}=I_XZ_L$ and $-I_X=-g_TV_X+(V_{out}-V_X)/r_{O2}$. The source impedance is
+
+$$
+Z_X=\frac{r_{O2}+Z_L}{1+g_T r_{O2}},\qquad
+Z_L=\frac{R_L}{1+sR_LC_L}.
+$$
+
+At low frequency $Z_L\approx R_L$, so $Z_X$ can be large. With a sufficiently large $C_L$, the band where $C_{GD1}$ affects the input satisfies $|Z_L(j\omega)|\ll r_{O2}$. A sufficient condition is $\omega C_L r_{O2}\gg1$. If $g_T r_{O2}\gg1$, then $Z_X\approx1/g_T$.
+
+The capacitor sees the gain $A_X=V_X/V_{G1}$. To first order in the capacitor loading, $A_X\approx-g_{m1}(r_{O1}\parallel Z_X)\approx-g_{m1}/g_T$ when $r_{O1}\gg1/g_T$. Its input admittance is $sC_{GD1}(1-A_X)$, giving
+
+$$
+1-A_X\approx 1+\frac{g_{m1}}{g_{m2}+g_{mb2}}.
+$$
+
+The larger DC factor acts at low frequencies where the factor $s$ makes the capacitor admittance small.
 
 ## Grading notes
 
-+2: explains that the impedance at the source of $M_2$ depends on the load impedance, that $C_L$ makes the load impedance small at the relevant (input-pole) frequencies so that $Z_X \approx 1/(g_{m2} + g_{mb2})$, and that the Miller factor must be evaluated at those frequencies (the large low-frequency factor applies only below the low output pole). +1: correct key idea ($C_L$ shorts the output at high frequencies, so $R_X \to 1/(g_{m2}+g_{mb2})$) without the frequency-scale argument or without the $Z_X$ expression. 0: vague statement that "$C_L$ reduces the gain" without linking it to the impedance at node X. -2 (asserted as fact): claims $C_L$ has no effect and the Miller factor is truly large, claims $C_{GD1}$ is multiplied by the overall stage gain, or argues that $Z_X$ is always $1/g_{m2}$ regardless of the load.
+- +2 for linking the source impedance of $M_2$ to its drain load, showing that $C_L$ makes that load small at the frequencies where $C_{GD1}$ matters, and applying the resulting $Z_X\approx1/(g_{m2}+g_{mb2})$ to the local Miller factor. Explain why the larger low-frequency factor does little at the input.
+- +1 for identifying that the output is effectively AC-grounded and giving the corresponding source impedance, with the frequency-scale argument or the impedance expression missing.
+- 0 for saying that $C_L$ reduces gain without linking the change to the impedance at X.
+- −2 for claiming that $C_L$ leaves a large factor in the relevant band, multiplying by the overall stage gain, or assuming $Z_X=1/g_{m2}$ for every drain load.

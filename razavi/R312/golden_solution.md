@@ -2,12 +2,26 @@
 
 ## Reference answer
 
-$$Z_X = R_D\,\frac{g_{m2} + C_1s}{g_{m2}(1 + g_{m1}R_D) + C_1s} = R_D\left\|\left(\frac{1}{g_{m1}} + \frac{C_1}{g_{m1}g_{m2}}s\right)\right.$$
-- $|Z_X|$ starts at $R_D\|(1/g_{m1}) = R_D/(1 + g_{m1}R_D)$, rises with +20 dB/dec between the zero $\omega_z = g_{m2}/C_1$ and the pole $\omega_p = g_{m2}(1 + g_{m1}R_D)/C_1$, and flattens at $R_D$: inductive.
-- Equivalent network: $R_D$ in parallel with ($1/g_{m1}$ in series with $L = C_1/(g_{m1}g_{m2})$).
+$$
+Z_X(s)=R_D\,\frac{g_{m2}+sC_1}{g_{m2}K+sC_1},\qquad K=1+g_{m1}R_D.
+$$
 
-Derivation: test current into the drain of $M_1$ (node D, also the gate of $M_2$): $i_X = v_D/R_D + g_{m1}v_S$, where S (source of $M_2$, gate of $M_1$) satisfies $g_{m2}(v_D - v_S) = C_1sv_S$ ($I_1$ ideal), so $v_S = g_{m2}v_D/(g_{m2} + C_1s)$.
-Intuition: at low frequencies the follower $M_2$ copies $v_D$ onto the gate of $M_1$, making $M_1$ act like a diode ($1/g_{m1}$); at high frequencies $C_1$ holds that gate still and only $R_D$ remains.
+The test source drives the drain of $M_1$ and the gate of $M_2$. The source S of $M_2$ is the gate of $M_1$ and is shunted by $C_1$. The two node equations are
+
+$$
+(g_{m2}+sC_1)V_S=g_{m2}V_X,\qquad I_X=\frac{V_X}{R_D}+g_{m1}V_S.
+$$
+
+The equivalent branch in parallel with $R_D$ is $1/g_{m1}$ in series with $L=C_1/(g_{m1}g_{m2})$.
+
+The increasing magnitude has the following asymptotes and corners.
+
+$$
+Z_0=R_D/K,\qquad Z_\infty=R_D,\qquad
+\omega_z=g_{m2}/C_1,\qquad \omega_p=K\omega_z .
+$$
+
+![Magnitude looking into the drain](/q/R312/solution-impedance.svg)
 
 ## Grading notes
 

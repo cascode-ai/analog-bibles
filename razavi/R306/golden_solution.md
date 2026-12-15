@@ -2,15 +2,28 @@
 
 ## Reference answer
 
-Very low frequencies ($C_1$, $C_2$ open): $M_2$ is a cascode (gate at $V_b$ through $R_1$, which carries no current) and $M_3$ is diode-connected through $R_2$ (no dc current in $R_2$, so its gate sits at $V_{out}$):
-$$A_{v,low} = -\frac{g_{m1}r_{O1}r_{O3}(1 + g_{m2}r_{O2})}{(1 + g_{m3}r_{O3})(r_{O1} + r_{O2} + g_{m2}r_{O1}r_{O2}) + r_{O3}} \approx -\frac{g_{m1}}{g_{m3}}$$
-i.e. $-G_m[R_{casc}\|\tfrac{1}{g_{m3}}\|r_{O3}]$ with $R_{casc} = r_{O1} + r_{O2} + g_{m2}r_{O1}r_{O2}$ and $G_m \approx g_{m1}$.
+### Very low frequency
 
-Very high frequencies ($C_1$, $C_2$ shorts): $C_1$ ties the gate of $M_2$ to the output, so $M_2$ becomes diode-connected and no longer cascodes, and $R_1$ now loads the output (to $V_b$, an ac ground); $C_2$ grounds the gate of $M_3$, which becomes a current source ($r_{O3}$), and $R_2$ also loads the output:
-$$A_{v,high} = -\frac{g_{m1}}{\dfrac{1}{r_{O1}} + G\left(1 + \dfrac{1}{(g_{m2} + 1/r_{O2})r_{O1}}\right)},\qquad G = \frac{1}{R_1} + \frac{1}{R_2} + \frac{1}{r_{O3}}$$
-$$A_{v,high} \approx -g_{m1}(r_{O1}\|R_1\|R_2\|r_{O3})$$
-(The approximation holds for $g_{m2}r_{O1} \gg 1$.) Typically $|A_{v,high}| \gg |A_{v,low}|$: the load changes from a diode ($1/g_{m3}$) to a high resistance.
+With both capacitors open, $M_2$ is common-gate and $M_3$ is diode-connected through $R_2$. Let $g_{Ok}=1/r_{Ok}$ and $B=g_{m2}+g_{O2}$. The output shunt conductance is $G_L=g_{m3}+g_{O3}$. If $i_2$ flows from the output to the source of $M_2$ (node X), KCL gives
+
+$$i_2=g_{m1}V_{in}+g_{O1}V_X=-G_L V_{out}=g_{O2}V_{out}-BV_X.$$
+
+Hence
+
+$$A_{v,low}=-\frac{g_{m1}}{G_L+g_{O1}(G_L+g_{O2})/B}.$$
+
+This reduces to $-g_{m1}/g_{m3}$ when $g_{m3}r_{O3}\gg1$ and the cascode transconductance and loading corrections are negligible.
+
+### Very high frequency
+
+With both capacitors shorted, $M_2$ is diode-connected, $M_3$ has its gate at AC ground and $G_H=1/R_1+1/R_2+g_{O3}$ loads the output. Now $i_2=B(V_{out}-V_X)=-G_H V_{out}$. The same balance at X gives
+
+$$A_{v,high}=-\frac{g_{m1}}{g_{O1}+G_H(1+g_{O1}/B)}
+\approx -g_{m1}(r_{O1}\parallel R_1\parallel R_2\parallel r_{O3}) \quad (Br_{O1}\gg1).$$
 
 ## Grading notes
 
-+2: low-frequency gain ≈ $-g_{m1}/g_{m3}$ (exact form or $-g_{m1}(R_{casc}\|1/g_{m3}\|r_{O3})$ accepted) and high-frequency gain ≈ $-g_{m1}(r_{O1}\|R_1\|R_2\|r_{O3})$ (exact form accepted), with the correct identification of what $C_1$ and $C_2$ do at each extreme. +1: both right in approximate form but one resistor missing from the high-frequency parallel combination (e.g., $R_1$ or $r_{O1}$). 0: one extreme right. -2 (asserted as fact): $M_3$ treated as a current source at low frequencies, $M_2$ still treated as a cascode at high frequencies (gain $-g_{m1}[\ldots R_{casc}\ldots]$), or $R_1$/$R_2$ claimed to carry signal at dc.
+- +2 for both limits with the correct capacitor connections. At low frequency accept $-g_{m1}/g_{m3}$, the exact form or $-g_{m1}(R_{casc}\parallel 1/g_{m3}\parallel r_{O3})$, where $R_{casc}=r_{O1}+r_{O2}+g_{m2}r_{O1}r_{O2}$. At high frequency accept the exact form or the indicated approximation.
+- +1 if both approximate results are otherwise correct but one resistor is missing from the high-frequency parallel combination.
+- 0 if one limit is correct.
+- −2 for treating $M_3$ as a current source at low frequency or $M_2$ as a cascode at high frequency, or claiming that $R_1$ or $R_2$ carries signal current at DC.
