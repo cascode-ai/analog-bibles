@@ -2,12 +2,24 @@
 
 ## Reference answer
 
-$$Z_X = \frac{1 + R_DC_1s}{g_{m2}(1 + g_{m1}R_D + R_DC_1s)}$$
-- $|Z_X|$ starts at $\dfrac{1}{g_{m2}(1 + g_{m1}R_D)}$ (low frequencies), rises with +20 dB/dec between the zero $\omega_z = 1/(R_DC_1)$ and the pole $\omega_p = (1 + g_{m1}R_D)/(R_DC_1)$, and flattens at $1/g_{m2}$ at high frequencies: an inductive impedance.
-- Equivalent network: $R_0 = \dfrac{1}{g_{m2}(1+g_{m1}R_D)}$ in series with a resistor $\dfrac{1}{g_{m2}} - R_0$ in parallel with an inductor $L = \dfrac{g_{m1}R_D^2C_1}{g_{m2}(1 + g_{m1}R_D)^2} \approx \dfrac{C_1}{g_{m1}g_{m2}}$.
+$$
+Z_X(s)=\frac{1+sR_DC_1}{g_{m2}(K+sR_DC_1)},\qquad K=1+g_{m1}R_D.
+$$
 
-Derivation: the test current enters the source of $M_2$ (node X, also the gate of $M_1$); $I_1$ is ideal, so $i_X = g_{m2}(v_X - v_D)$, where D is the drain of $M_1$. At D: $v_D(1/R_D + C_1s) = -g_{m1}v_X$. Hence $i_X = g_{m2}v_X[1 + g_{m1}R_D/(1 + R_DC_1s)]$.
-Intuition: at low frequencies the loop $M_1$–$M_2$ (gain $g_{m1}R_D$) divides the follower's $1/g_{m2}$; at high frequencies $C_1$ kills the loop gain and only $1/g_{m2}$ remains.
+The test source drives the source of $M_2$, which is also the gate of $M_1$. At the drain D of $M_1$, $C_1$ is in parallel with $R_D$. The two node equations are
+
+$$
+(1/R_D+sC_1)V_D=-g_{m1}V_X,\qquad I_X=g_{m2}(V_X-V_D).
+$$
+
+The increasing magnitude has the following asymptotes and corners.
+
+$$
+Z_0=1/(g_{m2}K),\qquad Z_\infty=1/g_{m2},\qquad
+\omega_z=1/(R_DC_1),\qquad \omega_p=K\omega_z .
+$$
+
+![Magnitude looking into the source](/q/R311/solution-impedance.svg)
 
 ## Grading notes
 

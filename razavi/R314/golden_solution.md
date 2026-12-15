@@ -2,12 +2,19 @@
 
 ## Reference answer
 
-$$\frac{V_{out}}{V_{in}}(s) = -\frac{g_{m1}R_D}{1 + \dfrac{C_{GS2}}{g_{m2}}s}$$
-a single pole at $g_{m2}/C_{GS2}$ (≈ $\omega_T$ of $M_2$); $R_G$ (and $R_S$) do not appear.
-- With no capacitance at the gate of $M_1$, $M_1$ delivers $g_{m1}V_{in}$, independent of $V_X$ (λ = 0).
-- The gate of $M_2$ draws current only through $C_{GS2}$, and that current also flows through $R_G$. KCL at X: the current $g_{m1}V_{in}$ drawn by $M_1$ is supplied by $M_2$'s channel, $g_{m2}V_{GS2}$, plus the current through $C_{GS2}$, $C_{GS2}sV_{GS2}$: $V_{GS2}(g_{m2} + C_{GS2}s) = g_{m1}V_{in}$.
-- The output current is $g_{m2}V_{GS2} = g_{m1}V_{in}\,g_{m2}/(g_{m2} + C_{GS2}s)$, so $V_{out} = -R_D\,g_{m1}g_{m2}V_{in}/(g_{m2} + C_{GS2}s)$.
-- $R_G$ changes how $V_X$ and the gate voltage move: $V_X = -g_{m1}V_{in}(1 + R_GC_{GS2}s)/(g_{m2} + C_{GS2}s)$. It does not change the split of $M_1$'s current between the channel and $C_{GS2}$, so it has no effect on $V_{out}$ in this model.
+$$
+\frac{V_{out}}{V_{in}}=-\frac{g_{m1}g_{m2}R_D}{g_{m2}+sC_{GS2}},
+\qquad s_p=-\frac{g_{m2}}{C_{GS2}} .
+$$
+
+The retained capacitor runs from the gate of $M_2$ to its source X. With $V_{GS2}=V_G-V_X$, the currents supplying X are $g_{m2}V_{GS2}$ through the channel and $sC_{GS2}V_{GS2}$ through the capacitor. KCL at X and at the output gives
+
+$$
+(g_{m2}+sC_{GS2})V_{GS2}=g_{m1}V_{in},\qquad
+\frac{V_{out}}{R_D}=-g_{m2}V_{GS2}.
+$$
+
+$R_G$ sets the gate voltage required by the capacitor current. It does not change the division between those two currents.
 
 ## Grading notes
 

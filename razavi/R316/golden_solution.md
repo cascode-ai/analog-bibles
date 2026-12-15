@@ -2,18 +2,22 @@
 
 ## Reference answer
 
-Low-frequency gain (each half, and differentially) $g_{m1}KR_D = 2g_{m1}/g_{mD} \approx 1.41$.
-Two poles: the mirror node X ≈ $2.1\times10^9$ rad/s (≈ 0.33 GHz), the output node ≈ $1.0\times10^{10}$ rad/s (≈ 1.6 GHz). An exact two-node solution (denominator $(g_{m3} + sC_X)(g_{mD} + sC_Y) + sC_{GD5}(g_{m5} - sC_{GD5})$ with $C_X = 129.9$ fF and $C_Y = 160.7$ fF, both including $C_{GD5}$) gives $2.09\times10^9$ rad/s (0.333 GHz) and $1.04\times10^{10}$ rad/s (1.66 GHz).
-Zeros: right-half-plane zeros at ≈ $g_{m5}/C_{GD5} \approx 9.2\times10^{10}$ rad/s (≈ 15 GHz) and ≈ $g_{m1}/C_{GD1} \approx 5.8\times10^{10}$ rad/s (≈ 9 GHz), both far out.
+Interpret the NFET load $D$ as diode-connected to realize $R_D$. In the balanced differential half circuit, $M_1$ and $M_3$ carry $50\ \mu\mathrm{A}$, while $M_5$ and $D$ carry $100\ \mu\mathrm{A}$. Using $g_m = \sqrt{2\mu C_{ox}(W/L)I_D}$ gives $g_{m1}, g_{m3}, g_{m5}, g_{mD} \approx 1.16,\ 0.277,\ 0.554,\ 1.64\ \mathrm{mS}$, so $R_D \simeq 1/g_{mD} \simeq 610\ \Omega$.
 
-Derivation (half circuit: $M_1$ → diode $M_3$ at node X → $M_5$ → output with $R_D$; tail node a virtual ground):
-- Currents: 50 µA in $M_1$, $M_3$; 100 µA in $M_5$ and in the diode NFET.
-- $g_{m1} = \sqrt{2(134\ \mu)(100)(50\ \mu)} = 1.16$ mS; $g_{m3} = \sqrt{2(38.4\ \mu)(20)(50\ \mu)} = 0.277$ mS ($1/g_{m3} = 3.6\ \mathrm{k\Omega}$); $g_{m5} = 0.554$ mS; $g_{mD} = \sqrt{2(134\ \mu)(100)(100\ \mu)} = 1.64$ mS, so $R_D = 1/g_{mD} = 611\ \Omega$; $g_{m5}R_D = 0.34$.
-- Capacitances (fF): $C_{GS3} = 15.8$, $C_{DB3} = 14.2$; $C_{GS5} = 31.6$, $C_{GD5} = 6.0$, $C_{DB5} = 28.3$; $C_{GD1} = 20.0$, $C_{DB1} = 42.4$; diode NFET $C_{GS} = 84.0$, $C_{DB} = 42.4$ (its $C_{GD}$ is shorted).
-- Node X: $R = 1/g_{m3}$, $C_X = C_{GS3} + C_{GS5} + C_{DB3} + C_{DB1} + C_{GD1} + (1 + g_{m5}R_D)C_{GD5} \approx 132$ fF ($C_{GD1}$ goes to the ideal input source, an ac ground); $\omega_X = g_{m3}/C_X \approx 2.1\times10^9$ rad/s.
-- Output: $R = 1/g_{mD}$, $C_{out} = C_{DB5} + C_{GD5} + C_{GS,D} + C_{DB,D} \approx 161$ fF; $\omega_{out} \approx 1.0\times10^{10}$ rad/s.
-- $\omega_X$ is the dominant ("mirror") pole because $1/g_{m3}$ is large; the low gain of $M_5$ (0.34) makes the Miller effect of $C_{GD5}$ small.
+Define the differential input $V_{in,\mathrm{diff}} = V_{G1} - V_{G2} = 2v_1$ and differential output $V_{out,\mathrm{diff}} = V_{out1} - V_{out2} = 2V_{out}$, where $v_1$ and $V_{out}$ (at output node Y) are the left half-circuit input and output voltages. The differential DC gain equals the half-circuit gain: $H(0) = g_{m1}K R_D \simeq +1.41$.
+
+The overlap capacitances are $C_{GD1} = 20.0\ \mathrm{fF}$ and $C_{GD5} = 6.00\ \mathrm{fF}$. The total self-capacitances at mirror node X and output node Y are $C_X = C_{GS3} + C_{GS5} + C_{DB3} + C_{DB1} + C_{GD1} + C_{GD5}$ and $C_Y = C_{DB5} + C_{GS,D} + C_{DB,D} + C_{GD5}$. With a $1.5\ \mu\mathrm{m}$ drain diffusion length estimate and reverse-biased junctions, $C_X \simeq 108.5\ \mathrm{fF}$ and $C_Y \simeq 136.9\ \mathrm{fF}$.
+
+$$
+H(s) = \frac{V_{out,\mathrm{diff}}}{V_{in,\mathrm{diff}}} = \frac{V_{out}}{v_1} = \frac{(g_{m1} - sC_{GD1})(g_{m5} - sC_{GD5})}{(g_{m3} + sC_X)(g_{mD} + sC_Y) + sC_{GD5}(g_{m5} - sC_{GD5})}.
+$$
+
+- Poles at $s \approx -2.49\times 10^9$ and $-1.23\times 10^{10}\ \mathrm{rad/s}$ (0.40 GHz and 1.96 GHz). Mirror node X sets the dominant pole. Ideal voltage-source drive fixes the input node and leaves no input pole.
+- RHP zeros at $s = g_{m1}/C_{GD1} \approx +5.79\times 10^{10}$ and $s = g_{m5}/C_{GD5} \approx +9.23\times 10^{10}\ \mathrm{rad/s}$ (9.22 GHz and 14.7 GHz).
 
 ## Grading notes
 
-+2: two poles associated with the mirror node ($g_{m3}/C_X$) and the output ($g_{mD}/C_{out}$) with values within ±25% of ≈ 0.33 GHz and ≈ 1.6 GHz, correct transconductances and $R_D = 1/g_{mD}$ ≈ 611 Ω, and at least the RHP zero due to $C_{GD5}$ (≈ 15 GHz) identified; the $C_{GD1}$ zero is a plus. +1: poles right but zeros missing, or one pole off by a missing capacitance group (e.g., junction capacitances omitted at one node). 0: only one pole right, or the method right with large numerical errors, or $C_{GD}$ computed with a non-saturation partition (e.g., $C_{GD} = \tfrac12C_{ox}WL + C_{ov}W$), which puts the zeros 3–4× too low. -2 (asserted as fact): an input pole claimed despite the ideal voltage-source drive, $R_D$ taken as $r_O$ of the NFET or as 1/λI, the mirror node resistance taken as $r_O$, or a left-half-plane zero from $C_{GD5}$.
+- +2: Correct transconductances and diode-load resistance, two poles with the proper node assignments and within ±25% of the stated estimate, and at least the RHP zero from $C_{GD5}$ (about 15 GHz). The $C_{GD1}$ zero is additional credit evidence. Accept consistent zero-bias junction estimates (about 0.33 and 1.66 GHz) or other stated geometry and junction-bias estimates with the same topology and sound derivation.
+- +1: Correct poles with the zeros omitted, or one pole off from a missing capacitance group.
+- 0: Only one pole right, a sound method with large numerical errors, or a nonsaturation $C_{GD}$ partition that moves the zeros substantially.
+- -2 (asserted as fact): An input pole under ideal drive, use of $r_O$ in place of the diode-load resistance at X or Y, or a left-half-plane $C_{GD5}$ zero.

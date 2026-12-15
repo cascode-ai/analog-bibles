@@ -1,77 +1,115 @@
 # Detailed solution - R303
 
-**Approach.** With $\lambda = \gamma = 0$ each transistor is a plain controlled current source, and the ideal current sources are open circuits. KCL at the output, which has no resistive path, pins the current of the common-gate device $M_1$ and forces $v_X = 0$. KCL at X then shows that the follower $M_2$ absorbs the input current, which sets $v_{out}$. A check with finite $r_O$ shows that the feedback is positive, which matters for stability but not for the ideal small-signal result.
+### Set up the input port and small-signal model
 
-### Step 1 — Small-signal model
+Call the input node to the right of $R_S$ node X, with small-signal voltage $V_X$ (written $v_X$ in the low-frequency equivalent circuit below). Define the small-signal port current entering X from $R_S$ as $I_x$ (labeled $i_{in}$ in the diagram), so $V_{in} = V_X + R_S I_x$ when the source is attached. The ideal bias current sources $I_1$ and $I_2$ are AC open circuits, and the fixed potentials $V_{DD}$ and $V_{b2}$ are AC grounds. All transistors operate in saturation with $\lambda = \gamma = 0$.
 
-Call the input node (right of $R_S$) X. $M_1$ (gate at $V_{b2}$, source at X, drain at the output) is a **common-gate** stage from X to the output, and $M_2$ (drain at $V_{DD}$, gate at the output, source at X) is a **source follower** from the output back to X. Neither inverts, so the loop is **positive feedback**. With $V_{DD}$ and $V_{b2}$ at ac ground and $I_1$, $I_2$ open:
-
-- **$M_1$:** $g_{m1}v_{gs1} = g_{m1}(0 - v_X)$, so it carries $-g_{m1}v_X$ from the output to X.
-- **$M_2$:** $g_{m2}v_{gs2} = g_{m2}(v_{out} - v_X)$, flowing from $V_{DD}$ (ac ground) into X.
+- NMOS $M_1$ (common gate: source at X, gate at AC ground $V_{b2}$, drain at $V_{out}$): $v_{gs1} = 0 - V_X = -V_X$. Its controlled source points downward from $V_{out}$ to X with value $g_{m1}v_{gs1} = -g_{m1}V_X$.
+- NMOS $M_2$ (source follower: drain at AC ground $V_{DD}$, gate at $V_{out}$, source at X): $v_{gs2} = V_{out} - V_X$. Its controlled source points from AC ground into X with value $g_{m2}(V_{out} - V_X)$ (shown as $g_{m2}(v_{out} - v_X)$ in the low-frequency small-signal diagram below, which neglects device capacitances), equivalently drawing $g_{m2}(V_X - V_{out})$ out of X.
 
 <!-- diagram: diagram-01.cir -->
 
-Let $i_{in}$ be the current entering X through $R_S$.
+### Low-frequency current balances
 
-### Step 2 — KCL at the output forces $v_X = 0$
+At low frequency (neglecting device capacitances), the output node connects only to $M_1$'s drain, the open current source $I_1$, and the open gate of $M_2$. Output KCL gives
 
-At the output, $I_1$ is open and the gate of $M_2$ draws no current, so the only signal current is $M_1$'s:
+$$
+g_{m1}v_{gs1} = -g_{m1}V_X = 0 \quad \Longrightarrow \quad V_X = 0.
+$$
 
-$$-g_{m1}v_X = 0 \quad\Longrightarrow\quad v_X = 0, \qquad Z_{in} = \frac{v_X}{i_{in}} = 0 .$$
+Writing KCL at node X (current entering from $R_S$ plus currents entering from $M_1$ and $M_2$ equals zero):
 
-With no resistive path at the output, $M_1$'s current cannot change; with its gate fixed, its source voltage $v_X$ cannot change either.
+$$
+I_x + (-g_{m1}V_X) + g_{m2}(V_{out} - V_X) = 0 \quad \Longrightarrow \quad I_x = g_{m1}V_X + g_{m2}(V_X - V_{out}) = -g_{m2}V_{out}.
+$$
 
-### Step 3 — KCL at X gives the output voltage
+Since $V_X = 0$ for any finite $I_x$, the low-frequency input impedance is zero and $I_x = V_{in}/R_S$, giving the formal negative voltage ratio:
 
-$i_{in}$ enters from $R_S$, $g_{m2}(v_{out} - v_X)$ from $M_2$ and $-g_{m1}v_X$ from $M_1$; $I_2$ is open:
+$$
+Z_{in}(0) = \frac{V_X}{I_x} = 0, \qquad H(0) = \frac{V_{out}}{V_{in}}\bigg|_{s=0} = -\frac{1}{g_{m2}R_S}.
+$$
 
-$$i_{in} + g_{m2}(v_{out} - v_X) - g_{m1}v_X = 0 .$$
+### Include the device capacitances
 
-With $v_X = 0$:
+In the standard Chapter 6 high-frequency model, both NMOS bulks are tied to AC ground. Grouping every parasitic capacitance by the nodes it connects:
+
+- At node X to AC ground: $C_{GS1}$ (gate $V_{b2}$ to source X), $C_{SB1}$ (source X to bulk), and $C_{SB2}$ (source X to bulk).
+- At $V_{out}$ to AC ground: $C_{GD1}$ (gate $V_{b2}$ to drain $V_{out}$), $C_{DB1}$ (drain $V_{out}$ to bulk), and $C_{GD2}$ (gate $V_{out}$ to drain $V_{DD}$); note $C_{DB2}$ is shorted because both drain and bulk of $M_2$ sit at AC ground.
+- Bridging node X and $V_{out}$: $C_{GS2}$ (gate $V_{out}$ to source X).
+
+Define the three lumped capacitances:
 
 $$
 \begin{aligned}
-i_{in} + g_{m2}v_{out} &= 0\\
-v_{out} &= -\frac{i_{in}}{g_{m2}}.
+C_X &= C_{GS1} + C_{SB1} + C_{SB2}, \\
+C_Y &= C_{GD1} + C_{DB1} + C_{GD2}, \\
+C_F &= C_{GS2}.
 \end{aligned}
 $$
 
-The follower $M_2$ must absorb the input current, i.e. push *less* current into X, so its gate (the output) goes *down* by $i_{in}/g_{m2}$.
+The grounded capacitances draw $sC_X V_X$ from X and $sC_Y V_{out}$ from $V_{out}$, while the bridging capacitance draws $sC_F(V_X - V_{out})$ from X into $V_{out}$ (equivalently $sC_F(V_{out} - V_X)$ leaving $V_{out}$). Writing the raw KCL equations at $V_{out}$ (sum of currents leaving $V_{out}$ equals zero) and at node X (entering current $I_x$ equals sum of currents leaving X):
 
-### Step 4 — Transfer function
+$$
+-g_{m1}V_X + sC_Y V_{out} + sC_F(V_{out} - V_X) = 0,
+$$
 
-With $v_X = 0$, $i_{in} = (V_{in} - v_X)/R_S = V_{in}/R_S$, so
+$$
+I_x = g_{m1}V_X + g_{m2}(V_X - V_{out}) + sC_X V_X + sC_F(V_X - V_{out}).
+$$
 
-$$\frac{V_{out}}{V_{in}} = -\frac{1}{g_{m2}R_S} .$$
+Collect the $V_{out}$ and $V_X$ terms in both equations:
 
-### Step 5 — Finite $r_O$: the feedback is positive
+$$
+s(C_Y + C_F)V_{out} = (g_{m1} + sC_F)V_X \quad \Longrightarrow \quad V_{out} = \frac{g_{m1} + sC_F}{s(C_Y + C_F)}\,V_X,
+$$
 
-Add $r_{O1}$ (between the output and X) and $r_{O2}$ (between $V_{DD}$ and X). KCL at the output (the current leaving through $M_1$ and $r_{O1}$ must be zero):
+$$
+I_x = \left[g_{m1} + g_{m2} + s(C_X + C_F)\right]V_X - (g_{m2} + sC_F)V_{out}.
+$$
 
-$$-g_{m1}v_X + \frac{v_{out} - v_X}{r_{O1}} = 0 \quad\Longrightarrow\quad v_{out} = (1 + g_{m1}r_{O1})\,v_X .$$
+Substitute $V_{out}$ into the X-node equation and place all terms over the common denominator $s(C_Y + C_F)$:
 
-A positive $v_X$ gives a *larger* positive $v_{out}$, and the follower pulls X further up: positive feedback. KCL at X, where the current from the output through $M_1$/$r_{O1}$ is zero:
+$$
+I_x = \frac{\left[g_{m1} + g_{m2} + s(C_X + C_F)\right]s(C_Y + C_F) - (g_{m2} + sC_F)(g_{m1} + sC_F)}{s(C_Y + C_F)}\,V_X.
+$$
+
+Expand the numerator; all three cross-term pairs ($\pm C_F^2 s^2$, $\pm g_{m1}C_F s$, and $\pm g_{m2}C_F s$) cancel identically:
 
 $$
 \begin{aligned}
-i_{in} + g_{m2}(v_{out} - v_X) - \frac{v_X}{r_{O2}} &= 0\\
-i_{in} &= -g_{m2}\,g_{m1}r_{O1}\,v_X + \frac{v_X}{r_{O2}}\\
-Z_{in} &= \frac{r_{O2}}{1 - g_{m1}g_{m2}r_{O1}r_{O2}} = -\frac{r_{O2}}{g_{m1}g_{m2}r_{O1}r_{O2} - 1}.
+&\left[g_{m1} + g_{m2} + s(C_X + C_F)\right]s(C_Y + C_F) - (g_{m2} + sC_F)(g_{m1} + sC_F) \\
+&\quad = \left[C_X C_Y + (C_X + C_Y)C_F + C_F^2\right]s^2 + (g_{m1} + g_{m2})(C_Y + C_F)s \\
+&\qquad - \left[C_F^2 s^2 + (g_{m1} + g_{m2})C_F s + g_{m1}g_{m2}\right] \\
+&\quad = \left[C_X C_Y + (C_X + C_Y)C_F\right]s^2 + (g_{m1} + g_{m2})C_Y s - g_{m1}g_{m2}.
 \end{aligned}
 $$
 
-Since $g_{m1}g_{m2}r_{O1}r_{O2}\gg1$, this is a small **negative** resistance, about $-1/(g_{m1}g_{m2}r_{O1})$, which tends to $0^-$ as $\lambda\to0$, consistent with Step 2.
+Therefore, the input impedance at node X is
 
-**Stability.** The net conductance from X to ground, $1/R_S + 1/Z_{in}$, is negative for any practical $R_S > |Z_{in}|$, so with any capacitance at X the bias point would be unstable (the circuit would latch). The results above are the formal small-signal answers at the assumed bias point.
+$$
+Z_{in}(s) = \frac{V_X}{I_x} = \frac{s(C_Y + C_F)}{\left[C_X C_Y + (C_X + C_Y)C_F\right]s^2 + (g_{m1} + g_{m2})C_Y s - g_{m1}g_{m2}}.
+$$
 
-### Result
+To obtain $H(s) = V_{out}/V_{in}$, substitute $I_x = V_X / Z_{in}(s)$ and $V_X = \dfrac{s(C_Y + C_F)}{g_{m1} + sC_F}V_{out}$ into $V_{in} = V_X + R_S I_x$:
 
-$$Z_{in} = 0, \qquad \frac{V_{out}}{V_{in}} = -\frac{1}{g_{m2}R_S} .$$
+$$
+\begin{aligned}
+V_{in} &= V_X\left(1 + \frac{R_S}{Z_{in}(s)}\right) \\
+&= \frac{s(C_Y + C_F)}{g_{m1} + sC_F}\left(1 + R_S\,\frac{\left[C_X C_Y + (C_X + C_Y)C_F\right]s^2 + (g_{m1} + g_{m2})C_Y s - g_{m1}g_{m2}}{s(C_Y + C_F)}\right)V_{out} \\
+&= \frac{s(C_Y + C_F) + R_S\left\{\left[C_X C_Y + (C_X + C_Y)C_F\right]s^2 + (g_{m1} + g_{m2})C_Y s - g_{m1}g_{m2}\right\}}{g_{m1} + sC_F}\,V_{out}.
+\end{aligned}
+$$
 
-KCL at the output (ideal $I_1$, no gate current into $M_2$) forces the common-gate current $-g_{m1}v_X$ to zero, so $v_X = 0$. The input current $V_{in}/R_S$ is absorbed by the follower $M_2$, giving $v_{out} = -i_{in}/g_{m2}$. The loop is positive feedback; with finite $r_O$ the input resistance is $-r_{O2}/(g_{m1}g_{m2}r_{O1}r_{O2} - 1)$, which tends to $0^-$ as $\lambda\to0$, and such a bias point would not be stable in practice.
+Collecting powers of $s$ in the denominator gives the transfer function:
 
-**Common mistake.** Quoting $Z_{in} = 1/g_{m1}$ (isolated common-gate input) or $1/(g_{m1} + g_{m2})$ (both devices seen from their sources with fixed gates). The gate of $M_2$ is the output node, which has infinite resistance, so the loop forces $v_X = 0$.
+$$
+H(s) = \frac{V_{out}}{V_{in}} = \frac{g_{m1} + sC_F}{R_S\left[C_X C_Y + (C_X + C_Y)C_F\right]s^2 + \left[C_Y + C_F + R_S(g_{m1} + g_{m2})C_Y\right]s - g_{m1}g_{m2}R_S}.
+$$
 
-**Common mistake.** Giving the gain as $g_{m1}/g_{m2}$ or $+1/(g_{m2}R_S)$. With $v_X = 0$, $M_1$ carries no signal current and $g_{m1}$ drops out; the follower must sink the input current, so its gate goes down and the gain is negative.
+Setting $s = 0$ gives $H(0) = g_{m1}/(-g_{m1}g_{m2}R_S) = -1/(g_{m2}R_S)$, matching the low-frequency analysis.
 
-**Common mistake.** Misreading $M_2$ as a PMOS common-source device (as in a related circuit). Here it is an NMOS with its drain at $V_{DD}$ and source at X, i.e. a follower.
+### Stability and finite-$r_O$ check
+
+Positive feedback: Increasing $V_X$ tends to raise $V_{out}$ through the common-gate device $M_1$, and the source follower $M_2$ then pulls $V_X$ further upward. With positive capacitances, the denominator of $H(s)$ has a positive $s^2$ coefficient $R_S\left[C_X C_Y + (C_X + C_Y)C_F\right] > 0$ and a negative constant term $-g_{m1}g_{m2}R_S < 0$, so it necessarily has a positive real (right-half-plane) root. Thus the circuit is unstable, and the low-frequency ratio $H(0) = -1/(g_{m2}R_S)$ is the formal small-signal result about the assumed bias point.
+
+Sanity check with finite output resistances: Including finite $r_{O1}$ and $r_{O2}$ in the low-frequency model, output KCL gives $V_{out} = (1 + g_{m1}r_{O1})V_X$, and KCL at node X gives $I_x/V_X = 1/r_{O2} - g_{m1}g_{m2}r_{O1}$. The input impedance $Z_{in}(0) = r_{O2}/(1 - g_{m1}g_{m2}r_{O1}r_{O2})$ is negative whenever $g_{m1}g_{m2}r_{O1}r_{O2} > 1$ and approaches $0^-$ as both output resistances tend to infinity.

@@ -2,14 +2,20 @@
 
 ## Reference answer
 
-$$s_z = -\frac{2g_{mP}}{C_E}$$
-a left-half-plane zero at twice the mirror pole $g_{mP}/C_E$.
-- With $V_{out} = 0$, the Thevenin branch ($V_X$ in series with $R_X$) drives node E, whose impedance to ground is $Z_E = 1/(g_{mP} + C_Es)$:
-  $V_E = -V_X\dfrac{Z_E}{Z_E + R_X}$, and the current in the branch (from the output into it) is $I_X = -\dfrac{V_X}{Z_E + R_X}$.
-- Current into the shorted output: from $M_4$, $-g_{mP}V_E$, and from the branch, $-I_X$:
-  $I_{short} = -g_{mP}V_E - I_X = \dfrac{V_X(g_{mP}Z_E + 1)}{Z_E + R_X}$.
-- $I_{short} = 0$ requires $g_{mP}Z_E = -1$, i.e. $g_{mP} + C_Es = -g_{mP}$, so $s_z = -2g_{mP}/C_E$.
-- Interpretation: the fast path (directly through $R_X$) and the slow path (through the mirror, with pole $g_{mP}/C_E$) add; the sum $1 + 1/(1 + s/\omega_E)$ vanishes at $s = -2\omega_E$.
+The generic zero is in the left half plane:
+
+$$
+s_z=-\frac{2g_{mP}}{C_E}.
+$$
+
+With the output shorted, take $I_X$ positive from the output through the Thévenin branch toward E, and $I_{\rm short}$ positive from the output into the short. The branch source has its positive terminal on the output side.
+
+$$
+I_X=(g_{mP}+sC_E)V_E=\frac{-V_X-V_E}{R_X},\qquad
+I_{\rm short}=-g_{mP}V_E-I_X=-(2g_{mP}+sC_E)V_E .
+$$
+
+At the zero, the branch and mirror currents cancel. The output load carries no current with $V_{out}=0$.
 
 ## Grading notes
 

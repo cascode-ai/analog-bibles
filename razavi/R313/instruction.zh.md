@@ -1,3 +1,18 @@
-[图 1] 所示的共栅级（common-gate stage）设计参数为 $(W/L)_1 = 50\ \mu\mathrm{m}/0.5\ \mu\mathrm{m}$（有效尺寸），$I_{D1} = 1$ mA，$R_D = 2\ \mathrm{k\Omega}$，$R_S = 1\ \mathrm{k\Omega}$；$C_S$ 和 $C_D$ 分别是 $M_1$ 源极和漏极处的总电容（即晶体管自身的电容，没有其他负载）。假设 $\lambda = 0$ 并忽略体效应（body effect），求极点和低频增益。若用相同的晶体管、偏置电流、$R_D$ 和 $R_S$ 构成一个共源级（common-source stage），此时 $R_S$ 与栅极串联、源极接地，其结果与上述结果相比如何？
+图 6.31 所示的共栅级设计参数为 $(W/L)_1 = 50/0.5$，$I_{D1} = 1\ \mathrm{mA}$，$R_D = 2\ \mathrm{k\Omega}$，$R_S = 1\ \mathrm{k\Omega}$。假设 $\lambda = 0$，求极点和低频增益。这些结果与习题 6.9 所得的结果相比如何？
 
-NMOS 参数：$\mu_nC_{ox} = 134\ \mu\mathrm{A/V^2}$，$C_{ox} = 3.84\ \mathrm{fF/\mu m^2}$；栅源和栅漏交叠电容（overlap capacitance）均为 $0.4\ \mathrm{fF/\mu m}$；源/漏结电容（junction capacitance）中，底面电容（bottom-plate capacitance）为 $C_j = 0.56\ \mathrm{fF/\mu m^2}$，侧壁电容（sidewall capacitance）为 $C_{jsw} = 0.35\times10^{-11}$ F/m。源区和漏区均取为 $W \times E$，其中 $E = 1.5\ \mu$m（四条边都计为侧壁），并采用零偏置时的结电容。
+**教材共用条件：** 除非另有说明，采用表 2.1 所示的器件参数，并在需要时假设 $V_{DD} = 3\ \mathrm{V}$。同时假设所有晶体管均工作在饱和区。所有器件尺寸均为有效值，单位为微米。
+
+**表 2.1（Level 1 SPICE 模型——NMOS 摘录）：**
+
+| 参数 | NMOS | 单位 | 含义 |
+| --- | --- | --- | --- |
+| GAMMA | 0.45 | $\mathrm{V}^{1/2}$ | 体效应系数 |
+| PHI | 0.9 | $\mathrm{V}$ | $2\Phi_F$ |
+| UO | 350 | $\mathrm{cm}^2/\mathrm{V/s}$ | 沟道迁移率 |
+| TOX | 9e-9 | $\mathrm{m}$ | 栅氧化层厚度 |
+| PB | 0.9 | $\mathrm{V}$ | 源/漏结内建电势 |
+| CJ | 0.56e-3 | $\mathrm{F/m}^2$ | 单位面积源/漏底板结电容 |
+| CJSW | 0.35e-11 | $\mathrm{F/m}$ | 单位长度源/漏侧壁结电容 |
+| MJ | 0.45 | 无量纲 | CJ 公式中的指数 |
+| MJSW | 0.2 | 无量纲 | CJSW 公式中的指数 |
+| CGDO | 0.4e-9 | $\mathrm{F/m}$ | 单位宽度栅漏交叠电容 |

@@ -1,11 +1,21 @@
-每个半边电路（half circuit）的低频增益以及差分低频增益均为 $g_{m1}KR_D = 2g_{m1}/g_{mD} \approx 1.41$。
-两个极点：电流镜（current mirror）节点 X ≈ $2.1\times10^9$ rad/s（≈ 0.33 GHz），输出节点 ≈ $1.0\times10^{10}$ rad/s（≈ 1.6 GHz）。精确的双节点求解（分母为 $(g_{m3} + sC_X)(g_{mD} + sC_Y) + sC_{GD5}(g_{m5} - sC_{GD5})$，其中 $C_X = 129.9$ fF，$C_Y = 160.7$ fF，二者都包含 $C_{GD5}$）给出 $2.09\times10^9$ rad/s（0.333 GHz）和 $1.04\times10^{10}$ rad/s（1.66 GHz）。
-零点：右半平面零点（right-half-plane zero）位于 ≈ $g_{m5}/C_{GD5} \approx 9.2\times10^{10}$ rad/s（≈ 15 GHz）和 ≈ $g_{m1}/C_{GD1} \approx 5.8\times10^{10}$ rad/s（≈ 9 GHz），都离得很远。
+# R316 参考答案
 
-推导。半边电路为 $M_1$ → 节点 X 处的二极管 $M_3$ → $M_5$ → 带 $R_D$ 的输出端，尾节点为虚地（virtual ground）：
-- 电流：$M_1$、$M_3$ 中为 50 µA；$M_5$ 和二极管 NFET 中为 100 µA。
-- $g_{m1} = \sqrt{2(134\ \mu)(100)(50\ \mu)} = 1.16$ mS；$g_{m3} = \sqrt{2(38.4\ \mu)(20)(50\ \mu)} = 0.277$ mS（$1/g_{m3} = 3.6\ \mathrm{k\Omega}$）；$g_{m5} = 0.554$ mS；$g_{mD} = \sqrt{2(134\ \mu)(100)(100\ \mu)} = 1.64$ mS，因此 $R_D = 1/g_{mD} = 611\ \Omega$；$g_{m5}R_D = 0.34$。
-- 电容（fF）：$C_{GS3} = 15.8$，$C_{DB3} = 14.2$；$C_{GS5} = 31.6$，$C_{GD5} = 6.0$，$C_{DB5} = 28.3$；$C_{GD1} = 20.0$，$C_{DB1} = 42.4$；二极管 NFET 的 $C_{GS} = 84.0$，$C_{DB} = 42.4$（其 $C_{GD}$ 被短路）。
-- 节点 X：$R = 1/g_{m3}$，$C_X = C_{GS3} + C_{GS5} + C_{DB3} + C_{DB1} + C_{GD1} + (1 + g_{m5}R_D)C_{GD5} \approx 132$ fF（$C_{GD1}$ 接到理想输入源，即交流地）；$\omega_X = g_{m3}/C_X \approx 2.1\times10^9$ rad/s。
-- 输出端：$R = 1/g_{mD}$，$C_{out} = C_{DB5} + C_{GD5} + C_{GS,D} + C_{DB,D} \approx 161$ fF；$\omega_{out} \approx 1.0\times10^{10}$ rad/s。
-- $\omega_X$ 是主极点（dominant pole），即“电流镜极点”，因为 $1/g_{m3}$ 很大；$M_5$ 的增益很低（0.34），使 $C_{GD5}$ 的密勒效应（Miller effect）很小。
+将实现 $R_D$ 的 NFET $D$ 按二极管连接处理。平衡差分半电路中 $M_1$、$M_3$ 各流过 $50\ \mu\mathrm{A}$，$M_5$、$D$ 各流过 $100\ \mu\mathrm{A}$。由 $g_m = \sqrt{2\mu C_{ox}(W/L)I_D}$ 得 $g_{m1}, g_{m3}, g_{m5}, g_{mD} \approx 1.16,\ 0.277,\ 0.554,\ 1.64\ \mathrm{mS}$，故 $R_D \simeq 1/g_{mD} \simeq 610\ \Omega$。
+
+定义差分输入 $V_{in,\mathrm{diff}} = V_{G1} - V_{G2} = 2v_1$、差分输出 $V_{out,\mathrm{diff}} = V_{out1} - V_{out2} = 2V_{out}$，其中 $v_1$ 和 $V_{out}$（输出节点 Y 处）分别为左半电路的输入与输出电压。差分直流增益等于半电路直流增益：$H(0) = g_{m1}K R_D \simeq +1.41$。
+
+交叠电容为 $C_{GD1} = 20.0\ \mathrm{fF}$、$C_{GD5} = 6.00\ \mathrm{fF}$。镜像节点 X 与输出节点 Y 的自电容分别为 $C_X = C_{GS3} + C_{GS5} + C_{DB3} + C_{DB1} + C_{GD1} + C_{GD5}$ 和 $C_Y = C_{DB5} + C_{GS,D} + C_{DB,D} + C_{GD5}$。估取漏扩散区长度 $1.5\ \mu\mathrm{m}$ 并计入结反偏时，$C_X \simeq 108.5\ \mathrm{fF}$、$C_Y \simeq 136.9\ \mathrm{fF}$。
+
+$$
+H(s) = \frac{V_{out,\mathrm{diff}}}{V_{in,\mathrm{diff}}} = \frac{V_{out}}{v_1} = \frac{(g_{m1} - sC_{GD1})(g_{m5} - sC_{GD5})}{(g_{m3} + sC_X)(g_{mD} + sC_Y) + sC_{GD5}(g_{m5} - sC_{GD5})}.
+$$
+
+- 极点约为 $s = -2.49\times 10^9$、$-1.23\times 10^{10}\ \mathrm{rad/s}$（0.40 GHz、1.96 GHz）。主极点由镜像节点 X 决定。理想电压源固定输入节点电位，故无输入极点。
+- 右半平面零点为 $s = g_{m1}/C_{GD1} \approx +5.79\times 10^{10}$、$s = g_{m5}/C_{GD5} \approx +9.23\times 10^{10}\ \mathrm{rad/s}$（9.22 GHz、14.7 GHz）。
+
+## 评分说明
+
+- +2：跨导、二极管负载电阻及两个极点的节点归属正确，极点在估计值的 ±25% 内，并至少识别出由 $C_{GD5}$ 产生的右半平面零点（约 15 GHz）。识别 $C_{GD1}$ 零点可作为额外正确依据。接法一致且推导正确时，可接受零偏结电容估算（约 0.33、1.66 GHz），或说明所用几何和反偏估计的其他合理结果。
+- +1：极点正确但遗漏零点，或漏计一组电容导致一个极点有误。
+- 0：只答对一个极点，或方法正确但数值误差很大，或使用非饱和区的 $C_{GD}$ 分配使零点明显偏低。
+- -2（作为事实断言）：理想源驱动下仍有输入极点，在 X 或 Y 以 $r_O$ 代替二极管连接负载电阻，或认为 $C_{GD5}$ 产生左半平面零点。

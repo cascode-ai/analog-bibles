@@ -1,126 +1,90 @@
 # 详细步骤 - R313
 
-**思路。** 计算 $g_m$ 和器件电容，并把它们归并为 $C_S$（源极节点）和 $C_D$（漏极节点）。当 $\lambda = 0$ 且栅极处于交流地时，没有电容跨接在共栅（CG）级的输入与输出之间，因此由两个节点的基尔霍夫电流定律（KCL）可得到精确因式分解的传递函数，每个节点对应一个极点。然后分析由相同元件构成的共源（CS）级（其 $C_{GD}$ 跨接在输入与输出之间，产生密勒效应），并进行比较。
+### 偏置及电容假设
 
-### 第 1 步 — 跨导（transconductance）与器件电容
+固定偏置 $V_b$ 的栅极和体端均为交流地。采用题给有效尺寸 $W = 50\ \mu\mathrm{m}$、$L = 0.5\ \mu\mathrm{m}$ 及长沟道饱和平方律。取 $\epsilon_{ox} \simeq 3.9\epsilon_0$，由表 2.1 中 $t_{ox} = 9\ \mathrm{nm}$ 得
 
-由 $W/L = 50/0.5 = 100$ 得：
+$$
+C_{ox} = \frac{\epsilon_{ox}}{t_{ox}} \simeq 3.84\ \mathrm{fF/\mu m^2},
+\qquad
+g_m = \sqrt{2\mu_n C_{ox}(W/L)_1 I_D} \simeq 5.18\ \mathrm{mS}.
+$$
 
-$$g_m = \sqrt{2\,(134\ \mu\mathrm{A/V^2})(100)(1\ \mathrm{mA})} = \sqrt{26.8\times10^{-6}}\ \mathrm{A/V} = 5.18\ \mathrm{mS}, \qquad \frac{1}{g_m} = 193\ \Omega .$$
+由题给 $I_D = 1\ \mathrm{mA}$、$R_D = 2\ \mathrm{k\Omega}$ 得漏极静态电压 $V_{D,Q} = V_{DD} - I_D R_D = 1\ \mathrm{V}$。题面未给源极直流电压；衬底接地时，饱和条件要求 $1\ \mathrm{V} - V_{S,Q} \ge V_{ov} = 2I_D/g_m \simeq 0.386\ \mathrm{V}$。下文以满足该条件的 $V_{S,Q} = 0$ 为示例。体跨导为
 
-在饱和区（saturation region），$C_{GS}$ 等于 $\tfrac23WLC_{ox}$ 加上交叠电容 $WC_{ov}$，而 $C_{GD}$ 只有交叠电容：
+$$
+g_{mb} = \frac{\gamma g_m}{2\sqrt{\Phi + V_{SB}}}, \qquad \Phi = 2\Phi_F.
+$$
 
-$$C_{GS} = \tfrac23(50)(0.5)(3.84)\ \mathrm{fF} + (50)(0.4)\ \mathrm{fF} = 64 + 20 = 84\ \mathrm{fF}, \qquad C_{GD} = (50\ \mu\mathrm{m})(0.4\ \mathrm{fF/\mu m}) = 20\ \mathrm{fF}.$$
+示例取 $V_{SB} = 0$，得 $g_{mb} \simeq 1.23\ \mathrm{mS}$、$g_m + g_{mb} \simeq 6.41\ \mathrm{mS}$。题设 $\lambda = 0$ 使沟道输出电导为零。
 
-源区和漏区的面积为 $W\times E = 50\times1.5\ \mu\mathrm{m}^2$，周长为 $2(W + E) = 103\ \mu$m，且 $C_{jsw} = 0.35\times10^{-11}\ \mathrm{F/m} = 0.0035\ \mathrm{fF/\mu m}$：
+由 $C_{GD} = W C_{GDO}$ 得 $20\ \mathrm{fF}$；源侧交叠电容未单独列出，按对称近似 $C_{GSO} \simeq C_{GDO}$ 得 $C_{GS} = \tfrac{2}{3}W L C_{ox} + W C_{GSO} \simeq 84.0\ \mathrm{fF}$。反偏电压为 $V_R$、面积为 $A$、周长为 $P$ 的源体或漏体结电容为
 
-$$C_{SB} = C_{DB} = (75\ \mu\mathrm{m^2})(0.56\ \mathrm{fF/\mu m^2}) + (103\ \mu\mathrm{m})(0.0035\ \mathrm{fF/\mu m}) = 42.0 + 0.36 = 42.4\ \mathrm{fF}.$$
+$$
+C_j(V_R) = \frac{A C_J}{(1 + V_R/P_B)^{M_J}} + \frac{P C_{JSW}}{(1 + V_R/P_B)^{M_{JSW}}}.
+$$
 
-### 第 2 步 — 共栅级的传递函数
+题面未指定源/漏扩散区长度。取常见示例的矩形扩散长度 $E = 1.5\ \mu\mathrm{m}$、宽度 $W = 50\ \mu\mathrm{m}$，得 $A = 75\ \mu\mathrm{m}^2$、$P = 103\ \mu\mathrm{m}$。代入表 2.1 参数得 $C_{SB}(0) \simeq 42.4\ \mathrm{fF}$、$C_{DB}(1\ \mathrm{V}) \simeq 30.3\ \mathrm{fF}$，于是 $C_S = C_{GS} + C_{SB} \simeq 126.3\ \mathrm{fF}$、$C_D = C_{GD} + C_{DB} \simeq 50.3\ \mathrm{fF}$。
 
-栅极接 $V_b$（交流地），衬底（bulk）接地，因此 $C_{GS}$ 和 $C_{SB}$ 是源极的负载，$C_{GD}$ 和 $C_{DB}$ 是漏极的负载：
+### 求共栅级的传递函数
 
-$$C_S = C_{GS} + C_{SB} = 84 + 42.4 = 126.4\ \mathrm{fF}, \qquad C_D = C_{GD} + C_{DB} = 20 + 42.4 = 62.4\ \mathrm{fF}.$$
+由漏极流向源极的增量电流为 $-(g_m + g_{mb})V_S$。按图 6.31 定义两个对交流地的节点电容 $C_S = C_{GS} + C_{SB}$ 与 $C_D = C_{GD} + C_{DB}$，在源、漏节点分别列写 KCL：
 
-没有电容连接源极与漏极，因此**没有密勒效应**。晶体管从漏极（输出端）向源极 S 输送电流 $g_mv_{gs} = g_m(0 - V_S) = -g_mV_S$，它与 $V_{out}$ 无关（$\lambda = 0$，无体效应）。S 点和输出端的 KCL：
+$$
+\frac{V_{in} - V_S}{R_S} = (g_m + g_{mb} + sC_S)V_S, \qquad
+\left(\frac{1}{R_D} + sC_D\right)V_{out} = (g_m + g_{mb})V_S.
+$$
 
-$$\frac{V_{in} - V_S}{R_S} - g_mV_S = C_Ss\,V_S\quad\Longrightarrow\quad V_{in} = V_S\left(1 + g_mR_S + R_SC_Ss\right),$$
+由于 $\lambda = 0$ 且 $C_{GD}$ 接交流地栅极，漏极电压不反馈至源节点方程，传递函数直接分解为两个独立实极点：
 
-$$-\frac{V_{out}}{R_D} = C_Ds\,V_{out} - g_mV_S\quad\Longrightarrow\quad V_{out} = \frac{g_mR_D}{1 + R_DC_Ds}\,V_S .$$
+$$
+\frac{V_{out}}{V_{in}}(s) = \frac{(g_m + g_{mb})R_D}{\left[1 + (g_m + g_{mb})R_S + sR_S C_S\right](1 + sR_D C_D)}.
+$$
 
-联立得：
+由此读出低频增益及两个极点位置：
 
-$$\frac{V_{out}}{V_{in}} = \frac{g_mR_D}{\left(1 + g_mR_S + R_SC_Ss\right)\left(1 + R_DC_Ds\right)} = \frac{g_mR_D}{1 + g_mR_S}\cdot\frac{1}{\left(1 + \dfrac{s}{\omega_{in}}\right)\left(1 + \dfrac{s}{\omega_{out}}\right)}.$$
+$$
+A_0 = \frac{(g_m + g_{mb})R_D}{1 + (g_m + g_{mb})R_S}, \qquad
+s_S = -\frac{g_m + g_{mb} + 1/R_S}{C_S}, \qquad
+s_D = -\frac{1}{R_D C_D}.
+$$
 
-由于输出从不反馈到输入，这两个极点是**精确的**。
+在计入体效应与漏体结反偏的示例中，代入 $g_m + g_{mb} = 6.41\ \mathrm{mS}$、$C_S = 126.3\ \mathrm{fF}$、$C_D = 50.3\ \mathrm{fF}$，得增益 $+1.73$，两极点为 $s_S = -5.87\times 10^{10}\ \mathrm{rad/s}$ 与 $s_D = -9.94\times 10^9\ \mathrm{rad/s}$，按 $f = |s|/(2\pi)$ 折合频率 $9.34\ \mathrm{GHz}$ 和 $1.58\ \mathrm{GHz}$。若两结电容均取零偏值且忽略 $g_{mb}$（$g_m = 5.18\ \mathrm{mS}$、$C_S = 126.3\ \mathrm{fF}$、$C_D = 62.4\ \mathrm{fF}$），同式给出 $A_0 = +1.68$、$f_S = 7.79\ \mathrm{GHz}$ 和 $f_D = 1.28\ \mathrm{GHz}$。
 
-### 第 3 步 — 共栅级的数值
+### 与同器件共源级比较
 
-**低频增益：**
-
-$$A_0 = \frac{g_mR_D}{1 + g_mR_S} = \frac{(5.18\ \mathrm{mS})(2\ \mathrm{k\Omega})}{1 + (5.18\ \mathrm{mS})(1\ \mathrm{k\Omega})} = \frac{10.35}{6.18} = 1.68 .$$
-
-$R_S$ 与输入电阻 $1/g_m = 193\ \Omega$ 构成分压器，只把 $V_{in}$ 的 $1/6.18$ 传到源极。
-
-**输入极点**（源极看到 $R_S\parallel(1/g_m)$）：
-
-$$\omega_{in} = \frac{1 + g_mR_S}{R_SC_S} = \frac{g_m + 1/R_S}{C_S} = \frac{6.18\ \mathrm{mS}}{126.4\ \mathrm{fF}} = 4.89\times10^{10}\ \mathrm{rad/s}\quad(f = 7.8\ \mathrm{GHz}).$$
-
-**输出极点**（主极点）：
-
-$$\omega_{out} = \frac{1}{R_DC_D} = \frac{1}{(2\ \mathrm{k\Omega})(62.4\ \mathrm{fF})} = 8.02\times10^{9}\ \mathrm{rad/s}\quad(f = 1.28\ \mathrm{GHz}).$$
-
-### 第 4 步 — 用于比较的共源级
-
-此时 $R_S$ 与栅极串联，源极接地，这就去掉了 $C_{SB}$。剩下的电容为 $C_{GS} = 84$ fF（栅极到地）、$C_{GD} = 20$ fF（栅极到漏极，**跨接在输入与输出之间**）和 $C_{DB} = 42.4$ fF（漏极到地）。
+题干所指的比较对象为教材第 1 版习题 6.9（在第 2 版中重编为习题 6.3，而第 2 版习题 6.9 改为其他电路）中采用相同器件尺寸与电阻参数的共源级（$(W/L)_1 = 50/0.5$、$I_{D1} = 1\ \mathrm{mA}$、$R_D = 2\ \mathrm{k\Omega}$、$R_S = 1\ \mathrm{k\Omega}$），此处同样取 $\lambda = 0$ 作同口径对照。该共源级源极接地，$R_S$ 改接栅极，$C_{GD}$ 跨接栅极和漏极输出：
 
 <!-- diagram: diagram-01.cir -->
 
-由栅极和漏极的 KCL 可得标准的共源级结果
-
-$$\frac{V_{out}}{V_{in}} = \frac{(C_{GD}s - g_m)R_D}{R_SR_D\xi s^2 + \left[R_S(1 + g_mR_D)C_{GD} + R_SC_{GS} + R_D(C_{GD} + C_{DB})\right]s + 1},$$
-
-其中 $\xi = C_{GS}C_{GD} + C_{GS}C_{DB} + C_{GD}C_{DB}$。
-
-**增益：** $A_0 = -g_mR_D = -(5.18\ \mathrm{mS})(2\ \mathrm{k\Omega}) = -10.4$。
-
-**各系数：**
+直流时栅极不取电流，故低频增益为 $A_0 = -g_m R_D \simeq -10.4$。求极点时，分别对栅、漏节点列 KCL：
 
 $$
 \begin{aligned}
-\xi &= (84)(20) + (84)(42.4) + (20)(42.4)\ \mathrm{fF^2} = 1680 + 3558 + 847 = 6085\ \mathrm{fF^2},\\
-R_SR_D\xi &= (1\ \mathrm{k\Omega})(2\ \mathrm{k\Omega})(6.085\times10^{-27}\ \mathrm{F^2}) = 1.217\times10^{-20}\ \mathrm{s^2},\\
-R_S(1 + g_mR_D)C_{GD} &= (1\ \mathrm{k\Omega})(11.35)(20\ \mathrm{fF}) = 227\ \mathrm{ps},\\
-R_SC_{GS} &= (1\ \mathrm{k\Omega})(84\ \mathrm{fF}) = 84\ \mathrm{ps},\\
-R_D(C_{GD} + C_{DB}) &= (2\ \mathrm{k\Omega})(62.4\ \mathrm{fF}) = 125\ \mathrm{ps},\\
-\text{sum} &= 436\ \mathrm{ps}.
+\frac{V_{in} - V_G}{R_S} &= sC_{GS}V_G + sC_{GD}(V_G - V_{out}), \\
+0 &= g_m V_G + \left(\frac{1}{R_D} + sC_{DB}\right)V_{out} + sC_{GD}(V_{out} - V_G).
 \end{aligned}
 $$
 
-**极点**（$1.217\times10^{-20}s^2 + 4.36\times10^{-10}s + 1 = 0$ 的根）：
+消去 $V_G$ 可得归一化分母 $1 + bs + as^2$，其中
 
 $$
 \begin{aligned}
-s_{1,2} &= \frac{-4.36\times10^{-10}\pm\sqrt{(4.36\times10^{-10})^2 - 4(1.217\times10^{-20})}}{2(1.217\times10^{-20})}\\
-&= \frac{-4.36\times10^{-10}\pm\sqrt{1.413\times10^{-19}}}{2.434\times10^{-20}} = \frac{-4.36\times10^{-10}\pm3.76\times10^{-10}}{2.434\times10^{-20}},\\
-|s_1| &= 2.46\times10^{9}\ \mathrm{rad/s}\ (0.39\ \mathrm{GHz}), \qquad |s_2| = 3.33\times10^{10}\ \mathrm{rad/s}\ (5.3\ \mathrm{GHz}).
+a &= R_S R_D\left[C_{GS}C_{GD} + (C_{GS} + C_{GD})C_{DB}\right], \\
+b &= R_S C_{GS} + R_S(1 + g_m R_D)C_{GD} + R_D(C_{GD} + C_{DB}), \\
+s_{1,2} &= \frac{-b \pm \sqrt{b^2 - 4a}}{2a}.
 \end{aligned}
 $$
 
-**零点：** $s_z = +g_m/C_{GD} = 5.18\ \mathrm{mS}/20\ \mathrm{fF} = 2.59\times10^{11}$ rad/s（41 GHz），位于右半平面。
+代入反偏漏结参数（$R_S = 1\ \mathrm{k\Omega}$、$R_D = 2\ \mathrm{k\Omega}$、$g_m R_D = 10.37$、$C_{GS} \simeq 84.0\ \mathrm{fF}$、$C_{GD} = 20\ \mathrm{fF}$、$C_{DB} \simeq 30.3\ \mathrm{fF}$），逐项计算一次项系数 $b$：
 
-主极点主要由 $R_S(1 + g_mR_D)C_{GD}$ 决定：$C_{GD}$ 经密勒效应被放大 $1 + g_mR_D = 11.4$ 倍。
+$$
+\begin{aligned}
+b &\simeq (1\ \mathrm{k\Omega})(84.0\ \mathrm{fF}) + (1\ \mathrm{k\Omega})(1 + 10.37)(20\ \mathrm{fF}) + (2\ \mathrm{k\Omega})(50.3\ \mathrm{fF}) \\
+&\simeq 84.0\ \mathrm{ps} + 227.3\ \mathrm{ps} + 100.6\ \mathrm{ps} \simeq 412\ \mathrm{ps} = 4.12\times 10^{-10}\ \mathrm{s},
+\end{aligned}
+$$
 
-### 第 5 步 — 比较
+且 $a \simeq 9.66\times 10^{-21}\ \mathrm{s^2}$，两极点频率分别为 $0.41\ \mathrm{GHz}$ 和 $6.37\ \mathrm{GHz}$。若改取零偏结电容 $C_{DB} \simeq 42.4\ \mathrm{fF}$，则 $R_D(C_{GD} + C_{DB})$ 增至 $124.8\ \mathrm{ps}$（$b \simeq 436\ \mathrm{ps}$、$a \simeq 1.22\times 10^{-20}\ \mathrm{s^2}$），两极点频率变为 $0.39\ \mathrm{GHz}$ 和 $5.31\ \mathrm{GHz}$。
 
-| | 共栅级 | 共源级 |
-|---|---|---|
-| 低频增益 | $+1.68$ | $-10.4$ |
-| 主极点 | 1.28 GHz（输出） | 0.39 GHz（密勒，输入） |
-| 第二极点 | 7.8 GHz（输入） | 5.3 GHz |
-| 零点 | 无 | 右半平面，41 GHz |
-| 增益 × 主极点频率 | ≈ 2.1 GHz | ≈ 4.1 GHz |
-
-- **增益。** 共源级的增益大 $1 + g_mR_S = 6.2$ 倍，因为共栅级很低的输入电阻 $1/g_m$ 对信号源电阻形成了负载。
-- **带宽。** 由于没有密勒倍增，共栅级的最低极点（1.28 GHz）比共源级的主极点（0.39 GHz）高约 3.3 倍。
-- **总体而言。** 共栅级以增益换取带宽；在本例中它的增益带宽积实际上更低，因此它的吸引力在于宽带宽以及同相、低输入阻抗的特性，而不在于增益本身。
-
-若计入体效应，共栅级增益（分子和分母）以及输入极点中的 $g_m$ 都将变为 $g_m + g_{mb}$，使增益略有提高，输入极点提高得更明显；但题目要求忽略体效应。
-
-### 结果
-
-**共栅级**（$g_m = 5.18$ mS，$C_S = C_{GS} + C_{SB} = 126.4$ fF，$C_D = C_{GD} + C_{DB} = 62.4$ fF）：
-
-$$\frac{V_{out}}{V_{in}} = \frac{g_mR_D}{1 + g_mR_S}\cdot\frac{1}{(1 + s/\omega_{in})(1 + s/\omega_{out})},$$
-
-- 低频增益 $g_mR_D/(1 + g_mR_S)\approx1.68$；
-- 输入极点 $\omega_{in} = (g_m + 1/R_S)/C_S\approx4.9\times10^{10}$ rad/s（≈ 7.8 GHz）；
-- 输出极点 $\omega_{out} = 1/(R_DC_D)\approx8.0\times10^{9}$ rad/s（≈ 1.28 GHz）；当 $\lambda = 0$ 时两者都是精确的。
-
-**用相同元件构成的共源级：** 增益 $-g_mR_D\approx-10.4$（约大 6.2 倍）；极点 ≈ $2.5\times10^9$ rad/s（0.39 GHz）和 ≈ $3.3\times10^{10}$ rad/s（5.3 GHz），另有一个位于 $g_m/C_{GD}\approx41$ GHz 的右半平面零点。由于 $C_{GD}$ 经密勒倍增，共源级的主极点约低 3 倍；共栅级以牺牲增益换取带宽。
-
-**常见错误。** 只用 $R_S$ 计算输入极点，得到 $1/(R_SC_S)\approx1.26$ GHz。源极还看到与 $R_S$ 并联的 $1/g_m = 193\ \Omega$，因此极点为 $(g_m + 1/R_S)/C_S$，高出六倍以上。
-
-**常见错误。** 把共栅级增益写成 $g_mR_D = 10.4$，忽略了 $R_S$ 与很低的输入电阻 $1/g_m$ 构成的分压器；增益应为 $g_mR_D/(1 + g_mR_S)$。
-
-**常见错误。** 对共栅级应用密勒倍增，或漏掉结电容。在共栅级中，$C_{GD}$ 接到交流接地的栅极上，只是简单地计入 $C_D$；若略去 $C_{SB}$ 和 $C_{DB}$，极点将位于 11.7 GHz 和 4 GHz 附近，明显偏高。
+可见仅密勒项 $R_S(1 + g_m R_D)C_{GD} \simeq 227\ \mathrm{ps}$ 一项即占 $b$ 的一半以上，将共源级主极点拉低至约 $0.4\ \mathrm{GHz}$。而在共栅级中，$C_{GD}$ 接在交流地栅极上，直接并入 $C_D$ 而不发生密勒倍增，从而将主极点频率提高至 $1.58\ \mathrm{GHz}$（或 $1.28\ \mathrm{GHz}$），代价是源端 $R_S$ 分压使低频增益幅值降低约 6 倍。

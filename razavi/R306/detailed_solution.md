@@ -1,27 +1,27 @@
 # Detailed solution - R306
 
-**Approach.** At very low frequency $C_1$ and $C_2$ are open circuits, at very high frequency they are short circuits. For each extreme, decide what each transistor and resistor becomes (cascode device, diode-connected load, current source, extra load resistor) and compute the gain with KCL. The key point is that $C_1$ and $C_2$ swap the roles of $M_2$ and $M_3$ between the two extremes.
+**Approach:** At very low frequency $C_1$ and $C_2$ are open circuits, at very high frequency they are short circuits. For each extreme, decide what each transistor and resistor becomes (cascode device, diode-connected load, current source, extra load resistor) and compute the gain with KCL. The key point is that $C_1$ and $C_2$ swap the roles of $M_2$ and $M_3$ between the two extremes.
 
 ### Step 1 — Very low frequencies: what the circuit becomes
 
 Call the drain of $M_1$ node X, the gate of $M_2$ G2 and the gate of $M_3$ G3; $V_{DD}$, $V_b$ and ground are ac grounds. With $C_1$ and $C_2$ open, $R_1$ and $R_2$ carry no current (they only feed gates), so:
 
-- **G2** sits at $V_b$, an ac ground: $M_2$ is a **cascode** (common-gate) device.
-- **G3** sits at $V_{out}$: $M_3$ is **diode-connected**.
+- G2 sits at $V_b$, an ac ground: $M_2$ is a cascode (common-gate) device.
+- G3 sits at $V_{out}$: $M_3$ is diode-connected.
 
 So the circuit is a cascode $M_1$–$M_2$ loaded by a diode-connected PMOS.
 
 <!-- diagram: diagram-01.cir -->
 
-**Load at the output.** The diode-connected PMOS draws $g_{m3}v_{out}$ in parallel with $r_{O3}$:
+Output load: The diode-connected PMOS draws $g_{m3}v_{out}$ in parallel with $r_{O3}$:
 
 $$R_L = \frac{1}{g_{m3}}\parallel r_{O3} = \frac{r_{O3}}{1 + g_{m3}r_{O3}}.$$
 
-**Output resistance of the cascode** ($\gamma = 0$):
+To find the unloaded cascode resistance, set $V_{in}=0$ and inject test current $i_t$ into the output. At X, $V_X=i_t r_{O1}$. The $M_2$ drain current obeys $i_t=-g_{m2}V_X+(V_{out}-V_X)/r_{O2}$. Solving for $V_{out}/i_t$ with $\gamma=0$ gives
 
 $$R_{casc} = r_{O1} + r_{O2} + g_{m2}r_{O1}r_{O2}.$$
 
-**Short-circuit transconductance $G_m$.** With the output shorted to ac ground, the current from the output down through $M_2$ is $g_{m2}(0 - V_X) + (0 - V_X)/r_{O2} = -V_X(g_{m2} + 1/r_{O2})$, and at X it equals $M_1$'s current $g_{m1}V_{in} + V_X/r_{O1}$:
+Short-circuit transconductance: With the output shorted to ac ground, the current from the output down through $M_2$ is $g_{m2}(0 - V_X) + (0 - V_X)/r_{O2} = -V_X(g_{m2} + 1/r_{O2})$, and at X it equals $M_1$'s current $g_{m1}V_{in} + V_X/r_{O1}$:
 
 $$
 \begin{aligned}
@@ -44,7 +44,7 @@ Substituting $R_L = r_{O3}/(1 + g_{m3}r_{O3})$ and multiplying numerator and den
 
 $$A_{v,low} = -\frac{g_{m1}r_{O1}r_{O3}(1 + g_{m2}r_{O2})}{(1 + g_{m3}r_{O3})(r_{O1} + r_{O2} + g_{m2}r_{O1}r_{O2}) + r_{O3}}.$$
 
-$R_{casc}$ is of order $g_mr_O^2$ while $R_L\approx1/g_{m3}$, so $R_{casc}\parallel R_L\approx 1/g_{m3}$; with $G_m\approx g_{m1}$ and $g_{m3}r_{O3}\gg1$,
+When $(g_{m2}+1/r_{O2})r_{O1}\gg1$, the short-circuit result above gives $G_m\approx g_{m1}$. If $g_{m3}r_{O3}\gg1$ and $R_{casc}\gg R_L$, the effective load is approximately $1/g_{m3}$. Together these conditions give
 
 $$A_{v,low}\approx -\frac{g_{m1}}{g_{m3}},$$
 
@@ -54,8 +54,8 @@ a CS amplifier with a diode load.
 
 With $C_1$ and $C_2$ shorted:
 
-- **$C_1$ shorts G2 to the output.** $M_2$ is **diode-connected** and no longer a cascode, and $R_1$, now from the output to $V_b$ (ac ground), **loads the output**.
-- **$C_2$ shorts G3 to ground.** $M_3$ becomes a **current source** with output resistance $r_{O3}$, and $R_2$, now from the output to ac ground, **also loads the output**.
+- $C_1$ shorts G2 to the output. $M_2$ is diode-connected and no longer a cascode, and $R_1$, now from the output to $V_b$ (ac ground), loads the output.
+- $C_2$ shorts G3 to ground. $M_3$ becomes a current source with output resistance $r_{O3}$, and $R_2$, now from the output to ac ground, also loads the output.
 
 The total conductance from the output to ac ground is
 
@@ -93,26 +93,10 @@ Since $g'r_{O1}\approx g_{m2}r_{O1}\gg1$, the term $1/(g'r_{O1})$ is negligible:
 
 $$A_{v,high}\approx -\frac{g_{m1}}{1/r_{O1} + 1/R_1 + 1/R_2 + 1/r_{O3}} = -g_{m1}\,(r_{O1}\parallel R_1\parallel R_2\parallel r_{O3}).$$
 
-$r_{O1}$ appears in parallel with the output loads because the diode-connected $M_2$ (about $1/g_{m2}$) makes X follow the output closely, $V_X\approx V_{out}$.
+The diode-connected $M_2$ places a resistance $1/g'$ in series with $r_{O1}$ when looking into the unloaded output with the input set to zero. The condition $g'r_{O1}\gg1$ lets this series combination be approximated by $r_{O1}$.
 
-### Step 5 — Comparison of the two extremes
+**Common mistake:** Treating $M_3$ as a current source at low frequency. With $C_2$ open, $R_2$ carries no current, so $M_3$'s gate sits at the output and $M_3$ is diode-connected; the low-frequency gain is only about $-g_{m1}/g_{m3}$.
 
-At low frequency the output is loaded by a diode ($\approx 1/g_{m3}$); at high frequency by $r_{O1}\parallel R_1\parallel R_2\parallel r_{O3}$, usually much larger. So typically $|A_{v,high}|\gg|A_{v,low}|$: the gain *rises* with frequency.
+**Common mistake:** Keeping $M_2$ as a cascode at high frequency. $C_1$ ties its gate to its drain, so the boost $g_{m2}r_{O2}$ disappears and the gain is set by $r_{O1}\parallel R_1\parallel R_2\parallel r_{O3}$.
 
-*Illustration* (example values, not part of the problem): with $g_{m1} = g_{m2} = 5$ mS, $g_{m3} = 2$ mS, $r_{O1} = r_{O2} = 10\ \mathrm{k\Omega}$, $r_{O3} = 5\ \mathrm{k\Omega}$ and $R_1 = R_2 = 50\ \mathrm{k\Omega}$, the exact formulas give $A_{v,low} = -2.23$ (approximation $-2.5$) and $A_{v,high} = -14.5$ (approximation $-14.7$).
-
-### Result
-
-**Very low frequencies** ($C_1$, $C_2$ open: $M_2$ cascode with gate at $V_b$, $M_3$ diode-connected through $R_2$):
-
-$$A_{v,low} = -\frac{g_{m1}r_{O1}r_{O3}(1 + g_{m2}r_{O2})}{(1 + g_{m3}r_{O3})(r_{O1} + r_{O2} + g_{m2}r_{O1}r_{O2}) + r_{O3}}\approx -\frac{g_{m1}}{g_{m3}}.$$
-
-**Very high frequencies** ($C_1$, $C_2$ shorted: $M_2$ diode-connected, $M_3$ a current source, $R_1$ and $R_2$ loading the output):
-
-$$A_{v,high} = -\frac{g_{m1}}{\dfrac{1}{r_{O1}} + G\left(1 + \dfrac{1}{(g_{m2} + 1/r_{O2})r_{O1}}\right)},\quad G = \frac{1}{R_1} + \frac{1}{R_2} + \frac{1}{r_{O3}},\qquad A_{v,high}\approx -g_{m1}(r_{O1}\parallel R_1\parallel R_2\parallel r_{O3}).$$
-
-**Common mistake.** Treating $M_3$ as a current source at low frequency. With $C_2$ open, $R_2$ carries no current, so $M_3$'s gate sits at the output and $M_3$ is diode-connected; the low-frequency gain is only about $-g_{m1}/g_{m3}$.
-
-**Common mistake.** Keeping $M_2$ as a cascode at high frequency. $C_1$ ties its gate to its drain, so the boost $g_{m2}r_{O2}$ disappears and the gain is set by $r_{O1}\parallel R_1\parallel R_2\parallel r_{O3}$.
-
-**Common mistake.** Forgetting $R_1$ or $R_2$ at high frequency, or including them at low frequency. At dc they only feed gates and carry no signal current; once $C_1$ and $C_2$ are shorts, each connects the output to an ac ground.
+**Common mistake:** Forgetting $R_1$ or $R_2$ at high frequency, or including them at low frequency. At dc they only feed gates and carry no signal current; once $C_1$ and $C_2$ are shorts, each connects the output to an ac ground.
