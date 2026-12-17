@@ -2,12 +2,13 @@
 
 ## Reference answer
 
-Any two of the following (the first two are the main ones):
-- Variation of the dielectric: oxide (insulator) thickness and permittivity vary across the wafer and from run to run, changing the capacitance per unit area ($C = \varepsilon A/t_{ox}$).
-- Variation of the plate area: lithography and etch (undercut, edge variation) change the drawn dimensions of the defining plate; this affects the perimeter and so matters more for small capacitors.
-- Fringing and parasitic capacitances (to interconnect, to the substrate, plate-to-routing) that add to or are not accounted for in the designed value.
-- Voltage coefficient (e.g. depletion in polysilicon or well plates) and temperature coefficient, which change the value with bias and temperature.
-- Misalignment between plates (if both plates' edges define the capacitor).
+Any two of the following sources of error (the first two are the dominant fabrication errors in $C = \varepsilon A / t_{ox}$):
+
+- Dielectric variation: insulator (oxide) thickness $t_{ox}$ and permittivity $\varepsilon$ vary across the wafer and from run to run, directly shifting the capacitance per unit area $\varepsilon / t_{ox}$.
+- Plate-area (edge) variation: photolithography and etching (such as etch undercut and edge roughness) shift the edges of the defining plate from its drawn dimensions; this perimeter-dependent error is relatively larger for small capacitors.
+- Fringing and parasitic capacitances: edge fringing fields and stray capacitances from the plates or leads to the substrate and nearby interconnects add capacitance not captured by the parallel-plate design formula.
+- Voltage and temperature dependence: carrier depletion in polysilicon or well/diffusion plates (voltage coefficient) and temperature drift of permittivity/dimensions (temperature coefficient) shift capacitance under operating conditions.
+- Mask misalignment: if overlap area is bounded by edges on two different mask layers rather than one enclosed plate, layer-to-layer misalignment alters the effective overlap area.
 
 ## Grading notes
 

@@ -2,16 +2,19 @@
 
 ## Reference answer
 
-Divide each transistor into four identical units of 4 µm/0.5 µm and place them in a cross-coupled 2 × 4 array:
+Divide each transistor into four identical units of 4 µm/0.5 µm and place them in a cross-coupled 2 × 4 array with dummy gates (dum) at both ends of each row:
 
-row 1: D | A B B A | D
-row 2: D | B A A B | D
+- Row 1: dum | A B B A | dum
+- Row 2: dum | B A A B | dum
 
-(D = dummy gate), every unit drawn with the same source-to-drain orientation (e.g. source on the left, drain on the right for all eight units).
-- Common centroid: the four A units and the four B units have the same centroid in x and y, so linear gradients in both directions cancel.
-- Photolithographic invariance: all units are identical copies in the same orientation (no mirrored units), so tilt-implant shadowing and mask misalignment shift $C_{GS}$, $C_{GD}$ and the effective channel equally in A and B. (Four units per device allow both properties in a compact layout; a single row D A B B A D of 8-µm units with separate, non-shared diffusions, all drawn in the same orientation, also satisfies both.)
+Every unit is drawn with the same source-to-drain orientation (source S on the left, gate G in the middle, drain D on the right for all eight active units).
+
+- Common centroid: the four A units and the four B units share the same centroid $(\bar x, \bar y) = (2.5, 1.5)$, so linear gradients in both $x$ and $y$ cancel.
+- Photolithographic invariance: all units are identical copies in the same orientation (no mirrored units), so tilt-implant shadowing and mask misalignment shift $C_{GS}$, $C_{GD}$ and the effective channel equally in A and B. (Four units per device allow both properties in a compact layout; a single row dum | A B B A | dum of 8-µm units with separate, non-shared diffusions, all drawn in the same orientation, also satisfies both.)
 - If diffusions are shared to save area, adjacent fingers alternate direction; then arrange the fingers so that A and B each have the same number of fingers in each direction (e.g. two left-to-right and two right-to-left) and the same diffusion sharing.
 - Dummies at the row ends (same STI distance and neighbours for every unit), identical contacts (count and spacing), straight gates, symmetric and equal-length metal routing, and a well/substrate tie ring around the array, away from well edges.
+
+![Matched-pair common-centroid and photolithographic-invariant layout](/q/A045/solution-layout.svg)
 
 ## Grading notes
 

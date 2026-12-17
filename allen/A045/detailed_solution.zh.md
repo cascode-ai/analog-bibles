@@ -14,12 +14,12 @@ $$
 
 ### 第 2 步 — 共质心布局
 
-把 8 个单元排成交叉耦合阵列，每行两端放置虚拟栅（dum）：
+把 8 个单元排成交叉耦合阵列，每行两端放置虚拟栅（虚）：
 
 $$
 \begin{aligned}
-\text{Row 1: }&\ \text{dum}\ |\ A\ B\ B\ A\ |\ \text{dum}\\
-\text{Row 2: }&\ \text{dum}\ |\ B\ A\ A\ B\ |\ \text{dum}
+\text{第 1 行：}&\ \text{虚}\ |\ A\ B\ B\ A\ |\ \text{虚}\\
+\text{第 2 行：}&\ \text{虚}\ |\ B\ A\ A\ B\ |\ \text{虚}
 \end{aligned}
 $$
 

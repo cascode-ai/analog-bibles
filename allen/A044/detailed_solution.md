@@ -49,7 +49,7 @@ $$
 
 The relation $P=2A$ is preserved, so any area, not just an integer number of units, keeps $A/P=1/2$ unit.
 
-### Step 4 — Check on the two structures of [Fig. 1]
+### Step 4 — Check on the two structures of Fig. A-5
 
 Counting the squares and shared sides in the figure (the ring contributes 8 squares and 8 shared sides; each further square along the path adds one square and one shared side):
 

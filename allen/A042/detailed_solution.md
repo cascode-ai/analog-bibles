@@ -1,40 +1,42 @@
 # Detailed solution - A042
 
-With the oxide uniform and fringing neglected, each capacitance is proportional to the area of its square top plate. The worst mismatch occurs when the two plates deviate in opposite directions; require that ratio to stay within 0.1 % and solve for the drawn side.
+With uniform oxide thickness and fringing fields neglected, each capacitance is proportional to the area of its square top plate. Modeling the $0.05\ \mu\mathrm{m}$ edge variation as a tolerance $|\delta| \le 0.05\ \mu\mathrm{m}$ on each square's side length $d$, the worst-case mismatch between two equal capacitors occurs when one plate is at its maximum side length and the other is at its minimum; requiring their capacitance ratio to stay within $0.1\%$ determines $d$.
 
 ### Step 1 — Capacitance of a square plate
 
-For a drawn side $d$ and an edge error $\delta$ on the side length, $|\delta|\le0.05\ \mu$m,
+For a drawn side length $d$ and a side-length error $\delta$ satisfying $|\delta| \le 0.05\ \mu\mathrm{m}$,
 
 $$
-C=C_{area}\,(d+\delta)^2 ,
+C = C_{\mathrm{area}}\,(d + \delta)^2,
 $$
 
-where $C_{area}$ is the capacitance per unit area, identical for both capacitors.
+where $C_{\mathrm{area}}$ is the uniform capacitance per unit area shared by both capacitors.
 
-### Step 2 — Worst-case mismatch condition
+### Step 2 — Worst-case pair mismatch condition
 
-The deviations are independent, so the worst case has one capacitor at $d+0.05\ \mu$m and the other at $d-0.05\ \mu$m. The requirement is
+When the two plates deviate independently in opposite directions, one capacitor has side $d + 0.05\ \mu\mathrm{m}$ and the other has side $d - 0.05\ \mu\mathrm{m}$. Matching the two capacitors to $0.1\%$ requires
 
 $$
-\frac{C_1}{C_2}=\left(\frac{d+0.05\ \mu\mathrm m}{d-0.05\ \mu\mathrm m}\right)^2\le1.001
+\frac{C_1}{C_2} = \left(\frac{d + 0.05\ \mu\mathrm{m}}{d - 0.05\ \mu\mathrm{m}}\right)^2 \le 1.001
 \quad\Rightarrow\quad
-\frac{d+0.05\ \mu\mathrm m}{d-0.05\ \mu\mathrm m}\le\sqrt{1.001}=1.0005 .
+\frac{d + 0.05\ \mu\mathrm{m}}{d - 0.05\ \mu\mathrm{m}} \le \sqrt{1.001} \approx 1.0005.
 $$
 
-### Step 3 — Solve for the side
+### Step 3 — Solve for the side length
+
+Solving the linear inequality for $d$ gives
 
 $$
-d\ge\frac{(0.05\ \mu\mathrm m)(1+1.0005)}{1.0005-1}=200.1\ \mu\mathrm m .
+d \ge \frac{(0.05\ \mu\mathrm{m})(1 + 1.0005)}{1.0005 - 1} = 200.1\ \mu\mathrm{m}.
 $$
 
-The small-error form gives the same result more transparently: each capacitor has a fractional error up to $2\delta/d$ (the area depends on the side squared), and the two errors add in the worst case, so
+A first-order small-error expansion confirms the same result directly: each square capacitor has a fractional area deviation up to $2\delta/d$, and opposite deviations of two capacitors add in the worst case, so
 
 $$
-\frac{\Delta C}{C}\approx\frac{4\delta}{d}=\frac{0.2\ \mu\mathrm m}{d}\le0.001
-\quad\Rightarrow\quad d\ge200\ \mu\mathrm m .
+\frac{\Delta C}{C} \approx \frac{4\delta}{d} = \frac{0.20\ \mu\mathrm{m}}{d} \le 0.001
+\quad\Rightarrow\quad d \ge 200\ \mu\mathrm{m}.
 $$
 
-### Step 4 — Result
+### Step 4 — Required capacitor size and boundary conventions
 
-Each capacitor must be about $200\ \mu\mathrm m\times200\ \mu\mathrm m\approx4\times10^4\ \mu\mathrm m^2$, which at a typical 1 fF/µm² is about 40 pF. The requirement is severe because the edge error is a fixed length: the relative error falls only as $1/d$. If the 0.1 % applied to a single capacitor's deviation instead of the pair's worst-case ratio, $2\delta/d\le0.001$ would give $d\ge100\ \mu$m. In practice, ratio matching uses identical unit capacitors, so that edge errors scale with the ratio and largely cancel.
+Each square capacitor must measure at least about $200\ \mu\mathrm{m} \times 200\ \mu\mathrm{m} = 4\times 10^4\ \mu\mathrm{m}^2$ (roughly $40\ \mathrm{pF}$ at a typical $1\ \mathrm{fF/\mu m^2}$ oxide density). Because the edge uncertainty is a fixed length, the relative area error shrinks only as $1/d$. Note two alternative conventions sometimes used in layout tolerances: if $0.1\%$ refers to a single capacitor's deviation from nominal rather than the worst-case pair difference, $2\delta/d \le 0.001$ yields $d \ge 100\ \mu\mathrm{m}$; conversely, if $\pm 0.05\ \mu\mathrm{m}$ acts on each of the two opposite edges of a side ($\pm 0.10\ \mu\mathrm{m}$ per side), the required linear dimension doubles ($400\ \mu\mathrm{m}$ worst-case pair, or $200\ \mu\mathrm{m}$ per-capacitor tolerance). In practice, matched capacitor ratios are built from arrays of identical unit capacitors with common-centroid placement and dummy surroundings so systematic edge shifts track across the pair.

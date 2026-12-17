@@ -14,7 +14,7 @@ With $v_D=-2$ V the total potential across the depletion region is $\phi_0-v_D=2
 
 ### Step 2 — Depletion edges
 
-Integrating Poisson's equation across the two charge layers and requiring the potential drop to equal $\phi_0-v_D$ gives, for the p-side edge,
+From Gauss's law ($dE/dx=\rho/\varepsilon_{Si}$) with $E(x_p)=E(x_n)=0$, charge neutrality requires $N_Dx_n=-N_Ax_p$ and the peak field magnitude at $x=0$ is $|E(0)|=qN_A|x_p|/\varepsilon_{Si}$. Setting the triangular field area $\tfrac12|E(0)|(|x_p|+x_n)$ equal to $\phi_0-v_D$ gives, for the p-side edge ($x_p<0$),
 
 $$
 x_p=-\left[\frac{2\varepsilon_{Si}(\phi_0-v_D)N_D}{qN_A(N_A+N_D)}\right]^{1/2}.

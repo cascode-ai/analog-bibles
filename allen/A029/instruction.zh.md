@@ -1,3 +1,3 @@
-求一个 n 沟道 MOS 晶体管的零偏阈值电压 $V_{T0}$ 和体效应系数（body factor）$\gamma$。该晶体管采用掺杂浓度为 $N_D = 1\times10^{19}\ \mathrm{cm^{-3}}$ 的 n⁺ 多晶硅栅，栅氧化层厚度 $t_{ox} = 200$ Å，p 型衬底掺杂浓度 $N_A = 7\times10^{16}\ \mathrm{cm^{-3}}$，氧化层-硅界面处的正电荷为 $10^{10}$ 个电荷/cm²。
+使用 $N_A = 7 \times 10^{16}\ \mathrm{cm}^{-3}$、栅掺杂浓度 $N_D = 1 \times 10^{19}\ \mathrm{cm}^{-3}$ 重复例 2.3-1。
 
-利用 $V_{T0} = \phi_{MS} - 2\phi_F - Q_{b0}/C_{ox} - Q_{ss}/C_{ox}$，其中 $Q_{b0} = -\sqrt{2q\varepsilon_{Si}N_A\,2|\phi_F|}$，$\gamma = \sqrt{2q\varepsilon_{Si}N_A}/C_{ox}$，$\phi_F = \phi_F(\text{substrate}) = -\frac{kT}{q}\ln(N_A/n_i)$，$\phi_F(\text{gate}) = \frac{kT}{q}\ln(N_D/n_i)$，$\phi_{MS} = \phi_F(\text{substrate}) - \phi_F(\text{gate})$，$Q_{ss} = q\times10^{10}\ \mathrm{C/cm^2}$。常数：$kT/q = 0.0259$ V，$n_i = 1.45\times10^{10}\ \mathrm{cm^{-3}}$，$q = 1.6\times10^{-19}$ C，$\varepsilon_0 = 8.854\times10^{-14}$ F/cm，$\varepsilon_{Si} = 11.7\varepsilon_0$，$\varepsilon_{ox} = 3.9\varepsilon_0$。
+所引用的例题（例 2.3-1）：求一个采用 $\mathrm{n}^+$ 硅栅的 n 沟道晶体管的阈值电压和体效应系数 $\gamma$，其中 $t_{ox} = 200$ Å，氧化层-硅界面处的单位面积正电荷离子数为 $10^{10}\ \mathrm{cm}^{-2}$（$N_A$ 和 $N_D$ 替换为上文给定值）。

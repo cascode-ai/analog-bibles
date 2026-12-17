@@ -1,30 +1,42 @@
 # Detailed solution - A034
 
-The unwanted capacitance exists wherever Metal 5 lies directly above Metal 4 with nothing but the thick inter-metal dielectric between them. Metal 5 is the same node as the capacitor top plate, so wherever the top plate lies between M5 and M4 it shields the bottom plate from M5, and the field lines from M4 end on the top plate as part of the desired capacitance. The layout goal is therefore to keep M5 inside the top-plate outline and let it leave the capacitor through the smallest possible exposed overlap.
+The unwanted M5–M4 capacitance arises wherever Metal 5 lies directly above exposed Metal 4 with only the inter-metal dielectric (IMD) between them. Because Metal 5 and the MiM capacitor top plate are shorted together by vias (forming the same electrical node), any portion of Metal 5 that stays strictly over the top plate is electrostatically shielded from Metal 4 by the top plate: electric field lines from Metal 4 terminate on the bottom surface of the top plate as part of the desired MiM capacitance, while zero potential difference exists between M5 and the top plate. The layout objective is therefore to confine M5 inside the top-plate outline and exit across the exposed M4 margin through a single minimum-width strap.
 
-### Step 1 — Where the parasitic comes from in [Fig. 1]
+### Step 1 — Source of the parasitic in Fig. 2.4-1(a)
 
-In the cross section, Metal 5 is a wide plate that overhangs the top plate on both sides and runs directly above the exposed parts of the Metal 4 bottom plate. Those overhanging areas form an M5–M4 parallel-plate capacitor in parallel with the MiM capacitor. They are exactly what the layout must remove.
+In the cross section of Fig. 2.4-1(a), Metal 5 is drawn as a wide plate overhanging both edges of the capacitor top plate and extending across the exposed Metal 4 bottom plate (which connects downward via a contact/via to Metal 3). Those overhanging regions form an M5–M4 parallel-plate capacitor directly across the two capacitor terminals, adding unmodeled parasitic capacitance in parallel with the desired MiM capacitor.
 
-### Step 2 — Proposed layout (top view, relative units)
+### Step 2 — Square layout in relative dimensions (top view)
 
-- **Top plate** (capacitor metal): a square 10 × 10.
-- **Metal 4 bottom plate**: a square 11 × 11, enclosing the top plate by only the minimum rule margin, 0.5 on each side. Its connection leaves on one side (the left), in M4 or through a via down to M3.
-- **Metal 5**: a square about 9 × 9, entirely inside the top-plate outline, joined to the top plate by an array of vias for low contact resistance. Its lead leaves on the opposite side (the right) as a single minimum-width strap, about 1 unit wide.
-- No other Metal 5 routing passes over the capacitor or its M4 margin.
+Choose $1$ relative unit as the minimum M5 strap width and $0.5$ unit as the minimum design-rule enclosure margin:
 
-![Top view of the square MiM capacitor: 11 by 11 Metal 4 bottom plate, 10 by 10 top plate, 9 by 9 Metal 5 with a via array, and a single 1-unit Metal 5 strap crossing the 0.5-unit M4 margin](/q/A034/solution-layout.svg)
+- Top plate (MiM capacitor metal): A $10 \times 10$ square occupying $[0, 10] \times [0, 10]$.
+- Metal 4 bottom plate: An $11 \times 11$ square occupying $[-0.5, 10.5] \times [-0.5, 10.5]$, enclosing the top plate by the minimum $0.5$-unit margin on all four sides. Its terminal exits on the left side (either in M4 or down through vias to Metal 3 as in Fig. 2.4-1(a)).
+- Metal 5 landing and exit strap: A $9 \times 9$ square occupying $[0.5, 9.5] \times [0.5, 9.5]$, entirely inside the $10 \times 10$ top-plate outline and connected to the top plate by a $6 \times 6$ via array for low series resistance. On the right side (opposite the M4 lead to minimize lead-to-lead fringing), M5 exits as a single $1$-unit-wide strap ($y \in [4.5, 5.5]$).
+- Routing rule: Keep all other Metal 5 traces away from the M4 footprint.
 
-### Step 3 — Size of the remaining parasitic
+![Top view of the square MiM capacitor layout minimizing M5–M4 overlap](/q/A034/solution-layout.svg)
 
-The only place where M5 sees M4 directly is where the strap crosses the exposed 0.5-unit M4 margin:
+### Step 3 — Quantitative check of the remaining M5–M4 capacitance
+
+The only unshielded region where M5 faces exposed M4 directly is where the $1$-unit-wide strap crosses the $0.5$-unit right-hand M4 margin ($x \in [10, 10.5]$, $y \in [4.5, 5.5]$):
 
 $$
-A_{M5\text{–}M4}=(1)(0.5)=0.5\ \text{unit}^2,\qquad A_{MiM}=(10)(10)=100\ \text{unit}^2 .
+A_{\mathrm{M5\text{--}M4}} = (1)(0.5) = 0.5\ \text{unit}^2,
+\qquad
+A_{\mathrm{MiM}} = (10)(10) = 100\ \text{unit}^2 .
 $$
 
-The overlap area is already only 0.5 % of the capacitor area. In addition, the inter-metal dielectric between M4 and M5 is much thicker than the MiM dielectric, typically by a factor of 10 or more, so the capacitance per unit area of the overlap is at least ten times smaller. The remaining parasitic is therefore below about 0.05 % of the desired capacitance, compared with a large fraction in the cross section of [Fig. 1]. It can be removed entirely by notching the M4 margin under the strap.
+Using the parallel-plate relation $C = (\varepsilon / t)A$, the ratio of parasitic M5–M4 overlap capacitance to desired MiM capacitance is
 
-### Step 4 — Alternative
+$$
+\frac{C_{\mathrm{M5\text{--}M4}}}{C_{\mathrm{MiM}}}
+= \frac{\varepsilon_{\mathrm{IMD}} / t_{\mathrm{IMD}}}{\varepsilon_{\mathrm{MiM}} / t_{\mathrm{MiM}}}\cdot\frac{A_{\mathrm{M5\text{--}M4}}}{A_{\mathrm{MiM}}}
+= \frac{C'_{\mathrm{M5\text{--}M4}}}{C'_{\mathrm{MiM}}}\cdot 0.005 .
+$$
 
-Where the design rules allow the top plate to extend beyond the bottom plate, give the top plate a contact tab that reaches past the edge of Metal 4, and place the vias, the M5 landing and the M5 lead on that tab. Metal 5 then never lies over Metal 4 at all.
+The area ratio alone is already $0.5\%$; furthermore, the M5–M4 inter-metal dielectric thickness $t_{\mathrm{IMD}}$ is typically at least $10$ times thicker than the thin MiM insulator $t_{\mathrm{MiM}}$ ($C'_{\mathrm{M5\text{--}M4}} / C'_{\mathrm{MiM}} \lesssim 0.1$), reducing the remaining M5–M4 overlap capacitance to well below $0.05\%$ of $C_{\mathrm{MiM}}$. If design rules permit locally notching the $0.5$-unit M4 margin beneath the M5 exit strap, even this $0.5\ \text{unit}^2$ overlap is eliminated completely.
+
+### Step 4 — Alternative tab layout
+
+In processes that do not require the bottom plate (M4) to enclose the entire top plate, extend a narrow contact tab of the top-plate layer beyond one edge of the $10 \times 10$ M4 bottom plate, and land the via to M5 and the outgoing M5 trace on that external tab. Metal 5 then never crosses over Metal 4 at all.

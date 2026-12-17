@@ -1,6 +1,6 @@
 # Detailed solution - A020
 
-Repeat the step-junction derivation with the new charge density. With no mobile carriers in the depletion region, the space charge is $\rho(x)=q[N_D(x)-N_A(x)]=qax$. Charge neutrality fixes the relation between the two edges, Gauss's law gives the field, and integrating the field gives the total potential $\phi_0-v_D$, which determines the width.
+Repeat the step-junction derivation for the linearly graded transition shown in Fig. 2.2-2. Let $a>0$ denote the constant impurity gradient (slope $d[N_D(x)-N_A(x)]/dx$, in $\mathrm{cm^{-4}}$) of the linear ramp through $x=0$, and assume the depletion edges remain within this linear region ($-N_A/a\le x_p<0<x_n\le N_D/a$). With no mobile carriers in the depletion region, the space-charge density is $\rho(x)=q[N_D(x)-N_A(x)]=qax$. Charge neutrality fixes the relation between the two edges, Gauss's law gives the field, and integrating the field gives the total potential $\phi_0-v_D$, which determines $x_n$ and $x_p$.
 
 ### Step 1 — Charge neutrality
 
@@ -51,4 +51,4 @@ $$
 x_d=x_n-x_p=2x_n=\left[\frac{12\varepsilon_{Si}(\phi_0-v_D)}{qa}\right]^{1/3}.
 $$
 
-The edges now vary as the cube root of $(\phi_0-v_D)$ rather than the square root. Since the junction capacitance is $\varepsilon_{Si}A/x_d$, it varies as $(\phi_0-v_D)^{-1/3}$: the grading coefficient is $m=1/3$ instead of the step junction's $1/2$. The result holds only while $x_n$ stays inside the linear part of the profile in [Fig. 1]; at large reverse bias the depletion edges reach the flat regions and the behaviour moves toward that of a step junction.
+The edges now vary as the cube root of $(\phi_0-v_D)$ rather than the square root. Since the junction capacitance is $\varepsilon_{Si}A/x_d$, it varies as $(\phi_0-v_D)^{-1/3}$: the grading coefficient is $m=1/3$ instead of the step junction's $1/2$. The result holds while $x_n\le\min(N_A,N_D)/a$, so that both edges stay inside the linear part of the profile in Fig. 2.2-2; at large reverse bias the depletion edges reach the flat $-N_A$ and $+N_D$ regions and the behaviour moves toward that of a step junction.
