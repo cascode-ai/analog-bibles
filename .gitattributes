@@ -460,3 +460,12 @@ allen/A043/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-
 allen/A044/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 allen/A045/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 allen/A046/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Workbench release: preserve exact approved bytes.
+razavi/R321/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+razavi/R322/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+razavi/R323/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+razavi/R324/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+razavi/R325/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+razavi/R326/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+razavi/R327/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
