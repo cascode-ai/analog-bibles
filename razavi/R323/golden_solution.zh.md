@@ -1,7 +1,14 @@
-对差分信号而言，尾节点是虚地（virtual ground），负载管的栅极保持在交流地，因此电路简化为一个共源（common-source，CS）半边电路（half circuit），信号源电阻为 $R_S$，负载为 $R_L = r_{O1}\|r_{O3}$，输出电容为 $C_L$：
+对差分信号而言，尾节点是交流虚地，PMOS 负载管栅极保持在交流地，因此每侧简化为信号源电阻为 $R_S$、等效负载电阻为 $R_L = r_{O1}\parallel r_{O3}$、输出电容为 $C_L$ 的共源半边电路：
+
 $$\frac{V_{out}}{V_{in}}(s) = \frac{(C_{GD1}s - g_{m1})R_L}{R_SR_L\xi s^2 + [R_S(1 + g_{m1}R_L)C_{GD1} + R_SC_{GS1} + R_L(C_{GD1} + C_L)]s + 1}$$
-其中 $\xi = C_{GS1}C_{GD1} + C_{GS1}C_L + C_{GD1}C_L$，$R_L = r_{O1}\|r_{O3}$（$V_{out} = V_{out1} - V_{out2}$，$V_{in} = V_{in1} - V_{in2}$；对每个半边电路，同样的表达式也成立）。
-- 直流增益为 $-g_{m1}(r_{O1}\|r_{O3})$；右半平面零点（right-half-plane zero）位于 $g_{m1}/C_{GD1}$。
-- 由于 $R_L$ 很大，输出极点通常是主极点（dominant pole）：当 $C_L$ 占主导时，$\omega_{p1} \approx 1/\{R_L(C_L + C_{GD1}) + R_S[(1 + g_{m1}R_L)C_{GD1} + C_{GS1}]\} \approx 1/[(r_{O1}\|r_{O3})C_L]$。
-- 第二个极点为 $\omega_{p2} \approx \dfrac{R_S(1 + g_{m1}R_L)C_{GD1} + R_SC_{GS1} + R_L(C_{GD1} + C_L)}{R_SR_L\xi}$。
-- 注意，只有在输出极点以下的频率，$C_{GD1}$ 才会经密勒效应（Miller effect）被很大的增益因子 $1 + g_{m1}R_L$ 倍增，因此基于低频增益对输入节点的估算是偏悲观的。
+
+其中 $\xi = C_{GS1}C_{GD1} + C_{GS1}C_L + C_{GD1}C_L$，$R_L = r_{O1}\parallel r_{O3}$（$V_{out} = V_{out1} - V_{out2}$，$V_{in} = V_{in1} - V_{in2}$；单侧半边电路具有相同表达式）。
+
+- 直流增益为 $-g_{m1}(r_{O1}\parallel r_{O3})$；右半平面零点位于 $s_z = +g_{m1}/C_{GD1}$。
+- 令 $\tau_i=R_S[C_{GS1}+(1+g_{m1}R_L)C_{GD1}]$，$\tau_o=R_L(C_L+C_{GD1})$，$b=\tau_i+\tau_o$。
+- 两极点相距较远时，$\omega_{p1}\approx 1/b$，$\omega_{p2}\approx b/(R_SR_L\xi)$。当 $\tau_o\gg\tau_i$ 时，输出端主导。若还满足 $C_L\gg C_{GD1}$，则 $\omega_{p1}\approx 1/(R_LC_L)$。
+- 若输出先滚降，栅漏增益的幅值在高频已减小，沿用直流密勒因子会高估输入电容，因而可能低估高频输入极点的频率。
+
+## 评分说明
+
++2：正确建立差分半边电路（尾节点为交流虚地、PMOS 栅极为交流地），导出以 $R_D \to r_{O1}\parallel r_{O3}$ 和输出电容 $C_L$ 表示的共源级传递函数（任意等价代数形式均可），并包含右半平面零点 $g_{m1}/C_{GD1}$。+1：整体阶数与结构正确但错放一项电容，或仅给出表达式正确的双极点主极点近似。0：半边电路思路正确，但只写出一阶结果（仅含输出极点或仅含密勒输入极点）。−2（作为事实断言）：将负载电阻取为 $1/g_{m3}$ 或单独的 $r_{O3}$、在差分输入下认为尾节点有信号摆幅（当作源极负反馈），或写出左半平面零点。

@@ -1,78 +1,74 @@
 # Detailed solution - R327
 
-**Approach.** Set $C_{GD} = 0$ in the exact transfer function and simplify the numerator, $\xi$ and the $s$ coefficient. Show that the resulting denominator factors exactly into $(1 + R_SC_{GS}s)(1 + R_DC_{DB}s)$, then derive the input-node and output-node transfer functions directly from the circuit and show that their product is the same expression.
+**Approach:** Substitute $C_{GD} = 0$ into the given exact transfer function and simplify the numerator, $\xi$, and the first-order denominator coefficient. Show that the quadratic denominator factors algebraically into $(1 + R_SC_{GS}s)(1 + R_DC_{DB}s)$, then derive the input-node and output-node transfer functions directly from Fig. 1 by associating one pole with each node without reverse loading and verify that their product matches identically.
 
-### Step 1 — Substitute $C_{GD} = 0$
+### Step 1 — Substitute $C_{GD} = 0$ into the exact transfer function
+
+Evaluating each part of the given expression at $C_{GD} = 0$:
 
 $$(C_{GD}s - g_m)R_D\Big|_{C_{GD} = 0} = -g_mR_D ,$$
 
-so the zero at $s = +g_m/C_{GD}$ moves to infinity (no feedforward from gate to output).
+so the right-half-plane zero at $s_z = +g_m/C_{GD}$ moves to infinity (no capacitive feedforward from gate to drain). Next,
 
-$$\xi = C_{GS}C_{GD} + C_{GS}C_{DB} + C_{GD}C_{DB}\Big|_{C_{GD} = 0} = C_{GS}C_{DB}, \qquad R_SR_D\xi = R_SR_DC_{GS}C_{DB}.$$
+$$\xi\Big|_{C_{GD} = 0} = \left(C_{GS}C_{GD} + C_{GS}C_{DB} + C_{GD}C_{DB}\right)\Big|_{C_{GD} = 0} = C_{GS}C_{DB}, \qquad R_SR_D\xi = R_SR_DC_{GS}C_{DB},$$
 
-In the $s$ coefficient, the term $R_S(1 + g_mR_D)C_{GD}$ and the $C_{GD}$ part of the third term vanish:
+and the $s$ coefficient in the denominator reduces to
 
-$$R_S(1 + g_mR_D)\cdot0 + R_SC_{GS} + R_D(0 + C_{DB}) = R_SC_{GS} + R_DC_{DB}.$$
+$$\left[R_S(1 + g_mR_D)C_{GD} + R_SC_{GS} + R_D(C_{GD} + C_{DB})\right]\Big|_{C_{GD} = 0} = R_SC_{GS} + R_DC_{DB}.$$
 
-So
+Hence
 
-$$\frac{V_{out}}{V_{in}}(s)\Big|_{C_{GD} = 0} = \frac{-g_mR_D}{R_SR_DC_{GS}C_{DB}s^2 + (R_SC_{GS} + R_DC_{DB})s + 1}.$$
+$$\left.\frac{V_{out}}{V_{in}}(s)\right|_{C_{GD} = 0} = \frac{-g_mR_D}{R_SR_DC_{GS}C_{DB}s^2 + (R_SC_{GS} + R_DC_{DB})s + 1}.$$
 
 ### Step 2 — Factor the denominator
 
-Expanding the product of the input-node and output-node factors,
+Expanding the product of the two first-order binomials $(1 + R_SC_{GS}s)$ and $(1 + R_DC_{DB}s)$:
 
 $$
 \begin{aligned}
-(1 + R_SC_{GS}s)(1 + R_DC_{DB}s) &= 1 + R_DC_{DB}s + R_SC_{GS}s + R_SC_{GS}\,R_DC_{DB}\,s^2\\
+(1 + R_SC_{GS}s)(1 + R_DC_{DB}s) &= 1 + R_DC_{DB}s + R_SC_{GS}s + (R_SC_{GS})(R_DC_{DB})s^2\\
 &= R_SR_DC_{GS}C_{DB}s^2 + (R_SC_{GS} + R_DC_{DB})s + 1 ,
 \end{aligned}
 $$
 
-which matches the denominator of Step 1 term by term (constant 1, $s$ coefficient $R_SC_{GS} + R_DC_{DB}$, $s^2$ coefficient $R_SR_DC_{GS}C_{DB}$). Therefore
+which matches the denominator from Step 1 term by term. Therefore
 
-$$\frac{V_{out}}{V_{in}}(s) = \frac{-g_mR_D}{(1 + R_SC_{GS}s)(1 + R_DC_{DB}s)} = \frac{1}{1 + R_SC_{GS}s}\cdot\frac{-g_mR_D}{1 + R_DC_{DB}s},$$
+$$\left.\frac{V_{out}}{V_{in}}(s)\right|_{C_{GD} = 0} = \frac{-g_mR_D}{(1 + R_SC_{GS}s)(1 + R_DC_{DB}s)} = \frac{1}{1 + R_SC_{GS}s}\cdot\frac{-g_mR_D}{1 + R_DC_{DB}s},$$
 
-with poles exactly at $\omega_{in} = 1/(R_SC_{GS})$ and $\omega_{out} = 1/(R_DC_{DB})$.
+with exact pole magnitudes $\omega_{p,\mathrm{in}} = 1/(R_SC_{GS})$ and $\omega_{p,\mathrm{out}} = 1/(R_DC_{DB})$.
 
-### Step 3 — The same factors by association of poles with nodes
+### Step 3 — Direct derivation by associating poles with nodes
 
 <!-- diagram: diagram-01.cir -->
 
-With $C_{GD} = 0$ the circuit splits into two parts linked only by the controlled source $g_mV_X$, where X is the gate.
+In Fig. 1 with $C_{GD} = 0$, gate node $X$ and drain node $V_{out}$ are coupled solely through the unilateral transconductance current source $g_mV_X$:
 
-**Input node X.** It sees $R_S$ to $V_{in}$ and $C_{GS}$ to ground, and the gate draws no current:
+- Input node $X$: Gate node $X$ sees only $R_S$ from $V_{in}$ and $C_{GS}$ to ground (no current enters the gate), forming an unloaded RC low-pass section:
 
-$$\frac{V_{in} - V_X}{R_S} = C_{GS}s\,V_X\quad\Longrightarrow\quad\frac{V_X}{V_{in}} = \frac{1}{1 + R_SC_{GS}s},$$
+$$\frac{V_{in} - V_X}{R_S} = C_{GS}s\,V_X\quad\Longrightarrow\quad \frac{V_X}{V_{in}}(s) = \frac{1}{1 + R_SC_{GS}s},$$
 
-an RC low-pass with pole $1/(R_SC_{GS})$.
+associating pole $1/(R_SC_{GS})$ directly with the input node.
 
-**Output node.** $M_1$ draws $g_mV_X$, and the output sees $R_D$ (to $V_{DD}$, an ac ground; $\lambda = 0$) and $C_{DB}$:
+- Output node $V_{out}$: Transistor $M_1$ ($\lambda = 0$) pulls current $g_mV_X$ from the parallel combination of $R_D$ (to ac ground $V_{DD}$) and $C_{DB}$:
 
-$$-g_mV_X = \frac{V_{out}}{R_D} + C_{DB}s\,V_{out}\quad\Longrightarrow\quad\frac{V_{out}}{V_X} = \frac{-g_mR_D}{1 + R_DC_{DB}s},$$
+$$-g_mV_X = \frac{V_{out}}{R_D} + C_{DB}s\,V_{out}\quad\Longrightarrow\quad \frac{V_{out}}{V_X}(s) = \frac{-g_mR_D}{1 + R_DC_{DB}s},$$
 
-with pole $1/(R_DC_{DB})$. The product,
+associating pole $1/(R_DC_{DB})$ directly with the output node. Multiplying the two non-interacting transfer functions gives
 
-$$\frac{V_{out}}{V_{in}} = \frac{V_X}{V_{in}}\cdot\frac{V_{out}}{V_X} = \frac{1}{1 + R_SC_{GS}s}\cdot\frac{-g_mR_D}{1 + R_DC_{DB}s},$$
+$$\frac{V_{out}}{V_{in}}(s) = \frac{V_X}{V_{in}}(s)\cdot\frac{V_{out}}{V_X}(s) = \frac{1}{1 + R_SC_{GS}s}\cdot\frac{-g_mR_D}{1 + R_DC_{DB}s},$$
 
-is identical to Step 2.
+reproducing Step 2 identically and completing the proof.
 
-### Step 4 — Why the factorization is exact here
+### Step 4 — Why node-pole association is exact here
 
-With $C_{GD} = 0$ (and $\lambda = 0$) nothing connects the output back to X, so $V_X$ depends only on $V_{in}$, $R_S$ and $C_{GS}$; and the only link from X to the output is the frequency-independent source $g_mV_X$, so there is no second signal path and no zero. The two nodes are isolated, each contributing an exact pole.
-
-With $C_{GD}\ne0$, the capacitor couples the nodes: the $s$ coefficient gains the Miller term $R_S(1 + g_mR_D)C_{GD}$, $\xi$ gains the cross terms $C_{GD}(C_{GS} + C_{DB})$, the denominator no longer factors into two node time constants, and associating a pole with each node becomes only an approximation.
+When $C_{GD} = 0$, no element feeds the output signal back to gate node $X$ and no parallel capacitive path bypasses $g_mV_X$. The source $g_mV_X$ drives the output without loading $X$, so each node's $RC$ time constant defines an exact pole. By contrast, when $C_{GD} \neq 0$, bilateral coupling introduces the Miller term $R_S(1 + g_mR_D)C_{GD}$ in the $s$ coefficient, cross terms $C_{GD}(C_{GS} + C_{DB})$ in $\xi$, and the feedforward zero $+g_m/C_{GD}$, so one-pole-per-node association becomes only an approximation.
 
 ### Result
 
-With $C_{GD} = 0$: $\xi = C_{GS}C_{DB}$, the numerator becomes $-g_mR_D$, and the denominator becomes $R_SR_DC_{GS}C_{DB}s^2 + (R_SC_{GS} + R_DC_{DB})s + 1 = (1 + R_SC_{GS}s)(1 + R_DC_{DB}s)$. Hence
+$$\left.\frac{V_{out}}{V_{in}}(s)\right|_{C_{GD} = 0} = \frac{1}{1 + R_SC_{GS}s}\cdot\frac{-g_mR_D}{1 + R_DC_{DB}s}.$$
 
-$$\frac{V_{out}}{V_{in}} = \frac{1}{1 + R_SC_{GS}s}\cdot\frac{-g_mR_D}{1 + R_DC_{DB}s}.$$
+**Common mistake:** Cross-pairing resistances and capacitances across different nodes (such as $R_SC_{DB}$ or $R_DC_{GS}$), which fails to match the $s$ coefficient $R_SC_{GS} + R_DC_{DB}$.
 
-The first factor is $V_X/V_{in}$, the input node with $R_S$ and $C_{GS}$ (pole $1/(R_SC_{GS})$). The second is $V_{out}/V_X$, the current $g_mV_X$ flowing into $R_D\parallel C_{DB}$ (pole $1/(R_DC_{DB})$). Without $C_{GD}$ the two nodes are isolated, so the transfer function factors exactly, and the zero $g_m/C_{GD}$ moves to infinity.
+**Common mistake:** Retaining a finite zero when $C_{GD} = 0$; without $C_{GD}$ feedforward, the numerator reduces to $-g_mR_D$.
 
-**Common mistake.** Pairing the resistances and capacitances incorrectly, e.g. factors with $R_SC_{DB}$ or $R_DC_{GS}$. Only input resistance with input capacitance and output resistance with output capacitance reproduce the $s$ coefficient $R_SC_{GS} + R_DC_{DB}$.
-
-**Common mistake.** Keeping a zero in the reduced expression. The zero $g_m/C_{GD}$ comes from feedforward through $C_{GD}$; with $C_{GD} = 0$ the numerator is the constant $-g_mR_D$.
-
-**Common mistake.** Claiming that a second-order denominator cannot factor. A real quadratic factors into real first-order terms whenever its roots are real; here they are exactly $-1/(R_SC_{GS})$ and $-1/(R_DC_{DB})$.
+**Common mistake:** Claiming that a second-order denominator cannot factor into two real first-order factors.

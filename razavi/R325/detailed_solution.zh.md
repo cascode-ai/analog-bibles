@@ -1,16 +1,18 @@
 # 详细步骤 - R325
 
-**思路。** 零值时间常数（ZVTC）法用 $\omega_{-3dB}\approx1/\sum_jR_jC_j$ 估算带宽，其中 $R_j$ 是输入置零、其他所有电容都**开路**时 $C_j$ 所看到的电阻。该和式等于分母的 $s$ 项系数 $b_1$，$b_1 = \sum_k 1/|\omega_{pk}|$；当最低的极点为主极点（dominant pole）时，该和式主要由它决定。在每个电容处加测试电流求出 $R_{GS}$、$R_{GD}$、$R_{CL}$，此时计入 $r_O$ 和 $g_{mb}$，并检验 $r_O\to\infty$、$g_{mb} = 0$ 的极限。
+**思路：** 零值时间常数（ZVTC）法按 $\omega_{-3\mathrm{dB}} \approx 1/\sum_j R_jC_j$ 估算 $-3\ \mathrm{dB}$ 带宽，其中 $R_j$ 为将主输入置零、其余所有电容开路时电容 $C_j$ 两端所见的驱动点等效电阻。
 
-### 第 1 步 — 含 $r_O$ 和 $g_{mb}$ 的小信号模型
+记各极点为 $p_k$。展开归一化分母 $D(s)=\prod_k(1-s/p_k)$，一次项来自每次只选一个因子的 $s$ 项。由零值时间常数法，$b_1=\sum_j R_jC_j=-\sum_k 1/p_k$。仅当各极点均为负实数时，才可写成 $\sum_k 1/|p_k|$。当稳定的主极点与其余极点充分分离，且附近没有显著影响幅值的零点时，$1/b_1$ 才能可靠估算半功率角频率（单位为 $\mathrm{rad/s}$）。
+
+### 第 1 步 — 计入 $r_O$ 与 $g_{mb}$ 的小信号模型
 
 <!-- diagram: diagram-01.cir -->
 
-把栅极、源极和漏极（输出端）分别记为 G、S 和 D。输入置零时，$R_G$、$R_S$ 和 $R_D$ 分别从 G、S 和 D 接到交流地；衬底（bulk）接地（$v_{bs} = -V_S$），因此从漏极流向源极的电流为
+记栅极、源极和漏极（输出端）分别为 G、S 和 D。主输入置零（$V_{in} = 0$）时，$R_G$、$R_S$ 和 $R_D$ 分别从 G、S 和 D 接交流地；衬底接地（$v_{bs} = -V_S$）且漏源间跨接 $r_O$，因此从漏极流向源极的总电流为
 
 $$i_{DS} = g_m(V_G - V_S) - g_{mb}V_S + \frac{V_D - V_S}{r_O}.$$
 
-**从漏极看带源极负反馈的晶体管。** 由 $V_S = i_{DS}R_S$：
+当源极无外部测试电流注入时（$V_S = i_{DS}R_S$），从漏极看带源极负反馈的晶体管满足：
 
 $$
 \begin{aligned}
@@ -19,19 +21,19 @@ i_{DS} &= G_mV_G + \frac{V_D}{R_{deg}},
 \end{aligned}
 $$
 
-$$R_{deg} = r_O + \left[1 + (g_m + g_{mb})r_O\right]R_S, \qquad G_m = \frac{g_mr_O}{R_{deg}} = \frac{g_mr_O}{r_O + \left[1 + (g_m + g_{mb})r_O\right]R_S},$$
+其中带源极负反馈晶体管的漏端输出电阻与等效跨导分别为
 
-它们分别是带源极负反馈的该级的输出电阻（output resistance）和跨导。
+$$R_{deg} = r_O + \left[1 + (g_m + g_{mb})r_O\right]R_S, \qquad G_m = \frac{g_mr_O}{R_{deg}} = \frac{g_mr_O}{r_O + \left[1 + (g_m + g_{mb})r_O\right]R_S}.$$
 
-### 第 2 步 — $C_L$ 所看到的电阻
+### 第 2 步 — $C_L$ 所看到的等效电阻 $R_{CL}$
 
-$C_{GS}$ 和 $C_{GD}$ 开路时，$R_G$ 中没有电流，因此 $V_G = 0$，晶体管吸取电流 $V_D/R_{deg}$：
+令 $C_{GS}$ 与 $C_{GD}$ 开路，此时 $R_G$ 无电流流过，$V_G = 0$，晶体管在漏极呈现对地电阻 $R_{deg}$ 并与 $R_D$ 并联：
 
-$$R_{CL} = R_{out} = R_D\parallel R_{deg} = R_D\parallel\left\{r_O + \left[1 + (g_m + g_{mb})r_O\right]R_S\right\}.$$
+$$R_{CL} = R_{out} = R_D \parallel R_{deg} = R_D \parallel \left\{r_O + \left[1 + (g_m + g_{mb})r_O\right]R_S\right\}.$$
 
-### 第 3 步 — $C_{GD}$ 所看到的电阻
+### 第 3 步 — $C_{GD}$ 所看到的等效电阻 $R_{GD}$
 
-将 $C_{GS}$ 和 $C_L$ 开路，用测试电流 $I_X$ 代替 $C_{GD}$，使其从 G 流入、从 D 流出。在栅极，$I_X$ 只能流过 $R_G$，因此 $V_G = I_XR_G$。在漏极，经 $R_D$、晶体管和测试源流出的电流之和为零：
+令 $C_{GS}$ 与 $C_L$ 开路，在 $C_{GD}$ 端口处接入测试电流源 $I_X$（从 G 注入、从 D 抽出）。在栅极 G，$I_X$ 全部经 $R_G$ 流入地，故 $V_G = I_XR_G$。在漏极 D，经 $R_D$、源极负反馈晶体管（$G_mV_G + V_D/R_{deg}$）及测试源抽出的电流之和为零：
 
 $$
 \begin{aligned}
@@ -40,17 +42,17 @@ V_D &= -R_{out}\left(I_X + G_mV_G\right) = -R_{out}I_X(1 + G_mR_G).
 \end{aligned}
 $$
 
-由 $V_X = V_G - V_D$ 得：
+由端口电压 $V_X = V_G - V_D$ 得
 
-$$R_{GD} = \frac{V_X}{I_X} = R_G + R_{out}(1 + G_mR_G).$$
+$$R_{GD} = \frac{V_X}{I_X} = R_G + R_{out}(1 + G_mR_G),$$
 
-$R_{out}G_mR_G$ 项就是密勒效应（Miller effect）：栅极电压 $I_XR_G$ 被该级的增益 $G_mR_{out}$ 放大到漏极。
+其中 $R_{out}G_mR_G$ 体现了带源极负反馈级电压增益 $G_mR_{out}$ 引起的密勒效应。
 
-### 第 4 步 — $C_{GS}$ 所看到的电阻
+### 第 4 步 — $C_{GS}$ 所看到的等效电阻 $R_{GS}$
 
 <!-- diagram: diagram-02.cir -->
 
-将 $C_{GD}$ 和 $C_L$ 开路，用 $I_X$ 代替 $C_{GS}$，使其从 G 流入、从 S 流出。同样 $V_G = I_XR_G$。在漏极，唯一的电流是晶体管电流，它经 $R_D$ 提供，因此 $V_D = -R_Di_{DS}$，晶体管方程变为
+令 $C_{GD}$ 与 $C_L$ 开路，在 $C_{GS}$ 端口处从 G 注入、从 S 抽出测试电流 $I_X$（$V_X = V_G - V_S$）。此时仍有 $V_G = I_XR_G$；由于 $C_{GD}$ 和 $C_L$ 开路，漏极电流全部经 $R_D$ 提供，故 $V_D = -R_Di_{DS}$，代入 $i_{DS}$ 表达式得
 
 $$
 \begin{aligned}
@@ -60,7 +62,7 @@ i_{DS} &= \frac{g_mr_OV_G - \left[1 + (g_m + g_{mb})r_O\right]V_S}{r_O + R_D}.
 \end{aligned}
 $$
 
-在源极，$i_{DS}$ 经 $R_S$ 和测试源流出：$i_{DS} = V_S/R_S + I_X$。代入 $i_{DS}$，并乘以 $R_S(r_O + R_D)$：
+在源极节点 S，由 KCL 得 $i_{DS} = V_S/R_S + I_X$。代入上式并在两边同乘以 $R_S(r_O + R_D)$：
 
 $$
 \begin{aligned}
@@ -69,56 +71,42 @@ V_S\,\underbrace{\left\{r_O + R_D + \left[1 + (g_m + g_{mb})r_O\right]R_S\right\
 \end{aligned}
 $$
 
-由 $V_X = V_G - V_S$，
+利用 $N - g_mr_OR_S = r_O + R_D + R_S(1 + g_{mb}r_O)$ 及 $V_G = I_XR_G$ 计算 $V_X = V_G - V_S$，得
 
-$$V_X = \frac{V_G\left(N - g_mr_OR_S\right) + (r_O + R_D)R_SI_X}{N},$$
+$$R_{GS} = \frac{V_X}{I_X} = \frac{R_G\left[r_O + R_D + R_S(1 + g_{mb}r_O)\right] + R_S(r_O + R_D)}{r_O + R_D + R_S\left[1 + (g_m + g_{mb})r_O\right]}.$$
 
-其中 $N - g_mr_OR_S = r_O + R_D + R_S(1 + g_{mb}r_O)$。代入 $V_G = I_XR_G$：
+令 $R_x = (r_O + R_D)/(1 + g_{mb}r_O)$，分子分母同除以 $(1 + g_{mb}r_O)(R_S + R_x)$，可化为紧凑形式：
 
-$$R_{GS} = \frac{R_G\left[r_O + R_D + R_S(1 + g_{mb}r_O)\right] + R_S(r_O + R_D)}{r_O + R_D + R_S\left[1 + (g_m + g_{mb})r_O\right]}.$$
+$$R_{GS} = \frac{R_G + R_S'}{1 + g_m'R_S'},\qquad R_S' = R_S \parallel \frac{r_O + R_D}{1 + g_{mb}r_O},\qquad g_m' = \frac{g_mr_O}{r_O + R_D}.$$
 
-令 $R_x = (r_O + R_D)/(1 + g_{mb}r_O)$，将分子、分母同除以 $(1 + g_{mb}r_O)(R_S + R_{x})$，得到等价形式
+可见有限的 $r_O$ 和体效应均削弱了对 $C_{GS}$ 的源极自举降阻作用（$g_m' < g_m$ 且 $R_S' < R_S$）。
 
-$$R_{GS} = \frac{R_G + R_S'}{1 + g_m'R_S'},\qquad R_S' = R_S\,\Big\|\,\frac{r_O + R_D}{1 + g_{mb}r_O},\qquad g_m' = \frac{g_mr_O}{r_O + R_D}.$$
+### 第 5 步 — 零值时间常数带宽估算式
 
-它与理想结果 $(R_G + R_S)/(1 + g_mR_S)$ 的结构相同，但 $r_O$ 和体效应**削弱了 $C_{GS}$ 的自举作用**：$g_m' < g_m$，且源极看到的电阻 $R_S'$ 更小。
+$$\omega_{-3\mathrm{dB}} \approx \frac{1}{R_{GS}C_{GS} + R_{GD}C_{GD} + R_{CL}C_L}$$
 
-### 第 5 步 — 带宽估算
+其中 $R_{CL}$、$R_{GD}$ 和 $R_{GS}$ 如上式所示。
 
-$$\omega_{-3dB}\approx\frac{1}{R_{GS}C_{GS} + R_{GD}C_{GD} + R_{CL}C_L}$$
+### 第 6 步 — 极限检验（$\lambda = \gamma = 0$）
 
-其中
+令 $r_O \to \infty$、$g_{mb} \to 0$：
 
-$$
-\begin{aligned}
-R_{CL} &= R_{out} = R_D\parallel\left\{r_O + \left[1 + (g_m + g_{mb})r_O\right]R_S\right\},\\
-R_{GD} &= R_G + R_{out}\left(1 + G_mR_G\right),\qquad G_m = \frac{g_mr_O}{r_O + \left[1 + (g_m + g_{mb})r_O\right]R_S},\\
-R_{GS} &= \frac{R_G\left[r_O + R_D + R_S(1 + g_{mb}r_O)\right] + R_S(r_O + R_D)}{r_O + R_D + R_S\left[1 + (g_m + g_{mb})r_O\right]}.
-\end{aligned}
-$$
+- $R_{deg} \to \infty \implies R_{CL} \to R_D$；
+- $G_m \to \dfrac{g_m}{1 + g_mR_S} \implies R_{GD} \to R_G + R_D\left(1 + \dfrac{g_mR_G}{1 + g_mR_S}\right) = R_D + \left(1 + \dfrac{g_mR_D}{1 + g_mR_S}\right)R_G$；
+- $R_S' \to R_S$ 且 $g_m' \to g_m \implies R_{GS} \to \dfrac{R_G + R_S}{1 + g_mR_S}$，
 
-### 第 6 步 — 验证：$\lambda = \gamma = 0$
-
-令 $r_O\to\infty$，$g_{mb} = 0$。
-
-- $R_{deg}\to\infty$，因此 $R_{CL}\to R_D$。
-- $G_m\to\dfrac{g_m r_O}{r_O(1 + g_mR_S)} = \dfrac{g_m}{1 + g_mR_S}$，因此 $R_{GD}\to R_G + R_D\left(1 + \dfrac{g_mR_G}{1 + g_mR_S}\right) = R_D + \left(1 + \dfrac{g_mR_D}{1 + g_mR_S}\right)R_G$。
-- 将 $R_{GS}$ 的分子、分母同除以 $r_O$：$R_{GS}\to\dfrac{R_G + R_S}{1 + g_mR_S}$。
-
-这些都是理想的带源极负反馈共源级的熟知结果。
+精确退化为教材中理想带源极负反馈共源级的零值时间常数结果。
 
 ### 结果
 
-$$\omega_{-3dB}\approx\frac{1}{R_{GS}C_{GS} + R_{GD}C_{GD} + R_{CL}C_L}$$
+$$\omega_{-3\mathrm{dB}} \approx \frac{1}{R_{GS}C_{GS} + R_{GD}C_{GD} + R_{CL}C_L}$$
 
-- $R_{CL} = R_{out} = R_D\parallel\left\{r_O + \left[1 + (g_m + g_{mb})r_O\right]R_S\right\}$
+- $R_{CL} = R_{out} = R_D \parallel \left\{r_O + \left[1 + (g_m + g_{mb})r_O\right]R_S\right\}$
 - $R_{GD} = R_G + R_{out}(1 + G_mR_G)$，其中 $G_m = \dfrac{g_mr_O}{r_O + \left[1 + (g_m + g_{mb})r_O\right]R_S}$
-- $R_{GS} = \dfrac{R_G\left[r_O + R_D + R_S(1 + g_{mb}r_O)\right] + R_S(r_O + R_D)}{r_O + R_D + R_S\left[1 + (g_m + g_{mb})r_O\right]} = \dfrac{R_G + R_S'}{1 + g_m'R_S'}$，其中 $R_S' = R_S\parallel\dfrac{r_O + R_D}{1 + g_{mb}r_O}$，$g_m' = \dfrac{g_mr_O}{r_O + R_D}$
+- $R_{GS} = \dfrac{R_G\left[r_O + R_D + R_S(1 + g_{mb}r_O)\right] + R_S(r_O + R_D)}{r_O + R_D + R_S\left[1 + (g_m + g_{mb})r_O\right]} = \dfrac{R_G + R_S'}{1 + g_m'R_S'}$
 
-当 $r_O\to\infty$、$g_{mb} = 0$ 时：$R_{GS} = (R_G + R_S)/(1 + g_mR_S)$，$R_{GD} = R_D + [1 + g_mR_D/(1 + g_mR_S)]R_G$，$R_{CL} = R_D$。
+**常见错误：** 求各电容的零值电阻 $R_j$ 时将其他电容短路而非开路。
 
-**常见错误。** 在计算每个 $R_j$ 时把其他电容短路。在零值法中，其他电容取**零值**，即**开路**；把它们短路属于用于求低频转折点的无穷值法。
+**常见错误：** 将各支路转折频率直接相加 $\sum_j 1/(R_jC_j)$，而非先将各时间常数相加 $\sum_j R_jC_j$ 再取倒数。
 
-**常见错误。** 把各个带宽相加，即 $\omega\approx\sum_j1/(R_jC_j)$。该方法相加的是**时间常数**，$b_1 = \sum_jR_jC_j$，带宽是该和的倒数。
-
-**常见错误。** 存在 $r_O$ 时仍取 $R_{CL} = R_D$。带源极负反馈的晶体管在漏极呈现 $r_O + [1 + (g_m + g_{mb})r_O]R_S$，并与 $R_D$ 并联：它很大，但不是无穷大。同样，在 $R_{GS}$ 中漏掉 $g_{mb}$ 会高估 $C_{GS}$ 的自举作用。
+**常见错误：** 在 $\lambda > 0$ 时仍取 $R_{CL} = R_D$，或在求 $R_{GS}$ 时漏计 $g_{mb}$ 与 $R_D/r_O$ 分流负载。

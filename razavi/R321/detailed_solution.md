@@ -1,12 +1,12 @@
 # Detailed solution - R321
 
-**Approach.** With $R_G$ in series with the gate, the gate is no longer an ac ground but a third node, coupled to the source through $C_{GS}$ and to the drain through $C_{GD}$. Write KCL at the source S, gate G and output D, use $v_{gs}$ as the main unknown, and eliminate the node voltages one at a time to reach a second-order transfer function. The limiting cases $C_{GD} = 0$ and $R_G = 0$ check the result.
+**Approach:** With $R_G$ in series with the gate, the gate is no longer an ac ground but a third active node, coupled to the source through $C_{GS}$ and to the drain through $C_{GD}$. Write KCL at the source S, gate G and output D, use $v_{gs}$ as the main unknown, and eliminate the node voltages step by step to reach a second-order transfer function. The limiting cases $C_{GD} = 0$ and $R_G = 0$ check the result.
 
 ### Step 1 — Small-signal model
 
 <!-- diagram: diagram-01.cir -->
 
-Call the source, gate and drain (output) of $M_1$ S, G and D. $R_S$ runs from the input to S, $R_D$ from D to ac ground, $R_G$ from G to ac ground ($V_b$); $C_{GS}$ connects G and S, $C_{GD}$ G and D; and the channel current $g_mv_{gs} = g_m(V_G - V_S)$ flows from D to S ($\lambda = \gamma = 0$: no $r_O$, no $g_{mb}$).
+Call the source, gate and drain (output) of $M_1$ S, G and D. $R_S$ runs from the input $V_{in}$ to S, $R_D$ from D to ac ground ($V_{DD}$), and $R_G$ from G to ac ground ($V_b$); $C_{GS}$ connects G and S, $C_{GD}$ connects G and D; and the channel current $g_mv_{gs} = g_m(V_G - V_S)$ flows from D to S ($\lambda = \gamma = 0$: no $r_O$, no $g_{mb}$).
 
 ### Step 2 — The three KCL equations
 
@@ -103,23 +103,11 @@ $$
 
 ### Step 7 — Checks and interpretation
 
-**dc gain.** At $s = 0$: $g_mR_D/(1 + g_mR_S)$, the usual common-gate gain with the input divider $R_S$ versus $1/g_m$.
-
-**$C_{GD} = 0$.** Numerator $g_mR_D$, denominator $1 + g_mR_S + (R_S + R_G)C_{GS}s$:
-
-$$\frac{V_{out}}{V_{in}} = \frac{g_mR_D}{1 + g_mR_S + (R_S + R_G)C_{GS}s},$$
-
-the known result: $R_G$ adds to the resistance that charges $C_{GS}$ and lowers the input pole.
-
-**$R_G = 0$.** Numerator $g_mR_D$; denominator $1 + g_mR_S + [R_SC_{GS} + (1 + g_mR_S)R_DC_{GD}]s + R_SR_DC_{GS}C_{GD}s^2 = (1 + g_mR_S + R_SC_{GS}s)(1 + R_DC_{GD}s)$, the ordinary CG stage with an input pole and an output pole.
-
-**Poles.** Two poles, from $(1 + g_mR_S) + b_1s + b_2s^2 = 0$; if they are far apart, the dominant one is $\omega_{p1}\approx(1 + g_mR_S)/b_1$. $R_G$ enters $b_1$ through the Miller-like term $g_mR_DR_GC_{GD}$: the gate is no longer held still, so $C_{GD}$ sees the amplified drain swing through $R_G$.
-
-**Zeros.** Two zeros, the roots of
-
-$$R_GC_{GS}C_{GD}s^2 + g_mR_GC_{GD}s + g_m = 0 .$$
-
-Their sum is $-g_m/C_{GS} < 0$ and their product $g_m/(R_GC_{GS}C_{GD}) > 0$, so both lie in the **left half plane** (real or complex). They are created by $R_G$: as $R_G\to0$ their product goes to infinity and they move out to infinity.
+- DC gain ($s = 0$): $g_mR_D/(1 + g_mR_S)$, the standard common-gate gain with input voltage division between $R_S$ and $1/g_m$.
+- Limit $C_{GD} = 0$: numerator $g_mR_D$, denominator $1 + g_mR_S + (R_S + R_G)C_{GS}s$, giving $\dfrac{V_{out}}{V_{in}} = \dfrac{g_mR_D}{1 + g_mR_S + (R_S + R_G)C_{GS}s}$, where $R_G$ adds directly to the resistance charging $C_{GS}$ and lowers the input pole.
+- Limit $R_G = 0$: numerator $g_mR_D$, denominator $1 + g_mR_S + [R_SC_{GS} + (1 + g_mR_S)R_DC_{GD}]s + R_SR_DC_{GS}C_{GD}s^2 = (1 + g_mR_S + R_SC_{GS}s)(1 + R_DC_{GD}s)$, matching the ideal-gate common-gate stage with isolated input and output poles.
+- Poles: two poles from $(1 + g_mR_S) + b_1s + b_2s^2 = 0$; when widely separated, the dominant pole is $\omega_{p1} \approx (1 + g_mR_S)/b_1$. Note that $R_G$ enters $b_1$ through the Miller-like product $g_mR_DR_GC_{GD}$ because the gate is no longer held at ac ground and $C_{GD}$ experiences amplified drain swing across $R_G$.
+- Zeros: two zeros given by the roots of $R_GC_{GS}C_{GD}s^2 + g_mR_GC_{GD}s + g_m = 0$. Their sum is $-g_m/C_{GS} < 0$ and their product is $g_m/(R_GC_{GS}C_{GD}) > 0$, so both lie in the left half-plane (real or complex conjugate) and move to infinity as $R_G \to 0$.
 
 ### Result
 
@@ -127,10 +115,10 @@ $$\frac{V_{out}}{V_{in}} = \frac{g_mR_D\left(1 + R_GC_{GD}s + \dfrac{R_GC_{GS}C_
 
 $$b_1 = (R_S + R_G)C_{GS} + \left[R_D + R_G + g_m(R_DR_S + R_DR_G + R_GR_S)\right]C_{GD}, \qquad b_2 = (R_DR_G + R_DR_S + R_GR_S)\,C_{GS}C_{GD}.$$
 
-Low-frequency gain $g_mR_D/(1 + g_mR_S)$; two poles; two left-half-plane zeros produced by $R_G$. For $C_{GD} = 0$ it reduces to $g_mR_D/[1 + g_mR_S + (R_S + R_G)C_{GS}s]$, and for $R_G = 0$ to $g_mR_D/[(1 + g_mR_S + R_SC_{GS}s)(1 + R_DC_{GD}s)]$.
+Low-frequency gain $g_mR_D/(1 + g_mR_S)$; two poles; two left-half-plane zeros produced by $R_G$.
 
-**Common mistake.** Treating the gate as an ac ground (ignoring $R_G$). With $R_G$ the gate moves: $C_{GS}$ charges through $R_S + R_G$ and $C_{GD}$ couples the drain swing back to the gate, so the poles shift and two zeros appear.
+**Common mistake:** Treating the gate as an ac ground (ignoring $R_G$). With $R_G$ present, the gate node moves: $C_{GS}$ charges through $R_S + R_G$ and $C_{GD}$ couples the drain swing back to the gate, shifting the poles and introducing two zeros.
 
-**Common mistake.** A first-order result that keeps $C_{GD}$ only as a grounded capacitance at the output. Through $R_G$, $C_{GD}$ is not grounded at its gate end and interacts with $C_{GS}$, so the transfer function is second order.
+**Common mistake:** Assuming a first-order response by treating $C_{GD}$ as grounded at the gate. Through $R_G$, $C_{GD}$ interacts with $C_{GS}$ to produce a second-order denominator and second-order numerator.
 
-**Common mistake.** Giving the dc gain as $g_mR_D$. $R_S$ forms a divider with the input resistance $1/g_m$, so the dc gain is $g_mR_D/(1 + g_mR_S)$.
+**Common mistake:** Writing the dc gain as $g_mR_D$. Source resistance $R_S$ forms a voltage divider with the $1/g_m$ source input resistance, giving $g_mR_D/(1 + g_mR_S)$.
