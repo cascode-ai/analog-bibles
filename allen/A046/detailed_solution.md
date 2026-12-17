@@ -40,9 +40,9 @@ In (d) both outer bars belong to $2R$, so its edge error is about twice that of 
 
 ### Step 4 — Layouts (a) and (f)
 
-**(a)** Six units in series: $R$ is the two inner vertical bars, $2R$ the two outer vertical bars plus the top and bottom horizontal bars. The arrangement is roughly common-centroid, and the contact count scales 2:1 (8 contacts on the $2R$ side, 4 on the $R$ side). However, $2R$ contains horizontal and vertical bars while $R$ is all vertical, so the layout is not orientation-invariant; inner and outer bars have different surroundings; there are no dummies; and the long, unequal metal routing adds series resistance that is not ratioed.
+Layout (a): Six units in series: $R$ is the two inner vertical bars, $2R$ the two outer vertical bars plus the top and bottom horizontal bars. The arrangement is roughly common-centroid, and the contact count scales 2:1 (8 contacts on the $2R$ side, 4 on the $R$ side). However, $2R$ contains horizontal and vertical bars while $R$ is all vertical, so the layout is not orientation-invariant; inner and outer bars have different surroundings; there are no dummies; and the long, unequal metal routing adds series resistance that is not ratioed.
 
-**(f)** One strip of width $W$ and sheet resistance $R_\square$ with a tap at $2x$ from B and $x$ from A. The ideal strip gives exactly 2:1, but each section also contains one end contact (and its contact-to-strip transition) of resistance $R_c$:
+Layout (f): One strip of width $W$ and sheet resistance $R_\square$ with a tap at $2x$ from B and $x$ from A. The ideal strip gives exactly 2:1, but each section also contains one end contact (and its contact-to-strip transition) of resistance $R_c$:
 
 $$
 \frac{R_{B\text{-}tap}}{R_{tap\text{-}A}}=\frac{2xR_\square/W+R_c}{xR_\square/W+R_c}<2 .
@@ -61,4 +61,4 @@ $R_c$ does not scale with length, the tap contact itself disturbs the current fl
 | (e) | yes | yes | yes | yes | none of the above |
 | (f) | no | no | — | no | end contacts not ratioed, gradient along strip |
 
-All six layouts are nominally 2:1 for ideal identical material; they differ in how process errors enter. Layout **(e)** is the best: three identical unit bars with $R$ (the bar connected to A) in the centre and $2R$ formed by the two outer bars in series, so it is unit-matched, common-centroid (gradients cancel), uses one orientation, and has dummy bars at both ends so every active bar has the same surroundings (edge errors cancel).
+All six layouts are nominally 2:1 for ideal identical material; they differ in how process errors enter. Layout (e) is the best: three identical unit bars with $R$ (the bar connected to A) in the centre and $2R$ formed by the two outer bars in series, so it is unit-matched, common-centroid (gradients cancel), uses one orientation, and has dummy bars at both ends so every active bar has the same surroundings (edge errors cancel).

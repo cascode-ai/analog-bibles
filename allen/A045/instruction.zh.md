@@ -1,1 +1,1 @@
-设计一对 $W/L$ 均为 16 µm/0.5 µm 的匹配 MOS 晶体管的最佳版图（layout）。匹配应既满足光刻不变性（所有单元取相同方向绘制，使倾斜注入和对准偏差对两个晶体管的影响相同），又满足共质心（common-centroid）。画出（或准确描述）该版图。
+设计一对 $W/L$ 为 16 µm/0.5 µm 的匹配晶体管的最佳版图。匹配应同时满足光刻不变性（photolithographic invariant）与共质心（common centroid）。

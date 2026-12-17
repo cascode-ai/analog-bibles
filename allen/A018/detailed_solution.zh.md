@@ -14,7 +14,7 @@ $v_D=-2$ V 时，耗尽区两端的总电势差为 $\phi_0-v_D=2.917$ V。
 
 ### 第 2 步 — 耗尽区边界
 
-对两层电荷积分泊松方程，并令电势降等于 $\phi_0-v_D$，得 p 侧边界
+由高斯定律（$dE/dx=\rho/\varepsilon_{Si}$）及边界条件 $E(x_p)=E(x_n)=0$，电荷中性要求 $N_Dx_n=-N_Ax_p$，且 $x=0$ 处最大电场幅值为 $|E(0)|=qN_A|x_p|/\varepsilon_{Si}$。令三角形电场面积 $\tfrac12|E(0)|(|x_p|+x_n)$ 等于总电势降 $\phi_0-v_D$，得 p 侧边界（$x_p<0$）：
 
 $$
 x_p=-\left[\frac{2\varepsilon_{Si}(\phi_0-v_D)N_D}{qN_A(N_A+N_D)}\right]^{1/2}.

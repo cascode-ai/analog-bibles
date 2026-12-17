@@ -1,1 +1,5 @@
-对于突变（阶跃）pn 结，耗尽区的边界为 $x_n = \left[\frac{2\varepsilon_{Si}(\phi_0 - v_D)N_A}{qN_D(N_A+N_D)}\right]^{1/2}$ 和 $x_p = -\left[\frac{2\varepsilon_{Si}(\phi_0 - v_D)N_D}{qN_A(N_A+N_D)}\right]^{1/2}$，其中 $x$ 从冶金结起测量（以指向 n 侧为正），$\phi_0$ 为势垒电势，$v_D$ 为外加电压。对于杂质浓度为 [图 1] 所示扩散分布（而不是阶跃分布）的结，重新推导这两个表达式。假设耗尽区完全位于分布的线性缓变部分，该处的净杂质浓度为 $N_D(x) - N_A(x) = a\,x$（$a$ 为缓变常数，单位为 cm⁻⁴），并且耗尽区内没有可动载流子。
+如果 pn 结的杂质浓度分布由图 2.2-2（如下图所示）给出，而不是突变结（$x > 0$ 处为常数 $N_D$、$x < 0$ 处为常数 $-N_A$），重新推导式 (2.2-7) 和式 (2.2-8)。
+
+所引用的公式（第 2.2 节）：对于突变 pn 结，从冶金结起测量 $x$（指向 n 侧为正），势垒电势为 $\phi_0$，外加电压为 $v_D$，式 (2.2-7) 和式 (2.2-8) 为
+
+$$x_n = \left[\frac{2\varepsilon_{\mathrm{Si}}(\phi_0 - v_D)N_A}{qN_D(N_A + N_D)}\right]^{1/2}, \qquad x_p = -\left[\frac{2\varepsilon_{\mathrm{Si}}(\phi_0 - v_D)N_D}{qN_A(N_A + N_D)}\right]^{1/2}.$$

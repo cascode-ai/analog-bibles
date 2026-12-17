@@ -1,6 +1,6 @@
 # 详细步骤 - A022
 
-突变结的电场在冶金结处达到峰值，并随结总电势的平方根增大。把峰值电场用反向电压表示，令其等于临界电场，再解出电压。
+采用本章硅突变 pn 结的标准模型与默认参数（Allen 第 2.2 节）：$\varepsilon_{Si}=11.7\varepsilon_0$，$q=1.6\times10^{-19}$ C，临界击穿电场 $E_{max}=3\times10^5$ V/cm。突变结的电场在冶金结处达到峰值，并随结总电势的平方根增大。把峰值电场用反向电压表示，令其等于 $E_{max}$，即可解出击穿电压 $BV$。
 
 ### 第 1 步 — 突变结的峰值电场
 
@@ -14,7 +14,7 @@ $$
 
 ### 第 2 步 — 击穿条件
 
-当 $|E_0|=E_{max}$ 时发生击穿。两边平方，并按题意忽略 $\phi_0$ 相对于 $v_R$ 的贡献：
+当 $v_R=BV$ 使 $|E_0|=E_{max}$ 时发生击穿。两边平方，并忽略远小于 $BV$ 的势垒电势 $\phi_0$（$\phi_0\ll BV$）：
 
 $$
 BV\approx\frac{\varepsilon_{Si}(N_A+N_D)}{2qN_AN_D}\,E_{max}^2 .
@@ -22,7 +22,7 @@ $$
 
 ### 第 3 步 — 数值计算
 
-取 $\varepsilon_{Si}=11.7(8.85\times10^{-14}\ \mathrm{F/cm})=1.035\times10^{-12}$ F/cm，$N_A=N_D=10^{16}\ \mathrm{cm^{-3}}$：
+取 $\varepsilon_0=8.85\times10^{-14}$ F/cm，则 $\varepsilon_{Si}=11.7(8.85\times10^{-14}\ \mathrm{F/cm})=1.035\times10^{-12}$ F/cm，代入 $E_{max}=3\times10^5$ V/cm 与 $N_A=N_D=10^{16}\ \mathrm{cm^{-3}}$：
 
 $$
 BV\approx\frac{(1.035\times10^{-12}\ \mathrm{F/cm})(2\times10^{16}\ \mathrm{cm^{-3}})(3\times10^{5}\ \mathrm{V/cm})^2}{2(1.6\times10^{-19}\ \mathrm C)(10^{16}\ \mathrm{cm^{-3}})^2}

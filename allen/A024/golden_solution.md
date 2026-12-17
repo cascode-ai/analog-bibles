@@ -2,12 +2,12 @@
 
 ## Reference answer
 
-Because a reverse source–bulk bias widens the depletion region under the channel, so more fixed (ionized-acceptor) charge must be balanced by the gate before any mobile inversion charge can appear.
+Because a reverse source–bulk bias widens the depletion region under the channel, increasing the fixed depletion charge that the gate must balance before mobile inversion charge can form, which raises $|V_T|$ (illustrated below for an NMOS device with $v_{SB} > 0$ and $\phi_F < 0$, so $|-2\phi_F + v_{SB}| = 2|\phi_F| + v_{SB}$; for a PMOS device all polarities reverse and $|V_T|$ likewise increases with $|v_{SB}|$).
 
-- At threshold the gate voltage must bend the bands so that the surface is inverted, and it must supply, through $C_{ox}$, the charge that terminates the depletion charge $Q_b$ under the gate: $V_T$ contains the term $-Q_b/C_{ox}$.
-- The inversion layer is connected to the source, so its potential is tied to the source. With the bulk $v_{SB}$ below the source, the channel-to-bulk junction carries the extra reverse bias $v_{SB}$: the surface must sit $2|\phi_F| + v_{SB}$ above the bulk for inversion, and the depletion width grows as $x_d \propto \sqrt{2|\phi_F| + v_{SB}}$.
-- The depletion charge therefore grows: $|Q_b| = \sqrt{2q\varepsilon_{Si}N_A(2|\phi_F| + v_{SB})}$. Each extra coulomb of bulk charge needs a matching coulomb on the gate, i.e. an extra gate voltage $\Delta|Q_b|/C_{ox} = \gamma\left(\sqrt{2|\phi_F| + v_{SB}} - \sqrt{2|\phi_F|}\right)$ before electrons can collect at the surface. So $V_T$ rises, sub-linearly (square root) because the depletion width grows as the square root of the total band bending.
-- In other words the bulk acts as a second ("back") gate: making it more negative relative to the source pulls the channel charge down, and the front gate has to compensate.
+- At threshold, the gate must bend the surface bands to strong inversion and supply, across $C_{ox}$, the charge needed to terminate the fixed depletion charge $Q_b$ under the gate ($-Q_b/C_{ox}$ in $V_T$).
+- The inversion layer is tied to the source potential. When the source–bulk junction carries reverse bias $v_{SB} > 0$, the surface potential at strong inversion must sit $|-2\phi_F + v_{SB}| = 2|\phi_F| + v_{SB}$ above the bulk, so the depletion width widens as $x_d \propto \sqrt{2|\phi_F| + v_{SB}}$.
+- Consequently $|Q_b| = \sqrt{2q\varepsilon_{Si}N_A(2|\phi_F| + v_{SB})}$ increases, requiring an extra gate voltage $\Delta V_T = \Delta|Q_b|/C_{ox} = \gamma\left(\sqrt{2|\phi_F| + v_{SB}} - \sqrt{2|\phi_F|}\right)$ (sub-linear square-root growth).
+- Equivalently, the bulk acts as a "back gate": biasing it further into reverse pulls mobile carriers away and uncovers more fixed bulk charge, which the front gate must compensate.
 
 ## Grading notes
 

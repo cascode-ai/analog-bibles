@@ -1,36 +1,50 @@
 # Detailed solution - A037
 
-The voltage coefficient of a diffused resistor comes from the junction around it: the depletion layer of that junction eats into the conducting cross-section, and its width follows the junction's reverse bias. Find what sets that bias with the well at 5 V, then with the well tied to the resistor ends, and see whether the bias still follows the signal.
+As shown in the cross section and equivalent schematic of Fig. P2.4-7, a diffused resistor placed inside an isolated n-well on a p-type substrate is implemented as a $\mathrm{p}^+$ diffused strip ($R_1$), while the two $\mathrm{n}^+$ diffusion taps at the ends of the n-well are shorted by Metal 1 directly to the two terminals ($v_{in}$ and $v_{out}$) of $R_1$, placing the n-well resistance $R_{\text{n-well}}$ in parallel with $R_1$. Compare the local junction reverse bias across the diffused resistor when the n-well is tied to a fixed $5\ \mathrm{V}$ supply versus when it is connected as in Fig. P2.4-7.
 
-### Step 1 — Origin of the voltage coefficient
+### Step 1 — Origin of the voltage coefficient with a fixed $5\ \mathrm{V}$ well bias
 
-The p⁺ strip conducts through its undepleted thickness. Its junction with the n-well has a depletion layer whose width grows as $\sqrt{\phi_0+V_R}$, where $V_R$ is the local reverse bias. A wider depletion layer leaves a thinner conducting layer, so the local sheet resistance rises with $V_R$.
+A diffused $\mathrm{p}^+$ resistor conducts through its undepleted vertical cross-section. Its pn junction with the surrounding n-well forms a depletion region whose width scales as $\sqrt{\phi_0 + V_R}$, where $\phi_0$ is the built-in potential and $V_R$ is the local reverse-bias voltage. Increasing $V_R$ widens the depletion layer into the strip, narrowing the conducting channel and raising the resistance.
 
-With the well at a fixed 5 V, the reverse bias at a point $x$ along the resistor is $V_R(x)=5\ \mathrm V-v(x)$, where $v(x)$ falls from $v_{in}=2.5$ V to $v_{out}\approx1.25$ V. The bias is about 2.5–3.75 V along $R_1$ and changes whenever $v_{in}$ or $v_{out}$ changes. The depletion width, and hence $R_1$, follow the signal: this is the observed 200 ppm/V.
-
-### Step 2 — Effect of tying the well to the resistor ends
-
-With the connection in [Fig. 1], each end of the n-well is at the same potential as the corresponding end of the p⁺ strip. Both the strip and the well are uniform resistive paths between the same two nodes, so both potentials fall linearly, in the same way, from $v_{in}$ to $v_{out}$ along the length. Therefore
+When the n-well is tied to a fixed $5\ \mathrm{V}$ supply, the nominal divider has $R_{1,\text{nom}} = R_2 = 10\ \mathrm{k\Omega}$, so the output voltage is $v_{out} \approx v_{in}\,R_2/(R_{1,\text{nom}} + R_2) = v_{in}/2 = 1.25\ \mathrm{V}$. The local reverse bias at position $x$ along $R_1$ is
 
 $$
-V_R(x)=v_{well}(x)-v_{p^+}(x)\approx0\quad\text{along the whole resistor},
+V_R(x) = 5\ \mathrm{V} - v_{p^+}(x),
 $$
 
-independent of $v_{in}$ and $v_{out}$. The well is bootstrapped to the resistor: the depletion width no longer changes with the signal, so the depletion-modulation voltage coefficient is cancelled to first order. The junction sits at nearly zero bias, so it does not conduct.
+where $v_{p^+}(x)$ drops from $v_{in} = 2.5\ \mathrm{V}$ to $v_{out} \approx 1.25\ \mathrm{V}$, giving $V_R(x) \approx 2.5\text{–}3.75\ \mathrm{V}$. Because $V_R(x)$ varies directly with $v_{in}$ and $v_{out}$, the depletion thickness and hence $R_1$ vary with the terminal voltages, producing the diffused resistor's voltage coefficient ($K_1 = 200\ \mathrm{ppm/V}$).
 
-### Step 3 — Resulting circuit behaviour
+### Step 2 — Bootstrapping effect of Fig. P2.4-7
 
-The divider becomes
+In Fig. P2.4-7, Metal 1 ties the left $\mathrm{n}^+$ well contact to the left end of the $\mathrm{p}^+$ strip ($v_{in}$) and the right $\mathrm{n}^+$ well contact to the right end of the $\mathrm{p}^+$ strip ($v_{out}$). Because both the $\mathrm{p}^+$ strip and the underlying n-well act as uniform resistive paths between the same two terminal voltages, both potential profiles drop linearly along the resistor length $L$:
 
 $$
-v_{out}=v_{in}\,\frac{R_2}{(R_1\parallel R_{n\text{-well}})+R_2},
+v_{\text{well}}(x) \approx v_{p^+}(x) = v_{in} - \frac{x}{L}(v_{in} - v_{out})
+\quad\Longrightarrow\quad
+V_R(x) = v_{\text{well}}(x) - v_{p^+}(x) \approx 0\ \mathrm{V}
 $$
 
-which is linear in $v_{in}$. Because $R_1\parallel R_{n\text{-well}}<10$ kΩ, $v_{out}$ is somewhat above 1.25 V unless $R_1$ is resized to restore the nominal total.
+everywhere along the resistor, regardless of $v_{in}$ and $v_{out}$. Because the n-well potential tracks (is bootstrapped to) the local resistor potential, the $\mathrm{p}^+$/n-well depletion width remains fixed at its zero-bias value and never forward-biases or conducts. Consequently, the depletion-modulation voltage dependency of the diffused resistor $R_1$ itself is eliminated to first order.
 
-### Step 4 — Second-order effects
+### Step 3 — Resulting divider behavior
 
-- **Nonlinearity of the well itself.** The n-well resistor has its own large voltage coefficient, set by its junction with the grounded p⁻ substrate, whose bias is the signal voltage. It now carries part of the current. Its sheet resistance (about 1 kΩ/□) is much higher than that of the p⁺ diffusion (about 100 Ω/□), so its share of the current, and the residual nonlinearity it adds, is small.
-- **Capacitance.** The well-to-substrate junction capacitance now loads the signal path, and the p⁺/n-well junction capacitance is at its zero-bias maximum, though harmless because both sides move together.
+With $R_1$ and $R_{\text{n-well}}$ connected in parallel between $v_{in}$ and $v_{out}$, the unloaded voltage divider relation becomes
 
-Overall, the connection essentially removes the voltage dependence of the diffused resistor, at the cost of a slightly lower resistance and extra parasitic capacitance to the substrate.
+$$
+v_{out} = v_{in}\,\frac{R_2}{(R_1 \parallel R_{\text{n-well}}) + R_2}.
+$$
+
+To first order $R_1$ itself is now independent of voltage, so $v_{out}$ is linear in $v_{in}$ provided the residual voltage dependence of the parallel n-well path is negligible. Because $R_1 \parallel R_{\text{n-well}} < R_1 = 10\ \mathrm{k\Omega}$, the output voltage at $v_{in} = 2.5\ \mathrm{V}$ rises slightly above $1.25\ \mathrm{V}$ unless $R_1$ is resized so that $R_1 \parallel R_{\text{n-well}} = 10\ \mathrm{k\Omega}$.
+
+### Step 4 — Second-order circuit trade-offs and net voltage coefficient
+
+- Nonlinearity of the parallel n-well: The n-well itself forms a reverse-biased junction with the grounded $\mathrm{p}^-$ substrate ($V_{R,\text{sub}}(x) = v_{\text{well}}(x)$), so $R_{\text{n-well}}$ still exhibits its own large voltage coefficient $K_{\text{n-well}}$. Differentiating $1/R_{\text{eq}} = 1/R_1 + 1/R_{\text{n-well}}$ with respect to voltage while taking $dR_1/dV \approx 0$ (bootstrapped $R_1$) yields the equivalent voltage coefficient of the parallel combination:
+
+$$
+K_{\text{eq}} = \frac{1}{R_{\text{eq}}}\frac{dR_{\text{eq}}}{dV} \approx \frac{R_1}{R_1 + R_{\text{n-well}}}\,K_{\text{n-well}}.
+$$
+
+Thus the net voltage coefficient is smaller than the original $K_1 = 200\ \mathrm{ppm/V}$ only if $R_{\text{n-well}}/R_1 > K_{\text{n-well}}/K_1 - 1$, and much smaller than $K_1$ only if $R_{\text{n-well}}/R_1 \gg K_{\text{n-well}}/K_1 - 1$. Although the n-well sheet resistance ($\sim 1\ \mathrm{k\Omega/\square}$) is roughly $10\times$ larger than that of the $\mathrm{p}^+$ diffusion ($\sim 100\ \mathrm{\Omega/\square}$), the well must enclose the $\mathrm{p}^+$ strip ($W_{\text{well}} > W_{p^+}$), so $R_{\text{n-well}}/R_1$ is typically only $\sim 3\text{–}10$. Because a typical CMOS n-well has $K_{\text{n-well}} \sim 5000\text{–}10000\ \mathrm{ppm/V}$ ($25\text{–}50\times$ larger than $K_1$), the overall $K_{\text{eq}}$ of $R_1 \parallel R_{\text{n-well}}$ is not guaranteed to be smaller than $200\ \mathrm{ppm/V}$ and can even exceed it if $R_{\text{n-well}}$ is not sufficiently large.
+- Parasitic capacitance: Whereas tying the n-well to $5\ \mathrm{V}$ AC-grounded the well-to-substrate capacitance, bootstrapping the n-well connects the large n-well/$\mathrm{p}^-$ substrate junction capacitance directly to the signal nodes $v_{in}$ and $v_{out}$. (The $\mathrm{p}^+$/n-well junction capacitance is at its zero-bias maximum, but carries almost zero AC voltage drop because both sides track together.)
+
+In summary, the Fig. P2.4-7 connection essentially eliminates the diffused resistor $R_1$'s own depletion-modulation voltage dependency, at the cost of a parallel $R_{\text{n-well}}$ path (whose own voltage coefficient sets a residual $K_{\text{eq}} \approx [R_1/(R_1 + R_{\text{n-well}})]K_{\text{n-well}}$ that may remain significant or even exceed $K_1$ depending on process parameters) and added substrate parasitic capacitance.

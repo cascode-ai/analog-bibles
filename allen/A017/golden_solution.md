@@ -2,11 +2,11 @@
 
 ## Reference answer
 
-No. In this flow the heavy (n⁺/p⁺) doping is implanted only after the polysilicon has been deposited and patterned, and the polysilicon (with its spacers) masks the implant, so the silicon under any polysilicon never receives a heavy dose. The gate is self-aligned: diffusion appears only beside the poly, never under it.
+No. In this flow the heavy ($\mathrm{n}^+/\mathrm{p}^+$) source/drain doping is implanted only after the polysilicon has been deposited and patterned, and the polysilicon (together with its nitride sidewall spacers) acts as an implant mask blocking the ions, so the silicon under any polysilicon never receives a heavy dose. The gate is self-aligned: heavily doped diffusions form only beside the polysilicon, never under it.
 
-- The only silicon under thin oxide and polysilicon is the channel/well region, doped only by the light well, field and threshold implants (e.g. the accumulation-type capacitor of polysilicon over an n-well has a lightly doped bottom plate).
-- The lateral spread of the LDD and source/drain dopants puts a heavily doped sliver under the gate edges (the gate overlap), but that is a small parasitic, not a usable structure.
-- To get polysilicon over heavily doped diffusion with thin oxide (e.g. a poly-to-diffusion capacitor with a low-resistance bottom plate) the process needs an extra mask and a heavy implant before the polysilicon deposition (through or before the gate oxide), which this flow does not have.
+- The only silicon beneath thin gate oxide and polysilicon is the channel/well region, doped only by the light well and field implants (for example, an accumulation-mode capacitor of polysilicon over an n-well has a lightly doped bottom plate).
+- Lateral spread of the LDD and source/drain dopants places a narrow heavily doped sliver under each gate edge (gate overlap), which is only a small edge parasitic rather than a usable poly-over-diffusion structure.
+- Creating polysilicon over a heavily doped diffusion separated by thin oxide (such as a poly-to-diffusion capacitor with a low-resistance bottom plate) requires an extra mask and a heavy implant performed before polysilicon deposition (before or through the thin oxide), which Section 2.1's flow does not include.
 
 ## Grading notes
 

@@ -1,5 +1,13 @@
+# 标准答案 - A038
+
+## 参考答案
+
 $R = 150\ \Omega$。
 
-- 方块电阻（sheet resistance）：$R_\square = \rho/t = (4\times10^{-3}\ \Omega\cdot\mathrm{cm})/(8000\times10^{-8}\ \mathrm{cm}) = 50\ \Omega/\square$（由侧视图知多晶硅厚度为 8000 Å）。
-- 未硅化部分的长度由硅化物阻挡层决定，$L = 3\ \mu$m；多晶硅宽度为 $W = 1\ \mu$m，因此 $N = L/W = 3$ 个方块。
-- $R = 50 \times 3 = 150\ \Omega$（忽略阻挡层以外已硅化的多晶硅、接触孔和金属的电阻）。
+- 方块电阻：$R_\square = \rho/t = (4\times10^{-3}\ \Omega\cdot\mathrm{cm})/(8000\times10^{-8}\ \mathrm{cm}) = 50\ \Omega/\square$（由侧视图知多晶硅厚度 $t = 8000\text{ \AA} = 8\times 10^{-5}\ \mathrm{cm}$）。
+- 未硅化电阻体长度由硅化物阻挡层决定，$L = 3\ \mu\mathrm{m}$；多晶硅条宽度为 $W = 1\ \mu\mathrm{m}$，故方块数 $N = L/W = 3$。
+- 总电阻：$R = N R_\square = 3 \times 50\ \Omega = 150\ \Omega$（按题意忽略阻挡层以外已硅化的多晶硅、接触孔与金属电阻）。
+
+## 评分说明
+
++2：由方块电阻 $R_\square = 50\ \Omega/\square$ 和 $3$ 个方块算得 $150\ \Omega$。+1：方法正确但中间有单位小差错且最终纠正，或给出 $150\ \Omega$ 但未列出方块电阻中间值。0：方块电阻正确，但方块数取错尺寸（如误用整条多晶硅总长）或把长宽比颠倒（算作 $1/3$ 个方块，得 $\approx 17\ \Omega$）。−2（作为事实断言）：厚度或单位换算错误导致结果偏离数量级（如 $1.5\ \Omega$ 或 $15\ \mathrm{k\Omega}$），或把阻挡层外的硅化区当作主要电阻计算。

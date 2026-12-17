@@ -2,11 +2,17 @@
 
 ## Reference answer
 
-On log–log axes: flat at 100 nV/√Hz above about 10 kHz, and rising as $1/\sqrt{f}$ (slope −1/2 decade per decade, −10 dB/decade) below the corner.
+Since thermal noise ($e_{\mathrm{th}} = 100\ \mathrm{nV/\sqrt{Hz}}$) and $1/f$ noise (corner $f_c = 10{,}000\ \mathrm{Hz} = 10\ \mathrm{kHz}$) are uncorrelated, their mean-square spectral densities add:
 
-- The 1/f noise power density equals the thermal density at $f_c = 10$ kHz, so $e_n^2(f) = (100\ \mathrm{nV}/\sqrt{\mathrm{Hz}})^2\,(1 + f_c/f)$, i.e. $e_n(f) = 100\ \mathrm{nV}/\sqrt{\mathrm{Hz}}\cdot\sqrt{1 + 10^4/f}$.
-- Values: 10 µV/√Hz at 1 Hz, 3.16 µV/√Hz at 10 Hz, 1.0 µV/√Hz at 100 Hz, ≈ 330 nV/√Hz at 1 kHz, ≈ 141 nV/√Hz at 10 kHz (the asymptotes cross at 100 nV/√Hz there), ≈ 105 nV/√Hz at 100 kHz, → 100 nV/√Hz at higher frequencies.
-- Equivalently, as mean-square density: $10^{-14}\ \mathrm{V^2/Hz}$ flat above 10 kHz, rising as $1/f$ (one decade per decade) below it: $10^{-13}$ at 1 kHz, $10^{-10}\ \mathrm{V^2/Hz}$ at 1 Hz.
+$$
+e_n^2(f) = e_{\mathrm{th}}^2\left(1 + \frac{f_c}{f}\right), \qquad e_n(f) = 100\ \mathrm{nV/\sqrt{Hz}}\,\sqrt{1 + \frac{10^4\ \mathrm{Hz}}{f}}.
+$$
+
+- Log–log asymptotes: flat at $100\ \mathrm{nV/\sqrt{Hz}}$ for $f \gg 10\ \mathrm{kHz}$, and rising as $f^{-1/2}$ (slope $-1/2\ \text{decade/decade}$, i.e. $-10\ \mathrm{dB/decade}$) for $f \ll 10\ \mathrm{kHz}$; the asymptotes intersect at $(10\ \mathrm{kHz},\ 100\ \mathrm{nV/\sqrt{Hz}})$.
+- Key values of $e_n(f)$: $10.0\ \mu\mathrm{V/\sqrt{Hz}}$ at $1\ \mathrm{Hz}$, $3.16\ \mu\mathrm{V/\sqrt{Hz}}$ at $10\ \mathrm{Hz}$, $1.00\ \mu\mathrm{V/\sqrt{Hz}}$ at $100\ \mathrm{Hz}$, $332\ \mathrm{nV/\sqrt{Hz}}$ at $1\ \mathrm{kHz}$, $141\ \mathrm{nV/\sqrt{Hz}}$ ($+3\ \mathrm{dB}$) at $10\ \mathrm{kHz}$, $105\ \mathrm{nV/\sqrt{Hz}}$ at $100\ \mathrm{kHz}$, and $\to 100\ \mathrm{nV/\sqrt{Hz}}$ for $f \ge 1\ \mathrm{MHz}$.
+- Mean-square equivalent $e_n^2(f)$: flat at $10^{-14}\ \mathrm{V^2/Hz}$ above $10\ \mathrm{kHz}$, rising at $-1\ \text{decade/decade}$ below $10\ \mathrm{kHz}$ ($2\times 10^{-14}$ at $10\ \mathrm{kHz}$, $1.1\times 10^{-13}$ at $1\ \mathrm{kHz}$, $10^{-10}\ \mathrm{V^2/Hz}$ at $1\ \mathrm{Hz}$).
+
+![Log–log plot of noise voltage spectral density showing a −1/2-slope 1/f region below 10 kHz, 141 nV per root-hertz at the 10 kHz corner, and a 100 nV per root-hertz thermal floor above 10 kHz](/q/A040/solution-curves.svg)
 
 ## Grading notes
 

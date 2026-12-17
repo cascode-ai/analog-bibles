@@ -2,9 +2,11 @@
 
 ## Reference answer
 
-Positive resist becomes soluble where it is exposed to UV, so after developing it remains where the photomask is opaque: the resist pattern copies the mask's opaque features. Negative resist cross-links (hardens) where it is exposed, so the developer removes the unexposed resist and it remains where the mask is transparent: the resist pattern is the inverse (negative) of the mask's opaque features.
+Photoresist is a temporary UV-sensitive stencil used in photolithography to transfer mask patterns onto a wafer:
 
-Use (photolithography): coat the wafer with resist (spin-on) and soft-bake it; expose it to UV through the photomask (contact, proximity or projection/step-and-repeat printing); develop to remove the soluble parts; hard-bake. The remaining resist then protects the areas under it from the next step (etching of the exposed film, or ion implantation); afterwards it is stripped with solvents or plasma ashing. The cycle is repeated for each mask layer. (Positive resist generally gives better resolution, since negative resist swells in the developer.)
+- Positive resist: UV-exposed regions become soluble in developer and are removed, so resist remains under the opaque mask features (copies the opaque mask pattern; generally higher resolution).
+- Negative resist: UV-exposed regions cross-link (harden) and become insoluble, so developer removes unexposed regions and resist remains under the transparent mask windows (inverts the opaque mask pattern; swells in developer).
+- Photolithography sequence (repeated for each mask layer): spin-coat resist and soft-bake → align photomask and expose to UV (contact, proximity, or projection/stepper printing) → develop soluble regions and hard-bake → etch exposed film or ion-implant using remaining resist as a protective mask → strip resist via solvent or plasma ashing.
 
 ## Grading notes
 

@@ -2,14 +2,19 @@
 
 ## Reference answer
 
-Split each transistor into identical unit fingers, interleave them in a common-centroid pattern with all units drawn with the same orientation, add dummies, and make the surroundings and wiring of both devices identical.
+Split each $40\ \mu\mathrm{m}/0.3\ \mu\mathrm{m}$ transistor ($A$ and $B$) into equal unit fingers—e.g. $4$ fingers of $10\ \mu\mathrm{m}/0.3\ \mu\mathrm{m}$ each—and interleave them in a two-row cross-coupled common-centroid array (`D A B B A D` over `D B A A B D`, or single-row `D A B B A A B B A D`, where `D` denotes tied-off dummy gates):
 
-One layout: each device made of 4 fingers of 10 µm/0.3 µm (total 40/0.3), placed in two rows, D A B B A D over D B A A B D (D = dummy gate; a cross-coupled array), or in one row D A B B A A B B A D. Then:
-- Unit matching: all fingers identical (same W, L, contact count and contact-to-gate spacing, the spacing not at the design-rule minimum).
-- Common centroid: the centroids of A and B coincide (in x and, for the two-row version, in y), so linear gradients of oxide thickness, doping or temperature cancel.
-- Photolithographic invariance: every finger has the same orientation (gate stripes parallel, same drain/source sides and current direction), or, where diffusions are shared so that adjacent fingers alternate direction, each device has equal numbers of fingers in each direction; this matches the effects of angled implants and alignment on $C_{GS}$/$C_{GD}$ and current.
-- Dummy gates (and diffusion) at both ends so every active finger sees the same neighbours and the same distance to the STI edge; straight gate stripes with no bends.
-- Symmetric, equal-length source/drain/gate routing for A and B (no metal crossing one device and not the other); the array surrounded by a common guard ring/substrate tie, kept away from (or equidistant to) well edges and from hot or noisy circuits.
+$$
+\left(\frac{W}{L}\right)_A = \left(\frac{W}{L}\right)_B = \frac{4 \times 10\ \mu\mathrm{m}}{0.3\ \mu\mathrm{m}} = \frac{40\ \mu\mathrm{m}}{0.3\ \mu\mathrm{m}}.
+$$
+
+- Unit matching: identical drawn $W_f$, $L$, pitch, contact count, and gate-to-contact spacing (slightly above design-rule minimum) on all fingers.
+- Common centroid: centroids of $A$ and $B$ coincide at the array center $(x_c, y_c)$ in both $x$ and $y$, cancelling first-order die gradients in oxide thickness, doping, stress, and temperature.
+- Orientation invariance: all gate stripes are straight and parallel, with balanced current directions across shared diffusions (e.g. `[S] D [D_A] A [S] B [D_B] B [S] A [D_A] D [S]` for a common-source pair, or isolated $2\times 2$ unit islands if all four S/D terminals are independent).
+- Dummy structures and guard ring: dummy gates `D` at both ends of every row equalize STI-edge stress and etch loading; enclose the array in one common guard ring / substrate (or well) tie away from well edges and heat/noise sources.
+- Symmetric routing: equal-length, symmetric source/drain/gate metal interconnect and via counts for $A$ and $B$, avoiding asymmetric metal crossovers over active gates.
+
+![Cross-coupled common-centroid layout of two 40 µm / 0.3 µm transistors inside a common guard ring: top row D A B B A D, bottom row D B A A B D, sharing the center centroid](/q/A041/solution-layout.svg)
 
 ## Grading notes
 
