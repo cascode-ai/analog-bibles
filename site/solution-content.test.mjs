@@ -4,6 +4,40 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { test } from 'node:test';
 import { startBrowser } from './test-browser.mjs';
+import { createMathCheck } from './check-math.mjs';
+
+test('build checks inline and display math and reports invalid files', () => {
+  const check = createMathCheck();
+  check.check('ok.md', '$300\\,^\\circ\\mathrm{K}$ and $370\\,\\mathrm{K}$');
+  check.check('ok.zh.md', '\\(x\\) and \\[x\\] and $$x$$');
+  assert.match(check.finish(), /5 formulas in 2 Markdown files \(4 distinct\)/);
+  check.check('instruction.zh.md', '$\\badCommand$');
+  check.check('golden_solution.md', '$$\\badCommand$$');
+  assert.throws(() => check.finish(), /2 KaTeX errors:[\s\S]*instruction\.zh\.md[\s\S]*golden_solution\.md/);
+});
+
+test('reader serves local KaTeX and renders both Kelvin notations', async (t) => {
+  const b = await startBrowser();
+  t.after(() => b.close());
+  for (const id of ['R228', 'R229']) for (const lang of ['en', 'zh']) {
+    await b.open('/browse?scope=razavi&view=focus&id=' + id + '&lang=' + lang);
+    const result = await b.evaluate(`(async () => {
+      const question = document.querySelector('[data-qid="${id}"] .q-question');
+      const sample = document.createElement("div");
+      sample.innerHTML = renderMarkdown("$300\\\\,^\\\\circ\\\\mathrm{K}$ and $370\\\\,\\\\mathrm{K}$");
+      return {
+        version: katex.version,
+        errors: question.querySelectorAll(".katex-error").length,
+        temperatures: [...question.querySelectorAll(".katex")].filter(el => /300|370/.test(el.textContent)).length,
+        samples: sample.querySelectorAll(".katex").length,
+        font: (await document.fonts.load("16px KaTeX_Main")).length > 0,
+      };
+    })()`);
+    assert.deepEqual(result, { version: '0.19.1', errors: 0, temperatures: 2, samples: 2, font: true });
+  }
+  assert.ok(b.requests.some(r => r.path.startsWith('/assets/katex-0.19.1/fonts/')));
+  assert.deepEqual(b.errors, []);
+});
 
 function solutionSplitter() {
   const source = fs.readFileSync(new URL('./public/app.js', import.meta.url), 'utf8');

@@ -956,16 +956,7 @@ function refilter(keepId) {
 function renderMarkdown(text) {
   const sanitizer = window.DOMPurify;
   if (!sanitizer?.isSupported) return `<p>${esc(text)}</p>`;
-  const maths = [];
-  const keep = (tex, display) => {
-    maths.push({ tex, display });
-    return `@@MATH${maths.length - 1}@@`;
-  };
-  const src = text
-    .replace(/\$\$([\s\S]+?)\$\$/g, (_, m) => keep(m, true))
-    .replace(/\\\[([\s\S]+?)\\\]/g, (_, m) => keep(m, true))
-    .replace(/\\\(([\s\S]+?)\\\)/g, (_, m) => keep(m, false))
-    .replace(/\$(?!\s)((?:\\\$|[^$\n])+?)\$/g, (_, m) => keep(m, false));
+  const { src, maths } = readerMath.extract(text);
   const html = window.marked ? window.marked.parse(src) : `<p>${esc(src)}</p>`;
   const renderedHtml = html.replace(/<!--[\s\S]*?-->|<(?:[^"'<>]|"[^"]*"|'[^']*')+>|@@MATH(\d+)@@/g, (part, i) => {
     // Keep math in image descriptions and other HTML attributes as text.
@@ -973,7 +964,7 @@ function renderMarkdown(text) {
     const { tex, display } = maths[Number(i)];
     let rendered;
     try {
-      rendered = window.katex.renderToString(tex, { displayMode: display, throwOnError: false });
+      rendered = readerMath.render(window.katex, tex, display);
     } catch {
       rendered = esc(display ? `$$${tex}$$` : `$${tex}$`);
     }

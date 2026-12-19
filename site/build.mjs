@@ -8,6 +8,8 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { scanReviews } from "./review-status.mjs";
+import { createMathCheck } from "./check-math.mjs";
+import katex from "katex";
 import { chapterTitles } from "./chapter-titles.mjs";
 import { copySimulations } from "./simulation-assets.mjs";
 import { renderSimulationDirectory } from "./simulation-directory.mjs";
@@ -41,6 +43,7 @@ const hash = (data) => crypto.createHash("sha256").update(data).digest("hex").sl
 fs.mkdirSync(path.join(dist, "b"), { recursive: true });
 
 const index = [];
+const mathCheck = createMathCheck();
 const chineseQuestionTexts = {};
 for (const book of books) {
   for (const [level, ids] of Object.entries(difficulty[book])) {
@@ -53,7 +56,11 @@ for (const book of books) {
       for (const f of files) h.update(f).update("\0").update(fs.readFileSync(path.join(dir, f))).update("\0");
       const v = h.digest("hex").slice(0, 10);
       const md = {};
-      for (const f of files) if (f.endsWith(".md")) md[f] = fs.readFileSync(path.join(dir, f), "utf8");
+      for (const f of files) {
+        if (!f.endsWith(".md")) continue;
+        md[f] = fs.readFileSync(path.join(dir, f), "utf8");
+        mathCheck.check(`${book}/${id}/${f}`, md[f]);
+      }
       if (md["instruction.zh.md"]) chineseQuestionTexts[id] = md["instruction.zh.md"];
       fs.writeFileSync(path.join(dist, "b", `${id}.${v}.json`), JSON.stringify(md));
       const images = files.filter((f) => /\.(?:png|svg)$/i.test(f));
@@ -92,6 +99,7 @@ for (const book of books) {
     }
   }
 }
+console.log(mathCheck.finish());
 // Textbook order: book, chapter, then the problems in the order the book has
 // them (numbered ids), each chapter's simulation problems after its others.
 const bookOrder = Object.fromEntries(books.map((b, i) => [b, i]));
@@ -137,7 +145,7 @@ fs.writeFileSync(path.join(dist, files.searchZh.slice(1)), searchZh);
 // that path to the Worker for per-problem metadata, even without JavaScript.
 let html = fs.readFileSync(path.join(dist, "index.html"), "utf8");
 const hashedAssets = {};
-for (const name of ["app.js", "style.css"]) {
+for (const name of ["app.js", "style.css", "formulas.js"]) {
   const data = fs.readFileSync(path.join(dist, name));
   const [base, ext] = name.split(".");
   const hashed = `/assets/${base}.${hash(data)}.${ext}`;
@@ -149,6 +157,17 @@ const sanitizer = fs.readFileSync(fileURLToPath(import.meta.resolve("dompurify/p
 const sanitizerAsset = `/assets/purify.${hash(sanitizer)}.js`;
 fs.writeFileSync(path.join(dist, sanitizerAsset.slice(1)), sanitizer);
 html = html.replace('"/purify.js"', `"${sanitizerAsset}"`);
+// Keep the reader and build check on the same pinned KaTeX release. The CSS
+// references fonts/ relative to itself, so version the whole directory.
+const katexDist = path.dirname(fileURLToPath(import.meta.resolve("katex")));
+const katexAssets = `/assets/katex-${katex.version}/`;
+const katexTarget = path.join(dist, katexAssets.slice(1));
+fs.mkdirSync(katexTarget, { recursive: true });
+for (const name of ["katex.min.js", "katex.min.css", "fonts"]) {
+  fs.cpSync(path.join(katexDist, name), path.join(katexTarget, name), { recursive: true });
+}
+fs.copyFileSync(path.join(katexDist, "../LICENSE"), path.join(katexTarget, "LICENSE"));
+html = html.replaceAll('"/katex/', `"${katexAssets}`);
 // Content-hash the Simulation Lab's ngspice WASM and startup script under /assets/
 // so Cloudflare Serves them with immutable long-term caching.
 const simWasmSrc = path.join(dist, "sim/vendor/ngspice.wasm");
