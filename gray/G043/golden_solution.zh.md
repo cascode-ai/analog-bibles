@@ -1,5 +1,17 @@
-$r_{o2} \approx 3.0$ MΩ。
+饱和区中，$r_o=L_{\mathrm{eff}}/(I_D\,dX_d/dV_{DS})$。两只器件的工艺和漏端偏压相同，近似采用相同的耗尽宽度斜率，并在长度比中取 $L_{\mathrm{eff}}\simeq L_{\mathrm{drwn}}-2L_d$。代入 $L_d=0.3\ \mu\mathrm m$，
+$$
+r_{o2}\simeq r_{o1}\frac{I_{D1}}{I_{D2}}
+ \frac{L_{\mathrm{drwn},2}-2L_d}{L_{\mathrm{drwn},1}-2L_d}
+=(5\ \mathrm{M}\Omega)\frac{10}{30}\frac{11.4}{6.4}=2.97\ \mathrm{M}\Omega.
+$$
+若进一步估算两管长度中的 $X_d$，在相同斜率近似下得到约 $3.1\ \mathrm{M}\Omega$。
 
-- 在有源区 $r_o \approx 1/(\lambda I_D) = L_{\text{eff}}/[I_D\,(dX_d/dV_{DS})]$。两个器件处于同一工艺、相同的 $V_{DS}$ 下，因此 $dX_d/dV_{DS}$（几乎）相同，$r_{o2} = r_{o1}\dfrac{I_{D1}}{I_{D2}}\dfrac{L_{\text{eff2}}}{L_{\text{eff1}}}$。
-- $X_d$（向 2.1×10¹⁶ 层中延伸的单边突变结，电压为 $V_{DS} - V_{ov}$）：器件 1 $V_{ov} = \sqrt{2I_D/(k'W/L)} = 0.15$ V，$X_d \approx 0.54\ \mu$m；器件 2 $V_{ov} = 0.48$ V，$X_d \approx 0.53\ \mu$m。$L_{\text{eff1}} = 7 - 0.6 - 0.54 = 5.86\ \mu$m，$L_{\text{eff2}} = 12 - 0.6 - 0.53 = 10.87\ \mu$m。
-- $r_{o2} = 5\ \mathrm{M\Omega}\times(10/30)\times(10.87/5.86) = 3.1$ MΩ；忽略 $X_d$ 时为 $5\times(1/3)\times(11.4/6.4) = 2.97$ MΩ。（由测得的 $r_{o1}$ 可推出 $dX_d/dV_{DS} = L_{\text{eff1}}/(I_Dr_{o1}) \approx 0.12\ \mu$m/V；器件 2 的 $V_{DS} - V_{ov}$ 略低，使其 $dX_d/dV_{DS}$ 增大约 4%，得到约 3.0 MΩ。）
+## 评分说明
+
++2：在相同 $dX_d/dV_{DS}$ 的近似下使用 $r_o\propto L_{\mathrm{eff}}/I_D$，得到 2.8–3.2 MΩ。扣除横向扩散，$X_d$ 可择是否计入。若明确说明直接采用版图长度的近似，2.86 MΩ 也接受。
+
++1：比例关系正确，小误差使结果略超出范围。
+
+0：电流比例正确且其余推理合理，但倒置或遗漏长度比，例如得到约 1.7 MΩ（遗漏长度比）。
+
+−2（若作为结论断言）：$r_o$ 随电流增大而增大，与沟道长度无关，按 $W$ 缩放，或因比例关系错误得到 15 MΩ 或 8.6 MΩ 等结果。

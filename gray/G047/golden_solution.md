@@ -1,18 +1,46 @@
-# Golden Solution - G047
+# Golden solution - G047
 
 ## Reference answer
 
-Use the gradual-channel form of the drain current, valid in all regions when body effect and channel-length modulation are ignored: for a device with source at $V_S$, drain at $V_D$ and gate at $V_G$,
-$$I_D = \frac{k'W}{L}\int_{V_S}^{V_D} g(V)\,dV,\qquad g(V) = \max(V_G - V_t - V,\,0)$$
-(cutoff when $V_S \ge V_G - V_t$; triode $I_D = \frac{k'W}{L}[(V_G-V_S-V_t)(V_D-V_S) - (V_D-V_S)^2/2]$; saturation when $V_D \ge V_G - V_t$, the upper limit being effectively clipped at $V_G - V_t$, giving $\frac{k'W}{2L}(V_G-V_S-V_t)^2$).
+The series pair has the same DC channel current as a single transistor of width $W$ and channel length $L_1+L_2$. In Fig. 1, $M_1$ connects the lower terminal $V_S$ to the junction $V_X$, and $M_2$ connects $V_X$ to the upper terminal $V_D$. Both gates are at $V_G$. Use the NMOS convention $V_D\ge V_S$ and the long-channel square-law model.
 
-Let $V_X$ be the internal node. The same current flows in both devices:
-$I_DL_1 = k'W\int_{V_S}^{V_X}g\,dV$ (M1) and $I_DL_2 = k'W\int_{V_X}^{V_D}g\,dV$ (M2). Adding,
-$$I_D(L_1+L_2) = k'W\int_{V_S}^{V_D}g\,dV \;\Rightarrow\; I_D = \frac{k'W}{L_1+L_2}\int_{V_S}^{V_D}g\,dV,$$
-which is the current of a single $W/(L_1+L_2)$ device with the same $V_G$, $V_S$, $V_D$, in every region. The same $V_t$ for both devices (no body effect, although M2's source is at $V_X$) and no CLM are what make $g$ identical for both and the integrals additive. (This limitation belongs to the source-referenced square-law model; in a bulk-referenced gradual-channel (charge-sheet) model the integrand depends only on the local channel potential, so the series equivalence also holds exactly with body effect.)
+With body effect and channel-length modulation neglected, both devices have the same threshold $V_t$ and process parameter $k'=\mu_n C_{\mathrm{ox}}$ (electron mobility times oxide capacitance per unit area). A device of length $L$ with source and drain potentials $a\le b$ has current
 
-Explicit check: when the stack conducts, $V_X < V_G - V_t$, so M1 is always in triode. If M2 is saturated, $I_D = \frac{k'W}{2L_2}(V_G - V_X - V_t)^2$ and $I_D = \frac{k'W}{L_1}[V_{ov}(V_X - V_S) - (V_X-V_S)^2/2]$ with $V_{ov} = V_G - V_S - V_t$; writing $u = V_G - V_X - V_t$, the second gives $I_D = \frac{k'W}{2L_1}(V_{ov}^2 - u^2)$; eliminating $u^2 = 2I_DL_2/(k'W)$ yields $I_D = \frac{k'W}{2(L_1+L_2)}V_{ov}^2$. If M2 is in triode the same elimination gives the triode expression with $L_1+L_2$.
+$$
+I_D=\frac{k'W}{L}\int_a^b g(V)\,dV,\qquad
+g(V)=\max(V_G-V_t-V,0).
+$$
+
+In saturation the integral ends effectively at the pinch-off potential $V_G-V_t$. With positive series current, $V_S<V_X<V_D$ and $V_X<V_G-V_t$, since $M_2$ must be on. Thus $M_1$ is in triode.
+
+The two devices carry the same current. Adding their length-weighted current equations gives
+
+$$
+\begin{aligned}
+I_D(L_1+L_2)
+&=k'W\left[\int_{V_S}^{V_X}g(V)\,dV+\int_{V_X}^{V_D}g(V)\,dV\right]\\
+&=k'W\int_{V_S}^{V_D}g(V)\,dV .
+\end{aligned}
+$$
+
+With $V_{\mathrm{ov}}=V_G-V_S-V_t$ and $V_{DS}=V_D-V_S$, the resulting current is
+
+$$
+I_D=\frac{k'W}{L_1+L_2}
+\begin{cases}
+0, & V_{\mathrm{ov}}\le 0 \quad\text{(cutoff)},\\
+V_{\mathrm{ov}}V_{DS}-V_{DS}^2/2, &
+V_{\mathrm{ov}}>0,\ 0\le V_{DS}<V_{\mathrm{ov}} \quad\text{(triode)},\\
+V_{\mathrm{ov}}^2/2, &
+V_{\mathrm{ov}}>0,\ V_{DS}\ge V_{\mathrm{ov}} \quad\text{(saturation)}.
+\end{cases}
+$$
+
+In cutoff the lower-potential terminal cannot support channel conduction. The three branches match those of a single device of length $L_1+L_2$ at the same terminal biases.
 
 ## Grading notes
 
-+2: a proof valid for all operating regions — either the integral/charge argument with the clipped integrand, or explicit algebra for both the saturated-M2 and triode-M2 cases — and the observation that M1 is always in triode (or equivalent), with the role of neglecting body effect noted. +1: only one case proved (typically M2 saturated, the harder case) with correct algebra, or the integral argument without mentioning saturation. 0: plausibility argument only ("resistances add") with no derivation. −2 (asserted as fact): claiming M1 can be saturated while M2 conducts, an algebra "proof" that equates $W/L$ by adding $1/L$ incorrectly to get $L_1L_2/(L_1+L_2)$, or claiming that the source-referenced square-law derivation stays exact with body effect included ($M_2$'s $V_t$ unchanged although its source sits at $V_X$). Saying that the equivalence remains exact with body effect in a bulk-referenced charge-sheet model is correct, not a false claim.
+- +2 for a proof covering all operating regions. Accept either an integral or charge argument with the clipped integrand, or explicit algebra for both cases of $M_2$ in saturation and in triode. Note that $M_1$ is in triode whenever the stack carries current, or give an equivalent condition. Explain the role of neglecting body effect.
+- +1 for correct algebra proving only one case, typically $M_2$ in saturation, or for an integral argument that omits saturation.
+- 0 for a plausibility argument such as “the resistances add” without a derivation.
+- −2 for asserting that $M_1$ can be saturated while $M_2$ conducts, obtaining $L_1L_2/(L_1+L_2)$ by incorrectly adding reciprocal lengths, or asserting that the source-referenced square-law proof remains exact with body effect while keeping $M_2$'s threshold fixed at the same value as $M_1$'s despite its source bias at $V_X$. Accept the separate observation that the equivalence can hold exactly with body effect in a bulk-referenced charge-sheet model with a common bulk potential, the same local charge law for both devices, and no channel-length modulation.

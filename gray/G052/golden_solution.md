@@ -2,14 +2,55 @@
 
 ## Reference answer
 
-$g_m \approx 0.50$ mA/V, $r_o \approx 64$ kΩ, $C_{gs} \approx 1.2$ fF, $C_{gd} \approx 0.32$ fF.
+Use the standard SiO2 value $\varepsilon_{ox}=3.9\varepsilon_0$. With $t_{ox}=42\ \text{\AA}=4.2\times10^{-9}\ \mathrm m$,
+$$
+C_{ox}=\frac{\varepsilon_{ox}}{t_{ox}}=8.22\ \mathrm{fF/\mu m^2},
+\qquad
+k'=\mu_n C_{ox}=247\ \mathrm{\mu A/V^2}.
+$$
+Since $V_{BS}=0$, no body-effect correction is needed for this calculation. The effective channel length is
+$$
+L_{\mathrm{eff}}=L-2L_d=0.20-2(0.01)=0.18\ \mu\mathrm m,
+\qquad \frac{W}{L_{\mathrm{eff}}}=5.
+$$
 
-- $L_{\text{eff}} = 0.2 - 0.02 = 0.18\ \mu$m, $W/L = 5$.
-- $g_m = \sqrt{2k'(W/L)I_D} = \sqrt{2(247\ \mu)(5)(100\ \mu)} = 497\ \mu$A/V ($V_{ov} = 0.40$ V < $V_{DS}$, so saturated). Keeping $(1+\lambda V_{DS}) = 1.156$ in the square law gives $V_{ov} = 0.375$ V and $g_m = 2I_D/V_{ov} = 534\ \mu$A/V.
-- $\lambda = 0.028/0.18 = 0.156\ \mathrm{V^{-1}}$; $r_o = 1/(\lambda I_D) = L_{\text{eff}}/(I_D\,dX_d/dV_{DS}) = 64$ kΩ (74 kΩ with $(1+\lambda V_{DS})/(\lambda I_D)$).
-- $C_{gs} = \tfrac23WL_{\text{eff}}C_{ox} + WC_{ol} = \tfrac23(0.9)(0.18)(8.22) + 0.9(0.36) = 0.89 + 0.32 = 1.21$ fF.
-- $C_{gd} = WC_{ol} = 0.32$ fF.
+Using the square-law saturation model without retaining the small-signal channel-length-modulation factor in the $g_m$ extraction,
+$$
+g_m=\sqrt{2k'(W/L_{\mathrm{eff}})I_D}
+=\sqrt{2(247\ \mathrm{\mu A/V^2})(5)(100\ \mathrm{\mu A})}
+=497\ \mathrm{\mu A/V}\approx0.50\ \mathrm{mA/V}.
+$$
+Then $V_{ov}=2I_D/g_m\approx0.40\ \mathrm V$, and $V_{DS}=1\ \mathrm V>V_{ov}$, confirming saturation.
+
+The channel-length-modulation parameter and output resistance are
+$$
+\lambda=\frac{|dX_d/dV_{DS}|}{L_{\mathrm{eff}}}
+=\frac{0.028}{0.18}=0.156\ \mathrm{V^{-1}},
+\qquad
+r_o=\frac{1}{\lambda I_D}\approx64\ \mathrm{k\Omega}.
+$$
+If the finite-bias numerator $1+\lambda V_{DS}$ is retained, $r_o\approx74\ \mathrm{k\Omega}$.
+
+In saturation, the channel-charge contribution is $\tfrac23WL_{\mathrm{eff}}C_{ox}$ to $C_{gs}$ and zero to $C_{gd}$ in the usual Meyer partition. The overlap on each side is $WC_{ol}$:
+$$
+WC_{ol}=(0.9)(0.36)=0.324\ \mathrm{fF},
+$$
+$$
+C_{gs}=\frac23(0.9)(0.18)(8.22)+0.324
+=1.21\ \mathrm{fF},
+\qquad
+C_{gd}=0.324\ \mathrm{fF}\approx0.32\ \mathrm{fF}.
+$$
 
 ## Grading notes
 
-Four quantities. +2: $g_m$ 470–560 μA/V, $r_o$ 58–78 kΩ, $C_{gs}$ 1.1–1.35 fF (overlap included), $C_{gd}$ 0.30–0.35 fF; using the drawn 0.2 μm as $L_{\text{eff}}$ (471 μA/V, 71 kΩ, 1.31 fF) is acceptable, as is either $(1+\lambda V_{DS})$ convention. +1: three of four (e.g. overlap omitted from $C_{gs}$, giving 0.89 fF, or $C_{gd}$ computed as $WL_dC_{ox}$ = 0.07 fF instead of using the given $C_{ol}$). 0: two of four. −2 (asserted as fact): triode equations used although $V_{DS} > V_{ov}$, $C_{gs} = WLC_{ox}$ with $C_{gd}$ also containing half the channel, $r_o = 1/(\lambda I_D)$ with λ = 0.028 V⁻¹ (357 kΩ), or values off by orders of magnitude from unit errors.
+- Award a total of +2 when all four quantities are correct. The standard ranges are $g_m=470$–$560\ \mathrm{\mu A/V}$, $r_o=58$–$78\ \mathrm{k\Omega}$, $C_{gs}=1.10$–$1.35\ \mathrm{fF}$ with overlap included, and $C_{gd}=0.30$–$0.35\ \mathrm{fF}$.
+- Award +1 when exactly three quantities are correct. Examples are omitting the $C_{gs}$ overlap term and obtaining about $0.89\ \mathrm{fF}$, or using $WL_dC_{ox}$ in place of the specified overlap capacitance and obtaining $C_{gd}\approx0.07\ \mathrm{fF}$, provided the other three quantities are correct.
+- Award 0 when exactly two quantities are correct.
+- Assign a score of −2 if the answer presents any of the following as correct.
+    - Use of triode equations even though $V_{DS}>V_{ov}$.
+    - $C_{gs}=WLC_{ox}$ with $C_{gd}$ also including half the channel capacitance.
+    - $r_o=1/(\lambda I_D)\approx357\ \mathrm{k\Omega}$ from taking $\lambda=0.028\ \mathrm{V^{-1}}$ without dividing the tabulated rate by the channel length.
+    - Results that are off by orders of magnitude because of unit errors.
+- The drawn channel length $L=0.20\ \mathrm{\mu m}$ may be used as $L_{\mathrm{eff}}$. With this length and the approximation omitting $1+\lambda V_{DS}$, $g_m\approx471\ \mathrm{\mu A/V}$, $r_o\approx71\ \mathrm{k\Omega}$, and $C_{gs}\approx1.31\ \mathrm{fF}$. Both conventions for the $1+\lambda V_{DS}$ factor are acceptable.
+- Accept $r_o\approx81.4\ \mathrm{k\Omega}$ as a special case when the solution explicitly uses the drawn length as $L_{\mathrm{eff}}=0.20\ \mathrm{\mu m}$, obtains $\lambda=(0.028\ \mathrm{\mu m/V})/(0.20\ \mathrm{\mu m})=0.14\ \mathrm{V^{-1}}$, and retains the factor in $r_o=(1+\lambda V_{DS})/(\lambda I_D)$.

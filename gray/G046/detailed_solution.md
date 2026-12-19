@@ -1,34 +1,38 @@
 # Detailed solution - G046
 
-Parallel connection forces both transistors to share every terminal voltage. If, in every operating region, the drain current of a device is its width times a function of the terminal voltages that does not depend on width, the two currents simply add to the current of a single device whose width is the sum.
+### Step 1 — Identify the shared voltages
 
-### Step 1 — Shared bias and common parameters
+In Fig. 1 the input connects to both gates, the upper node connects to both drains, and the lower node connects to both sources. Use the same body bias for both devices. If each body is tied to its source, $V_{SB}=0$ for both. Thus $V_{GS}$, $V_{DS}$ and $V_{SB}$ are the same for the pair. The devices also share the length $L$ and the process transconductance parameter $k'$. Their threshold voltage $V_t$ is the same, including any shift due to the common $V_{SB}$.
 
-With gates, drains, sources and bodies tied together, both devices see the same $V_{GS}$, $V_{DS}$ and $V_{SB}$. They are identical apart from $W$: the same $L$, $k'$, $V_t$ (including body effect) and $\lambda$.
+### Step 2 — Find the current per unit width
 
-### Step 2 — Current proportional to width in every region
-
-In each region the square-law current can be written $I_{Dk}=W_k\,f(V_{GS},V_{DS},V_{SB})$ with
+Use the long-channel square-law model, with zero cutoff current and channel-length modulation neglected ($\lambda=0$). Write the equations for an NMOS with $V_{DS}\ge 0$. For PMOS use source-to-gate and source-to-drain voltages and current and threshold magnitudes. For device $k$ of width $W_k$ ($k=1,2$), the model gives
 
 $$
-f=
+I_{Dk}=\frac{k'W_k}{L}
 \begin{cases}
-0, & V_{GS}\le V_t\ \text{(cutoff)},\\[4pt]
-\dfrac{k'}L\left[(V_{GS}-V_t)V_{DS}-\dfrac{V_{DS}^2}2\right], & V_{DS}<V_{GS}-V_t\ \text{(triode)},\\[10pt]
-\dfrac{k'}{2L}(V_{GS}-V_t)^2(1+\lambda V_{DS}), & V_{DS}\ge V_{GS}-V_t\ \text{(saturation)}.
+0, & V_{GS}\le V_t \quad \text{(cutoff)},\\[4pt]
+(V_{GS}-V_t)V_{DS}-\dfrac{V_{DS}^2}{2},
+& V_{GS}>V_t,\quad 0\le V_{DS}<V_{GS}-V_t \quad \text{(triode)},\\[8pt]
+\dfrac{(V_{GS}-V_t)^2}{2},
+& V_{GS}>V_t,\quad V_{DS}\ge V_{GS}-V_t \quad \text{(saturation)}.
 \end{cases}
 $$
 
-The region boundaries, $V_{GS}=V_t$ and $V_{DS}=V_{GS}-V_t$, do not depend on $W$, so both devices are always in the same region and use the same $f$. (The same factorization holds in weak inversion, where the current is proportional to $W/L$.)
+First compare $V_{GS}$ with $V_t$ to check whether the device is on. If it is on, compare $V_{DS}$ with $V_{GS}-V_t$ to distinguish triode from saturation. At $V_{DS}=V_{GS}-V_t>0$, substitution into the triode expression gives $(V_{GS}-V_t)^2/2$ inside the brackets, the same value as in saturation. Both comparisons use only shared quantities, so the two devices always select the same branch.
 
-### Step 3 — Sum of the currents
+After factoring out $W_k$, the remaining expression is the current per unit width $f(V_{GS},V_{DS},V_{SB})$. Since $k'$, $L$ and the bias-dependent threshold are common, $I_{Dk}=W_k f$ with the same $f$ for both devices.
+
+### Step 3 — Sum the drain currents
+
+Apply Kirchhoff's current law at the common drain node. The current into the pair is
 
 $$
-I_D=I_{D1}+I_{D2}=W_1f+W_2f=(W_1+W_2)\,f(V_{GS},V_{DS},V_{SB}),
+I_D=I_{D1}+I_{D2}=W_1 f+W_2 f=(W_1+W_2)f.
 $$
 
-which is exactly the drain current of one transistor of width $W_1+W_2$ and length $L$ at the same terminal voltages, for any bias. The parallel pair and the single wide device are therefore equivalent.
+A single transistor at those same terminal voltages, with length $L$ and width $W_1+W_2$, has this current in each region. The same sum applies if the saturation current includes the factor $1+\lambda V_{DS}$ with common $\lambda$, since that factor is shared. The usual weak-inversion model also gives the same sum, since its current is proportional to $W/L$ at fixed terminal voltages.
 
-### Step 4 — Small-signal and capacitive equivalence
+### Step 4 — Small-signal parameters and capacitances
 
-Because the currents add for all terminal voltages, their derivatives also add: $g_m$, $g_{mb}$ and $1/r_o$ of the pair are those of the $(W_1+W_2)/L$ device. To first order the capacitances also scale with width: gate area $(W_1+W_2)L$ and overlap $\propto W$. Narrow-width edge effects are neglected.
+The current equality also gives equality of its voltage derivatives where they exist. For example, differentiating with respect to $V_{GS}$ with $V_{DS}$ and $V_{SB}$ fixed gives $g_{m,\mathrm{eq}}=g_{m1}+g_{m2}$. The body transconductance $g_{mb}$ and output conductance $1/r_o$ add by the same argument, using the body and drain voltages, respectively. To first order, the channel-related gate capacitance scales with the gate area $WL$ and the gate overlap capacitance scales with $W$. Both therefore add as for the single wider device in this approximation, which neglects narrow-width edge effects.

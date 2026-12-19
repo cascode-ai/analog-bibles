@@ -1,43 +1,30 @@
 # Detailed solution - G038
 
-The parasitic capacitance of a diffused resistor is the zero-bias capacitance of its base–epi junction: the area of the diffused region (bottom plus sidewall) times the capacitance per unit area. Find the resistor length from the required number of squares, add the two contact heads, and model the sidewalls as quarter-cylinders of radius equal to the junction depth.
+### 1. Junction model at zero bias
 
-### Step 1 — Capacitance per unit area
-
-The base is much more heavily doped than the epi, so the junction is one-sided and the depletion region lies in the epi:
+The $p$-type resistor forms a junction with the lightly doped $n$ epi. Take the zero-bias capacitance since no bias is specified. Approximate the dopant profile by a one-sided step junction using the Fig. 2.17 epi background $N_D=10^{15}\ \mathrm{cm^{-3}}$ and an effective built-in potential $\psi_0=0.55\ \mathrm V$. With the depletion width $w_0=\sqrt{2\epsilon_{\mathrm{Si}}\psi_0/(qN_D)}$ on the epi side, the capacitance per unit area is
 
 $$
-\frac{C_{j0}}A=\sqrt{\frac{q\epsilon N_D}{2\psi_0}}=\sqrt{\frac{(1.6\times10^{-19}\ \mathrm C)(1.04\times10^{-12}\ \mathrm{F/cm})(10^{15}\ \mathrm{cm^{-3}})}{2(0.55\ \mathrm V)}}=1.23\times10^{-8}\ \mathrm{F/cm^2}=1.23\times10^{-4}\ \mathrm{pF/\mu m^2}.
+c_{j0}=\frac{\epsilon_{\mathrm{Si}}}{w_0}
+=\sqrt{\frac{q\epsilon_{\mathrm{Si}}N_D}{2\psi_0}}
+=\sqrt{\frac{(1.6\times10^{-19}\ \mathrm C)(1.04\times10^{-12}\ \mathrm{F/cm})(10^{15}\ \mathrm{cm^{-3}})}{2(0.55\ \mathrm V)}}
+=1.23\times10^{-8}\ \mathrm{F/cm^2}
+=1.23\times10^{-4}\ \mathrm{pF/\mu m^2}.
 $$
 
-The usual nomograph value is about $10^{-4}\ \mathrm{pF/\mu m^2}$; both are given below.
+### 2. Length, bottom area and sidewall area
 
-### Step 2 — Geometry of the 6-µm resistor
+Let $L$ be the body length between the two heads, $W$ its width, $h=26\ \mu\mathrm m$ the side of each head, and $x_j=3\ \mu\mathrm m$ the junction depth. Ignore the heads' contribution to resistance. The body has $R/R_\square=100$ squares, so $L=100W$. Its bottom area plus that of the heads is $A_b=LW+2h^2$. The exposed outline consists of the two long body edges and the outline of each head less the shared neck of width $W$, so $P=2L+2(4h-W)$. Approximating the sidewall as a quarter-cylinder gives arc length $\pi x_j/2$ and area $A_s=P\pi x_j/2$.
 
-$R=R_\square L/W$, so $10\ \mathrm{k\Omega}$ at 100 Ω/□ needs 100 squares: $L=100W=600\ \mu$m (contact-head contributions to the resistance neglected).
+For $W=6\ \mu\mathrm m$, the body length is $600\ \mu\mathrm m$, the total bottom area is $(600)(6)+2(26)^2=4952\ \mu\mathrm m^2$ and the perimeter is $2(600)+2(4\cdot26-6)=1396\ \mu\mathrm m$. The sidewall area is $(1396\ \mu\mathrm m)(3\ \mu\mathrm m)\pi/2\approx6578\ \mu\mathrm m^2$.
 
-- Bottom area: body plus two heads, $(600)(6)+2(26)^2=3600+1352=4952\ \mu\mathrm m^2$.
-- Perimeter: the body's two long sides plus each head's outline less the 6-µm neck where it joins the body, $2(600)+2(4\times26-6)=1396\ \mu$m.
-- Sidewall area: $(1396\ \mu\mathrm m)(3\ \mu\mathrm m)(\pi/2)=6578\ \mu\mathrm m^2$.
+### 3. Capacitance for both widths
 
-$$
-A=4952+6578=11{,}530\ \mu\mathrm m^2,\qquad
-C=(11{,}530\ \mu\mathrm m^2)(10^{-4}\ \mathrm{pF/\mu m^2})=1.15\ \mathrm{pF}\quad(1.42\ \mathrm{pF\ with}\ 1.23\times10^{-4}).
-$$
+Multiply the area by the per-area capacitance from step 1. For example, $C_{j0}=c_{j0}(A_b+A_s)\approx(1.23\times10^{-4}\ \mathrm{pF/\mu m^2})(11{,}530\ \mu\mathrm m^2)=1.42\ \mathrm{pF}$ at $W=6\ \mu\mathrm m$. Applying the same relations at $12\ \mu\mathrm m$ gives the second row.
 
-### Step 3 — The 12-µm resistor
+| Width $W$ (μm) | $L$ (μm) | $A_b$ (μm²) | $P$ (μm) | $A_s$ (μm²) | $C_{j0}$ at $10^{-4}$ (pF) | $C_{j0}$ at $1.23\times10^{-4}$ (pF) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 6 | 600 | 4952 | 1396 | 6578 | 1.15 | 1.42 |
+| 12 | 1200 | 15,752 | 2584 | 12,177 | 2.79 | 3.44 |
 
-Now $L=100(12\ \mu\mathrm m)=1200\ \mu$m. Bottom area $=(1200)(12)+1352=15{,}752\ \mu$m², perimeter $=2(1200)+2(104-12)=2584\ \mu$m, sidewall $=12{,}177\ \mu$m²:
-
-$$
-A=27{,}930\ \mu\mathrm m^2,\qquad C=2.8\ \mathrm{pF}\quad(3.4\ \mathrm{pF\ with}\ 1.23\times10^{-4}).
-$$
-
-| Width | $L$ (µm) | Bottom (µm²) | Sidewall (µm²) | $C$ at $10^{-4}$ (pF) | $C$ at $1.23\times10^{-4}$ (pF) |
-|---|---|---|---|---|---|
-| 6 µm | 600 | 4952 | 6578 | 1.15 | 1.42 |
-| 12 µm | 1200 | 15,752 | 12,177 | 2.8 | 3.4 |
-
-### Step 4 — Comparison
-
-Doubling the width at constant resistance doubles the length too, so the body area quadruples; with the fixed heads and the sidewall, the total grows by about 2.4×. For the narrow resistor the sidewall is more than half the total, so ignoring it would badly underestimate the capacitance.
+At fixed resistance, doubling the width doubles the length, so the body's bottom area quadruples. With the fixed heads and the sidewalls included, the total capacitance grows by about 2.4 times. The sidewall accounts for over half of the area of the narrower resistor. A vertical-wall approximation uses $A_s=Px_j$. With $c_{j0}=10^{-4}\ \mathrm{pF/\mu m^2}$ that gives about 0.91 and 2.35 pF.

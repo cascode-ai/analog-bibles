@@ -15,7 +15,7 @@ $$
 
 ### Step 2 — Effective channel lengths
 
-$X_d$ is estimated as a one-sided step-junction depletion into the $2.1\times10^{16}\ \mathrm{cm^{-3}}$ surface layer, with the voltage beyond pinch-off $V_{DS}-V_{ov}$: $X_d=\sqrt{2\epsilon(V_{DS}-V_{ov})/(qN)}$. For device 1, with $L_{\text{drwn}}-2L_d=6.4\ \mu$m:
+For a check on the length approximation, use the chapter's one-sided lateral depletion estimate $X_d=\sqrt{2\epsilon_{Si}(V_{DS}-V_{ov})/(qN)}$ with $N=N_A+N_{si}=2.1\times10^{16}\ \mathrm{cm^{-3}}$ as a representative surface concentration. This estimates the lateral extension beyond pinch-off using a uniform concentration near the surface. The listed implant depth is vertical. Calculate $k'=\mu_n\epsilon_{ox}/t_{ox}\approx60.5\ \mu\mathrm{A/V^2}$ from 400 Å and $\epsilon_{ox}\approx3.46\times10^{-13}\ \mathrm{F/cm}$. Use $V_{ov}=V_{GS}-V_t$ and the lateral-diffusion-corrected length in the initial square-law estimate. For device 1, $L_{\text{drwn}}-2L_d=6.4\ \mu\mathrm m$:
 
 $$
 V_{ov}=\sqrt{\frac{2I_D}{k'W/L}}=\sqrt{\frac{2(10\ \mu\mathrm A)}{(60.5\ \mu\mathrm{A/V^2})(100/6.4)}}=0.15\ \mathrm V,\qquad
@@ -26,6 +26,8 @@ $$
 |---|---|---|---|---|---|
 | 1 | 100/7 | 10 | 0.15 | 0.55 | 5.85 |
 | 2 | 50/12 | 30 | 0.48 | 0.53 | 10.87 |
+
+Both overdrives are well below 5 V, consistent with saturation.
 
 ### Step 3 — Scaling the measured $r_o$
 

@@ -1,44 +1,76 @@
 # Detailed solution - G047
 
-Write the drain current of each device in gradual-channel form, as an integral over the channel potential between its source and drain. With body effect and channel-length modulation ignored, the integrand is the same function for both transistors, so the two integrals over adjacent voltage ranges add to a single integral from $V_S$ to $V_D$, which is the current of one device of length $L_1+L_2$.
+### 1. Write the current in terms of channel potential
 
-### Step 1 — Gradual-channel form valid in every region
+In Fig. 1, the lower transistor $M_1$ has length $L_1$, and the upper transistor $M_2$ has length $L_2$. Their gates are tied at $V_G$. Let $V_S$ and $V_D$ be the lower and upper terminal potentials, respectively, and let $V_X$ be the junction of the drain of $M_1$ and the source of $M_2$. Use the NMOS convention $V_D\ge V_S$, with all potentials referred to the same ground. The goal is to eliminate $V_X$ from the DC current equations.
 
-For a device with gate at $V_G$, source at $V_S$ and drain at $V_D$ (all referred to ground), integrating $I_D=k'W[V_G-V_t-V(y)]\,dV/dy$ along the channel gives
-
-$$
-I_D=\frac{k'W}L\int_{V_S}^{V_D}g(V)\,dV,\qquad g(V)=\max(V_G-V_t-V,\ 0).
-$$
-
-The $\max$ takes care of all regions: if $V_S\ge V_G-V_t$ the integrand is zero (cutoff); if $V_D<V_G-V_t$ the integral is the triode expression $\frac{k'W}L[(V_G-V_S-V_t)(V_D-V_S)-(V_D-V_S)^2/2]$; and if $V_D\ge V_G-V_t$ the integrand vanishes beyond pinch-off, giving the saturation current $\frac{k'W}{2L}(V_G-V_S-V_t)^2$. Since body effect is ignored, $V_t$, and hence $g$, is the same for both devices even though the upper device's source is at the internal node.
-
-### Step 2 — Series connection
-
-Let $V_X$ be the internal node. M1 (length $L_1$) runs from $V_S$ to $V_X$, M2 (length $L_2$) from $V_X$ to $V_D$, both with gate $V_G$, and they carry the same current:
+For a long-channel device of width $W$ and length $L$, the gradual-channel model gives the drain current in the inverted portion of the channel as
 
 $$
-I_DL_1=k'W\int_{V_S}^{V_X}g(V)\,dV,\qquad I_DL_2=k'W\int_{V_X}^{V_D}g(V)\,dV .
+I_D=k'W[V_G-V_t-V(y)]\frac{dV}{dy},\qquad k'=\mu_n C_{\mathrm{ox}}.
 $$
 
-Adding the two equations eliminates $V_X$:
+Here $y$ is distance along the channel from source to drain, $V(y)$ is the local channel potential, $V_t$ is the threshold voltage, $\mu_n$ is the electron mobility, and $C_{\mathrm{ox}}$ is the gate oxide capacitance per unit area. Ignoring body effect makes $V_t$ common to both transistors even though their source potentials differ.
+
+To integrate this equation, let $a$ and $b\ge a$ be a device's source and drain potentials. If $a\ge V_G-V_t$, the device is in cutoff and the model gives zero current. If $a<V_G-V_t$ and $b<V_G-V_t$, the inverted channel extends to the drain and the device is in triode. Once $b\ge V_G-V_t$, the device is saturated. The channel potential for the current calculation then ends at $V_G-V_t$, where the inversion charge goes to zero. With channel-length modulation neglected, use the full $L$ in the current prefactor even after pinch-off. These rules give the single expression
 
 $$
-I_D(L_1+L_2)=k'W\int_{V_S}^{V_D}g(V)\,dV\quad\Rightarrow\quad I_D=\frac{k'W}{L_1+L_2}\int_{V_S}^{V_D}g(V)\,dV ,
+I_D L=k'W\int_a^b g(V)\,dV,\qquad
+g(V)=\max(V_G-V_t-V,0).
 $$
 
-the current of a single transistor of width $W$ and length $L_1+L_2$ with the same $V_G$, $V_S$, $V_D$, in every region.
+### 2. Add the two current equations
 
-### Step 3 — Explicit check with M2 saturated
+A positive series current requires a positive voltage drop across each channel, so $V_S<V_X<V_D$. It also requires $M_2$ to be on, which means $V_X<V_G-V_t$. This places the drain of $M_1$ below the pinch-off potential and ensures that $M_1$ is in triode during conduction.
 
-When the stack conducts, $V_X<V_G-V_t$, so M1 is always in triode. If M2 is saturated, with $V_{ov}=V_G-V_S-V_t$ and $u=V_G-V_X-V_t$,
+There is no external current path at the junction, so the two drain currents have the same magnitude $I_D$. Using the model from Step 1 on the two adjoining potential intervals gives
 
 $$
-I_D=\frac{k'W}{2L_2}u^2,\qquad
-I_D=\frac{k'W}{L_1}\left[V_{ov}(V_X-V_S)-\frac{(V_X-V_S)^2}2\right]=\frac{k'W}{2L_1}\left(V_{ov}^2-u^2\right).
+I_D L_1=k'W\int_{V_S}^{V_X}g(V)\,dV,\qquad
+I_D L_2=k'W\int_{V_X}^{V_D}g(V)\,dV.
 $$
 
-Substituting $u^2=2I_DL_2/(k'W)$ into the second equation gives $I_D=\dfrac{k'W}{2(L_1+L_2)}V_{ov}^2$, the saturation current of the combined device. With M2 in triode the same elimination gives the triode expression with $L_1+L_2$.
+Both devices have the same $V_G$, $V_t$, $k'$ and $W$, so the integrands and coefficients are identical. Adding the equations removes $V_X$.
 
-### Step 4 — Role of the assumptions
+$$
+I_D=\frac{k'W}{L_1+L_2}\int_{V_S}^{V_D}g(V)\,dV .
+$$
 
-The equivalence relies on the integrand being identical for both devices: no body effect (the same $V_t$ although M2's source sits at $V_X$) and no channel-length modulation (no extra $V_{DS}$ dependence that would differ between the two). This limitation belongs to the source-referenced square-law model; in a body-referenced charge-sheet model the integrand depends only on the local channel potential, and the series equivalence holds exactly even with body effect.
+This is the current equation for one transistor of width $W$ and channel length $L_1+L_2$ with the same external terminal voltages.
+
+### 3. Evaluate and check the operating regions
+
+Define the external overdrive $V_{\mathrm{ov}}=V_G-V_S-V_t$ and the external drain-to-source voltage $V_{DS}=V_D-V_S$.
+
+If $V_{\mathrm{ov}}\le 0$, a positive series current is impossible because $M_1$ would be in cutoff. The equivalent device also gives zero current because $g(V)=0$ over the entire external integration interval. If $V_{DS}=0$, the voltage drops of two conducting channels cannot sum to zero, and the current is zero in both the stack and the equivalent device.
+
+For $0<V_{DS}<V_{\mathrm{ov}}$, the external drain potential is below $V_G-V_t$, so the integral uses $g(V)=V_G-V_t-V$ throughout. Substituting $v=V-V_S$, where $v$ is the local potential measured from the lower terminal, gives
+
+$$
+I_D=\frac{k'W}{L_1+L_2}\int_0^{V_{DS}}(V_{\mathrm{ov}}-v)\,dv
+=\frac{k'W}{L_1+L_2}
+\left(V_{\mathrm{ov}}V_{DS}-\frac{V_{DS}^2}{2}\right).
+$$
+
+The integral from $V_S$ up to a point in $[V_S,V_D]$ increases strictly with its upper limit. By the $M_1$ equation it must reach the fraction $L_1/(L_1+L_2)$ of the total at $V_X$. This places $V_X$ strictly between the two terminals. Both drain potentials are below $V_G-V_t$, so both transistors are indeed in triode.
+
+For $V_{\mathrm{ov}}>0$ and $V_{DS}\ge V_{\mathrm{ov}}$, the external drain potential reaches or exceeds $V_G-V_t$. The equivalent integral then has the same value as the triode integral evaluated at $V_{DS}=V_{\mathrm{ov}}$, giving $V_{\mathrm{ov}}^2/2$ for the integral. To check the internal bias, let $u=V_G-V_X-V_t$ be the overdrive of $M_2$. For $M_1$ in triode and $M_2$ in saturation, the two current equations become
+
+$$
+\begin{aligned}
+I_D
+&=\frac{k'W}{L_1}\left[V_{\mathrm{ov}}(V_X-V_S)
+-\frac{(V_X-V_S)^2}{2}\right]
+=\frac{k'W}{2L_1}(V_{\mathrm{ov}}^2-u^2),\\
+I_D&=\frac{k'W}{2L_2}u^2 .
+\end{aligned}
+$$
+
+The first line uses $V_X-V_S=V_{\mathrm{ov}}-u$. Multiplying each equation by its channel length and adding cancels $u^2$. Using the $M_2$ equation to recover $u$ then gives
+
+$$
+I_D=\frac{k'W}{2(L_1+L_2)}V_{\mathrm{ov}}^2,\qquad
+u=V_{\mathrm{ov}}\sqrt{\frac{L_2}{L_1+L_2}}.
+$$
+
+For positive $L_1$ and $L_2$, $0<u<V_{\mathrm{ov}}$, so $V_S<V_X<V_G-V_t$. This verifies the triode condition for $M_1$. Also, $V_D\ge V_G-V_t$ implies $V_D-V_X\ge u$, which verifies the saturation condition for $M_2$, including the boundary. At that boundary the triode and saturation expressions give the same current.

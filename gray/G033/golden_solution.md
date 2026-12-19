@@ -2,10 +2,13 @@
 
 ## Reference answer
 
-The resistor is $L/W = 200/5 = 40$ squares (end/contact effects neglected):
-- emitter-diffused: $40\times5\ \Omega = 200\ \Omega$;
-- base-diffused: $40\times100\ \Omega = 4\ \mathrm{k}\Omega$;
-- pinch resistor: $40\times5\ \mathrm{k}\Omega = 200\ \mathrm{k}\Omega$.
+Neglect end and contact effects and use $R=R_\square(L/W)$ with $L/W=200/5=40$ squares.
+
+| Resistor type | $R_\square$ | $R$ |
+|---|---:|---:|
+| Emitter-diffused | 5 Ω/□ | 200 Ω |
+| Base-diffused | 100 Ω/□ | 4 kΩ |
+| Pinch | 5 kΩ/□ | 200 kΩ |
 
 ## Grading notes
 

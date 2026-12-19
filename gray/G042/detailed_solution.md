@@ -32,17 +32,17 @@ $$
 V_t=-0.1-0.70-0.55-0.19=-1.54\ \mathrm V .
 $$
 
-### Step 3 — Implanted device, box model
+### Step 3 — Depletion depth with the implant
 
-The implant leaves a net donor concentration $10^{16}-0.9\times10^{16}=10^{15}\ \mathrm{cm^{-3}}$ in the top 0.3 µm. The inversion condition is still set by the well doping, $2|\phi_f|=0.70$ V. If the whole depletion layer lies within this layer,
-
+The implant leaves a net donor concentration $10^{16}-0.9\times10^{16}=10^{15}\ \mathrm{cm^{-3}}$ in the top 0.3 µm. The inversion condition is still set by the well doping, $2|\phi_f|=0.70$ V. Test the assumption of depletion confined to the implant using the uniform-doping depth formula:
 $$
-|Q_b|=\sqrt{2q\epsilon_{Si}(10^{15}\ \mathrm{cm^{-3}})(0.70\ \mathrm V)}=1.51\times10^{-8}\ \mathrm{C/cm^2},\qquad \frac{|Q_b|}{C_{ox}}=0.18\ \mathrm V,\qquad V_t=-1.16\ \mathrm V .
+W_{\mathrm{trial}}=\sqrt{\frac{2\epsilon_{Si}(2|\phi_f|)}{qN_1}}\approx0.95\ \mu\mathrm m,
+\qquad N_1=10^{15}\ \mathrm{cm^{-3}}.
 $$
 
 ### Step 4 — Check: depletion extending into the well
 
-At $10^{15}\ \mathrm{cm^{-3}}$ a 0.70-V depletion layer would be 0.95 µm deep, well beyond the 0.3-µm layer, so the depletion region actually reaches the $10^{16}$ well. With $N_1=10^{15}$ to $x_i=0.3\ \mu$m and $N_2=10^{16}$ beyond, Poisson's equation gives the surface potential $\psi=(q/\epsilon)\int_0^Wx\,N(x)\,dx$:
+Since the trial depth exceeds 0.30 μm, the depletion region reaches the well underneath. With $N_1=10^{15}$ to $x_i=0.3\ \mu$m and $N_2=10^{16}$ beyond, Poisson's equation gives the surface potential $\psi=(q/\epsilon)\int_0^Wx\,N(x)\,dx$:
 
 $$
 \psi=\frac q{\epsilon_{Si}}\left[\frac{N_1x_i^2}2+\frac{N_2\left(W^2-x_i^2\right)}2\right]=0.70\ \mathrm V\quad\Rightarrow\quad W=0.41\ \mu\mathrm m,
@@ -51,4 +51,4 @@ $$
 |Q_b|=q\left[N_1x_i+N_2(W-x_i)\right]=2.29\times10^{-8}\ \mathrm{C/cm^2},\qquad \frac{|Q_b|}{C_{ox}}=0.26\ \mathrm V,\qquad V_t\approx-1.25\ \mathrm V .
 $$
 
-Results: $V_t\approx-1.54$ V without the implant and $V_t\approx-1.2$ V with it ($-1.16$ V in the simple box model, $-1.25$ V when the depletion layer extends into the well). The $p$-type implant makes the threshold less negative because it reduces the net donor charge under the gate. Treating the implant instead as a thin acceptor sheet of dose $(0.9\times10^{16}\ \mathrm{cm^{-3}})(0.3\ \mu\mathrm m)=2.7\times10^{11}\ \mathrm{cm^{-2}}$ gives a shift of $+0.50$ V, i.e. $V_t\approx-1.04$ V.
+The two-layer estimate is −1.25 V, compared with −1.54 V without the implant. The acceptor implant reduces the positive depletion charge and shifts the threshold toward zero.

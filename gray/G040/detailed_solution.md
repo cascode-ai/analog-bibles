@@ -4,7 +4,7 @@ The measured $V_{BE}$ at known $I_C$ gives the saturation current and hence the 
 
 ### Step 1 — $Q_B$ from $V_{BE}$
 
-For negligible base recombination, $I_C=I_Se^{V_{BE}/V_T}$ with $I_S=qA\bar D_nn_i^2/Q_B$, so
+Use the textbook room-temperature values $n_i=1.5\times10^{10}\ \mathrm{cm^{-3}}$ and $V_T=kT/q=26\ \mathrm{mV}$, with $q=1.6\times10^{-19}\ \mathrm C$. Both devices use the same emitter area $A=(100\ \mu\mathrm m)^2=10^{-4}\ \mathrm{cm^2}$ and collector current. In forward-active operation with negligible base recombination, $I_C=I_Se^{V_{BE}/V_T}$ with $I_S=qA\bar D_nn_i^2/Q_B$, so
 
 $$
 Q_B=\frac{qA\bar D_nn_i^2}{I_C}e^{V_{BE}/V_T},\qquad
@@ -33,7 +33,7 @@ For a one-sided junction ($N_A\gg N_D$), $x_d=\sqrt{2\epsilon(\psi_0+V_R)/(qN_D)
 
 $$
 \psi_0+V_R=\frac{qN_Dx_d^2}{2\epsilon}=\frac{(1.6\times10^{-19}\ \mathrm C)(10^{15}\ \mathrm{cm^{-3}})(4.88\times10^{-4}\ \mathrm{cm})^2}{2(1.04\times10^{-12}\ \mathrm{F/cm})}=18.3\ \mathrm V,
-\qquad V_R=18.3-0.55=17.7\ \mathrm V .
+\qquad V_R=18.28-0.55\approx17.7\ \mathrm V .
 $$
 
 ### Step 4 — Standard device and comparison
@@ -45,4 +45,4 @@ The same calculation at $V_{BE}=560$ mV, $e^{21.54}=2.26\times10^9$:
 | Super-β | 480 | $4.88\times10^{11}$ | 85 | 4.9 | ≈ 18 V |
 | Standard | 560 | $1.06\times10^{13}$ | 3.9 | 106 | ≈ 8.6 kV |
 
-The super-β transistor gets its high gain from a very thin, lightly charged base, at the price of a punch-through voltage of only about 18 V. For the standard device the required collector depletion width, 106 µm, exceeds the whole epi layer, and the formal 8.6-kV value means punch-through cannot occur; its collector–base breakdown is set by avalanche instead.
+The lower base dose in the super-β device leaves less charge to deplete. The standard device would need about 106 μm of depleted collector in this model. Its 8.6-kV result is a formal extrapolation for a uniform collector. In a typical integrated device the finite collector and avalanche breakdown limit this extrapolation. The problem gives no collector thickness or avalanche model for calculating the actual breakdown voltage.

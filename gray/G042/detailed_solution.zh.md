@@ -32,17 +32,17 @@ $$
 V_t=-0.1-0.70-0.55-0.19=-1.54\ \mathrm V .
 $$
 
-### 第 3 步 — 注入器件，箱形模型
+### 第 3 步 — 检查注入后的耗尽深度
 
-注入后，表面 0.3 µm 内的净施主浓度为 $10^{16}-0.9\times10^{16}=10^{15}\ \mathrm{cm^{-3}}$。反型条件仍由阱掺杂决定，$2|\phi_f|=0.70$ V。若整个耗尽层都位于该层内，
-
+注入后，表面 0.3 µm 内的净施主浓度为 $10^{16}-0.9\times10^{16}=10^{15}\ \mathrm{cm^{-3}}$。反型条件仍由阱掺杂决定，$2|\phi_f|=0.70$ V。用均匀掺杂的耗尽深度公式检验耗尽区是否局限在注入层内：
 $$
-|Q_b|=\sqrt{2q\epsilon_{Si}(10^{15}\ \mathrm{cm^{-3}})(0.70\ \mathrm V)}=1.51\times10^{-8}\ \mathrm{C/cm^2},\qquad \frac{|Q_b|}{C_{ox}}=0.18\ \mathrm V,\qquad V_t=-1.16\ \mathrm V .
+W_{\mathrm{trial}}=\sqrt{\frac{2\epsilon_{Si}(2|\phi_f|)}{qN_1}}\approx0.95\ \mu\mathrm m,
+\qquad N_1=10^{15}\ \mathrm{cm^{-3}}.
 $$
 
 ### 第 4 步 — 检验：耗尽层延伸到阱中
 
-在 $10^{15}\ \mathrm{cm^{-3}}$ 下，0.70 V 的耗尽层深约 0.95 µm，远超 0.3 µm 的注入层，因此耗尽区实际上伸入 $10^{16}$ 的阱中。取 $N_1=10^{15}$ 直到 $x_i=0.3\ \mu$m，其下为 $N_2=10^{16}$，由泊松方程（Poisson's equation）得表面势 $\psi=(q/\epsilon)\int_0^Wx\,N(x)\,dx$：
+试算深度超过 0.30 μm，因此耗尽区伸入下方的阱。取 $N_1=10^{15}$ 直到 $x_i=0.3\ \mu$m，其下为 $N_2=10^{16}$，由泊松方程（Poisson's equation）得表面势 $\psi=(q/\epsilon)\int_0^Wx\,N(x)\,dx$：
 
 $$
 \psi=\frac q{\epsilon_{Si}}\left[\frac{N_1x_i^2}2+\frac{N_2\left(W^2-x_i^2\right)}2\right]=0.70\ \mathrm V\quad\Rightarrow\quad W=0.41\ \mu\mathrm m,
@@ -51,4 +51,4 @@ $$
 |Q_b|=q\left[N_1x_i+N_2(W-x_i)\right]=2.29\times10^{-8}\ \mathrm{C/cm^2},\qquad \frac{|Q_b|}{C_{ox}}=0.26\ \mathrm V,\qquad V_t\approx-1.25\ \mathrm V .
 $$
 
-结果：未注入时 $V_t\approx-1.54$ V，注入后 $V_t\approx-1.2$ V（简单箱形模型为 $-1.16$ V，耗尽层伸入阱中时为 $-1.25$ V）。$p$ 型注入减少了栅下的净施主电荷，因而使阈值的负值减小。若把注入看作剂量为 $(0.9\times10^{16}\ \mathrm{cm^{-3}})(0.3\ \mu\mathrm m)=2.7\times10^{11}\ \mathrm{cm^{-2}}$ 的薄受主电荷层，阈值移动 $+0.50$ V，即 $V_t\approx-1.04$ V。
+双层模型得到注入后阈值约 −1.25 V，未注入时约 −1.54 V。受主注入减少了正的耗尽电荷，使阈值向零移动。
