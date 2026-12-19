@@ -2,13 +2,30 @@
 
 ## Reference answer
 
-Die area 22,500 mil²: cost per good finished unit ≈ USD 1.25 (process A), ≈ USD 1.70 (B), ≈ USD 3.1 (C).
+Let $C_w$ be the cost per wafer, $C_p$ the packaging and test cost per unit entering final test, and $N$ the gross die count per wafer. The wafer-sort, die-fab, and final-test yields are $Y_{ws}$, $Y_{df}$, and $Y_{ft}$, respectively. The direct fabrication cost $C$ per good finished unit is
 
-- $C = \dfrac{C_w}{NY_{ws}Y_{df}Y_{ft}} + \dfrac{C_p}{Y_{ft}}$ with $Y_{df}Y_{ft} = 0.64$, $C_p/Y_{ft} = 0.50$ USD.
-- 4-inch wafer: $N \approx 1.2\times10^7/22{,}500 \approx 530$ gross dice.
-- Wafer-sort yields at 22,500 mil²: A ≈ 51%, B ≈ 32%, C ≈ 15%.
-- $C_w/(NY_{df}Y_{ft}) = 130/(530\times0.64) = 0.38$ USD, so $C = 0.38/Y_{ws} + 0.50$: A $0.75 + 0.50 = 1.25$ USD; B $1.19 + 0.50 = 1.69$ USD; C $2.6 + 0.50 = 3.1$ USD.
+$$
+C=\frac{C_w}{NY_{ws}Y_{df}Y_{ft}}+\frac{C_p}{Y_{ft}}.
+$$
+
+The die area is $A_d=(150\,\mathrm{mil})^2=22{,}500\,\mathrm{mil}^2$. At this area, the 4-inch line of the supplied gross-die chart gives $N\approx550$, and Fig. 2.68 gives the wafer-sort yields below. With $Y_{df}=Y_{ft}=0.8$, the cost is
+
+$$
+C\approx\frac{130\,\mathrm{USD}}{550(0.8)(0.8)Y_{ws}}+\frac{0.40\,\mathrm{USD}}{0.8}
+\approx\frac{0.369\,\mathrm{USD}}{Y_{ws}}+0.50\,\mathrm{USD}.
+$$
+
+| Process | $Y_{ws}$ | Cost per good finished unit (USD) |
+|---|---:|---:|
+| A | 48% | 1.27 |
+| B | 29% | 1.77 |
+| C | 14% | 3.14 |
 
 ## Grading notes
 
-Three values, a third of the credit each. Accept $N$ = 480–600, yields within ±15% of the readings above, and costs within ±15% (A USD 1.1–1.4, B USD 1.5–1.9, C USD 2.7–3.5) with the correct cost model. +2: all three. +1: all three with the packaging cost not divided by the final-test yield (≈ USD 1.15, USD 1.59, USD 3.0), or two of three. 0: correct model with misread yields for two processes, or only one process done. −2 (asserted as fact): die area taken as 150 mil² or 1500 mil², yields multiplied instead of divided, or cost per wafer reported as cost per die.
+Each process accounts for one third of the answer. With the correct cost model, accept $N$ from 480 to 600 and wafer-sort yields within ±15% relative to the original grading benchmarks of 51%, 32%, and 15% for A, B, and C, respectively. The cost tolerance is approximately ±15%, with accepted ranges of USD 1.1–1.4 (A), USD 1.5–1.9 (B), and USD 2.7–3.5 (C).
+
+- +2 points for all three processes correct.
+- +1 point for two processes correct or for all three computed correctly except that the packaging and test cost was left undivided by the final-test yield.
+- 0 points for the correct cost model with two misread yields or for solving only one process.
+- −2 points if the answer asserts a die area of $150\,\mathrm{mil}^2$ or $1{,}500\,\mathrm{mil}^2$, multiplies costs by yields where division is required, or reports the cost per wafer as the cost per die.

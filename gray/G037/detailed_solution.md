@@ -1,51 +1,39 @@
 # Detailed solution - G037
 
-The base of the substrate $pnp$ is the uniformly doped epi between the bottom of the emitter and the substrate, so its Gummel number is $Q_B=N_DW_B$. A measured $V_{BE}$ at known $I_C$ fixes $I_S$, hence $Q_B$, hence $W_B$; adding the 3-µm emitter depth gives the epi thickness. The epitaxial pinch resistor conducts through the same slice of epi, so its sheet resistance follows from the same $Q_B$.
+### 1. Vertical geometry and epi doping
 
-### Step 1 — Epi donor concentration
+In Fig. 2.36(a), the $p$ emitter injects holes downward into the $n$ epi base and the $p$ substrate collects them. Use the emitter bottom area for this vertical-flow estimate. From the plan view, approximate the outer emitter outline by a $90\ \mu\mathrm m$ by $75\ \mu\mathrm m$ rectangle and subtract the central $n^+$ base-contact region, about $30\ \mu\mathrm m$ by $55\ \mu\mathrm m$. This gives $A\approx5100\ \mu\mathrm m^2=5.1\times10^{-5}\ \mathrm{cm^2}$. With depletion widths neglected and the $p$ diffusion depth $x_j=3\ \mu\mathrm m$, the neutral base width is $W_B=t_{\mathrm{epi}}-x_j$.
 
-With the given electron mobility,
-
-$$
-N_D=\frac1{q\mu_n\rho}=\frac1{(1.6\times10^{-19}\ \mathrm C)(800\ \mathrm{cm^2/V\,s})(2\ \Omega\,\mathrm{cm})}=3.9\times10^{15}\ \mathrm{cm^{-3}}.
-$$
-
-### Step 2 — Base charge from $V_{BE}$
-
-For a uniformly doped base with vertical flow and negligible recombination,
+Electrons dominate conduction in the uniformly doped epi. With $q=1.6\times10^{-19}\ \mathrm C$ and the specified mobility,
 
 $$
-I_C=I_Se^{V_{BE}/V_T},\qquad I_S=\frac{qAD_pn_i^2}{Q_B}\quad\Rightarrow\quad Q_B=\frac{qAD_pn_i^2}{I_C}e^{V_{BE}/V_T},
+N_D=\frac1{q\mu_n\rho}
+=\frac1{(1.6\times10^{-19}\ \mathrm C)(800\ \mathrm{cm^2/(V\,s)})(2\ \Omega\,\mathrm{cm})}
+=3.91\times10^{15}\ \mathrm{cm^{-3}}.
 $$
 
-with $Q_B=N_DW_B$ the donors per unit area in the base. With $A=5100\ \mu\mathrm m^2=5.1\times10^{-5}\ \mathrm{cm^2}$:
+### 2. Base width from the measured forward voltage
+
+Write $V_{BE}$ for the magnitude of the forward voltage, $V_E-V_B$ for this $pnp$. Use room-temperature estimates $V_T=kT/q\approx26\ \mathrm{mV}$ and $n_i\approx1.5\times10^{10}\ \mathrm{cm^{-3}}$. In forward-active operation with low injection and negligible base recombination, the excess hole concentration is approximately $(n_i^2/N_D)e^{V_{BE}/V_T}$ at the emitter edge and zero at the collector edge. The linear concentration profile gives $I_C\approx qAD_p(n_i^2/N_D)e^{V_{BE}/V_T}/W_B$. Even at 560 mV, the emitter-edge concentration is about $1.3\times10^{14}\ \mathrm{cm^{-3}}$, about 3% of $N_D$.
+
+Define $Q_B=N_DW_B$, the number of base donors per unit area. Solving the current relation for $Q_B$ gives
 
 $$
-\frac{qAD_pn_i^2}{I_C}=\frac{(1.6\times10^{-19}\ \mathrm C)(5.1\times10^{-5}\ \mathrm{cm^2})(10\ \mathrm{cm^2/s})(2.25\times10^{20}\ \mathrm{cm^{-6}})}{10\ \mu\mathrm A}=1836\ \mathrm{cm^{-2}}.
+Q_B=\frac{qAD_pn_i^2}{I_C}e^{V_{BE}/V_T},\qquad
+\frac{qAD_pn_i^2}{I_C}
+=\frac{(1.6\times10^{-19}\ \mathrm C)(5.1\times10^{-5}\ \mathrm{cm^2})(10\ \mathrm{cm^2/s})(2.25\times10^{20}\ \mathrm{cm^{-6}})}{10\ \mu\mathrm A}
+=1836\ \mathrm{cm^{-2}}.
 $$
 
-At 525 mV, $e^{525/26}=e^{20.19}=5.88\times10^8$ and $Q_B=1.08\times10^{12}\ \mathrm{cm^{-2}}$.
+At 525 mV this gives $Q_B\approx1.08\times10^{12}\ \mathrm{cm^{-2}}$. Thus $W_B=Q_B/N_D\approx2.76\times10^{-4}\ \mathrm{cm}=2.76\ \mu\mathrm m$, and $t_{\mathrm{epi}}=W_B+x_j\approx5.8\ \mu\mathrm m$.
 
-### Step 3 — Base width and epi thickness
+### 3. Pinch-resistor sheet resistance
 
-$$
-W_B=\frac{Q_B}{N_D}=\frac{1.08\times10^{12}\ \mathrm{cm^{-2}}}{3.9\times10^{15}\ \mathrm{cm^{-3}}}=2.76\times10^{-4}\ \mathrm{cm}=2.8\ \mu\mathrm m,\qquad
-t_{epi}=W_B+3\ \mu\mathrm m=5.8\ \mu\mathrm m.
-$$
+The $p$ cap removes the top 3 μm of the conducting $n$ epi. With depletion widths neglected, the thickness that conducts is $W_B$. A slab of length $L$ and width $W$ has resistance $\rho L/(WW_B)$, so its sheet resistance is $R_\square=\rho/W_B$. At 525 mV, $(2\ \Omega\,\mathrm{cm})/(2.76\times10^{-4}\ \mathrm{cm})\approx7.2\ \mathrm{k\Omega}/\square$.
 
-| $V_{BE}$ (mV) | $Q_B$ (cm⁻²) | $W_B$ (µm) | $t_{epi}$ (µm) |
-|---|---|---|---|
-| 525 | $1.08\times10^{12}$ | 2.8 | 5.8 |
-| 560 | $4.15\times10^{12}$ | 10.6 | 13.6 |
+| $V_{BE}$ magnitude (mV) | $Q_B$ (cm⁻²) | $W_B$ (μm) | $t_{\mathrm{epi}}$ (μm) | $R_\square$ (kΩ/□) |
+|---|---|---|---|---|
+| 525 | $1.08\times10^{12}$ | 2.8 | 5.8 | 7.2 |
+| 560 | $4.15\times10^{12}$ | 10.6 | 13.6 | 1.9 |
 
-### Step 4 — Epitaxial pinch-resistor sheet resistance
-
-The pinch resistor conducts by electrons in the epi slice of thickness $W_B$ between the 3-µm cap and the substrate, so
-
-$$
-R_\square=\frac\rho{W_B}=\frac1{q\mu_nQ_B}.
-$$
-
-At 525 mV: $R_\square=1/[(1.6\times10^{-19}\ \mathrm C)(800\ \mathrm{cm^2/V\,s})(1.08\times10^{12}\ \mathrm{cm^{-2}})]=7.2\ \mathrm{k\Omega}/\square$; at 560 mV: 1.9 kΩ/□.
-
-The epi thickness therefore ranges from about 5.8 µm (wafers at 525 mV) to 13.6 µm (wafers at 560 mV), and the epitaxial pinch-resistor sheet resistance from about 7.2 kΩ/□ (thin epi) down to 1.9 kΩ/□ (thick epi). A higher $V_{BE}$ means a smaller $I_S$, a wider base and a lower pinch sheet resistance.
+At fixed $I_C$, a larger forward voltage implies a larger $Q_B$ and thicker epi. The thicker conducting slice gives a lower sheet resistance.

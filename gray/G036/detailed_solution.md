@@ -1,45 +1,38 @@
 # Detailed solution - G036
 
-The current gain of a lateral $pnp$ transistor starts to fall when the hole density injected into the lightly doped $n$-type base becomes comparable to the base doping (high-level injection): the base then carries extra majority electrons, emitter efficiency drops, and the collector current grows only as $e^{V_{BE}/2V_T}$. Find the epi doping, the effective injecting area, and the current at which the injected hole density reaches $N_D$.
+### 1. Epitaxial base doping
 
-### Step 1 — Epi doping
-
-For $n$-type silicon $\rho=1/(q\mu_nN_D)$. At 0.5 Ω·cm the doping is about $10^{16}\ \mathrm{cm^{-3}}$, where $\mu_n\approx1250\ \mathrm{cm^2/V\,s}$:
+The collector ring lies beside the emitter, with the $n$-type epi between the two $p$ diffusions. Electron conduction in the epi gives $\rho=1/(q\mu_nN_D)$, where $q=1.6\times10^{-19}\ \mathrm C$ and $\mu_n$ is electron mobility. Using a representative room-temperature mobility of $1250\ \mathrm{cm^2/(V\,s)}$ for silicon near this resistivity gives
 
 $$
-N_D=\frac1{(1.6\times10^{-19}\ \mathrm C)(1250\ \mathrm{cm^2/V\,s})(0.5\ \Omega\,\mathrm{cm})}=1.0\times10^{16}\ \mathrm{cm^{-3}},
+N_D=\frac1{q\mu_n\rho}
+=\frac1{(1.6\times10^{-19}\ \mathrm C)(1250\ \mathrm{cm^2/(V\,s)})(0.5\ \Omega\,\mathrm{cm})}
+\approx1.0\times10^{16}\ \mathrm{cm^{-3}}.
 $$
 
-consistent with standard resistivity–doping data.
+### 2. Injection level at the onset of gain roll-off
 
-### Step 2 — Hole current at the onset of high-level injection
-
-In the base, holes diffuse with a linear profile from $p_n(0)$ at the emitter edge to about zero at the collector edge, so the collector current density is
+Let $x$ run from the emitter edge ($x=0$) to the collector edge ($x=W_B$) and let $\Delta p$ be the excess hole concentration in the base. In forward-active operation the reverse-biased collector junction sweeps holes out of the base, so take $\Delta p(W_B)\approx 0$. Neglecting recombination across the base gives an approximately linear profile. The outward hole diffusion current density is then
 
 $$
-J_p=\frac{qD_pp_n(0)}{W_B}.
+J_p=-q\bar D_p\frac{d\Delta p}{dx}\approx\frac{q\bar D_p\Delta p(0)}{W_B}.
 $$
 
-High-level injection begins when $p_n(0)\approx N_D$, so
+Once $\Delta p(0)$ becomes comparable to $N_D$, charge neutrality requires the electron concentration to rise appreciably as well. The low-injection current law starts to break down and the gain begins to fall. Extrapolate the diffusion estimate to $\Delta p(0)\approx N_D$ to obtain $I_C\approx AJ_p\approx qA\bar D_pN_D/W_B$.
+
+### 3. Lateral area and current
+
+Use the sidewall facing the collector ring as the effective injection area. In this lateral transport model, holes injected downward toward the buried layer are outside the estimated lateral collector current. The emitter perimeter is $4\ell$, where $\ell=30\ \mu\mathrm m$. For a quarter-cylindrical wall the arc length is $(\pi/2)x_j$, where $x_j=3\ \mu\mathrm m$, so
 
 $$
-I_C=\frac{qAN_DD_p}{W_B},
+A=4\ell x_j\frac\pi2\approx565\ \mu\mathrm m^2=5.65\times10^{-6}\ \mathrm{cm^2}.
 $$
 
-where $A$ is the emitter area that injects holes toward the collector.
-
-### Step 3 — Effective emitter area
-
-In a lateral $pnp$ transistor only holes injected sideways from the emitter sidewall reach the surrounding collector ring; holes injected from the bottom go toward the buried layer and are mostly lost. Treat the sidewall as a quarter-cylinder of radius equal to the 3-µm junction depth around the 4 × 30 µm perimeter:
+Substituting into the onset relation from step 2 gives
 
 $$
-A=(3\ \mu\mathrm m)(4\times30\ \mu\mathrm m)\frac\pi2=565\ \mu\mathrm m^2=5.65\times10^{-6}\ \mathrm{cm^2}.
+I_C\approx\frac{(1.6\times10^{-19}\ \mathrm C)(5.65\times10^{-6}\ \mathrm{cm^2})(10\ \mathrm{cm^2/s})(1.0\times10^{16}\ \mathrm{cm^{-3}})}{8\times10^{-4}\ \mathrm{cm}}
+=113\ \mu\mathrm A.
 $$
 
-### Step 4 — Current at which the gain begins to fall
-
-$$
-I_C=\frac{(1.6\times10^{-19}\ \mathrm C)(5.65\times10^{-6}\ \mathrm{cm^2})(10^{16}\ \mathrm{cm^{-3}})(10\ \mathrm{cm^2/s})}{8\times10^{-4}\ \mathrm{cm}}=1.13\times10^{-4}\ \mathrm A\approx0.11\ \mathrm{mA}.
-$$
-
-Treating the sidewall as vertical ($A=360\ \mu$m²) gives 72 µA. The gain starts falling at roughly 0.1 mA; this is ten times higher than for a 5 Ω·cm ($10^{15}\ \mathrm{cm^{-3}}$) epi, because the onset current is proportional to the base doping.
+A vertical sidewall gives $A=4\ell x_j=360\ \mu\mathrm m^2$ and hence $I_C\approx72\ \mu\mathrm A$. The result is an onset estimate of roughly $0.1\ \mathrm{mA}$.

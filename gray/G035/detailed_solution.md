@@ -1,109 +1,66 @@
 # Detailed solution - G035
 
-Each element is estimated from the layout dimensions and the vertical profile. Resistances follow the current path: lateral flow in the base layer for $r_b$, vertical flow through the epi plus lateral flow in the buried layer for $r_c$. Capacitances are junction area (bottom plus sidewall) times the zero-bias capacitance per unit area of the relevant junction, each treated as a one-sided step junction. Mask dimensions are enlarged by the lateral diffusion where it matters.
+### 1. Base resistance
 
-### Step 1 — Zero-bias capacitance per unit area
-
-For a one-sided step junction the depletion region lies in the lightly doped side, of doping $N$:
+Fig. 2.73 shows two emitter stripes with a base contact beside each long edge. Base current flows laterally through the extrinsic base from the contacts to those four edges. Take a nominal base sheet resistance $R_{\square,b}=100\ \Omega/\square$. A strip of length $d_i$ in the current direction and width $L$ along the emitter has resistance $R_i=R_{\square,b}d_i/L$. For $L\approx42\ \mu\mathrm m$ and a representative spacing $d_i\approx9\ \mu\mathrm m$,
 
 $$
-\frac{C_{j0}}A=\sqrt{\frac{q\epsilon N}{2\psi_0}} .
+R_i\approx(100\ \Omega/\square)\frac{9\ \mu\mathrm m}{42\ \mu\mathrm m}=21.4\ \Omega,\qquad
+r_{b,\mathrm{ext}}=\left(\sum_{i=1}^4\frac1{R_i}\right)^{-1}\approx5.4\ \Omega.
 $$
 
-For the emitter–base junction ($N=10^{17}\ \mathrm{cm^{-3}}$, $\psi_0=0.7$ V):
+Using the individual layout estimates of 7.9, 10.7, 9.1 and 8.9 μm gives the same result to this precision. The base beneath each emitter also contributes resistance. For uniform injection and contacts along both long edges, a distributed strip gives $R_{\square,\mathrm{pinch}}W/(12L)$ per emitter, where $W$ is the stripe width. The pinched-base sheet resistance is unavailable. Current crowding toward the emitter edges at high current reduces the effective intrinsic contribution, so the reported value is an extrinsic estimate.
+
+### 2. Collector resistance
+
+In forward-active operation the current flows down through the epi under each emitter, across the buried layer and up to the collector contact. Use nominal process values $\rho=5\ \Omega\,\mathrm{cm}$ for the lightly doped epi and $R_{\square,\mathrm{BL}}=20\ \Omega/\square$ for the buried layer.
+
+Approximate the vertical path as a spreading section. If its dimensions vary linearly from $W,L$ at the top to $aW,bL$ at the bottom, its resistance is
 
 $$
-\frac{C_{j0}}A=\sqrt{\frac{(1.6\times10^{-19}\ \mathrm C)(1.04\times10^{-12}\ \mathrm{F/cm})(10^{17}\ \mathrm{cm^{-3}})}{2(0.7\ \mathrm V)}}=1.09\times10^{-7}\ \mathrm{F/cm^2}=1.09\times10^{-3}\ \mathrm{pF/\mu m^2}.
+R=\int_0^T\frac{\rho\,dz}{WL[1+(a-1)z/T][1+(b-1)z/T]}
+=\frac{\rho T\ln(a/b)}{WL(a-b)}.
 $$
 
-| Junction | Light side, $N$ (cm⁻³) | $\psi_0$ (V) | $C_{j0}/A$ (pF/µm²) |
+Here $T$ is the conducting thickness. For free spreading, a 45° estimate adds $T$ on each edge. Where the buried-layer boundary is closer, use it as a limit.
+
+- Under the emitters, the vertical interval from the base junction to the top of the buried layer is about $9-3=6\ \mu\mathrm m$ from the profile. The zero-bias depletion depth on the epi side is $\sqrt{2\epsilon_{\mathrm{Si}}\psi_0/(qN_D)}\approx0.85\ \mu\mathrm m$ for $N_D=10^{15}\ \mathrm{cm^{-3}}$ and $\psi_0=0.55\ \mathrm V$. Use $T\approx5\ \mu\mathrm m$ for the conducting region. Take the top to be $28\times46\ \mu\mathrm m^2$ per emitter, allowing about 2 μm on each edge of the $24\times42\ \mu\mathrm m^2$ footprint, and the bottom to be $38\times56\ \mu\mathrm m^2$. With $a=38/28$ and $b=56/46$, the formula gives $151\ \Omega$ per emitter, or $r_{c1}\approx75.5\ \Omega$ for the two parallel paths.
+- In the buried layer, take the effective length and width from the layout as about 55 and 131 μm, respectively. Then $r_{c2}=R_{\square,\mathrm{BL}}\ell/w\approx(20\ \Omega/\square)(55/131)=8.4\ \Omega$.
+- Under the collector contact, estimate $T=9-2.5=6.5\ \mu\mathrm m$ using the nominal depth of the surface $n^+$ diffusion. Use top dimensions about $141\times21\ \mu\mathrm m^2$ including lateral diffusion and effective bottom dimensions about $147\times37\ \mu\mathrm m^2$ with the spreading bounded by the buried layer. Substitution in the same vertical-path formula gives $r_{c3}\approx80\ \Omega$.
+
+The three parts give $r_c=r_{c1}+r_{c2}+r_{c3}\approx164\ \Omega$ (about 165 Ω). The actual value depends on bias and geometry. In saturation, if the emitter-side epi becomes strongly conductivity-modulated, the estimate with that contribution neglected is $r_{c2}+r_{c3}\approx90\ \Omega$.
+
+### 3. Per-area capacitance at zero bias
+
+No junction bias is specified, so estimate the depletion capacitances at zero bias. In the step-junction approximation,
+
+$$
+c_{j0}=\frac{C_{j0}}{A}=\sqrt{\frac{q\epsilon_{\mathrm{Si}}N_{\mathrm{eff}}}{2\psi_0}},\qquad
+N_{\mathrm{eff}}=\frac{N_AN_D}{N_A+N_D}.
+$$
+
+where $q=1.6\times10^{-19}\ \mathrm C$, $\epsilon_{\mathrm{Si}}=1.04\times10^{-12}\ \mathrm{F/cm}$ and $\psi_0$ is the effective built-in voltage. $N_A$ and $N_D$ are the local acceptor and donor concentrations. When one side is much more heavily doped, $N_{\mathrm{eff}}$ tends to the lighter concentration. Read representative concentrations from Fig. 2.17 and use the approximate built-in voltages in the table. For example, the emitter–base row gives $c_{j0}=\sqrt{q\epsilon_{\mathrm{Si}}(10^{17}\ \mathrm{cm^{-3}})/(2\cdot0.70\ \mathrm V)}=1.09\times10^{-7}\ \mathrm{F/cm^2}=1.09\times10^{-3}\ \mathrm{pF/\mu m^2}$.
+
+| Junction | $N_{\mathrm{eff}}$ (cm⁻³) | $\psi_0$ (V) | $c_{j0}$ (pF/μm²) |
 |---|---|---|---|
-| Emitter–base | base, $10^{17}$ | 0.7 | $1.09\times10^{-3}$ |
-| Collector–base | epi, $10^{15}$ | 0.55 | $1.23\times10^{-4}$ |
-| Epi–substrate and isolation sidewall | epi, $\approx0.9\times10^{15}$ | 0.52 | $1.21\times10^{-4}$ |
-| Buried layer–substrate | substrate, $10^{16}$ | 0.52 | $4.0\times10^{-4}$ |
+| Emitter–base | $10^{17}$ (base) | 0.70 | $1.09\times10^{-3}$ |
+| Collector–base | $10^{15}$ (epi) | 0.55 | $1.23\times10^{-4}$ |
+| Epi–substrate bottom | $9.1\times10^{14}$ (two-sided junction) | 0.52 | $1.21\times10^{-4}$ |
+| Isolation sidewall | $10^{15}$ (epi) | 0.52 | $1.26\times10^{-4}$ |
+| Buried layer–substrate | $10^{16}$ (substrate) | 0.52 | $4.00\times10^{-4}$ |
 
-Rounded values read from the usual nomograph ($10^{-3}$, $10^{-4}$, $10^{-4}$ and $3.3\times10^{-4}$ pF/µm²) give results about 10–20% lower; both are acceptable hand estimates.
+### 4. Junction areas and total capacitances
 
-### Step 2 — Base resistance $r_b$
+Multiply each area's $c_{j0}$ by that area and add the contributions in parallel. From Fig. 2.73, estimate the bottom from the plan dimensions and the sidewall area from $A_s=P x_j\pi/2$ for a quarter-cylinder of radius equal to the junction depth $x_j$ and length equal to the perimeter $P$.
 
-Base current flows laterally from the base-contact stripes through the extrinsic base (100 Ω/□) to the emitter edges. Each of the four 42-µm emitter edges faces a base contact about 9 µm away, so each path is $9/42$ of a square:
+- Emitter–base. The two $24\times42\ \mu\mathrm m^2$ emitters give $A_{EB}=2(24)(42)+2[2(24+42)](2.5)\pi/2\approx3053\ \mu\mathrm m^2$. Then $C_{je0}=(3053\ \mu\mathrm m^2)(1.09\times10^{-3}\ \mathrm{pF/\mu m^2})\approx3.3\ \mathrm{pF}$.
+- Collector–base. For the $137\times64\ \mu\mathrm m^2$ base with $x_j=3\ \mu\mathrm m$, $A_{CB}=(137)(64)+2(137+64)(3)\pi/2\approx10{,}662\ \mu\mathrm m^2$. The corresponding density from step 3 gives $C_{\mu0}\approx1.3\ \mathrm{pF}$.
+- Collector–substrate. The nominal epi pocket is $183\times147\ \mu\mathrm m^2$ and 17 μm deep. The isolation wall follows its perimeter. The buried-layer footprint is approximately $131\times89\ \mu\mathrm m^2$ before a nominal 8 μm of lateral diffusion on each edge. Subtract its expanded area from the total pocket bottom to get the remaining epi–substrate area.
 
-$$
-R_{path}=\left(100\ \Omega/\square\right)\frac{9\ \mu\mathrm m}{42\ \mu\mathrm m}=21.4\ \Omega,\qquad
-r_b\approx\frac{21.4\ \Omega}4=5.4\ \Omega .
-$$
+| Collector–substrate part | Area estimate (μm²) | Capacitance using step 3 (pF) |
+|---|---|---|
+| Isolation sidewall, $2(183+147)(17)\pi/2$ | 17,624 | 2.23 |
+| Buried-layer bottom, $(131+16)(89+16)$ | 15,435 | 6.17 |
+| Remaining epi bottom, $183(147)-15{,}435$ | 11,466 | 1.38 |
 
-Using the individual spacings 7.9, 10.7, 9.1 and 8.9 µm gives the same 5.4 Ω. The intrinsic (pinched) base under the emitters adds a further term, but its sheet resistance is not given; at the high currents this device is designed for, current crowding confines the emitter current to the edges and makes the extrinsic value the relevant one.
-
-### Step 3 — Collector resistance $r_c$
-
-Collector current flows down through the lightly doped epi under each emitter ($r_{c1}$), laterally through the buried layer ($r_{c2}$), and up through the epi under the collector contact ($r_{c3}$). A vertical region whose cross-section widens linearly from $W\times L$ at the top to $aW\times bL$ at the bottom over a thickness $T$ has
-
-$$
-R=\int_0^T\frac{\rho\,dz}{W(z)L(z)}=\frac{\rho T\ln(a/b)}{WL(a-b)} ,
-$$
-
-with the bottom edges taken as the top edges plus $2T$ (45° spreading), or the buried-layer edge where that is closer. The epi resistivity is $\rho=5\ \Omega\,$cm.
-
-- $r_{c1}$: $T=6\ \mu\mathrm m$ minus about 1 µm of zero-bias collector–base depletion, so 5 µm; top 28 × 46 µm (emitter plus 2 µm side diffusion), bottom 38 × 56 µm, $a=1.36$, $b=1.22$:
-$$
-r_{c1}=\frac{(5\ \Omega\,\mathrm{cm})(5\times10^{-4}\ \mathrm{cm})\ln(1.357/1.217)}{(28\times10^{-4}\ \mathrm{cm})(46\times10^{-4}\ \mathrm{cm})(0.140)}=151\ \Omega
-$$
-per emitter, so 75 Ω for the two in parallel.
-- $r_{c2}$: about $55/131$ of a square of 20 Ω/□, so 8 Ω.
-- $r_{c3}$: $T=6.5\ \mu$m, top 141 × 21 µm (contact diffusion plus side diffusion), bottom about 147 × 37 µm (limited by the buried-layer edges except toward the base): 80 Ω.
-
-$$
-r_c=r_{c1}+r_{c2}+r_{c3}\approx75+8+80=163\ \Omega\approx165\ \Omega
-$$
-
-in the forward-active region. In saturation the epi under the emitters is flooded with carriers and $r_{c1}$ nearly disappears, leaving about 90 Ω.
-
-### Step 4 — Emitter–base and collector–base capacitances
-
-The sidewalls are modelled as quarter-cylinders of radius equal to the junction depth, area $=\text{perimeter}\times x_j\times\pi/2$.
-
-Emitter–base, two emitters, $x_j=2.5\ \mu$m:
-
-$$
-A_{EB}=2(24)(42)+2\left[2(24+42)\right](2.5)\frac\pi2=2016+1037=3050\ \mu\mathrm m^2,\qquad
-C_{je0}=(3050)(1.09\times10^{-3})\ \mathrm{pF}=3.3\ \mathrm{pF}.
-$$
-
-Collector–base, base 137 × 64 µm, $x_j=3\ \mu$m:
-
-$$
-A_{CB}=(137)(64)+2(137+64)(3)\frac\pi2=8768+1894=10{,}660\ \mu\mathrm m^2,\qquad
-C_{\mu0}=(10{,}660)(1.23\times10^{-4})\ \mathrm{pF}=1.3\ \mathrm{pF}.
-$$
-
-With the rounded per-area values these are 3.0 pF and 1.1 pF.
-
-### Step 5 — Collector–substrate capacitance
-
-The collector (the epi pocket and its buried layer) meets the substrate in three places:
-
-| Part | Area (µm²) | $C_{j0}/A$ (pF/µm²) | $C$ (pF) |
-|---|---|---|---|
-| Isolation sidewall, $17\times2(183+147)\times\pi/2$ | 17,600 | $1.21\times10^{-4}$ | 2.1 |
-| Buried layer incl. 8-µm side diffusion, $(131+16)(89+16)$ | 15,400 | $4.0\times10^{-4}$ | 6.2 |
-| Remaining epi bottom, $183\times147-15{,}400$ | 11,500 | $1.21\times10^{-4}$ | 1.4 |
-
-$$
-C_{cs0}\approx2.1+6.2+1.4=9.7\ \mathrm{pF},
-$$
-
-or about 8 pF with the rounded per-area values. The buried layer dominates because the heavier substrate doping, not the epi, sets its depletion width.
-
-### Step 6 — Summary
-
-| Element | Estimate |
-|---|---|
-| $r_b$ (extrinsic) | ≈ 5 Ω |
-| $r_c$ | ≈ 165 Ω (≈ 90 Ω in saturation) |
-| $C_{je0}$ | ≈ 3–3.3 pF |
-| $C_{\mu0}$ | ≈ 1.1–1.3 pF |
-| $C_{cs0}$ | ≈ 8–10 pF |
-
-The large emitter area and the wide base give small series resistances for 20-mA operation, at the cost of large capacitances.
+Thus $C_{cs0}\approx9.8\ \mathrm{pF}$. The buried-layer bottom contributes the most because the depletion region there extends into the more strongly doped substrate. As an alternative hand estimate, using $10^{-3}$, $10^{-4}$ and $3.3\times10^{-4}\ \mathrm{pF/\mu m^2}$ for the emitter junction, the epi-side junctions and the buried-layer junction, respectively, gives $C_{je0}\approx3.0\ \mathrm{pF}$, $C_{\mu0}\approx1.1\ \mathrm{pF}$ and $C_{cs0}\approx8.0\ \mathrm{pF}$.

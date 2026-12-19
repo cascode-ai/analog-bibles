@@ -2,12 +2,18 @@
 
 ## Reference answer
 
-Super-β (480 mV): $Q_B \approx 4.9\times10^{11}$ cm⁻², base sheet resistance ≈ 85 kΩ/□, punch-through voltage ≈ 18 V. Standard device (560 mV): $Q_B \approx 1.06\times10^{13}$ cm⁻², ≈ 3.9 kΩ/□, punch-through ≈ 8.6 kV, i.e. irrelevant (avalanche breakdown occurs long before).
+Use the forward-active diffusion model with the textbook room-temperature values $n_i=1.5\times10^{10}\ \mathrm{cm^{-3}}$, $V_T=26\ \mathrm{mV}$, and $q=1.6\times10^{-19}\ \mathrm C$. With the same emitter area and current for both devices,
+$$
+Q_B=\frac{qA\bar D_n n_i^2}{I_C}e^{V_{BE}/V_T}=(4680\ \mathrm{cm^{-2}})e^{V_{BE}/V_T},\qquad R_\square=\frac{1}{q\bar\mu_p Q_B}.
+$$
+At punch-through the ionized doses balance, $N_Dx_d=Q_B$. The one-sided depletion approximation gives $V_{PT}=qN_Dx_d^2/(2\epsilon)-\psi_0$, expressed as an applied collector–base reverse voltage.
 
-- $Q_B = \dfrac{qAD_nn_i^2}{I_C}e^{V_{BE}/V_T}$ with $qAD_nn_i^2/I_C = (1.6\times10^{-19})(10^{-4})(13)(2.25\times10^{20})/10^{-5} = 4680$ cm⁻².
-- 480 mV: $e^{18.46} = 1.04\times10^8$ → $Q_B = 4.88\times10^{11}$ cm⁻². $R_\square = 1/(q\mu_pQ_B) = 1/(1.6\times10^{-19}\times150\times4.88\times10^{11}) = 85\ \mathrm{k}\Omega/\square$.
-- Punch-through: collector depletion width $x_d = Q_B/N_D = 4.88\ \mu$m; $\psi_0 + V_R = qN_Dx_d^2/(2\epsilon) = (1.6\times10^{-19})(10^{15})(4.88\times10^{-4})^2/(2.08\times10^{-12}) = 18.3$ V → $V_R \approx 17.7$ V.
-- 560 mV: $Q_B = 4680\,e^{21.54} = 1.06\times10^{13}$ cm⁻²; $R_\square = 3.9\ \mathrm{k}\Omega/\square$; $x_d = 106\ \mu$m (larger than the whole epi), $V_R \approx 8.6$ kV — punch-through cannot occur; the standard device's breakdown is set by avalanche.
+| Device | $Q_B$ (cm⁻²) | $R_\square$ (kΩ/□) | $x_d$ (μm) | $V_{PT}$ |
+|---|---:|---:|---:|---:|
+| Super-β, 480 mV | $4.88\times10^{11}$ | 85.5 | 4.88 | 17.7 V |
+| Standard, 560 mV | $1.06\times10^{13}$ | 3.94 | 106 | 8.60 kV (formal) |
+
+The standard-device voltage is a one-sided model extrapolation. For a typical integrated collector, avalanche would limit the device well before this value. The problem gives neither the collector thickness nor an avalanche model.
 
 ## Grading notes
 

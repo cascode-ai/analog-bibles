@@ -2,11 +2,28 @@
 
 ## Reference answer
 
-The gross-die curves are straight lines of slope −1 on the log-log plot: $N = K/A$, with $K$ ≈ usable wafer area ≈ $1.2\times10^7$ mil² (4-inch), ≈ $4.7\times10^7$ mil² (8-inch), ≈ $1.1\times10^8$ mil² (12-inch). With the cost per good unit $C = \dfrac{C_w}{NY_{ws}Y_{df}Y_{ft}} + \dfrac{C_p}{Y_{ft}}$:
-$$\frac{C}{A} = \frac{C_w\,e^{A/A_0}}{K\,Y_{df}Y_{ft}} + \frac{C_p}{Y_{ft}\,A}$$
-- Process A: $\dfrac{C}{A} = \dfrac{C_w e^{A/37{,}000}}{KY_{df}Y_{ft}} + \dfrac{C_p}{Y_{ft}A}$; process B: same with $e^{A/20{,}000}$; process C: $e^{A/12{,}000}$ ($A$ in mil², $K$ in mil², result per mil²; for a 4-inch wafer $K = 1.2\times10^7$).
-- Interpretation: the second (package-limited) term falls as $1/A$, the first (die-cost-limited) term rises exponentially, so the cost per unit area has a minimum where $A^2e^{A/A_0} = C_pKY_{df}A_0/C_w$ — at a larger die size for a higher-yield process (larger $A_0$) or higher packaging cost. (Example: $C_w = 100$ USD, $C_p = 1$ USD, $Y_{df} = 0.9$, $Y_{ft} = 0.8$, 4-inch: minima near 38k, 25k and 17k mil² for A, B, C.)
+For part (b), the slope of $-1$ in the supplied log–log plot (Fig. 2.69) gives $N\approx K/A$, where $N$ is the gross die count per wafer and $K\approx AN$ depends on the wafer diameter. At $A=10^3\,\mathrm{mil}^2$, the 4-inch line gives $N\approx12{,}000$, so $K\approx1.2\times10^7\,\mathrm{mil}^2$. The 8- and 12-inch lines give $K\approx4.7\times10^7$ and $1.1\times10^8\,\mathrm{mil}^2$, respectively. Select $K$ by wafer diameter. Any process-to-diameter assignment requires a stated assumption.
+
+The cost per wafer is $C_t=C_w+C_pNY_{ws}Y_{df}$, and the number of good finished units per wafer is $N_g=NY_{ws}Y_{df}Y_{ft}$. Here $C_w$ is the wafer cost and $C_p$ is the packaging and final-test cost per die entering those steps. With $Y_{ws}=e^{-A/A_0}$ and $0<Y_{df},Y_{ft}\le 1$, the cost per unit die area in a good finished unit is
+
+$$
+\frac{C}{A}=\frac{C_t}{A N_g}\approx
+\frac{C_w e^{A/A_0}}{K Y_{df}Y_{ft}}+\frac{C_p}{A Y_{ft}}.
+$$
+
+Use the process-specific $A_0$ in the first term. Part (a) obtains it from the die area at which $Y_{ws}=e^{-1}$. The table gives approximate readings and the resulting exponential factors.
+
+| Process | $A_0$ ($\mathrm{mil}^2$) | Factor $e^{A/A_0}$ for $A$ expressed in $\mathrm{mil}^2$ |
+| --- | ---: | --- |
+| A | $37{,}000$ | $e^{A/37{,}000}$ |
+| B | $20{,}000$ | $e^{A/20{,}000}$ |
+| C | $12{,}000$ | $e^{A/12{,}000}$ |
+
+With $A$ and $K$ in $\mathrm{mil}^2$, $C/A$ is in currency per $\mathrm{mil}^2$.
 
 ## Grading notes
 
-+2: $N \propto 1/A$ from the slope −1 lines with a constant ≈ wafer area (4-inch ≈ 1.1–1.3×10⁷ mil², or the general $K$), the cost expression $C/A = C_we^{A/A_0}/(KY_{df}Y_{ft}) + C_p/(Y_{ft}A)$ (or an equivalent form), and the three process-specific versions with their $A_0$. Locating the minimum is a plus, not required. +1: correct expression with $C_p$ not divided by $Y_{ft}$, or with only the general form and no process-specific $A_0$ substitution. 0: total cost per unit right but not converted to per unit area, or $N$ treated as constant. −2 (asserted as fact): $Y_{ws}$ placed in the numerator, $N \propto A$, or a result in which the cost per unit area decreases monotonically with die size. The question does not tie a wafer diameter to a process: keeping a general $K$, using one diameter for all three processes, or assigning a diameter to each process as a stated assumption (with $K$ read from that curve) are all acceptable and not a false claim.
+- +2 points for deriving $N\propto 1/A$ from the slope of $-1$, using a suitable $K$ (e.g., $(1.1\text{–}1.3)\times10^7\,\mathrm{mil}^2$ for a 4-inch wafer), and giving the cost per unit area in the displayed or an equivalent form with the $A_0$ for each process. The process-specific $A_0$ values can be given symbolically or as reasonable plot estimates. Accept a general $K$, one diameter used for all three processes, or a stated assignment of diameters to processes if each $K$ comes from the corresponding line. Locating the minimum is optional.
+- +1 point for an otherwise correct area-cost expression that omits the division of $C_p$ by $Y_{ft}$, or for the correct general expression alone without identifying the three processes' $A_0$ values.
+- 0 points for a correct cost per good unit without division by area, or for treating $N$ as constant.
+- −2 points for asserting that $Y_{ws}$ multiplies the wafer-cost term, that $N\propto A$, or that the cost per unit area decreases monotonically over the entire positive-area domain of the positive-cost model.

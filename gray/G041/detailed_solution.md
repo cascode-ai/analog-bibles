@@ -10,7 +10,7 @@ $$
 I_D=\frac12\mu_nC_{ox}\frac WL(V_{GS}-V_t)^2 .
 $$
 
-If both points are taken at the same $V_{DS}$, any channel-length-modulation factor cancels in the ratio.
+Use the first-order saturation model with channel-length modulation neglected. A common nonunit modulation factor would cancel in the current ratio but would still multiply the parameter inferred from the absolute current.
 
 ### Step 2 — Threshold voltage
 
@@ -25,7 +25,7 @@ $$
 V_t=\frac{3.162(0.8)-1.5}{3.162-1}\ \mathrm V=\frac{2.530-1.5}{2.162}\ \mathrm V=0.476\ \mathrm V .
 $$
 
-The positive square root is used because both overdrives must be positive for the device to conduct.
+The positive square root is used because both overdrives must be positive. They are 1.024 V and 0.324 V, consistent with the conducting branch of the given active-region model.
 
 ### Step 3 — Transconductance parameter
 

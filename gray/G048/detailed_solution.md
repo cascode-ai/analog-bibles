@@ -1,43 +1,62 @@
-# Detailed solution - G048
+# Detailed Solution - G048
 
-Compute the cost of one good, packaged and tested part for each option. Wafer cost is shared among the dice that survive all three yields; packaging and test are paid for every die that enters a package, but only the fraction passing final test is sold. Two small chips have higher wafer-sort yield but double the packaging cost, so the answer depends on how steeply the yield falls with area.
+### Step 1 — Compare costs per completed subsystem
 
-### Step 1 — Cost model
+The single-chip option uses a 40,000-mil² die. For the two-chip option, split the area equally into two 20,000-mil² dice. Under the fabrication-cost assumptions, a two-chip subsystem uses two chips that have each passed final test. Compute the cost per good finished chip at each area, then compare one large chip with a pair of small chips.
 
-Let $C_w$ be the wafer cost, $N$ the gross dice per wafer, $C_p$ the packaging and test cost per packaged die, and $Y_{ws}$, $Y_{df}$, $Y_{ft}$ the wafer-sort, die-fab and final-test yields. Per good finished unit,
+### Step 2 — Derive the cost per good finished chip
+
+Let $A_d$ be the die area, $C_w$ the fabrication cost per wafer, $N$ the gross die count per wafer, and $C_p$ the packaging and test cost per die sent to packaging. Let $Y_{ws}$, $Y_{df}$, and $Y_{ft}$ be the wafer-sort, die-fab, and final-test yields, respectively. An average of $NY_{ws}Y_{df}$ dice per wafer enter packaging and test, and $NY_{ws}Y_{df}Y_{ft}$ chips pass final test. Divide the costs incurred for one wafer by that final count to obtain the cost per good chip.
 
 $$
-C=\frac{C_w}{NY_{ws}Y_{df}Y_{ft}}+\frac{C_p}{Y_{ft}} .
+C(A_d)
+=\frac{C_w+C_pNY_{ws}Y_{df}}{NY_{ws}Y_{df}Y_{ft}}
+=\frac{C_w}{NY_{ws}Y_{df}Y_{ft}}+\frac{C_p}{Y_{ft}}.
 $$
 
-Here $Y_{df}Y_{ft}=(0.9)(0.8)=0.72$ and $C_p/Y_{ft}=\mathrm{USD}\ 0.60/0.8=\mathrm{USD}\ 0.75$.
+With the problem's values, $C_w=\mathrm{USD}\,100$, $Y_{df}Y_{ft}=(0.9)(0.8)=0.72$, and $C_p/Y_{ft}=(\mathrm{USD}\,0.60)/0.8=\mathrm{USD}\,0.75$ per good chip. The two subsystem costs are
 
-### Step 2 — Dice per wafer and wafer-sort yields
+$$
+C_1=C(40{,}000\,\mathrm{mil}^2),
+\qquad
+C_2=2C(20{,}000\,\mathrm{mil}^2).
+$$
 
-The 4-inch line in [Fig. 2] follows $N\approx1.2\times10^7\ \mathrm{mil^2}/A$: about 300 dice of 40,000 mil² and 600 dice of 20,000 mil². The wafer-sort yields read from [Fig. 1]:
+### Step 3 — Read the die counts and wafer-sort yields
 
-| Process | $Y_{ws}$ at 40,000 mil² | $Y_{ws}$ at 20,000 mil² |
-|---|---|---|
-| A | 34% | 53% |
+In the supplied gross-die plot (the second figure), the 4-inch wafer line has slope about $-1$ on the log–log axes and gives about 1,200 gross dice at $A_d=10^4\,\mathrm{mil}^2$. The slope gives $N\propto 1/A_d$, so
+
+$$
+N\approx\frac{1.2\times10^7\,\mathrm{mil}^2}{A_d}.
+$$
+
+This gives about 300 dice per wafer at 40,000 mil². Halving the die area gives about 600 dice per wafer. In Fig. 2.68 (the first figure), the horizontal axis is in thousands of square mils. Read the vertical intersections at 40 and 20 with each process curve and use the labeled yield ticks as a guide. The following approximate readings are used in the cost comparison.
+
+| Process | $Y_{ws}$ for 40,000 mil² | $Y_{ws}$ for 20,000 mil² |
+|---|---:|---:|
 | B | 14% | 36% |
+| A | 34% | 53% |
 | C | 4.7% | 17.5% |
 
-### Step 3 — Process B
+### Step 4 — Evaluate process B, then repeat for A and C
 
-One chip:
+For process B, the denominators $300(0.14)(0.72)$ and $600(0.36)(0.72)$ give about 30.24 and 155.52 good finished chips per wafer, respectively. Using the costs from Step 2 gives
 
 $$
-C_1=\frac{\mathrm{USD}\ 100}{(300)(0.14)(0.72)}+\mathrm{USD}\ 0.75=\mathrm{USD}\ 3.31+0.75=\mathrm{USD}\ 4.06 .
+\begin{aligned}
+C_1&=\frac{\mathrm{USD}\,100}{30.24}+\mathrm{USD}\,0.75
+\approx\mathrm{USD}\,4.06,\\
+C_2&=2\left[\frac{\mathrm{USD}\,100}{155.52}+\mathrm{USD}\,0.75\right]
+\approx\mathrm{USD}\,2.79.
+\end{aligned}
 $$
 
-Two chips, each $\mathrm{USD}\ 100/[(600)(0.36)(0.72)]+0.75=\mathrm{USD}\ 1.39$, so $\mathrm{USD}\ 2.79$ for the pair. Two chips are cheaper.
+Multiply the cost per small chip by two before rounding. Use the same formulas with the other yield readings from Step 3.
 
-### Step 4 — Processes A and C
+| Process | One 40,000-mil² chip (USD) | Pair of 20,000-mil² chips (USD) | Lower-cost choice |
+|---|---:|---:|---|
+| B | 4.06 | 2.79 | Two chips |
+| A | 2.11 | 2.37 | One chip |
+| C | 10.60 | 4.15 | Two chips |
 
-| Process | One 40,000-mil² chip (USD) | Pair of 20,000-mil² chips (USD) | Choice |
-|---|---|---|---|
-| A | $1.36+0.75=2.11$ | $2(0.44+0.75)=2.37$ | one chip |
-| B | $3.31+0.75=4.06$ | $2(0.64+0.75)=2.79$ | two chips |
-| C | $9.85+0.75=10.6$ | $2(1.32+0.75)=4.15$ | two chips |
-
-With the high-yield process A, the yield gain from smaller dice is modest, and the doubled packaging cost makes the single chip about 10% cheaper. With processes B and C the yield falls steeply with area, so splitting the system pays off, by about a third for B and by a factor of 2.5 for C.
+For process A, the wafer cost saved by using smaller dice falls short of the additional USD 0.75 in packaging and test cost per completed subsystem. For B and C, the wafer-sort yield improves enough at the smaller die area to cover the extra package and test cost.

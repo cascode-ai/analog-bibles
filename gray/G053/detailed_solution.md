@@ -1,54 +1,91 @@
-# Detailed solution - G053
+# Detailed Solution - G053
 
-Proceed as for any square-law device, with the effective channel length: find $V_{ov}$ and $g_m$ from the current, $r_o$ from the channel-length-modulation rate, and the gate capacitances from the saturated channel charge plus the overlaps. The gate leakage is the given current density times the gate area. In this 0.1-µm device $\lambda$ is so large that the choice of whether to keep $1+\lambda V_{DS}$ in the square law visibly changes $g_m$ and $r_o$, so both conventions are shown.
+### 1. Determine the effective length and oxide capacitance
 
-### Step 1 — Effective length, overdrive and $g_m$
-
+Use the saturation square-law model for the given bias. The effective channel length accounts for the lateral diffusion $L_d$ under the gate at both the source and the drain:
 $$
-L_{\text{eff}}=0.1\ \mu\mathrm m-2(0.005\ \mu\mathrm m)=0.09\ \mu\mathrm m,\qquad \frac W{L_{\text{eff}}}=\frac{0.5}{0.09}=5.56 .
-$$
-
-From $I_D=\tfrac12k'(W/L)V_{ov}^2$:
-
-$$
-g_m=\sqrt{2k'\frac WLI_D}=\sqrt{2(539\ \mu\mathrm{A/V^2})(5.56)(100\ \mu\mathrm A)}=774\ \mu\mathrm{A/V},\qquad V_{ov}=\frac{2I_D}{g_m}=0.26\ \mathrm V .
+L_{\mathrm{eff}}=L-2L_d=0.100\ \mu\mathrm m-2(0.005\ \mu\mathrm m)
+=0.090\ \mu\mathrm m,\qquad \frac{W}{L_{\mathrm{eff}}}=\frac{0.50}{0.090}\approx5.56.
 $$
 
-$V_{DS}=1\ \mathrm V>V_{ov}$, so the device is saturated.
-
-### Step 2 — Output resistance
-
+The oxide capacitance per unit area is $C_{ox}=\varepsilon_{ox}/t_{ox}$, where $\varepsilon_{ox}\approx3.45\times10^{-11}\ \mathrm{F/m}$ for silicon dioxide. With $t_{ox}=25\ \text{Å}=2.5\times10^{-9}\ \mathrm m$,
 $$
-\lambda=\frac{dX_d/dV_{DS}}{L_{\text{eff}}}=\frac{0.06\ \mu\mathrm m/\mathrm V}{0.09\ \mu\mathrm m}=0.67\ \mathrm{V^{-1}},\qquad
-r_o=\frac1{\lambda I_D}=\frac1{(0.67\ \mathrm{V^{-1}})(100\ \mu\mathrm A)}=15\ \mathrm{k\Omega}.
+C_{ox}=\frac{3.45\times10^{-11}\ \mathrm{F/m}}{2.5\times10^{-9}\ \mathrm m}
+\approx1.38\times10^{-2}\ \mathrm{F/m^2}
+=13.8\ \mathrm{fF}/\mu\mathrm m^2.
+$$
+The process transconductance parameter is $k'=\mu_n C_{ox}$. Using $\mu_n=390\ \mathrm{cm^2/(V\,s)}=0.0390\ \mathrm{m^2/(V\,s)}$ gives $k'\approx539\ \mu\mathrm{A}/\mathrm V^2$.
+
+### 2. Calculate $g_m$ and check saturation
+
+Define the overdrive as $V_{ov}=V_{GS}-V_T$, with $V_T$ evaluated at the fixed body bias $V_{BS}=0$. In the main approximation, use the square law for the bias current and account for channel-length modulation when finding the output slope in Step 3. At fixed $V_{DS}$ and $V_{BS}$,
+$$
+I_D=\frac12 k'\frac{W}{L_{\mathrm{eff}}}V_{ov}^2,\qquad
+g_m=\left.\frac{\partial I_D}{\partial V_{GS}}\right|_{V_{DS},V_{BS}}
+=k'\frac{W}{L_{\mathrm{eff}}}V_{ov}.
+$$
+Eliminating $V_{ov}$ gives
+$$
+g_m=\sqrt{2k'\frac{W}{L_{\mathrm{eff}}}I_D}
+=\sqrt{2(539\ \mu\mathrm{A}/\mathrm V^2)(5.56)(100\ \mu\mathrm A)}
+\approx0.774\ \mathrm{mA/V}.
+$$
+The same equations give $V_{ov}=2I_D/g_m\approx0.26\ \mathrm V$. This is positive and below $V_{DS}=1\ \mathrm V$, which verifies saturation in the square-law model. The specified $I_D$ determines the overdrive directly.
+
+### 3. Calculate $r_o$ from the local drain-current slope
+
+At fixed $V_{GS}$ and $V_{BS}$, increasing $V_{DS}$ widens the drain depletion region. The conducting channel shortens by approximately $dX_d$, and the square law makes the current inversely proportional to the conducting length at fixed overdrive. Using $L_{\mathrm{eff}}$ as the length in this local estimate gives
+$$
+\left.\frac{\partial I_D}{\partial V_{DS}}\right|_{V_{GS},V_{BS}}
+\approx \frac{I_D}{L_{\mathrm{eff}}}\left|\frac{dX_d}{dV_{DS}}\right|
+=\lambda I_D,\qquad
+\lambda=\frac{0.06\ \mu\mathrm m/\mathrm V}{0.090\ \mu\mathrm m}
+\approx0.667\ \mathrm{V^{-1}}.
+$$
+The output resistance is the reciprocal of that slope:
+$$
+r_o\approx\frac{1}{\lambda I_D}
+\approx\frac{1}{(0.667\ \mathrm{V^{-1}})(100\ \mu\mathrm A)}
+\approx15\ \mathrm{k\Omega}.
 $$
 
-Keeping $1+\lambda V_{DS}=1.67$ consistently in the square law instead gives $V_{ov}=\sqrt{2I_D/[k'(W/L)(1.67)]}=0.20$ V, $g_m=2I_D/V_{ov}=1.0$ mA/V and $r_o=(1+\lambda V_{DS})/(\lambda I_D)=25$ kΩ. Either way the intrinsic gain $g_mr_o$ is only about 12–25.
+#### Alternative square-law convention
 
-### Step 3 — Gate capacitances
-
-The channel contributes $\tfrac23WL_{\text{eff}}C_{ox}$ to $C_{gs}$ in saturation; the overlap $WC_{ol}=(0.5\ \mu\mathrm m)(0.10\ \mathrm{fF/\mu m})=0.05$ fF appears at both edges:
-
+The factor $1+\lambda V_{DS}\approx1.67$ can also be included in the saturation bias equation. It then enters both derivatives through the same current model:
 $$
-C_{gs}=\frac23(0.5\ \mu\mathrm m)(0.09\ \mu\mathrm m)(13.8\ \mathrm{fF/\mu m^2})+0.05\ \mathrm{fF}=0.41+0.05=0.46\ \mathrm{fF},\qquad C_{gd}=0.05\ \mathrm{fF}.
+I_D=\frac12 k'\frac{W}{L_{\mathrm{eff}}}V_{ov}^2(1+\lambda V_{DS}),\qquad
+V_{ov}=\sqrt{\frac{2I_D}{k'(W/L_{\mathrm{eff}})(1+\lambda V_{DS})}}
+\approx0.20\ \mathrm V.
+$$
+This overdrive also satisfies $0<V_{ov}<V_{DS}$. The gate-voltage derivative is $2I_D/V_{ov}$, since current is quadratic in $V_{ov}$ at fixed $V_{DS}$. The drain-voltage derivative is $\lambda I_D/(1+\lambda V_{DS})$, since $I_D/(1+\lambda V_{DS})$ is the coefficient of the linear factor. Thus $g_m\approx1.0\ \mathrm{mA/V}$ and $r_o=(1+\lambda V_{DS})/(\lambda I_D)\approx25\ \mathrm{k\Omega}$.
+
+### 4. Calculate the gate capacitances
+
+In the standard saturation charge model, the gate-source capacitance includes a contribution $\tfrac23 WL_{\mathrm{eff}}C_{ox}$ from the inversion channel. The intrinsic gate-drain contribution is zero in this approximation because the channel is pinched off at the drain. The gate still overlaps both the source and the drain. Each overlap contributes $WC_{ol}=(0.50\ \mu\mathrm m)(0.10\ \mathrm{fF}/\mu\mathrm m)=0.050\ \mathrm{fF}$. Therefore,
+$$
+\begin{aligned}
+C_{gs}&=\frac23 WL_{\mathrm{eff}}C_{ox}+WC_{ol}\\
+&\approx\frac23(0.50\ \mu\mathrm m)(0.090\ \mu\mathrm m)(13.8\ \mathrm{fF}/\mu\mathrm m^2)+0.050\ \mathrm{fF}
+\approx0.46\ \mathrm{fF},\\
+C_{gd}&=WC_{ol}=0.050\ \mathrm{fF}.
+\end{aligned}
 $$
 
-### Step 4 — Gate leakage
+### 5. Calculate the gate-leakage current
 
-The 25-Å oxide is thin enough for direct tunneling. With the drawn gate area,
-
+Multiply the tabulated leakage density $J_G$ by the drawn gate area $WL$:
 $$
-I_G=J_GWL=(1.2\ \mathrm{nA/\mu m^2})(0.5\ \mu\mathrm m)(0.1\ \mu\mathrm m)=60\ \mathrm{pA}
+I_G=J_GWL=(1.2\ \mathrm{nA}/\mu\mathrm m^2)(0.50\ \mu\mathrm m)(0.10\ \mu\mathrm m)
+=0.060\ \mathrm{nA}=60\ \mathrm{pA}.
 $$
+Using the effective channel area $WL_{\mathrm{eff}}$ in the same estimate gives $54\ \mathrm{pA}$.
 
-(54 pA using $L_{\text{eff}}$). This is about $6\times10^{-7}$ of the drain current, negligible for this bias but not for very small currents or for large-area gates.
+### Results
 
-### Step 5 — Summary
-
-| Parameter | Value |
-|---|---|
-| $g_m$ | 0.77 mA/V (1.0 mA/V with $1+\lambda V_{DS}$) |
-| $r_o$ | 15 kΩ (25 kΩ with $1+\lambda V_{DS}$) |
-| $C_{gs}$ | 0.46 fF |
-| $C_{gd}$ | 0.05 fF |
-| $I_G$ | 55–60 pA |
+| Quantity | Main result |
+| --- | ---: |
+| $g_m$ | $0.77\ \mathrm{mA/V}$ |
+| $r_o$ | $15\ \mathrm{k\Omega}$ |
+| $C_{gs}$ | $0.46\ \mathrm{fF}$ |
+| $C_{gd}$ | $0.05\ \mathrm{fF}$ |
+| $I_G$ | $60\ \mathrm{pA}$ |

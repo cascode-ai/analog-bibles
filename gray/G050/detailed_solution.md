@@ -1,35 +1,50 @@
 # Detailed solution - G050
 
-At $A=A_0$ the model gives $Y_{ws}=e^{-1}=36.8\%$, so $A_0$ is simply the die size at which each measured curve crosses 36.8%. With $A_0$ known, evaluate the model at several die sizes and compare it with readings from the curves. On a logarithmic yield axis the model is a straight line, which makes the comparison easy to see.
+### 1. Read $A_0$ at the $e^{-1}$ crossing
 
-### Step 1 — $A_0$ from the $e^{-1}$ crossing
-
-Reading the die size at which each curve of [Fig. 1] passes through 36.8%:
-
-| Process | $A_0$ (mil²) |
-|---|---|
-| A | ≈ 37,000 |
-| B | ≈ 20,000 |
-| C | ≈ 12,000 |
-
-### Step 2 — Model values and comparison
-
-For example, for process B at 60,000 mil²:
+The given model relates the wafer-sort yield $Y_{ws}$, expressed as a fraction, to the die area $A$. The constant $A_0$ has the same units as $A$.
 
 $$
-Y_{ws}=\exp\!\left(-\frac{60{,}000\ \mathrm{mil^2}}{20{,}000\ \mathrm{mil^2}}\right)=e^{-3}=5.0\%,
+Y_{ws}=\exp(-A/A_0),\qquad
+\ln Y_{ws}=-\frac{A}{A_0}.
 $$
 
-against about 6.9% on the measured curve. The other points:
+At $Y_{ws}=e^{-1}=0.3679$, the logarithm is $-1$, so $A=A_0$. In Fig. 1 the yield is labeled in percent. Locate $36.8\%$ between the adjacent $40\%$ and $20\%$ gridlines. The fraction of that vertical interval measured down from $40\%$ is
 
-| Process | Die size (k mil²) | Model (%) | Curve (%) |
-|---|---|---|---|
-| A | 10 / 40 / 60 / 80 / 100 | 76 / 34 / 20 / 12 / 6.7 | 71 / 34 / 21 / 14.5 / 11 |
-| B | 10 / 30 / 60 / 100 | 61 / 22 / 5.0 / 0.67 | 55 / 22 / 6.9 / 2.9 |
-| C | 10 / 30 / 50 / 75 | 43 / 8.2 / 1.6 / 0.19 | 42.5 / 8.2 / 2.8 / 1.0 |
+$$
+\frac{\ln(0.40/e^{-1})}{\ln(0.40/0.20)}\approx0.121.
+$$
 
-### Step 3 — Plot and assessment
+Draw a horizontal line at that level and project each intersection down to the area axis. The readings are approximate because the curves and gridlines have finite thickness.
 
-![Exponential yield model (solid straight lines on a log axis) compared with the measured curves A, B and C (dashed), which flatten at large die size](/q/G050/solution-curves.svg)
+| Process | Read from Fig. 1 ($10^3\,\mathrm{mil^2}$) | $A_0$ used in the model ($10^3\,\mathrm{mil^2}$) |
+|---|---:|---:|
+| A | 37.2 | 37 |
+| B | 20.1 | 20 |
+| C | 12.1 | 12 |
 
-The exponential agrees with the curves within about 10–20% for die sizes up to roughly $2A_0$ (it is slightly optimistic for small dice on curve A). Beyond that it falls much faster than the measured curves, which bend upward on the logarithmic axis ($d^2\ln Y_{ws}/dA^2>0$). The exponential is the Poisson result for a uniform random defect density; real defects are clustered and nonuniform, which leaves more large dice defect-free and produces the observed tail. At large die sizes the model underestimates the yield by about 1.6× for A at 100k mil², 4–5× for B at 100k mil² and 5–6× for C at 75k mil²; the error is largest for the process with the highest defect density.
+### 2. Calculate and plot the model yield
+
+Convert the model fraction to a percentage by multiplying by 100. Using similar units for $A$ and $A_0$ makes the exponent dimensionless. For process B at $A=60{,}000\,\mathrm{mil^2}$,
+
+$$
+Y_{ws}=\exp\!\left(-\frac{60{,}000\,\mathrm{mil^2}}{20{,}000\,\mathrm{mil^2}}\right)
+=e^{-3}\approx0.0498=4.98\%.
+$$
+
+Plot the die area on the horizontal axis and the yield in percent on a logarithmic vertical axis. Each model curve is a straight line through $(0,100\%)$ and $(A_0,36.8\%)$ because $\ln Y_{ws}=-A/A_0$. The magnitude of the slope in $\ln Y_{ws}$ is $1/A_0$, so C is steepest, followed by B and A. The lines extend to the edge of the plotting range. For C the model reaches the lower limit of $0.1\%$ at $A=A_0\ln(1000)\approx83{,}000\,\mathrm{mil^2}$. The measured trace for C in Fig. 1 ends near $76{,}000\,\mathrm{mil^2}$ at $1\%$.
+
+![Logarithmic yield plot for processes A, B and C, with solid model lines and dashed readings from Fig. 1.](/q/G050/solution-curves.svg)
+
+### 3. Compare with Fig. 1
+
+| Process | $A$ ($10^3\,\mathrm{mil^2}$) | Model | Fig. 1, approx. |
+|---|---:|---:|---:|
+| A | 40 | 34% | 34% |
+| A | 100 | 6.7% | 11% |
+| B | 60 | 5.0% | 6.9% |
+| B | 100 | 0.67% | 2.8% |
+| C | 30 | 8.2% | 8.4% |
+| C | 75 | 0.19% | 1.0% |
+
+The model agrees reasonably well near and below $A_0$. At sufficiently large areas, the measured curves decline more slowly on the logarithmic axis and lie above the corresponding model lines. At the largest area listed for each process, the measured yields are approximately 1.6, 4.2, and 5.2 times the model predictions for A, B, and C, respectively. A spatially uniform Poisson model for yield-killing defects gives an exponential yield. Spatial variation in defect density can produce a more gradual decline like the one in Fig. 1.
