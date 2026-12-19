@@ -4770,8 +4770,8 @@
       "humanApproval": {
         "kind": "human",
         "decision": "APPROVED",
-        "reviewer": "local-admin@example.invalid (local-developer)",
-        "approvedAt": "2026-12-10T10:30:14.406Z"
+        "reviewer": "lmm2024",
+        "approvedAt": "2026-12-19T08:41:54.196Z"
       },
       "hashes": {
         "detailed_solution.md": "c3621bf05852541faf72f46fc7dd8ce571f3c656b9fba401cde4341486574c7e",
@@ -4779,8 +4779,8 @@
         "figure-01.png": "c93340b2a58a2e9421abf6440372fc5ab05d9cb7b3772ab65d2285b71e556573",
         "golden_solution.md": "176c2f945b0bc9318ec366dec55796f7c2c6c138372ade8d52c474377411644b",
         "golden_solution.zh.md": "f29de54e3e64ef8a75bc877c8b967443b192bfad0960a49add006f706927d491",
-        "instruction.md": "0809c5392498fed8db2cf9f78902f3e7d76bdc3c577b435fcb5d0a8d794ac882",
-        "instruction.zh.md": "225cc5f9ea45d082db4614b722f171bcaa7a07f8cf60931601eb7c49c24ef249"
+        "instruction.md": "5abfee9dd4250c93fef770dc6d444c62761eec7a635929b9dde8e6e9ecbbff57",
+        "instruction.zh.md": "d35e5b2989100bffed507e4d0c0e1a5fa123383e9ce12d4ee16a29862fc557f7"
       }
     },
     "R229": {
@@ -4789,8 +4789,8 @@
       "humanApproval": {
         "kind": "human",
         "decision": "APPROVED",
-        "reviewer": "local-admin@example.invalid (local-developer)",
-        "approvedAt": "2026-12-10T10:30:14.406Z"
+        "reviewer": "lmm2024",
+        "approvedAt": "2026-12-19T08:41:54.196Z"
       },
       "hashes": {
         "detailed_solution.md": "bd3bfd84e90a186b01a37c280f841c5b50ae7d1f2bb8db3fc12261aab38d386b",
@@ -4798,8 +4798,8 @@
         "figure-01.png": "c93340b2a58a2e9421abf6440372fc5ab05d9cb7b3772ab65d2285b71e556573",
         "golden_solution.md": "22a5d2111d9a1c1afd63c74f8a38161d893ff6562600501b82ebcf27e1f07c84",
         "golden_solution.zh.md": "205f335d524bc876568c0e71d232f465840a83dc0a1053c1124be76daad6b170",
-        "instruction.md": "75cd17554241d8be38bddd3309caf91513ab68eb4debc35e766a88799bf8ba51",
-        "instruction.zh.md": "d8a837496f8dbe024e90796532695a6ba5b4af5cf5cc56575998887abf23f2e5"
+        "instruction.md": "09b5f8c26b6a5d416e89e4b4b4dcf4a2fc4affaea903c3bfbe0bad45e6f77f42",
+        "instruction.zh.md": "55233b475e05ee39703c895890d6f969ea7a3a6080db6beb93ee749a24154035"
       }
     },
     "R230": {
