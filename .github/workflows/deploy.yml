@@ -20,9 +20,9 @@ jobs:
     steps:
       - if: env.HAS_TOKEN != 'true'
         run: echo "::notice::CLOUDFLARE_API_TOKEN is not set; skipping the deploy."
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         if: env.HAS_TOKEN == 'true'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         if: env.HAS_TOKEN == 'true'
         with:
           node-version: 22
