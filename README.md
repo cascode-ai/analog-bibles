@@ -54,3 +54,9 @@ The build generates a lightweight problem index and content-hashed assets for ca
 - [Analog Canvas](https://analog-canvas.tokenzhang.com/) — Browser-based analog schematic editor
 - [Homepage](https://www.tokenzhang.com/) — Token Zhang (张托肯)
 - Feedback & corrections: [GitHub Issues](https://github.com/cascode-ai/analog-bibles/issues)
+
+## License & Copyright Notice
+
+- **Code & Simulation Tooling (`MIT`)**: All source code, web reader, build scripts, tooling, and SPICE simulation assets (`site/`, `tools/`, `simulations/`) are licensed under the [MIT License](LICENSE).
+- **Original Educational Content (`CC BY 4.0`)**: All original worked derivations (`detailed_solution*.md`), reference answers and grading rubrics (`golden_solution*.md`), maintainer translations, and self-drawn SVG plots/diagrams (`solution-*.svg`, `diagram-*.svg`) are licensed under [CC BY 4.0](LICENSE-CONTENT) — open for redistribution, adaptation, commercial use, and AI/ML model training with attribution.
+- **Third-Party Textbook Materials**: Original textbook problem statements and figures (`figure-*.png`) remain the copyright of their respective authors and publishers (McGraw-Hill Education, John Wiley & Sons, and Oxford University Press) and are **excluded** from the MIT and CC BY 4.0 licenses above. They are included solely for educational study and exercise indexing. Rights holders may contact `arcadia16zzs@gmail.com` or open a [GitHub issue](https://github.com/cascode-ai/analog-bibles/issues) for prompt removal.
