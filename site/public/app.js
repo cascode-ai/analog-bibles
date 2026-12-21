@@ -890,11 +890,11 @@ function loadSearch(chinese = false) {
 
 // All Markdown for a question version shares one cached request.
 const bundles = new Map();
-function bundle(q) {
+function bundle(q, priority = "auto") {
   if (!q.v) return Promise.resolve(null);
   const url = `/b/${encodeURIComponent(q.id)}.${encodeURIComponent(q.v)}.json`;
   if (!bundles.has(url)) {
-    const pending = getJSON(url).then((files) => {
+    const pending = getJSON(url, { priority }).then((files) => {
       const required = ["instruction.md", "golden_solution.md"];
       if (q.sol) required.push("detailed_solution.md");
       if (q.zh) required.push(...required.map((file) => file.replace(/\.md$/, ".zh.md")));
@@ -917,8 +917,8 @@ function asset(q, file) {
   return `/q/${id}/${name}`;
 }
 
-async function getJSON(url) {
-  const response = await fetch(url);
+async function getJSON(url, options) {
+  const response = await fetch(url, options);
   if (!response.ok) throw new Error(`${url}: ${response.status}`);
   return response.json();
 }
@@ -979,9 +979,20 @@ function renderMarkdown(text) {
   });
 }
 
+// Keep only sanitized markup, never live controls, scroll positions or open folds.
+const recentMarkdown = new Map();
+function cardMarkup(text) {
+  const key = lang + ":" + text;
+  const html = recentMarkdown.get(key) ?? renderMarkdown(text);
+  recentMarkdown.delete(key);
+  recentMarkdown.set(key, html);
+  if (recentMarkdown.size > 24) recentMarkdown.delete(recentMarkdown.keys().next().value);
+  return html;
+}
+
 function renderCardMarkdown(box, text, q) {
   const template = document.createElement("template");
-  template.innerHTML = renderMarkdown(text);
+  template.innerHTML = cardMarkup(text);
   if (q.versionedImages) {
     const prefix = `/q/${encodeURIComponent(q.id)}/`;
     for (const img of template.content.querySelectorAll("img[src]")) {
@@ -1262,7 +1273,7 @@ function toggleStudyMode() {
 
 // ---------- the question ----------
 
-async function renderItem() {
+async function renderItem({ direction = 0 } = {}) {
   saveReaderPosition();
   activeReader = null;
   if (state.studyMode) closeAnswerZoom();
@@ -1272,7 +1283,8 @@ async function renderItem() {
   cardSizes.disconnect();
   pin.el = null;
   document.body.classList.add("single-reading");
-  renderSide();
+  // Moving within the same results only changes the selection (see syncUrl).
+  if (!direction) renderSide();
   updatePosition();
   syncUrl();
   const q = state.cards[state.index];
@@ -1289,7 +1301,30 @@ async function renderItem() {
   item.innerHTML = cardHead(q) + cardBody(q);
   restorePaneWidth(item);
   updateSolutionVisibility(item);
-  await fillCard(item, q);
+  if (await fillCard(item, q)) warmNeighbors(activeReader, direction || 1);
+}
+
+function warmNeighbors(reader, direction) {
+  const connection = navigator.connection;
+  if (document.hidden || connection?.saveData || /^(slow-)?2g$/.test(connection?.effectiveType)) return;
+  const ahead = state.cards[state.index + direction];
+  const behind = state.cards[state.index - direction];
+  if (behind?.v) bundle(behind, "low");
+  if (!ahead?.v) return;
+  bundle(ahead, "low").then(files => {
+    if (!files || reader !== activeReader || !window.requestIdleCallback) return;
+    // Only typeset in the direction of travel. Yield between sections and
+    // discard pending work on another navigation, including a language change.
+    const suffix = lang === "zh" && ahead.zh ? ".zh.md" : ".md";
+    const sections = [files["instruction" + suffix], splitSolution(files["golden_solution" + suffix]).body];
+    if (ahead.sol) sections.push(withDiagrams(ahead, files["detailed_solution" + suffix].replace(/^# .*\n/, "")));
+    function warmSection() {
+      if (reader !== activeReader || document.hidden) return;
+      cardMarkup(sections.shift());
+      if (sections.length) requestIdleCallback(warmSection);
+    }
+    requestIdleCallback(warmSection);
+  });
 }
 
 function cardHead(q) {
@@ -2419,8 +2454,9 @@ function printQuestion(card) {
 function go(index) {
   if (!state.cards.length) return;
   if (!state.focus) return scrollToCard(index);
+  const direction = Math.sign(index - state.index);
   state.index = Math.max(0, Math.min(state.cards.length - 1, index));
-  renderItem();
+  renderItem({ direction });
   window.scrollTo({ top: 0 });
 }
 
