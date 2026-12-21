@@ -138,7 +138,7 @@ test('Study mode keeps solutions hidden until each question is revealed', { time
     ]) {
       await b.open(`/browse?scope=${book}&id=${first}&view=list&lang=${language}`);
       await click('#study-mode');
-      await b.waitFor(`document.querySelector('#card-${second} .q-answer')?.textContent.length > 20`);
+      await b.waitFor(`document.querySelector('#card-${second}')?.exportContent?.answer.length > 20`);
       assert.equal(await b.evaluate('getComputedStyle(document.getElementById("study-mode")).color'), color);
       assert.equal(await hidden(`#card-${first}`), true);
       assert.equal(await hidden(`#card-${second}`), true);
@@ -156,6 +156,63 @@ test('Study mode keeps solutions hidden until each question is revealed', { time
   assert.deepEqual(b.errors, []);
 });
 
+test('Study and unopened solution tabs defer math and images until reveal or print', async t => {
+  const b = await startBrowser();
+  t.after(() => b.close());
+  await b.open('/browse?scope=razavi&id=R001&lang=zh&study=1');
+  await b.waitFor('activeReader?.ready');
+  assert.equal(await b.evaluate('document.querySelectorAll(".solution-panel .katex, .solution-panel img, .solution-content[data-rendered]").length'), 0);
+  assert.ok(!b.requests.some(r => r.path.includes("solution-curves")));
+  await b.evaluate('document.querySelector("[data-reveal-solution]").click()');
+  assert.equal(await b.evaluate('!!document.querySelector(".q-answer .katex") && !!document.querySelector(".q-answer img")'), true);
+  assert.equal(await b.evaluate('document.querySelector(".q-steps").childElementCount + document.querySelector(".grading .md").childElementCount'), 0);
+  const printed = await b.evaluate(`(() => {
+    let result;
+    window.print = () => {
+      result = [...document.querySelectorAll(".solution-content")].map(el => !el.hidden && !!el.querySelector(".md").textContent.trim());
+      window.dispatchEvent(new Event("afterprint"));
+    };
+    document.querySelector('[data-export="print"]').click();
+    return result;
+  })()`);
+  assert.deepEqual(printed, [true, true, true]);
+  assert.equal(await b.evaluate('document.querySelector(".steps-sol").hidden && document.querySelector(".grading").hidden'), true);
+  assert.deepEqual(b.errors, []);
+});
+
+test('the list recycles distant cards and restores tabs and folds on return', { timeout: 90000 }, async t => {
+  const b = await startBrowser();
+  t.after(() => b.close());
+  for (const [width, lang] of [[390, 'zh'], [1440, 'en']]) {
+    await b.viewport(width, 844);
+    await b.open('/browse?scope=razavi&id=R001&view=list&lang=' + lang);
+    await b.waitFor('!!$("card-R002")?.exportContent');
+    assert.equal(await b.evaluate('document.querySelectorAll(".q-steps .katex").length'), 0);
+    assert.ok(await b.evaluate('feed.end <= 4'));
+    await b.evaluate(`
+      $("card-R001").querySelector("[data-solution-tab=detailed]").click();
+      $("card-R001").querySelector("details.step").open = false;
+      window.firstFrame = $("card-R001").querySelector(".image-viewport");
+    `);
+    for (let i = 2; i <= 10; i++) {
+      const id = 'R' + String(i).padStart(3, '0');
+      await b.waitFor(`!!$("card-${id}")?.exportContent`);
+      await b.evaluate(`window.scrollBy(0, $("card-${id}").getBoundingClientRect().top - headerBottom() - 10)`);
+      await b.waitFor(`state.cards[state.index].id === "${id}"`);
+    }
+    assert.equal(await b.evaluate('!!$("card-R001")'), false);
+    assert.ok(await b.evaluate('document.querySelectorAll("#cards article").length <= 5'));
+    assert.equal(await b.evaluate('solutionNavigation.size'), 0);
+    assert.ok(await b.evaluate('firstFrame && !imageViews.has(firstFrame)'));
+    await b.evaluate('window.scrollTo(0,0)');
+    await b.waitFor('!!$("card-R001")?.querySelector(".q-steps details.step")');
+    assert.ok(await b.evaluate('!$("card-R001").querySelector(".q-steps details.step").open && !$("card-R001").querySelector(".steps-sol").hidden'));
+    assert.equal(await b.evaluate('new URL(location).searchParams.get("id")'), 'R001');
+    assert.equal(await b.evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
+  }
+  assert.deepEqual(b.errors, []);
+});
+
 test('single-question navigation warms only filtered neighbors and reuses sanitized content', async t => {
   const b = await startBrowser();
   t.after(() => b.close());
@@ -169,16 +226,22 @@ test('single-question navigation warms only filtered neighbors and reuses saniti
   assert.deepEqual(requests(), ['R194'], 'data saver skips speculative requests');
   await b.evaluate(`
     navigator.connection.saveData = false;
+    const budgets = [40, 12];
+    window.requestIdleCallback = fn => setTimeout(() => {
+      const budget = budgets.shift() ?? 0;
+      fn({ timeRemaining: () => budget });
+    }, 0);
     const originalRender = renderMarkdown;
     const rendered = [];
     renderMarkdown = text => { rendered.push(text); return originalRender(text); };
     setSearch('Razavi 4.17(b)');
   `);
-  await b.waitFor('activeReader?.ready && rendered.length > 0');
+  await b.waitFor('activeReader?.ready && budgets.length === 0');
   assert.deepEqual(requests(), ['R192', 'R194', 'R196']);
   await b.evaluate('const warmed = rendered.slice(); $("next").click()');
   await b.waitFor('activeReader?.ready && activeReader.card.dataset.qid === "R196"');
   assert.equal(await b.evaluate('warmed.includes($("item").exportContent.question)'), true);
+  assert.equal(await b.evaluate('warmed.includes($("item").exportContent.answer)'), false, 'skip a long answer in a short idle period');
   assert.equal(await b.evaluate('rendered.filter(s => s === $("item").exportContent.question).length'), 1);
   assert.equal(await b.evaluate('document.querySelector("#search-matches [aria-current]").dataset.searchId'), 'R196');
   await b.evaluate('$("prev").click()');

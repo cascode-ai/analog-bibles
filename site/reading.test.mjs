@@ -799,6 +799,7 @@ test("reading layout and existing browser behavior", { timeout: 300000 }, async 
       bundle=async()=>({...files,'detailed_solution.md':'# Solution\n### Step 1 — Model\nFirst body.\n## Parent section\nOutside step one.\n### Method\nGeneral method.\n### Step 2 — Compute\nSecond body.\n### Result\n**42 V**\n### Possible result\nUncertain discussion.'});
       try {await fillCard(document.getElementById('item'),q);} finally {bundle=original;}
     })()`);
+    await click('[data-solution-tab=detailed]');
     assert.equal(await b.evaluate('document.querySelectorAll(".q-steps > h2").length'),1);
     assert.equal(await b.evaluate('document.querySelectorAll(".q-steps [data-step-number]").length'),2);
     assert.equal(await b.evaluate('document.querySelectorAll(".q-steps .result-section").length'),1);
@@ -814,11 +815,17 @@ test("reading layout and existing browser behavior", { timeout: 300000 }, async 
     assert.equal(await b.evaluate('document.querySelector(".tab-steps").textContent'),"1 step");
     assert.equal(await b.evaluate('document.querySelectorAll(".tab-meta").length'),0);
     await b.open('/browse?scope=razavi&id=R005&lang=zh');
+    await click('[data-solution-tab=detailed]');
     await b.waitFor('solutionNavigation.size === 1');
     await click('#lang-switch');
-    await b.waitFor('document.querySelector(".q-steps").lang === "en" && solutionNavigation.size === 1');
+    await b.waitFor('document.querySelector(".q-steps").lang === "en"');
+    await click('[data-solution-tab=detailed]');
+    await b.waitFor('solutionNavigation.size === 1');
     await click('#next');
-    await b.waitFor('document.getElementById("item").dataset.qid === "R006" && solutionNavigation.size === 1');
+    await b.waitFor('document.getElementById("item").dataset.qid === "R006" && !document.querySelector("[data-solution-tab=detailed]").hidden');
+    assert.equal(await b.evaluate('solutionNavigation.size'),0);
+    await click('[data-solution-tab=detailed]');
+    await b.waitFor('solutionNavigation.size === 1');
     assert.equal(await b.evaluate('[...solutionNavigation.keys()].every(p=>p.isConnected)'),true);
     await b.open('/browse?scope=allen&id=alsim-09-5-06&lang=zh');
     assert.equal(await b.evaluate('solutionNavigation.size'),0);
