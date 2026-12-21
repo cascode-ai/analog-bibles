@@ -8,6 +8,7 @@ const tr=(zh,en)=>lang==='zh'?zh:en;
 const bookShort={razavi:'Razavi',gray:'Gray',allen:'Allen'};
 const bookNames={razavi:'Razavi',gray:'Gray & Meyer',allen:'Allen & Holberg'};
 const reviewedCounts={};
+const readerAssets=[];
 const names={
   razavi:'Design of Analog CMOS Integrated Circuits',
   gray:'Analysis and Design of Analog Integrated Circuits',
@@ -576,6 +577,7 @@ function showReticle(){
 }
 
 function resetOptics(){
+  run?.warmup?.abort();
   run=null;navigating=false;progress=0;hover=null;drag=null;vel.x=vel.y=0;
   hub.classList.remove('zooming');flood.style.opacity=0;opening.hidden=true;opening.innerHTML='';pointer.x=pointer.y=0;lastFrame=0;markActive();
 }
@@ -588,6 +590,18 @@ function completeDie(d){
   location.assign(url(d[0],d[1]));
 }
 
+// Warm only immutable, same-origin reader assets during the zoom. Never wait
+// for the network before navigating, even if the browser skips caching.
+function warmReader(){
+  const connection=navigator.connection;
+  if(!isIntegratedSite||document.hidden||connection?.saveData||/^(slow-)?2g$/.test(connection?.effectiveType))return;
+  const controller=new AbortController();
+  for(const asset of readerAssets){
+    fetch(asset,{priority:'low',signal:controller.signal}).then(r=>r.arrayBuffer()).catch(()=>{});
+  }
+  return controller;
+}
+
 function openDie(d){
   if(!d||run||navigating)return;
   selected=d;hover=null;hideTip();drag=null;vel.x=vel.y=0;pointer.x=pointer.y=0;keyboard=false;renderSelection();
@@ -595,7 +609,7 @@ function openDie(d){
   if(reduced){completeDie(d);return}
   hub.classList.add('zooming');
   flood.style.background=bookTint[d[0]];
-  run={d,start:performance.now(),duration:760};
+  run={d,start:performance.now(),duration:350,warmup:warmReader()};
   markActive();
 }
 

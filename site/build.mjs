@@ -269,6 +269,9 @@ fs.writeFileSync(path.join(dist, homeCssHashed.slice(1)), homeCss);
 
 const homeJs = Buffer.from(
   fs.readFileSync(path.join(homeDir, "wafer-home.js"), "utf8")
+    .replace("const readerAssets=[];", () => `const readerAssets=${JSON.stringify([
+      files.index, hashedAssets["app.js"], hashedAssets["style.css"],
+    ])};`)
     .replace(/^const DATA=\[\[.*?\]\];$/m, `const DATA=${JSON.stringify(waferData)};`)
     .replace("const chapterTitles={};", () => `const chapterTitles=${chapterTitlesJson};`)
     .replace("const reviewedCounts={};", () => `const reviewedCounts=${JSON.stringify(reviewedCounts)};`),

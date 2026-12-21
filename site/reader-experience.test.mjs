@@ -572,6 +572,50 @@ test('Reader bookmarks retain language, study mode and campaign parameters', { t
   assert.deepEqual(b.errors, []);
 });
 
+test('Wafer zoom warms reader assets only on activation and remains cancellable', async t => {
+  const b = await startBrowser();
+  t.after(() => b.close());
+  await b.viewport(1440, 900);
+  const motion = value => b.cdp('Emulation.setEmulatedMedia', {
+    features: [{ name: 'prefers-reduced-motion', value }],
+  });
+  const home = async () => {
+    await b.cdp('Page.navigate', { url: b.origin + '/zh/' });
+    await b.waitFor('location.pathname === "/zh/" && !!document.getElementById("wafer")?.onkeydown');
+    await b.evaluate('canvas.focus()');
+  };
+  const enter = 'canvas.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }))';
+  await motion('no-preference');
+  await home();
+  assert.equal(await b.evaluate(`(() => {
+    Object.defineProperty(navigator, 'connection', { configurable: true, value: {saveData: true} });
+    ${enter};
+    const skipped = run && !run.warmup;
+    window.dispatchEvent(new KeyboardEvent('keydown', {key:'Escape'}));
+    delete navigator.connection;
+    return skipped && !run && !hub.classList.contains('zooming');
+  })()`), true);
+  const assets = await b.evaluate('readerAssets');
+  assert.deepEqual(assets.map(path => path.split('.')[0]), ['/assets/index', '/assets/app', '/assets/style']);
+  assert.ok(!b.requests.some(r => assets.includes(r.path)));
+  const duration = await b.evaluate(`${enter}; run.duration`);
+  assert.ok(duration >= 300 && duration <= 400);
+  await b.waitFor('location.pathname === "/browse" && state.ready && $("item").dataset.qid === "G025"');
+  assert.equal(await b.evaluate('lang'), 'zh');
+  const navigation = b.requests.findIndex(r => r.path === '/browse');
+  for (const asset of assets) {
+    assert.ok(b.requests.slice(0, navigation).some(r => r.path === asset), asset);
+    assert.equal(b.requests.filter(r => r.path === asset).length, 1, asset);
+  }
+  assert.ok(!b.requests.some(r => r.path.startsWith('/assets/search')));
+  await b.waitFor('!document.activeViewTransition');
+  await motion('reduce');
+  await home();
+  assert.equal(await b.evaluate(`${enter}; navigating && !run`), true);
+  await b.waitFor('location.pathname === "/browse" && state.ready');
+  assert.deepEqual(b.errors, []);
+});
+
 test('Homepage language redirects retain campaigns and Study mode follows the chosen book', { timeout: 120000 }, async t => {
   const b = await startBrowser();
   t.after(() => b.close());

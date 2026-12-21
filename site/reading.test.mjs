@@ -524,7 +524,7 @@ test("reading layout and existing browser behavior", { timeout: 300000 }, async 
     await b.viewport(1440,960);
     async function search(query) {
       await b.evaluate(`(() => { const input=document.getElementById('search'); input.value=${JSON.stringify(query)}; input.dispatchEvent(new Event('input',{bubbles:true})); })()`);
-      await b.waitFor(`state.search === ${JSON.stringify(query)}`);
+      await b.waitFor(`state.search === ${JSON.stringify(query)} && !searchLoad && !searchLoadZh`);
       return b.evaluate('state.cards.map(q => q.id).sort()');
     }
     for (const url of ["/browse?scope=random&id=R050&lang=en", "/browse?scope=random&id=R050&view=focus&lang=en", "/browse?scope=random&id=R050&lang=en&view=list"]) {
@@ -539,8 +539,9 @@ test("reading layout and existing browser behavior", { timeout: 300000 }, async 
       await click('[data-kind="scope"][data-key="allen"]');
       assert.deepEqual(await search("5.3-3"), ["A168"]);
       assert.deepEqual(await search("a168"), ["A168"]);
+      assert.equal(await b.evaluate("searchText === null && searchTextZh === null"), true);
       assert.ok((await search("MOSFET")).length > 0);
-      await b.waitFor('searchText !== null');
+      assert.equal(await b.evaluate("searchText !== null && searchTextZh === null"), true);
       assert.equal(await b.evaluate('state.cards.every(q => searchText[q.id].toLowerCase().includes("mosfet"))'), true);
     }
   });
@@ -560,6 +561,7 @@ test("reading layout and existing browser behavior", { timeout: 300000 }, async 
     assert.deepEqual(await b.evaluate('[...document.querySelectorAll("[data-search-id]")].map(el => el.dataset.searchId)'), ["R333", "R334", "R335", "R336", "R337", "R338"]);
     assert.equal(await b.evaluate('document.getElementById("search-more").getClientRects().length'), 0);
     await b.waitFor('document.querySelector("[data-search-id=R336] .search-excerpt")?.textContent.length > 10');
+    assert.equal(await b.evaluate("!searchText && !searchTextZh && !searchLoad && !searchLoadZh"), true);
     await click('[data-search-id="R336"]');
     await b.waitFor('document.getElementById("item").dataset.qid === "R336"');
     assert.match(await b.evaluate('document.querySelector(".problem-title").textContent'), /Razavi.*7\.6\(d\)/);
@@ -580,7 +582,9 @@ test("reading layout and existing browser behavior", { timeout: 300000 }, async 
     await b.evaluate(`(() => {
       const fetchIndex = window.fetch;
       window.chineseIndexAttempts = 0;
+      window.englishIndexAttempts = 0;
       window.fetch = (url, options) => {
+        if (url === window.AB.search) window.englishIndexAttempts++;
         if (url === window.AB.searchZh && ++window.chineseIndexAttempts === 1) {
           return Promise.resolve(new Response(null, {status:503}));
         }
@@ -591,13 +595,13 @@ test("reading layout and existing browser behavior", { timeout: 300000 }, async 
     assert.equal(await b.evaluate('window.chineseIndexAttempts'), 0);
     await b.evaluate('document.getElementById("search").focus()');
     await b.cdp("Input.imeSetComposition", {text:"跨",selectionStart:1,selectionEnd:1});
-    assert.equal(await b.evaluate('window.chineseIndexAttempts'), 0);
+    assert.deepEqual(await b.evaluate('[englishIndexAttempts, chineseIndexAttempts]'), [0, 0]);
     await b.cdp("Input.insertText", {text:"跨导"});
     await b.waitFor('document.querySelector("#search-status").textContent.includes("加载失败")');
     assert.equal(await b.evaluate('window.chineseIndexAttempts'), 1);
     await click("#search-retry");
     await b.waitFor('document.querySelector("[data-search-id=R002] .search-excerpt")?.textContent.includes("跨导")');
-    assert.equal(await b.evaluate('window.chineseIndexAttempts'), 2);
+    assert.deepEqual(await b.evaluate('[englishIndexAttempts, chineseIndexAttempts]'), [0, 2]);
     assert.equal(await b.evaluate('document.getElementById("search-retry").getClientRects().length'), 0);
     await click('[data-search-id="R002"]');
     assert.equal(await b.evaluate('document.getElementById("navigation-dialog").open'), false);
@@ -974,9 +978,11 @@ test("reading layout and existing browser behavior", { timeout: 300000 }, async 
     await b.evaluate('document.activeElement.blur()');
     await b.cdp("Input.dispatchKeyEvent",{type:"keyDown",key:"/",code:"Slash"});
     assert.equal(await b.evaluate('document.activeElement.id'),"search");
-    await b.waitFor('searchText !== null');
+    assert.equal(await b.evaluate("!searchText && !searchTextZh && !searchLoad && !searchLoadZh"), true);
     await b.evaluate('const input=document.getElementById("search");input.value="A168";input.dispatchEvent(new Event("input",{bubbles:true}))');
     await b.waitFor('state.cards.length === 1 && state.cards[0].id === "A168"');
+    await b.waitFor('document.querySelector("[data-search-id=A168] .search-excerpt")?.textContent.length > 10');
+    assert.equal(await b.evaluate("!searchText && !searchTextZh && !searchLoad && !searchLoadZh"), true);
     await b.cdp("Input.dispatchKeyEvent",{type:"keyDown",key:"ArrowRight",code:"ArrowRight"});
     assert.equal(await b.evaluate('state.cards[state.index].id'),"A168");
     await b.viewport(1440,960);
@@ -1062,6 +1068,7 @@ test("search survives slow startup, filters, keyboard input, refresh and a lab r
   assert.doesNotMatch(await b.evaluate('$("search-matches").textContent'), /\$|Fig\./);
   await b.evaluate('setSearch("拉扎维 4.17(b)"); $("lang-switch").click()');
   await b.waitFor('document.querySelector("[data-search-id=R196] .search-excerpt")?.textContent.includes("Assuming")');
+  assert.equal(await b.evaluate("!searchText && !searchTextZh && !searchLoad && !searchLoadZh"), true);
   assert.deepEqual(await b.evaluate('state.cards.map(q => q.id)'), ["R192", "R194", "R196"]);
   await b.evaluate('$("search").focus()');
   for (const type of ["keyDown", "keyUp"]) {
