@@ -1257,6 +1257,8 @@ function updateSolutionVisibility(card) {
   if (hidden) {
     card.querySelector(".export-menu").open = false;
     closeAnswerZoom(card);
+  } else if (card.exportContent) {
+    ensureSolution(card, card.querySelector('[role="tab"][aria-selected="true"]').dataset.solutionTab);
   }
 }
 
@@ -1275,6 +1277,8 @@ function toggleStudyMode() {
 
 async function renderItem({ direction = 0 } = {}) {
   saveReaderPosition();
+  feed.mounted.clear();
+  feed.positions.clear();
   activeReader = null;
   if (state.studyMode) closeAnswerZoom();
   document.querySelector('.question-peek[open]')?.close();
@@ -1298,6 +1302,7 @@ async function renderItem({ direction = 0 } = {}) {
     return;
   }
   item.dataset.qid = q.id;
+  item.exportContent = null;
   item.innerHTML = cardHead(q) + cardBody(q);
   restorePaneWidth(item);
   updateSolutionVisibility(item);
@@ -1316,12 +1321,15 @@ function warmNeighbors(reader, direction) {
     // Only typeset in the direction of travel. Yield between sections and
     // discard pending work on another navigation, including a language change.
     const suffix = lang === "zh" && ahead.zh ? ".zh.md" : ".md";
-    const sections = [files["instruction" + suffix], splitSolution(files["golden_solution" + suffix]).body];
-    if (ahead.sol) sections.push(withDiagrams(ahead, files["detailed_solution" + suffix].replace(/^# .*\n/, "")));
-    function warmSection() {
+    function warmSection(deadline, answer = false) {
       if (reader !== activeReader || document.hidden) return;
-      cardMarkup(sections.shift());
-      if (sections.length) requestIdleCallback(warmSection);
+      if (answer && state.studyMode) return;
+      const section = answer ? splitSolution(files["golden_solution" + suffix]).body : files["instruction" + suffix];
+      // Typesetting is synchronous. Estimate the work from the source length
+      // (roughly 24 characters/ms on math-heavy cards), capped at one short section.
+      const budget = deadline.timeRemaining();
+      if (budget >= 10 && section.length <= Math.min(1200, budget * 24)) cardMarkup(section);
+      if (!answer && !state.studyMode) requestIdleCallback(next => warmSection(next, true));
     }
     requestIdleCallback(warmSection);
   });
@@ -1376,7 +1384,7 @@ function cardBody(q) {
         </div>
         <div class="solution-content" role="tabpanel" id="${q.id}-panel-answer" aria-labelledby="${q.id}-tab-answer" tabindex="-1" data-solution-content="answer" data-print-label="${esc(t("answer"))}">
         <div class="md q-answer"><p class="empty">${t("loading")}</p></div>
-        <div class="pics">${q.refs.map((f) => picture(q, f, t("refFig"))).join("")}</div>
+        <div class="pics"></div>
         </div>
         ${q.sol ? `<div class="solution-content steps-sol" role="tabpanel" id="${q.id}-panel-detailed" aria-labelledby="${q.id}-tab-detailed" tabindex="-1" data-solution-content="detailed" data-print-label="${esc(t("detailed"))}" hidden>
           <div class="solution-tools" hidden>
@@ -1392,7 +1400,7 @@ function cardBody(q) {
               </details>
             </span>
           </div>
-          <div class="md q-steps"><p class="empty">${t("loading")}</p></div>
+          <div class="md q-steps"></div>
         </div>` : ""}
         <div class="solution-content grading" role="tabpanel" id="${q.id}-panel-grading" aria-labelledby="${q.id}-tab-grading" tabindex="-1" data-solution-content="grading" data-print-label="${esc(t("grading"))}" hidden><div class="md"></div></div>
       </section>
@@ -1411,6 +1419,7 @@ async function fillCard(el, q) {
   for (const button of exportButtons) button.disabled = true;
   const zh = lang === "zh" && q.zh;
   const files = await bundle(q);
+  if (!questionBox.isConnected || el.cardRequest !== request) return false;
   const versionConfirmed = Boolean(files && q.versionedImages);
   const contentQuestion = versionConfirmed ? q : { ...q, versionedImages: false };
   const get = (name) => (files
@@ -1446,8 +1455,6 @@ async function fillCard(el, q) {
   if (!versionConfirmed && q.versionedImages) {
     el.querySelector(".question-panel > .pics").innerHTML =
       q.figs.map((f, i) => picture(contentQuestion, f, t("fig", i + 1))).join("");
-    el.querySelector(".solution-panel .pics").innerHTML =
-      q.refs.map((f) => picture(contentQuestion, f, t("refFig"))).join("");
   }
   questionBox.lang = contentLang.instruction || lang;
   renderCardMarkdown(questionBox, question, contentQuestion);
@@ -1462,16 +1469,21 @@ async function fillCard(el, q) {
   if (contentLang.instruction) {
     for (const button of exportButtons) button.disabled = false;
   }
+  for (const content of el.querySelectorAll(".solution-content")) {
+    delete content.dataset.rendered;
+    content.querySelector(".md").replaceChildren();
+  }
+  el.querySelector(".solution-panel .pics").replaceChildren();
   el.querySelector(".q-answer").lang = translated ? "zh" : "en";
-  renderCardMarkdown(el.querySelector(".q-answer"), answer, contentQuestion);
   if (q.sol) {
     const box = el.querySelector(".q-steps");
     box.lang = contentLang.detailed_solution || lang;
-    renderCardMarkdown(box, withDiagrams(contentQuestion, detailed), contentQuestion);
-    foldSteps(box);
     const tab = el.querySelector('[data-solution-tab="detailed"]');
     tab.hidden = !steps.trim();
-    const count = box.querySelectorAll(":scope > [data-step-number]").length;
+    // Count headings without typesetting the whole solution. Reconcile on first open.
+    const headings = [...detailed.matchAll(/^###\s+(.+)$/gm)].map(match => match[1].trim());
+    const count = headings.filter(title => stepPrefix.test(title)).length ||
+      headings.filter(title => !resultHeading.test(title) && !figureHeading.test(title)).length;
     tab.querySelector(".tab-steps").textContent = count ? t("tabSteps", count) : "";
   }
   // Expose the grading tab only when the answer supplies nonempty notes.
@@ -1481,18 +1493,49 @@ async function fillCard(el, q) {
   el.querySelector('[data-solution-content="grading"]').dataset.printLabel = gradingLabel;
   const gradingBox = el.querySelector(".grading .md");
   gradingBox.lang = hasChineseGrading ? "zh" : "en";
-  renderCardMarkdown(gradingBox, gradingText, contentQuestion);
   const feedbackButton = el.querySelector(".feedback-open");
   if (feedbackButton) feedbackButton.disabled = false;
+  prepareImageViews(el.querySelector(".question-panel"));
+  const saved = el.classList.contains("reader")
+    ? readerBookmarks()[readerKey(q)] : feed.positions.get(q.id);
+  el.savedFolds = saved?.folds;
   const selected = el.querySelector('[role="tab"][aria-selected="true"]');
-  if (selected.hidden) selectSolutionTab(el.querySelector('[data-solution-tab="answer"]'));
-  prepareSolutionNavigation(el);
-  prepareImageViews(el);
-  prepareReaderExperience(el, q);
+  const tab = !solutionHidden(el) && ["answer", "detailed", "grading"].includes(saved?.tab)
+    ? el.querySelector(`[data-solution-tab="${saved.tab}"]`) : selected;
+  selectSolutionTab(tab && !tab.hidden ? tab : el.querySelector('[data-solution-tab="answer"]'));
+  prepareReaderExperience(el, q, saved);
   return true;
 }
 
-// Switching tabs never fetches or rebuilds Markdown, formulas or step folds.
+function solutionFolds(card) {
+  if (!card.querySelector('.steps-sol[data-rendered]')) return card.savedFolds;
+  return [...card.querySelectorAll(".q-steps > details.step")].map(fold => fold.open);
+}
+
+// Use the same version-bound source as export. Each tab builds its DOM once per mount.
+function ensureSolution(card, key) {
+  const source = card.exportContent;
+  if (!source || solutionHidden(card)) return;
+  const content = card.querySelector(`[data-solution-content="${key}"]`);
+  if (!content || content.hasAttribute("data-rendered")) return;
+  const box = content.querySelector(".md");
+  const { q } = source;
+  renderCardMarkdown(box, key === "detailed" ? withDiagrams(q, source.detailed) : source[key], q);
+  if (key === "answer") {
+    content.querySelector(".pics").innerHTML = q.refs.map(f => picture(q, f, t("refFig"))).join("");
+  } else if (key === "detailed") {
+    foldSteps(box);
+    const count = box.querySelectorAll(":scope > [data-step-number]").length;
+    card.querySelector(".tab-steps").textContent = count ? t("tabSteps", count) : "";
+    box.querySelectorAll(":scope > details.step").forEach((fold, i) => {
+      if (typeof card.savedFolds?.[i] === "boolean") fold.open = card.savedFolds[i];
+    });
+    prepareSolutionNavigation(card);
+  }
+  content.dataset.rendered = "";
+  prepareImageViews(content);
+}
+
 function selectSolutionTab(tab) {
   if (tab.hidden) return;
   const panel = tab.closest(".solution-panel");
@@ -1504,6 +1547,7 @@ function selectSolutionTab(tab) {
   for (const content of panel.querySelectorAll('[role="tabpanel"]')) {
     content.hidden = content.dataset.solutionContent !== tab.dataset.solutionTab;
   }
+  ensureSolution(panel.closest("[data-qid]"), tab.dataset.solutionTab);
   panel.scrollTop = 0;
   scheduleSolutionNavigation();
 }
@@ -1526,8 +1570,10 @@ function withDiagrams(q, text) {
 
 // Keep the existing per-section folds, while distinguishing solution steps
 // from explicitly labelled conclusions. Source Markdown is never rewritten.
+const stepPrefix = /^(?:Step\s+(\d+)\b|第\s*(\d+)\s*步|(\d+)[.．](?=\s))\s*[—–:：.-]?\s*/i;
+const resultHeading = /^(?:Results?|Final (?:answer|result)|Conclusion|Summary|结论|结果|最终(?:结果|答案)|小结)\s*[:：]?$/i;
+const figureHeading = /^(?:Answer figures?|答案图)\s*[:：]?$/i;
 function foldSteps(box) {
-  const stepPrefix = /^(?:Step\s+(\d+)\b|第\s*(\d+)\s*步|(\d+)[.．](?=\s))\s*[—–:：.-]?\s*/i;
   const sections = [...box.querySelectorAll(":scope > h3")].map((heading) => {
     const text = readingText(heading);
     return { heading, text, number: text.match(stepPrefix) };
@@ -1536,8 +1582,8 @@ function foldSteps(box) {
   const useSectionOrder = !sections.some(({ number }) => number);
   let nextStepNumber = 1;
   for (const { heading, text, number } of sections) {
-    const result = /^(?:Results?|Final (?:answer|result)|Conclusion|Summary|结论|结果|最终(?:结果|答案)|小结)\s*[:：]?$/i.test(text);
-    const figures = /^(?:Answer figures?|答案图)\s*[:：]?$/i.test(text);
+    const result = resultHeading.test(text);
+    const figures = figureHeading.test(text);
     const fold = document.createElement("details");
     fold.className = "step";
     fold.classList.toggle("result-section", result);
@@ -1603,6 +1649,7 @@ function prepareSolutionNavigation(card) {
   const navigation = { box, tools, steps, tabs: panel.querySelector(".solution-tabs"), sections: [...box.querySelectorAll(":scope > [data-step-number], :scope > .result-section")] };
   navigation.sections.forEach((section, index) => { section.id = `${card.dataset.qid}-solution-section-${index + 1}`; });
   solutionNavigation.set(panel, navigation);
+  if (card.classList.contains("reader")) prepareStepJump(panel, navigation);
   for (const node of [panel, navigation.tabs, tools, box]) solutionNavigationSizes.observe(node);
   scheduleSolutionNavigation();
 }
@@ -1686,8 +1733,8 @@ window.addEventListener("resize", scheduleSolutionNavigation, { passive: true })
 
 // ---------- browse: every question in one scrolling list ----------
 
-const BATCH = 6;
-const feed = { start: 0, end: 0 };
+// [start, end) includes measured spacers. Only nearby cards retain their DOM.
+const feed = { start: 0, end: 0, mounted: new Set(), positions: new Map() };
 
 // Where the sticky bar and toolbar end. Their height depends on the window
 // width (the toolbar wraps on a phone), so a fixed offset misplaces the reader.
@@ -1703,8 +1750,12 @@ function readingLine() {
 }
 
 // Lays the list out again from the card at `from` (an index into cards).
-function renderFeed(from = 0) {
+function renderFeed(from = 0, keepPositions = false) {
   saveReaderPosition();
+  if (keepPositions) {
+    for (const card of feed.mounted) rememberCard(card);
+  } else feed.positions.clear();
+  feed.mounted.clear();
   activeReader = null;
   if (state.studyMode) closeAnswerZoom();
   disposeSolutionNavigation($("item"));
@@ -1713,9 +1764,10 @@ function renderFeed(from = 0) {
   cardSizes.disconnect();
   pin.el = null;
   renderSide();
-  feed.start = feed.end = Math.max(0, Math.min(from, state.cards.length));
+  feed.start = feed.end = Math.max(0, Math.min(from, state.cards.length - 1));
   const item = $("item");
   item.className = "feed";
+  item.exportContent = null;
   delete item.dataset.qid;
   item.removeAttribute("data-solution-hidden");
   if (!state.cards.length) {
@@ -1726,38 +1778,52 @@ function renderFeed(from = 0) {
     renderPosition();
     return;
   }
-  item.innerHTML = `
-    <div id="cards"></div>
-    <div class="sentinel" id="sentinel"></div>`;
-  appendCards();
+  item.innerHTML = '<div id="cards"></div>';
+  $("cards").append(feedCard(feed.end++));
   // Reset before pinning the first card and inserting earlier ones above it.
   window.scrollTo({ top: 0 });
   pin.el = $("cards").firstElementChild;
   pin.top = pin.el.getBoundingClientRect().top;
-  pin.adjusting = false;
+  pin.scrollY = window.scrollY;
   state.index = feed.start;
   syncUrl();
   renderPosition();
   onFeedScroll();
 }
 
-// On every scroll: the next batch once the end of the list comes near, and the
-// card at the top of the window becomes the current one (position, address).
-function onFeedScroll() {
-  const sentinel = $("sentinel");
-  const cards = $("cards");
-  if (state.focus || !sentinel || !cards) return;
-  if (!sentinel.hidden && sentinel.getBoundingClientRect().top < window.innerHeight + 1500) appendCards();
-  // Near the top of a list that starts later in the book: the questions
-  // before it load above, keeping the reader's place.
-  else if (feed.start > 0 && cards.firstElementChild && cards.firstElementChild.getBoundingClientRect().top > -1500) prependCards();
-  let current = cards.firstElementChild;
-  const line = readingLine();
-  for (const el of cards.children) {
-    if (el.getBoundingClientRect().top > line) break;
-    current = el;
+// Locate the row at a viewport coordinate, including after a scrollbar jump.
+function rowAt(cards, y) {
+  let low = 0, high = cards.children.length;
+  while (low + 1 < high) {
+    const mid = (low + high) >> 1;
+    if (cards.children[mid].getBoundingClientRect().top <= y) low = mid;
+    else high = mid;
   }
-  const at = current ? Number(current.dataset.at) : state.index;
+  return cards.children[low];
+}
+
+function onFeedScroll() {
+  const cards = $("cards");
+  if (state.focus || !cards) return;
+  // During a language change the loading shells can be too short to scroll
+  // the linked card to the reading line. Keep its identity until the user scrolls.
+  const current = pin.el || rowAt(cards, readingLine());
+  const at = Number(current.dataset.at);
+  // Avoid expanding a screenful of temporary shells before the text arrives.
+  const last = current.exportContent ? Number(rowAt(cards, innerHeight).dataset.at) : at;
+  const first = Math.max(0, at - 1);
+  const end = Math.min(state.cards.length, Math.max(at, last) + 2);
+  for (const card of feed.mounted) {
+    const index = Number(card.dataset.at);
+    if ((index < first || index >= end) && !card.contains(document.activeElement)) unmountCard(card);
+  }
+  if (first < feed.start) cards.prepend(feedCard(--feed.start));
+  if (end > feed.end) cards.append(feedCard(feed.end++));
+  for (let i = first; i < end; i++) {
+    const row = cards.children[i - feed.start];
+    if (row.classList.contains("feed-spacer")) mountCard(row);
+  }
+  keepPlace();
   if (at !== state.index) {
     state.index = at;
     syncUrl();
@@ -1765,49 +1831,56 @@ function onFeedScroll() {
   }
 }
 
-let scrollTimer = null;
-window.addEventListener("scroll", () => {
-  if (scrollTimer) return;
-  scrollTimer = setTimeout(() => {
-    scrollTimer = null;
+let feedFrame = null;
+function scheduleFeed() {
+  if (state.focus || feedFrame !== null) return;
+  feedFrame = requestAnimationFrame(() => {
+    feedFrame = null;
     onFeedScroll();
-  }, 80);
-}, { passive: true });
+  });
+}
+window.addEventListener("scroll", scheduleFeed, { passive: true });
+window.addEventListener("resize", scheduleFeed, { passive: true });
 
 // The reader's place: the card at the top of the window and where it sits.
 // Cards loading or growing above it (text, figures, earlier questions) would
 // push it down; after any such change the page is scrolled to put it back.
 // The reader's own scrolling moves the pin.
-const pin = { el: null, top: 0, adjusting: false };
+const pin = { el: null, top: 0, scrollY: 0 };
 
 function setPin() {
   const cards = $("cards");
   if (state.focus || !cards) return;
-  let el = cards.firstElementChild;
-  const line = readingLine();
-  for (const card of cards.children) {
-    if (card.getBoundingClientRect().top > line) break;
-    el = card;
-  }
+  const el = rowAt(cards, readingLine());
   pin.el = el;
-  pin.top = el ? el.getBoundingClientRect().top : 0;
+  pin.top = el.getBoundingClientRect().top;
+  pin.scrollY = window.scrollY;
 }
 
 function keepPlace() {
   if (!pin.el || !pin.el.isConnected) return;
-  const drift = pin.el.getBoundingClientRect().top - pin.top;
+  const rect = pin.el.getBoundingClientRect();
+  // A shorter tab or collapsed step can put the entire active card above
+  // the viewport. Bring its solution back instead of skipping to a later card.
+  if (pin.el.exportContent && pin.top < 0 && pin.top + rect.height < headerBottom()) {
+    const panel = pin.el.querySelector(".solution-panel");
+    pin.top = headerBottom() + 8 - (panel.getBoundingClientRect().top - rect.top);
+  }
+  const drift = rect.top - pin.top;
   if (Math.abs(drift) < 1) return;
-  pin.adjusting = true;
   window.scrollBy(0, drift);
+  pin.scrollY = window.scrollY;
 }
 
 window.addEventListener("scroll", () => {
   // A scroll this page made to keep the place is not the reader moving.
-  if (pin.adjusting) pin.adjusting = false;
-  else setPin();
+  if (window.scrollY !== pin.scrollY) setPin();
 }, { passive: true });
 
-const cardSizes = new ResizeObserver(() => keepPlace());
+const cardSizes = new ResizeObserver(() => {
+  keepPlace();
+  scheduleFeed();
+});
 
 function feedCard(at) {
   const q = state.cards[at];
@@ -1819,38 +1892,45 @@ function feedCard(at) {
   el.innerHTML = cardHead(q) + cardBody(q);
   updateSolutionVisibility(el);
   // Keep the current card in place before reading its position after content loads.
-  fillCard(el, q).then(() => {
-    if (!el.isConnected) return;
+  fillCard(el, q).then(loaded => {
+    if (!loaded || !el.isConnected) return;
+    el.style.minHeight = "";
     keepPlace();
-    onFeedScroll();
+    scheduleFeed();
   });
+  feed.mounted.add(el);
   cardSizes.observe(el);
   return el;
 }
 
-function appendCards() {
-  const until = Math.min(state.cards.length, feed.end + BATCH);
-  const cards = $("cards");
-  for (let at = feed.end; at < until; at++) cards.append(feedCard(at));
-  feed.end = until;
-  $("sentinel").hidden = feed.end >= state.cards.length;
+function rememberCard(card) {
+  if (!card.exportContent) return;
+  feed.positions.set(card.dataset.qid, {
+    tab: card.querySelector('[role="tab"][aria-selected="true"]').dataset.solutionTab,
+    folds: solutionFolds(card),
+  });
 }
 
-// The cards before the first one shown, keeping the reader's place.
-function prependCards() {
-  const from = Math.max(0, feed.start - BATCH);
-  const cards = $("cards");
-  const anchor = cards.firstElementChild;
-  const before = anchor.getBoundingClientRect().top;
-  const batch = document.createDocumentFragment();
-  for (let at = from; at < feed.start; at++) batch.append(feedCard(at));
-  cards.prepend(batch);
-  feed.start = from;
-  if (!pin.el) {
-    pin.el = anchor;
-    pin.top = before;
-  }
-  keepPlace();
+function unmountCard(card) {
+  const spacer = document.createElement("div");
+  spacer.className = "feed-spacer";
+  spacer.dataset.at = card.dataset.at;
+  spacer.style.height = card.getBoundingClientRect().height + "px";
+  rememberCard(card);
+  cardSizes.unobserve(card);
+  disposeSolutionNavigation(card);
+  disposeImageViews(card);
+  feed.mounted.delete(card);
+  if (pin.el === card) pin.el = spacer;
+  card.replaceWith(spacer);
+}
+
+function mountCard(spacer) {
+  const card = feedCard(Number(spacer.dataset.at));
+  card.style.minHeight = spacer.style.height;
+  if (pin.el === spacer) pin.el = card;
+  spacer.replaceWith(card);
+  return card;
 }
 
 // Scrolls to a card, laying the list out again when it is not near.
@@ -1864,12 +1944,11 @@ function scrollToCard(at) {
       if (card) updateSolutionVisibility(card);
     }
   }
-  if (at < feed.start || at > feed.end + BATCH) {
-    renderFeed(at);
+  if (at < feed.start || at >= feed.end || Math.abs(at - state.index) > 2) {
+    renderFeed(at, true);
     return;
   }
-  while (at >= feed.end) appendCards();
-  const el = $(`card-${state.cards[at].id}`);
+  const el = $(`card-${state.cards[at].id}`) || mountCard($("cards").children[at - feed.start]);
   if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - headerBottom() - 14, behavior: "smooth" });
 }
 
@@ -2433,6 +2512,7 @@ function printQuestion(card) {
   if (solutionHidden(card)) return;
   const printable = [];
   for (const content of card.querySelectorAll(".solution-content")) {
+    ensureSolution(card, content.dataset.solutionContent);
     const markdown = content.querySelector(".md");
     if (!markdown?.textContent.trim()) continue;
     printable.push({ content, hidden: content.hidden });
@@ -2954,7 +3034,7 @@ function saveReaderPosition() {
   const value = {
     tab: r.panel.querySelector('[aria-selected=true]').dataset.solutionTab,
     left: r.question.scrollTop, right: r.panel.scrollTop, page: scrollY, bounded,
-    folds: [...r.card.querySelectorAll('.q-steps > details.step')].map(el => el.open),
+    folds: solutionFolds(r.card),
   };
   const all = readerBookmarks();
   delete all[r.key];
@@ -2991,7 +3071,8 @@ document.addEventListener('scroll', (event) => {
     box.toggleAttribute('data-scroll-end', box.scrollLeft + box.clientWidth >= box.scrollWidth - 2);
   }
 }, { capture: true, passive: true });
-function prepareReaderExperience(card, q) {
+const readerKey = q => `${q.id}:${q.v || ''}:${lang}:`;
+function prepareReaderExperience(card, q, saved) {
   if (!card.classList.contains('reader')) return;
   card.querySelectorAll('.reader-context, .question-peek').forEach(el => el.remove());
   const panel = card.querySelector('.solution-panel');
@@ -3035,48 +3116,44 @@ function prepareReaderExperience(card, q) {
   dialog.close = (value) => { closeDialog(value); restoreQuestion(); };
   dialog.querySelector('button').onclick = () => dialog.close();
   dialog.addEventListener('close', restoreQuestion);
-  const navigation = solutionNavigation.get(panel);
-  if (navigation) {
-    const menu = navigation.tools.querySelector('.step-menu-items');
-    const label = document.createElement('label');
-    label.className = 'step-jump-label';
-    label.textContent = readerText('Jump to step', '跳转步骤');
-    const select = document.createElement('select');
-    select.className = 'step-jump';
-    select.setAttribute('aria-label', label.textContent);
-    select.append(new Option(readerText('Choose a section', '选择步骤或结论'), ''));
-    navigation.sections.forEach((section, i) => select.append(new Option(readingText(section.querySelector('summary')), String(i))));
-    label.append(select);
-    menu.querySelector('.step-jump-label')?.remove();
-    menu.append(label);
-    select.onchange = () => {
-      if (select.value === '') return;
-      const section = navigation.sections[Number(select.value)];
-      section.open = true;
-      select.closest('details').open = false;
-      const bounded = readerBounded(panel);
-      const top = (bounded ? panel.getBoundingClientRect().top + navigation.tabs.offsetHeight : readerContentTop(panel)) + navigation.tools.offsetHeight + 8;
-      const scroller = bounded ? panel : document.scrollingElement;
-      scroller.scrollTop += section.getBoundingClientRect().top - top;
-      navigation.pinned = section;
-      navigation.pinnedScroll = scroller.scrollTop;
-      navigation.tools.querySelector('[data-current-step-toggle]').focus({ preventScroll: true });
-      select.value = '';
-      scheduleSolutionNavigation();
-    };
-  }
   restorePaneWidth(card);
-  // Preserve the bookmark key used for the page language.
-  const key = `${q.id}:${q.v || ''}:${lang}:`;
-  const saved = readerBookmarks()[key];
+  const key = readerKey(q);
   const r = activeReader = { card, panel, question, context, dialog, key, ready: false };
-  if (saved && !solutionHidden(card) && ['answer', 'detailed', 'grading'].includes(saved.tab)) {
-    const tab = panel.querySelector(`[data-solution-tab="${saved.tab}"]`);
-    if (tab && !tab.hidden) selectSolutionTab(tab);
-    if (Array.isArray(saved.folds)) card.querySelectorAll('.q-steps > details.step').forEach((fold, i) => {
-      if (typeof saved.folds[i] === 'boolean') fold.open = saved.folds[i];
-    });
-  }
+  restoreReaderPosition(r, saved);
+}
+
+function prepareStepJump(panel, navigation) {
+  const menu = navigation.tools.querySelector('.step-menu-items');
+  const label = document.createElement('label');
+  label.className = 'step-jump-label';
+  label.textContent = readerText('Jump to step', '跳转步骤');
+  const select = document.createElement('select');
+  select.className = 'step-jump';
+  select.setAttribute('aria-label', label.textContent);
+  select.append(new Option(readerText('Choose a section', '选择步骤或结论'), ''));
+  navigation.sections.forEach((section, i) => select.append(new Option(readingText(section.querySelector('summary')), String(i))));
+  label.append(select);
+  menu.querySelector('.step-jump-label')?.remove();
+  menu.append(label);
+  select.onchange = () => {
+    if (select.value === '') return;
+    const section = navigation.sections[Number(select.value)];
+    section.open = true;
+    select.closest('details').open = false;
+    const bounded = readerBounded(panel);
+    const top = (bounded ? panel.getBoundingClientRect().top + navigation.tabs.offsetHeight : readerContentTop(panel)) + navigation.tools.offsetHeight + 8;
+    const scroller = bounded ? panel : document.scrollingElement;
+    scroller.scrollTop += section.getBoundingClientRect().top - top;
+    navigation.pinned = section;
+    navigation.pinnedScroll = scroller.scrollTop;
+    navigation.tools.querySelector('[data-current-step-toggle]').focus({ preventScroll: true });
+    select.value = '';
+    scheduleSolutionNavigation();
+  };
+}
+
+function restoreReaderPosition(r, saved) {
+  const { card, question, panel } = r;
   requestAnimationFrame(() => requestAnimationFrame(() => {
     if (activeReader !== r || !card.isConnected) return;
     if (saved && saved.bounded === readerBounded(panel)) {

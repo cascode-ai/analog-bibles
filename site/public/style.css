@@ -358,9 +358,7 @@ details.grading summary { cursor: pointer; color: var(--muted); font-size: 13px;
 .feed { display: grid; gap: 16px; }
 .feed #cards { display: grid; gap: 16px; }
 .feed .item .cols { margin-inline: auto; }
-.feed .earlier { justify-self: center; }
-.feed .earlier[hidden], .feed .sentinel[hidden] { display: none; }
-.feed .sentinel { height: 1px; }
+@media print { .feed-spacer { display: none; } }
 
 /* The worked solution, under the short reference answer. */
 .steps-sol { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border); }
