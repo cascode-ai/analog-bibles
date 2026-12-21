@@ -156,6 +156,38 @@ test('Study mode keeps solutions hidden until each question is revealed', { time
   assert.deepEqual(b.errors, []);
 });
 
+test('single-question navigation warms only filtered neighbors and reuses sanitized content', async t => {
+  const b = await startBrowser();
+  t.after(() => b.close());
+  await b.cdp('Page.addScriptToEvaluateOnNewDocument', { source: `
+    Object.defineProperty(navigator, 'connection', { value: { saveData: true } });
+  ` });
+  await b.open('/browse?scope=razavi&id=R194&lang=en');
+  await b.waitFor('activeReader?.ready');
+  const requests = () => b.requests.filter(r => r.path.startsWith('/b/') && r.path.endsWith('.json'))
+    .map(r => r.path.split('/').pop().split('.')[0]).sort();
+  assert.deepEqual(requests(), ['R194'], 'data saver skips speculative requests');
+  await b.evaluate(`
+    navigator.connection.saveData = false;
+    const originalRender = renderMarkdown;
+    const rendered = [];
+    renderMarkdown = text => { rendered.push(text); return originalRender(text); };
+    setSearch('Razavi 4.17(b)');
+  `);
+  await b.waitFor('activeReader?.ready && rendered.length > 0');
+  assert.deepEqual(requests(), ['R192', 'R194', 'R196']);
+  await b.evaluate('const warmed = rendered.slice(); $("next").click()');
+  await b.waitFor('activeReader?.ready && activeReader.card.dataset.qid === "R196"');
+  assert.equal(await b.evaluate('warmed.includes($("item").exportContent.question)'), true);
+  assert.equal(await b.evaluate('rendered.filter(s => s === $("item").exportContent.question).length'), 1);
+  assert.equal(await b.evaluate('document.querySelector("#search-matches [aria-current]").dataset.searchId'), 'R196');
+  await b.evaluate('$("prev").click()');
+  await b.waitFor('activeReader?.ready && activeReader.card.dataset.qid === "R194"');
+  assert.equal(await b.evaluate('rendered.includes($("item").exportContent.question)'), false);
+  assert.deepEqual(requests(), ['R192', 'R194', 'R196']);
+  assert.deepEqual(b.errors, []);
+});
+
 test('responsive reading context, navigation and bookmarks', { timeout: 120000 }, async t => {
   const b = await startBrowser();
   t.after(() => b.close());
@@ -276,26 +308,26 @@ test('responsive reading context, navigation and bookmarks', { timeout: 120000 }
   });
   await t.test('pane preference survives navigation and dark mobile surfaces remain bounded', async () => {
     await b.viewport(1440,960);
+    // Gate the request before the first card can prefetch its neighbor.
+    const { identifier } = await b.cdp('Page.addScriptToEvaluateOnNewDocument', { source: `
+      const realFetch = window.fetch;
+      const gate = new Promise(resolve => { window.__releaseR002 = resolve; });
+      window.r002Requests = [];
+      window.fetch = async (url, options) => {
+        if (String(url).startsWith('/b/R002.') && url.endsWith('.json')) {
+          window.r002Requests.push(options?.priority);
+          await gate;
+        }
+        return realFetch(url, options);
+      };
+    ` });
+    await b.open('/browse?scope=razavi&id=R001&lang=zh');
+    await b.cdp('Page.removeScriptToEvaluateOnNewDocument', { identifier });
     await ready();
     assert.equal(await b.evaluate('activeReader?.card.dataset.qid'), 'R001');
+    assert.deepEqual(await b.evaluate('r002Requests'), ['low']);
     await b.evaluate('sessionStorage.removeItem("ab.reader.positions")');
     await b.evaluate('resizePanes(document.querySelector(".pane-resizer"),48)');
-    await b.evaluate(`(() => {
-      const originalFetch = window.fetch.bind(window);
-      let release;
-      window.__releaseR002 = () => {
-        window.fetch = originalFetch;
-        release?.();
-      };
-      window.fetch = (input, init) => {
-        const url = typeof input === "string" ? input : input?.url || "";
-        if (/\\/(?:b|q)\\/R002[./]/.test(url)) {
-          window.fetch = originalFetch;
-          return new Promise((resolve) => { release = resolve; }).then(() => originalFetch(input, init));
-        }
-        return originalFetch(input, init);
-      };
-    })()`);
     try {
       await click('#next');
       await b.waitFor('document.querySelector("#item")?.dataset.qid==="R002"');
@@ -304,6 +336,7 @@ test('responsive reading context, navigation and bookmarks', { timeout: 120000 }
       assert.equal(loading.activeKey, null);
       assert.equal(loading.ready, false);
       assert.equal(loading.value, '48');
+      assert.deepEqual(await b.evaluate('r002Requests'), ['low'], 'navigation reuses the pending prefetch');
     } finally {
       await b.evaluate('window.__releaseR002?.(); delete window.__releaseR002');
     }
