@@ -11,4 +11,4 @@ $v_o/v_i = -3.53$; $T_0 \approx 1.00$ ns, $f_{-3\text{dB}} \approx 159$ MHz.
 
 ## Grading notes
 
-+2: gain ≈ −3.5 (±5%) and $f_{-3\text{dB}}$ ≈ 150–170 MHz with both zero-value resistances reduced by degeneration. +1: one resistance slightly off (e.g., $R_{gs0}$ taken as $R_S$, giving ≈ 107 MHz) with the rest right. 0: gain right, bandwidth computed as for the undegenerated stage. −2 (asserted as fact): degeneration claimed to lower the bandwidth, gain $-g_mR_L$ unchanged, or a non-inverting gain.
++2: gain ≈ −3.5 (±5%) and $f_{-3\text{dB}}$ ≈ 150–170 MHz with both zero-value resistances reduced by degeneration. +1: one resistance slightly off (e.g., $R_{gs0}$ taken as $R_S$, giving ≈ 110 MHz) with the rest right. 0: gain right, bandwidth computed as for the undegenerated stage. −2 (asserted as fact): degeneration claimed to lower the bandwidth, gain $-g_mR_L$ unchanged, or a non-inverting gain.
