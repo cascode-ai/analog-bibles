@@ -6,7 +6,7 @@
 
 AI 参与起草解答。维护者在审阅台检查题目与解答，确认通过后再批量上传批准记录。批量上传发布的是维护者已经作出的决定。部分历史记录里的本地占位账号来自这套批量上传流程。
 
-批准对应整道题的特定版本，涵盖题干、答案、评分说明、译文及配图等题目目录内的文件。目录中任一文件新增、删除或更改，都会使原批准失效。当前版本有有效批准时，题头会省略「未审核」标签。审核由项目维护者完成，内容仍可能有误。发现问题可以使用题目旁的「反馈此题」。
+批准对应整道题的特定版本，涵盖题干、答案、评分说明、译文及配图等题目目录内的文件。目录中任一文件新增、删除或更改，都会使原批准失效。当前版本有有效批准时，题目最下方会显示审核人和协助审核的 AI，题头省略「未审核」标签。审核由项目维护者完成，内容仍可能有误。发现问题可以使用题目旁的「反馈此题」。
 
 ## How review works
 
@@ -14,7 +14,7 @@ AI 参与起草解答。维护者在审阅台检查题目与解答，确认通�
 
 AI helps draft the solutions. A maintainer checks the problem and solution in the review workbench, then uploads the approval records in batches. The upload publishes decisions the maintainer has already made. Some historical records retain a local placeholder account from that batch workflow.
 
-Each approval covers a specific version of the whole problem, including its statement, answers, grading notes, translations, figures, and other files in the problem folder. Adding, removing, or changing any file invalidates the approval. The reader omits the “Unreviewed” label when the current version has a valid approval. The review is performed by a project maintainer, and errors can still remain. Use “Report a problem” on the question to flag an error.
+Each approval covers a specific version of the whole problem, including its statement, answers, grading notes, translations, figures, and other files in the problem folder. Adding, removing, or changing any file invalidates the approval. When the current version has a valid approval, the reader names the reviewer and the assisting AI below the question, and omits the “Unreviewed” label. The review is performed by a project maintainer, and errors can still remain. Use “Report a problem” on the question to flag an error.
 
 ## 审核清单
 
@@ -76,6 +76,6 @@ Each approval covers a specific version of the whole problem, including its stat
 
 `npm run review:check` 遍历三本教材的题目，按教材、章节及总计输出四类**有效状态**数量。无效记录（包括不存在的题目）输出具体错误并以退出码 1 结束。失效批准计入 `UNREVIEWED`。
 
-`npm run build` 共用同一校验逻辑，将有效状态放入构建索引的 `reviewStatus`，不公开内部批准身份和哈希。无效单条记录会报告警告并按未审核处理，保证内容变化后仍可发布带标签的页面；清单缺失、非法 JSON 或顶层版本错误会阻止构建，以免静默忽略配置错误。完整与轻量索引均参与原有内容哈希缓存，状态变化会更新索引地址。
+`npm run build` 共用同一校验逻辑，将有效状态放入构建索引的 `reviewStatus`。有效批准的题目另在 `review` 中公开审核人（`by`）和协助审核的 AI（`ai`）；含邮箱的占位账号和哈希不公开。无效单条记录会报告警告并按未审核处理，保证内容变化后仍可发布带标签的页面；清单缺失、非法 JSON 或顶层版本错误会阻止构建，以免静默忽略配置错误。完整与轻量索引均参与原有内容哈希缓存，状态变化会更新索引地址。
 
-题目卡片顶部编号旁，除有效 `APPROVED` 外均显示小型中性色“未审核”（英文为 `Unreviewed`）。版本化题包成功加载时，有效批准的题目省略标签。回退到未绑定版本的内容时显示「版本未核实」。缺失 `reviewStatus` 的旧索引同样默认显示未审核。标签表示整道题的审核状态，在原题、参考答案、详细步骤和评分说明之间切换时保持可见；没有详细步骤的题目也显示。各部分均属于同一审核范围。不显示原来的来源说明，不改答案正文和双栏布局。
+题目卡片顶部编号旁，除有效 `APPROVED` 外均显示小型中性色“未审核”（英文为 `Unreviewed`）。版本化题包成功加载时，有效批准的题目省略标签，并在题目最下方显示“某某 审核 · 某 AI 协助”；没有可公开姓名的历史记录只显示“已审核”。回退到未绑定版本的内容时显示「版本未核实」。缺失 `reviewStatus` 的旧索引同样默认显示未审核。标签表示整道题的审核状态，在原题、参考答案、详细步骤和评分说明之间切换时保持可见；没有详细步骤的题目也显示。各部分均属于同一审核范围。不显示原来的来源说明，不改答案正文和双栏布局。

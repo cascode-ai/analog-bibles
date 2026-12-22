@@ -67,6 +67,15 @@ export function evaluateReview(record, hashes) {
   return result(record.status);
 }
 
+// Names shown on the page for a valid approval. Placeholder accounts from the
+// old batch upload are email addresses, which are never published.
+export function reviewCredit(record) {
+  const { reviewer, agent } = record.humanApproval;
+  const by = reviewer.includes("@") ? "" : reviewer.trim();
+  const ai = !agent || agent.trim() === "none" || agent.includes("@") ? "" : agent.trim();
+  return { ...(by && { by }), ...(ai && { ai }) };
+}
+
 export function scanReviews(root) {
   const manifest = JSON.parse(fs.readFileSync(path.join(root, "review-status.json"), "utf8"));
   if (!object(manifest) || manifest.schemaVersion !== 1 || !object(manifest.records)) throw new Error("Invalid review-status.json schema");
@@ -88,6 +97,7 @@ export function scanReviews(root) {
       const review = evaluateReview(manifest.records[id], hashes);
       if (!fs.existsSync(dir)) review.errors.push("Question directory missing");
       if (review.errors.length) review.status = "UNREVIEWED";
+      if (review.status === "APPROVED") review.credit = reviewCredit(manifest.records[id]);
       questions.set(id, review);
       errors.push(...review.errors.map((message) => `${id}: ${message}`));
       const chapter = exercises[id]?.ch ?? "unknown";

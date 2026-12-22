@@ -137,6 +137,39 @@ test("categorized feedback pre-fills a GitHub Issue for approved and unreviewed 
   assert.deepEqual(b.errors, []);
 });
 
+test("approved questions name the reviewer and the assisting AI", { timeout: 60000 }, async t => {
+  const b = await startBrowser();
+  t.after(() => b.close());
+  for (const [url, width, both, person, neither] of [
+    ["/browse?id=R001&lang=zh", 320, "Zhishuai Zhang 审核 · Claude Opus 5.6 [extra] 协助", "Zhishuai Zhang 审核", "已审核"],
+    ["/browse?id=R001&lang=en", 1440, "Reviewed by Zhishuai Zhang with Claude Opus 5.6 [extra]", "Reviewed by Zhishuai Zhang", "Reviewed"],
+  ]) {
+    await b.viewport(width, 844);
+    await b.open(url);
+    const texts = await b.evaluate(`[
+      {reviewStatus:"APPROVED", review:{by:"Zhishuai Zhang", ai:"Claude Opus 5.6 [extra]"}},
+      {reviewStatus:"APPROVED", review:{by:"Zhishuai Zhang"}},
+      {reviewStatus:"APPROVED", review:{}},
+      {reviewStatus:"APPROVED"},
+      {reviewStatus:"UNREVIEWED", review:{by:"Zhishuai Zhang"}},
+      {reviewStatus:"APPROVED", review:{by:"<b>x</b>"}},
+    ].map(change => {
+      const q = {...state.all[0], review: undefined, ...change};
+      const el = document.createElement("div"); el.innerHTML = cardHead(q) + cardBody(q);
+      const credit = el.querySelector(".cols + .card-foot > .reviewed-by");
+      return credit && (credit.children.length ? "markup" : credit.textContent);
+    })`);
+    assert.deepEqual(texts.slice(0, 5), [both, person, neither, neither, null]);
+    assert.notEqual(texts[5], "markup");
+    await b.evaluate('(async () => { Object.assign(state.cards[state.index], {reviewStatus:"APPROVED", review:{by:"Zhishuai Zhang", ai:"Claude Opus 5.6 [extra]"}}); await renderItem(); })()');
+    assert.equal(await b.evaluate('document.querySelector("#item .reviewed-by").textContent'), both);
+    assert.equal(await b.evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
+  }
+  assert.equal(await b.evaluate('state.all.some(q => JSON.stringify(q.review ?? "").includes("@"))'), false);
+  assert.equal(await b.evaluate('state.all.some(q => q.reviewStatus === "APPROVED" && q.review?.by && q.review.ai)'), true);
+  assert.deepEqual(b.errors, []);
+});
+
 test("a missing question bundle keeps fallback readable without claiming its review or release", { timeout: 60000 }, async t => {
   const b = await startBrowser();
   t.after(() => b.close());
@@ -165,6 +198,7 @@ test("a missing question bundle keeps fallback readable without claiming its rev
     await b.open("/browse?id=R006&scope=razavi&view=" + view + "&lang=" + lang);
     const card = 'document.querySelector("[data-qid=R006]")';
     assert.equal(await b.evaluate(card + '.querySelector(".head .review-status").textContent'), label);
+    assert.equal(await b.evaluate(card + '.querySelector(".card-foot")'), null);
     assert.equal(await b.evaluate(card + '.querySelector(".q-answer").lang'), lang);
     assert.equal(await b.evaluate(card + '.dataset.contentVersion ?? null'), null);
     assert.equal(await b.evaluate(card + '.querySelector(".question-panel img").getAttribute("src").startsWith("/q/R006/")'), true);

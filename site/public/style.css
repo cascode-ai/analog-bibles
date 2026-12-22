@@ -376,7 +376,6 @@ details.grading summary { cursor: pointer; color: var(--muted); font-size: 13px;
 /* "n / total": the number is a box to type into; « » step by chapter. */
 .steps .position { display: inline-flex; align-items: center; gap: 4px; min-width: 0; padding: 0 4px; }
 .steps .position-label { color: var(--muted); font-size: 11px; white-space: nowrap; }
-.steps .nav-label { font-size: 11px; white-space: nowrap; }
 .steps #goto {
   height: 30px; padding: 0 4px; text-align: center;
   border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text);
@@ -386,8 +385,6 @@ details.grading summary { cursor: pointer; color: var(--muted); font-size: 13px;
 .steps #total { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .steps button:disabled { opacity: .4; color: var(--muted); cursor: not-allowed; background: var(--surface-muted); }
 .steps button:disabled:hover { border-color: var(--border-strong); }
-.steps .chapter { min-width: 4.5em; color: var(--muted); font-size: 12px; white-space: nowrap; }
-.steps .chapter:empty { display: none; }
 @media (max-width: 600px) {
   .steps { flex-wrap: wrap; justify-content: flex-end; }
   .steps button { padding: 0 8px; min-width: 34px; }
@@ -470,7 +467,7 @@ figure.diagram figcaption { margin-top: 4px; color: var(--muted); font-size: 12p
 .solution-tablist button:hover { color: var(--text); background: var(--surface-muted); }
 .solution-tablist button[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
 .solution-tablist button[hidden], .solution-content[hidden] { display: none; }
-.solution-tabs .tab-steps { display: block; color: var(--muted); font-size: 11px; font-weight: 400; }
+.solution-tabs .tab-steps { margin-inline-start: 6px; color: var(--muted); font-size: 12px; font-weight: 400; }
 .solution-tabs .tab-steps:empty { display: none; }
 .solution-tablist button:focus-visible, .solution-content:focus-visible, .solution-content summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 3px; }
 .solution-content { min-width: 0; padding-bottom: 12px; font-size: 16px; line-height: 1.75; }
@@ -509,7 +506,7 @@ figure.diagram figcaption { margin-top: 4px; color: var(--muted); font-size: 12p
 .pane-resizer { display: none; }
 @media (min-width: 1000px) and (min-height: 600px) {
   .single-reading .solution-tabs { position: sticky; top: 0; z-index: 2; }
-  .single-reading .pane-resizer { display: block; cursor: col-resize; touch-action: none; border-left: 1px solid var(--border); }
+  .single-reading .pane-resizer { display: block; cursor: col-resize; touch-action: none; }
   .single-reading .pane-resizer:hover, .single-reading .pane-resizer:focus-visible { background: var(--accent-soft); outline: 1px solid var(--accent); }
   .single-reading .reader .solution-panel { border-left: 0; padding-left: 16px; }
 }
@@ -577,6 +574,9 @@ figure.diagram figcaption { margin-top: 4px; color: var(--muted); font-size: 12p
 }
 
 .review-status { display: inline-block; margin-inline-start: 3px; padding: 1px 4px; border: 1px solid var(--border); border-radius: 3px; color: var(--muted); font-size: 10px; font-weight: 400; line-height: 1.3; vertical-align: middle; white-space: nowrap; }
+/* Who approved this version, below the question and its solution. */
+.card-foot { flex: none; margin-top: 14px; padding: 8px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+.feed .item .card-foot { max-width: 60rem; margin-inline: auto; }
 .revision-history { color: var(--muted); font-size: 12px; white-space: nowrap; }
 .head .revision-history:is(:hover, :focus-visible) { color: var(--text); }
 .missing-question :is(.toolbar, .sidebar-shell) { display: none; }
@@ -717,7 +717,6 @@ figure.diagram figcaption { margin-top: 4px; color: var(--muted); font-size: 12p
 .navigation-quick-actions .btn { min-height: 44px; }
 .shortcuts-dialog { width: min(32rem, calc(100% - 24px)); border-radius: 12px; }
 .solution-tablist { display: flex; flex: 0 1 auto; gap: inherit; min-width: 0; }
-.solution-tabs { flex-wrap: wrap; }
 .solution-tabs .feedback-open {
   align-self: center;
   justify-content: center;
@@ -886,7 +885,6 @@ figure.diagram figcaption { margin-top: 4px; color: var(--muted); font-size: 12p
   .toolbar .steps button { width: 44px; height: 44px; min-width: 0; padding: 0; justify-content: center; }
   .steps .position { justify-content: center; padding: 0; gap: 2px; }
   .steps #goto { min-width: 0; height: 40px; font-size: 16px; }
-  .steps .chapter, .steps #random { display: none; }
   .navigation-quick-actions { display: block; }
   .dialog-head { padding: 8px 12px; }
   .dialog-close { width: 44px; height: 44px; }
@@ -1166,7 +1164,6 @@ body { background: var(--bg); }
 .toolbar .steps button { min-width: 36px; height: 34px; padding-inline: 8px; justify-content: center; }
 .toolbar .steps .position { padding-inline: 6px; }
 .toolbar .steps .position-label { font-size: 11px; }
-.toolbar .steps #prev-ch, .toolbar .steps #next-ch { min-width: 36px; }
 .toolbar .steps #goto { height: 30px; }
 .toolbar .steps :is(#prev, #next) { font-size: 18px; }
 .solution-tablist button[aria-selected="true"] { background: var(--oxide-soft); }
@@ -1181,58 +1178,6 @@ body { background: var(--bg); }
 .solution-content details.step + details.step { margin-top: 1.65em; }
 .solution-content details.result-section { margin-top: 1.8em; }
 
-/* Distraction-free reading is an explicit action, distinct from opening a
-   single question. It does not change saved directory or split preferences. */
-#reader-focus[hidden] { display: none; }
-.distraction-free #reader-focus { color: var(--accent); background: var(--accent-soft); }
-body.distraction-free { --top-h: 0px; --foot-h: 0px; }
-.distraction-free .top, .distraction-free .site-foot, .distraction-free .sidebar-shell { display: none; }
-body.distraction-free .layout { grid-template-columns: minmax(0, 1fr); max-width: 90rem; }
-.distraction-free .mobile-nav-trigger { display: inline-flex; }
-.distraction-free #reading-view { display: none; }
-.distraction-free .toolbar { top: 0; }
-.distraction-free .toolbar {
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) 44px;
-  align-items: center;
-  min-height: 44px;
-  margin: 0;
-  padding: 0;
-  border-bottom: 1px solid var(--border);
-}
-.distraction-free .toolbar-main { display: none; }
-.distraction-free .toolbar-nav { display: contents; margin: 0; }
-.distraction-free .toolbar-nav > * { display: none; }
-.distraction-free .toolbar-nav #prev,
-.distraction-free .toolbar-nav #next {
-  display: inline-flex;
-  grid-row: 1;
-  width: 44px;
-  height: 44px;
-  min-width: 44px;
-  padding: 0;
-  align-items: center;
-  justify-content: center;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: var(--accent);
-  font-size: 24px;
-}
-.distraction-free .toolbar-nav #prev { grid-column: 1; justify-self: start; }
-.distraction-free .toolbar-nav #next { grid-column: 3; justify-self: end; }
-.distraction-free .toolbar-nav #prev:hover,
-.distraction-free .toolbar-nav #next:hover { background: var(--accent-soft); }
-.distraction-free .reader-context { bottom: max(8px, env(safe-area-inset-bottom)); }
-.distraction-free .reader button,
-.distraction-free .reader summary,
-.distraction-free .reader .export-menu,
-.distraction-free .reader .image-download,
-.distraction-free .reader .solution-tabs,
-.distraction-free .reader .solution-tools,
-.distraction-free .reader .image-controls { display: none !important; }
-.distraction-free .reader .solution-tabs { display: block !important; }
-.distraction-free .reader .solution-tablist button { display: inline-flex !important; }
 .solution-tools { border: 0; border-bottom: 1px solid var(--border); border-radius: 0; box-shadow: none; }
 .solution-tools::before { content: none; }
 .single-reading .solution-tabs { border: 0; border-bottom: 1px solid var(--border-strong); border-radius: 0; }
@@ -1259,11 +1204,7 @@ figure.diagram .pic { box-shadow: none; }
   .toolbar { border-bottom: 0; }
   .top { gap: 6px; }
   .toolbar .steps button { width: 44px; height: 44px; padding: 0; }
-  .toolbar .steps :is(#prev-ch, #next-ch) { width: 48px; gap: 1px; flex-direction: column; line-height: 1.1; }
-  .toolbar .steps .nav-label { font-size: 10px; white-space: normal; }
   .toolbar .steps #goto { height: 40px; }
-  .distraction-free .toolbar .steps { grid-template-columns: 44px minmax(0, 1fr) 44px; }
-  .distraction-free #prev-ch, .distraction-free #next-ch { display: none; }
 }
 @media (max-width: 360px) {
   .brand-name { font-size: 13px; }
@@ -1344,25 +1285,6 @@ figure.diagram .pic { box-shadow: none; }
   border: 1px solid var(--control-border);
   border-radius: var(--control-radius);
   background: var(--control-fill);
-  color: var(--accent);
-}
-
-body:not(.distraction-free) .toolbar {
-  padding: 6px 8px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  box-shadow: var(--shadow-sm);
-}
-
-body:not(.distraction-free) .toolbar :is(#prev, #next):enabled {
-  --button-border: var(--control-border);
-  --button-fill: var(--control-fill);
-  --button-ink: var(--accent);
-}
-
-body:not(.distraction-free) .toolbar :is(#prev, #next):enabled:hover {
-  background: var(--accent-soft);
   color: var(--accent);
 }
 
@@ -1448,7 +1370,7 @@ body:not(.distraction-free) .toolbar :is(#prev, #next):enabled:hover {
 
 /* One quiet strip of controls instead of a row of boxes. */
 :root { --button-shadow: none; }
-.toolbar { border: 0; background: none; box-shadow: none; padding-inline: 0; --button-fill: transparent; --button-border: transparent; }
+.toolbar { border: 0; background: var(--bg); box-shadow: none; padding-inline: 0; --button-fill: transparent; --button-border: transparent; }
 #sidebar-toggle { --button-fill: transparent; }
 .toolbar .btn, .toolbar .toolbar-main .btn, .toolbar .steps button { color: var(--muted); }
 .toolbar .steps :is(#prev, #next) { border-color: transparent; background: transparent; }
@@ -1495,13 +1417,50 @@ body:not(.distraction-free) .toolbar :is(#prev, #next):enabled:hover {
 .study-prompt { color: var(--muted); }
 .study-prompt p { margin: 0 0 8px; }
 .solution-tabs [data-hide-solution] { align-self: center; }
-.distraction-free .reader :is([data-reveal-solution], [data-hide-solution]:not([hidden])) {
-  display: inline-flex !important;
-}
 @media print {
   .solution-panel .study-prompt, .solution-tabs [data-hide-solution] { display: none !important; }
 }
 .question-panel .simulation-link { display: inline-flex; margin-top: 12px; text-decoration: none; }
+
+/* Wider screens: one row, reading controls on the left and the pager centred.
+   Every control has the same height, text size and spacing. */
+@media (min-width: 601px) {
+  .toolbar { display: grid; grid-template-columns: minmax(max-content, 1fr) auto minmax(0, 1fr); gap: 12px; padding-block: 6px; border-bottom: 1px solid var(--border); }
+  .toolbar-main { gap: 2px; margin-inline-start: -10px; }
+  .toolbar-nav { gap: 6px; margin: 0; }
+  .toolbar :is(.btn, .steps button) { min-width: 0; height: 34px; min-height: 0; padding: 0 10px; font-size: 13px; line-height: 1; white-space: nowrap; }
+  .toolbar .steps :is(#prev, #next) { width: 34px; padding: 0; border-color: var(--control-border); background: var(--control-fill); font-size: 20px; }
+  .toolbar .steps :is(#prev, #next):hover:enabled { border-color: var(--control-border-hover); color: var(--accent); }
+  .toolbar .steps .position { gap: 6px; padding: 0 2px; font-size: 13px; }
+  .toolbar .steps #total { font-size: 13px; }
+  .toolbar .steps #goto { height: 34px; }
+  .toolbar .steps .position-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (min-width: 1000px) and (min-height: 600px) {
+  .single-reading .toolbar { padding-block: 0 6px; }
+  .single-reading .reader { padding-bottom: 0; }
+}
+/* Beside the directory the row starts after its collapse button. */
+@media (min-width: 1200px) { .toolbar-main { margin-inline-start: 6px; } }
+/* The Contents drawer adds what the toolbar leaves out; phones get the rest too. */
+@media (min-width: 601px) {
+  .navigation-quick-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .navigation-quick-actions [data-proxy] { display: none; }
+}
+
+/* The solution tabs and their buttons share one row at every width. */
+.solution-tabs { container: solution-tabs / inline-size; align-items: center; }
+.solution-tablist { overflow: auto hidden; scrollbar-width: none; }
+.solution-tablist button { flex: none; white-space: nowrap; }
+.solution-tabs .btn { flex: none; white-space: nowrap; }
+.solution-tabs .feedback-open { --flag: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 14V2.5h8.5l-2 3.25 2 3.25H3.5'/%3E%3C/svg%3E"); }
+/* Too narrow for its text: the feedback button becomes a flag (the name stays for
+   screen readers and as a tooltip), then the step count goes. */
+@container solution-tabs (max-width: 450px) { .feedback-open:lang(zh) { width: 36px; padding: 0; gap: 0; font-size: 0; } .feedback-open:lang(zh)::before { content: ""; width: 16px; height: 16px; background: currentColor; mask: var(--flag) center / contain no-repeat; } }
+@container solution-tabs (max-width: 565px) { .feedback-open:lang(en) { width: 36px; padding: 0; gap: 0; font-size: 0; } .feedback-open:lang(en)::before { content: ""; width: 16px; height: 16px; background: currentColor; mask: var(--flag) center / contain no-repeat; } }
+@container solution-tabs (max-width: 300px) { .tab-steps:lang(zh) { display: none; } }
+@container solution-tabs (max-width: 475px) { .tab-steps:lang(en) { display: none; } }
+@media (max-width: 600px) { .solution-tablist button:lang(en) { padding-inline: 5px; } }
 
 /* Phones: one compact row (menu, previous, position, next); the other reading
    controls live in the Contents menu. Wide formulas get a little smaller and
@@ -1513,7 +1472,7 @@ body:not(.distraction-free) .toolbar :is(#prev, #next):enabled:hover {
   .toolbar-main .mobile-nav-trigger { width: 44px; height: 44px; min-height: 44px; padding: 0; justify-content: center; font-size: 0; }
   .toolbar-main .mobile-nav-trigger::before { content: ""; width: 18px; height: 14px; background: linear-gradient(currentColor 0 0) 0 0 / 100% 2px no-repeat, linear-gradient(currentColor 0 0) 0 50% / 100% 2px no-repeat, linear-gradient(currentColor 0 0) 0 100% / 100% 2px no-repeat; }
   .toolbar .steps { flex: 1; min-width: 0; grid-template-columns: 44px minmax(0, 1fr) 44px; }
-  .toolbar #prev-ch, .toolbar #next-ch, .steps .position-label { display: none; }
+  .steps .position-label { display: none; }
   .navigation-quick-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .navigation-quick-actions #mobile-random { grid-column: 1 / -1; }
   .md .katex-display > .katex { font-size: 1.05em; }
