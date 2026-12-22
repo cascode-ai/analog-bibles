@@ -538,7 +538,7 @@ test("reading layout and existing browser behavior", { timeout: 300000 }, async 
   await t.test("shareable focus links preserve language, search and lazy loading", async () => {
     const before = b.requests.length;
     await b.open("/browse?scope=razavi&id=R050&view=focus&lang=zh");
-    assert.equal(await b.evaluate('document.getElementById("reading-view").textContent'), "多题");
+    assert.equal(await b.evaluate('document.getElementById("reading-view").textContent'), "滚动浏览");
     assert.equal(await b.evaluate('state.all.some(q => "t" in q)'), false);
     assert.ok(!b.requests.slice(before).some((r) => /\/assets\/search\./.test(r.path)));
     await click('[data-kind="level"][data-key="hard"]');
