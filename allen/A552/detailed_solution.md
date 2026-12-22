@@ -53,7 +53,7 @@ Each differentiator gives the error fed to the next stage exactly the shaping it
 Only the last quantizer's noise reaches the output, so
 
 $$
-NTF_Q(z)=\frac{Y(z)}{Q_3(z)}=(1-z^{-1})^3 ,
+NTF_Q(z)=\left.\frac{Y(z)}{Q_3(z)}\right|_{X(z)=0}=(1-z^{-1})^3 ,
 $$
 
 a triple zero at $z=1$: third-order noise shaping, with a signal transfer function of 1. Iterating the diagram sample by sample with random $X$, $Q_1$, $Q_2$, $Q_3$ reproduces this result to rounding error. Since each stage is a stable first-order loop, the cascade reaches third order without the stability problems of a single third-order loop; the cancellation, however, relies on the analog integrators matching the digital $1-z^{-1}$ filters.

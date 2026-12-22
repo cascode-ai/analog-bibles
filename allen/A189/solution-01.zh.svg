@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 646" role="img" aria-labelledby="title desc" xml:lang="zh">
+<title id="title">A189：带共模反馈（CMFB）的共源共栅差分放大器</title>
+<desc id="desc">带缓冲共模检测与误差放大器的共源共栅差分放大器晶体管级原理图。主级为 M1–M9（M3–M4 栅极由相对节点 S 的 V_BIAS 偏置，M5–M6 栅极接 V_BP2，M9 栅极接 V_B9）；源极跟随器 M_S1、M_S2（偏置电流 I_S1、I_S2）缓冲漏极节点 X 与 v_out 并经两个等值电阻 R_CM 取平均得到 CM；误差差分对 M_C1–M_C2（尾管 M_C5，二极管连接负载 M_C3–M_C4）将 CM 与参考电压 V_REF 比较，由 M_C3 栅漏节点 V_BP 驱动 M7–M8 栅极形成负反馈，强制 I_7 + I_8 = I_9。</desc>
+<rect width="1010" height="646" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+<text x="26" y="34" font-size="18.5" font-weight="700" fill="#17263a">A189：带共模反馈（CMFB）的共源共栅差分放大器</text>
+<rect x="26" y="72" width="380" height="480" rx="8" fill="#f8fafc" fill-opacity="0.45" stroke="#cbd5e1" stroke-width="1.1" stroke-dasharray="5,4"/>
+<text x="216.0" y="64" font-size="12.8" font-weight="600" text-anchor="middle" fill="#475569">共源共栅差分放大器（主级）</text>
+<rect x="426" y="192" width="250" height="360" rx="8" fill="#f8fafc" fill-opacity="0.45" stroke="#cbd5e1" stroke-width="1.1" stroke-dasharray="5,4"/>
+<text x="551.0" y="184" font-size="12.8" font-weight="600" text-anchor="middle" fill="#475569">缓冲共模检测网络</text>
+<rect x="696" y="72" width="288" height="480" rx="8" fill="#f8fafc" fill-opacity="0.45" stroke="#cbd5e1" stroke-width="1.1" stroke-dasharray="5,4"/>
+<text x="840.0" y="64" font-size="12.8" font-weight="600" text-anchor="middle" fill="#475569">CMFB 误差放大器</text>
+<line x1="94" y1="104.0" x2="366" y2="104.0" stroke="#17263a" stroke-width="2.6" stroke-linecap="round"/>
+<text x="230.0" y="96.0" font-size="14.5" text-anchor="middle" fill="#17263a"><tspan font-style="italic">V</tspan><tspan dy="3.2" font-size="10.4">DD</tspan></text>
+<line x1="720" y1="104.0" x2="934" y2="104.0" stroke="#17263a" stroke-width="2.6" stroke-linecap="round"/>
+<text x="827.0" y="96.0" font-size="14.5" text-anchor="middle" fill="#17263a"><tspan font-style="italic">V</tspan><tspan dy="3.2" font-size="10.4">DD</tspan></text>
+<line x1="56" y1="568.0" x2="954" y2="568.0" stroke="#17263a" stroke-width="2.6" stroke-linecap="round"/>
+<text x="505.0" y="587.0" font-size="14.5" text-anchor="middle" fill="#17263a"><tspan font-style="italic">V</tspan><tspan dy="3.2" font-size="10.4">SS</tspan></text>
+<line x1="160.0" y1="144.0" x2="160.0" y2="180.0" stroke="#17263a" stroke-width="2.1" stroke-linecap="round"/>
+<line x1="167.0" y1="149.5" x2="167.0" y2="174.5" stroke="#17263a" stroke-width="2.1" stroke-linecap="round"/>
+<path d="M 160.0 149.0 H 140.0 M 160.0 175.0 H 140.0" stroke="#17263a" stroke-width="2.0" fill="none" stroke-linecap="round"/>
+<polygon points="156.5,149.0 148.5,145.4 148.5,152.6" fill="#17263a"/>
+<line x1="300.0" y1="144.0" x2="300.0" y2="180.0" stroke="#17263a" stroke-width="2.1" stroke-linecap="round"/>
+<line x1="293.0" y1="149.5" x2="293.0" y2="174.5" stroke="#17263a" stroke-width="2.1" stroke-linecap="round"/>
+<path d="M 300.0 149.0 H 320.0 M 300.0 175.0 H 320.0" stroke="#17263a" stroke-width="2.0" fill="none" stroke-linecap="round"/>
+<polygon points="303.5,149.0 311.5,145.4 311.5,152.6" fill="#17263a"/>
+<text x="130.0" y="166.0" font-size="14.5" text-anchor="end" fill="#17263a"><tspan font-style="italic">M</tspan><tspan dy="3.2" font-size="10.4">7</tspan></text>
+<text x="330.0" y="166.0" font-size="14.5" text-anchor="start" fill="#17263a"><tspan font-style="italic">M</tspan><tspan dy="3.2" font-size="10.4">8</tspan></text>
+<line x1="128.0" y1="184.0" x2="128.0" y2="201.0" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="128.0,206.0 125.0,199.0 131.0,199.0" fill="#475569"/>
+<text x="122.0" y="199.0" font-size="13" text-anchor="end" fill="#475569"><tspan font-style="italic">I</tspan><tspan dy="3.2" font-size="9.4">7</tspan></text>
+<line x1="332.0" y1="184.0" x2="332.0" y2="201.0" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="332.0,206.0 329.0,199.0 335.0,199.0" fill="#475569"/>
+<text x="338.0" y="199.0" font-size="13" text-anchor="start" fill="#475569"><tspan font-style="italic">I</tspan><tspan dy="3.2" font-size="9.4">8</tspan></text>
+<line x1="160.0" y1="216.0" x2="160.0" y2="252.0" stroke="#17263a" stroke-width="2.1" stroke-linecap="round"/>
+<line x1="167.0" y1="221.5" x2="167.0" y2="246.5" stroke="#17263a" stroke-width="2.1" stroke-linecap="round"/>
+<path d="M 160.0 221.0 H 140.0 M 160.0 247.0 H 140.0" stroke="#17263a" stroke-width="2.0" fill="none" stroke-linecap="round"/>
+<polygon points="156.5,221.0 148.5,217.4 148.5,224.6" fill="#17263a"/>
+<line x1="300.0" y1="216.0" x2="300.0" y2="252.0" stroke="#17263a" stroke-width="2.1" stroke-linecap="round"/>
+<line x1="293.0" y1="221.5" x2="293.0" y2="246.5" stroke="#17263a" stroke-width="2.1" stroke-linecap="round"/>
+<path d="M 300.0 221.0 H 320.0 M 300.0 247.0 H 320.0" stroke="#17263a" stroke-width="2.0" fill="none" stroke-linecap="round"/>
+<polygon points="303.5,221.0 311.5,217.4 311.5,224.6" fill="#17263a"/>
+<text x="130.0" y="238.0" font-size="14.5" text-anchor="end" fill="#17263a"><tspan font-style="italic">M</tspan><tspan dy="3.2" font-size="10.4">5</tspan></text>
+<text x="330.0" y="238.0" font-size="14.5" text-anchor="start" fill="#17263a"><tspan font-style="italic">M</tspan><tspan dy="3.2" font-size="10.4">6</tspan></text>
+<line x1="167.0" y1="234.0" x2="293.0" y2="234.0" stroke="#17263a" stroke-width="2.0"/>
+<circle cx="230.0" cy="234.0" r="2.8" fill="#17263a"/>
+<text x="230.0" y="226.0" font-size="13.0" text-anchor="middle" fill="#17263a"><tspan font-style="italic">V</tspan><tspan dy="3.2" font-size="9.4">BP2</tspan></text>
+<line x1="160.0" y1="330.0" x2="160.0" y2="366.0" stroke="#17263a" stroke-width="2.1" stroke-linecap="round"/>
+<line x1="167.0" y1="335.5" x2="167.0" y2="360.5" stroke="#17263a" stroke-width="2.1" stroke-linecap="round"/>
+<path d="M 160.0 335.0 H 140.0 M 160.0 361.0 H 140.0" stroke="#17263a" stroke-width="2.0" fill="none" stroke-linecap="round"/>
+<polygon points="143.5,361.0 151.5,357.4 151.5,364.6" fill="#17263a"/>
+<line x1="300.0" y1="330.0" x2="300.0" y2="366.0" stroke="#17263a" stroke-width="2.1" stroke-linecap="round"/>
+<line x1="293.0" y1="335.5" x2="293.0" y2="360.5" stroke="#17263a" stroke-width="2.1" stroke-linecap="round"/>
+<path d="M 300.0 335.0 H 320.0 M 300.0 361.0 H 320.0" stroke="#17263a" stroke-width="2.0" fill="none" stroke-linecap="round"/>
+<polygon points="316.5,361.0 308.5,357.4 308.5,364.6" fill="#17263a"/>
+<text x="130.0" y="352.0" font-size="14.5" text-anchor="end" fill="#17263a"><tspan font-style="italic">M</tspan><tspan dy="3.2" font-size="10.4">3</tspan></text>
+<text x="330.0" y="352.0" font-size="14.5" text-anchor="start" fill="#17263a"><tspan font-style="italic">M</tspan><tspan dy="3.2" font-size="10.4">4</tspan></text>
+<line x1="167.0" y1="348.0" x2="293.0" y2="348.0" stroke="#17263a" stroke-width="2.0"/>
+<circle cx="230.0" cy="348.0" r="3.3" fill="#17263a"/>
+<line x1="230.0" y1="348.0" x2="230.0" y2="395.0" stroke="#17263a" stroke-width="1.9"/>
+<line x1="218.0" y1="395.0" x2="242.0" y2="395.0" stroke="#17263a" stroke-width="2.1"/>
+<line x1="223.5" y1="402.0" x2="236.5" y2="402.0" stroke="#17263a" stroke-width="2.6"/>
+<line x1="218.0" y1="409.0" x2="242.0" y2="409.0" stroke="#17263a" stroke-width="2.1"/>
+<line x1="223.5" y1="416.0" x2="236.5" y2="416.0" stroke="#17263a" stroke-width="2.6"/>
+<line x1="230.0" y1="416.0" x2="230.0" y2="470.0" stroke="#17263a" stroke-width="1.9"/>
+<text x="244.0" y="393.0" font-size="13" font-weight="700" fill="#17263a">+</text>
+<text x="244.0" y="426.0" font-size="13" font-weight="700" fill="#17263a">−</text>
+<text x="246.0" y="410.0" font-size="12.5" text-anchor="start" fill="#17263a"><tspan font-style="italic">V</tspan><tspan dy="3.2" font-size="9.0">BIAS</tspan></text>
+<line x1="120.0" y1="404.0" x2="120.0" y2="440.0" stroke="#17263a" stroke-width="2.1" stroke-linecap="round"/>
+<line x1="113.0" y1="409.5" x2="113.0" y2="434.5" stroke="#17263a" stroke-width="2.1" stroke-linecap="round"/>
+<path d="M 120.0 409.0 H 140.0 M 120.0 435.0 H 140.0" stroke="#17263a" stroke-width="2.0" fill="none" stroke-linecap="round"/>
+<polygon points="136.5,435.0 128.5,431.4 128.5,438.6" fill="#17263a"/>
+<line x1="340.0" y1="404.0" x2="340.0" y2="440.0" stroke="#17263a" stroke-width="2.1" stroke-linecap="round"/>
+<line x1="347.0" y1="409.5" x2="347.0" y2="434.5" stroke="#17263a" stroke-width="2.1" stroke-linecap="round"/>
+<path d="M 340.0 409.0 H 320.0 M 340.0 435.0 H 320.0" stroke="#17263a" stroke-width="2.0" fill="none" stroke-linecap="round"/>
+<polygon points="323.5,435.0 331.5,431.4 331.5,438.6" fill="#17263a"/>
+<text x="148.0" y="426.0" font-size="14.5" text-anchor="start" fill="#17263a"><tspan font-style="italic">M</tspan><tspan dy="3.2" font-size="10.4">1</tspan></text>
+<text x="312.0" y="426.0" font-size="14.5" text-anchor="end" fill="#17263a"><tspan font-style="italic">M</tspan><tspan dy="3.2" font-size="10.4">2</tspan></text>
+<line x1="84.0" y1="422.0" x2="113.0" y2="422.0" stroke="#17263a" stroke-width="2.0"/>
+<circle cx="80.0" cy="422.0" r="4.0" fill="#ffffff" stroke="#17263a" stroke-width="1.9"/>
+<text x="73.0" y="417.0" font-size="14.0" text-anchor="end" fill="#17263a"><tspan font-style="italic">v</tspan><tspan dy="3.2" font-size="10.1">in+</tspan></text>
+<line x1="347.0" y1="422.0" x2="374.0" y2="422.0" stroke="#17263a" stroke-width="2.0"/>
+<circle cx="378.0" cy="422.0" r="4.0" fill="#ffffff" stroke="#17263a" stroke-width="1.9"/>
+<text x="380.0" y="410.0" font-size="14.0" text-anchor="middle" fill="#17263a"><tspan font-style="italic">v</tspan><tspan dy="3.2" font-size="10.1">in−</tspan></text>
+<line x1="210.0" y1="500.0" x2="210.0" y2="536.0" stroke="#17263a" stroke-width="2.1" stroke-linecap="round"/>
+<line x1="203.0" y1="505.5" x2="203.0" y2="530.5" stroke="#17263a" stroke-width="2.1" stroke-linecap="round"/>
+<path d="M 210.0 505.0 H 230.0 M 210.0 531.0 H 230.0" stroke="#17263a" stroke-width="2.0" fill="none" stroke-linecap="round"/>
+<polygon points="226.5,531.0 218.5,527.4 218.5,534.6" fill="#17263a"/>
+<text x="240.0" y="522.0" font-size="14.5" text-anchor="start" fill="#17263a"><tspan font-style="italic">M</tspan><tspan dy="3.2" font-size="10.4">9</tspan></text>
+<line x1="268.0" y1="508.0" x2="268.0" y2="525.0" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="268.0,530.0 265.0,523.0 271.0,523.0" fill="#475569"/>
+<text x="274.0" y="523.0" font-size="13" text-anchor="start" fill="#475569"><tspan font-style="italic">I</tspan><tspan dy="3.2" font-size="9.4">9</tspan></text>
+<line x1="173.0" y1="518.0" x2="203.0" y2="518.0" stroke="#17263a" stroke-width="2.0"/>
+<text x="168.0" y="522.0" font-size="13.0" text-anchor="end" fill="#17263a"><tspan font-style="italic">V</tspan><tspan dy="3.2" font-size="9.4">B9</tspan></text>
+<path d="M 140.0 104.0 V 149.0 M 140.0 175.0 V 221.0 M 140.0 247.0 V 335.0 M 140.0 361.0 V 409.0 M 140.0 435.0 V 470.0 H 320.0 V 435.0" stroke="#17263a" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 320.0 104.0 V 149.0 M 320.0 175.0 V 221.0 M 320.0 247.0 V 335.0 M 320.0 361.0 V 409.0" stroke="#17263a" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 230.0 470.0 V 505.0 M 230.0 531.0 V 568.0" stroke="#17263a" stroke-width="2.0" fill="none" stroke-linecap="round"/>
+<circle cx="140.0" cy="104.0" r="3.3" fill="#17263a"/>
+<circle cx="320.0" cy="104.0" r="3.3" fill="#17263a"/>
+<circle cx="230.0" cy="470.0" r="3.3" fill="#17263a"/>
+<circle cx="230.0" cy="568.0" r="3.3" fill="#17263a"/>
+<text x="216.0" y="463.0" font-size="13.0" text-anchor="end" fill="#475569" font-weight="700"><tspan>S</tspan></text>
+<line x1="474.0" y1="228.0" x2="498.0" y2="228.0" stroke="#17263a" stroke-width="2.5" stroke-linecap="round"/>
+<text x="486.0" y="221.0" font-size="12.5" text-anchor="middle" fill="#17263a"><tspan font-style="italic">V</tspan><tspan dy="3.2" font-size="9.0">DD</tspan></text>
+<line x1="614.0" y1="228.0" x2="638.0" y2="228.0" stroke="#17263a" stroke-width="2.5" stroke-linecap="round"/>
+<text x="626.0" y="221.0" font-size="12.5" text-anchor="middle" fill="#17263a"><tspan font-style="italic">V</tspan><tspan dy="3.2" font-size="9.0">DD</tspan></text>
+<line x1="466.0" y1="256.0" x2="466.0" y2="292.0" stroke="#17263a" stroke-width="2.1" stroke-linecap="round"/>
+<line x1="459.0" y1="261.5" x2="459.0" y2="286.5" stroke="#17263a" stroke-width="2.1" stroke-linecap="round"/>
+<path d="M 466.0 261.0 H 486.0 M 466.0 287.0 H 486.0" stroke="#17263a" stroke-width="2.0" fill="none" stroke-linecap="round"/>
+<polygon points="482.5,287.0 474.5,283.4 474.5,290.6" fill="#17263a"/>
+<line x1="606.0" y1="256.0" x2="606.0" y2="292.0" stroke="#17263a" stroke-width="2.1" stroke-linecap="round"/>
+<line x1="599.0" y1="261.5" x2="599.0" y2="286.5" stroke="#17263a" stroke-width="2.1" stroke-linecap="round"/>
+<path d="M 606.0 261.0 H 626.0 M 606.0 287.0 H 626.0" stroke="#17263a" stroke-width="2.0" fill="none" stroke-linecap="round"/>
+<polygon points="622.5,287.0 614.5,283.4 614.5,290.6" fill="#17263a"/>
+<text x="495.0" y="278.0" font-size="14.0" text-anchor="start" fill="#17263a"><tspan font-style="italic">M</tspan><tspan dy="3.2" font-size="10.1">S1</tspan></text>
+<text x="635.0" y="278.0" font-size="14.0" text-anchor="start" fill="#17263a"><tspan font-style="italic">M</tspan><tspan dy="3.2" font-size="10.1">S2</tspan></text>
+<line x1="486.0" y1="228.0" x2="486.0" y2="261.0" stroke="#17263a" stroke-width="2.0"/>
+<line x1="626.0" y1="228.0" x2="626.0" y2="261.0" stroke="#17263a" stroke-width="2.0"/>
+<circle cx="486.0" cy="452.0" r="15.0" fill="#ffffff" stroke="#17263a" stroke-width="1.9"/>
+<line x1="486.0" y1="443.5" x2="486.0" y2="457.5" stroke="#17263a" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="486.0,462.0 482.5,454.5 489.5,454.5" fill="#17263a"/>
+<circle cx="626.0" cy="452.0" r="15.0" fill="#ffffff" stroke="#17263a" stroke-width="1.9"/>
+<line x1="626.0" y1="443.5" x2="626.0" y2="457.5" stroke="#17263a" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="626.0,462.0 622.5,454.5 629.5,454.5" fill="#17263a"/>
+<path d="M 486.0 287.0 V 437.0 M 486.0 467.0 V 568.0" stroke="#17263a" stroke-width="2.0" fill="none"/>
+<path d="M 626.0 287.0 V 437.0 M 626.0 467.0 V 568.0" stroke="#17263a" stroke-width="2.0" fill="none"/>
+<circle cx="486.0" cy="568.0" r="3.3" fill="#17263a"/>
+<circle cx="626.0" cy="568.0" r="3.3" fill="#17263a"/>
+<text x="466.0" y="456.0" font-size="13.5" text-anchor="end" fill="#17263a"><tspan font-style="italic">I</tspan><tspan dy="3.2" font-size="9.7">S1</tspan></text>
+<text x="646.0" y="456.0" font-size="13.5" text-anchor="start" fill="#17263a"><tspan font-style="italic">I</tspan><tspan dy="3.2" font-size="9.7">S2</tspan></text>
+<path d="M 486.0 360.0 H 505.0 L 507.7 354.5 L 513.0 365.5 L 518.3 354.5 L 523.7 365.5 L 529.0 354.5 L 534.3 365.5 L 537.0 360.0 H 556.0" stroke="#17263a" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 556.0 360.0 H 575.0 L 577.7 354.5 L 583.0 365.5 L 588.3 354.5 L 593.7 365.5 L 599.0 354.5 L 604.3 365.5 L 607.0 360.0 H 626.0" stroke="#17263a" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="486.0" cy="360.0" r="3.3" fill="#17263a"/>
+<circle cx="626.0" cy="360.0" r="3.3" fill="#17263a"/>
+<circle cx="556.0" cy="360.0" r="3.6" fill="#0b698a"/>
+<text x="478.0" y="364.0" font-size="12.5" text-anchor="end" fill="#475569"><tspan font-style="italic">F</tspan><tspan dy="3.2" font-size="9.0">1</tspan></text>
+<text x="634.0" y="364.0" font-size="12.5" text-anchor="start" fill="#475569"><tspan font-style="italic">F</tspan><tspan dy="3.2" font-size="9.0">2</tspan></text>
+<text x="521.0" y="348.0" font-size="13.0" text-anchor="middle" fill="#17263a"><tspan font-style="italic">R</tspan><tspan dy="3.2" font-size="9.4">CM</tspan></text>
+<text x="591.0" y="348.0" font-size="13.0" text-anchor="middle" fill="#17263a"><tspan font-style="italic">R</tspan><tspan dy="3.2" font-size="9.4">CM</tspan></text>
+<text x="556.0" y="345.0" font-size="13.0" text-anchor="middle" fill="#0b698a" font-weight="700"><tspan>CM</tspan></text>
+<circle cx="140.0" cy="274.0" r="3.6" fill="#0b698a"/>
+<text x="130.0" y="279.0" font-size="14.0" text-anchor="end" fill="#0b698a" font-weight="700"><tspan font-style="italic">X</tspan></text>
+<path d="M 140.0 274.0 H 313.0 A 7 7 0 0 1 327.0 274.0 H 459.0" stroke="#0b698a" stroke-width="2.0" fill="none" stroke-linecap="round"/>
+<circle cx="320.0" cy="306.0" r="3.6" fill="#0b698a"/>
+<path d="M 320.0 306.0 H 479.0 A 7 7 0 0 1 493.0 306.0 H 577.0 V 274.0 H 599.0" stroke="#0b698a" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="378.0" cy="306.0" r="3.0" fill="#17263a"/>
+<line x1="378.0" y1="306.0" x2="378.0" y2="331.0" stroke="#17263a" stroke-width="2.0"/>
+<circle cx="378.0" cy="335.0" r="4.0" fill="#ffffff" stroke="#17263a" stroke-width="1.9"/>
+<text x="378.0" y="355.0" font-size="14.5" text-anchor="middle" fill="#17263a" font-weight="700"><tspan font-style="italic">v</tspan><tspan dy="3.2" font-size="10.4">out</tspan></text>
+<line x1="778.0" y1="150.0" x2="778.0" y2="186.0" stroke="#17263a" stroke-width="2.1" stroke-linecap="round"/>
+<line x1="785.0" y1="155.5" x2="785.0" y2="180.5" stroke="#17263a" stroke-width="2.1" stroke-linecap="round"/>
+<path d="M 778.0 155.0 H 758.0 M 778.0 181.0 H 758.0" stroke="#17263a" stroke-width="2.0" fill="none" stroke-linecap="round"/>
+<polygon points="774.5,155.0 766.5,151.4 766.5,158.6" fill="#17263a"/>
+<text x="748.0" y="172.0" font-size="14.0" text-anchor="end" fill="#17263a"><tspan font-style="italic">M</tspan><tspan dy="3.2" font-size="10.1">C4</tspan></text>
+<path d="M 785.0 168.0 H 795.0 V 202.0 H 758.0" stroke="#17263a" stroke-width="1.9" fill="none" stroke-linejoin="round"/>
+<circle cx="758.0" cy="202.0" r="3.3" fill="#17263a"/>
+<line x1="878.0" y1="150.0" x2="878.0" y2="186.0" stroke="#17263a" stroke-width="2.1" stroke-linecap="round"/>
+<line x1="871.0" y1="155.5" x2="871.0" y2="180.5" stroke="#17263a" stroke-width="2.1" stroke-linecap="round"/>
+<path d="M 878.0 155.0 H 898.0 M 878.0 181.0 H 898.0" stroke="#17263a" stroke-width="2.0" fill="none" stroke-linecap="round"/>
+<polygon points="881.5,155.0 889.5,151.4 889.5,158.6" fill="#17263a"/>
+<text x="908.0" y="172.0" font-size="14.0" text-anchor="start" fill="#17263a"><tspan font-style="italic">M</tspan><tspan dy="3.2" font-size="10.1">C3</tspan></text>
+<path d="M 871.0 168.0 H 854.0 V 202.0 H 898.0" stroke="#0b698a" stroke-width="2.1" fill="none" stroke-linejoin="round"/>
+<circle cx="898.0" cy="202.0" r="3.6" fill="#0b698a"/>
+<line x1="738.0" y1="384.0" x2="738.0" y2="420.0" stroke="#17263a" stroke-width="2.1" stroke-linecap="round"/>
+<line x1="731.0" y1="389.5" x2="731.0" y2="414.5" stroke="#17263a" stroke-width="2.1" stroke-linecap="round"/>
+<path d="M 738.0 389.0 H 758.0 M 738.0 415.0 H 758.0" stroke="#17263a" stroke-width="2.0" fill="none" stroke-linecap="round"/>
+<polygon points="754.5,415.0 746.5,411.4 746.5,418.6" fill="#17263a"/>
+<line x1="918.0" y1="384.0" x2="918.0" y2="420.0" stroke="#17263a" stroke-width="2.1" stroke-linecap="round"/>
+<line x1="925.0" y1="389.5" x2="925.0" y2="414.5" stroke="#17263a" stroke-width="2.1" stroke-linecap="round"/>
+<path d="M 918.0 389.0 H 898.0 M 918.0 415.0 H 898.0" stroke="#17263a" stroke-width="2.0" fill="none" stroke-linecap="round"/>
+<polygon points="901.5,415.0 909.5,411.4 909.5,418.6" fill="#17263a"/>
+<text x="767.0" y="406.0" font-size="14.0" text-anchor="start" fill="#17263a"><tspan font-style="italic">M</tspan><tspan dy="3.2" font-size="10.1">C2</tspan></text>
+<text x="889.0" y="406.0" font-size="14.0" text-anchor="end" fill="#17263a"><tspan font-style="italic">M</tspan><tspan dy="3.2" font-size="10.1">C1</tspan></text>
+<path d="M 556.0 360.0 V 402.0 H 619.0 A 7 7 0 0 1 633.0 402.0 H 731.0" stroke="#0b698a" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="925.0" y1="402.0" x2="952.0" y2="402.0" stroke="#17263a" stroke-width="2.0"/>
+<circle cx="956.0" cy="402.0" r="4.0" fill="#ffffff" stroke="#17263a" stroke-width="1.9"/>
+<text x="956.0" y="390.0" font-size="13.5" text-anchor="middle" fill="#17263a" font-weight="700"><tspan font-style="italic">V</tspan><tspan dy="3.2" font-size="9.7">REF</tspan></text>
+<line x1="808.0" y1="500.0" x2="808.0" y2="536.0" stroke="#17263a" stroke-width="2.1" stroke-linecap="round"/>
+<line x1="801.0" y1="505.5" x2="801.0" y2="530.5" stroke="#17263a" stroke-width="2.1" stroke-linecap="round"/>
+<path d="M 808.0 505.0 H 828.0 M 808.0 531.0 H 828.0" stroke="#17263a" stroke-width="2.0" fill="none" stroke-linecap="round"/>
+<polygon points="824.5,531.0 816.5,527.4 816.5,534.6" fill="#17263a"/>
+<text x="838.0" y="522.0" font-size="14.0" text-anchor="start" fill="#17263a"><tspan font-style="italic">M</tspan><tspan dy="3.2" font-size="10.1">C5</tspan></text>
+<line x1="770.0" y1="518.0" x2="801.0" y2="518.0" stroke="#17263a" stroke-width="2.0"/>
+<text x="765.0" y="522.0" font-size="13.0" text-anchor="end" fill="#17263a"><tspan font-style="italic">V</tspan><tspan dy="3.2" font-size="9.4">B9</tspan></text>
+<path d="M 758.0 104.0 V 155.0 M 758.0 181.0 V 389.0 M 758.0 415.0 V 470.0 H 898.0 V 415.0" stroke="#17263a" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 898.0 104.0 V 155.0 M 898.0 181.0 V 389.0" stroke="#17263a" stroke-width="2.0" fill="none" stroke-linecap="round"/>
+<path d="M 828.0 470.0 V 505.0 M 828.0 531.0 V 568.0" stroke="#17263a" stroke-width="2.0" fill="none" stroke-linecap="round"/>
+<circle cx="758.0" cy="104.0" r="3.3" fill="#17263a"/>
+<circle cx="898.0" cy="104.0" r="3.3" fill="#17263a"/>
+<circle cx="828.0" cy="470.0" r="3.3" fill="#17263a"/>
+<circle cx="828.0" cy="568.0" r="3.3" fill="#17263a"/>
+<line x1="167.0" y1="162.0" x2="293.0" y2="162.0" stroke="#0b698a" stroke-width="2.2"/>
+<circle cx="230.0" cy="162.0" r="3.6" fill="#0b698a"/>
+<circle cx="854.0" cy="168.0" r="3.2" fill="#0b698a"/>
+<path d="M 854.0 168.0 V 128.0 H 765.0 A 7 7 0 0 0 751.0 128.0 H 327.0 A 7 7 0 0 0 313.0 128.0 H 230.0 V 162.0" stroke="#0b698a" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="544.0,128.0 555.0,123.5 555.0,132.5" fill="#0b698a"/>
+<text x="846.0" y="161.0" font-size="13.5" text-anchor="end" fill="#0b698a" font-weight="700"><tspan font-style="italic">V</tspan><tspan dy="3.2" font-size="9.7">BP</tspan></text>
+<text x="252.0" y="154.0" font-size="13.0" text-anchor="start" fill="#0b698a" font-weight="700"><tspan font-style="italic">V</tspan><tspan dy="3.2" font-size="9.4">BP</tspan></text>
+<text x="551.0" y="118.0" font-size="12.5" font-weight="600" text-anchor="middle" fill="#0b698a">CMFB 反馈线（取代原 M12 固定偏置）</text>
+<line x1="26" y1="604" x2="984" y2="604" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="26" y="626" font-size="11.5" fill="#475569">负反馈极性：<tspan font-style="italic">X</tspan>, <tspan font-style="italic">v</tspan><tspan dy="2.5" font-size="9">out</tspan><tspan dy="-2.5"> ↑ → </tspan><tspan font-weight="700" fill="#0b698a">CM</tspan> ↑ → <tspan font-style="italic">I</tspan><tspan dy="2.5" font-size="9">C1</tspan><tspan dy="-2.5">, </tspan><tspan font-style="italic">I</tspan><tspan dy="2.5" font-size="9">C3</tspan><tspan dy="-2.5"> ↓ → </tspan><tspan font-weight="700" fill="#0b698a"><tspan font-style="italic">V</tspan><tspan dy="2.5" font-size="9">BP</tspan><tspan dy="-2.5"></tspan></tspan> ↑ → <tspan font-style="italic">I</tspan><tspan dy="2.5" font-size="9">7</tspan><tspan dy="-2.5">, </tspan><tspan font-style="italic">I</tspan><tspan dy="2.5" font-size="9">8</tspan><tspan dy="-2.5"> ↓（拉回漏极电平）。</tspan><tspan font-style="italic">V</tspan><tspan dy="2.5" font-size="9">BP2</tspan><tspan dy="-2.5">、</tspan><tspan font-style="italic">V</tspan><tspan dy="2.5" font-size="9">B9</tspan><tspan dy="-2.5"> 仍由原图 M11、M10 提供；</tspan><tspan font-style="italic">V</tspan><tspan dy="2.5" font-size="9">BIAS</tspan><tspan dy="-2.5"> 相对节点 S 偏置 M3–M4。</tspan></text>
+</g>
+</svg>

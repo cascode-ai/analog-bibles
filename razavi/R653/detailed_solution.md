@@ -95,8 +95,8 @@ $$\frac{\Phi_{out}}{V_{ex}}(s) = \frac{K_{VCO}\left(1 + s/\omega_{LPF}\right)}{s
 - Poles: those of the type I PLL, $\omega_n^2 = \omega_{LPF}K_{PD}K_{VCO}$, $2\zeta\omega_n = \omega_{LPF}$; zero at $s = -\omega_{LPF}$.
 - Low-frequency limit $1/K_{PD}$ (a step $\Delta V$ shifts the output phase by $\Delta V/K_{PD}$); high-frequency limit $K_{VCO}/s$ (open-loop VCO modulation).
 
-**Common mistake.** Letting $V_{ex}$ enter *before* the filter. The filter then multiplies $V_{ex}$ too and the numerator becomes just $K_{VCO}$, losing the zero at $-\omega_{LPF}$; in the figure the adder sits between the LPF and the VCO.
+**Common mistake.** Letting $V_{ex}$ enter *before* the filter. The filter then multiplies $V_{ex}$ too and the numerator becomes just $K_{VCO}$ in the $(s^2/\omega_{LPF} + s + K_{PD}K_{VCO})$ form (or $\omega_{LPF}K_{VCO}$ in the monic-denominator form), losing the zero at $-\omega_{LPF}$; in the figure the adder sits between the LPF and the VCO.
 
 **Common mistake.** Modelling the VCO as a plain gain $K_{VCO}$ instead of the integrator $K_{VCO}/s$. Without the $1/s$ the denominator loses its $s^2$ term and the loop dynamics are wrong.
 
-**Common mistake.** Dropping the minus sign of the phase detector, which gives the unstable denominator $s^2 + \omega_{LPF}s - \omega_{LPF}K_{PD}K_{VCO}$. A quick check: at high frequency the answer must reduce to $+K_{VCO}/s$.
+**Common mistake.** Dropping the minus sign of the phase detector, which gives the unstable denominator $s^2 + \omega_{LPF}s - \omega_{LPF}K_{PD}K_{VCO}$. Quick checks: for a stable negative-feedback loop ($K_{PD}K_{VCO} > 0$, $\omega_{LPF} > 0$), every denominator coefficient must be positive and the dc limit ($s \to 0$) must be $+1/K_{PD}$ rather than $-1/K_{PD}$ (note that the high-frequency limit $+K_{VCO}/s$ only verifies the overall forward-path sign, since the LPF blocks the feedback path as $s \to \infty$).

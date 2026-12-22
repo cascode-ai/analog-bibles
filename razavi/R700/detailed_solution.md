@@ -1,6 +1,6 @@
 # Detailed solution - R700
 
-**Approach.** All transistors share $V_b$, but their sources sit at different points of a resistive ground line. The line drops are millivolts, so compute the source voltages assuming every device carries the nominal current $I$, then convert each source-voltage rise into a current change with $g_m + g_{mb}$. The worst mismatch is between $M_1$ (nearest ground) and $M_N$ (farthest); setting it to 1 % gives $r_{max}$.
+**Approach.** All transistors share $V_b$, but their sources sit at different points of a resistive ground line. The line drops are millivolts, so compute the source voltages assuming every device carries the nominal current $I$, then convert each source-voltage rise into a current change with $g_m + g_{mb}$. The worst mismatch is between $M_1$ (nearest ground) and $M_N$ (farthest); setting it to 1% gives $r_{max}$.
 
 ### Step 1 — Nominal current and transconductances
 
@@ -14,9 +14,9 @@ $$g_m = \mu_nC_{ox}\frac{W}{L}V_{ov} = (5.36\ \mathrm{mA/V^2})(0.5\ \mathrm{V}) 
 
 The source voltages will be only millivolts, so the body-effect coefficient is evaluated at $V_{SB} \approx 0$:
 
-$$\eta = \frac{\partial V_{TH}}{\partial V_{SB}} = \frac{\gamma}{2\sqrt{2|\phi_F| + V_{SB}}} \approx \frac{0.45}{2\sqrt{0.9}} = \frac{0.45}{1.897} = 0.237,$$
+$$\eta = \frac{\partial V_{TH}}{\partial V_{SB}} = \frac{\gamma}{2\sqrt{2|\phi_F| + V_{SB}}} \approx \frac{0.45}{2\sqrt{0.9}} = \frac{0.45}{1.897} = 0.2372 \approx 0.237,$$
 
-$$g_{mb} = \eta g_m = 0.237\times2.68\ \mathrm{mS} = 0.636\ \mathrm{mS}, \qquad g_m + g_{mb} = 3.32\ \mathrm{mS}.$$
+$$g_{mb} = \eta g_m = 0.2372\times2.68\ \mathrm{mS} = 0.636\ \mathrm{mS}, \qquad g_m + g_{mb} = 3.316\ \mathrm{mS} \approx 3.32\ \mathrm{mS}.$$
 
 A source rise $\Delta V_S$ (bulk at ground, gate fixed) lowers $V_{GS}$ by $\Delta V_S$ and raises $V_{TH}$ by $\eta\,\Delta V_S$, so the current drops by
 
@@ -51,22 +51,22 @@ The source voltage rises monotonically with $k$, so $M_1$ carries the largest cu
 
 $$\frac{I_1 - I_N}{I} = \frac{(g_m + g_{mb})(V_N - V_1)}{I} = (g_m + g_{mb})\,r\,\frac{N(N - 1)}{2}.$$
 
-Setting this to 1 %, $(g_m + g_{mb})\,r\,(496) \le 0.01$:
+Setting this to 1%, $(g_m + g_{mb})\,r\,(496) \le 0.01$:
 
-$$r_{max} = \frac{0.01}{496\,(g_m + g_{mb})} = \frac{0.01}{496\times3.32\times10^{-3}\ \mathrm{S}} = \frac{0.01}{1.645\ \mathrm{S}} = 6.1\times10^{-3}\ \Omega = 6.1\ \mathrm{m}\Omega .$$
+$$r_{max} = \frac{0.01}{496\,(g_m + g_{mb})} = \frac{0.01}{496\times3.316\times10^{-3}\ \mathrm{S}} = \frac{0.01}{1.645\ \mathrm{S}} = 6.08\times10^{-3}\ \Omega \approx 6.1\ \mathrm{m}\Omega .$$
 
 **Without the body effect:**
 
-$$r_{max} = \frac{0.01}{496\times2.68\times10^{-3}\ \mathrm{S}} = \frac{0.01}{1.329\ \mathrm{S}} = 7.5\ \mathrm{m}\Omega .$$
+$$r_{max} = \frac{0.01}{496\times2.68\times10^{-3}\ \mathrm{S}} = \frac{0.01}{1.329\ \mathrm{S}} = 7.52\ \mathrm{m}\Omega \approx 7.5\ \mathrm{m}\Omega .$$
 
-The body effect makes the requirement about 24 % stricter, because a rising source also raises the threshold.
+The body effect increases the current sensitivity to source-voltage rise by a factor of $1 + \eta \approx 1.24$ (reducing $r_{max}$ by about 19%, from 7.5 mΩ to 6.1 mΩ), because a rising source also raises the threshold.
 
 ### Step 4 — Checking the approximations
 
 - **Small-signal validity.** With $r = 6.1$ mΩ, the largest source voltage is
 $$V_N = \frac{N(N+1)}{2}rI = 528\times(6.1\times10^{-3}\ \Omega)(0.67\ \mathrm{mA}) = 2.2\ \mathrm{mV},$$
-tiny compared with $V_{ov} = 0.5$ V, so the linearization and the use of $\eta$ at $V_{SB} = 0$ are accurate. A full nonlinear solution of the ladder (square law with body effect, actual segment currents) gives a mismatch of 0.99 % at this $r$.
-- **Equal-current assumption.** The currents differ by at most 1 %, so the line drops are off by only ~1 %.
+tiny compared with $V_{ov} = 0.5$ V, so the linearization and the use of $\eta$ at $V_{SB} = 0$ are accurate. A full nonlinear solution of the ladder (square law with body effect, actual segment currents) gives a mismatch of 0.99% at this $r$.
+- **Equal-current assumption.** The currents differ by at most 1%, so the line drops are off by only ~1%.
 - **Saturation** is stated in the problem; a source rise of a few millivolts does not change it.
 
 **Physical meaning.** For a metal layer with a sheet resistance of 50 mΩ/□, a 6.1 mΩ segment is only $6.1/50 = 0.12$ squares, i.e. each segment of the ground line must be about 8 times wider than it is long. This is why large current-source arrays need wide ground lines (or star connections / separate source returns).
@@ -75,7 +75,7 @@ tiny compared with $V_{ov} = 0.5$ V, so the linearization and the use of $\eta$ 
 
 $$r_{max} = \frac{0.01}{(g_m + g_{mb})\,N(N-1)/2} \approx 6.1\ \mathrm{m}\Omega$$
 
-with $I = 0.67$ mA, $g_m = 2.68$ mS, $g_{mb} = 0.237g_m = 0.64$ mS and $N(N-1)/2 = 496$. Neglecting the body effect gives $r_{max} \approx 7.5$ mΩ. (If "mismatch" is instead read as the deviation of the worst current $I_N$ from the ideal value, $(I - I_N)/I = (g_m + g_{mb})rN(N+1)/2$, the limit becomes 5.7 mΩ.)
+with $I = 0.67$ mA, $g_m = 2.68$ mS, $g_{mb} = 0.237g_m = 0.64$ mS and $N(N-1)/2 = 496$. Neglecting the body effect gives $r_{max} \approx 7.5$ mΩ. (If "mismatch" is instead read as the deviation of the worst current $I_N$ from the ideal value, $(I - I_N)/I = (g_m + g_{mb})rN(N+1)/2$, the limit becomes 5.7 mΩ, or 7.1 mΩ without the body effect.)
 
 **Common mistake.** Assuming every segment carries the same current, or using only the first segment's drop $NrI$ (or $NrI/2$). The line current accumulates toward ground, so the source voltages grow quadratically and the worst-case difference is $rI\,N(N-1)/2$.
 

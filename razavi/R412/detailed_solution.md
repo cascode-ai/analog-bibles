@@ -17,7 +17,7 @@ All devices carry 0.5 mA with $W/L = 100$:
 $$
 \begin{aligned}
 g_{m1} = g_{m2} &= \sqrt{2(134\ \mu\mathrm{A/V^2})(100)(0.5\ \mathrm{mA})} = 3.66\ \mathrm{mS},\\
-\eta &= \frac{\gamma}{2\sqrt{2|\phi_F| + V_{SB1}}} = \frac{0.45}{2\sqrt{0.9 + 0.487}} = \frac{0.45}{2(1.1775)} = 0.191,\\
+\eta &= \frac{\gamma}{2\sqrt{2|\phi_F| + V_{SB1}}} = \frac{0.45}{2\sqrt{0.9 + 0.487}} = \frac{0.45}{2(1.178)} = 0.191,\\
 g_{mb1} &= \eta\,g_{m1} = 0.191\times3.66\ \mathrm{mS} = 0.70\ \mathrm{mS},\\
 r_{O1} = r_{O2} &= \frac{1}{(0.1\ \mathrm{V^{-1}})(0.5\ \mathrm{mA})} = 20\ \mathrm{k\Omega},\qquad
 r_{O3} = r_{O4} = \frac{1}{(0.2\ \mathrm{V^{-1}})(0.5\ \mathrm{mA})} = 10\ \mathrm{k\Omega}.
@@ -144,12 +144,12 @@ $$
 
 $$
 \begin{aligned}
-I_X &= g_{m2}v_A + 0.483\,v_{out} - 0.333\,v_B = (8.341 + 0.483 - 0.026)\,v_{out} = 8.80\,v_{out}\ \mathrm{mA},\\
-R_{out} &= \frac{1}{8.80\ \mathrm{mS}} = 0.114\ \mathrm{k\Omega} = 114\ \Omega .
+I_X &= g_{m2}v_A + (0.483\ \mathrm{mS})\,v_{out} - (0.333\ \mathrm{mS})\,v_B = (8.341 + 0.483 - 0.026)\,\mathrm{mS}\cdot v_{out} = (8.80\ \mathrm{mS})\,v_{out},\\
+R_{out} &= \frac{v_{out}}{I_X} = \frac{1}{8.80\ \mathrm{mS}} = 0.114\ \mathrm{k\Omega} = 114\ \Omega .
 \end{aligned}
 $$
 
-The feedback estimates (3.27, 116 Ω) agree within about 1–2 %. Without the body effect the same analysis gives 3.83 and 120 Ω. With $\lambda = 0$ (ideal current sources) the open-loop gain would be infinite, giving exactly $A_v = 3.43$ and $R_{out} = 0$; the finite output resistances limit the loop gain to about 20.
+The feedback estimates (3.27, 116 Ω) agree within about 1–2 %. Without the body effect the same nodal analysis gives 3.83 and 120 Ω (3.88 and 122 Ω from the two-port feedback analysis). With $\lambda = 0$ (ideal current sources) the open-loop gain would be infinite, giving exactly $A_v = 3.43$ and $R_{out} = 0$; the finite output resistances limit the loop gain to about 20.
 
 ### Result
 

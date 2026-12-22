@@ -4,7 +4,7 @@
 
 ### 第 1 步 — 强反型（平方律）
 
-令 $V_{ov} = V_{GS} - V_{TH}$，有 $I_D = \frac12\mu C_{ox}(W/L)V_{ov}^2$ 和 $g_m = \mu C_{ox}(W/L)V_{ov}$，因此
+在饱和区（忽略沟道长度调制，$\lambda = 0$），令 $V_{ov} = V_{GS} - V_{TH}$，有 $I_D = \frac12\mu C_{ox}(W/L)V_{ov}^2$ 和 $g_m = \mu C_{ox}(W/L)V_{ov}$，因此
 
 $$\frac{g_m}{I_D} = \frac{\mu C_{ox}(W/L)V_{ov}}{\frac12\mu C_{ox}(W/L)V_{ov}^2} = \frac{2}{V_{ov}} = \frac{2}{V_{GS} - V_{TH}} .$$
 
@@ -18,14 +18,14 @@ $$\frac{g_m}{I_D} = \frac{2}{\sqrt{2I_D/[\mu C_{ox}(W/L)]}} = \sqrt{\frac{4\,\mu
 
 设 $I_D = I_0\exp[V_{GS}/(\zeta V_T)]$，其中 $I_0$ 包含了与 $V_{GS}$ 无关的各因子，则
 
-$$g_m = \frac{\partial I_D}{\partial V_{GS}} = I_0\exp\!\left(\frac{V_{GS}}{\zeta V_T}\right)\cdot\frac{1}{\zeta V_T} = \frac{I_D}{\zeta V_T}, \qquad \frac{g_m}{I_D} = \frac{1}{\zeta V_T}\quad\text{(independent of } I_D\text{)}.$$
+$$g_m = \frac{\partial I_D}{\partial V_{GS}} = I_0\exp\!\left(\frac{V_{GS}}{\zeta V_T}\right)\cdot\frac{1}{\zeta V_T} = \frac{I_D}{\zeta V_T}, \qquad \frac{g_m}{I_D} = \frac{1}{\zeta V_T}\quad\text{（与 } I_D \text{ 无关）}.$$
 
 在 $T = 300$ K 时，$V_T = 25.85$ mV：
 
 $$
 \begin{aligned}
 \zeta = 1.5:&\quad \frac{g_m}{I_D} = \frac{1}{1.5\times0.02585\ \mathrm{V}} = 25.8\ \mathrm{V^{-1}},\\
-\zeta = 1\ \text{(ideal limit)}:&\quad \frac{g_m}{I_D} = \frac{1}{0.02585\ \mathrm{V}} = 38.7\ \mathrm{V^{-1}}.
+\zeta = 1\ \text{（理想极限）}:&\quad \frac{g_m}{I_D} = \frac{1}{0.02585\ \mathrm{V}} = 38.7\ \mathrm{V^{-1}}.
 \end{aligned}
 $$
 
@@ -55,16 +55,16 @@ $$
 
 NMOS，$\mu_nC_{ox} = 134\ \mu\mathrm{A/V^2}$，300 K。
 
-**$\zeta = 1.5$：** $\zeta V_T = 1.5\times25.85\ \mathrm{mV} = 38.8$ mV，因此
+**$\zeta = 1.5$：** $\zeta V_T = 1.5\times25.85\ \mathrm{mV} = 38.78$ mV（按 $V_T = kT/q = 25.852$ mV 计算，四位有效数字相同），因此
 
 $$
 \begin{aligned}
-V_{ov} &= 2\zeta V_T = 2\times38.8\ \mathrm{mV} = 77.6\ \mathrm{mV},\\
-I_D &= 2\,(134\ \mu\mathrm{A/V^2})\,\frac{W}{L}\,(0.0388\ \mathrm{V})^2 = 2\times134\times1.504\times10^{-3}\ \mu\mathrm{A}\times\frac{W}{L} = 0.40\ \mu\mathrm{A}\times\frac{W}{L}.
+V_{ov} &= 2\zeta V_T = 2\times38.78\ \mathrm{mV} \approx 77.6\ \mathrm{mV},\\
+I_D &= 2\,(134\ \mu\mathrm{A/V^2})\,\frac{W}{L}\,(0.03878\ \mathrm{V})^2 = 2\times134\times1.504\times10^{-3}\ \mu\mathrm{A}\times\frac{W}{L} \approx 0.40\ \mu\mathrm{A}\times\frac{W}{L}.
 \end{aligned}
 $$
 
-**$\zeta = 1$：** $V_{ov} = 51.7$ mV，$I_D = 2(134\ \mu\mathrm{A/V^2})(0.02585\ \mathrm{V})^2(W/L) = 0.18\ \mu\mathrm{A}\times(W/L)$。
+**$\zeta = 1$：** $V_{ov} = 51.7$ mV，$I_D = 2(134\ \mu\mathrm{A/V^2})(0.02585\ \mathrm{V})^2(W/L) \approx 0.18\ \mu\mathrm{A}\times(W/L)$。
 
 例如，$W/L = 100$、$\zeta = 1.5$ 的器件在约 40 µA 处交叉。
 

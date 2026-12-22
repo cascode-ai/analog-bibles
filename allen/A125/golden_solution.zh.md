@@ -2,4 +2,8 @@ $f_{-3\,\mathrm{dB}} \approx 2.51$ MHz。
 
 - 输出电导：$g_{ds1} + g_{ds2} = 5 + 4 = 9\ \mu$S（$R_{out} = 111$ kΩ）。
 - 输出端电容：$C_{gd1}$（接到输入端，输入为理想电压源）、$C_{gd2}$（M2 的栅极处于交流地）、$C_{bd1}$、$C_{bd2}$、$C_L$：总计 5 + 5 + 30 + 30 + 500 = 570 fF。
-- $f_{-3\,\mathrm{dB}} = 9\ \mu\mathrm{S}/(2\pi \cdot 570\ \mathrm{fF}) = 2.51$ MHz。右半平面零点（right-half-plane zero）$g_{m1}/C_{gd1} = 223.6\ \mu/5\ \mathrm{fF}$ 位于 7.1 GHz。
+- $f_{-3\,\mathrm{dB}} = 9\ \mu\mathrm{S}/(2\pi \cdot 570\ \mathrm{fF}) \approx 2.51$ MHz。右半平面零点（right-half-plane zero）位于 $f_z = g_{m1}/(2\pi C_{gd1}) = 223.6\ \mu\mathrm{S}/(2\pi \cdot 5\ \mathrm{fF}) \approx 7.1$ GHz（远高于极点）。
+
+## 评分说明
+
++2：2.45–2.58 MHz（若漏计两个 5 fF 的 $C_{gd}$ 项得 2.56 MHz，也可给满分）。+1：漏计较大电容或有轻微疏漏。0：方法正确但电导或电容求和错误导致结果偏差超过 15%，或求对极点却将 rad/s 误作 Hz 报告（15.8“MHz”；单位疏漏）。−2（将错误结论当作确定结果）：在输出端将 $C_{gd1}$ 按增益做密勒倍增（≈ 2.1 MHz），或仅取 $R_{out} = r_{ds1}$。若解答将密勒倍增得到的 ≈ 2.1 MHz 框选为最终结果（例如称其为“题目预期答案”），而仅将精确值 2.51 MHz 作为旁注提及，则属于选定了错误结果，判 −2，不视为对两种可能结果的保守并列。

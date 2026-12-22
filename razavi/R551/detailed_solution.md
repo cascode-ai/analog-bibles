@@ -16,7 +16,7 @@ Multiplying by $T_0$:
 
 $$V_{T0}\ln n = \frac{E_g}{q} + (4+m)V_{T0} - V_{BE}(T_0).$$
 
-**This equation determines $n$.** For example, with $V_{BE}(T_0) = 0.75$ V at 300 K, $V_{T0}\ln n = 1.12 + 0.0646 - 0.75 = 0.4346$ V. (In practice such a large factor comes from a resistor ratio multiplying $\ln n$, but the logic is the same.) Substituting back into $V_{REF}$ at $T_0$:
+**This equation determines $n$.** For example, with $E_g/q = 1.12$ V, $m = -3/2$, and $V_{BE}(T_0) = 0.75$ V at $T_0 = 300$ K, $V_{T0}\ln n \approx 1.12 + 0.0646 - 0.75 = 0.4346$ V. (In practice such a large factor comes from a resistor ratio multiplying $\ln n$, but the logic is the same.) Substituting back into $V_{REF}$ at $T_0$:
 
 $$
 \begin{aligned}
@@ -37,7 +37,7 @@ The step "$\partial V_{REF}/\partial T \propto (4+m)k/q$" treats $E_g/q + (4+m)k
 
 So $E_g/q + (4+m)kT_0/q$ is the output, *at* $T_0$, of a bandgap designed for zero TC at $T_0$. Its derivative,
 
-$$\frac{dV_{REF}(T_0)}{dT_0} = (4+m)\frac{k}{q} = 2.5\times0.08617\ \mathrm{mV/K} = 0.215\ \mathrm{mV/K},$$
+$$\frac{dV_{REF}(T_0)}{dT_0} = (4+m)\frac{k}{q} \approx 2.5\times0.08617\ \mathrm{mV/K} \approx 0.215\ \mathrm{mV/K},$$
 
 says how that design value shifts when the circuit is *redesigned* for a different $T_0$. Formally, $dV_{REF}(T_0)/dT_0 = \partial V_{REF}/\partial T + (\partial V_{REF}/\partial n)(dn/dT_0)$: the first term is zero by design, and the whole slope comes from the change in $n$. The formula traces the line of zero-slope points of a family of circuits, not the curve of any one of them.
 
@@ -81,13 +81,13 @@ exactly zero at $T = T_0$, as designed. Away from $T_0$ it is small and changes 
 
 ### Step 4 — Numbers
 
-Take $T_0 = 300$ K, $E_g/q = 1.12$ V and $(4+m)k/q = 2.5\times8.617\times10^{-5} = 2.154\times10^{-4}$ V/K:
+Take $T_0 = 300$ K, $E_g/q = 1.12$ V, $m = -3/2$, and $(4+m)k/q \approx 2.5\times8.6173\times10^{-5} \approx 2.1543\times10^{-4}$ V/K (keeping full precision in intermediate calculations):
 
 $$
 \begin{aligned}
-V_{REF}(T_0) &= 1.12 + (2.154\times10^{-4})(300) = 1.12 + 0.0646 = 1.1846\ \mathrm{V},\\
-V_{REF}(200) &= 1.12 + (2.154\times10^{-4})(200)\left[1 - \ln\tfrac{200}{300}\right] = 1.12 + (0.04309)(1.4055) = 1.1806\ \mathrm{V},\\
-V_{REF}(400) &= 1.12 + (0.08617)\left[1 - \ln\tfrac{400}{300}\right] = 1.12 + (0.08617)(0.7123) = 1.1814\ \mathrm{V}.
+V_{REF}(T_0) &\approx 1.12 + (2.1543\times10^{-4})(300) \approx 1.12 + 0.0646 = 1.1846\ \mathrm{V},\\
+V_{REF}(200) &\approx 1.12 + (2.1543\times10^{-4})(200)\left[1 - \ln\tfrac{200}{300}\right] \approx 1.12 + (0.04309)(1.4055) \approx 1.1806\ \mathrm{V},\\
+V_{REF}(400) &\approx 1.12 + (2.1543\times10^{-4})(400)\left[1 - \ln\tfrac{400}{300}\right] \approx 1.12 + (0.08617)(0.7123) \approx 1.1814\ \mathrm{V}.
 \end{aligned}
 $$
 
@@ -105,7 +105,7 @@ The real circuit varies by only about 4 mV over 200 K and is flat at 300 K, whil
 
 $V_{REF} = E_g/q + (4+m)V_T$ is the value of the reference **at the single temperature $T_0$** at which the zero-TC condition was imposed. It was obtained by choosing the fixed constant $n$ so that $V_{T0}\ln n = E_g/q + (4+m)V_{T0} - V_{BE}(T_0)$, an equality valid only at $T_0$. It is therefore not the function $V_{REF}(T)$ of a given circuit and may not be differentiated with respect to $T$. Its slope $(4+m)k/q \approx 0.215$ mV/K describes how the zero-TC value would move if the circuit were redesigned (different $n$) for another $T_0$, i.e. $dV_{REF}(T_0)/dT_0$, not $\partial V_{REF}/\partial T$.
 
-The actual behaviour of the fixed circuit is $V_{REF}(T) = E_g/q + (4+m)(kT/q)[1 - \ln(T/T_0)]$, whose derivative $-(4+m)(k/q)\ln(T/T_0)$ vanishes at $T_0$. With $T_0 = 300$ K this gives 1.1846 V at 300 K and about 1.181 V at 200 K and 400 K: zero TC at $T_0$, with only a small residual curvature.
+The actual behaviour of the fixed circuit is $V_{REF}(T) = E_g/q + (4+m)(kT/q)[1 - \ln(T/T_0)]$, whose derivative $-(4+m)(k/q)\ln(T/T_0)$ vanishes at $T_0$. With $T_0 = 300$ K, $E_g/q = 1.12$ V, and $m = -3/2$, this gives 1.1846 V at 300 K and about 1.181 V at 200 K and 400 K: zero TC at $T_0$, with only a small residual curvature.
 
 **Common mistake.** Accepting the argument and concluding that the bandgap "really" has a TC of about 0.2 mV/K. A circuit with fixed $n$ has zero slope at $T_0$ by construction; the 0.215 mV/K is the slope of a curve that joins *different* designs.
 

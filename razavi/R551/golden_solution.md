@@ -3,9 +3,9 @@
 ## Reference answer
 
 $E_g/q + (4+m)V_T$ is the value of $V_{REF}$ at the single temperature $T_0$ at which the zero-TC condition was imposed. It is not a function describing $V_{REF}(T)$ of a given circuit, so it may not be differentiated with respect to $T$.
-- The derivation solved $\partial V_{REF}/\partial T = 0$ at $T_0$ for $V_T\ln n$: $V_{T0}\ln n = E_g/q + (4+m)V_{T0} - V_{BE}(T_0)$, and substituted it back. Since $n$ is a fixed design constant, this equality holds only at $T_0$. At other temperatures $V_{BE}(T) + V_T\ln n$ is not equal to $E_g/q + (4+m)kT/q$.
+- The derivation solved $\partial V_{REF}/\partial T = 0$ at $T_0$ for $V_T\ln n$: $V_{T0}\ln n = E_g/q + (4+m)V_{T0} - V_{BE}(T_0)$ (with $V_{T0} = kT_0/q$), and substituted it back. Since $n$ is a fixed design constant, this equality holds only at $T_0$. At other temperatures $V_{BE}(T) + V_T\ln n$ is not equal to $E_g/q + (4+m)kT/q$.
 - The "slope" $(4+m)k/q$ only tells how the zero-TC value would change if the circuit were redesigned (different $n$) for a different $T_0$: $dV_{REF}(T_0)/dT_0$, not $\partial V_{REF}/\partial T$.
-- Actual behaviour (constant-current $V_{BE}$): $V_{REF}(T) = E_g/q + (4+m)(kT/q)[1 - \ln(T/T_0)]$, whose derivative $-(4+m)(k/q)\ln(T/T_0)$ vanishes at $T_0$. With $T_0 = 300$ K this is 1.1846 V at 300 K and ≈ 1.181 V at 200 K and 400 K: zero TC at $T_0$ with a small residual curvature.
+- Actual behaviour (constant-current $V_{BE}$): $V_{REF}(T) = E_g/q + (4+m)(kT/q)[1 - \ln(T/T_0)]$, whose derivative $-(4+m)(k/q)\ln(T/T_0)$ vanishes at $T_0$. With $T_0 = 300$ K, $E_g/q = 1.12$ V, and $m = -3/2$, this is 1.1846 V at 300 K and ≈ 1.181 V at 200 K and 400 K: zero TC at $T_0$ with a small residual curvature.
 
 ## Grading notes
 

@@ -95,8 +95,8 @@ $$\frac{\Phi_{out}}{V_{ex}}(s) = \frac{K_{VCO}\left(1 + s/\omega_{LPF}\right)}{s
 - 极点：与 I 型 PLL 的极点相同，$\omega_n^2 = \omega_{LPF}K_{PD}K_{VCO}$，$2\zeta\omega_n = \omega_{LPF}$；零点位于 $s = -\omega_{LPF}$。
 - 低频极限为 $1/K_{PD}$（阶跃 $\Delta V$ 使输出相位偏移 $\Delta V/K_{PD}$）；高频极限为 $K_{VCO}/s$（相当于开环调制 VCO）。
 
-**常见错误。** 让 $V_{ex}$ 在滤波器**之前**进入。这样滤波器也会作用于 $V_{ex}$，分子就只剩 $K_{VCO}$，丢失了 $-\omega_{LPF}$ 处的零点；而图中的加法器位于 LPF 与 VCO 之间。
+**常见错误。** 让 $V_{ex}$ 在滤波器**之前**进入。这样滤波器也会作用于 $V_{ex}$，分子在 $(s^2/\omega_{LPF} + s + K_{PD}K_{VCO})$ 形式下就只剩 $K_{VCO}$（在首一分母形式下为 $\omega_{LPF}K_{VCO}$），丢失了 $-\omega_{LPF}$ 处的零点；而图中的加法器位于 LPF 与 VCO 之间。
 
 **常见错误。** 把 VCO 建模为单纯的增益 $K_{VCO}$，而不是积分器 $K_{VCO}/s$。没有 $1/s$，分母就会失去 $s^2$ 项，环路动态特性也就错了。
 
-**常见错误。** 漏掉鉴相器的负号，这会得到不稳定的分母 $s^2 + \omega_{LPF}s - \omega_{LPF}K_{PD}K_{VCO}$。一个简单的检验方法：在高频下，结果必须退化为 $+K_{VCO}/s$。
+**常见错误。** 漏掉鉴相器的负号，这会得到不稳定的分母 $s^2 + \omega_{LPF}s - \omega_{LPF}K_{PD}K_{VCO}$。快速检验方法：对于稳定的负反馈环路（$K_{PD}K_{VCO} > 0$，$\omega_{LPF} > 0$），分母各项系数都必须为正，且直流极限（$s \to 0$）必须为 $+1/K_{PD}$ 而非 $-1/K_{PD}$（注意：高频极限 $+K_{VCO}/s$ 只能检验前向通路的整体符号，因为 $s \to \infty$ 时 LPF 已阻断反馈通路）。

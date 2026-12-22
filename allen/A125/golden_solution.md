@@ -6,7 +6,7 @@ $f_{-3\,\mathrm{dB}} \approx 2.51$ MHz.
 
 - Output conductance: $g_{ds1} + g_{ds2} = 5 + 4 = 9\ \mu$S ($R_{out} = 111$ kΩ).
 - Capacitance at the output: $C_{gd1}$ (to the input, which is an ideal source), $C_{gd2}$ (M2's gate at ac ground), $C_{bd1}$, $C_{bd2}$, $C_L$: total 5 + 5 + 30 + 30 + 500 = 570 fF.
-- $f_{-3\,\mathrm{dB}} = 9\ \mu\mathrm{S}/(2\pi \cdot 570\ \mathrm{fF}) = 2.51$ MHz. The RHP zero $g_{m1}/C_{gd1} = 223.6\ \mu/5\ \mathrm{fF}$ is at 7.1 GHz.
+- $f_{-3\,\mathrm{dB}} = 9\ \mu\mathrm{S}/(2\pi \cdot 570\ \mathrm{fF}) \approx 2.51$ MHz. The RHP zero is at $f_z = g_{m1}/(2\pi C_{gd1}) = 223.6\ \mu\mathrm{S}/(2\pi \cdot 5\ \mathrm{fF}) \approx 7.1$ GHz (far above the pole).
 
 ## Grading notes
 

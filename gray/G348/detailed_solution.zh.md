@@ -11,11 +11,11 @@ r_\pi=\frac{\beta}{g_m}=\frac{50}{0.5\ \mathrm{mS}}=100\ \mathrm{k\Omega},\qquad
 I_B=\frac{I_C}{\beta}=0.26\ \mu\mathrm A .
 $$
 
-输入电阻 $r_b+r_\pi\approx100$ kΩ 由 $r_\pi$ 决定，电压增益只有 $g_mR_L=(0.5\ \mathrm{mS})(10\ \mathrm{k\Omega})=5$。
+输入电阻 $r_b+r_\pi=100.1\ \mathrm{k\Omega}\approx100$ kΩ 由 $r_\pi$ 决定，电压增益只有 $|A_v|\approx g_mR_L=(0.5\ \mathrm{mS})(10\ \mathrm{k\Omega})=5$（因为 $r_b\ll r_\pi$）。
 
 ### 第 2 步 — 等效输入噪声电压
 
-将输入短路。此时基极散粒噪声（shot noise）经 $r_b\ll r_\pi$ 被短路，贡献可以忽略。$r_b$ 的热噪声直接与输入串联。集电极散粒噪声 $2qI_C$ 和负载热噪声电流 $4kT/R_L$ 都在输出节点，除以 $g_m^2$ 折算到输入：
+将输入短路。此时基极散粒噪声（shot noise）$2qI_B$ 经 $r_b\ll r_\pi$ 被旁路，对等效输入噪声电压仅贡献 $2qI_Br_b^2\approx8.3\times10^{-22}\ \mathrm{V^2/Hz}$（仅为 $4kTr_b$ 的 $0.05\%$），可以忽略。$r_b$ 的热噪声直接与输入串联。集电极散粒噪声 $2qI_C$ 和负载热噪声电流 $4kT/R_L$ 都在输出节点，因 $r_b\ll r_\pi$（$r_b/r_\pi=10^{-3}$），除以 $g_m^2$ 即可折算到输入：
 
 $$
 \frac{\overline{v_i^2}}{\Delta f}=4kTr_b+\frac{2qI_C}{g_m^2}+\frac{4kT}{g_m^2R_L}
@@ -29,20 +29,22 @@ $$
 \quad(\approx5.0\ \mathrm{nV/\sqrt{Hz}}).
 $$
 
-集电极散粒噪声项 $1/2g_m=1$ kΩ 占主导。不计负载项时结果为 $4kT(1100\ \Omega)=1.83\times10^{-17}$ V²/Hz；由于增益只有 5，负载在这里不可忽略。
+集电极散粒噪声项 $1/2g_m=1$ kΩ 占主导（占总量的 67%）。不计负载项时结果为 $4kT(1100\ \Omega)=1.83\times10^{-17}$ V²/Hz；由于电压增益只有 5，负载在这里不可忽略（占总量的 27%）。
 
 ### 第 3 步 — 等效输入噪声电流
 
-将输入开路。基极散粒噪声流入 $r_\pi$，直接表现为输入电流；输出端的噪声源经电流增益 $\beta$ 折算：
+将输入开路。此时没有电流流过 $r_b$，故其热噪声不产生输出噪声。基极散粒噪声全部流入 $r_\pi$，直接表现为输入电流；输出端的集电极和负载噪声电流经电流增益 $\beta$ 折算：
 
 $$
-\frac{\overline{i_i^2}}{\Delta f}=2q\left(I_B+\frac{I_C}{\beta^2}\right)+\frac{4kT}{\beta^2R_L}
-=2(1.6\times10^{-19}\ \mathrm C)(0.26\ \mu\mathrm A+5.2\ \mathrm{nA})+6.6\times10^{-28}\ \mathrm{A^2/Hz}
-=8.5\times10^{-26}\ \mathrm{A^2/Hz},
+\begin{aligned}
+\frac{\overline{i_i^2}}{\Delta f}&=2q\left(I_B+\frac{I_C}{\beta^2}\right)+\frac{4kT}{\beta^2R_L} \\
+&=2(1.6\times10^{-19}\ \mathrm C)(0.26\ \mu\mathrm A+5.2\ \mathrm{nA})+6.64\times10^{-28}\ \mathrm{A^2/Hz} \\
+&=(8.486+0.066)\times10^{-26}\ \mathrm{A^2/Hz}\approx8.55\times10^{-26}\ \mathrm{A^2/Hz},
+\end{aligned}
 $$
 
-约为 $0.29\ \mathrm{pA/\sqrt{Hz}}$。基极散粒噪声 $2qI_B=8.3\times10^{-26}$ A²/Hz 占其中的 98%，负载项可以忽略。
+约为 $0.29\ \mathrm{pA/\sqrt{Hz}}$（不计负载项时为 $8.49\times10^{-26}\ \mathrm{A^2/Hz}\approx8.5\times10^{-26}\ \mathrm{A^2/Hz}$）。基极散粒噪声 $2qI_B=8.32\times10^{-26}$ A²/Hz 占总量的 97%（不计负载项时占 98%），负载项（$0.8\%$）可以忽略。
 
 ### 第 4 步 — 比较
 
-与在 $I_C=0.5$ mA 下用 100 kΩ 基极串联电阻或发射极负反馈获得相同输入电阻的做法相比，小电流级的噪声电流小得多（其基极电流只有 0.26 µA，而不是 5 µA），代价是噪声电压约为 $2.5\times10^{-17}$ V²/Hz，并由较大的 $1/2g_m$ 主导。
+与在 $I_C=0.5$ mA（$\beta=100$，$I_B=5\ \mu$A）下用 100 kΩ 基极串联电阻或 1 kΩ 发射极负反馈获得相同 100 kΩ 输入电阻的做法相比，小电流级将等效输入噪声电流降低了近 20 倍（其基极电流只有 $0.26\ \mu$A，而不是 $5\ \mu$A）。其噪声电压 $2.49\times10^{-17}$ V²/Hz（由较大的 $1/2g_m=1$ kΩ 主导）比 100 kΩ 基极串联电阻方案（$\approx1.8\times10^{-14}$ V²/Hz）低约 700 倍，与发射极负反馈方案相当（$\approx2.2$–$2.3\times10^{-17}$ V²/Hz，这里略高是因为电压增益降为 5 使 10 kΩ 负载噪声更突出），但仍比无负反馈的 0.5 mA 普通共射级（$\approx2.1\times10^{-18}$ V²/Hz，其输入电阻仅约 $5.3$ kΩ）高约一个数量级。

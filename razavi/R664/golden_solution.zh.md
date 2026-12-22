@@ -1,6 +1,14 @@
-氧化层变得更安全，因为其中的电场减小了 α 倍。作为代价，器件失去了 $C_{ox}$ 增大所带来的好处：驱动电流和跨导（transconductance）比理想按比例缩小时下降得更多，栅极对沟道的控制也会减弱。
-- 氧化层电场：$E_{ox} \approx V_{GS}/t_{ox}$ 减小 α 倍（理想按比例缩小时它保持不变）。因此不必担心击穿；氧化层只是比所需的更厚而已。
-- $C_{ox} = \epsilon_{ox}/t_{ox}$ 保持不变，而不是增大到 α 倍。在 $W/L$ 不变、过驱动电压（overdrive voltage）除以 α 的情况下（假设 $V_{TH}$ 仍能降低 α 倍），$I_D = \tfrac12\mu C_{ox}(W/L)(V_{GS}-V_{TH})^2$ 减小 α² 倍而不是 α 倍。同样，$g_m = \mu C_{ox}(W/L)(V_{GS}-V_{TH})$ 减小 α 倍，而不是保持不变；因此，例如共栅级（common-gate stage）的输入阻抗 $1/g_m$ 增大到 α 倍。
-- 速度：栅电容 $WLC_{ox}$ 减小 α² 倍，但结电容（junction capacitance）和连线电容只减小 α 倍。因此，以这些电容为主的节点，其延迟 $CV_{DD}/I$ 不再改善（≈ 不变，而不是减小 α 倍）；只有以栅电容为负载的节点仍能加快 α 倍。
-- 阈值电压：在 $V_{TH} = \phi_{MS} + 2\phi_F + Q_{dep}/C_{ox}$ 中，随着掺杂浓度提高到 α 倍，$Q_{dep} = \sqrt{2q\epsilon_{si}N_{sub}\cdot 2\phi_F}$ 增大到 ≈ √α 倍，而 $C_{ox}$ 不再增大。因此耗尽项不减反增，$V_{TH}$ 无法通过掺杂按比例降低；它反而趋于升高，需要另外进行阈值调整。体效应系数（body-effect coefficient）$\gamma = \sqrt{2q\epsilon_{si}N_{sub}}/C_{ox}$ 增大到 √α 倍（而不是减小 √α 倍）。
-- 栅控能力与短沟道效应（short-channel effect）：$C_d/C_{ox}$ 增大（掺杂更高，$C_{ox}$ 不变），因此 $\zeta = 1 + C_d/C_{ox}$ 和亚阈值斜率（subthreshold slope）$S = 2.3\zeta kT/q$ 都变差。沟道长度缩短了，而 $t_{ox}$ 没有缩小，因此相对于栅极，漏极对沟道电势的影响增强：$V_{TH}$ 滚降（roll-off）、漏致势垒降低（DIBL）和穿通（punch-through）都会加剧，输出电阻（output resistance）也随之变差。这就是 $t_{ox}$ 必须随 L 一起缩小的原因，也是为什么决定氧化层能做多薄的是氧化层击穿，而不是方便与否。
+氧化层变得更安全，因为其中的电场减小为原来的 $1/\alpha$。作为代价，器件失去了 $C_{ox}$ 增大所带来的好处：驱动电流和跨导（transconductance）比理想按比例缩小时下降得更多，栅极对沟道的控制也会减弱。
+- 氧化层电场：$E_{ox} \approx V_{GS}/t_{ox}$ 减小为原来的 $1/\alpha$（理想按比例缩小时保持不变）。因此不必担心击穿；氧化层只是比所需的更厚而已。
+- $C_{ox} = \epsilon_{ox}/t_{ox}$ 保持不变，而不是增大到 $\alpha$ 倍。在 $W/L$ 不变、过驱动电压（overdrive voltage）除以 $\alpha$ 的情况下（假设 $V_{TH}$ 仍能降低为原来的 $1/\alpha$），$I_D = \tfrac{1}{2}\mu C_{ox}(W/L)(V_{GS}-V_{TH})^2$ 减小为原来的 $1/\alpha^2$ 而不是 $1/\alpha$（速度饱和区同样如此）。同样，$g_m = \mu C_{ox}(W/L)(V_{GS}-V_{TH})$ 减小为原来的 $1/\alpha$，而不是保持不变；因此，例如共栅级（common-gate stage）的输入阻抗 $1/g_m$ 增大到 $\alpha$ 倍。
+- 速度：栅电容 $WLC_{ox}$ 减小为原来的 $1/\alpha^2$，而连线电容以及（在标准理想按比例缩小近似下的）结电容（junction capacitance）只减小为原来的 $1/\alpha$。因此，以这些寄生电容为主的节点，其延迟 $CV_{DD}/I_D$ 不再改善（$\approx$ 不变，而不是减小为原来的 $1/\alpha$，即比理想按比例缩小时慢 $\alpha$ 倍）；只有以栅电容为负载的节点仍能加快 $\alpha$ 倍。
+- 阈值电压：在 $V_{TH} = \phi_{MS} + 2\phi_F + Q_{dep}/C_{ox}$ 中，随着掺杂浓度提高到 $\alpha$ 倍（$\phi_F$ 仅按对数变化），$Q_{dep} = \sqrt{4q\epsilon_{si}|\phi_F|N_{sub}}$ 增大到 $\approx \sqrt{\alpha}$ 倍，而 $C_{ox}$ 不再增大。因此耗尽项增大到 $\approx \sqrt{\alpha}$ 倍而不是减小为原来的 $\approx 1/\sqrt{\alpha}$，$V_{TH}$ 无法通过掺杂按比例降低；它反而趋于升高，需要另外进行阈值调整（否则过驱动电压下降超过 $\alpha$ 倍，$I_D$ 和 $g_m$ 会进一步恶化）。体效应系数（body-effect coefficient）$\gamma = \sqrt{2q\epsilon_{si}N_{sub}}/C_{ox}$ 增大到 $\sqrt{\alpha}$ 倍（而不是减小为原来的 $1/\sqrt{\alpha}$）。
+- 栅控能力与短沟道效应（short-channel effect）：沟道耗尽层厚度 $W_{dep} = \sqrt{4\epsilon_{si}|\phi_F|/(qN_{sub})}$ 减小为原来的 $\approx 1/\sqrt{\alpha}$，因此 $C_d = \epsilon_{si}/W_{dep}$ 增大到 $\approx \sqrt{\alpha}$ 倍，而 $C_{ox}$ 不变；由此 $C_d/C_{ox}$ 增大到 $\approx \sqrt{\alpha}$ 倍（而不是减小为原来的 $\approx 1/\sqrt{\alpha}$），使 $\zeta = 1 + C_d/C_{ox}$ 和亚阈值摆幅（subthreshold swing）$S = 2.3\,\zeta kT/q$ 变差。由于 $L$ 缩小为原来的 $1/\alpha$ 而 $t_{ox}$ 未缩小，相对于栅极，漏极对沟道电势的影响增强（$L/\lambda$ 比理想按比例缩小时恶化 $\sqrt{\alpha}$ 倍）：$V_{TH}$ 滚降（roll-off）、漏致势垒降低（DIBL）和穿通（punch-through）都会加剧，本征增益 $g_mr_O$（以及给定偏置电流下的输出电阻）随之恶化。这就是 $t_{ox}$ 必须随 $L$ 一起缩小的原因，也是为什么决定氧化层能做多薄的是氧化层击穿，而不是方便与否。
+
+## 评分说明
+
+三个要点：（1）氧化层电场减小为原来的 $1/\alpha$，因此击穿不成问题；（2）$C_{ox}$ 不再增大，因此驱动电流约减小为原来的 $1/\alpha^2$、$g_m$ 约减小为原来的 $1/\alpha$（而不是 $1/\alpha$ 与 $1$），或等价地给出方向明确的陈述，说明按比例缩小带来的电流/跨导/寄生电容负载延迟优势丧失（必须指明变化方向：驱动电流和/或 $g_m$ 小于理想按比例缩小，或延迟/电流收益丧失；仅笼统说电流或电荷缩放“无法实现”或“需重新评估”不给该要点）；（3）至少指出一项栅控能力减弱的后果：$V_{TH}$ 中的 $Q_{dep}/C_{ox}$ 项不减反增（使 $V_{TH}$ 无法自然按比例降低）、$\gamma$ 增大、亚阈值斜率变差，或短沟道效应（DIBL、$V_{TH}$ 滚降、穿通）加剧。
+- +2：答全以上三个要点（如给出缩放因子则须正确）。
+- +1：答对其中两个要点，或三点均涵盖但要点（2）中方向正确而缩放因子有误。
+- 0：至多答对一个要点（且无下方严重原理错误），例如仅写“器件变慢/驱动变弱”。
+- -2（作为事实断言）：声称在此情形下氧化层电场增大或发生氧化层击穿；声称 $C_{ox}$ 增大；或声称电流/$g_m$ 优于理想按比例缩小。

@@ -3,9 +3,11 @@
 ## Reference answer
 
 The switch of capacitor $2^{N-1-i}C$ is controlled by $b_i$:
+
 - top switch (capacitor $C$): $b_{N-1}$ (LSB);
 - second switch ($2C$): $b_{N-2}$; …
 - bottom switch ($2^{N-1}C$): $b_0$ (MSB).
+
 In each switch the upper contact (tied to the line from the + terminal of $V_{REF}$) is the "bit = 1" position and the lower contact (tied to the ground line) is the "bit = 0" position.
 
 ## Grading notes

@@ -68,11 +68,11 @@ EI2 vi2 0 vi1 0 -1
 .end
 ```
 
-The operating point is $|I_{D1}|=100\ \mu$A, $|I_{D5}|=200\ \mu$A, $I_{D6}=406\ \mu$A, with both outputs at 17 mV, so the CMFB loop holds the output common mode near $V_{CM}=0$. For part (b), $W_1=63.46\ \mu$m and $W_2=62.82\ \mu$m (1% apart).
+The operating point is $|I_{D1}|=100\ \mu$A, $|I_{D5}|=200\ \mu$A, $I_{D6}=406\ \mu$A, with both outputs at 17.5 mV, so the CMFB loop holds the output common mode near $V_{CM}=0$. For part (b), the 1% symmetric mismatch uses $W_1=63.456\ \mu$m and $W_2=62.824\ \mu$m ($63.14\ \mu\text{m}\times(1\pm 0.005)$), and the transient source `VI1` is biased at $V_{OS}/2=0.4835$ mV (`sin(0.4835m 50u 10)`) so that $V_{id}=2V_{i1}$ is centred on $V_{OS}=0.967$ mV. (In batch-mode ngspice, run `.dc` and `.tran`/`.four` separately or inside a `.control` block so both analyses save data.)
 
 ### Step 4 — (a) Matched: dc characteristic
 
-The simulated slope at the origin is $-8740$ V/V; the sign is negative because the input labelled $V_{i1}$ drives $V_{o2}$ through the non-inverting path $M_1\to M_9$. The characteristic passes exactly through the origin and is odd over the whole sweep, including saturation:
+The simulated slope at the origin is $-8740$ V/V ($-8743$ V/V exact); the magnitude is about 18% above the Step 2 hand estimate of 7400 because the SPICE Level-1 $(1+\lambda V_{DS})$ factor raises both $g_m$ and $r_o$ (giving $|A_1|\approx 150$ and $|A_2|\approx 58.2$), and the sign is negative because the input labelled $V_{i1}$ drives $V_{o2}$ through the non-inverting path $M_1\to M_9$. The characteristic passes exactly through the origin and is odd over the whole sweep, including saturation:
 
 | $V_{id}$ (mV) | $V_{od}(+V_{id})$ (V) | $V_{od}(-V_{id})$ (V) |
 |---|---|---|
@@ -93,19 +93,19 @@ A 10-Hz differential sinusoid of 100 µV peak (50 µV on each input) gives an ou
 | $V_{od}$ | $1.2\times10^{-13}$ | $1.0\times10^{-4}$ | $1.0\times10^{-13}$ |
 | $V_{o1}$ alone | $3.0\times10^{-2}$ | $1.0\times10^{-4}$ | $1.2\times10^{-2}$ |
 
-In $V_{od}$, the even harmonics sit at the numerical floor, about 180 dB below the third. The single-ended output carries a large second harmonic and a dc shift of 27 mV. These come mainly from the CMFB pairs, which are driven nonlinearly by the ±0.44-V output swing ($|V_{ov}|\approx0.35$ V). They are pure common mode and cancel in $V_{od}$, as Step 1 predicts.
+In $V_{od}$, the even harmonics sit at the numerical floor, about 180 dB below the third. The single-ended output carries a large second harmonic and a dc component of 27 mV (a $+9.4$ mV rectification shift above the 17.5 mV quiescent level). These come mainly from the CMFB NMOS pairs ($V_{ov}\approx0.35$ V, full switching at $\sqrt{2}V_{ov}\approx 0.50$ V), which are driven strongly nonlinearly by the ±0.44-V output swing. They are pure common mode and cancel in $V_{od}$, as Step 1 predicts.
 
 ### Step 6 — (b) 1% mismatch between $W_1$ and $W_2$
 
 The symmetry argument no longer applies. First, an input offset appears. For the square-law pair, a width mismatch is equivalent to
 
 $$
-V_{OS}\approx\frac{|V_{ov1}|}{2}\frac{\Delta W}{W}=\frac{0.2\ \mathrm V}{2}(0.01)=1\ \mathrm{mV};
+V_{OS}\approx\frac{|V_{ov1}|}{2}\frac{\Delta W}{W}=\frac{0.2\ \mathrm{V}}{2}(0.01)=1\ \mathrm{mV};
 $$
 
-the simulation gives $V_{od}=0$ at $V_{id}=0.967$ mV. Since $0.967\ \mathrm{mV}\times8740\gg1.65$ V, the open-loop output is saturated at $V_{id}=0$, so the sweep and the sinusoid are centred on the offset.
+the simulation gives $V_{od}=0$ at $V_{id}=0.967$ mV (slightly below 1 mV because $(1+\lambda_p V_{SD1})$ lowers $|V_{ov1}|$ to $0.193$ V). Since $0.967\ \mathrm{mV}\times8740\gg1.65$ V, the open-loop output is saturated at $V_{id}=0$, so the sweep and the sinusoid are centred on the offset.
 
-About that centre the characteristic is no longer odd: $V_{od}(V_{OS}+0.1\ \mathrm{mV})=-0.87477$ V but $V_{od}(V_{OS}-0.1\ \mathrm{mV})=+0.87447$ V, a 0.30-mV asymmetry instead of $10^{-8}$ V (dashed curve above). With the same 100-µV sinusoid added to the offset:
+About that centre the characteristic is no longer odd: $V_{od}(V_{OS}+0.1\ \mathrm{mV})=-0.87477$ V but $V_{od}(V_{OS}-0.1\ \mathrm{mV})=+0.87447$ V, a 0.30-mV asymmetry instead of $10^{-8}$ V (dashed curve above). With the same 100-µV sinusoid added to the offset (and likewise $W_{1,2}=63.14\ \mu\text{m}\times(1\pm 0.01)$ for 2% mismatch):
 
 | Mismatch | $V_{OS}$ | $HD_2$ of $V_{od}$ | $HD_3$ of $V_{od}$ | $HD_4$ of $V_{od}$ |
 |---|---|---|---|---|
@@ -113,4 +113,4 @@ About that centre the characteristic is no longer odd: $V_{od}(V_{OS}+0.1\ \math
 | 1% | 0.97 mV | $7.1\times10^{-5}$ | $1.0\times10^{-4}$ | $3.0\times10^{-5}$ |
 | 2% | 1.93 mV | $1.4\times10^{-4}$ | $1.0\times10^{-4}$ | $6.0\times10^{-5}$ |
 
-Even-order distortion now exists in $V_{od}$, and it is proportional to the mismatch, while $HD_3$ is unchanged. The mismatch unbalances the two halves, so the large common-mode even harmonics of Step 5 are no longer exactly equal in $V_{o1}$ and $V_{o2}$, and part of them converts to the differential output. The input pair itself adds a smaller even-order term: for $\beta_{1,2}=\beta(1\pm\delta)$ its square-law current has $|a_2/a_1|\approx\delta/(2|V_{ov}|)=0.0125\ \mathrm{V^{-1}}$ for $\delta=0.005$, zero when matched.
+Even-order distortion now exists in $V_{od}$, and it is proportional to the mismatch, while $HD_3$ is unchanged. The mismatch unbalances the two halves, so the large common-mode even harmonics of Step 5 are no longer exactly equal in $V_{o1}$ and $V_{o2}$ (the CMFB tail-current modulation at $2\omega$ and $4\omega$ splits unequally between $M_1$ and $M_2$), and part of them converts to the differential output. The input pair itself adds a much smaller even-order term: for $\beta_{1,2}=\beta(1\pm\delta)$ ($\delta=0.005$), its square-law differential current has $|a_2/a_1|\approx\delta/(2|V_{ov}|)=0.0125\ \mathrm{V^{-1}}$ when expanded about $V_{id}=0$, and when re-centred on $V_{id}=V_{OS}$ (where $I_{D1}=I_{D2}$) the shifted cubic term cancels three-quarters of $a_2$, leaving $|a_2'/a_1'|\approx\delta/(8|V_{ov}|)=0.0031\ \mathrm{V^{-1}}$ ($HD_2\approx\delta A/(16|V_{ov}|)\approx 1.6\times 10^{-7}$ at $A=100\ \mu\text{V}$, zero when matched).

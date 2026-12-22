@@ -17,7 +17,7 @@ $$V_B = V_{out} = (0.5\ \mathrm{mA})(0.973\ \mathrm{k\Omega}) = 0.487\ \mathrm{V
 $$
 \begin{aligned}
 g_{m1} = g_{m2} &= \sqrt{2(134\ \mu\mathrm{A/V^2})(100)(0.5\ \mathrm{mA})} = 3.66\ \mathrm{mS},\\
-\eta &= \frac{\gamma}{2\sqrt{2|\phi_F| + V_{SB1}}} = \frac{0.45}{2\sqrt{0.9 + 0.487}} = \frac{0.45}{2(1.1775)} = 0.191,\\
+\eta &= \frac{\gamma}{2\sqrt{2|\phi_F| + V_{SB1}}} = \frac{0.45}{2\sqrt{0.9 + 0.487}} = \frac{0.45}{2(1.178)} = 0.191,\\
 g_{mb1} &= \eta\,g_{m1} = 0.191\times3.66\ \mathrm{mS} = 0.70\ \mathrm{mS},\\
 r_{O1} = r_{O2} &= \frac{1}{(0.1\ \mathrm{V^{-1}})(0.5\ \mathrm{mA})} = 20\ \mathrm{k\Omega},\qquad
 r_{O3} = r_{O4} = \frac{1}{(0.2\ \mathrm{V^{-1}})(0.5\ \mathrm{mA})} = 10\ \mathrm{k\Omega}.
@@ -144,16 +144,16 @@ $$
 
 $$
 \begin{aligned}
-I_X &= g_{m2}v_A + 0.483\,v_{out} - 0.333\,v_B = (8.341 + 0.483 - 0.026)\,v_{out} = 8.80\,v_{out}\ \mathrm{mA},\\
-R_{out} &= \frac{1}{8.80\ \mathrm{mS}} = 0.114\ \mathrm{k\Omega} = 114\ \Omega .
+I_X &= g_{m2}v_A + (0.483\ \mathrm{mS})\,v_{out} - (0.333\ \mathrm{mS})\,v_B = (8.341 + 0.483 - 0.026)\,\mathrm{mS}\cdot v_{out} = (8.80\ \mathrm{mS})\,v_{out},\\
+R_{out} &= \frac{v_{out}}{I_X} = \frac{1}{8.80\ \mathrm{mS}} = 0.114\ \mathrm{k\Omega} = 114\ \Omega .
 \end{aligned}
 $$
 
-反馈分析的估计值（3.27，116 Ω）与之相差约 1–2 %。不计体效应时，同样的分析给出 3.83 和 120 Ω。若 $\lambda = 0$（理想电流源），开环增益将为无穷大，增益恰好为 $A_v = 3.43$，$R_{out} = 0$；有限的输出电阻把环路增益限制在 20 左右。
+反馈分析的估计值（3.27，116 Ω）与之相差约 1–2 %。不计体效应时，同样的节点分析给出 3.83 和 120 Ω（二端口反馈分析为 3.88 和 122 Ω）。若 $\lambda = 0$（理想电流源），开环增益将为无穷大，增益恰好为 $A_v = 3.43$，$R_{out} = 0$；有限的输出电阻把环路增益限制在 20 左右。
 
 ### 结果
 
-$$A_v = \frac{V_{out}}{V_{in}} \approx +3.2\ \ (3.23\ \text{exact};\ 3.27\ \text{from the feedback analysis}),\qquad R_{out} \approx 0.11\ \mathrm{k\Omega}\ \ (114\ \Omega),$$
+$$A_v = \frac{V_{out}}{V_{in}} \approx +3.2\ \ (3.23\ \text{精确值};\ 3.27\ \text{反馈分析值}),\qquad R_{out} \approx 0.11\ \mathrm{k\Omega}\ \ (114\ \Omega),$$
 
 其中 $A_{open} \approx 70$，$\beta = 0.245$，环路增益 $\approx 20.5$。增益低于理想值 $1 + R_2/R_1 = 4.08$，一方面是因为环路增益有限，另一方面是因为 $M_1$ 的体效应使反馈增强到 $1 + \eta = 1.19$ 倍。
 

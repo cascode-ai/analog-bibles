@@ -4,7 +4,7 @@
 
 ### Step 1 — Strong inversion (square law)
 
-With $V_{ov} = V_{GS} - V_{TH}$, $I_D = \frac12\mu C_{ox}(W/L)V_{ov}^2$ and $g_m = \mu C_{ox}(W/L)V_{ov}$, so
+In saturation (neglecting channel-length modulation, $\lambda = 0$), with $V_{ov} = V_{GS} - V_{TH}$, $I_D = \frac12\mu C_{ox}(W/L)V_{ov}^2$ and $g_m = \mu C_{ox}(W/L)V_{ov}$, so
 
 $$\frac{g_m}{I_D} = \frac{\mu C_{ox}(W/L)V_{ov}}{\frac12\mu C_{ox}(W/L)V_{ov}^2} = \frac{2}{V_{ov}} = \frac{2}{V_{GS} - V_{TH}} .$$
 
@@ -55,16 +55,16 @@ Check with the current form: $\sqrt{2\mu C_{ox}(W/L)/[2\mu C_{ox}(W/L)(\zeta V_T
 
 NMOS with $\mu_nC_{ox} = 134\ \mu\mathrm{A/V^2}$ at 300 K.
 
-**$\zeta = 1.5$:** $\zeta V_T = 1.5\times25.85\ \mathrm{mV} = 38.8$ mV, so
+**$\zeta = 1.5$:** $\zeta V_T = 1.5\times25.85\ \mathrm{mV} = 38.78$ mV (using $V_T = kT/q = 25.852$ mV gives the same value to four significant figures), so
 
 $$
 \begin{aligned}
-V_{ov} &= 2\zeta V_T = 2\times38.8\ \mathrm{mV} = 77.6\ \mathrm{mV},\\
-I_D &= 2\,(134\ \mu\mathrm{A/V^2})\,\frac{W}{L}\,(0.0388\ \mathrm{V})^2 = 2\times134\times1.504\times10^{-3}\ \mu\mathrm{A}\times\frac{W}{L} = 0.40\ \mu\mathrm{A}\times\frac{W}{L}.
+V_{ov} &= 2\zeta V_T = 2\times38.78\ \mathrm{mV} \approx 77.6\ \mathrm{mV},\\
+I_D &= 2\,(134\ \mu\mathrm{A/V^2})\,\frac{W}{L}\,(0.03878\ \mathrm{V})^2 = 2\times134\times1.504\times10^{-3}\ \mu\mathrm{A}\times\frac{W}{L} \approx 0.40\ \mu\mathrm{A}\times\frac{W}{L}.
 \end{aligned}
 $$
 
-**$\zeta = 1$:** $V_{ov} = 51.7$ mV and $I_D = 2(134\ \mu\mathrm{A/V^2})(0.02585\ \mathrm{V})^2(W/L) = 0.18\ \mu\mathrm{A}\times(W/L)$.
+**$\zeta = 1$:** $V_{ov} = 51.7$ mV and $I_D = 2(134\ \mu\mathrm{A/V^2})(0.02585\ \mathrm{V})^2(W/L) \approx 0.18\ \mu\mathrm{A}\times(W/L)$.
 
 For example, a device with $W/L = 100$ and $\zeta = 1.5$ crosses over at about 40 µA.
 

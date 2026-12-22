@@ -28,16 +28,16 @@ $$I_{D2}R_1 = 2V_T\ln n,\qquad V_{out,ideal} = |V_{EB3}| + |V_{EB4}| + 2\left(1 
 
 ### 第 3 步 — $M_1$ 和 $M_2$ 中沟道长度调制的影响
 
-四个 PMOS 器件的 $V_{SG}$ 都相同。设 $I_0$ 为不考虑沟道长度调制时的电流：
+假设四个 PMOS 器件均工作在饱和区，这要求每个器件都满足 $|V_{DS}| \ge V_{SG} - |V_{THP}|$（其中 $M_2$ 漏极电压 $V_{out}$ 最高，裕度约束最紧：$V_{DD} - V_{out} \ge V_{SG} - |V_{THP}|$）。四个 PMOS 器件共用同一 $V_{SG}$。设 $I_0$ 为该 $V_{SG}$ 下不考虑沟道长度调制时的饱和电流：
 - $M_3$、$M_4$：$I_{D3} = I_{D4} = I_0$。
-- $M_1$（漏极接 X）：$|V_{DS1}| = V_{DD} - V_X$，$I_{D1} = I_0\left[1 + \lambda(V_{DD} - V_X)\right]$。
+- $M_1$（漏极接 $X$）：$|V_{DS1}| = V_{DD} - V_X$，$I_{D1} = I_0\left[1 + \lambda(V_{DD} - V_X)\right]$。
 - $M_2$（漏极接 $V_{out}$）：$|V_{DS2}| = V_{DD} - V_{out}$，$I_{D2} = I_0\left[1 + \lambda(V_{DD} - V_{out})\right]$。
 
 $V_{out}$ 比 $V_X$ 高出 $R_2$ 上的压降，因此
 
 $$\frac{I_{D1}}{I_{D2}} = \frac{1 + \lambda(V_{DD} - V_X)}{1 + \lambda(V_{DD} - V_{out})} > 1 .$$
 
-运放使 X 和 Y 相等，但不能使 $M_1$ 和 $M_2$ 的漏极电压相等。
+运放使 $X$ 和 $Y$ 相等，但不能使 $M_1$ 和 $M_2$ 的漏极电压相等。
 
 ### 第 4 步 — PTAT 电压与输出误差
 
@@ -59,24 +59,24 @@ $$\Delta V_{out} \approx \left(1 + \frac{R_2}{R_1}\right)V_T\,\frac{\lambda\,(V_
 
 取 $n = 8$，并按零温度系数选择 $R_2/R_1$：每个 $V_{EB}$ 的漂移约为 $-1.5$ mV/K，$V_T/T \approx 0.087$ mV/K，因此 $(1 + R_2/R_1)\ln n \approx 17.2$，于是
 
-$$1 + \frac{R_2}{R_1} = \frac{17.2}{\ln8} = \frac{17.2}{2.079} = 8.27 .$$
+$$1 + \frac{R_2}{R_1} = \frac{17.2}{\ln 8} \approx \frac{17.2}{2.0794} \approx 8.271 .$$
 
-单位面积器件的 $|V_{EB}| \approx 0.78$ V：
+取单位面积器件 $|V_{EB1,2}| \approx 0.78$ V（$V_T = 26$ mV）：
 
 $$
 \begin{aligned}
 V_X &= 2\times0.78 = 1.56\ \mathrm{V},\\
-|V_{EB3}| = |V_{EB4}| &= 0.78 - V_T\ln8 = 0.78 - 0.026\times2.079 = 0.726\ \mathrm{V},\\
-V_{out} &= 2\times0.726 + 8.27\times2\times0.026\times2.079 = 1.452 + 0.894 = 2.35\ \mathrm{V}.
+|V_{EB3}| = |V_{EB4}| &= 0.78 - V_T\ln 8 \approx 0.78 - 0.026\times2.0794 \approx 0.726\ \mathrm{V},\\
+V_{out} &= 2\times0.7259 + 8.271\times2\times0.026\times2.0794 \approx 1.452 + 0.894 = 2.346\ \mathrm{V} \approx 2.35\ \mathrm{V}.
 \end{aligned}
 $$
 
-取 $\lambda = 0.2\ \mathrm{V^{-1}}$，$V_{DD} = 3$ V：
+取 $\lambda = 0.2\ \mathrm{V^{-1}}$，$V_{DD} = 3$ V（保留未舍入的中间值 $V_{out} \approx 2.346$ V；此时 $V_{DD} - V_{out} \approx 0.65$ V，足以使 $M_2$ 处于饱和区）：
 
 $$
 \begin{aligned}
-\frac{I_{D1}}{I_{D2}} &= \frac{1 + 0.2(3 - 1.56)}{1 + 0.2(3 - 2.35)} = \frac{1.288}{1.130} = 1.139,\\
-\Delta V_{out} &\approx 8.27\times26\ \mathrm{mV}\times\ln1.139 = 8.27\times26\ \mathrm{mV}\times0.130 = 28\ \mathrm{mV}.
+\frac{I_{D1}}{I_{D2}} &= \frac{1 + 0.2(3 - 1.56)}{1 + 0.2(3 - 2.346)} = \frac{1.288}{1.1308} \approx 1.139,\\
+\Delta V_{out} &\approx 8.271\times26\ \mathrm{mV}\times\ln 1.139 \approx 8.271\times26\ \mathrm{mV}\times0.1302 \approx 28.0\ \mathrm{mV}.
 \end{aligned}
 $$
 
@@ -84,13 +84,13 @@ $$
 
 ### 结果
 
-$M_1$ 和 $M_2$ 的漏源电压不同，分别为 $V_{DD} - V_X$ 和 $V_{DD} - V_{out}$，因此存在沟道长度调制时 $I_{D1}/I_{D2} = [1 + \lambda(V_{DD} - V_X)]/[1 + \lambda(V_{DD} - V_{out})] > 1$，而 $I_{D3} = I_{D4}$。$R_1$ 上的 PTAT 电压变为 $2V_T\ln n + V_T\ln(I_{D1}/I_{D2})$，输出误差为
+$M_1$ 和 $M_2$ 的漏源电压不同，分别为 $V_{DD} - V_X$ 和 $V_{DD} - V_{out}$，因此在饱和区存在沟道长度调制时 $I_{D1}/I_{D2} = [1 + \lambda(V_{DD} - V_X)]/[1 + \lambda(V_{DD} - V_{out})] > 1$，而 $I_{D3} = I_{D4}$。$R_1$ 上的 PTAT 电压变为 $2V_T\ln n + V_T\ln(I_{D1}/I_{D2})$，输出误差为
 
 $$\Delta V_{out} \approx \left(1 + \frac{R_2}{R_1}\right)V_T\ln\frac{1 + \lambda(V_{DD} - V_X)}{1 + \lambda(V_{DD} - V_{out})} \approx \left(1 + \frac{R_2}{R_1}\right)V_T\,\frac{\lambda(V_{out} - V_X)}{1 + \lambda(V_{DD} - V_{out})},$$
 
-该误差为正（$V_{out}$ 升高）。例：$n = 8$，$1 + R_2/R_1 \approx 8.3$，$V_X \approx 1.56$ V，$V_{out} \approx 2.35$ V，$\lambda = 0.2\ \mathrm{V^{-1}}$，误差约为 28 mV。
+该误差为正（$V_{out}$ 升高）。例：$n = 8$，$1 + R_2/R_1 \approx 8.27$，$V_X \approx 1.56$ V，$V_{out} \approx 2.35$ V，$\lambda = 0.2\ \mathrm{V^{-1}}$，误差约为 28.0 mV（精确解 27.6 mV）。
 
-**常见错误。** 认为运放强制 $V_X = V_Y$，所以没有误差。$M_1$ 和 $M_2$ 的漏极分别位于 X 和 $V_{out}$，二者相差 $R_2$ 上的压降，因此它们的电流不同。
+**常见错误。** 认为运放强制 $V_X = V_Y$，所以没有误差。$M_1$ 和 $M_2$ 的漏极分别位于 $X$ 和 $V_{out}$，二者相差 $R_2$ 上的压降，因此它们的电流不同。
 
 **常见错误。** 不把误差放大，即给出 $V_T\ln(I_{D1}/I_{D2})$（这里只有约 3.4 mV）。它出现在 $R_1$ 上的 PTAT 电压中，而输出会把该电压乘以 $1 + R_2/R_1$。
 
