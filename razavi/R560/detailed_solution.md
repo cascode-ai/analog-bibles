@@ -12,7 +12,7 @@ With $I_{S2} = nI_S$:
 
 $$IR_1 = |V_{BE1}| - |V_{BE2}| = V_T\ln\frac{I}{I_S} - V_T\ln\frac{I}{nI_S} = V_T\ln n .$$
 
-With $IR_1 = (50\ \mu\mathrm{A})(1\ \mathrm{k}\Omega) = 50$ mV and $V_T = kT/q = (8.617\times10^{-5})(300) = 25.85$ mV:
+With $IR_1 = (50\ \mu\mathrm{A})(1\ \mathrm{k}\Omega) = 50\ \mathrm{mV}$ and $V_T = kT/q = (8.617\times10^{-5}\ \mathrm{V/K})(300\ \mathrm{K}) = 25.85\ \mathrm{mV}$:
 
 $$
 \begin{aligned}
@@ -35,24 +35,24 @@ With $R_2/R_1 = 2$ and $V_T\ln n = 50$ mV:
 
 $$V_{out} = |V_{BE3}| + K\times2\times50\ \mathrm{mV} = |V_{BE3}| + K(0.1\ \mathrm{V}).$$
 
-The PTAT term is proportional to $T$ ($K$, $n$ and $R_2/R_1$ are temperature-independent), so its TC is its value divided by $T$:
+The PTAT term is proportional to $T$ ($K$, $n$ and $R_2/R_1$ are temperature-independent), so its TC is its room-temperature value divided by $T$:
 
-$$\frac{\partial}{\partial T}\left[K(0.1\ \mathrm{V})\right] = \frac{K(0.1\ \mathrm{V})}{300\ \mathrm{K}} = K(0.333\ \mathrm{mV/K}).$$
+$$\frac{\partial}{\partial T}\left[K\frac{R_2}{R_1}V_T\ln n\right] = \frac{K(0.1\ \mathrm{V})}{300\ \mathrm{K}} = \frac{K}{3}\ \mathrm{mV/K} \approx K(0.333\ \mathrm{mV/K}).$$
 
-With $\partial|V_{BE3}|/\partial T = -1.5$ mV/K:
+Because $V_T\ln n = IR_1 = 50\ \mathrm{mV}$ is fixed at $T = 300\ \mathrm{K}$, $k/q$ cancels identically here. With $\partial|V_{BE3}|/\partial T = -1.5\ \mathrm{mV/K}$:
 
 $$
 \begin{aligned}
--1.5\ \mathrm{mV/K} + K(0.333\ \mathrm{mV/K}) &= 0\\
-K &= \frac{1.5}{0.333} = 4.5 .
+-1.5\ \mathrm{mV/K} + \frac{K}{3}\ \mathrm{mV/K} &= 0\\
+K &= 4.5 .
 \end{aligned}
 $$
 
-(With the textbook rule $K(R_2/R_1)\ln n = 17.2$: $K = 17.2/(2\times1.934) = 4.45$; the difference is only the rounding of $k/q$.) Therefore
+(If instead one combines $\ln n = 1.934$ from $V_T = 25.85\ \mathrm{mV}$ with the textbook rounded rule $K(R_2/R_1)\ln n = 17.2$, one gets $K = 17.2/(2\times1.934) = 4.45$; the ~1% difference comes from mixing two values of $k/q$, since $17.2$ uses the rounded $k/q \approx 0.087\ \mathrm{mV/K}$, whereas the exact $k/q = 0.08617\ \mathrm{mV/K}$ gives $1.5/(k/q) = 17.41$ and still yields $K = 4.50$.) Therefore
 
-$$\left(\frac WL\right)_5 = K\left(\frac WL\right)_4 = 4.5\times\frac{50\ \mu\mathrm{m}}{0.5\ \mu\mathrm{m}} = \frac{225\ \mu\mathrm{m}}{0.5\ \mu\mathrm{m}}\quad(\approx 222\ \mu\mathrm{m}/0.5\ \mu\mathrm{m}\ \text{with}\ K = 4.45),$$
+$$\left(\frac WL\right)_5 = K\left(\frac WL\right)_4 = 4.5\times\frac{50\ \mu\mathrm{m}}{0.5\ \mu\mathrm{m}} = \frac{225\ \mu\mathrm{m}}{0.5\ \mu\mathrm{m}}$$
 
-and $M_5$ carries $|I_{D5}| = 4.5\times50\ \mu\mathrm{A} = 225\ \mu$A (222 μA with $K = 4.45$). Building $M_5$ from parallel copies of the $M_4$ unit, with the same $L$, gives an accurate ratio.
+(or $\approx 222\ \mu\mathrm{m}/0.5\ \mu\mathrm{m}$ with $K = 4.45$), and $M_5$ carries $|I_{D5}| = 4.5\times50\ \mu\mathrm{A} = 225\ \mu\mathrm{A}$ ($222\ \mu\mathrm{A}$ with $K = 4.45$). Building $M_5$ from parallel copies of a shared unit transistor (with the same $L = 0.5\ \mu\mathrm{m}$, e.g. $25\ \mu\mathrm{m}/0.5\ \mu\mathrm{m}$ units: 2 for $M_3, M_4$ and 9 for $M_5$) gives an accurate mirror ratio.
 
 ### Step 3 — Checks
 

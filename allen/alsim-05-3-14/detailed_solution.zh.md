@@ -35,13 +35,13 @@ $$
 ### 第 4 步 — 由 $v_{OUT}(\min)$ 确定共源共栅管 M2 及其栅极偏置
 
 $$
-V_{DS1}(\mathrm{sat})=\sqrt{\frac{2(30\ \mu)}{(110\ \mu)(4)}}=0.37\ \mathrm V,\qquad
-V_{DS2}(\mathrm{sat})=\sqrt{\frac{2(30\ \mu)}{(110\ \mu)(1)}}=0.74\ \mathrm V\quad(W_2/L_2=1/1),
+V_{DS1}(\mathrm{sat})=\sqrt{\frac{2(30\ \mu\mathrm A)}{(110\ \mu\mathrm{A/V^2})(4)}}=0.37\ \mathrm V,\qquad
+V_{DS2}(\mathrm{sat})=\sqrt{\frac{2(30\ \mu\mathrm A)}{(110\ \mu\mathrm{A/V^2})(1)}}=0.74\ \mathrm V\quad(W_2/L_2=1/1),
 $$
 
-所以 $v_{OUT}(\min)=0.37+0.74=1.11$ V，远低于 1.5 V。[图 1] 中的关系式取 $V_{GG2}=V_{DS1}(\mathrm{sat})+V_{GS2}$。计入 M2 的体效应（$V_{SB2}\approx0.37$ V，$V_{T2}\approx0.79$ V）后约为 1.89 V，对应 M5 的 $W_5/L_5=2I_{Bias}/[K'_N(V_{GG2}-V_T)^2]\approx0.38$。
+所以 $v_{OUT}(\min)=0.37+0.74=1.11$ V，远低于 1.5 V。[图 1] 中的关系式取 $V_{GG2}=V_{DS1}(\mathrm{sat})+V_{GS2}$。计入 M2 的体效应（$V_{SB2}\approx0.37$ V，$V_{T2}=0.7+0.4(\sqrt{0.7+0.37}-\sqrt{0.7})\approx0.78$ V）后约为 1.89 V，对应 M5 的 $W_5/L_5=2I_{Bias}/[K'_N(V_{GG2}-V_T)^2]\approx0.39$（例如 $1\ \mu\mathrm m/2.6\ \mu\mathrm m$）。
 
-这一取值使 M1 在偏置点恰好处于饱和边缘。用 $W_5/L_5=1/2.6$ 做的首次仿真证实了这一风险：随着 $v_{IN}$ 升高，$V_{DS1}(\mathrm{sat})$ 增大，而 $V_{DS1}$ 被 M2 固定不变。结果 M1 在 $v_{OUT}=2.34$ V 处进入线性区，在 $v_{OUT}=1.5$ V 处增益降到 91。把 $V_{GG2}$ 提高约 0.15 V，可给 M1 留出 0.13 V 的裕量，而输出摆幅只损失 0.1 V：
+这一取值使 M1 在偏置点恰好处于饱和边缘。用 $W_5/L_5=1/2.6$ 做的首次仿真证实了这一风险：随着 $v_{IN}$ 升高（$v_{OUT}$ 下降），$V_{DS1}(\mathrm{sat})$ 增大，而 $V_{DS1}$ 被 M2 箝位在 $V_{GG2}-V_{GS2}$ 附近，且因 $I_{D3}$ 增大与 $V_{DS2}$ 减小反而略有下降。结果 M1 在 $v_{OUT}=2.34$ V 处进入线性区，在 $v_{OUT}=1.5$ V 处增益降到 91。把 $V_{GG2}$ 提高约 0.15 V，可给 M1 留出 0.13 V 的裕量，而输出摆幅只损失 0.1 V：
 
 $$
 V_{GG2}\approx2.03\ \mathrm V,\qquad \frac{W_5}{L_5}=\frac{2(30\ \mu\mathrm A)}{(110\ \mu\mathrm{A/V^2})(2.03-0.7)^2}=0.31\;\to\;1\ \mu\mathrm m/3.3\ \mu\mathrm m .
@@ -87,7 +87,7 @@ VIN 的直流电平（1.0718 V）把输出置于 2.5 V，即输出范围的中�
 
 ![输出电压和增益幅值随输入电压变化的仿真曲线，标出全部饱和的输出范围 1.23 至 3.95 V](/q/alsim-05-3-14/solution-transfer.zh.svg)
 
-![5 pF 负载下对 0 到 2 V 输入脉冲的仿真响应，上升 6.25 V/µs，下降 9.7 V/µs](/q/alsim-05-3-14/solution-transient.zh.svg)
+![5 pF 负载下对 0 到 2 V 输入脉冲的仿真响应，上升 6.20 V/µs，下降 9.7 V/µs](/q/alsim-05-3-14/solution-transient.zh.svg)
 
 | 指标 | 手算设计 | 仿真 | 是否满足 |
 |---|---|---|---|
@@ -95,6 +95,6 @@ VIN 的直流电平（1.0718 V）把输出置于 2.5 V，即输出范围的中�
 | $\lvert A_v\rvert\ge100$ | 108 | 2.5 V 处 118（1.5–3.5 V 内为 116–121） | 是 |
 | $v_{OUT}(\max)\ge3.5$ V | 3.90 V | 3.95 V | 是 |
 | $v_{OUT}(\min)\le1.5$ V | 1.11 V（提高 $V_{GG2}$ 后为 1.24 V） | 1.23 V | 是 |
-| $SR>5$ V/µs | 6 V/µs | 上升 6.25 V/µs，下降 9.7 V/µs | 是 |
+| $SR>5$ V/µs | 6 V/µs | 上升 6.20 V/µs，下降 9.7 V/µs | 是 |
 
 接 5 pF 时 −3 dB 频率为 44 kHz，与 $g_{ds3}/(2\pi C_L)$ 一致。仿真增益高于手算值，是因为 $g_{ds3}=\lambda_PI/(1+\lambda_PV_{SD3})=1.38\ \mu$S 而不是 $\lambda_PI=1.5\ \mu$S，且 $I$ 为 31 µA。全部饱和指在直流扫描中 M1、M2、M3 都满足 $V_{DS}\ge V_{DSAT}$。该范围从 M2 退出饱和的 1.23 V 到 M3 退出饱和的 3.95 V，两端都留有裕量地覆盖了要求的 1.5–3.5 V。所有指标均满足。

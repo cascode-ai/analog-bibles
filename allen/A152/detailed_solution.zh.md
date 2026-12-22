@@ -25,7 +25,7 @@ $$
 M1 的栅极为 $+v_{in}/2$，M2 的栅极为 $-v_{in}/2$，公共源极为交流地时，M1 的电流增加 $g_{m1}v_{in}/2$，共源共栅电流镜把它原样送到输出一侧。M2 的电流减少 $g_{m2}v_{in}/2$。两者都向输出端注入电流，对匹配对管和 1:1 电流镜为 $(g_{m1}+g_{m2})v_{in}/2=g_{m1}v_{in}$：
 
 $$
-\frac{v_{out}}{v_{in}}\approx\frac{(g_{m1}+g_{m2})\,g_{m6}}{2(g_{m6}g_{ds2}+g_{ds6}g_{ds8})}=g_{m1}R_{out}\approx\frac{g_{m1}}{g_{ds2}}\quad\text{(noninverting)}.
+\frac{v_{out}}{v_{in}}\approx\frac{(g_{m1}+g_{m2})\,g_{m6}}{2(g_{m6}g_{ds2}+g_{ds6}g_{ds8})}=g_{m1}R_{out}\approx\frac{g_{m1}}{g_{ds2}}\quad\text{（同相）}.
 $$
 
 只对负载采用共源共栅，使简单电流镜负载级的增益 $g_{m1}/(g_{ds2}+g_{ds8})$ 大约加倍，因为它消除了 $g_{ds8}$；若要进一步提高，就必须对输入对管也采用共源共栅，因为此时 M2 的 $r_{ds2}$ 限制了 $R_{out}$。

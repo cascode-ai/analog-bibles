@@ -31,9 +31,9 @@ $$
 
 $$
 \begin{aligned}
-\text{source node:}\quad & i_1+i_2=g_{ds5}v_s,\\
-\text{diode node:}\quad & -(g_{m3}+g_{ds3})v_a=i_1,\\
-\text{output:}\quad & -g_{m4}v_a-g_{ds4}v_o=i_2 .
+\text{源极节点：}\quad & i_1+i_2=g_{ds5}v_s,\\
+\text{二极管节点：}\quad & -(g_{m3}+g_{ds3})v_a=i_1,\\
+\text{输出节点：}\quad & -g_{m4}v_a-g_{ds4}v_o=i_2 .
 \end{aligned}
 $$
 
@@ -41,8 +41,8 @@ $$
 
 在精确求解之前，用两个近似就能看清结构。
 
-- 共模电流：源极节点几乎完全跟随输入，电流由尾电阻决定，$i_1=i_2\approx g_{m1}v_{ic}/(1+2g_{m1}r_{ds5})\approx v_{ic}/(2r_{ds5})=1.97\ \mu\mathrm S\cdot v_{ic}$。
-- 匹配电流镜（$g_{m4}=g_{m3}$）：由对称性，输出等于二极管节点电压，$v_o=v_a=-i_1/(g_{m3}+g_{ds3})$，故 $A_{cm,0}\approx-g_{ds5}/[2(g_{m3}+g_{ds3})]=-0.027$。
+- 共模电流：源极节点几乎完全跟随输入，电流由尾电阻决定，$i_1=i_2\approx g_{m1}v_{ic}/(1+2g_{m1}r_{ds5})=1.97\ \mu\mathrm S\cdot v_{ic}\approx v_{ic}/(2r_{ds5})=2.0\ \mu\mathrm S\cdot v_{ic}$。
+- 匹配电流镜（$g_{m4}=g_{m3}$）：由对称性，输出等于二极管节点电压，$v_o=v_a=-i_1/(g_{m3}+g_{ds3})$，故 $A_{cm,0}\approx-g_{ds5}/[2(g_{m3}+g_{ds3})]\approx-0.027$。
 - 电流镜误差：M4 提供匹配情况下 $1.05$ 倍的电流，而 M2 吸收 $i_2=i_1$；净电流 $\approx0.05\,i_1$ 流入 $R_{out}=1/(g_{ds2}+g_{ds4})=222$ kΩ，增加 $\approx+0.05(1.97\ \mu\mathrm S)(222\ \mathrm{k\Omega})=+0.022$。
 
 两部分分别为 $-0.027$ 和 $+0.022$，所以净增益很小且对细节敏感。

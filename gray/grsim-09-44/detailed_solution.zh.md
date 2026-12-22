@@ -4,16 +4,16 @@
 
 ### 第 1 步 — 直接回归比
 
-用独立测试源 $s_t$ 代替受控源。它经 $R_F$ 驱动 $Z_d$，所以 $v_n=s_tZ_d/(Z_d+R_F)$。受控源的返回值为 $a_v(-v_n)$，因此
+用独立测试源 $s_t$ 代替受控源。它经 $R_F$ 驱动 $Z_d$，所以 $v_n=s_tZ_d/(Z_d+R_F)$。受控源的返回值为 $s_r=a_v(s)v_x=-a_v(s)v_n$，因此回归比 $\mathscr{R}(s)=-s_r/s_t$ 为
 
 $$
 \mathscr{R}(s)=a_v(s)\frac{Z_d}{Z_d+R_F},\qquad Z_d=100\ \mathrm{k\Omega}\parallel\frac{1}{sC_{\text{in}}} .
 $$
 
-由于 $Z_d$ 和 $R_F$ 都是 100 kΩ，$Z_d/(Z_d+R_F)=\tfrac12/[1+s(50\ \mathrm{k\Omega})(4\ \mathrm{pF})]$，所以
+由于输入电阻 $R_1$（$Z_d$ 的电阻部分）与 $R_F$ 均为 $100\ \mathrm{k\Omega}$，二者并联为 $R_1\parallel R_F=50\ \mathrm{k\Omega}$，故 $Z_d/(Z_d+R_F)=\tfrac12/[1+s(50\ \mathrm{k\Omega})(4\ \mathrm{pF})]=\tfrac12/[1+s/(5\times10^{6})]$，所以
 
 $$
-\mathscr{R}(s)=\frac{500}{(1+s/100)(1+s/10^{6})(1+s/5\times10^{6})},
+\mathscr{R}(s)=\frac{500}{(1+s/100)(1+s/10^{6})(1+s/(5\times10^{6}))},
 $$
 
 其中 $s$ 的单位为 rad/s。
@@ -51,9 +51,9 @@ E3 o 0 p2 0 1
 Vt n m dc 0 ac 0
 It 0 m dc 0 ac 1
 .ac dec 200 1 10g
-* run 1 (It ac 1):  i_d = -i(Vt),  R'_i = -(i_d - 1)/i_d
-* run 2 (Vt ac 1):  R'_v = -v(m)/v(n)
-* R = 1/(1/(1+R'_i) + 1/(1+R'_v)) - 1, evaluated as complex vectors
+* run 1 (It ac 1, Vt ac 0): i_d = -i(Vt),  R'_i = -(i_d - 1)/i_d
+* run 2 (It ac 0, Vt ac 1): R'_v = -v(m)/v(n)
+* R = 1/(1/(1+R'_i) + 1/(1+R'_v)) - 1, evaluated as complex vectors in double precision
 .end
 ```
 
@@ -66,9 +66,9 @@ It 0 m dc 0 ac 1
 | 10 MHz | 0.0398∠−87.7° | 25.15∠+87.7° | $1.005\times10^{-6}$∠−264.5° | $1.005\times10^{-6}$∠−264.5° |
 | 1 GHz | $3.98\times10^{-4}$∠−90° | 2513∠+90° | $1.008\times10^{-12}$∠−270° | $1.008\times10^{-12}$∠−270° |
 
-组合结果与直接计算在仿真精度内一致；组合必须用复数运算并以双精度进行。在 1 GHz 处 $\mathscr{R}$ 约为 $10^{-12}$，$1/(1+\mathscr{R})$ 与 1 只在第十二位上不同，若先把 $\mathscr{R}'_i$ 和 $\mathscr{R}'_v$ 以七位有效数字导出再组合，会产生 18 % 的误差。
+组合结果与直接计算在仿真精度内一致；组合必须用复数运算并以双精度进行。在 1 GHz 处 $|\mathscr{R}|\approx10^{-12}$，$1/(1+\mathscr{R})$ 与 1 只在第十二位上不同。即便先把 $\mathscr{R}'_i$ 和 $\mathscr{R}'_v$ 以九位有效数字（ngspice 默认 `wrdata` 格式）导出再组合，也会产生 18% 的误差；若仅保留七位有效数字，幅值误差更是会超过一个数量级。
 
-两个注入比单独都不是回归比。在 1 kHz 处两者都约为 $\mathscr{R}$ 的两倍，因为断点两侧的电阻相等（都是 100 kΩ）。在高频处，$C_{\text{in}}$ 使被驱动侧成为低阻抗。此时 $\mathscr{R}'_i$ 的幅值跟随 $\mathscr{R}$，而 $\mathscr{R}'_v$ 随 $R_F/Z_d$ 增大，与环路毫无关系。
+两个注入比单独都不是回归比。在 1 kHz 处，$|a_v|\gg1$ 且断点两侧阻抗相等（$Z_d\approx R_F=100\ \mathrm{k\Omega}$），因此 $\mathscr{R}'_i\approx\mathscr{R}'_v\approx a_v\approx2\mathscr{R}$。在高频处（如 10 MHz 和 1 GHz），$C_{\text{in}}$ 使 $|Z_d|$ 远小于 $R_F$，同时 $|a_v|$ 早已远小于 1（10 MHz 处 $|a_v|=2.53\times10^{-5}$，1 GHz 处为 $2.53\times10^{-9}$）。因此两个注入比单独都不再跟随 $\mathscr{R}$：$\mathscr{R}'_i=(1+a_v)Z_d/R_F\approx Z_d/R_F$ 按 $1/\omega$ 下降、相位趋于 $-90^\circ$（其幅值在 10 MHz 处比 $|\mathscr{R}|$ 大四个数量级，在 1 GHz 处大八个数量级），而 $\mathscr{R}'_v=a_v+R_F/Z_d\approx R_F/Z_d$ 按 $\omega$ 增大、相位趋于 $+90^\circ$。两者均由无源阻抗比主导并满足 $\mathscr{R}'_i\mathscr{R}'_v\approx1$，只有通过复数组合才能抵消该无源项，还原出按 $1/\omega^3$ 衰减的真实 $\mathscr{R}$。
 
 ### 第 5 步 — (b) 幅值、相位与裕度
 
@@ -80,10 +80,10 @@ It 0 m dc 0 ac 1
 
 - **单位增益频率。** 由于 $\omega\gg100$，$|\mathscr{R}|\approx5\times10^4/\omega$，所以 $\omega_u\approx5\times10^4$ rad/s。精确值为 $4.99\times10^{4}$ rad/s（$f_u=7.95$ kHz），此处
 $$
-\angle\mathscr{R}=-\arctan\frac{\omega_u}{100}-\arctan\frac{\omega_u}{10^6}-\arctan\frac{\omega_u}{5\times10^6}=-89.9^\circ-2.9^\circ-0.6^\circ=-93.3^\circ,
+\angle\mathscr{R}=-\arctan\frac{\omega_u}{100}-\arctan\frac{\omega_u}{10^6}-\arctan\frac{\omega_u}{5\times10^6}=-89.89^\circ-2.86^\circ-0.57^\circ=-93.32^\circ\approx-93.3^\circ,
 $$
 所以相位裕度为 $86.7^\circ$。
-- **增益裕度。** 当两个较高的极点合计贡献 90° 时相位达到 −180°，这发生在 $\omega=\sqrt{10^6\cdot5\times10^6}=2.24\times10^6$ rad/s（356 kHz）。此处 $|\mathscr{R}|=0.0083$，所以增益裕度为 $-20\log_{10}0.0083=41.6$ dB。
+- **增益裕度。** 当两个较高的极点合计贡献 90° 时（此时 100 rad/s 极点已贡献 −90.0°），相位达到 −180°，这发生在 $\omega\approx\sqrt{10^6\cdot5\times10^6}=\sqrt{5}\times10^6\approx2.24\times10^6$ rad/s（356 kHz；精确值为 $355.9$ kHz）。此处 $|\mathscr{R}|=0.00833$，所以增益裕度为 $-20\log_{10}(0.00833)=41.6$ dB。
 
 | 量 | 直接计算 | ngspice（组合注入） |
 |---|---|---|

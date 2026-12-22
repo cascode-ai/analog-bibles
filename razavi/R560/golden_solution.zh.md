@@ -1,5 +1,9 @@
-$n \approx 6.9$（≈ 7），$(W/L)_5 \approx 4.45\,(W/L)_4 \approx 222\ \mu\mathrm{m}/0.5\ \mu\mathrm{m}$（$|I_{D5}| \approx 222\ \mu$A）。若直接按 −1.5 mV/K 进行平衡，得到的倍数为 4.5，即 225 μm/0.5 μm。
-- 由 $V_X = V_Y$ 及两支路电流相等，得 $|I_{D4}|R_1 = V_T\ln n = 50$ mV，所以 $\ln n = 1.934$，$n = 6.9$。
-- $M_5$ 的 $(W/L)_5 = K(W/L)_4$，且 $|V_{GS}|$ 相同，因此流过 $K \times 50\ \mu$A，所以 $V_{out} = |V_{BE3}| + K(R_2/R_1)V_T\ln n = |V_{BE3}| + K(0.1\ \mathrm{V})$。
-- 零 TC：由 $K(0.1\ \mathrm{V})/300\ \mathrm{K} = 1.5$ mV/K 得 $K = 4.5$（或由 $K(R_2/R_1)\ln n = 17.2$ 得 $K = 4.45$）。$V_{out} \approx |V_{BE3}| + 0.445$ V ≈ 1.2–1.25 V。
-- 检验：$|V_{GS}| = 0.8 + \sqrt{2(50)/(38.4 \times 100)} = 0.96$ V；$M_5$ 的 $|V_{DS}| \approx 1.75$ V，因此处于饱和区。
+$n \approx 6.9$（$\approx 7$），直接按 $T = 300\ \mathrm{K}$ 下的 $-1.5\ \mathrm{mV/K}$ 平衡条件得 $(W/L)_5 = 4.5\,(W/L)_4 = 225\ \mu\mathrm{m}/0.5\ \mu\mathrm{m}$（$|I_{D5}| = 225\ \mu\mathrm{A}$）。若将 $\ln n = 1.934$ 代入 Razavi 教材的舍入经验式 $K(R_2/R_1)\ln n = 17.2$，则得 $K \approx 4.45$，即 $(W/L)_5 \approx 222\ \mu\mathrm{m}/0.5\ \mu\mathrm{m}$（$|I_{D5}| \approx 222\ \mu\mathrm{A}$）。
+- 由 $V_X = V_Y$ 及 $|I_{D3}| = |I_{D4}| = 50\ \mu\mathrm{A}$，得 $|I_{D4}|R_1 = V_T\ln n = 50\ \mathrm{mV}$；在 $300\ \mathrm{K}$ 下取 $V_T = kT/q = 25.85\ \mathrm{mV}$，得 $\ln n = 1.934$，$n = 6.92 \approx 7$。
+- $M_5$ 的 $(W/L)_5 = K(W/L)_4$ 且 $|V_{GS}|$ 相同，在 $\lambda = 0$ 时流过 $|I_{D5}| = K \times 50\ \mu\mathrm{A}$，因此 $300\ \mathrm{K}$ 时 $V_{out} = |V_{BE3}| + K(R_2/R_1)V_T\ln n = |V_{BE3}| + K(0.1\ \mathrm{V})$。
+- 零 TC：由 $\frac{\partial}{\partial T}[K(R_2/R_1)V_T\ln n] = K(0.1\ \mathrm{V})/300\ \mathrm{K} = 1.5\ \mathrm{mV/K}$ 精确得 $K = 4.5$（$k/q$ 相互抵消）；若将 $\ln n = 1.934$ 与舍入经验式 $K(R_2/R_1)\ln n = 17.2$ 联用则得 $K \approx 4.45$。由此 $V_{out} = |V_{BE3}| + 0.45\ \mathrm{V} \approx 1.2\text{--}1.25\ \mathrm{V}$（$K = 4.45$ 时为 $+0.445\ \mathrm{V}$）。
+- 检验：$|V_{ov}| = \sqrt{2(50\ \mu\mathrm{A})/[(38.4\ \mu\mathrm{A/V^2})(100)]} = 0.161\ \mathrm{V}$，$|V_{GS}| = 0.8 + 0.161 = 0.96\ \mathrm{V}$；$M_5$ 的 $|V_{DS5}| \approx 3 - 1.25 = 1.75\ \mathrm{V} \gg |V_{ov}|$，$M_3$、$M_4$ 的 $|V_{DS}| \approx 2.2\ \mathrm{V} \gg |V_{ov}|$，所有 PMOS 均处于饱和区。
+
+## 评分说明
+
++2：$n$ 在 $6.5\text{--}7.3$ 范围内，且 $(W/L)_5$ 为 $50\ \mu\mathrm{m}/0.5\ \mu\mathrm{m}$ 的 $4.3\text{--}4.7$ 倍（约 $215\text{--}235\ \mu\mathrm{m}/0.5\ \mu\mathrm{m}$，或等效宽长比 $430\text{--}470$ / 电流约 $215\text{--}235\ \mu\mathrm{A}$）。+1：两问方法均正确，但有一处算术失误。0：$n$ 与 $(W/L)_5$ 中有一个正确，另一个因代数推导失误而错误。-2（将以下错误断言为事实）：求 $(W/L)_5$ 时忽略电阻比 $R_2/R_1$（得到约 $8.9\text{--}9$ 倍）或忽略电流镜比例；由 $\ln n = 17.2$ 确定 $n$；或假设 $M_5$ 与 $M_4$ 流过相同电流却仍声称实现零 TC。

@@ -28,8 +28,8 @@ $$
 
 ### Step 3 — Magnitude plot for an example $C_{gs}$
 
-Taking $C_{gs}=0.1$ pF as an example: $f_z=1.6$ MHz, $f_p=477$ MHz and $L=0.33$ mH.
+Taking $C_{gs}=0.1$ pF as an example: $f_z=1.59$ MHz ($\approx 1.6$ MHz), $f_p=477$ MHz and $L=0.334$ mH ($\approx 0.33$ mH).
 
-![Output impedance magnitude for an assumed Cgs of 0.1 pF: flat at 3.33 kΩ, rising at +20 dB/decade from 1.6 MHz to 477 MHz, flat at 1 MΩ up to 10 GHz](/q/G192/solution-curves.svg)
+![Output impedance magnitude for an assumed Cgs = 0.1 pF: flat at 3.33 kΩ, rising at +20 dB/decade from 1.59 MHz to 477 MHz, flat at 1 MΩ up to 10 GHz](/q/G192/solution-curves.svg)
 
-$|z_o|$ is flat at 3.33 kΩ up to about 1 MHz, rises at +20 dB/decade between the zero at 1.6 MHz and the pole at 477 MHz (three decades in impedance over the same 2.5 decades in frequency, the factor 300), and is flat at 1 MΩ from about 1 GHz to 10 GHz. Both corners are smooth: at each break the magnitude is $\sqrt2$ (3 dB) away from the asymptotes. For another $C_{gs}$ the whole curve shifts horizontally in proportion to $1/C_{gs}$, while the two levels and the ratio $f_p/f_z=300$ stay the same.
+$|z_o|$ is flat at 3.33 kΩ up to about 1 MHz, rises at +20 dB/decade between the zero at 1.59 MHz and the pole at 477 MHz (a factor of 300, or about 2.48 decades in impedance over the same 2.48 decades in frequency), and is flat at 1 MΩ from about 1 GHz to 10 GHz. Both corners are smooth: at each break the magnitude is $\sqrt2$ (3 dB) away from the asymptotes. For another $C_{gs}$ the whole curve shifts horizontally in proportion to $1/C_{gs}$, while the two levels and the ratio $f_p/f_z=300$ stay the same.

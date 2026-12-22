@@ -12,7 +12,7 @@ $$|V_{BE1}| = |V_{BE2}| + IR_1 .$$
 
 $$IR_1 = |V_{BE1}| - |V_{BE2}| = V_T\ln\frac{I}{I_S} - V_T\ln\frac{I}{nI_S} = V_T\ln n .$$
 
-由 $IR_1 = (50\ \mu\mathrm{A})(1\ \mathrm{k}\Omega) = 50$ mV 及 $V_T = kT/q = (8.617\times10^{-5})(300) = 25.85$ mV：
+由 $IR_1 = (50\ \mu\mathrm{A})(1\ \mathrm{k}\Omega) = 50\ \mathrm{mV}$ 及 $V_T = kT/q = (8.617\times10^{-5}\ \mathrm{V/K})(300\ \mathrm{K}) = 25.85\ \mathrm{mV}$：
 
 $$
 \begin{aligned}
@@ -35,24 +35,24 @@ $$V_{out} = |V_{BE3}| + |I_{D5}|R_2 = |V_{BE3}| + K\frac{R_2}{R_1}V_T\ln n .$$
 
 $$V_{out} = |V_{BE3}| + K\times2\times50\ \mathrm{mV} = |V_{BE3}| + K(0.1\ \mathrm{V}).$$
 
-PTAT 项与 $T$ 成正比（$K$、$n$ 和 $R_2/R_1$ 都与温度无关），因此其 TC 等于它的值除以 $T$：
+PTAT 项与 $T$ 成正比（$K$、$n$ 和 $R_2/R_1$ 都与温度无关），因此其 TC 等于室温下的值除以 $T$：
 
-$$\frac{\partial}{\partial T}\left[K(0.1\ \mathrm{V})\right] = \frac{K(0.1\ \mathrm{V})}{300\ \mathrm{K}} = K(0.333\ \mathrm{mV/K}).$$
+$$\frac{\partial}{\partial T}\left[K\frac{R_2}{R_1}V_T\ln n\right] = \frac{K(0.1\ \mathrm{V})}{300\ \mathrm{K}} = \frac{K}{3}\ \mathrm{mV/K} \approx K(0.333\ \mathrm{mV/K}).$$
 
-取 $\partial|V_{BE3}|/\partial T = -1.5$ mV/K：
+由于 $V_T\ln n = IR_1 = 50\ \mathrm{mV}$ 在 $T = 300\ \mathrm{K}$ 时已固定，此处 $k/q$ 恒等抵消。取 $\partial|V_{BE3}|/\partial T = -1.5\ \mathrm{mV/K}$：
 
 $$
 \begin{aligned}
--1.5\ \mathrm{mV/K} + K(0.333\ \mathrm{mV/K}) &= 0\\
-K &= \frac{1.5}{0.333} = 4.5 .
+-1.5\ \mathrm{mV/K} + \frac{K}{3}\ \mathrm{mV/K} &= 0\\
+K &= 4.5 .
 \end{aligned}
 $$
 
-（若采用教材中的规则 $K(R_2/R_1)\ln n = 17.2$：$K = 17.2/(2\times1.934) = 4.45$；差别只是 $k/q$ 的舍入造成的。）因此
+（若将由 $V_T = 25.85\ \mathrm{mV}$ 算得的 $\ln n = 1.934$ 与教材中的舍入经验式 $K(R_2/R_1)\ln n = 17.2$ 联用，会得到 $K = 17.2/(2\times1.934) = 4.45$；约 1% 的差异来自混用了 $k/q$ 的两种取值：$17.2$ 采用舍入值 $k/q \approx 0.087\ \mathrm{mV/K}$，而对应精确值 $k/q = 0.08617\ \mathrm{mV/K}$ 的比值为 $1.5/(k/q) = 17.41$，代入后仍精确得 $K = 4.50$。）因此
 
-$$\left(\frac WL\right)_5 = K\left(\frac WL\right)_4 = 4.5\times\frac{50\ \mu\mathrm{m}}{0.5\ \mu\mathrm{m}} = \frac{225\ \mu\mathrm{m}}{0.5\ \mu\mathrm{m}}\quad(\approx 222\ \mu\mathrm{m}/0.5\ \mu\mathrm{m}\ \text{with}\ K = 4.45),$$
+$$\left(\frac WL\right)_5 = K\left(\frac WL\right)_4 = 4.5\times\frac{50\ \mu\mathrm{m}}{0.5\ \mu\mathrm{m}} = \frac{225\ \mu\mathrm{m}}{0.5\ \mu\mathrm{m}}$$
 
-$M_5$ 流过 $|I_{D5}| = 4.5\times50\ \mu\mathrm{A} = 225\ \mu$A（$K = 4.45$ 时为 222 μA）。用多个与 $M_4$ 相同的单元（$L$ 相同）并联构成 $M_5$，可以得到精确的比例。
+（取 $K = 4.45$ 时约为 $222\ \mu\mathrm{m}/0.5\ \mu\mathrm{m}$），$M_5$ 流过 $|I_{D5}| = 4.5\times50\ \mu\mathrm{A} = 225\ \mu\mathrm{A}$（$K = 4.45$ 时为 $222\ \mu\mathrm{A}$）。用相同的单位晶体管并联（保持相同的 $L = 0.5\ \mu\mathrm{m}$，例如采用 $25\ \mu\mathrm{m}/0.5\ \mu\mathrm{m}$ 单元，$M_3$、$M_4$ 各用 2 个，$M_5$ 用 9 个），可以得到精确的电流镜比例。
 
 ### 第 3 步 — 检验
 

@@ -4,16 +4,16 @@ The op-amp model is ideal apart from $a_v(s)$ and $C_{\text{in}}$, so everything
 
 ### Step 1 — Direct return ratio
 
-Replace the controlled source by an independent test source $s_t$. It drives $R_F$ into $Z_d$, so $v_n=s_tZ_d/(Z_d+R_F)$. The returned value of the source is $a_v(-v_n)$, so
+Replace the controlled source by an independent test source $s_t$. It drives $R_F$ into $Z_d$, so $v_n=s_tZ_d/(Z_d+R_F)$. The returned value of the controlled source is $s_r=a_v(s)v_x=-a_v(s)v_n$, so the return ratio $\mathscr{R}(s)=-s_r/s_t$ is
 
 $$
 \mathscr{R}(s)=a_v(s)\frac{Z_d}{Z_d+R_F},\qquad Z_d=100\ \mathrm{k\Omega}\parallel\frac{1}{sC_{\text{in}}} .
 $$
 
-Because $Z_d$ and $R_F$ are both 100 kΩ, $Z_d/(Z_d+R_F)=\tfrac12/[1+s(50\ \mathrm{k\Omega})(4\ \mathrm{pF})]$, and
+Because the input resistor $R_1$ (the resistive part of $Z_d$) and $R_F$ are both $100\ \mathrm{k\Omega}$, their parallel combination is $R_1\parallel R_F=50\ \mathrm{k\Omega}$, giving $Z_d/(Z_d+R_F)=\tfrac12/[1+s(50\ \mathrm{k\Omega})(4\ \mathrm{pF})]=\tfrac12/[1+s/(5\times10^{6})]$, and
 
 $$
-\mathscr{R}(s)=\frac{500}{(1+s/100)(1+s/10^{6})(1+s/5\times10^{6})},
+\mathscr{R}(s)=\frac{500}{(1+s/100)(1+s/10^{6})(1+s/(5\times10^{6}))},
 $$
 
 with $s$ in rad/s.
@@ -51,9 +51,9 @@ E3 o 0 p2 0 1
 Vt n m dc 0 ac 0
 It 0 m dc 0 ac 1
 .ac dec 200 1 10g
-* run 1 (It ac 1):  i_d = -i(Vt),  R'_i = -(i_d - 1)/i_d
-* run 2 (Vt ac 1):  R'_v = -v(m)/v(n)
-* R = 1/(1/(1+R'_i) + 1/(1+R'_v)) - 1, evaluated as complex vectors
+* run 1 (It ac 1, Vt ac 0): i_d = -i(Vt),  R'_i = -(i_d - 1)/i_d
+* run 2 (It ac 0, Vt ac 1): R'_v = -v(m)/v(n)
+* R = 1/(1/(1+R'_i) + 1/(1+R'_v)) - 1, evaluated as complex vectors in double precision
 .end
 ```
 
@@ -66,9 +66,9 @@ It 0 m dc 0 ac 1
 | 10 MHz | 0.0398∠−87.7° | 25.15∠+87.7° | $1.005\times10^{-6}$∠−264.5° | $1.005\times10^{-6}$∠−264.5° |
 | 1 GHz | $3.98\times10^{-4}$∠−90° | 2513∠+90° | $1.008\times10^{-12}$∠−270° | $1.008\times10^{-12}$∠−270° |
 
-The combination agrees with the direct calculation to the precision of the simulation; it must be done in complex arithmetic, in double precision. At 1 GHz, $\mathscr{R}$ is about $10^{-12}$, so $1/(1+\mathscr{R})$ differs from 1 only in the twelfth digit, and exporting $\mathscr{R}'_i$ and $\mathscr{R}'_v$ with seven significant digits before combining them would give an 18 % error.
+The combination agrees with the direct calculation to the precision of the simulation; it must be done in complex arithmetic, in double precision. At 1 GHz, $|\mathscr{R}| \approx 10^{-12}$, so $1/(1+\mathscr{R})$ differs from 1 only in the twelfth digit. Even exporting $\mathscr{R}'_i$ and $\mathscr{R}'_v$ with nine significant digits (ngspice's default `wrdata` format) before combining them produces an 18% error, and exporting with seven significant digits destroys the magnitude by more than an order of magnitude.
 
-Neither injection ratio alone is the return ratio. At 1 kHz both are about twice $\mathscr{R}$, because the two sides of the break have equal resistance (100 kΩ each). At high frequency, $C_{\text{in}}$ makes the driven side a low impedance. $\mathscr{R}'_i$ then tracks $\mathscr{R}$ in magnitude, while $\mathscr{R}'_v$ grows as $R_F/Z_d$ and has nothing to do with the loop.
+Neither injection ratio alone is the return ratio. At 1 kHz, $|a_v| \gg 1$ and the two sides of the break have equal impedance ($Z_d \approx R_F = 100\ \mathrm{k\Omega}$), so $\mathscr{R}'_i \approx \mathscr{R}'_v \approx a_v \approx 2\mathscr{R}$. At high frequency (e.g. 10 MHz and 1 GHz), $C_{\text{in}}$ lowers $|Z_d|$ well below $R_F$, and $|a_v|$ has already rolled off far below unity ($|a_v|=2.53\times10^{-5}$ at 10 MHz and $2.53\times10^{-9}$ at 1 GHz). Consequently, neither injection ratio tracks $\mathscr{R}$: $\mathscr{R}'_i=(1+a_v)Z_d/R_F \approx Z_d/R_F$ falls as $1/\omega$ with phase near $-90^\circ$ (exceeding $|\mathscr{R}|$ by four orders of magnitude at 10 MHz and eight orders at 1 GHz), while $\mathscr{R}'_v=a_v+R_F/Z_d \approx R_F/Z_d$ grows as $\omega$ with phase near $+90^\circ$. Both are dominated by the passive impedance ratio and satisfy $\mathscr{R}'_i\mathscr{R}'_v \approx 1$; only their complex combination cancels this passive factor to recover $\mathscr{R}\propto 1/\omega^3$.
 
 ### Step 5 — (b) Magnitude, phase and margins
 
@@ -80,10 +80,10 @@ From the expression of Step 1, $|\mathscr{R}|$ is 500 (54 dB) up to 100 rad/s, f
 
 - **Unity-gain frequency.** Since $\omega\gg100$, $|\mathscr{R}|\approx5\times10^4/\omega$, so $\omega_u\approx5\times10^4$ rad/s. The exact value is $4.99\times10^{4}$ rad/s ($f_u=7.95$ kHz), where
 $$
-\angle\mathscr{R}=-\arctan\frac{\omega_u}{100}-\arctan\frac{\omega_u}{10^6}-\arctan\frac{\omega_u}{5\times10^6}=-89.9^\circ-2.9^\circ-0.6^\circ=-93.3^\circ,
+\angle\mathscr{R}=-\arctan\frac{\omega_u}{100}-\arctan\frac{\omega_u}{10^6}-\arctan\frac{\omega_u}{5\times10^6}=-89.89^\circ-2.86^\circ-0.57^\circ=-93.32^\circ\approx-93.3^\circ,
 $$
 so the phase margin is $86.7^\circ$.
-- **Gain margin.** The phase reaches −180° when the two upper poles together add 90°, which happens at $\omega=\sqrt{10^6\cdot5\times10^6}=2.24\times10^6$ rad/s (356 kHz). There $|\mathscr{R}|=0.0083$, so the gain margin is $-20\log_{10}0.0083=41.6$ dB.
+- **Gain margin.** The phase reaches −180° when the two upper poles together add 90° (with the 100-rad/s pole already at −90.0°), which happens at $\omega\approx\sqrt{10^6\cdot5\times10^6}=\sqrt{5}\times10^6\approx2.24\times10^6$ rad/s (356 kHz; exact value $355.9$ kHz). There $|\mathscr{R}|=0.00833$, so the gain margin is $-20\log_{10}(0.00833)=41.6$ dB.
 
 | Quantity | Direct | ngspice (combined injections) |
 |---|---|---|

@@ -95,7 +95,11 @@ $$
 
 $$\Delta V_{out} \approx -\left(1 + \frac{1}{g_mR_1}\right)\left(1 + \frac{R_2}{R_3} + \frac{1}{g_mR_3}\right)\frac{V_{out} + 2\left(V_T\ln n/R_3\right)R_{out}}{A_1}.$$
 
-由于 $1/g_m = R_3/\ln n$，两个修正项为 $1/(g_mR_1) = R_3/(R_1\ln n)$ 和 $1/(g_mR_3) = 1/\ln n$，它们通常比 $R_2/R_3$ 小，因此
+由于 $1/g_m = R_3/\ln n$，两个修正项为 $1/(g_mR_1) = R_3/(R_1\ln n)$ 和 $1/(g_mR_3) = 1/\ln n$，直接用题给电路参数可写作
+
+$$\Delta V_{out} \approx -\left(1 + \frac{R_3}{R_1\ln n}\right)\left(1 + \frac{R_2}{R_3} + \frac{1}{\ln n}\right)\frac{V_{out} + 2\left(V_T\ln n/R_3\right)R_{out}}{A_1}.$$
+
+这两项通常分别远小于 $1$ 和 $R_2/R_3$，因此可简化为
 
 $$\Delta V_{out} \approx -\left(1 + \frac{R_2}{R_3}\right)\frac{V_{out} + 2R_{out}V_T\ln n/R_3}{A_1}.$$
 
@@ -110,7 +114,7 @@ $$\Delta V_{out} \approx -\left(1 + \frac{R_2}{R_3}\right)\frac{V_{out} + 2R_{ou
 
 $$A_{1,eff} = A_1\frac{R_L}{R_L + R_{out}}.$$
 
-$R_{out}$ 与负载构成分压器，降低了有效增益；大的 $R_{out}$ 只有在与 $R_L$ 相当或比它更大时才会造成明显的影响。
+$R_{out}$ 与大信号直流负载构成分压器，降低了有效直流增益；大的 $R_{out}$ 只有在与 $R_L$ 相当或比它更大时才会造成明显的影响。注意由于双极型晶体管是非线性器件，$R_L = V_{out}/(I_1 + I_2)$ 不同于阻值更小、决定小信号环路增益 $T = A_1\beta\,r_L/(r_L + R_{out})$ 的小信号负载电阻 $r_L = (R_1 + 1/g_m)\parallel(R_2 + R_3 + 1/g_m)$，其中反馈系数 $\beta = -\epsilon/\Delta V_{out} = [(1 + 1/(g_mR_1))(1 + R_2/R_3 + 1/(g_mR_3))]^{-1}$（若改把 $-(I_1 + I_2)R_{out}$ 视作环路内的串联扰动源，则在 $T \gg 1$ 时 $r_L/(r_L + R_{out})$ 在前向通路与 $T$ 中相互抵消，仍得相同结果）。
 
 ### 第 7 步 — 数值验算
 
@@ -123,14 +127,14 @@ I_0 &= \frac{53.76\ \mathrm{mV}}{2\ \mathrm{k}\Omega} = 26.88\ \mu\mathrm{A},\\
 (I_1 + I_2)R_{out} &\approx (53.76\ \mu\mathrm{A})(50\ \mathrm{k}\Omega) = 2.688\ \mathrm{V},\\
 \epsilon &= \frac{1.07\ \mathrm{V} + 2.688\ \mathrm{V}}{10^4} = 0.376\ \mathrm{mV},\\
 \frac{1}{g_m} &= \frac{R_3}{\ln n} = \frac{2\ \mathrm{k}\Omega}{2.079} = 962\ \Omega,\\
-\text{factor} &= \left(1 + \frac{962}{14500}\right)\left(1 + 7.25 + \frac{962}{2000}\right) = (1.066)(8.731) = 9.31,\\
+\text{放大因子} &= \left(1 + \frac{962}{14500}\right)\left(1 + 7.25 + \frac{962}{2000}\right) = (1.066)(8.731) = 9.31,\\
 \Delta V_{out} &= -9.31\times0.376\ \mathrm{mV} = -3.50\ \mathrm{mV}.
 \end{aligned}
 $$
 
-用简化因子 $1 + R_2/R_3 = 8.25$ 得到 $-8.25\times0.376 = -3.10$ mV。对完整的非线性电路方程进行数值求解，得到 −3.48 mV，其中 −2.48 mV 由 $R_{out}$ 引起（$R_{out} = 0$ 时误差为 −1.00 mV）。完整的一阶公式精确到约 1 %；简化形式偏低约 11 %，主要原因是 $1/\ln n = 0.48$ 与 8.25 相比不可忽略。
+用简化因子 $1 + R_2/R_3 = 8.25$ 得到 $-8.25\times0.376 = -3.10$ mV。对完整的非线性电路方程进行数值求解，得到 −3.48 mV，其中 −2.48 mV 由 $R_{out}$ 引起（$R_{out} = 0$ 时误差为 −1.00 mV）。完整的一阶公式精确到约 0.6 %（残余偏差主要来自有限的小信号环路增益 $T \approx 151$，使一阶结果乘以 $T/(1 + T) = 0.9934$）；简化形式偏低约 11 %，原因是两项 $1/g_m$ 修正均相当且不可忽略：$1/(g_mR_1) = 0.066$（+6.6 %）与 $1/(g_mR_3) = 1/\ln n = 0.48$ 相对 $8.25$ 的占比（+5.8 %）。
 
-这里 $R_{out}$ 项占主导，因为 $R_{out} = 50$ kΩ 大于 $R_L = 1.07\ \mathrm{V}/53.76\ \mu\mathrm{A} = 19.9$ kΩ。
+这里 $R_{out}$ 项占主导，因为 $R_{out} = 50$ kΩ 大于 $R_L = 1.07\ \mathrm{V}/53.76\ \mu\mathrm{A} = 19.9$ kΩ（而小信号负载电阻更小，为 $r_L = 8.20$ kΩ）。
 
 ### 结果
 
@@ -140,9 +144,9 @@ $$V_X - V_Y = \epsilon = \frac{V_{out} + (I_1 + I_2)R_{out}}{A_1}, \qquad I_1 \a
 
 这相当于运放的失调电压，由此得到
 
-$$\Delta V_{out} \approx -\left(1 + \frac{1}{g_mR_1}\right)\left(1 + \frac{R_2}{R_3} + \frac{1}{g_mR_3}\right)\frac{V_{out} + 2(V_T\ln n/R_3)R_{out}}{A_1} \approx -\left(1 + \frac{R_2}{R_3}\right)\frac{V_{out} + 2(V_T\ln n/R_3)R_{out}}{A_1},$$
+$$\Delta V_{out} \approx -\left(1 + \frac{R_3}{R_1\ln n}\right)\left(1 + \frac{R_2}{R_3} + \frac{1}{\ln n}\right)\frac{V_{out} + 2(V_T\ln n/R_3)R_{out}}{A_1} \approx -\left(1 + \frac{R_2}{R_3}\right)\frac{V_{out} + 2(V_T\ln n/R_3)R_{out}}{A_1},$$
 
-其中 $1/g_m = R_3/\ln n$。由 $R_{out}$ 引起的部分为 $\approx -(1 + R_2/R_3)\,2V_T\ln n\,R_{out}/(R_3A_1)$。等价地说，$R_{out}$ 使放大器的有效增益缩小为原来的 $R_L/(R_L + R_{out})$ 倍。
+其中第一式等价于 $-\left(1 + 1/(g_mR_1)\right)\left(1 + R_2/R_3 + 1/(g_mR_3)\right)\epsilon$，且 $1/g_m = R_3/\ln n$。由 $R_{out}$ 引起的部分为 $\approx -(1 + R_2/R_3)\,2V_T\ln n\,R_{out}/(R_3A_1)$。等价地说，$R_{out}$ 使放大器的有效直流增益缩小为原来的 $R_L/(R_L + R_{out})$ 倍，其中 $R_L = V_{out}/(I_1 + I_2)$ 为大信号直流负载电阻。
 
 **常见错误。** 把 $R_{out}$ 当作环路之外的串联压降，即 $\Delta V_{out} = -(I_1 + I_2)R_{out}$，或者再乘以 $1 + R_2/R_3$：在上例中这会得到 −2.7 V，显然荒谬。环路会校正这一压降，只留下残余的 $(I_1 + I_2)R_{out}/A_1$。
 

@@ -1,7 +1,13 @@
 $z_o(s) = \dfrac{1}{g_m}\cdot\dfrac{1 + sR_SC_{gs}}{1 + sC_{gs}/g_m}$：一个感性（inductive）阻抗。
 
 - 低频：$z_o = 1/g_m = 3.33\ \mathrm{k\Omega}$（70.5 dBΩ）。
-- 零点位于 $\omega_z = 1/(R_SC_{gs})$，即 $f_z = 0.159/C_{gs}[\mathrm{pF}]$ MHz；极点位于 $\omega_p = g_m/C_{gs}$（$\approx \omega_T$），即 $f_p = 47.7/C_{gs}[\mathrm{pF}]$ MHz。二者之比为 $g_mR_S = 300$。
-- 在 $f_z$ 与 $f_p$ 之间，$|z_o|$ 以 +20 dB/decade 上升（电感 $L \approx R_SC_{gs}/g_m$，例如 $C_{gs} = 0.1$ pF 时为 0.33 mH）；在 $f_p$ 以上平坦，为 $R_S = 1$ MΩ（120 dBΩ）。
-- 模型元件：$R_1 = 1/(g_m - 1/R_S) = 3.34\ \mathrm{k\Omega}$，$R_2 = R_S = 1$ MΩ，$L = R_SC_{gs}/(g_m - 1/R_S) = 3.34\times10^{9}\ \mathrm{\Omega\cdot s/F}\times C_{gs}$。
-- 例：$C_{gs} = 0.1$ pF 时 $f_z = 1.6$ MHz，$f_p = 477$ MHz，因此曲线在 ≈ 1 MHz 以下平坦于 3.33 kΩ，在 1.6–480 MHz 之间上升，之后直到 10 GHz 都平坦于 1 MΩ。
+- 零点位于 $\omega_z = 1/(R_SC_{gs})$，即 $f_z = 0.159/C_{gs}[\mathrm{pF}]$ MHz；极点位于 $\omega_p = g_m/C_{gs}$（$\approx \omega_T$），即 $f_p = 47.7/C_{gs}[\mathrm{pF}]$ MHz。二者之比为 $g_mR_S = 300$（约 2.48 个十倍频）。
+- 在 $f_z$ 与 $f_p$ 之间，$|z_o|$ 以 +20 dB/十倍频上升（电感 $L \approx R_SC_{gs}/g_m$，例如 $C_{gs} = 0.1$ pF 时为 0.33 mH）；在 $f_p$ 以上平坦，为 $R_S = 1$ MΩ（120 dBΩ）。
+- 等效 $R_2\parallel(R_1+sL)$ 模型元件：$R_1 = 1/(g_m - 1/R_S) = 3.34\ \mathrm{k\Omega}$，$R_2 = R_S = 1$ MΩ，$L = R_SC_{gs}/(g_m - 1/R_S) = (3.34\times10^{9}\ \Omega^2)\,C_{gs}$（等价于 $3.34\times10^{9}\ \mathrm{H/F}\times C_{gs}$）。
+- 例（假设 $C_{gs} = 0.1$ pF）：$f_z = 1.59$ MHz（约 1.6 MHz），$f_p = 477$ MHz，因此 $|z_o|$ 在约 1 MHz 以下平坦于 3.33 kΩ，在 1.59–477 MHz 之间以 +20 dB/十倍频上升，并从约 1 GHz 到 10 GHz 平坦于 1 MΩ。
+
+![假设 Cgs = 0.1 pF 时的输出阻抗幅值：低频平坦于 3.33 kΩ，从 1.59 MHz 到 477 MHz 以 +20 dB/十倍频上升，至 10 GHz 平坦于 1 MΩ](/q/G192/solution-curves.zh.svg)
+
+## 评分说明
+
++2：正确写出 $z_o(s)$（或等效的 $R_1$、$R_2$、$L$ 模型），并给出低频电平 $1/g_m = 3.33$ kΩ、高频电平 $R_S = 1$ MΩ、零点 $1/(R_SC_{gs})$、极点 $g_m/C_{gs}$ 以及二者之间 +20 dB/十倍频的上升斜率；若假设一个 $C_{gs}$ 数值作示例且明确标注为假设值，同样给满分。+1：平台电平与斜率正确，但其中一个转折频率因疏漏出错（例如漏掉 $2\pi$）。0：表达式正确，但未描述曲线形状或仅给出平台电平。−2（当作确定结果断言时）：认为 $|z_o|$ 随频率下降、把高频电平取为 $1/g_m$ 或 0，或将某个具体的 $C_{gs}$ 数值当作题目已知条件。若在假设 $C_{gs}$ 的示例表中出现与精确表达式相差百分之几的数值（例如用 20.9 kΩ 代替 21.2 kΩ），属于舍入误差，不影响 +2。

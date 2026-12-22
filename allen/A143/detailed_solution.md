@@ -41,8 +41,8 @@ $$
 
 Before solving exactly, the structure is clear from two approximations.
 
-- Common-mode current: the source node follows the input almost exactly, and the tail resistance sets the current, $i_1=i_2\approx g_{m1}v_{ic}/(1+2g_{m1}r_{ds5})\approx v_{ic}/(2r_{ds5})=1.97\ \mu\mathrm S\cdot v_{ic}$.
-- Matched mirror ($g_{m4}=g_{m3}$): by symmetry the output equals the diode-node voltage, $v_o=v_a=-i_1/(g_{m3}+g_{ds3})$, so $A_{cm,0}\approx-g_{ds5}/[2(g_{m3}+g_{ds3})]=-0.027$.
+- Common-mode current: the source node follows the input almost exactly, and the tail resistance sets the current, $i_1=i_2\approx g_{m1}v_{ic}/(1+2g_{m1}r_{ds5})=1.97\ \mu\mathrm S\cdot v_{ic}\approx v_{ic}/(2r_{ds5})=2.0\ \mu\mathrm S\cdot v_{ic}$.
+- Matched mirror ($g_{m4}=g_{m3}$): by symmetry the output equals the diode-node voltage, $v_o=v_a=-i_1/(g_{m3}+g_{ds3})$, so $A_{cm,0}\approx-g_{ds5}/[2(g_{m3}+g_{ds3})]\approx-0.027$.
 - Mirror error: M4 delivers $1.05$ times the matched current while M2 sinks $i_2=i_1$; the net $\approx0.05\,i_1$ flows into $R_{out}=1/(g_{ds2}+g_{ds4})=222$ kΩ, adding $\approx+0.05(1.97\ \mu\mathrm S)(222\ \mathrm{k\Omega})=+0.022$.
 
 The two parts are $-0.027$ and $+0.022$, so the net gain is small and sensitive to details.

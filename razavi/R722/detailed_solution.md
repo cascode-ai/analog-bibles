@@ -16,12 +16,12 @@ With $\dot I = dI/dt$:
 $$V_3 = L\frac{\dot I}{4} + M\left(-\frac{\dot I}{4}\right) + M\left(-\frac{\dot I}{4}\right) = (L - 2M)\frac{\dot I}{4} = (4 - 4)\frac{\dot I}{4} = 0 ,$$
 the neighbours' flux exactly cancelling the wire's own (here $2M = L$).
 - **End wires** (1 and 8) have only one opposite neighbour. For wire 1:
-$$V_1 = (L - M)\frac{\dot I}{4} = \frac{4 - 2}{4}\dot I = 0.5\ \mathrm{nH}\cdot\dot I ,$$
+$$V_1 = (L - M)\frac{\dot I}{4} = \frac{4 - 2}{4}\ \mathrm{nH}\cdot\dot I = 0.5\ \mathrm{nH}\cdot\dot I ,$$
 and wire 8 (ground) likewise drops $0.5\ \mathrm{nH}\cdot\dot I$ in magnitude, with the sign of the return current.
 
 ### Step 3 — Equivalent inductance per connection
 
-**Supply connection.** The power into the four supply wires is $P = \sum V_kI_k = \frac{I}{4}(V_1 + V_3 + V_5 + V_7)$, with $V_1 = 0.5\,\dot I$ nH and $V_3 = V_5 = V_7 = 0$:
+**Supply connection.** The power into the four supply wires is $P = \sum V_kI_k = \frac{I}{4}(V_1 + V_3 + V_5 + V_7)$, with $V_1 = 0.5\ \mathrm{nH}\cdot\dot I$ and $V_3 = V_5 = V_7 = 0$:
 
 $$L_{V,eff}\,I\dot I = \frac{I}{4}(0.5 + 0 + 0 + 0)\ \mathrm{nH}\cdot\dot I \;\Longrightarrow\; L_{V,eff} = 0.125\ \mathrm{nH}.$$
 
@@ -47,12 +47,12 @@ $$L_{loop} = L_{VV} + L_{GG} - 2M_{VG} = 1 + 1 - 2(0.875) = 0.25\ \mathrm{nH}.$$
 
 | Arrangement | Supply group alone | Loop inductance | Per connection (effective) |
 |---|---|---|---|
-| grouped (V V V V G G G G) | 1.75 nH | 3.25 nH | ≈ 1.6 nH |
+| grouped (V V V V G G G G) | 1.75 nH | 3.25 nH | 1.625 nH |
 | alternating (V G V G …) | 1 nH | **0.25 nH** | **0.125 nH** |
 
 Interleaving cuts the loop inductance by a factor of $3.25/0.25 = 13$. In the grouped layout the mutual inductance is a penalty (same-direction neighbours add flux); here it is a benefit, because each wire's return current flows right next to it and the fields largely cancel. This is why supply and ground pads are alternated on high-speed chips.
 
-**Current division.** The problem assumes equal currents. Letting the currents divide so that parallel wires have equal drops (exact network solution) gives an even lower loop inductance, about 0.13 nH, with the same conclusion.
+**Current division.** The problem assumes equal currents. Letting the currents divide so that parallel wires have equal drops (exact network solution) gives an even lower loop inductance, $2/15 \approx 0.133$ nH ($1/15 \approx 0.067$ nH effective per connection), with the same conclusion.
 
 ### Result
 
@@ -60,10 +60,10 @@ With supply and ground wires alternating (and equal current division), the suppl
 
 $$L_{loop} = \frac{4L}{16} + \frac{4L}{16} - 2\cdot\frac{7M}{16} = 1 + 1 - 1.75 = 0.25\ \mathrm{nH},$$
 
-i.e. about **0.125 nH effective per connection**: inner wires drop no voltage at all ($L - 2M = 0$), and only the two end wires ($L - M$) contribute. This is about 13 times less than with grouped wires (3.25 nH).
+i.e. **0.125 nH effective per connection**: inner wires drop no voltage at all ($L - 2M = 0$), and only the two end wires ($L - M$) contribute. This is 13 times less than with grouped wires (3.25 nH).
 
 **Common mistake.** Adding the mutual inductance for adjacent supply and ground wires. Their currents are opposite, so the mutual inductance *subtracts*.
 
-**Common mistake.** Treating every wire as having two opposite neighbours, which gives exactly zero. The two end wires have only one neighbour and drop $(L - M)I/4$; they set the residual 0.25-nH loop inductance.
+**Common mistake.** Treating every wire as having two opposite neighbours, which gives exactly zero. The two end wires have only one neighbour and drop $(L - M)\dot I/4$; they set the residual 0.25-nH loop inductance.
 
 **Common mistake.** Treating the four supply–ground pairs as isolated loops (each $2L - 2M = 4$ nH, four in parallel giving 1 nH). That ignores each inner wire's coupling to its neighbour on the *other* side, which cancels its remaining flux ($L - 2M = 0$ instead of $L - M$) and is the main benefit of interleaving.
