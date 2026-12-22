@@ -97,13 +97,13 @@ test("approvals on/after AGENT_REQUIRED_AFTER require both human reviewer and ag
 
   const modernValid = {
     ...modernMissingAgent,
-    humanApproval: { ...modernMissingAgent.humanApproval, agent: "Gemini Neon Extra High" },
+    humanApproval: { ...modernMissingAgent.humanApproval, agent: "Gemini Neon [Extra High]" },
   };
   assert.deepEqual(evaluateReview(modernValid, hashes), { status: "APPROVED", errors: [] });
 
   // Legacy approvals with an explicit valid agent field are also accepted; blank agent is rejected.
   assert.deepEqual(
-    evaluateReview({ ...approved, humanApproval: { ...approved.humanApproval, agent: "Gemini Neon Extra High" } }, hashes),
+    evaluateReview({ ...approved, humanApproval: { ...approved.humanApproval, agent: "Claude Opus 5.6 [max]" } }, hashes),
     { status: "APPROVED", errors: [] }
   );
   assert.equal(
