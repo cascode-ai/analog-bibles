@@ -30,8 +30,9 @@ test('Study mode keeps solutions hidden until each question is revealed', { time
     await b.evaluate(`document.querySelector('${reveal}').focus()`);
     assert.equal(await b.evaluate(`document.activeElement.matches('${reveal}')`), true);
     await b.cdp('Page.bringToFront');
+    // Native key codes differ by platform, and sending one hides the page on macOS.
     for (const type of ['rawKeyDown', 'keyUp']) {
-      await b.cdp('Input.dispatchKeyEvent', { type, key: ' ', code: 'Space', windowsVirtualKeyCode: 32, nativeVirtualKeyCode: 32 });
+      await b.cdp('Input.dispatchKeyEvent', { type, key: ' ', code: 'Space', windowsVirtualKeyCode: 32 });
     }
     await b.waitFor('!document.querySelector("#item").hasAttribute("data-solution-hidden")');
     assert.equal(await b.evaluate(`document.activeElement.matches('${hide}')`), true);
@@ -579,12 +580,14 @@ test('Wafer zoom warms reader assets only on activation and remains cancellable'
   const motion = value => b.cdp('Emulation.setEmulatedMedia', {
     features: [{ name: 'prefers-reduced-motion', value }],
   });
+  // Without WebGL the page swaps in a 2D canvas, so look the element up each time.
+  const wafer = 'document.getElementById("wafer")';
   const home = async () => {
     await b.cdp('Page.navigate', { url: b.origin + '/zh/' });
-    await b.waitFor('location.pathname === "/zh/" && !!document.getElementById("wafer")?.onkeydown');
-    await b.evaluate('canvas.focus()');
+    await b.waitFor(`location.pathname === "/zh/" && !!${wafer}?.onkeydown`);
+    await b.evaluate(`${wafer}.focus()`);
   };
-  const enter = 'canvas.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }))';
+  const enter = `${wafer}.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }))`;
   await motion('no-preference');
   await home();
   assert.equal(await b.evaluate(`(() => {
