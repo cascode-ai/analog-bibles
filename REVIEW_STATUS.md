@@ -41,8 +41,9 @@ Each approval covers a specific version of the whole problem, including its stat
       "humanApproval": {
         "kind": "human",
         "decision": "APPROVED",
-        "reviewer": "实际人工批准人的身份",
-        "approvedAt": "2026-11-19T00:00:00Z"
+        "reviewer": "Zhishuai Zhang",
+        "agent": "Gemini Neon Extra High",
+        "approvedAt": "2026-12-22T23:00:00Z"
       },
       "hashes": {
         "instruction.md": "此处须填写64位小写SHA-256",
@@ -60,7 +61,7 @@ Each approval covers a specific version of the whole problem, including its stat
 
 ## 人工批准流程
 
-1. 人工检查上述完整范围，明确批准当前版本，记录真实身份和 UTC 时间。自动化程序不生成批准决定。
+1. 人工检查上述完整范围，明确批准当前版本，记录真实人工身份（`humanApproval.reviewer`）、协同核验的 AI/Agent 名称（`humanApproval.agent`，自 `2026-12-22T23:00:00Z` 起为必填非空字段；若纯人工未借助 AI 可填 `"none"`）以及 UTC 时间。自动化程序不生成批准决定。
 2. 使用共享只读哈希函数取得当前目录快照，例如在仓库根目录执行：
 
    ```sh

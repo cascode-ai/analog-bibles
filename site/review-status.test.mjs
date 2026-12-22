@@ -3,7 +3,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
-import { evaluateReview, hashQuestion, scanReviews, REVIEW_SCOPE } from "./review-status.mjs";
+import { evaluateReview, hashQuestion, scanReviews, REVIEW_SCOPE, AGENT_REQUIRED_AFTER } from "./review-status.mjs";
 
 const files = ["instruction.md", "golden_solution.md", "detailed_solution.md", "instruction.zh.md", "figure-1.png"];
 function fixture(t) {
@@ -72,4 +72,42 @@ test("scanner rejects nonexistent questions, counts effective statuses by book/c
   assert.equal(scanReviews(root).total.UNREVIEWED, 1);
   fs.writeFileSync(path.join(root, "review-status.json"), "{}");
   assert.throws(() => scanReviews(root), /schema/);
+});
+
+test("approvals on/after AGENT_REQUIRED_AFTER require both human reviewer and agent identity", (t) => {
+  const { hashes, approved } = fixture(t);
+  const modernMissingAgent = {
+    ...approved,
+    humanApproval: {
+      kind: "human",
+      decision: "APPROVED",
+      reviewer: "Zhishuai Zhang",
+      approvedAt: AGENT_REQUIRED_AFTER,
+    },
+  };
+  const resMissing = evaluateReview(modernMissingAgent, hashes);
+  assert.equal(resMissing.status, "UNREVIEWED");
+  assert.match(resMissing.errors.join("\n"), /humanApproval\.agent/);
+
+  const modernBlankAgent = {
+    ...modernMissingAgent,
+    humanApproval: { ...modernMissingAgent.humanApproval, agent: "   " },
+  };
+  assert.equal(evaluateReview(modernBlankAgent, hashes).status, "UNREVIEWED");
+
+  const modernValid = {
+    ...modernMissingAgent,
+    humanApproval: { ...modernMissingAgent.humanApproval, agent: "Gemini Neon Extra High" },
+  };
+  assert.deepEqual(evaluateReview(modernValid, hashes), { status: "APPROVED", errors: [] });
+
+  // Legacy approvals with an explicit valid agent field are also accepted; blank agent is rejected.
+  assert.deepEqual(
+    evaluateReview({ ...approved, humanApproval: { ...approved.humanApproval, agent: "Gemini Neon Extra High" } }, hashes),
+    { status: "APPROVED", errors: [] }
+  );
+  assert.equal(
+    evaluateReview({ ...approved, humanApproval: { ...approved.humanApproval, agent: "" } }, hashes).status,
+    "UNREVIEWED"
+  );
 });

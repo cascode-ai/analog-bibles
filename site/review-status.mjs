@@ -4,6 +4,8 @@ import crypto from "node:crypto";
 
 export const STATUSES = ["UNREVIEWED", "IN_REVIEW", "NEEDS_REVISION", "APPROVED"];
 export const REVIEW_SCOPE = "question-directory-v1";
+export const AGENT_REQUIRED_AFTER = "2026-12-22T23:00:00Z";
+const AGENT_REQUIRED_AFTER_MS = Date.parse(AGENT_REQUIRED_AFTER);
 const object = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
 const sha256 = (bytes) => crypto.createHash("sha256").update(bytes).digest("hex");
 
@@ -37,6 +39,14 @@ export function evaluateReview(record, hashes) {
         typeof human.approvedAt !== "string" ||
         !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$/.test(human.approvedAt) ||
         !Number.isFinite(Date.parse(human.approvedAt))) errors.push("Missing explicit human approval/identity/UTC timestamp");
+    else {
+      const requiresAgent = Date.parse(human.approvedAt) >= AGENT_REQUIRED_AFTER_MS;
+      if (human.agent !== undefined && (typeof human.agent !== "string" || !human.agent.trim())) {
+        errors.push("Invalid agent identity in humanApproval.agent");
+      } else if (requiresAgent && (typeof human.agent !== "string" || !human.agent.trim())) {
+        errors.push("Missing explicit agent/model identity in humanApproval.agent");
+      }
+    }
     if (record.scope !== REVIEW_SCOPE) errors.push("Missing or unsupported approval scope");
     for (const name of ["instruction.md", "golden_solution.md", "detailed_solution.md"]) {
       if (!Object.hasOwn(hashes, name)) errors.push(`Missing required content: ${name}`);
