@@ -1,6 +1,6 @@
 # Detailed solution - G252
 
-Take the op amp's controlled source $a_v(v_+-v_-)$ as the reference element. With $v_+=0$ it equals $-a_vv_-$. Compute the return ratio $\mathcal R$ for that source, the asymptotic gain $A_\infty$ (source made infinite) and the direct feedthrough $d$ (source set to zero), then combine them; impedances follow from Blackman's formula.
+Include the specified load resistor $R_L = 15\ \mathrm{k\Omega}$ connected from $v_o$ to ground (not shown in [Fig. 1]) as part of the circuit, and take the op amp's controlled source $a_v(v_+-v_-)$ as the reference element. With $v_+=0$ it equals $-a_vv_-$. Compute the return ratio $\mathcal R$ for that source, the asymptotic gain $A_\infty$ (source made infinite) and the direct feedthrough $d$ (source set to zero), then combine them; impedances follow from Blackman's formula.
 
 ### Step 1 — Return ratio
 

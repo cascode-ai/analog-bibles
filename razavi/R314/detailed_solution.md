@@ -2,7 +2,7 @@
 
 ### Reduce the circuit to the specified capacitance
 
-Keep only the gate-to-source capacitor of $M_2$, between its gate G and node X. Use the problem statement's $C_{GS2}$ label for this branch. The fixed bias $V_b$ is AC ground through $R_G$. With no input capacitances, $R_S$ carries no signal current and the gate of $M_1$ is at $V_{in}$. With $\lambda=\gamma=0$, the only incremental current drawn by $M_1$ at X is $g_{m1}V_{in}$.
+Keep only the gate-to-source capacitor $C_{GS2}$ of $M_2$, between its gate G and its source node X (in the original [Fig. 1], this lower capacitor is mislabeled $C_{GD2}$; only the upper capacitor between G and drain node Y is $C_{GD2}$). The fixed bias $V_b$ is AC ground through $R_G$. With no input capacitances, $R_S$ carries no signal current and the gate of $M_1$ is at $V_{in}$. With $\lambda=\gamma=0$, the only incremental current drawn by $M_1$ at X is $g_{m1}V_{in}$.
 
 <!-- diagram: diagram-01.cir -->
 

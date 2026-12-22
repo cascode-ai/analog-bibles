@@ -1,5 +1,11 @@
-$f \approx 133$ kHz。
+$f_0 = \dfrac{1}{2\pi}\sqrt{\dfrac{2qI_G\,g_m}{\frac{16}{15}kTC_{gs}^2}} \approx \left(133\ \mathrm{kHz\cdot S^{-1/2}}\right)\sqrt{g_m} = \left(4.21\ \mathrm{kHz}\right)\sqrt{\dfrac{g_m}{1\ \mathrm{mS}}}$；当 $g_m = 1$ mS 时，$f_0 \approx 4.21$ kHz（$\omega_0 \approx 2.65\times10^4$ rad/s）。
 
-- $C_{ox} = 3.45\times10^{-11}/8\times10^{-9} = 4.31\times10^{-3}$ F/m²，$C_{gs} = \frac{2}{3}\times4.31\text{ fF}/\mu\text{m}^2\times25\ \mu\text{m}^2 = 71.9$ fF。
-- $2qI_G = 1.6\times10^{-35}$ A²/Hz。
-- $\omega^2 = \dfrac{2qI_G}{\frac{16}{15}kTC_{gs}^2} = \dfrac{1.6\times10^{-35}}{4.43\times10^{-21}\times5.17\times10^{-27}} = 6.99\times10^{11}$ s⁻² → $\omega = 8.36\times10^5$ rad/s → $f = 133$ kHz。
+- $C_{ox} = \epsilon_{ox}/t_{ox} = (3.45\times10^{-11}\ \mathrm{F/m})/(8.0\times10^{-9}\ \mathrm{m}) = 4.3125\times10^{-3}\ \mathrm{F/m^2} = 4.3125\ \mathrm{fF/\mu m^2}$；$C_{gs} = \frac{2}{3}(4.3125\ \mathrm{fF/\mu m^2})(25\ \mu\mathrm{m^2}) = 71.875\ \mathrm{fF}$（$\approx 71.9$ fF）。
+- $2qI_G = 2(1.6\times10^{-19}\ \mathrm{C})(0.05\times10^{-15}\ \mathrm{A}) = 1.6\times10^{-35}\ \mathrm{A^2/Hz}$。
+- 令 $2qI_G = \frac{16}{15}\frac{kT}{g_m}\omega^2C_{gs}^2$（未舍入中间值 $\frac{16}{15}kT = 4.427\times10^{-21}\ \mathrm{J}$、$C_{gs}^2 = 5.166\times10^{-27}\ \mathrm{F^2}$）：$\omega^2 = \dfrac{2qI_G\,g_m}{\frac{16}{15}kTC_{gs}^2} = \left(7.00\times10^{11}\ \mathrm{\Omega\cdot s^{-2}}\right)g_m \implies \omega = \left(8.36\times10^5\ \mathrm{rad/(s\cdot S^{1/2})}\right)\sqrt{g_m} \implies f = \left(133\ \mathrm{kHz\cdot S^{-1/2}}\right)\sqrt{g_m}$。
+- 代入 $g_m = 1\ \mathrm{mS} = 10^{-3}\ \mathrm{S}$：$\omega^2 = 7.00\times10^8\ \mathrm{s^{-2}}$ → $\omega = 2.65\times10^4\ \mathrm{rad/s}$ → $f_0 = 4.21\ \mathrm{kHz}$（远低于 $f_T \approx g_m/(2\pi C_{gs}) \approx 2.21\ \mathrm{GHz}$，满足 $\omega C_{gs}/g_m \ll 1$）。
+- **教材勘误说明：** Gray, Hurst, Lewis & Meyer 第 5 版原印本式 (11.16) 漏写了感应栅噪声公式中的 $1/g_m$（官方勘误表已修正为 $\frac{16kT\omega^2C_{gs}^2\Delta f}{15g_m}$，长沟道饱和区下 $g_m = g_{d0}$）。缺少 $1/g_m$ 时右端多出一个电导量纲（$\mathrm{S}$），不合理的 $133\ \mathrm{kHz}$ 数值相当于隐含取 $g_m = 1\ \mathrm{S}$。
+
+## 评分说明
+
++2：同时给出含 $g_m$ 的通式结果 $f_0 = (133\ \mathrm{kHz\cdot S^{-1/2}})\sqrt{g_m}$（接受 $127\text{–}140\ \mathrm{kHz\cdot S^{-1/2}}$，或等价的 $(4.00\text{–}4.42\ \mathrm{kHz})\sqrt{g_m/(1\ \mathrm{mS})}$；长沟道饱和区下用 $g_{d0}$ 代替 $g_m$ 等价）以及 $g_m = 1\ \mathrm{mS}$ 时的数值 $4.00\text{–}4.42\ \mathrm{kHz}$（$\approx 4.21\ \mathrm{kHz}$，±5%，已涵盖 290–300 K 下的 $kT$ 取值）。+1：含 $g_m$ 的列式与方法正确，但数值有 5%–10% 的轻微偏差（即 $g_m = 1\ \mathrm{mS}$ 时落在 $3.79\text{–}4.00\ \mathrm{kHz}$ 或 $4.42\text{–}4.63\ \mathrm{kHz}$），或推导已能支持两种形式但只给出了其中一种（仅给含 $g_m$ 表达式或仅给 $g_m = 1\ \mathrm{mS}$ 数值）。0：列式正确但混淆了 $\omega$ 与 $f$（例如 $g_m = 1\ \mathrm{mS}$ 时将 $26.5\ \mathrm{k}$ 当作 Hz 报告，或将 $8.36\times10^5\sqrt{g_m}$ 当作 Hz），或 $C_{gs}$ 漏掉 $2/3$ 等系数失误（例如取 $C_{ox}WL$ 得到 $g_m = 1\ \mathrm{mS}$ 时约 $2.81\ \mathrm{kHz}$、系数 $88.8\ \mathrm{kHz\cdot S^{-1/2}}$），或比例关系正确但在常数因子上漏开/误开根号。−2（作为事实断言）：感应栅噪声公式漏掉 $1/g_m$（量纲不成立，给出与 $g_m$ 无关的 $133\ \mathrm{kHz}$）、将感应栅噪声当作与频率无关的白噪声、$C_{gs}$ 错几个数量级，或宣称两个谱密度永远不可能相等。

@@ -11,7 +11,7 @@ Follow a rise $\Delta V$ at the base of $Q_1$ through the circuit:
 - $Q_2$'s extra current therefore raises the base of $Q_5$;
 - with the given gain of $-500$, $V_o$ falls.
 
-So the base of $Q_1$ is the inverting input and the base of $Q_2$ the noninverting input. In the unity-gain follower, $V_o$ is fed back to the base of $Q_1$ and the step $V_i$ drives the base of $Q_2$.
+So the base of $Q_1$ is the inverting input and the base of $Q_2$ is the noninverting input (opposite to the +/− markings beside $V_i$ in the original textbook [Fig. 1], which indicate only the port voltage reference polarity $V_i = V_{b1} - V_{b2}$, for which the open-loop gain $V_o/V_i$ is negative). In the noninverting unity-gain follower, negative feedback therefore connects $V_o$ back to the base of $Q_1$ and the step input drives the base of $Q_2$ (taking the figure's +/− markings as op-amp input polarities would instead produce positive feedback).
 
 ### Step 2 — The input stage saturates
 

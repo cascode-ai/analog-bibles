@@ -30,8 +30,8 @@ It falls from 1 at dc toward the high-frequency limit $\omega_1/\omega_2=0.0653$
 Representative substitution at $\Delta\omega=135$ rad/s:
 
 $$
-|F(j135)|=\frac{\sqrt{1+(135/116.5)^2}}{\sqrt{1+(135/7.61)^2}}=\frac{\sqrt{2.343}}{\sqrt{315.7}}=\frac{1.531}{17.77}=0.0861,
-\qquad 1570.8\times0.0861=135.3\ \mathrm{rad/s}.
+|F(j135)|=\frac{\sqrt{1+(135/116.5)^2}}{\sqrt{1+(135/7.61)^2}}\approx\frac{\sqrt{2.343}}{\sqrt{315.7}}\approx\frac{1.531}{17.77}\approx0.08615,
+\qquad 1570.8\times0.08615\approx135.3\ \mathrm{rad/s}.
 $$
 
 | $\Delta\omega$ (rad/s) | $\lvert F(j\Delta\omega)\rvert$ | $1570.8\lvert F\rvert$ (rad/s) | Capture? |

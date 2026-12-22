@@ -21,7 +21,7 @@ n_0^2\approx\frac{4V_{REF}^2}{12}\,\frac{2}{f_s}\,\frac{\pi^4}{f_s^4}\,\frac{f_B
 =\frac{V_{REF}^2}{12}\,\frac{8\pi^4}{5}\left(\frac{f_B}{f_s}\right)^5 .
 $$
 
-$f_B$ 的五次方是一阶噪声整形（noise shaping）的特征：谱密度幅值按 $f^2$ 增长，功率按 $f^4$ 增长，积分后再多一次幂。
+$f_B$ 的五次方是二阶噪声整形（noise shaping）的特征：谱密度幅值按 $f^2$ 增长，功率按 $f^4$ 增长，积分后再多一次幂。
 
 ### 第 3 步 — 代入 16 位判据
 

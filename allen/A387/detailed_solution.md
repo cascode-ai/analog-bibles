@@ -69,7 +69,7 @@ $$
 V_{icm}(\min)=V_{DS5}(\mathrm{sat})+V_{GS1}=0.30+0.913=1.21\ \mathrm V\le1.5\ \mathrm V .
 $$
 
-**Output swing.** When $v_{o1}$ is high, M6 is off and M7 pulls $v_{out}$ to $V_{OL}=0$ V. When $v_{o1}$ is low it settles near the tail node, $V_{icm}-V_{GS1}$, about 1.09 V at $V_{icm}=2$ V; M6 then has $V_{SG6}-|V_{TP}|=1.21$ V and supplies 100 µA in triode with $V_{SD6}=0.085$ V, so $V_{OH}=2.91$ V (2.84 V at $V_{icm}=2.5$ V). Both levels lie well beyond 1.5 V from the opposite rail.
+**Output swing.** When $v_{o1}$ is high, M6 is off and M7 pulls $v_{out}$ to $V_{OL}=0$ V. When $v_{o1}$ is low it settles near the tail node, $V_{icm}-V_{GS1}$, about 1.09 V at $V_{icm}=2$ V; M6 then has $V_{SG6}-|V_{TP}|=1.21$ V and supplies 100 µA in triode with $V_{SD6}=0.085$ V, so $V_{OH}=2.91$ V (ranging from 2.94 V at $V_{icm}=1.5$ V to 2.84 V at $V_{icm}=2.5$ V). Both levels lie well beyond 1.5 V from the opposite rail.
 
 ### Step 6 — Propagation delay
 
@@ -77,9 +77,9 @@ The problem gives no input step, so the delay is estimated for a large step, and
 
 $C_I$ is dominated by $C_{gs6}=\tfrac23C_{ox}W_6L+C_{GSO}W_6=\tfrac23(20)(2.47\ \mathrm{fF})+4.4\ \mathrm{fF}=37$ fF; adding overlap and junction capacitances (no junction data are given), take $C_I=0.1$ pF as a conservative value. The first stage slews at $I_5/C_I=200\ \mathrm{V/\mu s}$.
 
-**Rising output.** $v_{o1}$ falls from about $V_{DD}$ to $V_{TRP2}$ in $(0.1\ \mathrm{pF})(1.147\ \mathrm V)/(20\ \mu\mathrm A)=5.7$ ns. It keeps falling to its floor of 1.09 V, so M6's overdrive grows from 0.447 V to 1.21 V and its current from 100 µA to $\tfrac12(1000\ \mu\mathrm{A/V^2})(1.21\ \mathrm V)^2=0.74$ mA. Integrating $I_6(t)-I_7$ until the delivered charge equals $C_{load}(1.5\ \mathrm V)=4.5$ pC gives 9.3 ns, so $t_{PLH}=5.7+9.3=15.0$ ns.
+**Rising output.** $v_{o1}$ falls from about $V_{DD}$ to $V_{TRP2}$ in $(0.1\ \mathrm{pF})(1.147\ \mathrm V)/(20\ \mu\mathrm A)=5.7$ ns. It keeps falling to its floor of 1.09 V in another 3.8 ns, so M6's overdrive grows from 0.447 V to 1.21 V and its current from 100 µA to $\tfrac12(1000\ \mu\mathrm{A/V^2})(1.21\ \mathrm V)^2=0.74$ mA (M6 remains saturated up to $v_{out}=1.5$ V since $V_{SD6}=1.5\ \mathrm V>1.21$ V). Integrating $I_6(t)-I_7$ delivers 1.03 pC during the 3.8-ns ramp, and the remaining 3.47 pC of $C_{load}(1.5\ \mathrm V)=4.5$ pC takes $3.47\ \mathrm{pC}/(0.736-0.100)\ \mathrm{mA}=5.5$ ns at peak current, giving $t_{r,out}=3.83+5.46=9.3$ ns and $t_{PLH}=5.7+9.3=15.0$ ns.
 
-**Falling output.** $v_{o1}$ rises from 1.09 V to $V_{TRP2}$ in $(0.1\ \mathrm{pF})(0.766\ \mathrm V)/(20\ \mu\mathrm A)=3.8$ ns; then M6 is off and M7 discharges the load from 2.91 V to 1.5 V in $(3\ \mathrm{pF})(1.41\ \mathrm V)/(100\ \mu\mathrm A)=42.4$ ns, so $t_{PHL}=46.3$ ns.
+**Falling output.** $v_{o1}$ rises from 1.09 V to $V_{TRP2}$ in $(0.1\ \mathrm{pF})(0.766\ \mathrm V)/(20\ \mu\mathrm A)=3.8$ ns; then M6 is off and M7 discharges the load from 2.91 V to 1.5 V in $(3\ \mathrm{pF})(1.41\ \mathrm V)/(100\ \mu\mathrm A)=42.4$ ns, so $t_{PHL}=3.83+42.44=46.3$ ns.
 
 The large-signal delay is $(15.0+46.3)/2=31$ ns.
 
@@ -90,7 +90,7 @@ The large-signal delay is $(15.0+46.3)/2=31$ ns.
 | Power | < 2 mW | 0.42 mW |
 | Gain | > 2200 | 5180 |
 | Input CM range | 1.5–2.5 V | 1.21–2.55 V |
-| Output levels | ≥ 1.5 V, ≤ 1.5 V | 2.84–2.91 V, 0 V |
+| Output levels | ≥ 1.5 V, ≤ 1.5 V | 2.84–2.94 V, 0 V |
 | Propagation delay | < 1 µs | 31 ns (large step), 70 ns (10× overdrive) |
 
 A level-1 ngspice transient of the design at $V_{icm}=2$ V with a ±0.1-V input step (gate-overlap and intrinsic capacitances only) gives $t_{PLH}=14.1$ ns, $t_{PHL}=44.9$ ns, $V_{OH}=2.90$ V and a supply current of 141 µA, and its operating points at $V_{icm}=1.5$ V and 2.5 V keep every device saturated.

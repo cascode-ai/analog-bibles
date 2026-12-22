@@ -56,6 +56,6 @@ i.e. a gain magnitude of about 26.7 (inverting).
 
 **Common mistake.** Using only $r_{O5}$ (gain 80) or only $r_{O6}$ (gain 40); the output is loaded by both in parallel.
 
-**Common mistake.** Swapping the $\lambda$ values. The gain happens to be unchanged here, because only $\lambda_n + \lambda_p$ enters, but the individual $r_O$ values are wrong wherever they enter separately (e.g. in pole calculations).
+**Common mistake.** Swapping the $\lambda$ values. The gain happens to be unchanged here, because only $\lambda_n + \lambda_p$ enters, but the individual $r_O$ values ($r_{O5} = 10\ \mathrm{k}\Omega$, $r_{O6} = 5\ \mathrm{k}\Omega$) are wrong wherever they enter separately (e.g. in intrinsic-gain checks, cascodes, or stages where NMOS and PMOS carry different currents).
 
 **Common mistake.** Adding $g_{m6}$ to $g_{m5}$ as in a push-pull stage. The gate of $M_6$ is held at the fixed bias $V_b$, so it contributes only $r_{O6}$.

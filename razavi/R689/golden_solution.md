@@ -15,7 +15,7 @@ The curve, with $r = \sqrt{\mu_n(W/L)_1/[\mu_p(W/L)_2]}$:
 
 ## Grading notes
 
-+2: the curve is unchanged because $C_{ox}$ cancels (thresholds fixed); the inverter curve is described correctly ($V_{out} = 3$ V below 0.7 V, 0 above 2.2 V, sharp transition at $V_M = (V_{DD} - |V_{THP}| + rV_{THN})/(1+r)$ or the equivalent); lower current/slower operation mentioned.
-+1: "unchanged" with correct reasoning but the curve sketchy or $V_M$ not characterized; or a correct curve with the speed penalty omitted.
-0: correct target curve, comparison hedged or missing.
--2 (asserted as fact): $V_M$ or the gain claimed to shift because of the thicker oxide, or the circuit misread (e.g., not recognized as an inverter).
+- +2: explicitly concludes that the transfer curve is unchanged compared with the target case because $C_{ox}$ cancels (with thresholds and mobilities fixed); characterizes the inverter curve correctly ($V_{out} = 3$ V for $V_{in} < 0.7$ V, $0$ for $V_{in} > 2.2$ V, sharp transition at $V_M = (V_{DD} - |V_{THP}| + rV_{THN})/(1+r)$ or the equivalent); and notes the lower currents / slower operation.
+- +1: explicitly concludes "unchanged" with correct $C_{ox}$-cancellation reasoning, and either (a) gives a recognizable inverter curve that is sketchy, omits $V_M$, or has a minor slip (whether or not the speed penalty is mentioned), or (b) characterizes the inverter curve correctly while omitting the lower-current / speed penalty.
+- 0: completes only one of the two main tasks cleanly, with no −2 error asserted as fact: either a correct target inverter curve while the comparison with the target case is hedged, unsupported, or missing (whether or not the speed penalty is mentioned), or an explicit "unchanged" conclusion with correct $C_{ox}$-cancellation reasoning while the transfer curve is omitted.
+- −2 (asserted as fact): $V_M$ or the gain claimed to shift because of the thicker oxide, or the circuit misread (e.g., not recognized as a CMOS inverter).

@@ -4,7 +4,7 @@
 
 ### 第 1 步 — 偏置与晶体管噪声源
 
-在 $I_C=2$ mA 时，$g_m=76.9$ mS（$1/2g_m=13\ \Omega$），$I_B=I_C/\beta_F=40\ \mu$A。单个晶体管有
+在 $I_C=2$ mA 时，$g_m=I_C/(kT/q)=76.9$ mS（$1/g_m=13\ \Omega$，故 $1/(2g_m)=6.5\ \Omega$），$I_B=I_C/\beta_F=40\ \mu$A。单个晶体管有
 
 $$
 \frac{\overline{v_{ia}^2}}{\Delta f}=4kT\left(r_b+\frac{1}{2g_m}\right),\qquad

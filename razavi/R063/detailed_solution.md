@@ -1,6 +1,6 @@
 # Detailed solution - R063
 
-**Approach:** Use the square-law model with channel-length modulation to estimate the device parameters from Fig. 1. The slope and extrapolated intercept of each saturated segment give $\lambda$. The knee positions give the overdrives and their spacing. The current scale gives $\beta$, which can be combined with $C_{ox}$ and $W/L$ to find $\mu_n$. An absolute gate voltage is needed to find $V_{TH}$.
+**Approach:** Use the square-law model with channel-length modulation to estimate the device parameters from Fig. 1. The slope and extrapolated intercept of each saturated segment give $\lambda$. The knee positions give the overdrives and their spacing. The current scale gives $\beta$, which can be combined with $C_{ox}$ and $W/L$ to find $\mu_n$. Because the original textbook Fig. 1 omits absolute $V_{GS}$ labels, the plot alone determines only the overdrives $V_{ov}=V_{GS}-V_{TH}$, so obtaining a numerical $V_{TH}$ requires an explicit reference gate voltage.
 
 ### Step 1 — The model to fit
 
@@ -107,11 +107,11 @@ $$\mu_n = \frac{\mu_nC_{ox}}{C_{ox}} = \frac{1.11\times10^{-4}\ \mathrm{A/V^2}}{
 
 ### Step 7 — The threshold voltage
 
-Fig. 1 determines the overdrives, about 0.1 V for curve 6 and 0.6 V for curve 1. Let $V_{GS,1}$ and $V_{GS,6}$ denote the absolute gate-source voltages of the top and bottom curves, respectively. Then
+In the square-law model, $V_{GS}$ and $V_{TH}$ enter only through their difference $V_{ov}=V_{GS}-V_{TH}$, so shifting every $V_{GS}$ and $V_{TH}$ by the same constant leaves the $I_D$–$V_{DS}$ curves unchanged. Because the original textbook Fig. 1 omits absolute $V_{GS}$ labels, the plot alone determines only the overdrives (about 0.1 V for curve 6 and 0.6 V for curve 1). Let $V_{GS,1}$ and $V_{GS,6}$ denote the absolute gate-source voltages of the top and bottom curves, respectively. Then
 
 $$V_{TH} = V_{GS,6} - 0.1\ \mathrm{V} = V_{GS,1} - 0.6\ \mathrm{V}.$$
 
-If the top curve corresponds to $V_{GS} = 1$ V, the curves are at $V_{GS} = 0.5, 0.6, \dots, 1.0$ V and
+If a reference gate voltage is stated, for example taking the top curve at $V_{GS,1} = 1.0$ V, the six curves lie at $V_{GS} = 0.5, 0.6, \dots, 1.0$ V and
 
 $$V_{TH} \approx 1.0 - 0.6 = 0.4\ \mathrm{V}.$$
 
@@ -120,7 +120,7 @@ $$V_{TH} \approx 1.0 - 0.6 = 0.4\ \mathrm{V}.$$
 - $V_{GS}$ step: $\approx 0.1$ V; the six curves have overdrives of about 0.1, 0.2, …, 0.6 V (knees at those $V_{DS}$, and $\sqrt{I_{D0}}$ in the ratio 1 : 2 : … : 6).
 - $\lambda \approx 0.3\ \mathrm{V^{-1}}$ (slope/intercept of the saturated segments, e.g. 0.75 mA/V ÷ 2.50 mA).
 - $\beta = \mu_nC_{ox}W/L \approx 14\ \mathrm{mA/V^2}$; with $C_{ox} = 19.2\ \mathrm{fF/\mu m^2}$ and $W/L = 125$: $\mu_nC_{ox} \approx 111\ \mu\mathrm{A/V^2}$ and $\mu_n \approx 58\ \mathrm{cm^2/(V\,s)}$ (about 55–70 depending on the treatment of $\lambda$).
-- $V_{TH} = V_{GS,6} - 0.1$ V; with the top curve at $V_{GS} = 1$ V, $V_{TH} \approx 0.4$ V.
+- $V_{TH} = V_{GS,6} - 0.1\ \mathrm{V} = V_{GS,1} - 0.6\ \mathrm{V}$ (not uniquely fixed by the unlabeled curves alone); with the top curve at $V_{GS,1} = 1.0$ V, $V_{TH} \approx 0.4$ V.
 
 **Common mistake:** Taking the step as a spacing of currents, or reading $V_{TH}$ off the $V_{DS}$ axis. The $V_{GS}$ step is a step in *overdrive*, revealed by the knee positions and by $\sqrt{I_D}$; the $V_{DS}$ at which a curve starts or bends says nothing about $V_{TH}$ by itself.
 

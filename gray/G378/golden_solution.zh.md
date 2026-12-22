@@ -1,5 +1,12 @@
-$f_{BW} \approx 230$ kHz（$=\sqrt3$ 倍于两谱密度相等时的频率 133 kHz）。
+$f_{BW} = \sqrt{3}\,f_0 = \dfrac{1}{2\pi}\sqrt{\dfrac{3\cdot 2qI_G\,g_m}{\frac{16}{15}kT C_{gs}^2}} \approx \left(230.6\ \mathrm{kHz\cdot S^{-1/2}}\right)\sqrt{g_m} = \left(7.29\ \mathrm{kHz}\right)\sqrt{\dfrac{g_m}{1\ \mathrm{mS}}}$；当 $g_m = 1$ mS 时，$f_{BW} \approx 7.29$ kHz（$=\sqrt{3}$ 倍于点谱密度交越频率 $f_0 = 4.21$ kHz）。
 
-- 散粒噪声：$\int_0^{f_{BW}}2qI_G\,df = 2qI_Gf_{BW}$。
-- 耦合噪声：$\int_0^{f_{BW}}\frac{16}{15}kT(2\pi f)^2C_{gs}^2\,df = \frac{16}{15}kT(2\pi)^2C_{gs}^2\frac{f_{BW}^3}{3}$。
-- 令二者相等：$f_{BW}^2 = \dfrac{3\cdot2qI_G}{\frac{16}{15}kT(2\pi)^2C_{gs}^2} = 3f_0^2$，其中 $f_0 = 133$ kHz（$C_{gs} = 71.9$ fF，$2qI_G = 1.6\times10^{-35}$ A²/Hz）→ $f_{BW} = 230.6$ kHz。
+- 器件参数：$C_{ox} = \epsilon_{ox}/t_{ox} = (3.45\times10^{-11}\ \mathrm{F/m})/(8.0\times10^{-9}\ \mathrm{m}) = 4.3125\ \mathrm{fF/\mu m^2}$；$C_{gs} = \frac{2}{3}C_{ox}WL = 71.875\ \mathrm{fF} \approx 71.9$ fF；$2qI_G = 1.6\times10^{-35}$ A²/Hz。
+- 散粒噪声积分：$\int_0^{f_{BW}} 2qI_G\,df = 2qI_G f_{BW}$。
+- 耦合（感应栅）噪声积分：$\int_0^{f_{BW}} \frac{16}{15}\frac{kT}{g_m}(2\pi f)^2 C_{gs}^2\,df = \frac{16}{15}\frac{kT}{g_m}(2\pi)^2 C_{gs}^2\frac{f_{BW}^3}{3}$。
+- 令二者相等：$f_{BW}^2 = \dfrac{3\cdot 2qI_G\,g_m}{\frac{16}{15}kT(2\pi)^2 C_{gs}^2} = 3f_0^2$，其中 $f_0 = \dfrac{1}{2\pi}\sqrt{\dfrac{2qI_G\,g_m}{\frac{16}{15}kT C_{gs}^2}} \approx \left(133.1\ \mathrm{kHz\cdot S^{-1/2}}\right)\sqrt{g_m}$，因此 $f_{BW} = \sqrt{3}\,f_0 \approx \left(230.6\ \mathrm{kHz\cdot S^{-1/2}}\right)\sqrt{g_m}$。
+- 代入 $g_m = 1\ \mathrm{mS} = 10^{-3}\ \mathrm{S}$：$f_0 = 4.210$ kHz（$\omega_0 = 2.645\times10^4$ rad/s）→ $f_{BW} = 7.292\ \mathrm{kHz} \approx 7.29$ kHz（在 $[0, f_{BW}]$ 内，两个分量各自贡献 $1.17\times10^{-31}$ A²，即 0.342 fA rms；远低于 $f_T \approx g_m/(2\pi C_{gs}) \approx 2.21$ GHz）。
+- **教材勘误说明：** Gray, Hurst, Lewis & Meyer 第 5 版原印本式 (11.16) 漏写了感应栅噪声公式中的 $1/g_m$（官方勘误表已修正为 $\frac{16kT\omega^2 C_{gs}^2\Delta f}{15g_m}$，长沟道饱和区下 $g_m = g_{d0}$）。缺少 $1/g_m$ 时右端多出一个电导量纲（$\mathrm{S}$），不合理的 $230.6\ \mathrm{kHz}$ 数值相当于隐含取 $g_m = 1\ \mathrm{S}$。
+
+## 评分说明
+
++2：同时给出含 $g_m$ 的通式结果 $f_{BW} = (230.6\ \mathrm{kHz\cdot S^{-1/2}})\sqrt{g_m}$（接受 $219\text{–}242\ \mathrm{kHz\cdot S^{-1/2}}$，或等价的 $(6.93\text{–}7.66\ \mathrm{kHz})\sqrt{g_m/(1\ \mathrm{mS})}$；长沟道饱和区下用 $g_{d0}$ 代替 $g_m$ 等价）以及 $g_m = 1\ \mathrm{mS}$ 时的数值 $6.93\text{–}7.66\ \mathrm{kHz}$（$\approx 7.29\ \mathrm{kHz}$，±5%，已涵盖 290–300 K 下的 $kT$ 取值），且正确使用 $f^3/3$ 积分（得到 $f_{BW} = \sqrt{3}\,f_0$）。+1：$f^3/3$ 积分与含 $g_m$ 的方法正确，但数值有 5%–10% 的轻微偏差（即 $g_m = 1\ \mathrm{mS}$ 时落在 $6.56\text{–}6.93\ \mathrm{kHz}$ 或 $7.66\text{–}8.02\ \mathrm{kHz}$），或推导已能支持两种形式但只给出了其中一种（仅给含 $g_m$ 表达式或仅给 $g_m = 1\ \mathrm{mS}$ 数值）。0：积分式正确，但代数化简或参数计算疏漏使结果误差超过 10%（例如 $g_m = 1\ \mathrm{mS}$ 时得到 $f_{BW} = 3f_0 \approx 12.6\ \mathrm{kHz}$ 或 $f_{BW} = f_0/\sqrt{3} \approx 2.43\ \mathrm{kHz}$，混淆 $\omega$ 与 $f$ 将 $45.8\ \mathrm{k}$ 当作 Hz 报告，或计算 $C_{gs}$ 时漏掉 $2/3$ 得到 $g_m = 1\ \mathrm{mS}$ 时约 $4.86\ \mathrm{kHz}$）。−2（作为事实断言）：把耦合噪声当作白噪声积分（$g_m = 1\ \mathrm{mS}$ 时得到 $f_0 \approx 4.21\ \mathrm{kHz}$）、声称总噪声在点谱密度相等处即相等、在感应栅噪声公式中漏掉 $1/g_m$（量纲不成立，给出与 $g_m$ 无关的 $\approx 231\ \mathrm{kHz}$），或将感应栅噪声视为与频率无关。

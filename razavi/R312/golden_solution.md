@@ -25,4 +25,4 @@ $$
 
 ## Grading notes
 
-+2: correct $Z_X$ (any equivalent form) and a sketch rising from $R_D/(1 + g_{m1}R_D)$ to $R_D$ with corners $g_{m2}/C_1$ and $g_{m2}(1 + g_{m1}R_D)/C_1$ (inductive, $L = C_1/g_{m1}g_{m2}$). +1: correct expression with an incomplete sketch, or vice versa. 0: only one asymptote right. -2 (asserted as fact): impedance claimed capacitive (falling), low-frequency value $R_D$ or $1/g_{m2}$, or $C_1$ read as being at the drain node.
++2: correct $Z_X$ (any equivalent form) and a sketch rising from $R_D/(1 + g_{m1}R_D)$ to $R_D$ with corners $g_{m2}/C_1$ and $g_{m2}(1 + g_{m1}R_D)/C_1$ (inductive, $L = C_1/(g_{m1}g_{m2})$). +1: correct expression with an incomplete sketch, or vice versa. 0: only one asymptote right. -2 (asserted as fact): impedance claimed capacitive (falling), low-frequency value $R_D$ or $1/g_{m2}$, or $C_1$ read as being at the drain node.

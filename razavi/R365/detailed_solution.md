@@ -1,6 +1,6 @@
 # Detailed solution - R365
 
-**Approach.** Find the input-referred noise current of the common-gate (CG) stage with the input open (output noise divided by the transimpedance $R_D$ squared), impose the rms ratio of 1/5 between $M_2$'s and $R_D$'s contributions, solve for $g_{m2}$, and convert it to $(W/L)_2$ at $I_D = 0.5$ mA.
+**Approach.** Find the input-referred noise current of the common-gate (CG) stage with the input open (output noise divided by the transimpedance $R_D$ squared), impose the rms ratio of 1/5 between $M_2$'s and $R_D$'s contributions, solve for $g_{m2}$, and convert it to $(W/L)_2$ at $I_D = 0.05$ mA.
 
 ### Step 1 — Input-referred noise current: which sources contribute
 
@@ -50,12 +50,12 @@ $$\left(\frac{W}{L}\right)_2 = \frac{g_{m2}^2}{2\mu_nC_{ox}I_{D2}}.$$
 $$
 \begin{aligned}
 g_{m2}^2 &= (60\times10^{-6}\ \mathrm{S})^2 = 3.6\times10^{-9}\ \mathrm{S^2},\\
-2\mu_nC_{ox}I_{D2} &= 2\,(134\times10^{-6}\ \mathrm{A/V^2})(0.5\times10^{-3}\ \mathrm{A}) = 1.34\times10^{-7}\ \mathrm{A^2/V^2},\\
-\left(\frac{W}{L}\right)_2 &= \frac{3.6\times10^{-9}}{1.34\times10^{-7}} = 0.0269 .
+2\mu_nC_{ox}I_{D2} &= 2\,(134\times10^{-6}\ \mathrm{A/V^2})(0.05\times10^{-3}\ \mathrm{A}) = 1.34\times10^{-8}\ \mathrm{A^2/V^2},\\
+\left(\frac{W}{L}\right)_2 &= \frac{3.6\times10^{-9}}{1.34\times10^{-8}} = 0.269 .
 \end{aligned}
 $$
 
-For example $W = 0.5\ \mu$m and $L = 0.5/0.0269\ \mu\mathrm{m} \approx 18.6\ \mu$m: a long, narrow device, the usual way to make a low-$g_m$ current source.
+For example $W = 0.5\ \mu$m and $L = 0.5/0.269\ \mu\mathrm{m} \approx 1.86\ \mu$m: a long, narrow device, the usual way to make a low-$g_m$ current source.
 
 ### Step 4 — Check of the numbers and of feasibility
 
@@ -70,21 +70,21 @@ $$
 
 Indeed $0.814/4.07 = 1/5$. The total is $\sqrt{1.656\times10^{-23} + 6.62\times10^{-25}} = 4.15$ pA/√Hz.
 
-**Feasibility.** The overdrive needed to carry 0.5 mA with such a small $g_m$ is
+**Feasibility.** The overdrive needed to carry 0.05 mA with such a small $g_m$ is
 
-$$V_{ov2} = \frac{2I_{D2}}{g_{m2}} = \frac{2\times0.5\ \mathrm{mA}}{60\ \mu\mathrm{S}} = 16.7\ \mathrm{V}.$$
+$$V_{ov2} = \frac{2I_{D2}}{g_{m2}} = \frac{2\times0.05\ \mathrm{mA}}{60\ \mu\mathrm{S}} \approx 1.67\ \mathrm{V}.$$
 
-$M_2$ would need $V_{GS2} \approx V_{TH} + 16.7$ V and $V_{DS2} \ge 16.7$ V to stay saturated, far beyond any realistic supply, so the specification is **not realizable** at $I_D = 0.5$ mA with a square-law device. The reason: $M_2$'s noise is $4kT\gamma\cdot2I_D/V_{ov}$ while $R_D$'s is $4kT/R_D = 4kTI_D/(I_DR_D)$; with $I_DR_D = 0.5$ V, $M_2$'s noise falls well below $R_D$'s only if $V_{ov2}$ is many times 0.5 V. A still-practical $V_{ov2} = 1$ V gives $g_{m2} = 1$ mS and an rms ratio $\sqrt{\gamma g_{m2}R_D} = \sqrt{0.667} = 0.82$, far from 0.2.
+$M_2$ needs $V_{GS2} = V_{TH} + 1.67$ V and $V_{DS2} \ge 1.67$ V to stay in saturation. On a typical 3-V supply in this 0.5-$\mu$m technology (with $V_{TH} \approx 0.7$ V, giving $V_{GS2} \approx 2.37$ V), this consumes a large share of the supply headroom and limits the available output swing, but the specification is **realizable** at $I_D = 0.05$ mA. The underlying trade-off follows directly from the noise ratio: $M_2$'s noise is $4kT\gamma\cdot2I_D/V_{ov2}$ while $R_D$'s is $4kT/R_D = 4kTI_D/(I_DR_D)$, so imposing an rms ratio of 1/5 (power ratio 1/25) forces $V_{ov2} = 50\gamma\,(I_DR_D) = 50\times\tfrac23\times0.05\ \mathrm{V} \approx 1.67$ V, many times the 50 mV dc drop across $R_D$.
 
 ### Result
 
 $$\overline{I_{n,in}^2} = \frac{4kT}{R_D} + 4kT\gamma g_{m2}, \qquad \sqrt{4kT\gamma g_{m2}} = \frac15\sqrt{\frac{4kT}{R_D}} \;\Rightarrow\; g_{m2} = \frac{1}{25\gamma R_D} = 60\ \mu\mathrm{S},$$
 
-$$\left(\frac{W}{L}\right)_2 = \frac{g_{m2}^2}{2\mu_nC_{ox}I_D} = \frac{(60\ \mu\mathrm{S})^2}{2(134\ \mu\mathrm{A/V^2})(0.5\ \mathrm{mA})} \approx 0.027$$
+$$\left(\frac{W}{L}\right)_2 = \frac{g_{m2}^2}{2\mu_nC_{ox}I_D} = \frac{(60\ \mu\mathrm{S})^2}{2(134\ \mu\mathrm{A/V^2})(0.05\ \mathrm{mA})} \approx 0.27$$
 
-(e.g. $W = 0.5\ \mu$m, $L \approx 18.6\ \mu$m). This requires an overdrive $V_{GS2} - V_{TH} = 2I_D/g_{m2} \approx 16.7$ V, so the requirement cannot be met in practice at 0.5 mA.
+(0.269; e.g., $W = 0.5\ \mu$m, $L \approx 1.86\ \mu$m). The resulting overdrive is $V_{GS2} - V_{TH} = 2I_D/g_{m2} \approx 1.67$ V, which is large but realizable under a 3-V supply.
 
-**Common mistake.** Applying the factor 1/5 to the noise *power*, which gives $g_{m2} = 1/(5\gamma R_D) = 300\ \mu$S and $(W/L)_2 = 0.67$. The rms ratio 1/5 is a power ratio of $1/5^2 = 1/25$.
+**Common mistake.** Applying the factor 1/5 to the noise *power*, which gives $g_{m2} = 1/(5\gamma R_D) = 300\ \mu$S and $(W/L)_2 \approx 6.72$. The rms ratio 1/5 is a power ratio of $1/5^2 = 1/25$.
 
 **Common mistake.** Including $M_1$'s noise in the input-referred current. With the input open, $M_1$'s channel current is forced to equal $I_{n2}$, and its own noise current never reaches $R_D$.
 

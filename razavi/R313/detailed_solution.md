@@ -53,7 +53,7 @@ For the example including body effect and reverse-biased drain junction ($g_m + 
 
 ### Compare with the same-device common-source stage
 
-The textbook comparison refers to the common-source stage of 1st-edition Problem 6.9 (renumbered as Problem 6.3 in the 2nd edition, where Problem 6.9 was reassigned to a different exercise), which uses the same device and resistor values ($(W/L)_1 = 50/0.5$, $I_{D1} = 1\ \mathrm{mA}$, $R_D = 2\ \mathrm{k\Omega}$, $R_S = 1\ \mathrm{k\Omega}$) and is evaluated here with $\lambda = 0$ for an apples-to-apples comparison. Its source is grounded, $R_S$ drives the gate, and $C_{GD}$ bridges gate and drain:
+The comparison refers to the common-source stage of Problem 6.3 (originally Problem 6.9 in the 1st edition; the 2nd-edition textbook left the "Problem 6.9" cross-reference unupdated after reassigning Problem 6.9 to a different exercise), which uses the same device and resistor values ($(W/L)_1 = 50/0.5$, $I_{D1} = 1\ \mathrm{mA}$, $R_D = 2\ \mathrm{k\Omega}$, $R_S = 1\ \mathrm{k\Omega}$) and is evaluated here with $\lambda = 0$ for an apples-to-apples comparison. Its source is grounded, $R_S$ drives the gate, and $C_{GD}$ bridges gate and drain:
 
 <!-- diagram: diagram-01.cir -->
 

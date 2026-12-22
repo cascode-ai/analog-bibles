@@ -11,7 +11,7 @@ i_1=g_m\frac{v_{id}}2=\frac{g_mv_{id}}2\quad(\text{M1 and M4}),\qquad
 i_2=-\frac{g_mv_{id}}2\quad(\text{M2 and M3}).
 $$
 
-The level shifters (followers M21, M22 and diodes M17–M20) pass the input voltages with a gain close to unity, so they are neglected to leading order.
+The level shifters (followers M21, M22, diode-connected devices M19, M20, and bias current sinks M17, M18) pass the input voltages with a gain close to unity ($g_mr_{ds}/(g_mr_{ds}+3) \approx 1$), so they are neglected to leading order.
 
 ### Step 2 — Steering to the outputs
 

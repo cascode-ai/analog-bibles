@@ -21,7 +21,7 @@ Because the problem statement does not specify the source/drain diffusion geomet
 
 ### Comparison with the common-source stage
 
-For the same-device common-source stage (1st-ed. Problem 6.9 / 2nd-ed. Problem 6.3, with $(W/L)_1 = 50/0.5$, $I_{D1} = 1\ \mathrm{mA}$, $R_D = 2\ \mathrm{k\Omega}$, $R_S = 1\ \mathrm{k\Omega}$, evaluated here with $\lambda = 0$), the low-frequency gain is $A_0 = -g_m R_D \simeq -10.4$. Its pole frequencies are about 0.41 GHz and 6.37 GHz with the reverse-biased drain junction capacitance ($C_{DB} \simeq 30.3\ \mathrm{fF}$), or 0.39 GHz and 5.31 GHz with the zero-bias junction capacitance ($C_{DB} \simeq 42.4\ \mathrm{fF}$).
+For the same-device common-source stage (Problem 6.3, 1st-ed. Problem 6.9, with $(W/L)_1 = 50/0.5$, $I_{D1} = 1\ \mathrm{mA}$, $R_D = 2\ \mathrm{k\Omega}$, $R_S = 1\ \mathrm{k\Omega}$, evaluated here with $\lambda = 0$), the low-frequency gain is $A_0 = -g_m R_D \simeq -10.4$. Its pole frequencies are about 0.41 GHz and 6.37 GHz with the reverse-biased drain junction capacitance ($C_{DB} \simeq 30.3\ \mathrm{fF}$), or 0.39 GHz and 5.31 GHz with the zero-bias junction capacitance ($C_{DB} \simeq 42.4\ \mathrm{fF}$).
 
 Compared with the common-source stage, source loading by $R_S$ reduces the common-gate low-frequency gain magnitude by roughly a factor of 6 ($+1.73$ or $+1.68$ vs. $-10.4$), whereas eliminating Miller multiplication of $C_{GD}$ (since $C_{GD}$ shunts to the AC-grounded gate) raises the dominant pole frequency by roughly a factor of 3–4 (1.58 or 1.28 GHz vs. 0.41 or 0.39 GHz).
 

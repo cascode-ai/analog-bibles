@@ -175,7 +175,7 @@ R_{out} &= \frac{v_{out}}{I_X} = \frac{1}{6.02\ \mathrm{mS}} = 0.166\ \mathrm{k\
 \end{aligned}
 $$
 
-The exact values (1.554, 166 Ω) agree with the feedback estimates (1.57, 172 Ω). Without the body effect ($g_{mb1} = 0$) the same analysis gives 1.77 and 170 Ω. With an ideal $M_2$ ($r_{O2} = \infty$), $A_{open}$ would be infinite, giving exactly $1/[(1 + \eta)\beta] = 1.75$ and $R_{out} \to 0$: the finite $r_{O2}$ limits the loop gain to about 9.
+The exact values (1.554, 166 Ω) agree with the feedback estimates (1.57, 172 Ω). Without the body effect ($g_{mb1} = 0$) the same analysis gives 1.77 and 170 Ω. Notice how the limiting cases behave: finite $r_{O2} = 10\ \mathrm{k\Omega} \ll R_{d1} \approx 147\ \mathrm{k\Omega}$ dominates node X and holds the loop gain down to about 9. If only $M_2$ is taken as ideal ($r_{O2} \to \infty$) while $r_{O1} = 20\ \mathrm{k\Omega}$ remains finite, $R_X = R_{d1} \approx 147\ \mathrm{k\Omega}$ still keeps the open-loop gain finite at $A_{open} = G_{m1}R_{d1}\cdot g_{m3}R_L = g_{m1}r_{O1}\cdot g_{m3}R_L \approx 239$, so the two-port estimate gives $T \approx 137$, $A_v \approx 1.73$, $R_{out} \approx 12\ \Omega$, and exact nodal analysis gives $A_v = 1.713$, $R_{out} = 11.9\ \Omega$ (slightly lower gain because $r_{O1}$ also feeds $v_S$ into node X with an extra $1/(g_{m1}r_{O1})$ term). The infinite-loop-gain limit $A_v \to 1/[(1 + \eta)\beta] = 1.75$, $R_{out} \to 0$ requires both $r_{O1} \to \infty$ and $r_{O2} \to \infty$ (for instance, $\lambda = 0$ for both $M_1$ and $M_2$, or for every device).
 
 ### Result
 
@@ -185,6 +185,6 @@ $$A_v = \frac{V_{out}}{V_{in}} \approx +1.55, \qquad R_{out} \approx 0.17\ \math
 
 **Common mistake.** Using the plain two-port $A_{open}/(1 + \beta A_{open})$ with $g_{mb1}$ only in the degeneration (about 1.77). The body effect also scales the *fed-back* voltage by $1 + \eta$, because the source drives the drain current with weight $g_{m1} + g_{mb1}$.
 
-**Common mistake.** Taking $M_2$ as an ideal current source, which makes the open-loop gain infinite and gives $A_v = 1.75$, $R_{out} = 0$. With $\lambda \ne 0$, $r_{O2}$ sets the loop gain.
+**Common mistake.** Treating $M_2$ as an ideal current source ($r_{O2} \to \infty$), or neglecting $\lambda$ altogether. Taking only $r_{O2} \to \infty$ while keeping finite $r_{O1} = 20\ \mathrm{k\Omega}$ does not make $A_{open}$ infinite: $R_{d1} \approx 147\ \mathrm{k\Omega}$ limits $A_{open} \approx 239$, giving $A_v \approx 1.71\text{–}1.73$ and $R_{out} \approx 12\ \Omega$. The infinite-loop-gain limit $A_v = 1.75$, $R_{out} = 0$ requires both $r_{O1} \to \infty$ and $r_{O2} \to \infty$ (e.g., $\lambda = 0$ for both $M_1$ and $M_2$, or for all devices). With $\lambda \ne 0$, the much smaller $r_{O2} = 10\ \mathrm{k\Omega}$ dominates node X and holds the loop gain to about 9.
 
 **Common mistake.** Claiming an inverting gain, or one above 2. The two CS stages invert twice, and negative feedback with $\beta = 0.5$ can at most bring the gain up to 2 (here 1.75 because of the body effect).

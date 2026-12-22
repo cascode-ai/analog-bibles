@@ -14,7 +14,7 @@ where the last term collects the stages that follow a first stage of gain $A_{v1
 
 ### Step 2 — Two-stage Miller op amps, [Fig. 1] and [Fig. 2]: good
 
-In [Fig. 1] the first stage is the pair M1–M2 with current-source loads M3–M4, so the bracket contains only the load term $(g_{m3}/g_{m1})^2$, which the designer can make small. The tail M5 is a common-mode source and does not appear differentially. The second-stage devices (M6–M9) follow the high first-stage gain $A_{v1}=g_{m1}/(g_{ds2}+g_{ds4})$, so their contribution is divided by $A_{v1}^2$ and is negligible. [Fig. 2] adds the push–pull drivers and mirrors (M9–M14) in the second stage, which are also behind the first-stage gain and do not change the result. Both designs have few contributors: rate them **good**.
+In [Fig. 1] the first stage is the pair M1–M2 with current-source loads M3–M4, so the bracket contains only the load term $(g_{m3}/g_{m1})^2$, which the designer can make small. The tail M5 is a common-mode source and does not appear differentially. The second-stage devices (M6–M9) follow the high first-stage gain $A_{v1}=g_{m1}/(g_{ds2}+g_{ds4})$, so their contribution is divided by $A_{v1}^2$ and is negligible. [Fig. 2] adds the push–pull drivers M13–M14 and the diode-connected mirror transistors M10 and M12 (mirroring into M9 and M8) in the second stage, which are also behind the first-stage gain and do not change the result. Both designs have few contributors: rate them **good**.
 
 ### Step 3 — Folded-cascode op amp, [Fig. 3]: poor
 
@@ -28,16 +28,16 @@ M4 and M5 carry the input-device current plus the output-branch current, so they
 
 ### Step 4 — Class B folded-cascode push–pull op amp, [Fig. 4]: poor
 
-[Fig. 4] has the same folded structure (folding sources M14–M17 and M6–M7, cascodes M8–M9) plus the current mirrors M10–M13 and M18–M21 that route the signal to the outputs. Every one of these devices carries signal current and adds a term to the bracket in Step 1, again with no gain ahead of it. It has even more contributors than [Fig. 3]: rate **poor**.
+[Fig. 4] has the same folded structure (folding sources M14–M15 and M6–M7, cascodes M16–M17 and M8–M9) plus the cascode current mirrors M10–M13 and M18–M21 that route the signal to the outputs. All four folding sources (M6–M7 and M14–M15) and the mirror transistors (M12–M13 and M20–M21, while the cascodes M8–M9, M16–M17, M10–M11 and M18–M19 again contribute little) inject noise directly into the signal path and add terms to the bracket in Step 1, again with no gain ahead of them. It has even more contributors than [Fig. 3]: rate **poor**.
 
 ### Step 5 — Class AB op amp with cross-coupled input, [Fig. 5]: poor
 
-Each signal path of [Fig. 5] contains two input devices in series, an n-channel and a p-channel one (M1/M4 and M2/M3), driven through the level-shifting followers and diodes M17–M22. The signal currents are then copied to the outputs by the mirrors M5–M12. Many devices contribute, the p-channel input devices add 1/f noise to the n-channel ones, and the mirrors inject their noise directly into the output currents: rate **poor**.
+Each signal path of [Fig. 5] contains two input devices in series, an n-channel and a p-channel one (M1/M4 and M2/M3), driven through the level-shifting followers M21–M22, diodes M19–M20 and bias sinks M17–M18. The signal currents are then copied to the outputs by the mirrors M5–M12. Many devices contribute, the p-channel input devices add 1/f noise to the n-channel ones, and the mirrors inject their noise directly into the output currents: rate **poor**.
 
 | Op amp | Noise rating | Main reason |
 |---|---|---|
 | [Fig. 1] | good | only the input pair and its loads matter |
 | [Fig. 2] | good | as [Fig. 1]; push–pull devices are behind the first-stage gain |
 | [Fig. 3] | poor | folding sources and cascode sinks inject noise into the signal path |
-| [Fig. 4] | poor | as [Fig. 3] plus additional current mirrors |
-| [Fig. 5] | poor | series n/p input devices, followers, diodes and mirrors all contribute |
+| [Fig. 4] | poor | as [Fig. 3] plus additional folding sources and current mirrors |
+| [Fig. 5] | poor | series n/p input devices, followers, diodes, bias sinks and mirrors all contribute |

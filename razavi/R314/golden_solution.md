@@ -7,7 +7,7 @@ $$
 \qquad s_p=-\frac{g_{m2}}{C_{GS2}} .
 $$
 
-The retained capacitor runs from the gate of $M_2$ to its source X. With $V_{GS2}=V_G-V_X$, the currents supplying X are $g_{m2}V_{GS2}$ through the channel and $sC_{GS2}V_{GS2}$ through the capacitor. KCL at X and at the output gives
+The retained capacitor $C_{GS2}$ runs from the gate of $M_2$ to its source X (mislabeled $C_{GD2}$ in the original figure; only the upper gate-to-Y capacitor is $C_{GD2}$). With $V_{GS2}=V_G-V_X$, the currents supplying X are $g_{m2}V_{GS2}$ through the channel and $sC_{GS2}V_{GS2}$ through the capacitor. KCL at X and at the output gives
 
 $$
 (g_{m2}+sC_{GS2})V_{GS2}=g_{m1}V_{in},\qquad

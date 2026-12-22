@@ -11,4 +11,4 @@ $\overline{v^2_{eq}}/\Delta f \approx 1.55 \times 10^{-18}$ V²/Hz, i.e. ≈ 1.2
 
 ## Grading notes
 
-+2: 1.5–1.6 × 10⁻¹⁸ V²/Hz (or 1.22–1.27 nV/√Hz). +1: half-circuit value (≈ 7.7 × 10⁻¹⁹) given as the total, or a small slip. 0: correct method but $g_{m1}$ not updated (giving 2.8 × 10⁻¹⁸) or doubled (giving ≈ 1.1 × 10⁻¹⁸ from $g_{m1}$ = 60 mA/V). −2 (asserted as fact): noise claimed to increase, only the input pair's own noise counted while asserting the others negligible (≈ 5.2 × 10⁻¹⁹), or unit errors by orders of magnitude.
++2: 1.5–1.6 × 10⁻¹⁸ V²/Hz (or 1.22–1.27 nV/√Hz). +1: half-circuit value (≈ 7.7 × 10⁻¹⁹) given as the total, or a small slip. 0: correct method but $g_{m1}$ not updated (giving 2.8 × 10⁻¹⁸) or doubled (giving ≈ 8.9 × 10⁻¹⁹ from $g_{m1}$ = 60 mA/V). −2 (asserted as fact): noise claimed to increase, only the input pair's own noise counted while asserting the others negligible (≈ 5.2 × 10⁻¹⁹), or unit errors by orders of magnitude.

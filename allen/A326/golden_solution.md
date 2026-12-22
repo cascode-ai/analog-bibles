@@ -8,7 +8,7 @@ Model: current-amplifier input resistance $r_i = R_3 + 1/g_{m1} = 300 + 1/6.63\ 
 - Node N: $(v_{in} - v_N)/R_1 + (v_{out} - v_N)/R_1 + (v_O - v_N)/R_2 = v_N/r_i$.
 - Node O: $(v_N - v_O)/R_2 = A_o v_N/r_i + sC_ov_O$; at dc $v_O = v_N(1 - A_oR_2/r_i) = -77.1\,v_N$.
 - Output: $g_{m12}(v_O - v_{out}) = (v_{out} - v_N)/R_1$ (plus any test current).
-- Solving: $v_{out}/v_{in} = -0.872$ at dc; one pole at $2.58\times10^8$ rad/s → 41 MHz (the open-loop pole $(1+A_o)/(R_2C_o)$ = 29.8 Mrad/s is widened by the loop gain ≈ 7 through the second $R_1$).
+- Solving: $v_{out}/v_{in} = -0.872$ at dc; one pole at $2.58\times10^8$ rad/s → 41 MHz (the open-loop pole $(1+A_o)/(R_2C_o)$ = 29.8 Mrad/s is widened by a factor of about 8.7 by the feedback through the second $R_1$).
 - Exactly, $v_{out}/v_{in} = -0.872\,(1 - s/1.36\times10^9)/(1 + s/2.58\times10^8)$: the direct $R_1$–$R_1$ path through the follower's finite output resistance adds a right-half-plane zero at ≈ 216 MHz, so the true half-power frequency is ≈ 42.7 MHz (small-signal simulation); 41 MHz is the dominant-pole value.
 - $R_{in} = v_{in}/i_{in}$: the node N resistance with the feedback is only ≈ 30 Ω, so $R_{in} = 1000 + 30 \approx 1030\ \Omega$.
 - $R_{out}$ (test current at $v_{out}$, $v_{in}$ = 0): $v_N = 0.225\,v_{out}$, $v_O = -17.4\,v_{out}$, $i_t = v_{out}[g_{m12}(18.4) + 0.775/1000] = 0.01296\,v_{out}$ → $R_{out} = 77\ \Omega$ (the follower's own $1/g_{m12}$ = 1.5 kΩ reduced by the feedback loop).

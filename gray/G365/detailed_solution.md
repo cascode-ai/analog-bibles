@@ -39,4 +39,4 @@ $$
 
 Writing the total input noise exactly, with the base current noise flowing through $R_t=R_S+r_b+R_E$ and the collector shot noise referred as $i_c(1/g_m+R_t/\beta_F)$, and minimizing numerically gives $R_{S(\mathrm{opt})}\approx36.7$ kΩ and $F_{\mathrm{opt}}\approx1.158$ (0.64 dB), close to the simple result.
 
-Without $R_E$ the same transistor has $R_{S(\mathrm{opt})}=28.8$ kΩ and 0.46 dB. The 1-kΩ emitter resistor adds its thermal noise to the voltage generator, raising the optimum source resistance and the minimum noise figure. The penalty is small here because $R_E$ is comparable to the existing $r_b+1/2g_m=1.6$ kΩ, in contrast to the 2-mA device, where $R_E$ dwarfs $r_b+1/2g_m=113\ \Omega$.
+Without $R_E$ the same transistor has $R_{S(\mathrm{opt})}=28.8$ kΩ and 0.46 dB. The 1-kΩ emitter resistor adds its thermal noise to the voltage generator, raising the optimum source resistance and the minimum noise figure. The penalty is small here because $R_E$ is comparable to the existing $r_b+1/2g_m=1.6$ kΩ, in contrast to the 2-mA device, where $R_E$ dwarfs $r_b+1/2g_m=106.5\ \Omega$.

@@ -15,4 +15,4 @@
 
 ## Grading notes
 
-+2: 1.46 kΩ, 1.78 kΩ and 1.16 kΩ (±3%), with the recognition that only one device conducts at 1 V and at 5 V. +1: one value off by an arithmetic slip. 0: body effect ignored (giving ≈ 1.38 kΩ, ≈ 1.39 kΩ, ≈ 1.16 kΩ) with the parallel combination otherwise right. −2 (asserted as fact): resistances added in series, an infinite resistance claimed at any of the three voltages, or the gate connections of the two devices interchanged.
++2: 1.46 kΩ, 1.78 kΩ and 1.16 kΩ (±3%), with the recognition that only one device conducts at 1 V and at 5 V. +1: one value off by an arithmetic slip. 0: body effect ignored (giving ≈ 1.27 kΩ, ≈ 1.34 kΩ, ≈ 1.16 kΩ) with the parallel combination otherwise right. −2 (asserted as fact): resistances added in series, an infinite resistance claimed at any of the three voltages, or the gate connections of the two devices interchanged.

@@ -21,7 +21,7 @@ n_0^2\approx\frac{4V_{REF}^2}{12}\,\frac{2}{f_s}\,\frac{\pi^4}{f_s^4}\,\frac{f_B
 =\frac{V_{REF}^2}{12}\,\frac{8\pi^4}{5}\left(\frac{f_B}{f_s}\right)^5 .
 $$
 
-The fifth power of $f_B$ is the signature of first-order noise shaping: the density grows as $f^2$ in amplitude, $f^4$ in power, and integrating adds one more power.
+The fifth power of $f_B$ is the signature of second-order noise shaping: the density grows as $f^2$ in amplitude, $f^4$ in power, and integrating adds one more power.
 
 ### Step 3 — Apply the 16-bit criterion
 

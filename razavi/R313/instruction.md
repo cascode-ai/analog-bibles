@@ -1,4 +1,6 @@
-The common-gate stage of Fig. 6.31 is designed with $(W/L)_1 = 50/0.5$, $I_{D1} = 1\ \mathrm{mA}$, $R_D = 2\ \mathrm{k\Omega}$, and $R_S = 1\ \mathrm{k\Omega}$. Assuming $\lambda = 0$, determine the poles and the low-frequency gain. How do these results compare with those obtained in Problem 6.9?
+The common-gate stage of Fig. 6.31 is designed with $(W/L)_1 = 50/0.5$, $I_{D1} = 1\ \mathrm{mA}$, $R_D = 2\ \mathrm{k\Omega}$, and $R_S = 1\ \mathrm{k\Omega}$. Assuming $\lambda = 0$, determine the poles and the low-frequency gain. How do these results compare with those obtained in Problem 6.3 (1st-ed. Problem 6.9)?
+
+**Referenced Problem 6.3 (1st-ed. Problem 6.9):** The CS stage of Fig. 6.13 (grounded source, input $V_{in}$ driving the gate through $R_S$, drain loaded by $R_D$ to $V_{DD}$, with $C_{GS}$ from gate to ground, $C_{GD}$ between gate and drain, and $C_{DB}$ from drain to ground) is designed with $(W/L)_1 = 50/0.5$, $R_S = 1\ \mathrm{k\Omega}$, and $R_D = 2\ \mathrm{k\Omega}$. If $I_{D1} = 1\ \mathrm{mA}$, determine the poles and the zero of the circuit.
 
 **Textbook defaults:** Unless otherwise stated, use the device data shown in Table 2.1 and assume that $V_{DD} = 3\ \mathrm{V}$ where necessary. Also, assume that all transistors are in saturation. All device dimensions are effective values and in microns.
 

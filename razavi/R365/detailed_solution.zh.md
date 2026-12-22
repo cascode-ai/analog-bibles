@@ -1,6 +1,6 @@
 # 详细步骤 - R365
 
-**思路。** 在输入端开路的条件下求共栅（CG）级的输入参考噪声电流，即输出噪声除以跨阻（transimpedance）$R_D$ 的平方；令 $M_2$ 与 $R_D$ 贡献的均方根值之比为 1/5，解出 $g_{m2}$，再在 $I_D = 0.5$ mA 下将其换算为 $(W/L)_2$。
+**思路。** 在输入端开路的条件下求共栅（CG）级的输入参考噪声电流，即输出噪声除以跨阻（transimpedance）$R_D$ 的平方；令 $M_2$ 与 $R_D$ 贡献的均方根值之比为 1/5，解出 $g_{m2}$，再在 $I_D = 0.05$ mA 下将其换算为 $(W/L)_2$。
 
 ### 第 1 步 — 输入参考噪声电流：哪些噪声源有贡献
 
@@ -50,12 +50,12 @@ $$\left(\frac{W}{L}\right)_2 = \frac{g_{m2}^2}{2\mu_nC_{ox}I_{D2}}.$$
 $$
 \begin{aligned}
 g_{m2}^2 &= (60\times10^{-6}\ \mathrm{S})^2 = 3.6\times10^{-9}\ \mathrm{S^2},\\
-2\mu_nC_{ox}I_{D2} &= 2\,(134\times10^{-6}\ \mathrm{A/V^2})(0.5\times10^{-3}\ \mathrm{A}) = 1.34\times10^{-7}\ \mathrm{A^2/V^2},\\
-\left(\frac{W}{L}\right)_2 &= \frac{3.6\times10^{-9}}{1.34\times10^{-7}} = 0.0269 .
+2\mu_nC_{ox}I_{D2} &= 2\,(134\times10^{-6}\ \mathrm{A/V^2})(0.05\times10^{-3}\ \mathrm{A}) = 1.34\times10^{-8}\ \mathrm{A^2/V^2},\\
+\left(\frac{W}{L}\right)_2 &= \frac{3.6\times10^{-9}}{1.34\times10^{-8}} = 0.269 .
 \end{aligned}
 $$
 
-例如取 $W = 0.5\ \mu$m，$L = 0.5/0.0269\ \mu\mathrm{m} \approx 18.6\ \mu$m：这是一个又长又窄的器件，也是实现低 $g_m$ 电流源的常用做法。
+例如取 $W = 0.5\ \mu$m，$L = 0.5/0.269\ \mu\mathrm{m} \approx 1.86\ \mu$m：这是一个又长又窄的器件，也是实现低 $g_m$ 电流源的常用做法。
 
 ### 第 4 步 — 数值核对与可行性检验
 
@@ -70,21 +70,21 @@ $$
 
 确实有 $0.814/4.07 = 1/5$。总噪声为 $\sqrt{1.656\times10^{-23} + 6.62\times10^{-25}} = 4.15$ pA/√Hz。
 
-**可行性。** 要以如此小的 $g_m$ 通过 0.5 mA 的电流，所需的过驱动电压为
+**可行性。** 要以如此小的 $g_m$ 通过 0.05 mA 的电流，所需的过驱动电压为
 
-$$V_{ov2} = \frac{2I_{D2}}{g_{m2}} = \frac{2\times0.5\ \mathrm{mA}}{60\ \mu\mathrm{S}} = 16.7\ \mathrm{V}.$$
+$$V_{ov2} = \frac{2I_{D2}}{g_{m2}} = \frac{2\times0.05\ \mathrm{mA}}{60\ \mu\mathrm{S}} \approx 1.67\ \mathrm{V}.$$
 
-$M_2$ 需要 $V_{GS2} \approx V_{TH} + 16.7$ V 且 $V_{DS2} \ge 16.7$ V 才能保持在饱和区（saturation region），远超任何实际的电源电压，因此对于平方律器件，在 $I_D = 0.5$ mA 下该指标**无法实现**。原因在于：$M_2$ 的噪声为 $4kT\gamma\cdot2I_D/V_{ov}$，而 $R_D$ 的噪声为 $4kT/R_D = 4kTI_D/(I_DR_D)$；由于 $I_DR_D = 0.5$ V，只有当 $V_{ov2}$ 是 0.5 V 的许多倍时，$M_2$ 的噪声才会远低于 $R_D$ 的噪声。取一个仍然可行的 $V_{ov2} = 1$ V，得到 $g_{m2} = 1$ mS，均方根比值为 $\sqrt{\gamma g_{m2}R_D} = \sqrt{0.667} = 0.82$，与 0.2 相去甚远。
+$M_2$ 需要 $V_{GS2} = V_{TH} + 1.67$ V 且 $V_{DS2} \ge 1.67$ V 才能保持在饱和区（saturation region）。在 0.5 $\mu$m 工艺典型的 3 V 电源下（取 $V_{TH} \approx 0.7$ V，则 $V_{GS2} \approx 2.37$ V），这会占用相当大一部分电源电压余度并压缩可用输出摆幅，但在 $I_D = 0.05$ mA 下该指标**可以实现**。背后的权衡可直接从噪声比看出：$M_2$ 的噪声为 $4kT\gamma\cdot2I_D/V_{ov2}$，而 $R_D$ 的噪声为 $4kT/R_D = 4kTI_D/(I_DR_D)$；要令均方根比达到 1/5（功率比 1/25），必然要求 $V_{ov2} = 50\gamma\,(I_DR_D) = 50\times\tfrac23\times0.05\ \mathrm{V} \approx 1.67$ V，远大于 $R_D$ 上 50 mV 的直流压降。
 
 ### 结果
 
 $$\overline{I_{n,in}^2} = \frac{4kT}{R_D} + 4kT\gamma g_{m2}, \qquad \sqrt{4kT\gamma g_{m2}} = \frac15\sqrt{\frac{4kT}{R_D}} \;\Rightarrow\; g_{m2} = \frac{1}{25\gamma R_D} = 60\ \mu\mathrm{S},$$
 
-$$\left(\frac{W}{L}\right)_2 = \frac{g_{m2}^2}{2\mu_nC_{ox}I_D} = \frac{(60\ \mu\mathrm{S})^2}{2(134\ \mu\mathrm{A/V^2})(0.5\ \mathrm{mA})} \approx 0.027$$
+$$\left(\frac{W}{L}\right)_2 = \frac{g_{m2}^2}{2\mu_nC_{ox}I_D} = \frac{(60\ \mu\mathrm{S})^2}{2(134\ \mu\mathrm{A/V^2})(0.05\ \mathrm{mA})} \approx 0.27$$
 
-（例如 $W = 0.5\ \mu$m，$L \approx 18.6\ \mu$m）。这需要过驱动电压 $V_{GS2} - V_{TH} = 2I_D/g_{m2} \approx 16.7$ V，因此在 0.5 mA 下该要求实际上无法满足。
+（精确值 0.269；例如 $W = 0.5\ \mu$m，$L \approx 1.86\ \mu$m）。对应的过驱动电压为 $V_{GS2} - V_{TH} = 2I_D/g_{m2} \approx 1.67$ V，数值偏大但在 3 V 电源下可以实现。
 
-**常见错误。** 把 1/5 这个比例用在噪声**功率**上，得到 $g_{m2} = 1/(5\gamma R_D) = 300\ \mu$S 和 $(W/L)_2 = 0.67$。均方根值之比为 1/5，对应的功率之比为 $1/5^2 = 1/25$。
+**常见错误。** 把 1/5 这个比例用在噪声**功率**上，得到 $g_{m2} = 1/(5\gamma R_D) = 300\ \mu$S 和 $(W/L)_2 \approx 6.72$。均方根值之比为 1/5，对应的功率之比为 $1/5^2 = 1/25$。
 
 **常见错误。** 把 $M_1$ 的噪声计入输入参考噪声电流。输入端开路时，$M_1$ 的沟道电流被强制等于 $I_{n2}$，它自身的噪声电流根本不会到达 $R_D$。
 

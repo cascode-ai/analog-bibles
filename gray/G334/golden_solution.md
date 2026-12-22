@@ -6,8 +6,8 @@ Unity-gain frequency ≈ 140 MHz; phase margin ≈ 44°; gain margin infinite (t
 
 - Small-signal values: $g_m = 4.02$ mA/V, $r_o = 60$ kΩ, $C_{gs} = 104$ fF, $C_{gd} = 17.5$ fF.
 - $\mathscr{R}(s) = g_m\,Z_d(s)\,\dfrac{1 + sR_FC_{gd}}{1 + sR_F(C_{gs} + C_{gd})}$, $Z_d = r_o \| \frac{1}{sC_L} \| (Z_F + \frac{1}{sC_{gs}})$, $Z_F = R_F \| \frac{1}{sC_{gd}}$.
-- $\mathscr{R}_0 = g_mr_o = 241$ (47.7 dB); poles at ≈ 1.26 MHz and ≈ 68.5 MHz; LHP zero at $1/(2\pi R_FC_{gd})$ ≈ 455 MHz.
-- Magnitude: flat at 47.7 dB to ≈ 1 MHz, −20 dB/dec to ≈ 70 MHz, −40 dB/dec above, flattening back toward −20 dB/dec above the zero. Phase: 0° → −90° around 1–10 MHz, a minimum of ≈ −137° near 180 MHz, then returning toward −90° at very high frequency.
+- $\mathscr{R}_0 = g_mr_o = 241$ (47.6 dB); poles at ≈ 1.26 MHz and ≈ 68.5 MHz; LHP zero at $1/(2\pi R_FC_{gd})$ ≈ 455 MHz.
+- Magnitude: flat at 47.6 dB to ≈ 1 MHz, −20 dB/dec to ≈ 70 MHz, −40 dB/dec above, flattening back toward −20 dB/dec above the zero. Phase: 0° → −90° around 1–10 MHz, a minimum of ≈ −137° near 180 MHz, then returning toward −90° at very high frequency.
 - $|\mathscr{R}| = 1$ at ≈ 140 MHz where the phase is ≈ −136°: PM ≈ 44°. Since the phase stays above −180°, the gain margin is unbounded (infinite).
 - Without $C_{gd}$ the zero disappears and the margin would be only ≈ 29°; the feedback capacitance $C_{gd}$ in parallel with $R_F$ adds phase lead.
 

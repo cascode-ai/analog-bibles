@@ -4,7 +4,7 @@ Treat the unbypassed emitter resistor as series feedback: refer its thermal nois
 
 ### Step 1 — Bias and transistor generators
 
-At $I_C=2$ mA, $g_m=76.9$ mS ($1/2g_m=13\ \Omega$) and $I_B=I_C/\beta_F=40\ \mu$A. The transistor alone has
+At $I_C=2$ mA, $g_m=I_C/(kT/q)=76.9$ mS ($1/g_m=13\ \Omega$, so $1/(2g_m)=6.5\ \Omega$) and $I_B=I_C/\beta_F=40\ \mu$A. The transistor alone has
 
 $$
 \frac{\overline{v_{ia}^2}}{\Delta f}=4kT\left(r_b+\frac{1}{2g_m}\right),\qquad
