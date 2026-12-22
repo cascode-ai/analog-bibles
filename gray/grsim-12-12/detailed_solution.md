@@ -108,7 +108,7 @@ VBT vbt 0 -0.8986
 Operating point: $V_{o1}=V_{o2}=0.265$ V, $V_{cmc}=0.353$ V, $|I_{D5}|=205\ \mu$A, $I_{D6}=427\ \mu$A, $I_{D25}=201\ \mu$A with $V_{DS25}=0.18$ V against $V_{DS,sat}=0.15$ V. The loop settles with $V_{oc}$ within 15 mV of $V_{CM}$, and $V_{cmc}$ at the bias of $M_5$, as designed.
 
 - **CM-sense gain.** Driving the sense circuit alone with $v_{o1}=v_{o2}$ around 0.25 V gives $dV_{cms}/dV_{oc}=-0.73$. The level-1 followers with $\gamma=0$ have a gain of 0.996 rather than 0.95, which accounts for the difference from −0.71; the sign is negative, as required.
-- **Loop response.** A 50-mV step in $V_{CM}$ moves $V_{oc}$ by 49.7 mV, which shows a large loop gain. It settles within about 10 ns with no overshoot, so the CMFB loop is stable with $C=1.39$ pF.
+- **Loop response.** A 50-mV step in $V_{CM}$ moves $V_{oc}$ by 49.7 mV, which shows a large loop gain. It covers 90% of the step in about 10 ns and settles to within 1% in about 20 ns, with no overshoot, so the CMFB loop is stable with $C=1.39$ pF.
 - **Swing.** An open-loop differential sweep drives the outputs to their limits:
 
 ![Simulated Vo1, Vo2 and their average versus differential input with the CMFB loop closed; the average stays near 0.26 V while each output swings between about −0.65 V and 1.15 V, marked as dotted lines](/q/grsim-12-12/solution-curves.svg)
