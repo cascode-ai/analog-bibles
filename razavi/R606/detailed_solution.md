@@ -61,6 +61,8 @@ Normalized to a starting current $I_0$:
 
 **Headroom.** With $R_D$ fixed, a larger $I$ lowers the drain bias $V_{DD} - IR_D$ while raising $V_{ov}$, eventually limiting the swing before the transistors leave saturation.
 
+![Normalized THD, power and input-referred noise versus I](/q/R606/solution-curves.svg)
+
 ### Result
 
 At fixed $W/L$ and $R_D$, increasing $I$ raises $V_{ov} \propto \sqrt I$ and $g_m \propto \sqrt I$:

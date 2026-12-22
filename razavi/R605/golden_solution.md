@@ -8,6 +8,8 @@ As I rises at fixed W/L: $V_{ov} \propto \sqrt I$ and $g_m \propto \sqrt I$, so 
 - Power $P = V_{DD}I$ rises linearly.
 - Trade-off: both linearity and noise improve with current, but slowly: halving HD2 (or halving the transistor noise PSD) costs 4× the power. At fixed power, noise and linearity trade against each other through W/L. (With $R_D$ fixed, a larger I also lowers the drain bias $V_{DD} - IR_D$, eventually limiting the swing before the transistor leaves saturation.)
 
+![Normalized THD, power and input-referred noise versus I](/q/R605/solution-curves.svg)
+
 ## Grading notes
 
 +2: THD ∝ $I^{-1/2}$ (decreasing), input-referred noise decreasing (transistor term: PSD ∝ $I^{-1/2}$, equivalently noise-voltage density or rms ∝ $I^{-1/4}$; either form is full credit), power ∝ I, and the trade-off that better noise and linearity cost power (4× power to halve HD2). +1: correct directions and trade-off with an exponent missing or one exponent wrong. 0: one curve right and the other missing, or no trade-off discussion. -2 (asserted as fact): THD increasing with I at fixed W/L, noise increasing with current, or power independent of I.

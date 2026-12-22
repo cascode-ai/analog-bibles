@@ -61,6 +61,8 @@ $$\overline{V_{n,in}^2} = 8kT\left(\frac{2}{3g_m} + \frac{1}{g_m^2R_D}\right).$$
 
 **电压余量（headroom）。** 在 $R_D$ 固定时，更大的 $I$ 会降低漏极偏置电压 $V_{DD} - IR_D$，同时提高 $V_{ov}$，最终在晶体管退出饱和区之前限制摆幅。
 
+![归一化 THD、功耗与输入参考噪声随 I 的变化](/q/R606/solution-curves.zh.svg)
+
 ### 结果
 
 在 $W/L$ 和 $R_D$ 固定时，增大 $I$ 会提高 $V_{ov} \propto \sqrt I$ 和 $g_m \propto \sqrt I$：

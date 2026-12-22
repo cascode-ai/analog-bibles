@@ -71,6 +71,8 @@ $$\overline{V_{n,in}^2}\Big|_{M_0}\times\mathrm{HD2} = \frac{4kT\gamma}{g_m}\cdo
 
 **电压余量（headroom）。** 在 $R_D$ 固定时，增大 $I$ 会降低漏极偏置电压 $V_{DD} - IR_D$，同时 $V_{ov}$ 增大，因此 $V_{DS}$ 最终会低于 $V_{ov}$ 加上输出摆幅（output swing），晶体管退出饱和区。增益 $g_mR_D \propto \sqrt I$ 也随之增大，使固定的 $V_m$ 产生更大的输出摆幅，进一步收紧这一限制。
 
+![归一化 THD、功耗与输入参考噪声随 I 的变化](/q/R605/solution-curves.zh.svg)
+
 ### 结果
 
 在 $W/L$ 和 $R_D$ 固定时，增大 $I$ 会同时提高 $V_{ov} \propto \sqrt I$ 和 $g_m \propto \sqrt I$：

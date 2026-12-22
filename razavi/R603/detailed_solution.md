@@ -78,6 +78,8 @@ $$\overline{V_{n,in}^2}\Big|_{M_0}\times\mathrm{HD2} = \frac{4kT\gamma}{g_m}\cdo
 
 The product **does not depend on $W/L$**. At a given current (power $V_{DD}I$), $W/L$ only moves the design along this curve: a larger $W/L$ gives lower noise but more distortion, a smaller $W/L$ the opposite. Improving both *together* requires a larger $I$, i.e. **more power**. The resistor term adds a further incentive for large $g_m$ but does not change this conclusion.
 
+![Normalized THD, power and input-referred noise versus W/L](/q/R603/solution-curves.svg)
+
 ### Result
 
 At constant $I$ (and hence constant power), increasing $W/L$ lowers the overdrive $V_{ov} = \sqrt{2I/(\mu_nC_{ox}W/L)}$ and raises $g_m = \sqrt{2\mu_nC_{ox}(W/L)I}$:
