@@ -1,10 +1,12 @@
 # 详细步骤 - G265
 
-$R_{L1}$ 位于前向通路中（$Q_1$ 的集电极负载），不属于反馈网络。因此它的变化会改变开环增益 $a$ 和环路增益 $T$，而 $f$ 与计入负载的输入电阻保持不变。闭环增益对变化的灵敏度被 $1+T$ 降低；输入阻抗 $z_{ia}/(1+T)$ 则不然。
+$R_{L1}$ 位于前向通路中（$Q_1$ 的集电极负载），不属于反馈网络。因此它的变化会改变开环增益 $a$ 和环路增益 $T$，而 $f$ 与计入负载的输入电阻 $z_{ia}$ 保持不变。闭环增益对变化的灵敏度被 $1+T$ 降低；输入阻抗 $z_{ia}/(1+T)$ 则不然。
+
+由题给偏置和器件参数可得，$g_{m1}=g_{m2}=I_C/V_T=38.5\ \mathrm{mS}$，$r_{\pi1}=r_{\pi2}=\beta/g_m=5.2\ \mathrm{k\Omega}$，$r_{o1}=V_A/I_{C1}=100\ \mathrm{k\Omega}$，$\alpha_2=\beta/(\beta+1)=0.995$。在电流并联反馈的二端口模型中，计入反馈网络负载后的开环输入电阻为 $z_{ia}=R_i=R_S\parallel(R_E+R_F)\parallel r_{\pi1}=476\ \Omega$；计及发射极负载 $R_E\parallel R_F=90.9\ \Omega$ 后，$Q_2$ 的输入电阻为 $R_{in2}=r_{\pi2}+(\beta+1)(R_E\parallel R_F)=23.5\ \mathrm{k\Omega}$；反馈系数为 $f=-R_E/[(R_E+R_F)\alpha_2]=-0.0914$。
 
 ### 第 1 步 — 前向增益的变化
 
-在该放大器的二端口分析中，$a=-R_i\,g_{m1}\,R_{c1}\,\beta/R_{in2}$，其中 $R_i=476\ \Omega$，$R_{in2}=23.5\ \mathrm{k\Omega}$，$Q_1$ 的集电极负载为
+在该放大器的二端口分析中，$a=-R_i\,g_{m1}\,R_{c1}\,\beta/R_{in2}$，其中 $R_i=z_{ia}=476\ \Omega$，$R_{in2}=23.5\ \mathrm{k\Omega}$，$Q_1$ 的集电极负载为
 
 $$
 R_{c1}=R_{L1}\parallel r_{o1}\parallel R_{in2}.
@@ -31,7 +33,7 @@ $$
 
 ### 第 3 步 — 输入阻抗的变化
 
-$Z_{in}=R_i/(1+T)$，而 $R_i=R_S\parallel(R_E+R_F)\parallel r_{\pi1}$ 不含 $R_{L1}$，故
+$Z_{in}=z_{ia}/(1+T)=R_i/(1+T)$，而 $R_i=R_S\parallel(R_E+R_F)\parallel r_{\pi1}$ 不含 $R_{L1}$，故
 
 $$
 \frac{Z_{in,\text{new}}}{Z_{in}}=\frac{1+47.1}{1+50.9}=0.926,\qquad Z_{in}:\ 9.9\ \Omega\to9.2\ \Omega\ (-7.4\%).

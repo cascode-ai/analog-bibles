@@ -23,10 +23,10 @@ $$
 
 using $4kT\cdot2/(3g_m)=(1.66\times10^{-20}\ \mathrm{V\cdot C})(667\ \Omega)$ and $4kT/(g_m^2R_L)=(1.66\times10^{-20}\ \mathrm{V\cdot C})(100\ \Omega)$.
 
-With the input open, no gate current flows and $C_{gs}=0$, so no input current can affect the output, and the output noise is the same as with the input shorted:
+With the input open and $C_{gs}=0$, the actual circuit has no gate-current noise and $v_{gs}=0$, so the output noise remains finite (the same as with the input shorted). In the noiseless equivalent circuit, taking $C_{gs}\to 0$ drives both the input impedance and the current gain $|A_i| = g_m/(\omega C_{gs})$ to infinity (equivalently, connecting any source resistance $R_S$ leaves the output noise independent of $R_S$), so the equivalent input noise current must vanish:
 
 $$
-\frac{\overline{i_i^2}}{\Delta f}=0 .
+\frac{\overline{i_i^2}}{\Delta f} = \omega^2 C_{gs}^2 \frac{\overline{v_i^2}}{\Delta f} = 0 .
 $$
 
 ### Step 3 — Integrating over 1 Hz–20 kHz
@@ -53,4 +53,4 @@ $$
 
 ### Step 4 — Interpretation
 
-The flicker term supplies about 98% of the total. Without it the same band would give only $\sqrt{(1.107\times10^{-17})(2\times10^4)}\ \mathrm V=0.47\ \mu$V, so a 100-kHz flicker corner raises the audio-band noise about sevenfold. Because the flicker contribution grows as $\ln(f_H/f_L)$, each decade of extra low-frequency bandwidth adds $f_c\ln10=2.3\times10^5$ Hz of equivalent bandwidth.
+The flicker term supplies about 98% of the total. Without it the same band (including both MOS channel and $R_L$ thermal noise) would give only $\sqrt{(1.107\times10^{-17}+1.66\times10^{-18})(2\times10^4)}\ \mathrm{V} \approx 0.50\ \mu\mathrm{V}$, so a 100-kHz flicker corner raises the audio-band noise by a factor of about 6.6. Because the flicker contribution grows as $\ln(f_H/f_L)$, each decade of extra low-frequency bandwidth adds $f_c\ln10=2.3\times10^5$ Hz of equivalent bandwidth.

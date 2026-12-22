@@ -60,7 +60,7 @@ $$
 
 ### Step 6 — Numerical example
 
-$n = 8$, $1 + R_2/R_1 = 17.2/\ln8 \approx 8.27$ (zero temperature coefficient), $V_{ov} = 0.2$ V, $\Delta V = 5$ mV, $V_T = 26$ mV:
+$n = 8$, $1 + R_2/R_1 = 17.2/\ln8 \approx 8.27$ (zero temperature coefficient), post-mismatch operating-point overdrive $V_{ov} = |V_{GS}| - |V_{TH}| = 0.2$ V, $\Delta V = 5$ mV, $V_T = 26$ mV:
 
 $$
 \begin{aligned}
@@ -71,7 +71,7 @@ $$
 \end{aligned}
 $$
 
-An exact numerical solution of the circuit equations gives 12.8 mV, confirming the complete first-order expression: a 5-mV threshold mismatch produces an output error of more than 10 mV.
+Evaluating the exact nonlinear circuit equations at this post-mismatch operating point ($V_{ov} = |V_{GS}| - |V_{TH}| = 0.2$ V) gives 12.84 mV (≈ 12.8 mV), confirming the complete first-order expression: a 5-mV threshold mismatch produces an output error of more than 10 mV. (If instead device sizes are fixed at a pre-mismatch nominal overdrive $V_{ov0} = 0.2$ V, closed-loop feedback shifts $|V_{GS}|$ upward by about 6.18 mV to sustain the increased branch currents, giving an exact numerical error of about 12.45 mV, a second-order difference of ≈ 3%.)
 
 ### Result
 
@@ -83,7 +83,7 @@ $$\Delta V_{out} \approx \left(1 + \frac{R_2}{R_1}\right)V_T\ln\frac{I_{D1}}{I_{
 
 $$\Delta V_{out} \approx \left(2 + \frac{R_2}{R_1} + \frac{1}{\ln n}\right)V_T\ln\frac{I_{D1}}{I_{D2}} .$$
 
-Example ($n = 8$, $1 + R_2/R_1 \approx 8.3$, $V_{ov} = 0.2$ V, $\Delta V = 5$ mV): ≈ 10.8 mV (leading term), ≈ 12.8 mV (complete).
+Example ($n = 8$, $1 + R_2/R_1 = 17.2/\ln 8 \approx 8.27$, post-mismatch $V_{ov} = |V_{GS}| - |V_{TH}| = 0.2$ V, $\Delta V = 5$ mV): ≈ 10.8 mV (leading term), ≈ 12.8 mV (complete; ≈ 12.45 mV if device sizes are fixed at pre-mismatch nominal $V_{ov0} = 0.2$ V).
 
 **Common mistake.** Concluding that there is no error because the op amp equalizes $V_X$ and $V_Y$. It equalizes *voltages*, but the branch *currents* differ, so the emitter–base voltages differ and the voltage across $R_1$ must change to compensate.
 

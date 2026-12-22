@@ -36,7 +36,7 @@ $$E_g(300\ \mathrm{K}) = 1.16 - 7.02\times10^{-4}\times\frac{90\,000}{1408} = 1.
 
 **斜率并非常数：** 250 K 时为 $-2.35\times10^{-4}$ eV/K，350 K 时为 $-2.97\times10^{-4}$ eV/K，且
 
-$$\frac{\partial^2E_g}{\partial T^2} = -7.02\times10^{-4}\cdot\frac{2\times1108^2}{(T + 1108)^3} = -6.2\times10^{-7}\ \mathrm{eV/K^2}\quad\text{at 300 K}.$$
+$$\frac{\partial^2E_g}{\partial T^2} = -7.02\times10^{-4}\cdot\frac{2\times1108^2}{(T + 1108)^3} = -6.2\times10^{-7}\ \mathrm{eV/K^2}\quad(\text{300 K 时}).$$
 
 ### 第 3 步 — $E_g$ 如何进入 $V_{BE}$
 
@@ -91,7 +91,7 @@ PTAT 项是 $T$ 的线性函数，只能抵消线性部分，因此基准电压�
 
 ### 结果
 
-$$\frac{\partial E_g}{\partial T} = -7.02\times10^{-4}\,\frac{T(T + 2216)}{(T + 1108)^2}\ \mathrm{eV/K} \;\approx\; -2.7\times10^{-4}\ \mathrm{eV/K}\ \ (-0.27\ \mathrm{mV/K})\ \text{at 300 K},$$
+$$\frac{\partial E_g}{\partial T} = -7.02\times10^{-4}\,\frac{T(T + 2216)}{(T + 1108)^2}\ \mathrm{eV/K} \;\approx\; -2.7\times10^{-4}\ \mathrm{eV/K}\ \ (-0.27\ \mathrm{mV/K})\quad(\text{300 K 时}),$$
 
 其中 $E_g(300\ \mathrm{K}) \approx 1.115$ eV。
 

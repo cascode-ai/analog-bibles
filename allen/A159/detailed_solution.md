@@ -4,16 +4,24 @@ With device capacitances neglected, the load capacitor is the only capacitance i
 
 ### Step 1 — Output resistance
 
-The 1:1 mirrors bias M6, M7 at 100 µA and M1–M4 at 50 µA (KCL at M1's drain, $I_3=I_6-I_1=50\ \mu$A). The output node joins the drains of M2, M4 and M7. For small signals M2's source is an ac ground for the differential input and the gates of M4 and M7 are held, so each contributes its channel-length-modulation conductance $g_{ds}=\lambda I_D$:
+The 1:1 mirrors bias M6, M7 at 100 µA and M1–M4 at 50 µA (KCL at M1's drain gives $I_3=I_6-I_1=50\ \mu\mathrm{A}$), yielding $g_{m1}=g_{m2}=g_{m3}=g_{m4}=g_m=\sqrt{2K'_N(W/L)I_D}=\sqrt{2(110\ \mu\mathrm{A/V^2})(100)(50\ \mu\mathrm{A})}=1.05\ \mathrm{mS}$, far larger than every channel-length-modulation conductance $g_{ds}=\lambda I_D$ (2–5 µS). The output node joins the drains of M2, M4, and M7.
+
+To find the small-signal output conductance, ground the inputs ($v_1=v_2=0$) and apply a test voltage $v_t$ at the output:
+
+- **M7** has a fixed dc gate bias, so it contributes $g_{ds7}$.
+- **M4** directly contributes its own channel-length-modulation conductance $g_{ds4}$.
+- **M2 and the M1–M3–M4 mirror path**: because the tail node is high impedance ($g_{ds5}\ll g_m$), the perturbation current entering through $r_{o2}$ splits equally between M1 and M2, raising the tail voltage by $v_s\approx(g_{ds2}/2g_m)v_t$. M2 itself therefore sinks only $\tfrac{1}{2}g_{ds2}v_t$ from the output (contributing $g_{ds2}/2$). Simultaneously, the rise in $v_s$ reduces M1's drain current by $\tfrac{1}{2}g_{ds2}v_t$, diverting that current into diode-connected M3; the 1:1 mirror M3–M4 copies it to M4, which sinks an extra $g_{m4}v_{G4}\approx\tfrac{1}{2}g_{ds2}v_t$ (contributing another $g_{ds2}/2$).
+
+Adding all contributions gives (within $0.1\%$ of the exact full-node value $8.99\ \mu\mathrm{S}$):
 
 $$
 \begin{aligned}
-g_{out}&=g_{ds2}+g_{ds4}+g_{ds7}=\lambda_NI_2+\lambda_NI_4+\lambda_PI_7\\
-&=(0.04)(50\ \mu\mathrm A)+(0.04)(50\ \mu\mathrm A)+(0.05)(100\ \mu\mathrm A)=9\ \mu\mathrm S,
+g_{out}&\approx\left(\tfrac{1}{2}g_{ds2}+\tfrac{1}{2}g_{ds2}\right)+g_{ds4}+g_{ds7}=g_{ds2}+g_{ds4}+g_{ds7}\\
+&=\lambda_NI_2+\lambda_NI_4+\lambda_PI_7=(0.04\ \mathrm{V^{-1}})(50\ \mu\mathrm{A})+(0.04\ \mathrm{V^{-1}})(50\ \mu\mathrm{A})+(0.05\ \mathrm{V^{-1}})(100\ \mu\mathrm{A})=9\ \mu\mathrm{S},
 \end{aligned}
 $$
 
-so $R_{out}=1/g_{out}=111$ kΩ.
+so $R_{out}=1/g_{out}=111\ \mathrm{k\Omega}$.
 
 ### Step 2 — Transfer function and −3 dB frequency
 

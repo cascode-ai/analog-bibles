@@ -1,10 +1,12 @@
 # Detailed solution - G265
 
-$R_{L1}$ lies inside the forward path (the collector load of $Q_1$) and not in the feedback network. A change in it therefore changes the open-loop gain $a$ and the loop gain $T$, while $f$ and the loaded input resistance stay the same. The closed-loop gain is desensitized by $1+T$; the input impedance, which is $z_{ia}/(1+T)$, is not.
+$R_{L1}$ lies inside the forward path (the collector load of $Q_1$) and not in the feedback network. A change in it therefore changes the open-loop gain $a$ and the loop gain $T$, while $f$ and the loaded input resistance $z_{ia}$ stay the same. The closed-loop gain is desensitized by $1+T$; the input impedance, which is $z_{ia}/(1+T)$, is not.
+
+From the given bias and device parameters, $g_{m1}=g_{m2}=I_C/V_T=38.5\ \mathrm{mS}$, $r_{\pi1}=r_{\pi2}=\beta/g_m=5.2\ \mathrm{k\Omega}$, $r_{o1}=V_A/I_{C1}=100\ \mathrm{k\Omega}$, and $\alpha_2=\beta/(\beta+1)=0.995$. In the two-port shunt-series model, the loaded open-loop input resistance is $z_{ia}=R_i=R_S\parallel(R_E+R_F)\parallel r_{\pi1}=476\ \Omega$, the input resistance of $Q_2$ with emitter loading $R_E\parallel R_F=90.9\ \Omega$ is $R_{in2}=r_{\pi2}+(\beta+1)(R_E\parallel R_F)=23.5\ \mathrm{k\Omega}$, and the feedback factor is $f=-R_E/[(R_E+R_F)\alpha_2]=-0.0914$.
 
 ### Step 1 — Change in the forward gain
 
-In the two-port analysis of this amplifier, $a=-R_i\,g_{m1}\,R_{c1}\,\beta/R_{in2}$, with $R_i=476\ \Omega$, $R_{in2}=23.5\ \mathrm{k\Omega}$, and the collector load of $Q_1$
+In the two-port analysis of this amplifier, $a=-R_i\,g_{m1}\,R_{c1}\,\beta/R_{in2}$, where $R_i=z_{ia}=476\ \Omega$, $R_{in2}=23.5\ \mathrm{k\Omega}$, and the collector load of $Q_1$ is
 
 $$
 R_{c1}=R_{L1}\parallel r_{o1}\parallel R_{in2}.
@@ -31,7 +33,7 @@ Evaluating $A=a/(1+T)$ at both points, $-10.718\to-10.734$, an increase in magni
 
 ### Step 3 — Change in the input impedance
 
-$Z_{in}=R_i/(1+T)$, and $R_i=R_S\parallel(R_E+R_F)\parallel r_{\pi1}$ does not contain $R_{L1}$, so
+$Z_{in}=z_{ia}/(1+T)=R_i/(1+T)$, and $R_i=R_S\parallel(R_E+R_F)\parallel r_{\pi1}$ does not contain $R_{L1}$, so
 
 $$
 \frac{Z_{in,\text{new}}}{Z_{in}}=\frac{1+47.1}{1+50.9}=0.926,\qquad Z_{in}:\ 9.9\ \Omega\to9.2\ \Omega\ (-7.4\%).

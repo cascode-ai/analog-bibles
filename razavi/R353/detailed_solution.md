@@ -43,7 +43,7 @@ Dividing by $A_v$:
 
 $$v_{n,in} = \frac{g_{m1}V_{n1} - g_{m2}V_{n2}}{g_{m1} + g_{mb1}}\cdot\frac{g_{m1} + g_{mb1}}{g_{m1}} = V_{n1} - \frac{g_{m2}}{g_{m1}}V_{n2}.$$
 
-The factor $g_{m1} + g_{mb1}$ cancels: **the body effect does not change the input-referred noise** (with $r_O$ neglected), because it reduces the gain and the output resistance equally. Adding the uncorrelated powers:
+The factor $g_{m1} + g_{mb1}$ cancels: **the body effect does not change the input-referred noise**, because it reduces the gain and the output resistance by the same factor. (In fact, even if finite $r_{O1}$ and $r_{O2}$ are retained, both the gain and the output resistance acquire the same denominator $g_{m1} + g_{mb1} + r_{O1}^{-1} + r_{O2}^{-1}$, so both the body effect and $r_O$ still cancel exactly.) Adding the uncorrelated powers:
 
 $$
 \begin{aligned}
@@ -60,10 +60,10 @@ The result has the same structure as the follower's thermal noise, $4kT\gamma\le
 
 $$\overline{V_{n,in}^2}\Big|_{1/f} = \frac{K_N}{C_{ox}f}\left[\frac{1}{(WL)_1} + \frac{g_{m2}^2}{g_{m1}^2}\cdot\frac{1}{(WL)_2}\right]$$
 
-$M_1$'s gate noise is directly in series with the input. $M_2$'s noise current $g_{m2}V_{n2}$ flows into the output resistance $1/(g_{m1} + g_{mb1})$, and dividing by the gain $g_{m1}/(g_{m1} + g_{mb1})$ gives $g_{m2}V_{n2}/g_{m1}$. The body effect therefore cancels.
+$M_1$'s gate noise is directly in series with the input. $M_2$'s noise current $g_{m2}V_{n2}$ flows into the output resistance $1/(g_{m1} + g_{mb1})$, and dividing by the gain $g_{m1}/(g_{m1} + g_{mb1})$ gives $g_{m2}V_{n2}/g_{m1}$. The body effect therefore cancels (and still cancels even if finite $r_{O1}, r_{O2}$ are retained).
 
 **Common mistake.** Claiming that $M_2$'s noise does not reach the output because the follower's output impedance is low. That impedance, $1/(g_{m1} + g_{mb1})$, is not zero, and $M_2$'s noise referred to the input is $(g_{m2}/g_{m1})V_{n2}$, comparable to $M_1$'s own noise when $g_{m2} \approx g_{m1}$.
 
 **Common mistake.** Weighting $M_2$'s term by $g_{m2}/g_{m1}$ instead of $(g_{m2}/g_{m1})^2$. The *voltage* $V_{n2}$ is scaled by $g_{m2}/g_{m1}$, so its PSD is scaled by the square.
 
-**Common mistake.** Treating the body effect inconsistently, for example dividing the $M_2$ term by $(g_{m1} + g_{mb1})^2$ while using the gain $g_{m1}/(g_{m1} + g_{mb1})$ for the signal. Done consistently, $g_{m1} + g_{mb1}$ cancels.
+**Common mistake.** Treating the body effect inconsistently, for example including $g_{mb1}$ in the output resistance $1/(g_{m1} + g_{mb1})$ when computing $M_2$'s output noise, yet forgetting to divide by the actual gain $A_v = g_{m1}/(g_{m1} + g_{mb1})$ when referring that noise to the input (effectively taking $A_v = 1$), which leaves $(g_{m1} + g_{mb1})^2$ in the denominator of the input-referred $M_2$ term. Done consistently, $g_{m1} + g_{mb1}$ cancels (and still cancels even when finite $r_{O1}, r_{O2}$ are retained).

@@ -4,7 +4,7 @@ Judge the speed by how many sequential operations a conversion needs and by what
 
 ### Step 1 — Number of operations per conversion
 
-After the reset phase, all bit switches move at the same instant: every capacitor whose bit is 1 goes to $V_{REF}$ simultaneously, and the op amp transfers the total charge $V_{REF}\sum b_i2^{N-1-i}C$ onto $C_X$ in one step. The conversion is fully parallel: one reset plus one charge transfer, independent of $N$, rather than $N$ serial bit cycles as in a serial or successive-approximation DAC.
+After the reset phase, all bit switches move at the same instant: every capacitor whose bit is 1 goes to $V_{REF}$ simultaneously, and the op amp transfers the total charge $V_{REF}\sum b_i2^{N-1-i}C$ onto $C_X$ in one step. The conversion is fully parallel: one reset plus one charge transfer, independent of $N$, rather than $N$ serial bit cycles as in a serial charge-redistribution or algorithmic DAC.
 
 ### Step 2 — No slow floating nodes
 
@@ -22,4 +22,4 @@ because all array capacitors (to low-impedance nodes) load the summing node. For
 
 ### Step 4 — Conclusion
 
-The DAC is **fast**: conversion happens in one parallel charge transfer, the result is insensitive to parasitics because the summing node is a virtual ground, and the speed is limited only by the op amp's closed-loop settling (bandwidth about $GB/2$, slew rate) and the switch RC constants, not by the number of bits.
+The DAC is **fast**: conversion happens in one parallel charge transfer, the result is insensitive to parasitics because the summing node is a virtual ground, and the speed is limited only by the op amp's closed-loop settling (bandwidth about $GB/2$, slew rate) and the switch RC constants, not by requiring $N$ sequential bit cycles.

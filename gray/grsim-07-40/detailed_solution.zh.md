@@ -89,7 +89,7 @@ $$
 
 ### 第 6 步 — SPICE 仿真
 
-网表使用 level-1 模型，参数取题给的 $\mu_nC_{ox}$、$V_t$、$\lambda=0$、$\gamma=0$，不含器件本征电容，偏置点电容以固定电容的形式加入。输入为与直流 $I_{\text{IN}}$ 并联的交流电流源，一个交流 0 V 的电压源把输出固定在 $2V_{GS}$ 并测量 $i_{\text{out}}$。其他电流下修改 `iin` 和 `vo` $=2V_{GS}$（50 µA 时为 2.2165 V，200 µA 时为 3.0330 V）。
+网表使用 level-1 模型，参数取题给的 $\mu_nC_{ox}$、$V_t$、$\lambda=0$、$\gamma=0$，不含器件本征电容，偏置点电容以固定电容的形式加入。输入为与直流 $I_{\text{IN}}$ 并联的交流电流源，一个交流 0 V 的电压源把输出固定在 $2V_{GS}$ 并测量 $i_{\text{out}}$。由于 `Vout` 将输出节点 `o` 交流短路到地，ngspice 的极点分析改由输入阻抗 `V(a)/I(a)`（`pz a 0 a 0 cur pol`）求取，它与电流增益共享完全相同的系统极点。其他电流下修改 `iin` 和 `vo` $=2V_{GS}$（50 µA 时为 2.2165 V，200 µA 时为 3.0330 V）。
 
 ```spice
 * grsim-07-40 cascode mirror current gain
@@ -114,8 +114,17 @@ Csb2 c 0 10f
 Cgs1 b 0 20f
 Cgd1 b c 3f
 Cdb1 c 0 10f
-.ac dec 400 1Meg 20G
-.pz a 0 o 0 cur pz
+.control
+ac dec 400 1Meg 20G
+let ai = mag(i(Vout))
+meas ac a0 find ai at=1Meg
+meas ac f3db when ai=0.70710678 fall=1
+pz a 0 a 0 cur pol
+let p1_hz = pole(1)/(2*pi)
+let p2_hz = pole(2)/(2*pi)
+let p3_hz = pole(3)/(2*pi)
+print p1_hz p2_hz p3_hz
+.endc
 .end
 ```
 
@@ -131,4 +140,4 @@ Cdb1 c 0 10f
 
 100 µA 时电路有一个位于 524 MHz 的实极点和一对幅值约 1.5 GHz 的复极点。这对复极点使 −3 dB 点略低于实极点，为 494 MHz。零值估计（321 MHz）偏保守，实际值约为它的 1.5 倍，因为非主导电容与主导电容相比并不小，各极点没有充分分离，时间常数之和也计入了高阶极点的贡献。尽管如此，带宽仍远低于 $f_T$（约为 $f_T/5$）。
 
-带宽按 $\sqrt{I_{\text{IN}}}$ 变化：电流减半时带宽变为 $349/494=0.71$ 倍，电流加倍时变为 $698/494=1.41$ 倍，均 $\approx\sqrt2$，符合电容固定时平方律器件的预期。完整的器件模型还会使电容随偏置略有变化。
+带宽按 $\sqrt{I_{\text{IN}}}$ 变化：电流减半时带宽变为原来的 $349/494=0.71\approx1/\sqrt2$ 倍，电流加倍时变为原来的 $698/494=1.41\approx\sqrt2$ 倍，符合电容固定时平方律器件的预期。完整的器件模型还会使电容随偏置略有变化。

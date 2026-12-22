@@ -13,7 +13,7 @@ A folder is built from differential pairs whose output currents are summed with 
 
 ### Step 2 — Output levels
 
-Let $n$ be the number of tail currents steered into out. Then
+Let $n$ be the number of tail currents drawn from out. Then
 
 $$
 v_{out}=V_{DD}-(nI-I_C)R_L=5\ \mathrm V-(n-1)(2\ \mathrm V).
@@ -21,7 +21,7 @@ $$
 
 A pair steers its current to the side whose gate is higher. Sweeping $V_{in}$ upward:
 
-| $V_{in}$ range | Pairs switched to the input side | Pairs feeding out | $n$ | $v_{out}$ |
+| $V_{in}$ range | Pairs switched to the input side | Pairs drawing current from out | $n$ | $v_{out}$ |
 |---|---|---|---|---|
 | $<V_1$ | none | 1, 3, 5 (tap side) | 3 | 1 V |
 | $V_1$–$V_2$ | 1 | 3, 5 | 2 | 3 V |

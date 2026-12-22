@@ -49,8 +49,8 @@ $$\sqrt{\mu_nC_{ox}\left(\frac{W}{L}\right)_{1,2}I_H}\;R \ge 1 \quad\Longrightar
 
 $$
 \begin{aligned}
-\mu_nC_{ox}\left(\frac{W}{L}\right)_{1,2}R^2 &= (134\times10^{-6}\ \mathrm{A/V^2})(100)(546\ \Omega)^2 = (1.34\times10^{-2})(2.981\times10^5)\ \mathrm{V/A} = 3995\ \mathrm{V/A},\\
-I_{H,min} &= \frac{1}{3995\ \mathrm{V/A}} = 2.50\times10^{-4}\ \mathrm{A} = 0.25\ \mathrm{mA}.
+\mu_nC_{ox}\left(\frac{W}{L}\right)_{1,2}R^2 &= (134\times10^{-6}\ \mathrm{A/V^2})(100)(546\ \Omega)^2 = (1.34\times10^{-2})(2.981\times10^5)\ \mathrm{A^{-1}} = 3995\ \mathrm{A^{-1}},\\
+I_{H,min} &= \frac{1}{3995\ \mathrm{A^{-1}}} = 2.50\times10^{-4}\ \mathrm{A} = 0.25\ \mathrm{mA}.
 \end{aligned}
 $$
 

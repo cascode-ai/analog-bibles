@@ -45,4 +45,4 @@ $$
 A_{vd}=\frac{v_{out}^+-v_{out}^-}{v_{in}}\approx g_mr_{ds}.
 $$
 
-A full nodal analysis with $g_mr_{ds}=100$ gives $0.94\,g_mr_{ds}$; the small difference comes from the finite cascode resistance looking up and from the input devices' own $r_{ds}$.
+A full nodal analysis with $g_mr_{ds}=100$ gives $0.94\,g_mr_{ds}$; the ~6% reduction comes about equally from the finite differential-half-circuit cascode output resistance looking up ($\approx g_mr_{ds}^2/3$, ~3%) and from current division at the folding node due to the finite $r_{ds}$ of M7/M8 and the input devices ($r_{ds}/3$ against $\approx 1/g_m$, ~3%).

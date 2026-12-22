@@ -60,18 +60,18 @@ $$
 
 ### 第 6 步 — 数值示例
 
-$n = 8$，按零温度系数（temperature coefficient）取 $1 + R_2/R_1 = 17.2/\ln8 \approx 8.27$，$V_{ov} = 0.2$ V，$\Delta V = 5$ mV，$V_T = 26$ mV：
+$n = 8$，按零温度系数（temperature coefficient）取 $1 + R_2/R_1 = 17.2/\ln8 \approx 8.27$，失配后工作点过驱动电压 $V_{ov} = |V_{GS}| - |V_{TH}| = 0.2$ V，$\Delta V = 5$ mV，$V_T = 26$ mV：
 
 $$
 \begin{aligned}
 \frac{I_{D1}}{I_{D2}} &= \left(\frac{0.200}{0.195}\right)^2 = 1.052,\qquad \ln1.052 = 0.0506,\\
-\text{dominant term:}\quad \Delta V_{out} &\approx 8.27\times26\ \mathrm{mV}\times0.0506 = 10.9\ \mathrm{mV}\\
-&\left(\text{linearized: } 8.27\times\frac{2\times26\ \mathrm{mV}\times5\ \mathrm{mV}}{200\ \mathrm{mV}} = 10.8\ \mathrm{mV}\right),\\
-\text{complete:}\quad \Delta V_{out} &\approx \left(2 + 7.27 + \frac{1}{2.079}\right)\times26\ \mathrm{mV}\times0.0506 = 9.75\times1.32\ \mathrm{mV} = 12.8\ \mathrm{mV}.
+\text{主导项：}\quad \Delta V_{out} &\approx 8.27\times26\ \mathrm{mV}\times0.0506 = 10.9\ \mathrm{mV}\\
+&\left(\text{线性化：} 8.27\times\frac{2\times26\ \mathrm{mV}\times5\ \mathrm{mV}}{200\ \mathrm{mV}} = 10.8\ \mathrm{mV}\right),\\
+\text{完整结果：}\quad \Delta V_{out} &\approx \left(2 + 7.27 + \frac{1}{2.079}\right)\times26\ \mathrm{mV}\times0.0506 = 9.75\times1.32\ \mathrm{mV} = 12.8\ \mathrm{mV}.
 \end{aligned}
 $$
 
-对电路方程的精确数值求解给出 12.8 mV，证实了完整的一阶表达式：5-mV 的阈值失配会产生超过 10 mV 的输出误差。
+在失配后工作点（$V_{ov} = |V_{GS}| - |V_{TH}| = 0.2$ V）下对精确非线性电路方程进行数值求解，得到 12.84 mV（≈ 12.8 mV），证实了完整的一阶表达式：5-mV 的阈值失配会产生超过 10 mV 的输出误差。（若改为固定器件尺寸并以失配前标称过驱动电压 $V_{ov0} = 0.2$ V 求解闭环非线性方程，运放闭环调节会使 $|V_{GS}|$ 上移约 6.18 mV 以维持增大后的支路电流，精确数值解略降至约 12.45 mV，存在约 3% 的二阶差异。）
 
 ### 结果
 
@@ -83,7 +83,7 @@ $$\Delta V_{out} \approx \left(1 + \frac{R_2}{R_1}\right)V_T\ln\frac{I_{D1}}{I_{
 
 $$\Delta V_{out} \approx \left(2 + \frac{R_2}{R_1} + \frac{1}{\ln n}\right)V_T\ln\frac{I_{D1}}{I_{D2}} .$$
 
-例（$n = 8$，$1 + R_2/R_1 \approx 8.3$，$V_{ov} = 0.2$ V，$\Delta V = 5$ mV）：≈ 10.8 mV（主导项），≈ 12.8 mV（完整结果）。
+例（$n = 8$，$1 + R_2/R_1 = 17.2/\ln 8 \approx 8.27$，失配后 $V_{ov} = |V_{GS}| - |V_{TH}| = 0.2$ V，$\Delta V = 5$ mV）：≈ 10.8 mV（主导项），≈ 12.8 mV（完整结果；若固定器件尺寸并以失配前标称过驱动 $V_{ov0} = 0.2$ V 计算，精确值约为 12.45 mV）。
 
 **常见错误。** 认为运放使 $V_X$ 和 $V_Y$ 相等，所以没有误差。运放使**电压**相等，但支路**电流**不同，因此发射极-基极电压不同，$R_1$ 两端的电压必须改变以作补偿。
 

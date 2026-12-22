@@ -40,13 +40,13 @@ $$
 $C_c$ 接在输出端，
 
 $$
-GB=\frac{b\,g_{m1}}{C_c}=\frac{7.69\times10^{-7}\ \mathrm S}{C_c}\quad(7.69\times10^5\ \mathrm{rad/s}=122\ \mathrm{kHz\ for\ }C_c=1\ \mathrm{pF}).
+GB=\frac{b\,g_{m1}}{C_c}=\frac{7.69\times10^{-7}\ \mathrm S}{C_c}\quad\text{（}C_c=1\ \mathrm{pF}\text{ 时为 }7.69\times10^5\ \mathrm{rad/s}=122\ \mathrm{kHz}\text{）}.
 $$
 
 压摆时全部 $I_5$ 流过一个输入管，电流镜向输出提供 $bI_5$：
 
 $$
-SR=\frac{bI_5}{C_c}=\frac{100\ \mathrm{nA}}{C_c}\quad(0.1\ \mathrm{V/\mu s\ for\ }C_c=1\ \mathrm{pF}).
+SR=\frac{bI_5}{C_c}=\frac{100\ \mathrm{nA}}{C_c}\quad\text{（}C_c=1\ \mathrm{pF}\text{ 时为 }0.1\ \mathrm{V/\mu s}\text{）}.
 $$
 
 $V_{DD}$ 为 M3 和 M4（100 nA）、M8（50 nA）、M6（50 nA）、M13（50 nA）和 M14（50 nA）供电，共 300 nA：

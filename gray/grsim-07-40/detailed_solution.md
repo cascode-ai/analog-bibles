@@ -89,7 +89,7 @@ The estimate is $f_T/7.5$. The mirror is slower than one transistor because the 
 
 ### Step 6 — SPICE simulation
 
-The deck uses a level-1 model with the given $\mu_nC_{ox}$, $V_t$, $\lambda=0$ and $\gamma=0$, no intrinsic capacitances, and the bias-point capacitances added as fixed capacitors. The input is an ac current source in parallel with the dc $I_{\text{IN}}$, and a 0-V-ac source holds the output at $2V_{GS}$ and measures $i_{\text{out}}$. For the other currents, `iin` and `vo` $=2V_{GS}$ are changed (2.2165 V at 50 µA, 3.0330 V at 200 µA).
+The deck uses a level-1 model with the given $\mu_nC_{ox}$, $V_t$, $\lambda=0$ and $\gamma=0$, no intrinsic capacitances, and the bias-point capacitances added as fixed capacitors. The input is an ac current source in parallel with the dc $I_{\text{IN}}$, and a 0-V-ac source holds the output at $2V_{GS}$ and measures $i_{\text{out}}$. Because `Vout` ac-shorts node `o` to ground, ngspice's pole analysis is run on the input impedance `V(a)/I(a)` (`pz a 0 a 0 cur pol`), which shares the exact same system poles as the current gain. For the other currents, `iin` and `vo` $=2V_{GS}$ are changed (2.2165 V at 50 µA, 3.0330 V at 200 µA).
 
 ```spice
 * grsim-07-40 cascode mirror current gain
@@ -114,8 +114,17 @@ Csb2 c 0 10f
 Cgs1 b 0 20f
 Cgd1 b c 3f
 Cdb1 c 0 10f
-.ac dec 400 1Meg 20G
-.pz a 0 o 0 cur pz
+.control
+ac dec 400 1Meg 20G
+let ai = mag(i(Vout))
+meas ac a0 find ai at=1Meg
+meas ac f3db when ai=0.70710678 fall=1
+pz a 0 a 0 cur pol
+let p1_hz = pole(1)/(2*pi)
+let p2_hz = pole(2)/(2*pi)
+let p3_hz = pole(3)/(2*pi)
+print p1_hz p2_hz p3_hz
+.endc
 .end
 ```
 
@@ -131,4 +140,4 @@ The low-frequency gain $|i_{\text{out}}/i_{\text{in}}|$ is 1.000 at every curren
 
 At 100 µA the circuit has one real pole at 524 MHz and a complex pair at about 1.5 GHz magnitude. The pair pulls the −3-dB point slightly below the real pole, to 494 MHz. The zero-value estimate (321 MHz) is conservative by a factor of about 1.5, because the non-dominant capacitances are not small compared with the dominant ones, so the poles are not widely split and the sum of time constants also counts the higher poles' contributions. Still, the bandwidth is well below $f_T$ (about $f_T/5$).
 
-The bandwidth scales as $\sqrt{I_{\text{IN}}}$: halving the current reduces it by $349/494=0.71$, and doubling it raises it by $698/494=1.41$, both $\approx\sqrt2$, as expected for square-law devices with fixed capacitances. A full device model would also change the capacitances slightly with bias.
+The bandwidth scales as $\sqrt{I_{\text{IN}}}$: halving the current scales it by $349/494=0.71\approx1/\sqrt2$, and doubling it scales it by $698/494=1.41\approx\sqrt2$, as expected for square-law devices with fixed capacitances. A full device model would also change the capacitances slightly with bias.
