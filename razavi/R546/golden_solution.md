@@ -11,6 +11,8 @@ Derivation:
 - Substituting: $\mathrm{TC}(T) = [V_{BE0} - (4+m)V_{T0} - E_g/q]/T_0 - (4+m)(k/q)\ln(T/T_0)$, i.e. $-1.449\ \mathrm{mV/K} - 0.215\ \mathrm{mV/K}\cdot\ln(T/300\ \mathrm{K})$.
 - Holding $V_{BE}$ at 750 mV would wrongly give a TC of −2.07 mV/K at 200 K and −1.14 mV/K at 400 K (opposite trend); this is why $V_{BE}$ must be updated.
 
+![Temperature coefficient of V_BE and V_BE itself from 200 K to 400 K](/q/R546/solution-curves.svg)
+
 ## Grading notes
 
 +2: TC negative, ≈ −1.45 mV/K at 300 K, magnitude increasing with temperature to ≈ −1.51 mV/K at 400 K and ≈ −1.36 mV/K at 200 K (±0.03 mV/K), obtained with $V_{BE}$ updated as $T$ changes; the gentle concave-up shape described. +1: correct trend and room-temperature value with endpoint values outside the tolerance, or the correct shape described without numbers. 0: right method (iteration) with a slip that distorts the values but not the trend. -2 (asserted as fact): $V_{BE}$ held constant, giving a TC whose magnitude decreases with temperature (e.g., −2.1 mV/K at 200 K to −1.1 mV/K at 400 K), a positive TC, or a TC independent of temperature.

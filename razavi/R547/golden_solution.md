@@ -8,6 +8,8 @@ Sketch: always negative, a hyperbola $\propto -1/T$. Its magnitude is large at l
 Derivation: $\dfrac{d}{dT}\left[\dfrac{V_{BE} - (4+m)V_T - E_g/q}{T}\right] = \dfrac{\partial V_{BE}/\partial T - (4+m)k/q}{T} - \dfrac{V_{BE} - (4+m)V_T - E_g/q}{T^2}$. The last term equals $(\partial V_{BE}/\partial T)/T$, so only $-(4+m)k/(qT)$ remains.
 - Meaning: $V_{BE}(T)$ is concave down. Adding a linear PTAT term cancels only the slope, so a bandgap voltage keeps a residual curvature with a maximum at the zero-TC temperature $T_0$, ≈ $-(4+m)(k/q)(T - T_0)^2/(2T_0)$ (a few mV over ±100 K).
 
+![Second derivative of V_BE versus temperature](/q/R547/solution-curves.svg)
+
 ## Grading notes
 
 +2: $-(4+m)k/(qT)$ (or $-(4+m)V_T/T^2$), negative for $m = -3/2$, ≈ −0.7 μV/K² at room temperature (±10%), sketched as a negative $1/T$ curve. +1: correct expression with a numerical slip or no sketch. 0: right approach (including $\partial V_{BE}/\partial T$ inside the derivative) with an algebra slip in the final form. -2 (asserted as fact): $V_{BE}$ treated as constant in the differentiation, giving $(E_g/q - V_{BE})/T^2 > 0$ (positive curvature), or a curvature that grows with $T$.

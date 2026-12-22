@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="480" viewBox="0 0 740 480" role="img" aria-labelledby="title desc">
+<title id="title">Curvature of VBE(T)  R547</title>
+<desc id="desc">The second derivative is always negative and follows -1/T: -1.08 at 200 K, -0.72 at 300 K and -0.54 microvolts per kelvin squared at 400 K, tending to zero as the temperature rises.</desc>
+<rect width="740" height="480" fill="#ffffff"/>
+<g font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#243840">
+<text x="94" y="39" font-size="21" font-weight="600">Curvature of V<tspan font-size="11" dy="3">BE</tspan><tspan dy="-3">​</tspan>(T)  R547</text>
+<text x="94" y="64" font-size="13.5">∂<tspan font-size="11" dy="-6">2</tspan><tspan dy="6">​</tspan>V<tspan font-size="11" dy="3">BE</tspan><tspan dy="-3">​</tspan>/∂T<tspan font-size="11" dy="-6">2</tspan><tspan dy="6">​</tspan> = −(4 + m)k/(qT), m = −3/2</text>
+<line x1="94.0" y1="352" x2="94.0" y2="357" stroke="#354b56" stroke-width="1"/>
+<text x="94.0" y="374" text-anchor="middle" font-size="15" fill="#243840">150</text>
+<line x1="193.0" y1="92" x2="193.0" y2="352" stroke="#e3e9ed" stroke-width="1"/>
+<line x1="193.0" y1="352" x2="193.0" y2="357" stroke="#354b56" stroke-width="1"/>
+<text x="193.0" y="374" text-anchor="middle" font-size="15" fill="#243840">200</text>
+<line x1="292.0" y1="92" x2="292.0" y2="352" stroke="#e3e9ed" stroke-width="1"/>
+<line x1="292.0" y1="352" x2="292.0" y2="357" stroke="#354b56" stroke-width="1"/>
+<text x="292.0" y="374" text-anchor="middle" font-size="15" fill="#243840">250</text>
+<line x1="391.0" y1="92" x2="391.0" y2="352" stroke="#e3e9ed" stroke-width="1"/>
+<line x1="391.0" y1="352" x2="391.0" y2="357" stroke="#354b56" stroke-width="1"/>
+<text x="391.0" y="374" text-anchor="middle" font-size="15" fill="#243840">300</text>
+<line x1="490.0" y1="92" x2="490.0" y2="352" stroke="#e3e9ed" stroke-width="1"/>
+<line x1="490.0" y1="352" x2="490.0" y2="357" stroke="#354b56" stroke-width="1"/>
+<text x="490.0" y="374" text-anchor="middle" font-size="15" fill="#243840">350</text>
+<line x1="589.0" y1="92" x2="589.0" y2="352" stroke="#e3e9ed" stroke-width="1"/>
+<line x1="589.0" y1="352" x2="589.0" y2="357" stroke="#354b56" stroke-width="1"/>
+<text x="589.0" y="374" text-anchor="middle" font-size="15" fill="#243840">400</text>
+<line x1="688.0" y1="92" x2="688.0" y2="352" stroke="#e3e9ed" stroke-width="1"/>
+<line x1="688.0" y1="352" x2="688.0" y2="357" stroke="#354b56" stroke-width="1"/>
+<text x="688.0" y="374" text-anchor="middle" font-size="15" fill="#243840">450</text>
+<line x1="94" y1="335.75" x2="688" y2="335.75" stroke="#e3e9ed" stroke-width="1"/>
+<line x1="89" y1="335.75" x2="94" y2="335.75" stroke="#354b56" stroke-width="1"/>
+<text x="81" y="340.75" text-anchor="end" font-size="15" fill="#243840">−1.5</text>
+<line x1="94" y1="254.5" x2="688" y2="254.5" stroke="#e3e9ed" stroke-width="1"/>
+<line x1="89" y1="254.5" x2="94" y2="254.5" stroke="#354b56" stroke-width="1"/>
+<text x="81" y="259.5" text-anchor="end" font-size="15" fill="#243840">−1</text>
+<line x1="94" y1="173.25" x2="688" y2="173.25" stroke="#e3e9ed" stroke-width="1"/>
+<line x1="89" y1="173.25" x2="94" y2="173.25" stroke="#354b56" stroke-width="1"/>
+<text x="81" y="178.25" text-anchor="end" font-size="15" fill="#243840">−0.5</text>
+<line x1="94" y1="92.0" x2="688" y2="92.0" stroke="#e3e9ed" stroke-width="1"/>
+<line x1="89" y1="92.0" x2="94" y2="92.0" stroke="#354b56" stroke-width="1"/>
+<text x="81" y="97.0" text-anchor="end" font-size="15" fill="#243840">0</text>
+<line x1="94" y1="92" x2="94" y2="352" stroke="#354b56" stroke-width="1.5"/>
+<line x1="94" y1="352" x2="688" y2="352" stroke="#354b56" stroke-width="1.5"/>
+<line x1="94" y1="92.0" x2="688" y2="92.0" stroke="#354b56" stroke-width="1.5"/>
+<path d="M 94.0 325.38 L 97.96 322.31 L 101.92 319.32 L 105.88 316.4 L 109.84 313.56 L 113.8 310.79 L 117.76 308.09 L 121.72 305.45 L 125.68 302.88 L 129.64 300.37 L 133.6 297.92 L 137.56 295.53 L 141.52 293.19 L 145.48 290.9 L 149.44 288.67 L 153.4 286.48 L 157.36 284.34 L 161.32 282.25 L 165.28 280.21 L 169.24 278.21 L 173.2 276.25 L 177.16 274.33 L 181.12 272.45 L 185.08 270.6 L 189.04 268.8 L 193.0 267.03 L 196.96 265.3 L 200.92 263.6 L 204.88 261.93 L 208.84 260.3 L 212.8 258.7 L 216.76 257.13 L 220.72 255.58 L 224.68 254.07 L 228.64 252.58 L 232.6 251.12 L 236.56 249.69 L 240.52 248.28 L 244.48 246.9 L 248.44 245.54 L 252.4 244.2 L 256.36 242.89 L 260.32 241.6 L 264.28 240.33 L 268.24 239.09 L 272.2 237.86 L 276.16 236.66 L 280.12 235.47 L 284.08 234.3 L 288.04 233.16 L 292.0 232.03 L 295.96 230.91 L 299.92 229.82 L 303.88 228.74 L 307.84 227.68 L 311.8 226.64 L 315.76 225.61 L 319.72 224.6 L 323.68 223.6 L 327.64 222.62 L 331.6 221.65 L 335.56 220.7 L 339.52 219.76 L 343.48 218.84 L 347.44 217.92 L 351.4 217.02 L 355.36 216.14 L 359.32 215.26 L 363.28 214.4 L 367.24 213.55 L 371.2 212.71 L 375.16 211.89 L 379.12 211.07 L 383.08 210.27 L 387.04 209.47 L 391.0 208.69 L 394.96 207.92 L 398.92 207.15 L 402.88 206.4 L 406.84 205.66 L 410.8 204.92 L 414.76 204.2 L 418.72 203.49 L 422.68 202.78 L 426.64 202.08 L 430.6 201.4 L 434.56 200.72 L 438.52 200.04 L 442.48 199.38 L 446.44 198.73 L 450.4 198.08 L 454.36 197.44 L 458.32 196.81 L 462.28 196.19 L 466.24 195.57 L 470.2 194.96 L 474.16 194.36 L 478.12 193.76 L 482.08 193.18 L 486.04 192.59 L 490.0 192.02 L 493.96 191.45 L 497.92 190.89 L 501.88 190.33 L 505.84 189.78 L 509.8 189.24 L 513.76 188.7 L 517.72 188.17 L 521.68 187.65 L 525.64 187.13 L 529.6 186.61 L 533.56 186.1 L 537.52 185.6 L 541.48 185.1 L 545.44 184.61 L 549.4 184.12 L 553.36 183.64 L 557.32 183.16 L 561.28 182.69 L 565.24 182.22 L 569.2 181.76 L 573.16 181.3 L 577.12 180.85 L 581.08 180.4 L 585.04 179.96 L 589.0 179.52 L 592.96 179.08 L 596.92 178.65 L 600.88 178.22 L 604.84 177.8 L 608.8 177.38 L 612.76 176.97 L 616.72 176.56 L 620.68 176.15 L 624.64 175.75 L 628.6 175.35 L 632.56 174.95 L 636.52 174.56 L 640.48 174.18 L 644.44 173.79 L 648.4 173.41 L 652.36 173.03 L 656.32 172.66 L 660.28 172.29 L 664.24 171.92 L 668.2 171.56 L 672.16 171.2 L 676.12 170.84 L 680.08 170.49 L 684.04 170.14 L 688.0 169.79" fill="none" stroke="#8b4521" stroke-width="3.1" stroke-linejoin="round"/>
+<circle cx="193.0" cy="267.03" r="3.6" fill="#ffffff" stroke="#8b4521" stroke-width="2"/>
+<text x="202.0" y="287.03" text-anchor="start" font-size="14" fill="#8b4521">−1.08</text>
+<circle cx="292.0" cy="232.03" r="3.6" fill="#ffffff" stroke="#8b4521" stroke-width="2"/>
+<text x="301.0" y="252.03" text-anchor="start" font-size="14" fill="#8b4521">−0.86</text>
+<circle cx="391.0" cy="208.69" r="3.6" fill="#ffffff" stroke="#8b4521" stroke-width="2"/>
+<text x="400.0" y="228.69" text-anchor="start" font-size="14" fill="#8b4521">−0.72</text>
+<circle cx="490.0" cy="192.02" r="3.6" fill="#ffffff" stroke="#8b4521" stroke-width="2"/>
+<text x="499.0" y="212.02" text-anchor="start" font-size="14" fill="#8b4521">−0.62</text>
+<circle cx="589.0" cy="179.52" r="3.6" fill="#ffffff" stroke="#8b4521" stroke-width="2"/>
+<text x="598.0" y="199.52" text-anchor="start" font-size="14" fill="#8b4521">−0.54</text>
+<text x="30" y="222" text-anchor="middle" font-size="16" fill="#243840" transform="rotate(-90 30 222)">∂<tspan font-size="11" dy="-6">2</tspan><tspan dy="6">​</tspan>V<tspan font-size="11" dy="3">BE</tspan><tspan dy="-3">​</tspan>/∂T<tspan font-size="11" dy="-6">2</tspan><tspan dy="6">​</tspan> (μV/K<tspan font-size="11" dy="-6">2</tspan><tspan dy="6">​</tspan>)</text>
+<text x="391" y="400" text-anchor="middle" font-size="17" fill="#243840">Temperature T (K)</text>
+<text x="94" y="434" text-anchor="start" font-size="14" fill="#304853">Always negative, so V<tspan font-size="11" dy="3">BE</tspan><tspan dy="-3">​</tspan>(T) is concave down. The magnitude falls as 1/T.</text>
+<text x="94" y="459" text-anchor="start" font-size="14" fill="#304853">The V<tspan font-size="11" dy="3">BE</tspan><tspan dy="-3">​</tspan> and E<tspan font-size="11" dy="3">g</tspan><tspan dy="-3">​</tspan> terms cancel, so the curve does not depend on the value of V<tspan font-size="11" dy="3">BE</tspan><tspan dy="-3">​</tspan>.</text>
+</g>
+</svg>

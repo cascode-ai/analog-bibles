@@ -8,3 +8,5 @@ $t_2 - t_1 = \dfrac{2\pi - \phi_0}{2\pi(f_H - f_L)} = \dfrac{1 - \phi_0/2\pi}{f_
 - 任何 $t_2 - t_1 = (2\pi k - \phi_0)/[2\pi(f_H - f_L)]$（k = 1, 2, …）也都可以；k = 1 给出最小值。
 - 用时间偏差 $\Delta t = \phi_0/(2\pi f_H)$ 表示：$t_2 - t_1 = (1/f_H - \Delta t)\,f_H/(f_H - f_L)$。
 - 作为比较，提高频率（如图所示）只需获得 $\phi_0$ 的相位。
+
+![VCO 在 t_1 到 t_2 之间减速时的 V_CK、V_out 与 V_cont](/q/R649/solution-curves.zh.svg)

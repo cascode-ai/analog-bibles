@@ -75,6 +75,8 @@ Take $V_{OD} = 0.5$ V and $\lambda = 0.1\ \mathrm{V^{-1}}$ ($\lambda V_{OD} = 0.
 
 The intrinsic gain collapses as soon as the device enters triode, because $g_m$ falls in proportion to $V_{DS}$ and $r_O$ falls toward $R_{on}$ at the same time; this is why amplifying devices are kept in saturation.
 
+![g_m, r_O and g_m r_O versus V_DS across triode and saturation](/q/R421/solution-curves.svg)
+
 ### Result
 
 **Triode region** ($V_{DS} < V_{OD}$):

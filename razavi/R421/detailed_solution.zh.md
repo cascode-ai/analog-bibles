@@ -75,6 +75,8 @@ $$\frac{1}{r_O} = \beta(V_{OD} - V_{DS})(1 + \lambda V_{DS}) + \lambda\beta\left
 
 器件一进入线性区，本征增益就急剧下降，因为 $g_m$ 与 $V_{DS}$ 成正比地下降，同时 $r_O$ 向 $R_{on}$ 下降；这就是放大器件必须保持在饱和区的原因。
 
+![线性区与饱和区内 g_m、r_O 及 g_m r_O 随 V_DS 的变化](/q/R421/solution-curves.zh.svg)
+
 ### 结果
 
 **线性区**（$V_{DS} < V_{OD}$）：
