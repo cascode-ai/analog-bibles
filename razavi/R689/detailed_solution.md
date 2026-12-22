@@ -97,6 +97,8 @@ At $V_{in} = V_M$ this gives $V_{out} = V_M - 0.7$, the bottom of the vertical s
 
 For $r = 1$ the curve is point-symmetric about $(1.45\ \mathrm{V},\ 1.5\ \mathrm{V})$.
 
+![Inverter V_out and normalized current versus V_in for the target and thicker oxide](/q/R689/solution-curves.svg)
+
 ### Step 6 — Comparison with the target oxide thickness
 
 Every relation that determined $V_{out}$ in Steps 2–5 either had $C_{ox}$ as a common factor of both sides of $I_{D1} = I_{D2}$ or did not involve $C_{ox}$. Hence, with the thick oxide:

@@ -104,6 +104,8 @@ Break points: target $V_{in,B} = 0.7 + 2.2/3 = 1.433$ V ($V_{out} = 0.733$ V); n
 
 **Sketch.** The target curve is flat at 2.2 V until 0.7 V, then falls linearly with slope $-A$, bends at 1.43 V and flattens to 0.22 V. The no-implant curve starts at 2.0 V at $V_{in} = 0$, immediately falls with the same slope $-A$, bends at 0.67 V and flattens to about 0.15 V. The whole active region has moved down and to the left.
 
+![V_out versus V_in with and without the threshold-adjust implant](/q/R690/solution-curves.svg)
+
 ### Step 7 — Practical consequence
 
 The gain in the active region is unchanged, but the operating point at a given input bias is very different. An input biased at $V_{in} = 1.0$ V, in the middle of the target's linear region ($V_{out} = 1.6$ V), drives the no-implant circuit deep into triode ($V_{out} = 0.4$ V), where the gain is small, and with a much larger current, since $M_1$ has 1.0 V of overdrive instead of 0.3 V. The usable input range moves down by about 0.7 V.

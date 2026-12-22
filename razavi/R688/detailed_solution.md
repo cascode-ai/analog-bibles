@@ -121,6 +121,8 @@ $$
 
 The sketch is a flat level at 2.2 V, a straight fall of slope $-A$ from $V_{in} = 0.7$ V, a smooth bend at $V_{in,B}$, and a tail flattening to a few hundred millivolts.
 
+![V_out and normalized current versus V_in for the target and thicker oxide](/q/R688/solution-curves.svg)
+
 ### Step 7 — Comparison with the target oxide thickness
 
 Every equation that set $V_{out}$ (Steps 2–5) contains $C_{ox}$ either not at all or as a common factor of both sides of $I_{D1} = I_{D2}$. So the 2.2 V plateau, the turn-on point $V_{in} = 0.7$ V, the slope $-A$, the break point $V_{in,B}$ and the low level at $V_{in} = 3$ V are **all unchanged**: the thick-oxide curve lies exactly on top of the target curve.
