@@ -23,7 +23,7 @@ With $v_i=0$, $v_{be}=0$ and the controlled-source current vanishes. The collect
 
 ## Grading notes
 
-- +2 for $R_i\approx 104\ \Omega$ (100–106 Ω, with $1/g_m=104\ \Omega$ accepted), $G_m\approx 9.6\ \mathrm{mA/V}$, and $R_o=10\ \mathrm{k\Omega}$.
-- +1 for a small slip in one value.
-- 0 for two of the three values correct.
+- +2 for $R_i\approx 104\ \Omega$ (100–106 Ω, with $1/g_m=104\ \Omega$ accepted), $G_m\approx 9.6\ \mathrm{mA/V}$, and $R_o=10\ \mathrm{k\Omega}$. $G_m=-g_m\approx-9.6\ \mathrm{mA/V}$ is equivalent when $i_o$ is stated as entering the collector, and also earns +2.
+- +1 if two results are correct and the third uses the correct expression with only an arithmetic or unit-conversion slip, or if the only error is the sign of $G_m$: $-g_m$ given without a stated current direction, or a sign that contradicts the stated direction.
+- 0 if two results are correct and the third is missing or uses an incorrect expression not listed under −2.
 - −2 for asserting as fact that $R_i=r_\pi$ (20.8 kΩ) or $R_i=(\beta_0+1)/g_m$, that $G_m=\alpha_0g_m/\beta_0$ or a similar expression (where $\alpha_0=\beta_0/(\beta_0+1)$), or that $R_o$ differs from $R_C$ with $r_o$ neglected.
