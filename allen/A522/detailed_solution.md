@@ -11,7 +11,7 @@ An $N$-bit converter has $2^N$ output codes. Adjacent codes are separated by a d
 Number the comparators $c_1$ (tap $0.125V_{REF}$, bottom) to $c_7$ (tap $0.875V_{REF}$, top). The tap drives the + input and $V^*_{in}$ the − input, so
 
 $$
-c_k=1\iff V^*_{in}<V_{tap,k}=\frac{2k-1}{16}\,V_{REF}.
+c_k=1\iff V^*_{in}<V_{tap,k}=\frac{k}{8}\,V_{REF}.
 $$
 
 For output code $n$ ($V^*_{in}$ above $n$ taps), $c_1\dots c_n=0$ and $c_{n+1}\dots c_7=1$: an inverted thermometer code with a single 0→1 boundary between $c_n$ and $c_{n+1}$.
@@ -56,6 +56,8 @@ $$
 $$
 
 For example, the MSB is 1 for codes 4 to 7, which are exactly the codes with $V^*_{in}$ above the $0.5V_{REF}$ tap, i.e. $c_4=0$.
+
+![Encoder logic diagram with transition detectors and three OR gates](/q/A522/solution-drawing.svg)
 
 ### Step 4 — Check
 

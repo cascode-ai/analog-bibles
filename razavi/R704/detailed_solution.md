@@ -84,6 +84,8 @@ fingers:      G1  G2    G2  G1    G1  G2    G2  G1    G1  G2    G2  G1
 
 **Why unconnected x regions are fine.** The six separate x regions make six identical cascode branches in parallel with the same gate voltages and output, so their x nodes sit at the same potential and a wire between them would carry no current: the structure is one cascode with $W/L = 100/0.5$ per device. (Contacting the x regions and strapping them in metal would also work, but the contacts force wider diffusions and add metal capacitance at the cascode node.) The merging changes only parasitic capacitances, not the bias currents.
 
+![Top view of the interdigitated cascode layout with merged x regions and shared drains](/q/R704/solution-drawing.svg)
+
 ### Step 5 — How much capacitance is saved
 
 With $E_c$ the length of a contacted diffusion and $E_{min} < E_c$ the minimum poly-to-poly spacing:

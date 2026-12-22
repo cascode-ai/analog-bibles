@@ -17,6 +17,8 @@ Sequence (masked steps numbered):
 
 For comparison, the same two-metal flow in CMOS adds the n-well mask and the S/D (n+/p+) mask, for 9 masks.
 
+![Nine cross sections of the NMOS-only two-metal process with the mask used at each step](/q/R686/solution-drawing.svg)
+
 ## Grading notes
 
 +2: a count of 7 (or 6, stated as excluding the pad-opening/passivation mask) with the correct list: active, poly, contact, metal 1, via, metal 2 (+ pad). The answer must recognize that no n-well mask is needed and that the n+ S/D implant can be done without a mask because the S/D regions are self-aligned to the gate and the field oxide (a threshold-adjust implant, if mentioned, is also blanket; not mentioning it is not an error). A short sequence sketch is expected. An answer that first lists a conventional flow with an n+ select mask but then states 6 (or 7 with pad openings) as the minimum, explaining why the n+ mask can be dropped, earns +2.

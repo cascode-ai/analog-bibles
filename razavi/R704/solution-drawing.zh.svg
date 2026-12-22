@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="560" viewBox="0 0 740 560" role="img" aria-labelledby="title desc">
+<title id="title">折叠式共源共栅版图  R704</title>
+<desc id="desc">一条有源区上有 12 根竖直栅指，顺序为 S G1 x G2 D G2 x G1 S 重复三次。x 区无接触孔且最窄，D 区由两根 G2 共用，两端为接地的 S。G1 在下方汇流，G2 在上方汇流。</desc>
+<rect width="740" height="560" fill="#ffffff"/>
+<g font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#243840">
+<text x="94" y="39" font-size="21" font-weight="600">折叠式共源共栅版图  R704</text>
+<text x="94" y="64" font-size="13.5">俯视图，不按比例；每个器件 6 指，每指 16.7 μm/0.5 μm</text>
+<rect x="94" y="196" width="542" height="140" fill="#cfe6c4" stroke="#6f9c5c" stroke-width="1.4"/>
+<rect x="166" y="158" width="398" height="13" fill="#d0685c" stroke="none" stroke-width="1"/>
+<rect x="138" y="361" width="454" height="13" fill="#d0685c" stroke="none" stroke-width="1"/>
+<rect x="166" y="158" width="11" height="190" fill="#d0685c" stroke="none" stroke-width="1"/>
+<rect x="221" y="158" width="11" height="190" fill="#d0685c" stroke="none" stroke-width="1"/>
+<rect x="332" y="158" width="11" height="190" fill="#d0685c" stroke="none" stroke-width="1"/>
+<rect x="387" y="158" width="11" height="190" fill="#d0685c" stroke="none" stroke-width="1"/>
+<rect x="498" y="158" width="11" height="190" fill="#d0685c" stroke="none" stroke-width="1"/>
+<rect x="553" y="158" width="11" height="190" fill="#d0685c" stroke="none" stroke-width="1"/>
+<rect x="138" y="184" width="11" height="190" fill="#d0685c" stroke="none" stroke-width="1"/>
+<rect x="249" y="184" width="11" height="190" fill="#d0685c" stroke="none" stroke-width="1"/>
+<rect x="304" y="184" width="11" height="190" fill="#d0685c" stroke="none" stroke-width="1"/>
+<rect x="415" y="184" width="11" height="190" fill="#d0685c" stroke="none" stroke-width="1"/>
+<rect x="470" y="184" width="11" height="190" fill="#d0685c" stroke="none" stroke-width="1"/>
+<rect x="581" y="184" width="11" height="190" fill="#d0685c" stroke="none" stroke-width="1"/>
+<rect x="106" y="404" width="518" height="16" fill="#5b86b8" stroke="none" stroke-width="1" fill-opacity="0.55"/>
+<rect x="189" y="112" width="352" height="16" fill="#5b86b8" stroke="none" stroke-width="1" fill-opacity="0.55"/>
+<rect x="106" y="204" width="20" height="200" fill="#5b86b8" stroke="none" stroke-width="1" fill-opacity="0.55"/>
+<rect x="272" y="204" width="20" height="200" fill="#5b86b8" stroke="none" stroke-width="1" fill-opacity="0.55"/>
+<rect x="438" y="204" width="20" height="200" fill="#5b86b8" stroke="none" stroke-width="1" fill-opacity="0.55"/>
+<rect x="604" y="204" width="20" height="200" fill="#5b86b8" stroke="none" stroke-width="1" fill-opacity="0.55"/>
+<rect x="189" y="128" width="20" height="200" fill="#5b86b8" stroke="none" stroke-width="1" fill-opacity="0.55"/>
+<rect x="355" y="128" width="20" height="200" fill="#5b86b8" stroke="none" stroke-width="1" fill-opacity="0.55"/>
+<rect x="521" y="128" width="20" height="200" fill="#5b86b8" stroke="none" stroke-width="1" fill-opacity="0.55"/>
+<rect x="111.5" y="211.0" width="9" height="9" fill="#1f2d35" stroke="none" stroke-width="1"/>
+<rect x="111.5" y="236.5" width="9" height="9" fill="#1f2d35" stroke="none" stroke-width="1"/>
+<rect x="111.5" y="287.5" width="9" height="9" fill="#1f2d35" stroke="none" stroke-width="1"/>
+<rect x="111.5" y="313.0" width="9" height="9" fill="#1f2d35" stroke="none" stroke-width="1"/>
+<rect x="277.5" y="211.0" width="9" height="9" fill="#1f2d35" stroke="none" stroke-width="1"/>
+<rect x="277.5" y="236.5" width="9" height="9" fill="#1f2d35" stroke="none" stroke-width="1"/>
+<rect x="277.5" y="287.5" width="9" height="9" fill="#1f2d35" stroke="none" stroke-width="1"/>
+<rect x="277.5" y="313.0" width="9" height="9" fill="#1f2d35" stroke="none" stroke-width="1"/>
+<rect x="443.5" y="211.0" width="9" height="9" fill="#1f2d35" stroke="none" stroke-width="1"/>
+<rect x="443.5" y="236.5" width="9" height="9" fill="#1f2d35" stroke="none" stroke-width="1"/>
+<rect x="443.5" y="287.5" width="9" height="9" fill="#1f2d35" stroke="none" stroke-width="1"/>
+<rect x="443.5" y="313.0" width="9" height="9" fill="#1f2d35" stroke="none" stroke-width="1"/>
+<rect x="609.5" y="211.0" width="9" height="9" fill="#1f2d35" stroke="none" stroke-width="1"/>
+<rect x="609.5" y="236.5" width="9" height="9" fill="#1f2d35" stroke="none" stroke-width="1"/>
+<rect x="609.5" y="287.5" width="9" height="9" fill="#1f2d35" stroke="none" stroke-width="1"/>
+<rect x="609.5" y="313.0" width="9" height="9" fill="#1f2d35" stroke="none" stroke-width="1"/>
+<rect x="194.5" y="211.0" width="9" height="9" fill="#1f2d35" stroke="none" stroke-width="1"/>
+<rect x="194.5" y="236.5" width="9" height="9" fill="#1f2d35" stroke="none" stroke-width="1"/>
+<rect x="194.5" y="287.5" width="9" height="9" fill="#1f2d35" stroke="none" stroke-width="1"/>
+<rect x="194.5" y="313.0" width="9" height="9" fill="#1f2d35" stroke="none" stroke-width="1"/>
+<rect x="360.5" y="211.0" width="9" height="9" fill="#1f2d35" stroke="none" stroke-width="1"/>
+<rect x="360.5" y="236.5" width="9" height="9" fill="#1f2d35" stroke="none" stroke-width="1"/>
+<rect x="360.5" y="287.5" width="9" height="9" fill="#1f2d35" stroke="none" stroke-width="1"/>
+<rect x="360.5" y="313.0" width="9" height="9" fill="#1f2d35" stroke="none" stroke-width="1"/>
+<rect x="526.5" y="211.0" width="9" height="9" fill="#1f2d35" stroke="none" stroke-width="1"/>
+<rect x="526.5" y="236.5" width="9" height="9" fill="#1f2d35" stroke="none" stroke-width="1"/>
+<rect x="526.5" y="287.5" width="9" height="9" fill="#1f2d35" stroke="none" stroke-width="1"/>
+<rect x="526.5" y="313.0" width="9" height="9" fill="#1f2d35" stroke="none" stroke-width="1"/>
+<text x="116.0" y="271.0" text-anchor="middle" font-size="15" fill="#ffffff" font-weight="700">S</text>
+<text x="157.5" y="271.0" text-anchor="middle" font-size="13.5" fill="#243840" font-weight="700">x</text>
+<text x="199.0" y="271.0" text-anchor="middle" font-size="15" fill="#ffffff" font-weight="700">D</text>
+<text x="240.5" y="271.0" text-anchor="middle" font-size="13.5" fill="#243840" font-weight="700">x</text>
+<text x="282.0" y="271.0" text-anchor="middle" font-size="15" fill="#ffffff" font-weight="700">S</text>
+<text x="323.5" y="271.0" text-anchor="middle" font-size="13.5" fill="#243840" font-weight="700">x</text>
+<text x="365.0" y="271.0" text-anchor="middle" font-size="15" fill="#ffffff" font-weight="700">D</text>
+<text x="406.5" y="271.0" text-anchor="middle" font-size="13.5" fill="#243840" font-weight="700">x</text>
+<text x="448.0" y="271.0" text-anchor="middle" font-size="15" fill="#ffffff" font-weight="700">S</text>
+<text x="489.5" y="271.0" text-anchor="middle" font-size="13.5" fill="#243840" font-weight="700">x</text>
+<text x="531.0" y="271.0" text-anchor="middle" font-size="15" fill="#ffffff" font-weight="700">D</text>
+<text x="572.5" y="271.0" text-anchor="middle" font-size="13.5" fill="#243840" font-weight="700">x</text>
+<text x="614.0" y="271.0" text-anchor="middle" font-size="15" fill="#ffffff" font-weight="700">S</text>
+<text x="646" y="125" text-anchor="start" font-size="15" fill="#243840">V<tspan font-size="11" dy="3">out</tspan><tspan dy="-3">​</tspan></text>
+<text x="646" y="170" text-anchor="start" font-size="15" fill="#243840">G<tspan font-size="11" dy="3">2</tspan><tspan dy="-3">​</tspan>: V<tspan font-size="11" dy="3">b</tspan><tspan dy="-3">​</tspan></text>
+<text x="646" y="373" text-anchor="start" font-size="15" fill="#243840">G<tspan font-size="11" dy="3">1</tspan><tspan dy="-3">​</tspan>: V<tspan font-size="11" dy="3">in</tspan><tspan dy="-3">​</tspan></text>
+<text x="646" y="417" text-anchor="start" font-size="15" fill="#243840">GND</text>
+<line x1="80" y1="196" x2="80" y2="336" stroke="#354b56" stroke-width="1.3"/>
+<line x1="75" y1="196" x2="85" y2="196" stroke="#354b56" stroke-width="1.3"/>
+<line x1="75" y1="336" x2="85" y2="336" stroke="#354b56" stroke-width="1.3"/>
+<text x="68" y="266.0" text-anchor="middle" font-size="13.5" fill="#243840" transform="rotate(-90 68 266.0)">16.7 μm</text>
+<rect x="94" y="441" width="16" height="13" fill="#cfe6c4" stroke="#8fa0a9" stroke-width="0.7"/>
+<text x="117" y="453" text-anchor="start" font-size="13.5" fill="#304853">有源区</text>
+<rect x="224" y="441" width="16" height="13" fill="#d0685c" stroke="#8fa0a9" stroke-width="0.7"/>
+<text x="247" y="453" text-anchor="start" font-size="13.5" fill="#304853">多晶硅栅</text>
+<rect x="354" y="441" width="16" height="13" fill="#5b86b8" stroke="#8fa0a9" stroke-width="0.7" fill-opacity="0.55"/>
+<text x="377" y="453" text-anchor="start" font-size="13.5" fill="#304853">金属</text>
+<rect x="484" y="441" width="16" height="13" fill="#1f2d35" stroke="#8fa0a9" stroke-width="0.7"/>
+<text x="507" y="453" text-anchor="start" font-size="13.5" fill="#304853">接触孔</text>
+<text x="94" y="488" text-anchor="start" font-size="14" fill="#304853">x：M<tspan font-size="11" dy="3">1</tspan><tspan dy="-3">​</tspan> 漏极与 M<tspan font-size="11" dy="3">2</tspan><tspan dy="-3">​</tspan> 源极合并，不打接触孔，取最小间距，结电容最小。</text>
+<text x="94" y="513" text-anchor="start" font-size="14" fill="#304853">D：每个输出漏区由两根 G<tspan font-size="11" dy="3">2</tspan><tspan dy="-3">​</tspan> 共用，漏区面积减半；两端都是接地的 S。</text>
+<text x="94" y="538" text-anchor="start" font-size="14" fill="#304853">R<tspan font-size="11" dy="3">G</tspan><tspan dy="-3">​</tspan> ≈ 333/6<tspan font-size="11" dy="-6">2</tspan><tspan dy="6">​</tspan> = 9.3 Ω &lt; 10 Ω（分布模型，单端接触）。</text>
+</g>
+</svg>
