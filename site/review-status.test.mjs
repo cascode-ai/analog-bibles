@@ -103,7 +103,7 @@ test("approvals on/after AGENT_REQUIRED_AFTER require both human reviewer and ag
 
   // Legacy approvals with an explicit valid agent field are also accepted; blank agent is rejected.
   assert.deepEqual(
-    evaluateReview({ ...approved, humanApproval: { ...approved.humanApproval, agent: "Claude Opus 5.6 [max]" } }, hashes),
+    evaluateReview({ ...approved, humanApproval: { ...approved.humanApproval, agent: "Claude Opus 5.6 [extra]" } }, hashes),
     { status: "APPROVED", errors: [] }
   );
   assert.equal(
