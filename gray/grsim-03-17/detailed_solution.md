@@ -68,8 +68,10 @@ $$
 R_{SX1}=\frac1{(1.5\times10^{6}\ \mathrm{V/m})(200\ \mu\mathrm{A/V^2})(300\ \mu\mathrm m)}=11.1\ \Omega,\qquad R_{SX2}=\frac{300}{20}R_{SX1}=167\ \Omega .
 $$
 
+Because inserting $R_{SX1}$ and $R_{SX2}$ shifts the self-consistent bias point upward by about 45 mV, $V_I$ must be re-found from a second dc sweep so that $V_O=V_I$ still holds (leaving $V_I$ at $0.9793$ V after adding $R_{SX}$ drives $Q_1$ into cutoff). The deck below runs the nominal case first ($R_{S1}=R_{S2}=1\ \mu\Omega$, $V_I=0.979317$ V) and then uses `alter` to insert $R_{S1}=11.11\ \Omega$, $R_{S2}=166.7\ \Omega$, and the re-biased $V_I=1.024240$ V:
+
 ```spice
-* grsim-03-17 BiCMOS amplifier (velocity saturation: RS1 = 11.11, RS2 = 166.7)
+* grsim-03-17 BiCMOS amplifier (nominal, then with velocity-saturation RSX)
 VCC vcc 0 5
 VI  vi  0 0.979317
 RL1 vcc d1 1k
@@ -87,6 +89,16 @@ RF  vi o 30k
 .model nch nmos level=1 kp=200u vto=0.6 lambda=0
 .model npn npn is=1e-16 bf=100
 .control
+* Nominal (RS1 = RS2 = 1u, VI = 0.979317 V for VO = VI)
+op
+print v(o) v(x) v(c1) @m1[id] @q1[ic] @q3[ic]
+tf v(o) VI
+print all
+
+* With velocity saturation (RS1 = 11.11, RS2 = 166.7, VI re-biased for VO = VI)
+alter RS1 = 11.11
+alter RS2 = 166.7
+alter VI  = 1.024240
 op
 print v(o) v(x) v(c1) @m1[id] @q1[ic] @q3[ic]
 tf v(o) VI

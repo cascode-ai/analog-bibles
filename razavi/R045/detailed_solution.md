@@ -30,11 +30,11 @@ The curve has the same form for every $I_D$; a larger current scales it up in pr
 
 Take, for illustration, $I_D = 0.5$ mA and $\mu_nC_{ox} = 134\ \mu\mathrm{A/V^2}$:
 
-$$\frac{2I_D}{\mu_nC_{ox}} = \frac{2\times0.5\times10^{-3}\ \mathrm{A}}{134\times10^{-6}\ \mathrm{A/V^2}} = 7.46\ \mathrm{V^2}, \qquad \frac{W}{L} = \frac{7.46\ \mathrm{V^2}}{V_{ov}^2} .$$
+$$\frac{2I_D}{\mu_nC_{ox}} = \frac{2\times0.5\times10^{-3}\ \mathrm{A}}{134\times10^{-6}\ \mathrm{A/V^2}} \approx 7.463\ \mathrm{V^2}, \qquad \frac{W}{L} \approx \frac{7.463\ \mathrm{V^2}}{V_{ov}^2} .$$
 
 For example, at $V_{ov} = 0.2$ V:
 
-$$\frac{W}{L} = \frac{7.46\ \mathrm{V^2}}{(0.2\ \mathrm{V})^2} = \frac{7.46}{0.04} = 186.6 .$$
+$$\frac{W}{L} \approx \frac{7.463\ \mathrm{V^2}}{(0.2\ \mathrm{V})^2} = \frac{7.463}{0.04} \approx 186.6 .$$
 
 Repeating for other overdrives:
 
@@ -57,7 +57,7 @@ Design meaning. A small overdrive gives a small $V_{DS,min} = V_{ov}$ (good for 
 
 $$\frac{W}{L} = \frac{2I_D}{\mu_nC_{ox}\,(V_{GS} - V_{TH})^2} \propto \frac{1}{(V_{GS} - V_{TH})^2}$$
 
-The plot is a decreasing, convex, hyperbola-like curve. It rises without bound as $V_{GS} - V_{TH} \to 0$, approaches zero for large overdrive, and is a straight line of slope $-2$ on log–log axes. Halving the overdrive quadruples $W/L$. Example ($I_D = 0.5$ mA, $\mu_nC_{ox} = 134\ \mu\mathrm{A/V^2}$): $W/L \approx 186$, 46.6 and 7.5 at $V_{GS} - V_{TH} = 0.2$, 0.4 and 1 V.
+The plot is a decreasing, convex, hyperbola-like curve. It rises without bound as $V_{GS} - V_{TH} \to 0$, approaches zero for large overdrive, and is a straight line of slope $-2$ on log–log axes. Halving the overdrive quadruples $W/L$. Example ($I_D = 0.5$ mA, $\mu_nC_{ox} = 134\ \mu\mathrm{A/V^2}$): $W/L \approx 186.6$, 46.6 and 7.5 at $V_{GS} - V_{TH} = 0.2$, 0.4 and 1 V.
 
 **Common mistake:** Drawing $W/L \propto 1/(V_{GS} - V_{TH})$, which is the constant-$g_m$ curve. With $I_D$ fixed the current depends on the square of the overdrive, so the exponent is $-2$.
 

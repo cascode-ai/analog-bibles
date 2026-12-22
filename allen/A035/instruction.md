@@ -1,4 +1,4 @@
-Consider the circuit in Fig. P2.4-5. Resistor $R_1$ is an n-well resistor with a nominal value of 10 kΩ when the voltage at both terminals is 2.5 V. The input voltage, $v_{in}$, is 2.5 V. Under these conditions, the value of $R_1$ is given as
+Consider the circuit in Fig. P2.4-5. Resistor $R_1$ is an n-well resistor with a nominal value of 10 kΩ when the voltage at both terminals is 0 V. The input voltage, $v_{in}$, is 2.5 V. Under these conditions, the value of $R_1$ is given as
 
 $$R_1 = R_{nom}\left[1 + K\left(\frac{v_{in} + v_{out}}{2}\right)\right]$$
 

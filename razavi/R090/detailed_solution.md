@@ -76,7 +76,7 @@ In triode, define $V_{ov}=V_{in}-I_DR_S-V_{TH}(I_DR_S)$ and use $I_D=\beta(V_{ov
 
 $$V_{in}=I_DR_S+V_{TH}(I_DR_S)+\frac{I_D}{\beta V_{DS}}+\frac{V_{DS}}2,\qquad V_{DS}=V_{DD}-(R_D+R_S)I_D.$$
 
-Compute the output with $V_{out}=V_{DD}-I_DR_D$. For the Step 6 example, solving at $V_{in}=3$ V gives $I_D=0.9705$ mA and $V_{out}=1.0590$ V. The resulting $V_{DS}=0.0885$ V is below $V_{ov}\approx1.15$ V.
+Compute the output with $V_{out}=V_{DD}-I_DR_D$. For the Step 6 example, solving at $V_{in}=3$ V gives $I_D=0.9705$ mA and $V_{out}=1.0590$ V. The resulting $V_{DS}=0.0885$ V is below $V_{ov}\approx1.14$ V.
 
 In triode the channel conductance $g_{ds} = \beta(V_{GS} - V_{TH} - V_{DS})$ adds a term $g_{ds}(v_{out} - v_s)$ to the device current, and with $g_m = \beta V_{DS}$,
 

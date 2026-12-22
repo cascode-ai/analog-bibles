@@ -30,11 +30,11 @@ $$\frac{d(W/L)}{dV_{ov}} = -\frac{4I_D}{\mu_nC_{ox}V_{ov}^3} = -2\,\frac{W/L}{V_
 
 为便于说明，取 $I_D = 0.5$ mA，$\mu_nC_{ox} = 134\ \mu\mathrm{A/V^2}$：
 
-$$\frac{2I_D}{\mu_nC_{ox}} = \frac{2\times0.5\times10^{-3}\ \mathrm{A}}{134\times10^{-6}\ \mathrm{A/V^2}} = 7.46\ \mathrm{V^2}, \qquad \frac{W}{L} = \frac{7.46\ \mathrm{V^2}}{V_{ov}^2} .$$
+$$\frac{2I_D}{\mu_nC_{ox}} = \frac{2\times0.5\times10^{-3}\ \mathrm{A}}{134\times10^{-6}\ \mathrm{A/V^2}} \approx 7.463\ \mathrm{V^2}, \qquad \frac{W}{L} \approx \frac{7.463\ \mathrm{V^2}}{V_{ov}^2} .$$
 
 例如，在 $V_{ov} = 0.2$ V 时：
 
-$$\frac{W}{L} = \frac{7.46\ \mathrm{V^2}}{(0.2\ \mathrm{V})^2} = \frac{7.46}{0.04} = 186.6 .$$
+$$\frac{W}{L} \approx \frac{7.463\ \mathrm{V^2}}{(0.2\ \mathrm{V})^2} = \frac{7.463}{0.04} \approx 186.6 .$$
 
 对其他过驱动电压重复计算：
 
@@ -57,7 +57,7 @@ $$\frac{W}{L} = \frac{7.46\ \mathrm{V^2}}{(0.2\ \mathrm{V})^2} = \frac{7.46}{0.0
 
 $$\frac{W}{L} = \frac{2I_D}{\mu_nC_{ox}\,(V_{GS} - V_{TH})^2} \propto \frac{1}{(V_{GS} - V_{TH})^2}$$
 
-曲线单调下降、向上凹，形状类似双曲线。当 $V_{GS} - V_{TH} \to 0$ 时它无限增大，过驱动电压很大时趋近于零，在对数-对数坐标中是斜率为 $-2$ 的直线。过驱动电压减半，$W/L$ 变为原来的四倍。示例（$I_D = 0.5$ mA，$\mu_nC_{ox} = 134\ \mu\mathrm{A/V^2}$）：在 $V_{GS} - V_{TH} = 0.2$、0.4 和 1 V 时，$W/L \approx 186$、46.6 和 7.5。
+曲线单调下降、向上凹，形状类似双曲线。当 $V_{GS} - V_{TH} \to 0$ 时它无限增大，过驱动电压很大时趋近于零，在对数-对数坐标中是斜率为 $-2$ 的直线。过驱动电压减半，$W/L$ 变为原来的四倍。示例（$I_D = 0.5$ mA，$\mu_nC_{ox} = 134\ \mu\mathrm{A/V^2}$）：在 $V_{GS} - V_{TH} = 0.2$、0.4 和 1 V 时，$W/L \approx 186.6$、46.6 和 7.5。
 
 **常见错误：** 画成 $W/L \propto 1/(V_{GS} - V_{TH})$，这是 $g_m$ 恒定时的曲线。$I_D$ 固定时，电流取决于过驱动电压的平方，因此指数为 $-2$。
 

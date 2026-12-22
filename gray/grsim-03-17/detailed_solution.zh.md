@@ -68,8 +68,10 @@ $$
 R_{SX1}=\frac1{(1.5\times10^{6}\ \mathrm{V/m})(200\ \mu\mathrm{A/V^2})(300\ \mu\mathrm m)}=11.1\ \Omega,\qquad R_{SX2}=\frac{300}{20}R_{SX1}=167\ \Omega .
 $$
 
+加入 $R_{SX1}$ 和 $R_{SX2}$ 会使自洽工作点上移约 45 mV，因此需要重新对 $V_I$ 做直流扫描以维持 $V_O=V_I$（若加入 $R_{SX}$ 后仍保留 $V_I=0.9793$ V，$Q_1$ 会进入截止区）。下面的网表先运行标称情况（$R_{S1}=R_{S2}=1\ \mu\Omega$，$V_I=0.979317$ V），再通过 `alter` 填入 $R_{S1}=11.11\ \Omega$、$R_{S2}=166.7\ \Omega$ 与重新偏置后的 $V_I=1.024240$ V：
+
 ```spice
-* grsim-03-17 BiCMOS amplifier (velocity saturation: RS1 = 11.11, RS2 = 166.7)
+* grsim-03-17 BiCMOS amplifier (nominal, then with velocity-saturation RSX)
 VCC vcc 0 5
 VI  vi  0 0.979317
 RL1 vcc d1 1k
@@ -87,6 +89,16 @@ RF  vi o 30k
 .model nch nmos level=1 kp=200u vto=0.6 lambda=0
 .model npn npn is=1e-16 bf=100
 .control
+* Nominal (RS1 = RS2 = 1u, VI = 0.979317 V for VO = VI)
+op
+print v(o) v(x) v(c1) @m1[id] @q1[ic] @q3[ic]
+tf v(o) VI
+print all
+
+* With velocity saturation (RS1 = 11.11, RS2 = 166.7, VI re-biased for VO = VI)
+alter RS1 = 11.11
+alter RS2 = 166.7
+alter VI  = 1.024240
 op
 print v(o) v(x) v(c1) @m1[id] @q1[ic] @q3[ic]
 tf v(o) VI

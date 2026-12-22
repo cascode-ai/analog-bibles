@@ -34,7 +34,7 @@ For comparison, a self-consistent small-signal solution that also includes the T
 
 ## Grading notes
 
-- +2. Obtain an SNR of about 1,400–1,600 (about 63–64 dB) using the hand model, or about 1.80×10^3 (65.1 dB) with a self-consistent full Table 2.1 input-device model. Both self-consistent models receive full credit.
+- +2. Obtain an SNR of about 1,400–1,600 (about 63–64 dB) using the hand model, or about $1.80\times10^3$ (65.1 dB) with a self-consistent full Table 2.1 input-device model. Both self-consistent models receive full credit.
 - +1. Use the correct method with one slip and a result within ±25%, or report the linear ratio and dB conversion inconsistently.
 - 0. Give the correct differential gain and conversion formula with a major numerical error, or calculate only the CMRR.
 - -2. Assert a noise gain based on the symmetric pair's single-ended common-mode gain $R_D/(2R_{SS})$, use a wrong formula for $R_{SS}$ such as $\lambda/I_D$, or claim the output SNR equals the input ratio of 0.1.

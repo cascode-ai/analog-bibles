@@ -20,7 +20,7 @@ $$
 V_{BE}=V_t\ln\frac{I_C}{I_s}=(25.9\ \mathrm{mV})\ln\frac{33\ \mathrm{mA}}{10\ \mathrm{fA}}=0.75\ \mathrm V,\qquad V_b=1.75\ \mathrm V .
 $$
 
-MPS must stay saturated with its source at 2 V. Its overdrive is $\sqrt{2(0.59\ \mathrm{mA})/(50\ \mu\mathrm{A/V^2}\cdot400)}=0.24$ V, so the base can rise to about 1.76 V; this sets the positive limit near +1 V. At $v_{OUT}=-1$ V, M2 ($V_{DS}=1$ V, above its $V_{DSAT}=0.95$ V) sinks its 22.5 mA, the load returns 10 mA, and Q1 still conducts 12.5 mA. The negative limit is therefore lower: M2 has to leave saturation, near −1.5 V.
+MPS must stay saturated with its source at 2 V. Its overdrive is $\sqrt{2(0.59\ \mathrm{mA})/(50\ \mu\mathrm{A/V^2}\cdot400)}=0.24$ V, so the base can rise to about 1.76 V; this sets the positive limit near +1 V. At $v_{OUT}=-1$ V, M2 ($V_{DS}=1$ V, above its $V_{DSAT}=0.97$ V) sinks its 22.5 mA, the load returns 10 mA, and Q1 still conducts 12.5 mA. The negative limit is therefore lower: M2 has to leave saturation, near −1.5 V.
 
 ### Step 3 — Hand estimate of the gain
 

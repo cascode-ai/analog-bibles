@@ -25,7 +25,7 @@ For the illustrative values $V_{DD}=3\ \mathrm{V}$, $V_{TH}=0.7\ \mathrm{V}$, $I
 
 ## Conditional example: pre-step dc equilibrium
 
-Only this example assumes that the circuit was at a compliant dc equilibrium before the step. Then $I_{sat}=I_1$ and $K=V_{TH}+\sqrt{2I_1/\beta}$. All constant pre-step traces, numerical waveforms and final values in this section use that extra condition. The figures use $V_{DD}=3\ \mathrm{V}$, $V_{TH}=0.7\ \mathrm{V}$, $I_1=0.1\ \mathrm{mA}$, $\beta=1\ \mathrm{mA/V^2}$ and $C_2=1\ \mathrm{pF}$; the positive-step example additionally uses $V_0=1\ \mathrm{V}$.
+Only this example assumes that the circuit was at a compliant dc equilibrium before the step. Then $I_{sat}=I_1$ and $K=V_{TH}+\sqrt{2I_1/\beta}$. All constant pre-step traces, numerical waveforms and final values in this section use that extra condition. The figures use $V_{DD}=3\ \mathrm{V}$, $V_{TH}=0.7\ \mathrm{V}$, $I_1=0.1\ \mathrm{mA}$, $\beta=1\ \mathrm{mA/V^2}$ and $C_2=1\ \mathrm{pF}$, with the negative-step amplitude $V_0=V_{TH}=0.7\ \mathrm{V}$.
 
 
 Approach. Node X touches only the gate of $M_1$ and capacitor $C_1$, so the charge on $C_1$ cannot change and $V_X - V_Y$ stays equal to $V_{GS1}$. The negative input step is coupled fully to Y through $C_2$, and X follows. Then check the region of $M_1$ after the step: if it is still saturated, it still carries exactly $I_1$, no net current flows into $C_2$, and nothing moves afterwards.

@@ -73,3 +73,5 @@ V_{o,\mathrm{noise,pp}}&=|A_{CM-DM}|(100\ \mathrm{mV})\approx49.3\ \mu\mathrm V,
 $$
 
 幅度比换算为分贝得 $20\log_{10}(\mathrm{SNR})\approx63.45\ \mathrm{dB}$。作为核对，仅计入信号的差模分量时，$\mathrm{SNR}\approx(|A_{DM}|/|A_{CM-DM}|)(10/100)$，在所示精度下结果相同。
+
+作为对照，若自洽地计入表 2.1 的输入管参数 \(r_{O1,2}=20\ \mathrm{k\Omega}\) 和 \(g_{mb}\simeq0.713\ \mathrm{mS}\)，得到 \(|A_{DM}|\simeq6.67\)、\(|A_{CM-DM}|\simeq3.71\times10^{-4}\)、\(\mathrm{SNR}\simeq1.80\times10^3\)（65.1 dB）。该结果与手算模型结果同等接受。
