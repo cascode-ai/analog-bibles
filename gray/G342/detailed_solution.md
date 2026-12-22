@@ -51,7 +51,7 @@ $$
 V_o(t)=\pm26.9\ \mathrm{mV}\left(1-2e^{-t/\tau}\right),
 $$
 
-with $t$ measured from the switching instant. The 10–90% rise time is $2.2\tau=74\ \mu$s and the output is within 1% of its final value after $5\tau=0.17$ ms, so the demodulated waveform is a nearly ideal 200-Hz square wave.
+with $t$ measured from the switching instant. The 10–90% rise time is $2.2\tau=74\ \mu$s and after $5\tau=0.17$ ms the output is within 1% of the full swing from its final value, so the demodulated waveform is a nearly ideal 200-Hz square wave.
 
 ![Demodulated output: a 200-Hz square wave between +26.9 mV and −26.9 mV with fast exponential edges](/q/G342/solution-waveform.svg)
 
