@@ -3,7 +3,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
-import { evaluateReview, hashQuestion, scanReviews, REVIEW_SCOPE, AGENT_REQUIRED_AFTER } from "./review-status.mjs";
+import { evaluateReview, hashQuestion, reviewCredit, scanReviews, REVIEW_SCOPE, AGENT_REQUIRED_AFTER } from "./review-status.mjs";
 
 const files = ["instruction.md", "golden_solution.md", "detailed_solution.md", "instruction.zh.md", "figure-1.png"];
 function fixture(t) {
@@ -53,6 +53,21 @@ test("added/removed files and missing core content invalidate approval", (t) => 
   const missing = { ...hashes };
   delete missing["golden_solution.md"];
   assert.equal(evaluateReview({ ...approved, hashes: missing }, missing).status, "UNREVIEWED");
+});
+
+test("published names come from valid approvals and never include an email address", (t) => {
+  const { root, write, approved } = fixture(t);
+  const credit = (names) => reviewCredit({ ...approved, humanApproval: { ...approved.humanApproval, ...names } });
+  assert.deepEqual(credit({ reviewer: "Zhishuai Zhang", agent: "Claude Opus 5.6 [extra]" }), { by: "Zhishuai Zhang", ai: "Claude Opus 5.6 [extra]" });
+  assert.deepEqual(credit({ reviewer: "Zhishuai Zhang" }), { by: "Zhishuai Zhang" });
+  assert.deepEqual(credit({ reviewer: "Zhishuai Zhang", agent: "none" }), { by: "Zhishuai Zhang" });
+  assert.deepEqual(credit({ reviewer: "local-admin@example.invalid (local-developer)" }), {});
+  write({ R001: approved });
+  assert.deepEqual(scanReviews(root).questions.get("R001").credit, { by: "test-human" });
+  for (const change of [{ status: "IN_REVIEW" }, { hashes: {} }]) {
+    write({ R001: { ...approved, ...change } });
+    assert.equal(scanReviews(root).questions.get("R001").credit, undefined);
+  }
 });
 
 test("scanner rejects nonexistent questions, counts effective statuses by book/chapter", (t) => {
