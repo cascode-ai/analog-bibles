@@ -3109,14 +3109,15 @@
       "humanApproval": {
         "kind": "human",
         "decision": "APPROVED",
-        "reviewer": "local-admin@example.invalid (local-developer)",
-        "approvedAt": "2026-12-14T03:48:55.340Z"
+        "reviewer": "Zhishuai Zhang",
+        "agent": "Gemini Neon [Extra High]",
+        "approvedAt": "2026-12-22T23:25:25.452Z"
       },
       "hashes": {
-        "detailed_solution.md": "7f77ea1de9190c2d4d668d97cc83577595563adc81fbd3a4f443ec01ce87b846",
-        "detailed_solution.zh.md": "5afab52b2572e6fa3dda28b15aa587dadc1691ce23d16467e8952ad7bb7df6a5",
-        "golden_solution.md": "fc66d5faf00299e2ce714aeb137b360a9fae0d153c2c87938960332f14043baf",
-        "golden_solution.zh.md": "e9a3f12b5dbc4e265744de154ead3b7ac6a961dc1c57e928f7b137613413f922",
+        "detailed_solution.md": "bb86bd1d6f63970b46f58d4f18c3012461e810afe00b81f87e83856f4a560580",
+        "detailed_solution.zh.md": "c4c5a060fedca4b636b18cb6845f169c65cea2ef8db97f5708dd81f11d8ff1f8",
+        "golden_solution.md": "3c25592b737fe4b462a06cca0620f68ac510253c97419b6ce42bf60abbc9f1d3",
+        "golden_solution.zh.md": "e32086333a6346507ab60242c2b1439c7e2312828551dc22e69545ccb2dc6934",
         "instruction.md": "c00e148be5dd86a6577c501d1f7af681ce2a17c2d0713b0bfaf93832f31f4cb4",
         "instruction.zh.md": "f731ea93b3c6cc7ebbf5d762e1e974b9d36b5a9d679d64bcdeacec060d9434ce"
       }
@@ -3127,19 +3128,20 @@
       "humanApproval": {
         "kind": "human",
         "decision": "APPROVED",
-        "reviewer": "local-admin@example.invalid (local-developer)",
-        "approvedAt": "2026-12-14T03:48:55.340Z"
+        "reviewer": "Zhishuai Zhang",
+        "agent": "Gemini Neon [Extra High]",
+        "approvedAt": "2026-12-22T23:25:25.452Z"
       },
       "hashes": {
-        "detailed_solution.md": "da033937e44d28fb94e5ffa77a6eef7c8f975abca27be328c4ce745671176d61",
-        "detailed_solution.zh.md": "b8cdfc18ddb98622571305bd0925a6dc7168cb7aba22b903949e9a3efb6010cd",
+        "detailed_solution.md": "e1d566a9d3523f8c28999d84d5ba9e164de0c19e6744d6416912abee984c2b1b",
+        "detailed_solution.zh.md": "7fb1ee92fbb0af036297bd2443288b595f53f03e7866fe056ae19bf6710fae15",
         "figure-01.png": "bbf3138b0f149e3ebe7084a98498819ca5674282f4d183672b608f2aca76299b",
-        "golden_solution.md": "ecb08e68206524f8a2ea6bf64aa3ab22621a9bead4cbcacf8e91908a36e0d6cd",
-        "golden_solution.zh.md": "43c219b7ad31a03da9c6cf9e4ec2d16597989a196bdf549bb2cc58536aaf3d3c",
+        "golden_solution.md": "379b95ba56ee3db91a9ff39d84f922fdc5cc47e2e6fbee5ec48c193ddc9feb91",
+        "golden_solution.zh.md": "8684e4dedcac14cded0508ba67b53165679b45bb0cc3ce0f2b0d4c88deb47874",
         "instruction.md": "651f2ae36ea13e94db1903e8ada091feb031fac7a864085dada72d2b67fee69c",
         "instruction.zh.md": "47c6ed522ae1f2a6ba9c0819a55a295ae46e74677f262c8822c6a137f9c983f0",
-        "solution-curves.svg": "41e4ecec286410cb3614ae80c80f8f6b49a6936186770edd9d39b334f3752113",
-        "solution-curves.zh.svg": "7644f5f779071371eb803f424ba9489b708355f422559136215756e72983f032"
+        "solution-curves.svg": "7f05a2f0333f6e44945380bc1c4f2df50eb10445019efa084c5e2e09b44a54e0",
+        "solution-curves.zh.svg": "0f3c5f540c614545de800dbc895039cf86a113ba0d42f4843b840a5d77638726"
       }
     },
     "G029": {
