@@ -2,16 +2,58 @@
 
 ## Reference answer
 
-$I_C \approx 10.2\ \mu$A per transistor; $A_{dm} \approx -15.2$; $A_{cm} \approx -5.0\times10^{-3}$; $R_{id} \approx 2.63$ MΩ; $R_{ic} \approx 4.0$ GΩ; CMRR ≈ 3.06×10³ (≈ 69.7 dB).
+### DC bias
 
-- Bias: $V_{BE} \approx V_T\ln(I_C/I_S) \approx 0.56$ V; the tail node is near −0.6 V, so $R_{\text{TAIL}}$ adds ≈ 0.44 µA: total ≈ 20.4 µA, $I_E = 10.2\ \mu$A, $I_C = 10.17\ \mu$A. $g_m = 0.391$ mA/V, $r_\pi = 511$ kΩ. (Taking $I_C = 10\ \mu$A changes results by ≤ 2%.)
-- Differential half circuit (tail node at ac ground): CE stage with emitter resistor $R_E$: $A_{dm} = -\dfrac{g_m R_C}{1 + g_m R_E (1 + 1/\beta_0)} = -\dfrac{39.1}{1 + 1.57} = -15.2$ ($\approx -R_C/(R_E + 1/g_m)$).
-- Common-mode half circuit: emitter resistance $R_E + 2R_{\text{TAIL}}$: $A_{cm} = -\dfrac{g_m R_C}{1 + g_m (R_E + 2R_{\text{TAIL}})(1 + 1/\beta_0)} \approx -\dfrac{R_C}{R_E + 2R_{\text{TAIL}}} = -4.97\times10^{-3}$.
-- CMRR $= \dfrac{1 + g_m(R_E + 2R_{\text{TAIL}})(1+1/\beta_0)}{1 + g_m R_E(1+1/\beta_0)} \approx 7860/2.57 \approx 3060$.
-- $R_{id} = 2\left[r_\pi + (\beta_0+1)R_E\right] = 2(511\ \mathrm{k} + 804\ \mathrm{k}) = 2.63$ MΩ.
-- $R_{ic} = r_\pi + (\beta_0+1)(R_E + 2R_{\text{TAIL}}) = 0.51\ \mathrm{M} + 201 \times 20.004\ \mathrm{M} \approx 4.02$ GΩ.
-- Compared with the undegenerated pair ($A_{dm} \approx -39$, CMRR ≈ 7900, $R_{id} \approx 1.02$ MΩ): $R_E$ trades differential gain and CMRR for higher differential input resistance (and a wider linear input range); $A_{cm}$ and $R_{ic}$ hardly change.
+Each NPN emitter connects through its own $R_E$ to the common tail node $V_X$. The ideal current sink and $R_{\text{TAIL}}$ both connect that node to $-V_{EE}$. With the bases at 0 V, the forward-active model gives
+
+$$
+\begin{aligned}
+V_{BE}&\simeq V_T\ln(I_C/I_S), & I_C&=\frac{\beta_F}{\beta_F+1}I_E,\\
+V_X&=-V_{BE}-I_ER_E, & 2I_E&=I_{\text{TAIL}}+\frac{V_X+V_{EE}}{R_{\text{TAIL}}}.
+\end{aligned}
+$$
+
+At $V_X\simeq-0.598\,\mathrm{V}$, the tail resistor carries $0.440\,\mu\mathrm{A}$ toward $-V_{EE}$. Thus $I_E\simeq10.220\,\mu\mathrm{A}$ and $I_C\simeq10.169\,\mu\mathrm{A}$ per transistor. The collector voltage $V_{CC}-I_CR_C\simeq3.98\,\mathrm{V}$ is above the base voltage, consistent with forward-active operation.
+
+### Differential and common modes
+
+With $r_b$, $r_o$, and $r_\mu$ omitted as specified, $g_m=I_C/V_T\simeq0.3911\,\mathrm{mS}$ and $r_\pi=\beta_0/g_m\simeq511.3\,\mathrm{k\Omega}$. For a half circuit with emitter resistance $R_{E,\mathrm{tot}}$ to ac ground, $i_e=(g_m+1/r_\pi)v_{be}$ and $v_o=-g_mR_Cv_{be}$. Hence
+
+$$
+\frac{v_o}{v_i}=-\frac{g_mR_C}{1+g_mR_{E,\mathrm{tot}}(1+1/\beta_0)},\qquad
+\frac{v_i}{i_b}=r_\pi+(\beta_0+1)R_{E,\mathrm{tot}}.
+$$
+
+In differential mode the tail node is at ac ground, so $R_{E,\mathrm{tot}}=R_E$. The two outputs are opposite, and $v_{i1}=v_{id}/2$. In the resistance definition take $i_b$ at the first base.
+
+$$
+A_{dm}\simeq-\frac{39.11}{2.572}=-15.2\,\mathrm{V/V},\qquad
+R_{id}=2[r_\pi+(\beta_0+1)R_E]\simeq2.63\,\mathrm{M\Omega}.
+$$
+
+In common mode the current through $R_{\text{TAIL}}$ is twice one emitter's signal current. Each half therefore sees $R_{E,\mathrm{tot}}=R_E+2R_{\text{TAIL}}=20.004\,\mathrm{M\Omega}$. The two outputs are equal, and each base sees $v_{ic}$.
+
+$$
+\begin{aligned}
+A_{cm}&\simeq-\frac{39.11}{7.864\times10^3}=-4.97\times10^{-3}\,\mathrm{V/V},\\
+R_{ic}&=r_\pi+(\beta_0+1)(R_E+2R_{\text{TAIL}})\simeq4.02\,\mathrm{G\Omega}.
+\end{aligned}
+$$
+
+### CMRR
+
+$$
+\mathrm{CMRR}=\left|\frac{A_{dm}}{A_{cm}}\right|
+\simeq\frac{7.864\times10^3}{2.572}
+\simeq3.06\times10^3,\qquad
+20\log_{10}(\mathrm{CMRR})\simeq69.7\,\mathrm{dB}.
+$$
 
 ## Grading notes
 
-Five results, equal weight. +2: all within ±5%: $A_{dm} \approx -15.2$ (−14.5 to −15.9), $A_{cm} \approx -0.0050$, $R_{id} \approx 2.6$ MΩ, $R_{ic} \approx 4.0$ GΩ, CMRR ≈ 3000 (2900–3200; 69–70 dB). Signs of the gains may be omitted if magnitudes are clearly meant. +1: one result off by a slip, or CMRR computed with the undegenerated formula $1 + 2g_m R_{\text{TAIL}}$ (≈ 7900) while the gains are right. 0: about half the results right. −2 (asserted as fact): degeneration ignored in $A_{dm}$ ($-39$), $R_{id} = 2r_\pi$ with $R_E$ omitted, $R_E$ placed in the tail so that it affects only the common mode, or $R_{ic}$ off by orders of magnitude.
+The five requested results carry equal weight. Using $I_C\simeq10\,\mu\mathrm{A}$ for the small-signal calculation changes the results by less than 2% and is acceptable. Gain signs may be omitted if the answers are clearly identified as magnitudes.
+
+- +2 for all five results within ±5%. Check $A_{dm}\simeq-15.2\,\mathrm{V/V}$ (about −15.9 to −14.5), $A_{cm}\simeq-0.0050\,\mathrm{V/V}$, $R_{id}\simeq2.6\,\mathrm{M\Omega}$, $R_{ic}\simeq4.0\,\mathrm{G\Omega}$, and $\mathrm{CMRR}\simeq3000$ (about 2900–3200, or 69–70 dB).
+- +1 for a slip affecting one result, or for using the undegenerated CMRR formula $1+2g_mR_{\text{TAIL}}\simeq7900$ with both gains correct.
+- 0 for about half the results correct.
+- −2 if the answer asserts that $A_{dm}\simeq-39\,\mathrm{V/V}$ by ignoring $R_E$, gives $R_{id}=2r_\pi$ by omitting $R_E$, places $R_E$ in the common tail so it affects only common mode, or gives an $R_{ic}$ wrong by orders of magnitude.

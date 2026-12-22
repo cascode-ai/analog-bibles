@@ -1,69 +1,73 @@
-# Detailed solution - G075
+# Detailed solution — G075
 
-Write the large-signal transfer characteristic of the square-law source-coupled pair, express the 85% condition in a normalized variable, and combine it with the small-signal transconductance at balance; the two specifications then give two equations for $k'(W/L_{\text{eff}})$ and $I_{\text{TAIL}}$.
+The 85% specification sets the ratio of device strength to tail current. The transconductance at balance sets their product.
 
-### Step 1 — Large-signal characteristic
+### Model and large-signal transfer
 
-Let $k=k'(W/L_{\text{eff}})$. Both devices are in saturation with equal thresholds (no body effect, no CLM), so $\sqrt{2I_{d1}/k}-\sqrt{2I_{d2}/k}=V_{GS1}-V_{GS2}=V_{id}$, and $I_{d1}+I_{d2}=I_{\text{TAIL}}$. Squaring the first relation and eliminating the product $I_{d1}I_{d2}$ gives
+The two matched NMOS sources are tied to a common tail current sink of value $I_{\text{TAIL}}$. Define $V_{id}=V_{G1}-V_{G2}$, $\Delta I_d=I_{d1}-I_{d2}$, and $k=k'_nW/L_{\text{eff}}$ for each device. Neglect body effect and channel-length modulation as specified. Assume the drain voltages allow each conducting device to satisfy $V_{DS}\ge V_{GS}-V_t$, so the given saturation square law applies.
 
+Let $v_i=V_{GSi}-V_t$ be the overdrive of device $i$. When both devices conduct, they have $v_1,v_2\ge0$, including the boundary at which one reaches cutoff. By the square law, current conservation at the common source, and cancellation of the common source voltage and threshold in the gate-voltage difference,
 $$
-\Delta I_d=I_{d1}-I_{d2}=\frac k2V_{id}\sqrt{\frac{4I_{\text{TAIL}}}{k}-V_{id}^2},
-\qquad |V_{id}|\le\sqrt{\frac{2I_{\text{TAIL}}}{k}} ,
+I_{di}=\frac{k}{2}v_i^2,\qquad
+\frac{k}{2}(v_1^2+v_2^2)=I_{\text{TAIL}},\qquad
+v_1-v_2=V_{id}.
 $$
-
-beyond which one device is off and $|\Delta I_d|=I_{\text{TAIL}}$, the maximum value.
-
-### Step 2 — Normalized form of the 85% condition
-
-Define $u=kV_{id}^2/(4I_{\text{TAIL}})$. Then
-
+Use $(v_1+v_2)^2=2(v_1^2+v_2^2)-(v_1-v_2)^2$ to find the sum of the overdrives. Taking the nonnegative square root and factoring the difference of the squared overdrives gives
 $$
-\frac{\Delta I_d}{I_{\text{TAIL}}}=2\sqrt{u(1-u)},
+v_1+v_2=\sqrt{\frac{4I_{\text{TAIL}}}{k}-V_{id}^2},\qquad
+\Delta I_d=\frac{k}{2}(v_1-v_2)(v_1+v_2)
+=\frac{k}{2}V_{id}\sqrt{\frac{4I_{\text{TAIL}}}{k}-V_{id}^2}.
 $$
+Both overdrives are nonnegative when $v_1+v_2\ge|v_1-v_2|$, or $|V_{id}|\le\sqrt{2I_{\text{TAIL}}/k}$. At equality the lower-gate device reaches cutoff. Beyond that point the higher-gate device carries the entire tail current. The maximum positive differential output current is therefore $I_{\text{TAIL}}$.
 
-which rises to 1 at $u=1/2$, the edge of the formula's validity. Setting it to 0.85:
+### Apply the 85% specification
 
+At the specified positive input, put $u=kV_{id}^2/(4I_{\text{TAIL}})$. Dividing the transfer equation by $I_{\text{TAIL}}$ gives
 $$
-4u(1-u)=0.7225\quad\Rightarrow\quad u=\frac{1-\sqrt{1-0.7225}}{2}=0.23661 ,
+\frac{\Delta I_d}{I_{\text{TAIL}}}=2\sqrt{u(1-u)}=0.85,\qquad
+0\le u\le\frac12 .
 $$
-
-taking the root below $1/2$ (the other root lies outside the valid range). With $V_{id}=0.2$ V,
-
+Squaring gives $4u(1-u)=0.85^2$. Only the smaller root lies in the range where both devices conduct. Use that root to find the ratio $r=k/I_{\text{TAIL}}$.
 $$
-\frac{k}{I_{\text{TAIL}}}=\frac{4u}{V_{id}^2}=\frac{4(0.23661)}{(0.2\ \mathrm V)^2}=23.66\ \mathrm{V^{-2}} .
-$$
-
-### Step 3 — Transconductance at balance
-
-Differentiating Step 1 at $V_{id}=0$:
-
-$$
-\left.\frac{d\Delta I_d}{dV_{id}}\right|_{V_{id}=0}=\frac k2\sqrt{\frac{4I_{\text{TAIL}}}{k}}=\sqrt{kI_{\text{TAIL}}}=1\ \mathrm{mA/V}
-\quad\Rightarrow\quad kI_{\text{TAIL}}=10^{-6}\ \mathrm{A^2/V^2} .
+u=\frac{1-\sqrt{1-0.85^2}}{2}\approx0.23661,\qquad
+r=\frac{4u}{V_{id}^2}
+\approx\frac{4(0.23661)}{(0.2\,\mathrm V)^2}=23.66\,\mathrm{V^{-2}}.
 $$
 
-This equals the $g_m$ of one device at $I_{\text{TAIL}}/2$, since $\Delta I_d$ changes by $g_m$ times the full $V_{id}$ when each gate moves by $V_{id}/2$.
+### Apply the transconductance specification
 
-### Step 4 — Solve for $k$ and $I_{\text{TAIL}}$
-
-Multiplying and dividing the results of Steps 2 and 3:
-
+At $V_{id}=0$, the derivative of the large-signal transfer equals the factor multiplying $V_{id}$ evaluated at zero. Thus the balance-point differential transconductance is
 $$
-k=\sqrt{(23.66\ \mathrm{V^{-2}})(10^{-6}\ \mathrm{A^2/V^2})}=4.864\ \mathrm{mA/V^2},\qquad
-I_{\text{TAIL}}=\frac{4.864\ \mathrm{mA/V^2}}{23.66\ \mathrm{V^{-2}}}=205.6\ \mu\mathrm A .
+g_{m0}=\left.\frac{d\Delta I_d}{dV_{id}}\right|_{0}
+=\frac{k}{2}\sqrt{\frac{4I_{\text{TAIL}}}{k}}
+=\sqrt{kI_{\text{TAIL}}}=1.0\,\mathrm{mA/V}.
 $$
+This also equals the transconductance of one device biased at $I_{\text{TAIL}}/2$. With a small symmetric differential drive, the gate voltages move by equal and opposite amounts, so the common source is stationary to first order. The two opposite current changes add when taking their difference.
 
-### Step 5 — Device size
-
+Using $k=rI_{\text{TAIL}}$ in the expression for $g_{m0}$ gives
 $$
-\frac W{L_{\text{eff}}}=\frac{k}{k'_n}=\frac{4.864\ \mathrm{mA/V^2}}{194\ \mu\mathrm{A/V^2}}=25.07,\qquad
-L_{\text{eff}}=1\ \mu\mathrm m-2(0.09\ \mu\mathrm m)=0.82\ \mu\mathrm m ,
-$$
-
-$$
-W=25.07\times0.82\ \mu\mathrm m=20.6\ \mu\mathrm m\quad(L_{\text{drwn}}=1\ \mu\mathrm m).
+I_{\text{TAIL}}=\frac{g_{m0}}{\sqrt r}
+\approx\frac{1.0\,\mathrm{mA/V}}{\sqrt{23.66\,\mathrm{V^{-2}}}}
+=205.6\,\mu\mathrm A,\qquad
+k=g_{m0}\sqrt r\approx4.864\,\mathrm{mA/V^2}.
 $$
 
-### Step 6 — Check
+### Size each device and verify the operating points
 
-At balance each device carries 102.8 µA with $V_{ov}=\sqrt{I_{\text{TAIL}}/k}=0.206$ V, so $g_m=2(I_{\text{TAIL}}/2)/V_{ov}=1.0$ mA/V. The pair switches fully at $\sqrt2V_{ov}=0.291$ V, beyond 0.2 V, and substituting $V_{id}=0.2$ V into Step 1 returns $\Delta I_d=0.850\,I_{\text{TAIL}}$. The design is $I_{\text{TAIL}}\approx206\ \mu$A with $W/L_{\text{eff}}\approx25$, i.e. $W\approx20.5\ \mu$m at a drawn length of 1 µm.
+The process corrections apply to the drawn length. Using the effective length in $k=k'_nW/L_{\text{eff}}$ gives
+$$
+L_{\text{eff}}=L_{\text{drwn}}-2L_d-X_d
+=1\,\mu\mathrm m-2(0.09\,\mu\mathrm m)-0=0.82\,\mu\mathrm m,
+$$
+$$
+\frac{W}{L_{\text{eff}}}
+=\frac{k}{k'_n}
+\approx\frac{4.864\,\mathrm{mA/V^2}}{194\,\mu\mathrm{A/V^2}}
+=25.07,\qquad
+W=\frac{k}{k'_n}L_{\text{eff}}
+\approx25.07(0.82\,\mu\mathrm m)=20.56\,\mu\mathrm m.
+$$
+
+At balance the per-device current is $I_{\text{TAIL}}/2\approx102.8\,\mu\mathrm A$. The square law gives $v_1=v_2=\sqrt{I_{\text{TAIL}}/k}\approx0.206\,\mathrm V$, so the single-device slope $kv_1$ is about $1.0\,\mathrm{mA/V}$. Full current steering occurs at $|V_{id}|=\sqrt{2I_{\text{TAIL}}/k}\approx0.291\,\mathrm V$. The specified $0.2\,\mathrm V$ is within the two-device conduction range and gives $\Delta I_d/I_{\text{TAIL}}=2\sqrt{u(1-u)}\approx0.850$ with the calculated $u$.
+
+Use a tail current of about $206\,\mu\mathrm A$ and a width of about $20.6\,\mu\mathrm m$ for each transistor at the drawn length of $1\,\mu\mathrm m$.

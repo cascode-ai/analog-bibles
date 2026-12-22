@@ -2,3 +2,30 @@
 razavi/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 gray/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 allen/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Workbench release: preserve exact approved bytes.
+gray/G055/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+gray/G056/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+gray/G057/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+gray/G058/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+gray/G059/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+gray/G060/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+gray/G061/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+gray/G062/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+gray/G063/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+gray/G064/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+gray/G065/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+gray/G066/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+gray/G067/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+gray/G068/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+gray/G069/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+gray/G070/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+gray/G071/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+gray/G072/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+gray/G073/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+gray/G074/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+gray/G075/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+gray/G076/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+gray/G077/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+gray/G078/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+gray/G079/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

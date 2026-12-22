@@ -1,137 +1,210 @@
-# Detailed solution - G079
+# Detailed solution — G079
 
-Model each transistor as $g_m v_{gs}$ in parallel with its own $r_o$. Treat each side as a half circuit driven by its gate voltage and by the tail voltage $v_t$, and solve it for its drain current. The two halves share the tail node, so with $r_{o1}\ne r_{o2}$ they are not independent. One KCL equation at that node, with $v_t$ kept as a single shared unknown, joins them. For the symmetric part this reduces to the usual differential half circuit (tail at ac ground) and common-mode half circuit ($2r_{\text{tail}}$ degeneration). The mismatch terms come from keeping the $v_t$ coupling. Write $R=R_1=R_2=10\ \mathrm{k\Omega}$, $\bar r_o=500\ \mathrm{k\Omega}$, $\Delta r_o=r_{o1}-r_{o2}=10\ \mathrm{k\Omega}$ and $G_t=1/r_{\text{tail}}$.
+### Model and topology
 
-### Step 1 — Drain current of one half for a given tail voltage
+Ground the supply for small-signal analysis. Each drain is connected to AC ground through $R=R_1=R_2=10\ \mathrm{k\Omega}$, and the two sources share the voltage $v_t$ at the top of $r_{\text{tail}}$. Use the small-signal model for saturation, $g_m v_{gs}$ in parallel with each transistor's own $r_{ok}$, with $g_m=1\ \mathrm{mA/V}$ on both sides and body effect neglected. Solve each half with $v_t$ as a shared unknown. The tail-node current equation then determines how the two halves interact when $r_{o1}\ne r_{o2}$.
 
-Let $i_k$ ($k=1,2$) be the small-signal current flowing from drain to source in $M_k$. With $v_{gs}=v_{ik}-v_t$, $v_{ds}=v_{ok}-v_t$, and the supply at ac ground,
+### 1. Find the current in each half at a given tail voltage
 
-$$
-i_k=g_m(v_{ik}-v_t)+\frac{v_{ok}-v_t}{r_{ok}},\qquad v_{ok}=-Ri_k .
-$$
-
-Eliminating $v_{ok}$ gives
+Let $i_k$ ($k=1,2$) be the small-signal current from drain to source in $M_k$. Apply the transistor model and Kirchhoff's current law (KCL) at the drain.
 
 $$
-i_k=a_kv_{ik}-b_kv_t,\qquad a_k=\frac{g_mr_{ok}}{r_{ok}+R},\qquad b_k=\frac{1+g_mr_{ok}}{r_{ok}+R}.
+i_k=g_m(v_{ik}-v_t)+\frac{v_{ok}-v_t}{r_{ok}},\qquad
+\frac{v_{ok}}{R}+i_k=0.
 $$
 
-Here $a_k$ is the transconductance of a CS stage loaded by $R$. The coefficient $b_k$ is larger than $a_k$ because a rise of $v_t$ both cuts $v_{gs}$ and cuts $v_{ds}$. Note that $a_k-b_k=-1/(r_{ok}+R)$, the conductance of the path through $r_{ok}$ and $R$ alone.
+Substituting $v_{ok}=-Ri_k$ into the first equation and collecting the terms in $i_k$ gives
 
-| | $a_k$ (mA/V) | $b_k$ (mA/V) |
-|---|---|---|
+$$
+\left(1+\frac{R}{r_{ok}}\right)i_k=g_m v_{ik}-\left(g_m+\frac1{r_{ok}}\right)v_t.
+$$
+
+Thus
+
+$$
+i_k=a_kv_{ik}-b_kv_t,\qquad
+a_k=\frac{g_m r_{ok}}{r_{ok}+R},\qquad
+b_k=\frac{1+g_m r_{ok}}{r_{ok}+R}.
+$$
+
+Here $a_k$ gives the change in branch current per volt of gate swing with $v_t$ fixed. A rise of $v_t$ at fixed gate voltage reduces $v_{gs}$ and also acts through $r_{ok}$. The extra contribution to $b_k$ is $b_k-a_k=1/(r_{ok}+R)$, the conductance of the series path from the source through $r_{ok}$ and $R$ to AC ground.
+
+For example, $a_1=(1\ \mathrm{mA/V})(505\ \mathrm{k\Omega})/(515\ \mathrm{k\Omega})$. The same formulas give the two branch coefficients below. Here $\mathrm{mA/V}$ and $\mathrm{mS}$ are equivalent.
+
+| Branch | $a_k$ (mS) | $b_k$ (mS) |
+|---|---:|---:|
 | $M_1$, $r_{o1}=505\ \mathrm{k\Omega}$ | 0.980583 | 0.982524 |
 | $M_2$, $r_{o2}=495\ \mathrm{k\Omega}$ | 0.980198 | 0.982178 |
 
-The differences are $a_1-a_2=3.845\times10^{-7}\ \mathrm{A/V}$ and $b_1-b_2=3.461\times10^{-7}\ \mathrm{A/V}$, and the sum is $B=b_1+b_2=1.96470\ \mathrm{mA/V}$.
-
-### Step 2 — Couple the halves at the tail node
-
-Both drain currents flow into $r_{\text{tail}}$: $i_1+i_2=G_tv_t$. Substituting Step 1,
+Define $S=a_1+a_2=1.960781\ \mathrm{mS}$ and $B=b_1+b_2=1.964702\ \mathrm{mS}$. For the differences, put the fractions over a common denominator before evaluating, so that rounding the nearly equal branch coefficients does not limit the precision. With $\Delta r_o=r_{o1}-r_{o2}=10\ \mathrm{k\Omega}$,
 
 $$
-v_t=\frac{a_1v_{i1}+a_2v_{i2}}{B+G_t},\qquad B+G_t=1.96570\ \mathrm{mA/V}.
+\begin{aligned}
+\delta a&=a_1-a_2
+=\frac{g_m R\,\Delta r_o}{(r_{o1}+R)(r_{o2}+R)}
+\approx 3.845\times10^{-7}\ \mathrm S,\\
+\delta b&=b_1-b_2
+=\frac{(g_m R-1)\Delta r_o}{(r_{o1}+R)(r_{o2}+R)}
+\approx 3.461\times10^{-7}\ \mathrm S.
+\end{aligned}
 $$
 
-The outputs follow from $v_{ok}=-Ri_k$. The tail equation turns the sum of the currents into $G_tv_t$:
+For example, $\delta a=10(10\ \mathrm{k\Omega})/[(515\ \mathrm{k\Omega})(505\ \mathrm{k\Omega})]$. For $\delta b$ the numerator uses $g_mR-1=9$.
+
+### 2. Couple the halves at the shared tail node
+
+With $G_t=1/r_{\text{tail}}$, KCL at the tail gives $i_1+i_2=G_tv_t$. Inserting the two branch equations and solving for $v_t$ gives
 
 $$
-v_{oc}=-\frac R2(i_1+i_2)=-\frac{R\,v_t}{2r_{\text{tail}}},\qquad
-v_{od}=-R(i_1-i_2)=-R\left[a_1v_{i1}-a_2v_{i2}-(b_1-b_2)v_t\right].
+v_t=\frac{a_1v_{i1}+a_2v_{i2}}{D},\qquad D=B+G_t.
 $$
 
-So every common-mode output is set by how far the tail node moves.
-
-### Step 3 — Differential input: $A_{dm}$ and $A_{dm-cm}$
-
-Apply $v_{i1}=v_{id}/2$ and $v_{i2}=-v_{id}/2$. Then
+At $r_{\text{tail}}=1\ \mathrm{M\Omega}$, $G_t=1.00\ \mathrm{\mu S}$ and $D=1.965702\ \mathrm{mS}$. From the drain voltages and the definitions of $v_{oc}$ and $v_{od}$,
 
 $$
-\frac{v_t}{v_{id}}=\frac{a_1-a_2}{2(B+G_t)}=\frac{3.845\times10^{-7}\ \mathrm{A/V}}{2(1.96570\ \mathrm{mA/V})}=9.78\times10^{-5}.
+\begin{aligned}
+v_{oc}&=-\frac R2(i_1+i_2)=-\frac{RG_t}{2}v_t,\\
+v_{od}&=-R(i_1-i_2)=-R\bigl(a_1v_{i1}-a_2v_{i2}-\delta b\,v_t\bigr).
+\end{aligned}
 $$
 
-The tail node is therefore an ac ground to within $10^{-4}$. The mismatch only shifts the two $a_k$ slightly.
+The first equation relates the average output voltage to the tail current change because the two loads have the same resistance.
+
+### 3. Apply a pure differential input
+
+Set $v_{i1}=v_{id}/2$ and $v_{i2}=-v_{id}/2$ so that $v_{ic}=0$. From Step 2,
 
 $$
-A_{dm}=-R\left[\frac{a_1+a_2}2-(b_1-b_2)\frac{v_t}{v_{id}}\right]
-=-(10\ \mathrm{k\Omega})\left[0.980390\ \mathrm{mA/V}-3.4\times10^{-11}\ \mathrm{A/V}\right]=-9.804 .
+\frac{v_t}{v_{id}}=\frac{\delta a}{2D}
+=\frac{3.845\times10^{-7}\ \mathrm S}{2(1.965702\ \mathrm{mS})}
+\approx9.78\times10^{-5}.
 $$
 
-The correction term is negligible, so this is the differential half circuit: a CS stage with load $R\|r_o$,
+Using this ratio in the difference and average of the outputs gives
 
 $$
-A_{dm}\approx-g_m(R\|\bar r_o)=-(1\ \mathrm{mA/V})(9.80\ \mathrm{k\Omega})=-9.80 .
+\begin{aligned}
+A_{dm}&=-R\left(\frac S2-\delta b\,\frac{\delta a}{2D}\right)
+\approx-9.804\ \mathrm{V/V},\\
+A_{dm-cm}&=-\frac{RG_t}{2}\frac{\delta a}{2D}
+=-\frac{10\ \mathrm{k\Omega}}{2(1\ \mathrm{M\Omega})}(9.78\times10^{-5})
+\approx-4.89\times10^{-7}\ \mathrm{V/V}.
+\end{aligned}
 $$
 
-The common-mode output comes only from the small tail swing:
+The two terms in parentheses in $A_{dm}$ are about $0.980390\ \mathrm{mS}$ and $3.38\times10^{-11}\ \mathrm S$. The second term can be neglected for $A_{dm}$ at the stated precision. In the symmetric differential half circuit, the tail is a virtual AC ground and the effective drain load is $R_d=R\parallel\bar r_o$, where $\bar r_o=(r_{o1}+r_{o2})/2=500\ \mathrm{k\Omega}$. This gives $-g_m R_d\approx-9.80\ \mathrm{V/V}$. The small actual tail swing produces the average output in the mismatched circuit.
+
+To recover that average output with half circuits, treat the output conductances as $g_{ok}=1/r_{ok}$. To first order in $|\Delta r_o|/\bar r_o$, the conductance deviations from $1/\bar r_o$ are $+\Delta g_o/2$ and $-\Delta g_o/2$, where
 
 $$
-A_{dm-cm}=-\frac{R}{2r_{\text{tail}}}\frac{v_t}{v_{id}}=-\frac{10\ \mathrm{k\Omega}}{2(1\ \mathrm{M\Omega})}(9.78\times10^{-5})=-4.9\times10^{-7}\approx0 .
+\Delta g_o=g_{o1}-g_{o2}=-\frac{\Delta r_o}{r_{o1}r_{o2}}
+\approx-\frac{\Delta r_o}{\bar r_o^2}.
 $$
 
-### Step 4 — Common-mode input: $A_{cm}$ and $A_{cm-dm}$
+Multiplying each deviation by the drain-to-source voltage of its symmetric half gives an equivalent current source directed from drain to source. Under differential drive the symmetric drain-to-source voltages are $-g_mR_d v_{id}/2$ and $+g_mR_d v_{id}/2$. The two equivalent currents are therefore equal, with value $j_c=-\Delta g_o g_mR_d v_{id}/4$ in each half. Their response is common mode, so each symmetric half sees $2r_{\text{tail}}$ at its source.
 
-Apply $v_{i1}=v_{i2}=v_{ic}$. Then
-
-$$
-\frac{v_t}{v_{ic}}=\frac{a_1+a_2}{B+G_t}=\frac{1.96078\ \mathrm{mA/V}}{1.96570\ \mathrm{mA/V}}=0.99750 .
-$$
-
-The source follows the gate, so $v_{gs}$ changes by only $0.0025\,v_{ic}$.
+Let $\Delta i_c$ be the change in average branch current due to $j_c$. With the gates at AC ground for this response, the drain voltage change is $-R\Delta i_c$ and the source voltage change is $2r_{\text{tail}}\Delta i_c$. Inserting these voltages and $j_c$ into the transistor current equation gives
 
 $$
-A_{cm}=-\frac{R}{2r_{\text{tail}}}\frac{v_t}{v_{ic}}=-\frac{10\ \mathrm{k\Omega}}{2(1\ \mathrm{M\Omega})}(0.99750)=-4.99\times10^{-3}.
+\begin{aligned}
+H\Delta i_c&=j_c,\qquad H=1+\frac{R}{\bar r_o}+2r_{\text{tail}}\left(g_m+\frac1{\bar r_o}\right),\\
+A_{dm-cm}&\approx-\frac{Rj_c}{H v_{id}}
+=\frac{R\,\Delta g_o\,g_mR_d}{4H}.
+\end{aligned}
 $$
 
-This is the common-mode half circuit with source degeneration $2r_{\text{tail}}$, $A_{cm}=-R\bar a/(1+2r_{\text{tail}}\bar b)$. Without $r_o$ it is $\approx-g_mR/(1+2g_mr_{\text{tail}})=-10/2001=-5.0\times10^{-3}$.
+For $R\ll\bar r_o$, $g_m\bar r_o\gg1$, and $2g_mr_{\text{tail}}\gg1$, take $R_d\approx R$ and $H\approx 2g_mr_{\text{tail}}$. This yields the leading estimate
 
-For the differential output, use $a_k-b_k=-1/(r_{ok}+R)$ to split each current into two parts:
+$$
+A_{dm-cm}\approx-\frac{R^2\Delta r_o}{8\bar r_o^2 r_{\text{tail}}}
+\approx-5.00\times10^{-7}\ \mathrm{V/V}.
+$$
+
+### 4. Apply a pure common-mode input
+
+Set $v_{i1}=v_{i2}=v_{ic}$ so that $v_{id}=0$. The shared source follows most of the gate swing.
+
+$$
+\frac{v_t}{v_{ic}}=\frac S D
+\approx\frac{1.960781\ \mathrm{mS}}{1.965702\ \mathrm{mS}}
+\approx0.99750.
+$$
+
+The average output from Step 2 gives
+
+$$
+A_{cm}=-\frac{RG_t}{2}\frac S D
+\approx-\frac{10\ \mathrm{k\Omega}}{2(1\ \mathrm{M\Omega})}(0.99750)
+\approx-4.99\times10^{-3}\ \mathrm{V/V}.
+$$
+
+For the average response, the average branch current is $G_tv_t/2$, so the ratio of tail voltage to that average current is $2r_{\text{tail}}$. For identical halves this gives the usual common-mode half circuit with a source resistance of $2r_{\text{tail}}$. Taking $r_o\to\infty$ for the approximate average gain makes $a_k=b_k=g_m$ and yields $-g_mR/(1+2g_mr_{\text{tail}})\approx-5.00\times10^{-3}\ \mathrm{V/V}$. Keep the distinct $r_{ok}$ values and the shared $v_t$ to find the difference of the branch currents.
+
+To see which contribution dominates that difference, use the relation between $a_k$ and $b_k$ from Step 1 to write
 
 $$
 i_k=-\frac{v_{ic}}{r_{ok}+R}+b_k(v_{ic}-v_t).
 $$
 
-The first part is the current driven through $r_{ok}$ and $R$ because $v_{ds}$ falls by about $v_{ic}$ when the source rises. The second is the small $v_{gs}$ change acting through $b_k$. Both parts differ between the sides:
+The first term is the branch response when both the gate and the source are moved by $v_{ic}$, so only the path through $r_{ok}$ and $R$ contributes. The second term accounts for the small gap between the actual source swing and $v_{ic}$. Subtracting the two branch equations gives
 
 $$
 \begin{aligned}
-\frac{i_1-i_2}{v_{ic}}&=\left(\frac1{r_{o2}+R}-\frac1{r_{o1}+R}\right)+(b_1-b_2)\left(1-\frac{v_t}{v_{ic}}\right)\\
-&=3.845\times10^{-8}\ \mathrm{S}+(3.461\times10^{-7}\ \mathrm{S})(0.00250)=3.932\times10^{-8}\ \mathrm{S},
+\frac{i_1-i_2}{v_{ic}}
+&=\left(\frac1{r_{o2}+R}-\frac1{r_{o1}+R}\right)
++\delta b\left(1-\frac S D\right)\\
+&\approx3.845\times10^{-8}\ \mathrm S+
+(3.461\times10^{-7}\ \mathrm S)(0.00250)
+\approx3.932\times10^{-8}\ \mathrm S.
 \end{aligned}
 $$
 
-$$
-A_{cm-dm}=-R\frac{i_1-i_2}{v_{ic}}=-(10\ \mathrm{k\Omega})(3.932\times10^{-8}\ \mathrm S)=-3.93\times10^{-4}.
-$$
-
-The conversion is dominated by the $r_o$ path, $\approx v_{ic}\,\Delta r_o/\bar r_o^{\,2}$ in current difference. The loads are matched, so all of it comes from the unequal $r_o$.
-
-### Step 5 — Ideal tail source, $r_{\text{tail}}\to\infty$
-
-With $G_t=0$, the tail equation forces $i_1+i_2=0$ for any input. By Step 2, $v_{oc}=0$:
+The first term dominates and is positive because $r_{o1}>r_{o2}$. Hence
 
 $$
-A_{cm}\to0,\qquad A_{dm-cm}\to0 .
+A_{cm-dm}=-R\frac{i_1-i_2}{v_{ic}}
+\approx-(10\ \mathrm{k\Omega})(3.932\times10^{-8}\ \mathrm S)
+\approx-3.93\times10^{-4}\ \mathrm{V/V}.
 $$
 
-$A_{dm}$ stays at $-9.80$, because the tail node was already an ac ground for a differential input.
+The same conductance perturbation as in Step 3 gives a half-circuit check. Let $v_{ds}^{(0)}$ be the change in the symmetric drain-to-source voltage in the symmetric circuit. The common-mode half carries a branch current $g_m v_{ic}/H$, obtained from the same branch equation with a gate drive and no added current source. Thus $v_{ds}^{(0)}/v_{ic}=-(R+2r_{\text{tail}})g_m/H$. The mismatch currents are $+\Delta g_o v_{ds}^{(0)}/2$ and $-\Delta g_o v_{ds}^{(0)}/2$. They drive a differential response with a virtual ground at the tail and drain load $R_d$. The output difference is $-R_d$ times the difference of the injected currents. With $H\approx 2g_mr_{\text{tail}}$, $R\ll2r_{\text{tail}}$, and $R_d\approx R$, this gives
 
-$A_{cm-dm}$ does not vanish. With $G_t=0$, $v_t/v_{ic}=(a_1+a_2)/(b_1+b_2)$, and Step 2 gives
+$$
+A_{cm-dm}\approx-R_d\,\Delta g_o\,\frac{v_{ds}^{(0)}}{v_{ic}}
+\approx R\,\Delta g_o
+\approx-\frac{R\Delta r_o}{\bar r_o^2}
+\approx-4.00\times10^{-4}\ \mathrm{V/V}.
+$$
+
+### 5. Take the ideal-tail limit
+
+When $r_{\text{tail}}\to\infty$, $G_t\to0$ and $D\to B$. In this limit, $i_1+i_2=0$ for either input. Since the loads are matched, $v_{oc}=0$, so $A_{cm}$ and $A_{dm-cm}$ both tend to zero.
+
+The differential-input tail ratio tends to $\delta a/(2B)$, still about $9.8\times10^{-5}$. In the formula from Step 3 this gives
+
+$$
+A_{dm}\ \longrightarrow\ -R\left(\frac{S}{2}-\frac{\delta b\,\delta a}{2B}\right)
+\approx-9.804\ \mathrm{V/V}.
+$$
+
+For common-mode input, $v_t/v_{ic}\to S/B\approx0.9980$. Use $v_{od}$ from Step 2 and simplify by expanding $\delta a B-\delta b S=2(a_1b_2-a_2b_1)$. Substitution of the branch coefficients gives
 
 $$
 \begin{aligned}
-A_{cm-dm}&=-R\left[(a_1-a_2)-(b_1-b_2)\frac{a_1+a_2}{b_1+b_2}\right]=-\frac{2R(a_1b_2-a_2b_1)}{b_1+b_2}\\
-&=-\frac{2g_mR\,\Delta r_o}{(1+g_mr_{o1})(r_{o2}+R)+(1+g_mr_{o2})(r_{o1}+R)}
-\approx-\frac{R\,\Delta r_o}{(\bar r_o+R)(\bar r_o+1/g_m)},
+A_{cm-dm}&\ \longrightarrow\
+-R\left(\delta a-\delta b\,\frac S B\right)
+=-\frac{2R(a_1b_2-a_2b_1)}B\\
+&=-\frac{2g_mR\Delta r_o}
+{(1+g_m r_{o1})(r_{o2}+R)+(1+g_m r_{o2})(r_{o1}+R)}.
 \end{aligned}
 $$
 
-using $a_1b_2-a_2b_1=g_m\Delta r_o/[(r_{o1}+R)(r_{o2}+R)]$. Numerically,
+In the last step, $a_1b_2-a_2b_1=g_m\Delta r_o/[(r_{o1}+R)(r_{o2}+R)]$. Substituting the given values into the exact expression gives
 
 $$
-A_{cm-dm}\to-\frac{2(1\ \mathrm{mA/V})(10\ \mathrm{k\Omega})(10\ \mathrm{k\Omega})}{(506)(505\ \mathrm{k\Omega})+(496)(515\ \mathrm{k\Omega})}=-3.91\times10^{-4}\approx-\frac{R\,\Delta r_o}{\bar r_o^{\,2}} .
+-\frac{2(1\ \mathrm{mA/V})(10\ \mathrm{k\Omega})(10\ \mathrm{k\Omega})}
+{506(505\ \mathrm{k\Omega})+496(515\ \mathrm{k\Omega})}
+\approx-3.91\times10^{-4}\ \mathrm{V/V}.
 $$
 
-An ideal tail source fixes the sum of the drain currents, so the common-mode output disappears. The sources still follow $v_{ic}$, however, and the unequal $r_{o1}$ and $r_{o2}$ still carry unequal current changes. With the sum fixed, these appear as a purely differential current. Unlike load mismatch, $r_o$ mismatch therefore converts common mode into differential output even with an ideal tail source.
-
-Summary at $r_{\text{tail}}=1\ \mathrm{M\Omega}$: $A_{dm}=-9.80$, $A_{cm}=-5.0\times10^{-3}$, $A_{cm-dm}=-3.9\times10^{-4}$, $A_{dm-cm}=-4.9\times10^{-7}\approx0$.
+Replacing $r_{o1}$ and $r_{o2}$ by $\bar r_o$ in the denominator gives the small-mismatch approximation $-R\Delta r_o/[(\bar r_o+R)(\bar r_o+1/g_m)]$. Since both $R$ and $1/g_m$ are small compared with $\bar r_o$, the leading estimate is $-R\Delta r_o/\bar r_o^2$. Physically, the common-mode input still moves the shared source and changes both drain-to-source voltages. The unequal $r_o$ values allow opposite branch current changes even though the ideal tail source fixes their sum.

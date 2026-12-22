@@ -2,14 +2,36 @@
 
 ## Reference answer
 
-$R_i \to \infty$; $G_m \approx 2.10$ mA/V ($\approx g_{m1} = 2.12$ mA/V); $R_o \approx 3.81$ MΩ; $A_v = -G_m R_o \approx -8.00\times10^3$.
+Use the low-frequency saturation model at the stated bias point. The input drives the gate of $M_1$. The drain of $M_1$ joins the source of $M_2$, whose gate and body are at AC ground. The output is the drain of $M_2$, with $R$ connected to AC ground through the supply.
 
-- $g_m = \sqrt{2 k' (W/L) I_D} = \sqrt{2(90\ \mu)(100)(250\ \mu)} = 2.12$ mA/V for both; $r_o = 1/(\lambda I_D) = 40$ kΩ; $g_{mb2} = 0.1 g_{m2} = 0.212$ mA/V.
-- $R_i$: input at the gate, infinite.
-- $G_m = g_{m1}\left[1 - \dfrac{1}{1 + (g_{m2} + g_{mb2}) r_{o1} + r_{o1}/r_{o2}}\right] = 2.12\ \mathrm{mA/V}\,(1 - 1/95.3) = 2.099$ mA/V.
-- $R_o = r_{o1} + r_{o2} + (g_{m2} + g_{mb2}) r_{o1} r_{o2} = 40\ \mathrm{k} + 40\ \mathrm{k}\,(1 + 2.33\ \mathrm{m} \times 40\ \mathrm{k}) = 3.81$ MΩ.
-- $A_v = -G_m R_o = -g_{m1} r_{o1}\left[(g_{m2} + g_{mb2}) r_{o2} + 1\right] = -84.9 \times 94.3 = -8005$.
+$$
+g_{m1}=g_{m2}=\sqrt{2\mu_n C_{ox}(W/L)I_D}=2.1213\ \mathrm{mA/V},
+\qquad
+r_{o1}=r_{o2}=\frac{1}{\lambda I_D}=40\ \mathrm{k\Omega},
+\qquad
+g_{mb2}=\chi g_{m2}=0.2121\ \mathrm{mA/V}.
+$$
+
+- Input resistance. The ideal MOS gate draws no low-frequency current, so $R_i=\infty$.
+- Transconductance. With the output AC-shorted, take the output current as positive into the drain of $M_2$.
+  $$
+  G_m=g_{m1}\left[1-\frac{1}{1+(g_{m2}+g_{mb2})r_{o1}+r_{o1}/r_{o2}}\right]
+  \approx 2.1213\left(1-\frac{1}{95.338}\right)\mathrm{mA/V}
+  \approx 2.10\ \mathrm{mA/V}.
+  $$
+- Output resistance. With the input AC-grounded and $R$ excluded, the resistance looking into the drain of $M_2$ is
+  $$
+  R_o=r_{o1}+r_{o2}+(g_{m2}+g_{mb2})r_{o1}r_{o2}
+  \approx 3.81\ \mathrm{M\Omega}.
+  $$
+- Maximum open-circuit gain. At the stated bias point, $A_v=-G_m(R_o\parallel R)$. In the limit $R\to\infty$,
+  $$
+  A_{v,\mathrm{oc}}=-G_mR_o\approx -8.00\times10^3\ \mathrm{V/V}.
+  $$
 
 ## Grading notes
 
-+2: $G_m$ 2.05–2.15 mA/V, $R_o$ 3.7–3.9 MΩ, $|A_v|$ 7700–8200 (negative), $R_i$ infinite. +1: the approximation $G_m = g_{m1}$ with $|A_v| \approx 8090$, or a single slip. 0: $g_{mb}$ ignored ($R_o \approx 3.47$ MΩ, $A_v \approx -7285$) though it is given, or only $R_i$, $G_m$ right. −2 (asserted as fact): $R_o = r_{o1}\|r_{o2}$ or $r_{o2}$ only, $A_v$ of the order of $g_m r_o$ (≈ 85) claimed as the cascode gain, or $g_m$ off by a formula error.
+- +2 — Correctly identifies $R_i=\infty$, includes the given $M_2$ body effect, gives $G_m$ in 2.05–2.15 mA/V, $R_o$ in 3.7–3.9 M$\Omega$, and a negative $A_v$ with magnitude 7700–8200. The standard approximation $G_m\approx g_{m1}$ receives full credit when these criteria are met.
+- +1 — Gives the correct cascode topology and small-signal model with a recoverable derivation, but one key result has a minor numerical or algebraic error outside the +2 tolerances, or one required result is omitted while the remaining results are substantially correct.
+- 0 — Omits the given $M_2$ body effect and consequently obtains about $R_o\approx3.47\ \mathrm{M\Omega}$ and $A_v\approx-7285$, or gets only $R_i$ and $G_m$ right.
+- −2 — Asserts $R_o=r_{o1}\parallel r_{o2}$ or $R_o=r_{o2}$, claims the cascode gain has the magnitude of the single-device $g_mr_o$ (about 85), or obtains an incorrect $g_m$ from a formula error.

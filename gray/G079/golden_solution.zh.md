@@ -1,8 +1,48 @@
-$A_{dm} \approx -9.80$，$A_{cm} \approx -5.0\times10^{-3}$，$A_{cm-dm} \approx -3.9\times10^{-4}$，$A_{dm-cm} \approx -4.9\times10^{-7}$（≈ 0）。当 $r_{\text{tail}} \to \infty$ 时：$A_{cm} \to 0$，$A_{dm-cm} \to 0$，$A_{dm}$ 不变，但 $A_{cm-dm}$ 不会消失；它趋于 $\approx -R\,\Delta r_o/[(r_o + R)(r_o + 1/g_m)] \approx -R\,\Delta r_o/r_o^2 \approx -3.9\times10^{-4}$。
+# 参考答案 — G079
 
-取 $\bar r_o = 500$ kΩ，$\Delta r_o = r_{o1} - r_{o2} = 10$ kΩ，$R = 10$ kΩ：
-- $A_{dm}$：差模半边电路（尾节点为交流地）是负载为 $R\|r_o$ 的 CS 级：$A_{dm} \approx -g_m(R\|\bar r_o) = -1\ \mathrm{m} \times 9.80\ \mathrm{k} = -9.80$。
-- $A_{cm}$：带 $2r_{\text{tail}}$ 源极负反馈（source degeneration）的共模半边电路：$\approx -g_m R/(1 + 2g_m r_{\text{tail}}) \approx -10/2001 = -5.0\times10^{-3}$（精确值 −4.99×10⁻³）。
-- $A_{cm-dm}$：$r_o$ 的失配把共模输入转换为差模输出：在 $r_{\text{tail}} = 1$ MΩ 时精确值为 −3.93×10⁻⁴。机理：共模输入使尾节点随之移动，因此每个 $v_{ds}$ 约变化 $-v_{ic}$，而不相等的 $r_{o1}$、$r_{o2}$ 引起不相等的电流变化，两者之差 $\approx v_{ic}(1/r_{o2} - 1/r_{o1})$。
-- $A_{dm-cm}$：对差模输入而言电路几乎对称；剩余部分来自 $\Delta r_o$，约为 $\approx -4.9\times10^{-7}$，可以忽略。
-- $r_{\text{tail}} \to \infty$：尾电流固定，因此共模输出消失（$A_{cm} \to 0$，$A_{dm-cm} \to 0$）；但由于源极精确跟随 $v_{ic}$，$v_{ds}$ 的变化仍在 $r_{o1}$ 和 $r_{o2}$ 中引起不相等的电流，而固定的总电流迫使它们表现为差模电流：$A_{cm-dm} \to -3.91\times10^{-4}$。理想尾电流源不能消除由 $r_o$ 失配引起的共模到差模的转换（这与负载失配的情况不同）。
+### 半边电路模型
+
+对晶体管 $M_k$，采用 $g_m v_{gs}$ 与 $r_{ok}$ 并联的小信号模型，电源为交流地，忽略体效应。设漏极流向源极的电流为 $i_k$，$R=R_1=R_2$，公共源极电压为 $v_t$，$G_t=1/r_{\text{tail}}$。各支路及尾节点的方程为
+
+$$
+\begin{aligned}
+i_k&=g_m(v_{ik}-v_t)+\frac{v_{ok}-v_t}{r_{ok}}
+=a_kv_{ik}-b_kv_t,\qquad v_{ok}=-Ri_k,\\
+a_k&=\frac{g_mr_{ok}}{r_{ok}+R},\qquad b_k=\frac{1+g_mr_{ok}}{r_{ok}+R},\\
+i_1+i_2&=G_tv_t.
+\end{aligned}
+$$
+
+记 $S=a_1+a_2$、$B=b_1+b_2$、$\delta a=a_1-a_2$、$\delta b=b_1-b_2$、$D=B+G_t$。由尾节点方程，纯差模输入时 $v_t/v_{id}=\delta a/(2D)$，纯共模输入时 $v_t/v_{ic}=S/D$。输出为 $v_{od}=-R(i_1-i_2)$、$v_{oc}=-RG_tv_t/2$。
+
+### $r_{\text{tail}}=1\ \mathrm{M\Omega}$ 时的增益
+
+代入题给参数得 $D=1.96570\ \mathrm{mS}$、$\delta a=3.845\times10^{-7}\ \mathrm{S}$，尾节点的电压比为 $\delta a/(2D)=9.78\times10^{-5}$ 和 $S/D=0.99750$。例如，$A_{dm-cm}=-(10\ \mathrm{k\Omega})[1/(2\times1\ \mathrm{M\Omega})](9.78\times10^{-5})$。
+
+| 输入 | 由支路和尾节点方程得到的增益 | 数值（V/V） |
+|---|---|---:|
+| 差模 | $A_{dm}=-R[S/2-\delta b\,\delta a/(2D)]$ | $-9.804$ |
+| 差模 | $A_{dm-cm}=-(RG_t/2)\,\delta a/(2D)$ | $-4.89\times10^{-7}$ |
+| 共模 | $A_{cm}=-(RG_t/2)\,S/D$ | $-4.99\times10^{-3}$ |
+| 共模 | $A_{cm-dm}=-R(\delta a-\delta b\,S/D)$ | $-3.93\times10^{-4}$ |
+
+### 理想尾电流源
+
+令 $G_t=0$、$D=B$。由于 $i_1+i_2=0$，有 $A_{cm}=A_{dm-cm}=0$。由表中 $A_{dm}$ 的公式计算，在所示精度下仍为 $-9.804\ \mathrm{V/V}$。记 $\bar r_o=(r_{o1}+r_{o2})/2$、$\Delta r_o=r_{o1}-r_{o2}$，仍存在的转换增益为
+
+$$
+A_{cm-dm}=-\frac{2R(a_1b_2-a_2b_1)}{B}
+\approx-\frac{R\Delta r_o}{(\bar r_o+R)(\bar r_o+1/g_m)}
+\approx-3.91\times10^{-4}\ \mathrm{V/V}.
+$$
+
+此时 $v_t/v_{ic}=S/B\approx0.9980$。源极电压的摆动改变漏源电压，不相等的 $r_o$ 使两路电流在总和固定时仍有差值。
+
+## 评分说明
+
+评分覆盖四个增益和理想尾电流源的结论。增益数值的单位均为 V/V。
+
+- +2：$A_{dm}$ 接受 $[-10,-9.8]$，包括对 $A_{dm}$ 采用 $\bar r_o\gg R$ 近似所得的 $-10\ \mathrm{V/V}$。接受 $A_{cm}\approx-0.005$。$A_{cm-dm}$ 须为负值，与 $-3.9\times 10^{-4}\ \mathrm{V/V}$ 的相对误差须在 10% 以内。$|A_{dm-cm}|$ 低于约 $10^{-5}$ 或说明其可忽略均可。理想尾电流源极限下，$A_{dm}$ 基本不变，$A_{cm}$ 和 $A_{dm-cm}$ 趋于零，$A_{cm-dm}$ 仍约为 $-3.9\times10^{-4}\ \mathrm{V/V}$。
+- +1：其余结果正确，仅有一处符号或计算失误，例如有限尾电阻下 $A_{cm-dm}$ 的幅值和理想尾电流源的结论均正确，但有限尾电阻下的符号写反。因模型错误造成的失误按下方规则处理。
+- 0：约一半正确，或其余结果正确但模型错误影响了一项。例如有限尾电阻的数值均正确却声称 $A_{cm-dm}\to0$，或其他各项正确而 $A_{dm-cm}$ 的计算错误。后一种情况包括使用 $-g_m\Delta r_o/4=-2.5$，或在差模下将尾节点直接接交流地、忽略两侧耦合而得到约 $-9.6\times10^{-4}$。
+- −2：多数增益错误，或在有限尾电阻和理想尾电流源极限下均漏掉 $r_o$ 失配引起的转换。例如认为负载匹配就有 $A_{cm-dm}=0$，或令两个独立的共模半边电路各接 $2r_{\text{tail}}$，得到 $A_{cm-dm}\approx-2\times10^{-7}$，并断言理想尾电流源下所有失配效应均消失。

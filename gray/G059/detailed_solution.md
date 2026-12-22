@@ -1,31 +1,29 @@
-# Detailed solution - G059
+# Detailed Solution - G059
 
-Zero the ideal voltage-source drive, apply a test voltage $v_x$ at the collector of the T model (with $r_o$ added from emitter to collector), and see which elements can carry current.
+### Step 1 — Set up the small-signal model
 
-### Step 1 — Effect of an ideal voltage-source drive
+Use the T model in Fig. 2 with $R_C$ open as specified. The base is at small-signal ground, $r_e=\alpha_0/g_m$ connects the emitter to the base, and $v_e$ is the emitter voltage relative to ground. The controlled current source $g_m v_e$ points from ground into the collector. Add $r_o$ directly between the collector and emitter.
 
-An ideal voltage source has zero internal resistance; when its value is set to zero it becomes a short circuit from the emitter to ground. Hence
+To find the output resistance, set the independent small-signal input voltage to zero. The ideal voltage source then shorts the emitter to ground, so $v_e=0$. Both terminals of $r_e$ are at ground and its current is zero. The controlled current $g_m v_e$ is also zero.
 
-$$
-v_e=0 .
-$$
+### Step 2 — Write the collector node equation
 
-Two consequences follow. The controlled source $g_mv_e$ at the collector carries no current, and $r_e$, now connected between two grounded nodes, carries no current either.
-
-### Step 2 — Collector node equation
-
-Apply $v_x$ at the collector and let $i_x$ flow into it. KCL at the collector (with $R_C$ open):
+Apply a small-signal test voltage $v_x$ from the collector to ground and define $i_x$ as the test current entering the collector. The test current and the controlled current enter the collector node. The current through $r_o$ from the collector to the emitter is $(v_x-v_e)/r_o$. Kirchhoff's current law gives
 
 $$
-i_x+g_mv_e=\frac{v_x-v_e}{r_o}
-\quad\xrightarrow{\;v_e=0\;}\quad
+i_x+g_m v_e=\frac{v_x-v_e}{r_o}.
+$$
+
+Substitute $v_e=0$ to obtain
+
+$$
 i_x=\frac{v_x}{r_o}.
 $$
 
-### Step 3 — Output resistance
+### Step 3 — Calculate the output resistance
+
+The ideal input source keeps the emitter at small-signal ground as $v_x$ changes, so the change in test current comes entirely from $r_o$. The resistance looking into the collector is
 
 $$
-R_o=\frac{v_x}{i_x}=r_o .
+R_o=\frac{v_x}{i_x}=r_o.
 $$
-
-A voltage-source drive pins the emitter, so a change of collector voltage changes the current in $r_o$ without any compensating change in the controlled source. Compare a current-source drive, where the emitter is free to move and the output resistance rises to $(\beta_0+1)(r_o+r_e)\approx\beta_0r_o$. For a finite source resistance $R_S$ the result lies between these limits.

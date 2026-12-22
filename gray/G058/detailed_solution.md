@@ -1,48 +1,58 @@
 # Detailed solution - G058
 
-Drive the collector with a test voltage $v_x$, keep the ideal current-source input (zeroed, so open), and solve the two node equations of the T model with $r_o$ added from emitter to collector.
+### Step 1 — Set up the output-resistance test
 
-### Step 1 — Circuit for the output-resistance test
+In Fig. 1 the base is grounded, the emitter is the input, and the collector is the output. To find the small-signal output resistance, set the independent input current source to zero. An ideal current source set to zero is an open circuit, so the input branch carries zero incremental current. Treat $R_C$ as an open circuit as specified, and neglect $r_b$ and $r_\mu$.
 
-An ideal current source has infinite internal resistance; when its value is set to zero it becomes an open circuit. The emitter node is then connected to only two elements: $r_e=\alpha_0/g_m$ to the grounded base and $r_o$ to the collector. At the collector, besides $r_o$, there is the controlled source $g_mv_e$, which in the orientation of [Fig. 2] drives current from ground into the collector node. $R_C$ is treated as an open circuit.
+In the T model of Fig. 2, $r_e$ connects the emitter to the grounded base. Add $r_o$ between the emitter and collector. Let $v_e$ be the emitter voltage relative to ground. The controlled source remains active and its reference arrow points from ground into the collector, with signed current $g_mv_e$.
 
-Apply $v_x$ to the collector and let $i_x$ be the current flowing into the collector from the test source.
+Apply a test voltage $v_x$ from the collector to ground and let $i_x$ be the test current entering the collector. The resistance seen by the test source is $R_o=v_x/i_x$.
 
-### Step 2 — Node equations
+### Step 2 — Relate the test current to the emitter voltage
 
-KCL at the emitter node (the current arriving through $r_o$ leaves through $r_e$):
+With the input branch open, the current entering the emitter through $r_o$ must equal the current leaving through $r_e$. Kirchhoff's current law at the emitter gives
 
 $$
-\frac{v_x-v_e}{r_o}=\frac{v_e}{r_e}\quad\Rightarrow\quad v_e=v_x\,\frac{r_e}{r_o+r_e}.
+\frac{v_x-v_e}{r_o}=\frac{v_e}{r_e}
+\quad\Longrightarrow\quad
+v_e=v_x\frac{r_e}{r_o+r_e}.
 $$
 
-KCL at the collector node (the test current plus the controlled-source current both leave through $r_o$):
+At the collector, the signed test current and controlled-source current enter the node, and the current through $r_o$ is counted as leaving. Using the emitter equation to eliminate the $r_o$ branch current gives
 
 $$
 i_x+g_mv_e=\frac{v_x-v_e}{r_o}
-\quad\Rightarrow\quad
-i_x=\frac{v_x-v_e}{r_o}-g_mv_e=v_e\left(\frac1{r_e}-g_m\right).
+\quad\Longrightarrow\quad
+i_x=\frac{v_e}{r_e}-g_mv_e
+   =v_e\left(\frac{1}{r_e}-g_m\right).
 $$
 
-The second form uses the emitter equation to replace $(v_x-v_e)/r_o$ by $v_e/r_e$.
+### Step 3 — Use the T-model parameter relations
 
-### Step 3 — Simplify with the T-model identity
-
-Since $r_e=\alpha_0/g_m$ and $1/\alpha_0=(\beta_0+1)/\beta_0$,
+The small-signal current gains are $\beta_0$ for common emitter and $\alpha_0=\beta_0/(\beta_0+1)$ for common base. With $r_e=\alpha_0/g_m$ and $r_\pi=\beta_0/g_m$, the difference in the current expression becomes
 
 $$
-\frac1{r_e}=\frac{g_m(\beta_0+1)}{\beta_0}=g_m+\frac{g_m}{\beta_0}=g_m+\frac1{r_\pi},
-\qquad\text{so}\qquad i_x=\frac{v_e}{r_\pi}.
+\frac{1}{r_e}
+=\frac{g_m}{\alpha_0}
+=g_m+\frac{g_m}{\beta_0}
+=g_m+\frac{1}{r_\pi},
+\qquad
+i_x=\frac{v_e}{r_\pi}.
 $$
 
-The collector current change is only the base-current part of the emitter current: the emitter current $v_e/r_e$ flows through $r_e$, and the fraction $\alpha_0$ of it is returned by the controlled source.
+Because $g_mv_e=\alpha_0(v_e/r_e)$, the controlled source supplies a fraction $\alpha_0$ of the current through $r_o$ at the collector node. The test source supplies the remaining fraction $1-\alpha_0$, equal in magnitude to the incremental base-terminal current. This cancellation accounts for the high output resistance.
 
-### Step 4 — Output resistance
+### Step 4 — Calculate the output resistance
 
-Combining Steps 2 and 3, and using $r_\pi/r_e=(\beta_0/g_m)/(\alpha_0/g_m)=\beta_0/\alpha_0=\beta_0+1$,
+Substitute the emitter voltage from Step 2 into $i_x=v_e/r_\pi$. Using $r_\pi/r_e=\beta_0/\alpha_0=\beta_0+1$ gives
 
 $$
-R_o=\frac{v_x}{i_x}=\frac{r_\pi(r_o+r_e)}{r_e}=(\beta_0+1)(r_o+r_e)=(\beta_0+1)r_o+r_\pi\approx\beta_0r_o .
+R_o=\frac{v_x}{i_x}
+=\frac{r_\pi(r_o+r_e)}{r_e}
+=(\beta_0+1)(r_o+r_e)
+=(\beta_0+1)r_o+r_\pi.
 $$
 
-The emitter is fed by an ideal current source, so its total current cannot change; a change of collector voltage can only redistribute current toward the base, and the output resistance rises from $r_o$ to about $\beta_0r_o$, the maximum attainable with emitter degeneration. For example, with $I_C=250\ \mu$A, $\beta_0=200$ and $V_A=130$ V, $r_o=V_A/I_C=520\ \mathrm{k\Omega}$ and $R_o\approx201\times520\ \mathrm{k\Omega}\approx105\ \mathrm{M\Omega}$.
+If $r_o\gg r_e$, then $R_o\approx(\beta_0+1)r_o$. If $\beta_0\gg1$ as well, then $R_o\approx\beta_0r_o$.
+
+For example, take a collector bias current $I_C=250\,\mu\mathrm{A}$, Early voltage $V_A=130\,\mathrm{V}$, and $\beta_0=200$. Using the usual Early-effect approximation $r_o\approx V_A/I_C$ gives $r_o\approx(130\,\mathrm{V})/(250\,\mu\mathrm{A})=520\,\mathrm{k}\Omega$. With $r_e\ll r_o$, the first approximation above gives $R_o\approx201(520\,\mathrm{k}\Omega)\approx105\,\mathrm{M}\Omega$.

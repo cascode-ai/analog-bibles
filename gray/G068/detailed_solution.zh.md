@@ -1,74 +1,90 @@
-# 详细步骤 - G068
+# 详细解答 - G068
 
-先用平方律模型求出 $g_m$、$g_{mb}$ 和 $r_o$，再在内部节点 $X$（$M_1$ 漏极 = $M_2$ 源极）求解小信号电路：输出短路求 $G_m$，输入接地求 $R_o$。开路增益为 $-G_mR_o$。
+### 1. 电路连接与小信号模型
 
-### 第 1 步 — 小信号参数
+图 1 中，节点 $X$ 连接 $M_1$ 的漏极和 $M_2$ 的源极。输入电压 $v_i$ 加在 $M_1$ 的栅极上，$M_1$ 的源极接地。输出电压 $v_o$ 是 $M_2$ 漏极相对交流地的电压。理想直流电压源 $V_{\mathrm{BIAS}}$ 和 $V_{DD}$ 均为交流地，因此 $M_2$ 的栅极为交流地，$R$ 是输出到交流地的负载。
 
-两个器件都流过 250 µA，且 $W/L=100$，因此
-
+采用两管均偏置在饱和区的低频小信号模型。用饱和区平方律求 $g_m$，用 $r_o$ 计入沟道长度调制。对任一晶体管，设其偏置点的过驱动电压为 $V_{\mathrm{OV}}=V_{GS}-V_T$，则
 $$
-g_m=\sqrt{2\mu_nC_{ox}\frac WL I_D}=\sqrt{2(90\ \mu\mathrm{A/V^2})(100)(250\ \mu\mathrm A)}=2.121\ \mathrm{mA/V},
+I_D\simeq \frac12\mu_n C_{ox}\frac WL V_{\mathrm{OV}}^2,\qquad
+g_m=\frac{\partial I_D}{\partial V_{GS}}\simeq\sqrt{2\mu_n C_{ox}\frac WL I_D},
+\qquad
+r_o\simeq\frac{1}{\lambda I_D}.
 $$
-
+两管的 $W/L$、$\lambda$ 和偏置电流相同，因此
 $$
-r_o=\frac1{\lambda I_D}=\frac1{(0.1\ \mathrm{V^{-1}})(250\ \mu\mathrm A)}=40\ \mathrm{k\Omega},\qquad
-g_{mb2}=\chi g_{m2}=0.2121\ \mathrm{mA/V}.
-$$
-
-$M_1$ 的源极与接地衬底相连，没有体效应；$M_2$ 的源极在节点 $X$，高于地电位，故 $v_{bs2}=-v_x$。
-
-### 第 2 步 — 输入电阻
-
-输入驱动 $M_1$ 的栅极，低频时栅极不取电流：
-
-$$
-R_i\to\infty .
-$$
-
-### 第 3 步 — 跨导（输出短路）
-
-$M_2$ 漏极接地、栅极为交流地，故 $v_{gs2}=v_{bs2}=-v_x$。经 $M_2$ 向下流入节点 $X$ 的电流为 $-(g_{m2}+g_{mb2})v_x-v_x/r_{o2}$，经 $M_1$ 流出 $X$ 的电流为 $g_{m1}v_i+v_x/r_{o1}$。令二者相等，
-
-$$
-v_x=-\frac{g_{m1}v_i}{g_{m2}+g_{mb2}+1/r_{o1}+1/r_{o2}} .
+\begin{aligned}
+g_{m1}=g_{m2}
+  &=\sqrt{2(90\ \mu\mathrm{A/V^2})(100)(250\ \mu\mathrm A)}
+    \approx 2.1213\ \mathrm{mA/V},\\
+r_{o1}=r_{o2}
+  &=\frac{1}{(0.1\ \mathrm{V^{-1}})(250\ \mu\mathrm A)}
+    =40\ \mathrm{k\Omega},\\
+g_{mb2}
+  &=\chi g_{m2}\approx(0.1)(2.1213\ \mathrm{mA/V})
+    \approx 0.2121\ \mathrm{mA/V}.
+\end{aligned}
 $$
 
-输出电流（流入 $M_2$ 漏极）就是流过 $M_2$ 的电流：
-
+以流入漏极为正，漏极小信号电流为 $i_d=g_mv_{gs}+g_{mb}v_{bs}+v_{ds}/r_o$。$M_1$ 的源极和衬底均接地，所以 $v_{bs1}=0$。$M_2$ 的栅极和衬底均为交流地。设 $X$ 点的小信号电压为 $v_x$，则 $v_{gs2}=v_{bs2}=-v_x$，且 $v_{ds2}=v_o-v_x$。两管漏极的小信号电流分别为
 $$
-i_o=-\left(g_{m2}+g_{mb2}+\frac1{r_{o2}}\right)v_x
-\quad\Rightarrow\quad
-G_m=\frac{i_o}{v_i}=g_{m1}\left[1-\frac1{1+(g_{m2}+g_{mb2})r_{o1}+r_{o1}/r_{o2}}\right].
+i_{d1}=g_{m1}v_i+\frac{v_x}{r_{o1}},\qquad
+i_{d2}=-(g_{m2}+g_{mb2})v_x+\frac{v_o-v_x}{r_{o2}}.
+$$
+在节点 $X$，$i_{d2}$ 流入，$i_{d1}$ 流出，因此 $i_{d2}=i_{d1}$。
+
+### 2. 输入电阻
+
+输入端接 $M_1$ 的绝缘栅极。在此模型中忽略栅极漏电和电容电流，故输入电流为零，$R_i=\infty$。
+
+### 3. 短路跨导
+
+将输出在交流小信号下短路，令 $v_o=0$，保持直流偏置。此时定义 $G_m=i_{d2}/v_i$。负载电流为零，因此短路测得的是流入 $M_2$ 漏极的电流。由第 1 步的节点方程得
+$$
+-(g_{m2}+g_{mb2}+1/r_{o2})v_x=g_{m1}v_i+\frac{v_x}{r_{o1}},
+\qquad
+v_x=-\frac{g_{m1}v_i}{g_{m2}+g_{mb2}+1/r_{o1}+1/r_{o2}}.
+$$
+将 $v_x$ 代入 $i_{d2}$ 并除以 $v_i$，得到
+$$
+G_m=g_{m1}\frac{g_{m2}+g_{mb2}+1/r_{o2}}
+                     {g_{m2}+g_{mb2}+1/r_{o1}+1/r_{o2}}
+    =g_{m1}\left[1-\frac{1}{1+(g_{m2}+g_{mb2})r_{o1}+r_{o1}/r_{o2}}\right].
+$$
+其中 $(g_{m2}+g_{mb2})r_{o1}\approx(2.33345\ \mathrm{mA/V})(40\ \mathrm{k\Omega})\approx93.338$，且 $r_{o1}/r_{o2}=1$，因此
+$$
+G_m\approx (2.12132\ \mathrm{mA/V})\left(1-\frac{1}{95.338}\right)
+    \approx 2.09907\ \mathrm{mA/V}\approx 2.10\ \mathrm{mA/V}.
 $$
 
-方括号是 $M_1$ 的电流中没有漏入 $r_{o1}$ 的比例。数值上 $(g_{m2}+g_{mb2})r_{o1}=(2.333\ \mathrm{mA/V})(40\ \mathrm{k\Omega})=93.34$，因此
+### 4. 从 $M_2$ 漏极看入的输出电阻
 
+将 $R$ 排除在测量之外，令 $v_i=0$，并在 $M_2$ 的漏极施加测试电压 $v_t$。设 $i_t$ 为流入该漏极的测试电流。由于 $v_i=0$，$M_1$ 的小信号电流只流过 $r_{o1}$。由节点方程得到 $i_t=i_{d1}=v_x/r_{o1}$。将 $v_x=i_tr_{o1}$ 代入 $i_{d2}$ 的表达式，得到
 $$
-G_m=2.121\ \mathrm{mA/V}\left(1-\frac1{95.34}\right)=2.099\ \mathrm{mA/V}\approx g_{m1}.
-$$
-
-### 第 4 步 — 输出电阻（输入接地）
-
-$v_i=0$ 时，$M_1$ 就是从 $X$ 到地的电阻 $r_{o1}$。在输出端加 $v_t$；测试电流 $i_t$ 流过 $M_2$ 再流过 $r_{o1}$，故 $v_x=i_tr_{o1}$。对流过 $M_2$ 的电流列 KCL：
-
-$$
-i_t=-(g_{m2}+g_{mb2})v_x+\frac{v_t-v_x}{r_{o2}}
-\quad\Rightarrow\quad
+i_t=-(g_{m2}+g_{mb2})i_tr_{o1}+\frac{v_t-i_tr_{o1}}{r_{o2}},
+\qquad
 R_o=\frac{v_t}{i_t}=r_{o1}+r_{o2}+(g_{m2}+g_{mb2})r_{o1}r_{o2}.
 $$
-
+沿用第 3 步得到的无量纲因子，
 $$
-R_o=40\ \mathrm{k\Omega}+40\ \mathrm{k\Omega}\left[1+(2.333\ \mathrm{mA/V})(40\ \mathrm{k\Omega})\right]=40\ \mathrm{k\Omega}+40\ \mathrm{k\Omega}(94.34)=3.81\ \mathrm{M\Omega}.
+R_o\approx (40+40+93.338\times40)\ \mathrm{k\Omega}
+    \approx 3.81352\ \mathrm{M\Omega}
+    \approx 3.81\ \mathrm{M\Omega}.
 $$
+$v_x$ 升高会使 $v_{gs2}$ 和 $v_{bs2}$ 同时降低。两者都抑制测试电压引起的漏极电流增加，因此 $g_{mb2}$ 项提高了输出电阻。
 
-体效应在这里有利：它在维持 $M_2$ 电流不变的反馈中增加了 $g_{mb2}$。若无体效应，$R_o$ 为 3.47 MΩ。
+### 5. 最大开路电压增益
 
-### 第 5 步 — 最大开路电压增益
-
-负载为无穷大时，短路电流全部流入 $R_o$，$v_i$ 上升使输出下降：
-
+根据小信号线性叠加，流入漏极的电流为 $i_{d2}=G_mv_i+v_o/R_o$。第一项是输出短路时的电流，第二项是在输入交流接地时由 $v_o$ 单独驱动的电流。由输出节点经负载流出的电流为 $v_o/R$，因此接入负载时的节点方程为
 $$
-A_v=-G_mR_o=-(2.099\ \mathrm{mA/V})(3.814\ \mathrm{M\Omega})=-8.00\times10^3 .
+G_mv_i+\frac{v_o}{R_o}+\frac{v_o}{R}=0,
+\qquad
+A_v=\frac{v_o}{v_i}=-G_m(R_o\parallel R).
 $$
-
-等价地，$A_v=-g_{m1}r_{o1}\left[(g_{m2}+g_{mb2})r_{o2}+1\right]=-(84.85)(94.34)=-8005$，约为单管本征增益（intrinsic gain）$g_mr_o=84.9$ 的平方。结果为 $R_i\to\infty$，$G_m=2.10$ mA/V，$R_o=3.81\ \mathrm{M\Omega}$，$A_v=-8.00\times10^3$。
+在题设偏置点取负载电阻趋于无穷大的极限，并代入第 3、4 步的结果，得到
+$$
+A_{v,\mathrm{oc}}=-G_mR_o
+    \approx -(2.09907\ \mathrm{mA/V})(3.81352\ \mathrm{M\Omega})
+    \approx -8.00\times10^3\ \mathrm{V/V}.
+$$
+负号表明输入电压升高会增大共源共栅支路吸取的电流，使输出电压降低。

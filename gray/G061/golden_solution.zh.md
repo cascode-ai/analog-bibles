@@ -1,6 +1,51 @@
-$R_i \approx 105.7\ \mathrm{k\Omega}$，$v_o/v_s \approx 0.908$，$R_o \approx 46.1\ \Omega$。
+# 参考答案 - G061
 
-- $g_m = 1\ \mathrm{mA}/26\ \mathrm{mV} = 38.5$ mA/V，$r_\pi = \beta_0/g_m = 5.2\ \mathrm{k\Omega}$。
-- $R_i = r_\pi + (\beta_0+1) R_L = 5.2\ \mathrm{k} + 201 \times 500 = 105.7\ \mathrm{k\Omega}$。
-- $v_o/v_s = \dfrac{(\beta_0+1)R_L}{R_S + r_\pi + (\beta_0+1)R_L} = 100.5/110.7 = 0.908$。
-- 从发射极看进去的电阻：$(R_S + r_\pi)/(\beta_0+1) = 10.2\ \mathrm{k}/201 = 50.7\ \Omega$；与 $R_L$ 并联后 $R_o = 50.7 \| 500 = 46.1\ \Omega$。
+## 参考答案
+
+在题给偏置电流下采用混合 $\pi$ 小信号模型，忽略 $r_b$ 和 $r_o$。直流偏置源 BIAS 的小信号电压为零，$V_{CC}$ 和 $-V_{EE}$ 都是交流地。输入端口在基极，输出为发射极处 $R_L$ 两端的电压。
+
+$$
+g_m=\frac{I_C}{V_T}\approx38.46\ \mathrm{mA/V},
+\qquad r_\pi=\frac{\beta_0}{g_m}=5.2\ \mathrm{k\Omega}.
+$$
+
+### 输入电阻
+
+发射极电流是基极电流的 $(\beta_0+1)$ 倍。保留 $R_L$、排除 $R_S$，从基极看进去得到
+
+$$
+R_i=r_\pi+(\beta_0+1)R_L
+=5.2\ \mathrm{k\Omega}+201(500\ \Omega)
+=105.7\ \mathrm{k\Omega}.
+$$
+
+### 电压增益
+
+从信号源到输出的电压增益同时计入 $R_S$ 和 $R_L$。
+
+$$
+\frac{v_o}{v_s}=
+\frac{(\beta_0+1)R_L}{R_S+r_\pi+(\beta_0+1)R_L}
+=\frac{100.5\ \mathrm{k\Omega}}{110.7\ \mathrm{k\Omega}}
+\approx0.908.
+$$
+
+### 输出电阻
+
+令 $v_s=0$，基极仍通过 $R_S$ 接交流地。从发射极看入晶体管的电阻为 $(R_S+r_\pi)/(\beta_0+1)$，约为 $50.7\ \Omega$。题目所求的输出电阻计入并联负载。
+
+$$
+R_o=\frac{R_S+r_\pi}{\beta_0+1}\parallel R_L
+\approx 50.7\ \Omega\parallel500\ \Omega
+\approx46.1\ \Omega.
+$$
+
+## 评分说明
+
+优先适用漏计负载的特例。若 $R_i$ 和 $v_o/v_s$ 均正确，唯一错误是漏计 $R_L$、将约 $50.7\ \Omega$ 的空载发射极看入电阻作为答案，给 1 分。
+
+三个计算结果都在容差内时给 2 分。$R_i$ 的范围为 $105$–$106\ \mathrm{k\Omega}$，$v_o/v_s$ 的范围为 $0.90$–$0.915$，$R_o$ 的范围为 $45$–$47\ \Omega$。用 $\beta_0$ 代替 $\beta_0+1$ 时，只要结果仍在这些范围内即可接受。
+
+列出正确的电路关系后，只有一处局部列式或算术失误、其余两个所求量均正确时，给 1 分。已在输出电阻的正确公式中计入 $R_S$、仅在代入时失误，也按此规则给分。
+
+至少两个所求量有误、解答没有可用的计算过程，或唯一错误是漏计负载特例以外的电路或器件模型错误时，给 0 分。若在输出端的小信号模型中漏计 $R_S$，即使 $R_i$ 和 $v_o/v_s$ 均正确，也给 0 分。

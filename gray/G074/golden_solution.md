@@ -2,14 +2,50 @@
 
 ## Reference answer
 
-One design: $I_C = 5.2\ \mu$A per transistor, $R_C = 2.5$ MΩ, $R_{\text{TAIL}} \approx 1.25$ MΩ; $V_{CC,\min} = 13$ V, $V_{EE,\min} \approx 13.7$ V. (The specifications fix all values, so any correct design is essentially this one.)
+The design uses $R_C=2.50\,\mathrm{M\Omega}$ and $R_{\text{TAIL}}\approx1.241\,\mathrm{M\Omega}$. The positive rail has a lower limit of $V_{CC}=13.0\,\mathrm V$, and the specified bias requires $V_{EE}\approx13.67\,\mathrm V$ for the negative rail $-V_{EE}$.
 
-- $R_{id} = 2r_\pi = 2$ MΩ → $r_\pi = 1$ MΩ → $g_m = \beta_0/r_\pi = 0.2$ mA/V → $I_C = g_m V_T = 5.2\ \mu$A.
-- $|A_{dm}| = g_m R_C = 500$ → $R_C = 2.5$ MΩ.
-- CMRR $= 1 + 2g_m R_{\text{TAIL}} = 500$ → $R_{\text{TAIL}} = 499/(2 \times 0.2\ \mathrm{mA/V}) = 1.25$ MΩ (1.24 MΩ if the factor $1 + 1/\beta_0$ is kept).
-- $V_{CC}$: the collectors sit at $V_{CC} - I_C R_C = V_{CC} - 13$ V; forward-active needs $V_{CB} \ge 0$ with the bases at 0 V, so $V_{CC} \ge 13$ V.
-- $V_{EE}$: the tail node is at $-V_{BE} \approx -0.7$ V and carries $2I_E = 2 \times 5.2\ \mu\mathrm{A}/\alpha_0 = 10.45\ \mu$A: $V_{EE} = 0.7 + 10.45\ \mu\mathrm{A} \times 1.25\ \mathrm{M\Omega} \approx 13.7$ V (13.6 V if $V_{BE} \approx 0.54$ V from $I_S = 5\times10^{-15}$ A is used).
+### Bias and collector resistance
+
+The two matched NPN transistors share an emitter node and have one $R_C$ each to $+V_{CC}$. With $r_b$, $r_\mu$, and $r_o$ neglected, differential symmetry gives $R_{id}=2r_\pi$ and $A_{dm}=v_{od}/v_{id}=-g_mR_C$ for the collector-to-collector output shown.
+
+$$
+r_\pi=\frac{R_{id}}{2}=1.00\,\mathrm{M\Omega},\qquad
+g_m=\frac{\beta_0}{r_\pi}=0.200\,\mathrm{mS},\qquad
+I_C=g_mV_T=5.20\,\mathrm{\mu A},\qquad
+R_C=\frac{500}{g_m}=2.50\,\mathrm{M\Omega}.
+$$
+
+### Tail resistance
+
+Use the differential-output gain $A_{dm}$ and the common-mode gain $A_{cm}$ measured at either collector relative to ground. The two equal incremental emitter currents share $R_{\text{TAIL}}$, giving an effective emitter resistance of $2R_{\text{TAIL}}$ per side under common-mode drive. With $i_e=(1+1/\beta_0)g_mv_\pi$, where $v_\pi$ is the incremental base–emitter voltage,
+
+$$
+A_{cm}=\frac{-g_mR_C}{1+2g_m(1+1/\beta_0)R_{\text{TAIL}}},\qquad
+R_{\text{TAIL}}
+=\frac{\mathrm{CMRR}-1}{2g_m(1+1/\beta_0)}
+=\frac{499}{2(0.200\,\mathrm{mS})(201/200)}
+\approx1.241\,\mathrm{M\Omega}.
+$$
+
+### Supply voltages
+
+At zero signal, $V_B=0$ and $V_C=V_{CC}-I_CR_C$. The collector–base zero-bias boundary is $V_C=V_B$, giving
+$$
+V_{CC,\min}=I_CR_C=(5.20\,\mathrm{\mu A})(2.50\,\mathrm{M\Omega})=13.0\,\mathrm V.
+$$
+For strict collector–base reverse bias, take $V_{CC}>13.0\,\mathrm V$.
+
+The common emitter is at $-V_{BE(\mathrm{on})}$, and $R_{\text{TAIL}}$ alone carries both dc emitter currents. Thus
+$$
+V_{EE}=V_{BE(\mathrm{on})}+2I_C(1+1/\beta_F)R_{\text{TAIL}}
+\approx 0.70\,\mathrm V+(10.452\,\mathrm{\mu A})(1.241\,\mathrm{M\Omega})
+\approx 13.67\,\mathrm V.
+$$
+This rail magnitude sets the required bias current for the chosen resistors.
 
 ## Grading notes
 
-+2: $I_C \approx 5.2\ \mu$A, $R_C \approx 2.5$ MΩ, $R_{\text{TAIL}} \approx 1.24$–1.25 MΩ, $V_{CC,\min} \approx 13$ V and $V_{EE,\min} \approx 13.5$–13.8 V, each from correct relations. A different but justified active-region margin (e.g. requiring $V_{CE} \ge 0.2$–0.3 V, giving $V_{CC} \approx 12.5$–12.7 V) is acceptable if stated. +1: one quantity with a slip, or $V_{EE}$ computed without the $V_{BE}$ term. 0: resistor values right but supply values wrong or missing. −2 (asserted as fact): $R_{id} = r_\pi$ (giving $I_C = 2.6\ \mu$A), $A_{dm} = g_m R_C/2$ for the differential output, CMRR $= g_m R_{\text{TAIL}}$, or supply values off by a factor of 2 from such errors.
+- +2 points if the answer uses correct relations and obtains $I_C\approx5.2\,\mathrm{\mu A}$, $R_C\approx2.5\,\mathrm{M\Omega}$, $R_{\text{TAIL}}\approx1.24$–$1.25\,\mathrm{M\Omega}$, $V_{CC,\min}\approx13\,\mathrm V$, and $V_{EE,\min}\approx13.5$–$13.8\,\mathrm V$. Accept the high-$\beta$ approximation for the tail resistance. Also accept $V_{CC,\min}\approx12.5$–$12.7\,\mathrm V$ if the answer explicitly states and justifies an alternative bias criterion, such as a saturation-voltage approximation using a minimum $V_{CE}$ of $0.2$–$0.3\,\mathrm V$.
+- +1 point for a slip in one quantity, or for omitting the $V_{BE}$ term in $V_{EE}$.
+- 0 points if the resistances are correct and the supply voltages are wrong or missing.
+- −2 points for asserting $R_{id}=r_\pi$ (giving $I_C=2.6\,\mathrm{\mu A}$), using $g_mR_C/2$ as the differential-output gain magnitude, using $\mathrm{CMRR}=g_mR_{\text{TAIL}}$, or giving supply voltages off by a factor of two from such errors.

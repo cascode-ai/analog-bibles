@@ -1,69 +1,73 @@
-# 详细步骤 - G075
+# 详细解答 — G075
 
-写出平方律源极耦合对的大信号传输特性，用归一化变量表示 85% 条件，再与平衡点处的小信号跨导联立；两个指标给出关于 $k'(W/L_{\text{eff}})$ 和 $I_{\text{TAIL}}$ 的两个方程。
+85% 的指标确定器件平方律系数与尾电流的比值，平衡点跨导确定两者的乘积。
 
-### 第 1 步 — 大信号特性
+### 模型与大信号传输特性
 
-令 $k=k'(W/L_{\text{eff}})$。两个器件都处于饱和区且阈值相同（无体效应、无沟道长度调制），故 $\sqrt{2I_{d1}/k}-\sqrt{2I_{d2}/k}=V_{GS1}-V_{GS2}=V_{id}$，且 $I_{d1}+I_{d2}=I_{\text{TAIL}}$。将第一个关系式平方并消去乘积 $I_{d1}I_{d2}$，得
+两只匹配 NMOS 的源极相连，接到电流为 $I_{\text{TAIL}}$ 的公共尾电流源。定义 $V_{id}=V_{G1}-V_{G2}$、$\Delta I_d=I_{d1}-I_{d2}$，并令每管的平方律系数为 $k=k'_nW/L_{\text{eff}}$。按题意忽略体效应和沟道长度调制。假定漏极电压足以让每只导通的管子满足 $V_{DS}\ge V_{GS}-V_t$，从而可以使用题给的饱和区平方律。
 
+令 $v_i=V_{GSi}-V_t$ 为第 $i$ 管的过驱动电压。两管均导通时有 $v_1,v_2\ge0$，这里包含一管刚达到截止的边界。由平方律、公共源极节点的电流守恒，以及两管栅压作差时公共源极电压和阈值电压相消，得到
 $$
-\Delta I_d=I_{d1}-I_{d2}=\frac k2V_{id}\sqrt{\frac{4I_{\text{TAIL}}}{k}-V_{id}^2},
-\qquad |V_{id}|\le\sqrt{\frac{2I_{\text{TAIL}}}{k}} ,
+I_{di}=\frac{k}{2}v_i^2,\qquad
+\frac{k}{2}(v_1^2+v_2^2)=I_{\text{TAIL}},\qquad
+v_1-v_2=V_{id}.
 $$
-
-超出此范围时一个器件截止，$|\Delta I_d|=I_{\text{TAIL}}$，即最大值。
-
-### 第 2 步 — 85% 条件的归一化形式
-
-定义 $u=kV_{id}^2/(4I_{\text{TAIL}})$，则
-
+用 $(v_1+v_2)^2=2(v_1^2+v_2^2)-(v_1-v_2)^2$ 求过驱动电压之和。取非负平方根，再将过驱动电压的平方差分解，得到
 $$
-\frac{\Delta I_d}{I_{\text{TAIL}}}=2\sqrt{u(1-u)},
+v_1+v_2=\sqrt{\frac{4I_{\text{TAIL}}}{k}-V_{id}^2},\qquad
+\Delta I_d=\frac{k}{2}(v_1-v_2)(v_1+v_2)
+=\frac{k}{2}V_{id}\sqrt{\frac{4I_{\text{TAIL}}}{k}-V_{id}^2}.
 $$
+两管的过驱动电压均非负要求 $v_1+v_2\ge|v_1-v_2|$，即 $|V_{id}|\le\sqrt{2I_{\text{TAIL}}/k}$。等号成立时，栅压较低的管子刚达到截止。再增大输入幅值，栅压较高的管子承担全部尾电流，因此差模输出电流的最大正值为 $I_{\text{TAIL}}$。
 
-它在 $u=1/2$ 处升到 1，即公式适用范围的边界。令其等于 0.85：
+### 代入 85% 的指标
 
+对题给正输入，令 $u=kV_{id}^2/(4I_{\text{TAIL}})$。将传输公式除以 $I_{\text{TAIL}}$，得到
 $$
-4u(1-u)=0.7225\quad\Rightarrow\quad u=\frac{1-\sqrt{1-0.7225}}{2}=0.23661 ,
+\frac{\Delta I_d}{I_{\text{TAIL}}}=2\sqrt{u(1-u)}=0.85,\qquad
+0\le u\le\frac12 .
 $$
-
-取小于 $1/2$ 的根（另一个根在适用范围之外）。代入 $V_{id}=0.2$ V，
-
+两边平方得 $4u(1-u)=0.85^2$。只有较小的根在两管导通的范围内。由该根求比值 $r=k/I_{\text{TAIL}}$。
 $$
-\frac{k}{I_{\text{TAIL}}}=\frac{4u}{V_{id}^2}=\frac{4(0.23661)}{(0.2\ \mathrm V)^2}=23.66\ \mathrm{V^{-2}} .
-$$
-
-### 第 3 步 — 平衡点处的跨导
-
-在 $V_{id}=0$ 处对第 1 步求导：
-
-$$
-\left.\frac{d\Delta I_d}{dV_{id}}\right|_{V_{id}=0}=\frac k2\sqrt{\frac{4I_{\text{TAIL}}}{k}}=\sqrt{kI_{\text{TAIL}}}=1\ \mathrm{mA/V}
-\quad\Rightarrow\quad kI_{\text{TAIL}}=10^{-6}\ \mathrm{A^2/V^2} .
+u=\frac{1-\sqrt{1-0.85^2}}{2}\approx0.23661,\qquad
+r=\frac{4u}{V_{id}^2}
+\approx\frac{4(0.23661)}{(0.2\,\mathrm V)^2}=23.66\,\mathrm{V^{-2}}.
 $$
 
-它等于单管在 $I_{\text{TAIL}}/2$ 下的 $g_m$：每个栅极变化 $V_{id}/2$ 时，$\Delta I_d$ 的变化为 $g_m$ 乘以整个 $V_{id}$。
+### 代入平衡点跨导指标
 
-### 第 4 步 — 求解 $k$ 和 $I_{\text{TAIL}}$
-
-将第 2、3 步的结果相乘、相除：
-
+大信号传输式在 $V_{id}=0$ 处的导数等于式中乘在 $V_{id}$ 前的因子在零点的值。因此，平衡点的差模跨导为
 $$
-k=\sqrt{(23.66\ \mathrm{V^{-2}})(10^{-6}\ \mathrm{A^2/V^2})}=4.864\ \mathrm{mA/V^2},\qquad
-I_{\text{TAIL}}=\frac{4.864\ \mathrm{mA/V^2}}{23.66\ \mathrm{V^{-2}}}=205.6\ \mu\mathrm A .
+g_{m0}=\left.\frac{d\Delta I_d}{dV_{id}}\right|_{0}
+=\frac{k}{2}\sqrt{\frac{4I_{\text{TAIL}}}{k}}
+=\sqrt{kI_{\text{TAIL}}}=1.0\,\mathrm{mA/V}.
 $$
+这也等于单管偏置在 $I_{\text{TAIL}}/2$ 时的跨导。对称的小差模激励使两个栅压的变化等幅反向，因此公共源极电压没有一阶变化。两支路的电流变化方向相反，相减时幅值相加。
 
-### 第 5 步 — 器件尺寸
-
+将 $k=rI_{\text{TAIL}}$ 代入 $g_{m0}$ 的表达式，得到
 $$
-\frac W{L_{\text{eff}}}=\frac{k}{k'_n}=\frac{4.864\ \mathrm{mA/V^2}}{194\ \mu\mathrm{A/V^2}}=25.07,\qquad
-L_{\text{eff}}=1\ \mu\mathrm m-2(0.09\ \mu\mathrm m)=0.82\ \mu\mathrm m ,
-$$
-
-$$
-W=25.07\times0.82\ \mu\mathrm m=20.6\ \mu\mathrm m\quad(L_{\text{drwn}}=1\ \mu\mathrm m).
+I_{\text{TAIL}}=\frac{g_{m0}}{\sqrt r}
+\approx\frac{1.0\,\mathrm{mA/V}}{\sqrt{23.66\,\mathrm{V^{-2}}}}
+=205.6\,\mu\mathrm A,\qquad
+k=g_{m0}\sqrt r\approx4.864\,\mathrm{mA/V^2}.
 $$
 
-### 第 6 步 — 验算
+### 计算每管尺寸并验算工作点
 
-平衡时每个器件流过 102.8 µA，$V_{ov}=\sqrt{I_{\text{TAIL}}/k}=0.206$ V，故 $g_m=2(I_{\text{TAIL}}/2)/V_{ov}=1.0$ mA/V。差分对在 $\sqrt2V_{ov}=0.291$ V 处完全切换，大于 0.2 V；把 $V_{id}=0.2$ V 代入第 1 步得 $\Delta I_d=0.850\,I_{\text{TAIL}}$。设计结果为 $I_{\text{TAIL}}\approx206\ \mu$A，$W/L_{\text{eff}}\approx25$，即版图长度 1 µm 时 $W\approx20.5\ \mu$m。
+先按工艺参数将版图长度换算为有效长度，再代入 $k=k'_nW/L_{\text{eff}}$。
+$$
+L_{\text{eff}}=L_{\text{drwn}}-2L_d-X_d
+=1\,\mu\mathrm m-2(0.09\,\mu\mathrm m)-0=0.82\,\mu\mathrm m,
+$$
+$$
+\frac{W}{L_{\text{eff}}}
+=\frac{k}{k'_n}
+\approx\frac{4.864\,\mathrm{mA/V^2}}{194\,\mu\mathrm{A/V^2}}
+=25.07,\qquad
+W=\frac{k}{k'_n}L_{\text{eff}}
+\approx25.07(0.82\,\mu\mathrm m)=20.56\,\mu\mathrm m.
+$$
+
+平衡时每管电流为 $I_{\text{TAIL}}/2\approx102.8\,\mu\mathrm A$。由平方律得 $v_1=v_2=\sqrt{I_{\text{TAIL}}/k}\approx0.206\,\mathrm V$，故单管的跨导 $kv_1$ 约为 $1.0\,\mathrm{mA/V}$。当 $|V_{id}|=\sqrt{2I_{\text{TAIL}}/k}\approx0.291\,\mathrm V$ 时，尾电流全部转到一支路。题给的 $0.2\,\mathrm V$ 落在两管导通区间内，将求得的 $u$ 代入可得 $\Delta I_d/I_{\text{TAIL}}=2\sqrt{u(1-u)}\approx0.850$。
+
+选取约 $206\,\mu\mathrm A$ 的尾电流，两管的宽度均取约 $20.6\,\mu\mathrm m$，版图沟道长度均为 $1\,\mu\mathrm m$。

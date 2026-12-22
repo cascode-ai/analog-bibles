@@ -1,65 +1,79 @@
-# 详细步骤 - G063
+# 详细解答 - G063
 
-漏极电流固定为 200 µA，因此过驱动电压（overdrive voltage）固定；体效应只使 $V_t$ 升高，而阈值经 $V_{SB}=V_O$ 依赖于未知的输出电压。先解这一个非线性方程求出偏置点，再在跟随器增益中计入 $g_{mb}$。
+图 1 中，漏极接 $V_{DD}=5\,\mathrm V$，栅极由叠加在 $3\,\mathrm V$ 偏置上的 $v_i$ 驱动，源极为输出节点。$200\,\mu\mathrm A$ 电流下拉源和 $R$ 都从输出节点接到地。题设指定衬底接地，故 $V_{SB}=V_O$，阈值电压随输出电压变化。
 
-### 第 1 步 — 由固定电流求过驱动电压
+### 第 1 步 — 由偏置电流求过驱动电压
 
-$R\to\infty$ 时 200 µA 全部流过晶体管。在饱和区 $I_D=\tfrac12\mu_nC_{ox}(W/L)(V_{GS}-V_t)^2$，因此
-
-$$
-V_{GS}-V_t=\sqrt{\frac{2I_D}{\mu_nC_{ox}(W/L)}}=\sqrt{\frac{2(200\ \mu\mathrm A)}{(90\ \mu\mathrm{A/V^2})(10)}}=0.6667\ \mathrm V ,
-$$
-
-与体效应无关。
-
-### 第 2 步 — 计入体效应的偏置方程
-
-衬底接地，源极电位为 $V_O$，故 $V_{SB}=V_O$。栅极为 3 V，
+$R\to\infty$ 时，电阻支路无电流。由源极节点的基尔霍夫电流定律可得 $I_D=200\,\mu\mathrm A$。先按饱和区计算，取题设的 $\lambda=0$，采用给定的平方律。定义过驱动电压 $V_{\mathrm{OV}}\equiv V_{GS}-V_t$，得到
 
 $$
-V_O=3\ \mathrm V-0.6667\ \mathrm V-V_t,\qquad
+I_D=\frac{\mu_n C_{ox}}{2}\frac WL V_{\mathrm{OV}}^2,\qquad
+V_{\mathrm{OV}}=\sqrt{\frac{2I_D}{\mu_n C_{ox}(W/L)}}
+=\sqrt{\frac{2(200\,\mu\mathrm A)}{(90\,\mu\mathrm{A/V^2})(10)}}
+=0.6667\,\mathrm V.
+$$
+
+晶体管导通，故取正根。固定的电流决定过驱动电压。体效应决定阈值电压，过驱动电压与阈值电压之和为 $V_{GS}$。
+
+### 第 2 步 — 求输出偏置并检验饱和条件
+
+栅极直流电压为 $V_G=3\,\mathrm V$，因此 $V_{GS}=V_G-V_O$。衬底接地，偏置方程为
+
+$$
+V_O=V_G-V_{\mathrm{OV}}-V_t,\qquad
 V_t=V_{t0}+\gamma\left(\sqrt{2\phi_f+V_O}-\sqrt{2\phi_f}\right).
 $$
 
-代入 $w=\sqrt{2\phi_f+V_O}=\sqrt{0.61\ \mathrm V+V_O}$，即 $V_O=w^2-0.61$（电压均以 V 为单位，$\sqrt{0.61}=0.78102$）：
+为消去根式，令 $w=\sqrt{2\phi_f+V_O}$，于是 $V_O=w^2-2\phi_f$。代入得到
+
+$$
+w^2+\gamma w-\left(V_G-V_{\mathrm{OV}}-V_{t0}+2\phi_f+\gamma\sqrt{2\phi_f}\right)=0.
+$$
+
+代入题给参数，方程化为 $w^2+(0.19\,\mathrm{V}^{1/2})w-2.39173\,\mathrm V=0$。由于 $w$ 是平方根，用求根公式取正根 $w\approx1.45444\,\mathrm{V}^{1/2}$。回代得到
 
 $$
 \begin{aligned}
-w^2-0.61&=2.3333-0.7-0.19w+0.19(0.78102)\\
-w^2+0.19w-2.39173&=0 .
+V_O&=w^2-2\phi_f\approx1.505\,\mathrm V,\\
+V_t&=V_{t0}+\gamma(w-\sqrt{2\phi_f})\approx0.828\,\mathrm V.
 \end{aligned}
 $$
 
-取正根：
+体效应使阈值升高约 $0.128\,\mathrm V$。过驱动电压固定，因此输出偏置电压下降相同的量。算得 $V_{\mathrm{OV}}>0$，且 $V_{DS}=V_{DD}-V_O\approx3.495\,\mathrm V>V_{\mathrm{OV}}$，验证了器件处于饱和区。
+
+### 第 3 步 — 求小信号跨导
+
+固定 $V_{SB}$ 时，对平方律电流关于 $V_{GS}$ 求导，得到栅极跨导
 
 $$
-w=\frac{-0.19+\sqrt{0.19^2+4(2.39173)}}{2}=1.45444\ \mathrm{V^{1/2}},
-\qquad V_O=w^2-0.61=1.505\ \mathrm V .
+g_m=\mu_n C_{ox}\frac WL V_{\mathrm{OV}}
+=(90\,\mu\mathrm{A/V^2})(10)(0.6667\,\mathrm V)
+\approx0.600\,\mathrm{mA/V}.
 $$
 
-于是 $V_t=0.7+0.19(1.45444-0.78102)=0.828$ V；体效应使阈值升高 0.128 V，$V_O$ 由 1.633 V 降到 1.505 V。验算：$V_{DS}=5-1.505=3.5$ V $>0.667$ V，器件处于饱和区。
-
-### 第 3 步 — 小信号参数
+固定 $V_{GS}$ 时，阈值升高会使过驱动电压等量减小。又因 $V_{BS}=-V_{SB}$，两次符号反转给出体跨导 $g_{mb}=g_m\,dV_t/dV_{SB}$。对阈值公式求导，并在第 2 步所得的工作点求值，
 
 $$
-g_m=\sqrt{2\mu_nC_{ox}\frac WL I_D}=\sqrt{2(90\ \mu\mathrm{A/V^2})(10)(200\ \mu\mathrm A)}=0.600\ \mathrm{mA/V}.
+\chi\equiv\frac{g_{mb}}{g_m}
+=\frac{\gamma}{2\sqrt{2\phi_f+V_{SB}}}
+=\frac{0.19\,\mathrm{V}^{1/2}}{2(1.45444\,\mathrm{V}^{1/2})}
+\approx0.0653,\qquad
+g_{mb}=\chi g_m\approx39.2\,\mu\mathrm{A/V}.
 $$
 
-体跨导（body transconductance）由 $V_t$ 对 $V_{SB}$ 求导得到：
+### 第 4 步 — 列出源极的小信号节点方程
+
+栅极电压增量为 $v_i$，源极电压增量为 $v_o$，衬底为交流地。因此 $v_{gs}=v_i-v_o$，$v_{bs}=-v_o$。理想电流下拉源没有电流增量，且 $R\to\infty$ 时电阻支路开路。由基尔霍夫电流定律，晶体管的小信号电流 $i_d$ 为零。由于 $\lambda=0$，电流表达式中没有漏源电导项，于是
 
 $$
-\chi=\frac{g_{mb}}{g_m}=\frac{\gamma}{2\sqrt{2\phi_f+V_{SB}}}=\frac{0.19\ \mathrm{V^{1/2}}}{2(1.45444\ \mathrm{V^{1/2}})}=0.0653,
-\qquad g_{mb}=\chi g_m=39.2\ \mu\mathrm{A/V}.
+i_d=g_m v_{gs}+g_{mb}v_{bs}=g_m(v_i-v_o)-g_{mb}v_o=0.
 $$
 
-### 第 4 步 — 计入体效应的跟随器增益
-
-栅极由 $v_i$ 驱动，衬底接地，源极为 $v_o$，故 $v_{gs}=v_i-v_o$，$v_{bs}=-v_o$。$R\to\infty$、电流源理想且 $\lambda=0$ 时，源极节点没有小信号电流流出，因此漏极电流的变化必须为零：
+解得小信号增益
 
 $$
-g_m(v_i-v_o)-g_{mb}v_o=0
-\quad\Rightarrow\quad
-\frac{v_o}{v_i}=\frac{g_m}{g_m+g_{mb}}=\frac1{1+\chi}=\frac1{1.0653}=0.939 .
+\frac{v_o}{v_i}=\frac{g_m}{g_m+g_{mb}}
+=\frac{1}{1+\chi}\approx0.939.
 $$
 
-体效应使源极不能完全跟随栅极：$v_o$ 上升时 $V_t$ 随之升高，$v_{gs}$ 必须增大才能保持电流不变。答案为 $V_O=1.50$ V（$V_t=0.83$ V），$v_o/v_i=0.94$。
+源极电压升高时，阈值也随之升高。为保持电流不变，$v_{gs}$ 必须增大，因此输出的升幅小于输入。直流输出为 $V_O\approx1.505\,\mathrm V$，小信号增益为 $v_o/v_i\approx0.939$。
