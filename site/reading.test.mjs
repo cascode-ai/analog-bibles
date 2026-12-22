@@ -1037,7 +1037,7 @@ test("reading layout and existing browser behavior", { timeout: 300000 }, async 
 
 });
 
-test("search survives slow startup, filters, keyboard input, refresh and a lab round trip", { timeout: 120000 }, async t => {
+test("search survives slow startup, filters, keyboard input and refresh", { timeout: 120000 }, async t => {
   const b = await startBrowser();
   t.after(() => b.close());
   await b.viewport(1440, 960);
@@ -1087,17 +1087,29 @@ test("search survives slow startup, filters, keyboard input, refresh and a lab r
   await b.evaluate(`searchText = { ...searchText, R196: 'safe-marker <img src=x onerror=alert(1)>' };
     setSearch("safe marker")`);
   assert.equal(await b.evaluate('$("search-matches").querySelector("img") === null && $("search-matches").textContent.includes("<img")'), true);
-
-  await b.open("/browse?scope=all&id=G045&labs=1&reviewed=1&lang=en");
-  await b.evaluate('setSearch("Gray 2.16")');
-  await b.waitFor('document.querySelector("[data-simulation]")?.href.includes("q=G045")');
-  await b.evaluate('document.querySelector("[data-simulation]").click()');
-  await b.waitFor('location.pathname === "/sim/" && document.querySelector("#back")?.search.includes("returnKey=")');
-  assert.doesNotMatch(await b.evaluate("location.href"), /2\.16/);
-  await b.evaluate('document.querySelector("#back").click()');
-  await b.waitFor('location.pathname === "/browse" && typeof state !== "undefined" && state.ready');
-  assert.deepEqual(await b.evaluate('[state.scope, state.reviewedOnly, state.labsOnly, state.search, state.cards[state.index]?.id]'),
-    ["all", true, true, "Gray 2.16", "G045"]);
-  assert.doesNotMatch(await b.evaluate("location.href"), /returnKey|2\.16/);
   assert.deepEqual(b.errors, []);
 });
+
+for (const motion of ["no-preference", "reduce"]) {
+  test(`search survives a lab round trip with prefers-reduced-motion: ${motion}`, async t => {
+    const b = await startBrowser();
+    t.after(() => b.close());
+    await b.viewport(1440, 960);
+    await b.cdp("Emulation.setEmulatedMedia", {
+      features: [{ name: "prefers-reduced-motion", value: motion }],
+    });
+    await b.open("/browse?scope=all&id=G045&labs=1&reviewed=1&lang=en");
+    await b.evaluate('setSearch("Gray 2.16")');
+    await b.waitFor('document.querySelector("[data-simulation]")?.href.includes("q=G045")');
+    await b.evaluate('document.querySelector("[data-simulation]").click()');
+    await b.waitFor('location.pathname === "/sim/" && document.querySelector("#back")?.search.includes("returnKey=")');
+    await b.waitFor("!document.activeViewTransition");
+    assert.doesNotMatch(await b.evaluate("location.href"), /2\.16/);
+    await b.evaluate('document.querySelector("#back").click()');
+    await b.waitFor('location.pathname === "/browse" && typeof state !== "undefined" && state.ready && !document.activeViewTransition');
+    assert.deepEqual(await b.evaluate('[state.scope, state.reviewedOnly, state.labsOnly, state.search, state.cards[state.index]?.id]'),
+      ["all", true, true, "Gray 2.16", "G045"]);
+    assert.doesNotMatch(await b.evaluate("location.href"), /returnKey|2\.16/);
+    assert.deepEqual(b.errors, []);
+  });
+}
