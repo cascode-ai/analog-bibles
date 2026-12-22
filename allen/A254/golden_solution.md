@@ -8,4 +8,4 @@ $45° = 180° - 90° - \arctan\dfrac{GB}{|p_2|} - \arctan\dfrac13 - \arctan\dfra
 
 ## Grading notes
 
-+2: $|p_2| \approx 2.28\,GB$ (14.2–14.4 × 10⁶ rad/s or ≈ 2.28 MHz), with the RHP zero adding phase lag. +1: correct method, result within ±5 % from rounding, or the answer given only as 2.28 GB without the conversion. 0: method right but the zero or the 3GB pole omitted (e.g. 2.02 GB without the zero). −2 (asserted as fact): the RHP zero treated as phase lead, the result given as 2.28 rad/s·10⁶ confused with Hz (e.g. 14.3 MHz), or $|p_2| < GB$.
++2: $|p_2| \approx 2.28\,GB$ (14.2–14.4 × 10⁶ rad/s or ≈ 2.28 MHz), with the RHP zero adding phase lag. +1: correct method, result within ±5 % from rounding, or the answer given only as 2.28 GB without the conversion. 0: method right but the zero or the 3GB pole omitted (e.g. 2.00 GB without the zero). −2 (asserted as fact): the RHP zero treated as phase lead, the result given as 2.28 rad/s·10⁶ confused with Hz (e.g. 14.3 MHz), or $|p_2| < GB$.

@@ -62,6 +62,8 @@ With clock period $T$, CK high during the first half of each period and low duri
 - The steps halve each time (1 V, 0.5 V, 0.25 V, 0.125 V, …), so the staircase approaches 2 V geometrically along the envelope $2(1 - 2^{-k})$, $k$ being the number of completed CK-low phases.
 - $V_{C1}$ alternates between 2 V (CK high) and the new $V_{out}$ (CK low); its dips (1, 1.5, 1.75, … V) shrink as $V_{out}$ approaches 2 V.
 
+![Staircase waveform of V_out with V_C1 and CK over seven clock periods](/q/R580/solution-staircase.svg)
+
 The circuit is a discrete-time first-order low-pass, $V_{out}[k] = \tfrac12V_{out}[k-1] + \tfrac12V_{in}$, with its pole at $z = C_2/(C_1 + C_2) = 1/2$.
 
 ### Step 5 — Practical remark (switch threshold and body effect)
