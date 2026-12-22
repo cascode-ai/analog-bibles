@@ -129,8 +129,10 @@ const STRINGS = {
     downloadFailed: "Could not download this image.",
     unreviewed: "Unreviewed",
     reviewed: "Reviewed",
-    reviewedBy: (name) => `Reviewed by ${name}`,
-    reviewedWith: (model) => `with ${model}`,
+    reviewer: (name) => `Reviewer: ${name}`,
+    reviewerAi: (model) => ` with ${model}`,
+    reviewCount: (n) => `${n} reviews`,
+    reviewLogNote: "Earlier reviews covered the version at that time.",
     versionUnverified: "Version unverified",
     revisionHistory: "Revision history",
     feedback: "Report a problem",
@@ -280,8 +282,10 @@ const STRINGS = {
     downloadFailed: "图片下载失败。",
     unreviewed: "未审核",
     reviewed: "已审核",
-    reviewedBy: (name) => `${name} 审核`,
-    reviewedWith: (model) => `${model} 协助`,
+    reviewer: (name) => `审核人: ${name}`,
+    reviewerAi: (model) => `, ${model}`,
+    reviewCount: (n) => `共 ${n} 次`,
+    reviewLogNote: "较早的审核针对当时的版本。",
     versionUnverified: "版本未核实",
     revisionHistory: "修订历史",
     feedback: "反馈此题",
@@ -1315,12 +1319,26 @@ function warmNeighbors(reader, direction) {
   });
 }
 
-// Who approved this version and which AI helped. Older records may lack either name.
+// Who approved the question, with which AI and when. More than one approval
+// folds into a list with the newest first.
+function reviewTime(at) {
+  const d = new Date(at), two = (n) => String(n).padStart(2, "0");
+  return `<time datetime="${esc(at)}">${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())} ${two(d.getHours())}:${two(d.getMinutes())}</time>`;
+}
+
 function reviewCredit(q) {
   if (q.reviewStatus !== "APPROVED") return "";
-  const { by, ai } = q.review ?? {};
-  const parts = [by ? t("reviewedBy", by) : t("reviewed"), ...(ai ? [t("reviewedWith", ai)] : [])];
-  return `<footer class="card-foot"><span class="reviewed-by">${esc(parts.join(lang === "zh" ? " · " : " "))}</span></footer>`;
+  const log = q.reviews ?? [];
+  const row = ({ by, ai, at }) => `[${reviewTime(at)}] ${esc((by ? t("reviewer", by) : t("reviewed")) + (ai ? t("reviewerAi", ai) : ""))}`;
+  const names = [...new Set(log.map((review) => review.by).filter(Boolean))];
+  const body = !log.length ? `<span class="reviewed-by">${t("reviewed")}</span>`
+    : log.length === 1 ? `<span class="reviewed-by">${row(log[0])}</span>`
+    : `<details class="review-log">
+        <summary><span class="reviewed-by">[${reviewTime(log[0].at)}] ${esc(names.length ? t("reviewer", names.join(", ")) : t("reviewed"))} · ${t("reviewCount", log.length)}</span></summary>
+        <ol>${log.map((review) => `<li>${row(review)}</li>`).join("")}</ol>
+        <p>${t("reviewLogNote")}</p>
+      </details>`;
+  return `<footer class="card-foot">${body}</footer>`;
 }
 
 function cardHead(q) {
