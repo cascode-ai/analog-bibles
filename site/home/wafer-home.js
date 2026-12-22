@@ -253,7 +253,7 @@ function bake(){
   tc.restore();
   tc.strokeStyle='#e0d7c4aa';tc.lineWidth=.0014;tc.beginPath();tc.arc(0,0,.983,0,Math.PI*2);tc.stroke();
   tc.strokeStyle='#839ca5aa';tc.lineWidth=.001;tc.beginPath();tc.arc(0,0,.99,0,Math.PI*2);tc.stroke();
-  tc.fillStyle='#f6f5f0';tc.beginPath();tc.moveTo(-.027,1.005);tc.lineTo(0,.979);tc.lineTo(.027,1.005);tc.closePath();tc.fill();
+  tc.fillStyle='#0b131d';tc.beginPath();tc.moveTo(-.027,1.005);tc.lineTo(0,.979);tc.lineTo(.027,1.005);tc.closePath();tc.fill();
   tc.restore();
 
   dirty=false;
