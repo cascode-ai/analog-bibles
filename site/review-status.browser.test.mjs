@@ -137,36 +137,39 @@ test("categorized feedback pre-fills a GitHub Issue for approved and unreviewed 
   assert.deepEqual(b.errors, []);
 });
 
-test("approved questions name the reviewer and the assisting AI", { timeout: 60000 }, async t => {
+test("approved questions list every reviewer, the assisting AI and the time", { timeout: 60000 }, async t => {
   const b = await startBrowser();
   t.after(() => b.close());
-  for (const [url, width, both, person, neither] of [
-    ["/browse?id=R001&lang=zh", 320, "Zhishuai Zhang 审核 · Claude Opus 5.6 [extra] 协助", "Zhishuai Zhang 审核", "已审核"],
-    ["/browse?id=R001&lang=en", 1440, "Reviewed by Zhishuai Zhang with Claude Opus 5.6 [extra]", "Reviewed by Zhishuai Zhang", "Reviewed"],
+  const at = "2026-12-22T23:08Z", first = "2026-12-01T10:00Z";
+  const shown = iso => { const d = new Date(iso), two = n => String(n).padStart(2, "0"); return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())} ${two(d.getHours())}:${two(d.getMinutes())}`; };
+  const [now, before] = [shown(at), shown(first)];
+  for (const [url, width, single, summary, rows, nameless] of [
+    ["/browse?id=R001&lang=zh", 320, `[${now}] 审核人: Zhishuai Zhang, Claude Opus 5.6 [extra]`, `[${now}] 审核人: Zhishuai Zhang, lmm2024 · 共 2 次`,
+      [`[${now}] 审核人: Zhishuai Zhang, Claude Opus 5.6 [extra]`, `[${before}] 审核人: lmm2024`], `[${now}] 已审核`],
+    ["/browse?id=R001&lang=en", 1440, `[${now}] Reviewer: Zhishuai Zhang with Claude Opus 5.6 [extra]`, `[${now}] Reviewer: Zhishuai Zhang, lmm2024 · 2 reviews`,
+      [`[${now}] Reviewer: Zhishuai Zhang with Claude Opus 5.6 [extra]`, `[${before}] Reviewer: lmm2024`], `[${now}] Reviewed`],
   ]) {
     await b.viewport(width, 844);
     await b.open(url);
-    const texts = await b.evaluate(`[
-      {reviewStatus:"APPROVED", review:{by:"Zhishuai Zhang", ai:"Claude Opus 5.6 [extra]"}},
-      {reviewStatus:"APPROVED", review:{by:"Zhishuai Zhang"}},
-      {reviewStatus:"APPROVED", review:{}},
-      {reviewStatus:"APPROVED"},
-      {reviewStatus:"UNREVIEWED", review:{by:"Zhishuai Zhang"}},
-      {reviewStatus:"APPROVED", review:{by:"<b>x</b>"}},
-    ].map(change => {
-      const q = {...state.all[0], review: undefined, ...change};
-      const el = document.createElement("div"); el.innerHTML = cardHead(q) + cardBody(q);
-      const credit = el.querySelector(".cols + .card-foot > .reviewed-by");
-      return credit && (credit.children.length ? "markup" : credit.textContent);
-    })`);
-    assert.deepEqual(texts.slice(0, 5), [both, person, neither, neither, null]);
-    assert.notEqual(texts[5], "markup");
-    await b.evaluate('(async () => { Object.assign(state.cards[state.index], {reviewStatus:"APPROVED", review:{by:"Zhishuai Zhang", ai:"Claude Opus 5.6 [extra]"}}); await renderItem(); })()');
-    assert.equal(await b.evaluate('document.querySelector("#item .reviewed-by").textContent'), both);
+    const cards = await b.evaluate(`(() => {
+      const one = {by:"Zhishuai Zhang", ai:"Claude Opus 5.6 [extra]", at:"${at}"}, two = {by:"lmm2024", at:"${first}"};
+      return [[one], [one, two], [{at:"${at}"}], [{by:"<b>x</b>", at:"${at}"}]].map(reviews => {
+        const q = {...state.all[0], reviewStatus:"APPROVED", reviews};
+        const el = document.createElement("div"); el.innerHTML = cardHead(q) + cardBody(q);
+        const foot = el.querySelector(".cols + .card-foot");
+        return {text: foot.querySelector(".reviewed-by").textContent, rows: [...foot.querySelectorAll("li")].map(li => li.textContent), markup: Boolean(foot.querySelector("b"))};
+      });
+    })()`);
+    assert.deepEqual(cards.map(card => card.text).slice(0, 3), [single, summary, nameless]);
+    assert.deepEqual(cards[1].rows, rows);
+    assert.equal(cards[3].markup, false);
+    assert.equal(await b.evaluate('(() => { const q = {...state.all[0], reviewStatus:"UNREVIEWED"}; return cardBody(q).includes("card-foot"); })()'), false);
+    await b.evaluate(`(async () => { Object.assign(state.cards[state.index], {reviewStatus:"APPROVED", reviews:[{by:"Zhishuai Zhang", ai:"Claude Opus 5.6 [extra]", at:"${at}"}, {by:"lmm2024", at:"${first}"}]}); await renderItem(); document.querySelector("#item .review-log").open = true; })()`);
     assert.equal(await b.evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
   }
-  assert.equal(await b.evaluate('state.all.some(q => JSON.stringify(q.review ?? "").includes("@"))'), false);
-  assert.equal(await b.evaluate('state.all.some(q => q.reviewStatus === "APPROVED" && q.review?.by && q.review.ai)'), true);
+  const approved = await b.evaluate('state.all.filter(q => q.reviewStatus === "APPROVED").map(q => q.id === "R001" ? [{by:"checked above", at:"-"}] : q.reviews)');
+  assert.ok(approved.length > 0);
+  assert.ok(approved.every(log => log?.length && log.every(review => review.by && review.at && !JSON.stringify(review).includes("@"))), "every approval has a name and a time");
   assert.deepEqual(b.errors, []);
 });
 

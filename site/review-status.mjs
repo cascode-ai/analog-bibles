@@ -6,6 +6,7 @@ export const STATUSES = ["UNREVIEWED", "IN_REVIEW", "NEEDS_REVISION", "APPROVED"
 export const REVIEW_SCOPE = "question-directory-v1";
 export const AGENT_REQUIRED_AFTER = "2026-12-22T23:00:00Z";
 const AGENT_REQUIRED_AFTER_MS = Date.parse(AGENT_REQUIRED_AFTER);
+const UTC_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$/;
 const object = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
 const sha256 = (bytes) => crypto.createHash("sha256").update(bytes).digest("hex");
 
@@ -37,7 +38,7 @@ export function evaluateReview(record, hashes) {
     if (!object(human) || human.decision !== "APPROVED" || human.kind !== "human" ||
         typeof human.reviewer !== "string" || !human.reviewer.trim() ||
         typeof human.approvedAt !== "string" ||
-        !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$/.test(human.approvedAt) ||
+        !UTC_TIME.test(human.approvedAt) ||
         !Number.isFinite(Date.parse(human.approvedAt))) errors.push("Missing explicit human approval/identity/UTC timestamp");
     else {
       const requiresAgent = Date.parse(human.approvedAt) >= AGENT_REQUIRED_AFTER_MS;
@@ -47,6 +48,10 @@ export function evaluateReview(record, hashes) {
         errors.push("Missing explicit agent/model identity in humanApproval.agent");
       }
     }
+    // Earlier approvals are kept for the record; they do not approve this version.
+    if (record.history !== undefined && !(Array.isArray(record.history) && record.history.every((past) => object(past) &&
+        typeof past.reviewer === "string" && past.reviewer.trim() && UTC_TIME.test(past.approvedAt) && Number.isFinite(Date.parse(past.approvedAt)) &&
+        (past.agent === undefined || (typeof past.agent === "string" && past.agent.trim()))))) errors.push("Invalid approval history");
     if (record.scope !== REVIEW_SCOPE) errors.push("Missing or unsupported approval scope");
     for (const name of ["instruction.md", "golden_solution.md", "detailed_solution.md"]) {
       if (!Object.hasOwn(hashes, name)) errors.push(`Missing required content: ${name}`);
@@ -67,13 +72,24 @@ export function evaluateReview(record, hashes) {
   return result(record.status);
 }
 
-// Names shown on the page for a valid approval. Placeholder accounts from the
-// old batch upload are email addresses, which are never published.
-export function reviewCredit(record) {
-  const { reviewer, agent } = record.humanApproval;
-  const by = reviewer.includes("@") ? "" : reviewer.trim();
-  const ai = !agent || agent.trim() === "none" || agent.includes("@") ? "" : agent.trim();
-  return { ...(by && { by }), ...(ai && { ai }) };
+// Early approvals carry the local account of the machine that uploaded them. Every
+// commit that added the first two came from the GitHub account lmm2024; the third is
+// another spelling of the same maintainer. The records keep their original text.
+const REVIEWER_NAMES = {
+  "local-admin@example.invalid (local-developer)": "lmm2024",
+  "local-audit-human-reviewer": "lmm2024",
+  "Token Zhang (tokenzhang)": "Zhishuai Zhang",
+};
+
+// Everyone who approved the question, newest first: name, assisting AI and time.
+// Anything else that looks like an email address is never published.
+export function reviewLog(record) {
+  const publish = ({ reviewer, agent, approvedAt }) => {
+    const by = REVIEWER_NAMES[reviewer.trim()] ?? (reviewer.includes("@") ? "" : reviewer.trim());
+    const ai = !agent || agent.trim() === "none" || agent.includes("@") ? "" : agent.trim();
+    return { ...(by && { by }), ...(ai && { ai }), at: approvedAt.slice(0, 16) + "Z" };
+  };
+  return [record.humanApproval, ...(record.history ?? []).toReversed()].map(publish);
 }
 
 export function scanReviews(root) {
@@ -97,7 +113,7 @@ export function scanReviews(root) {
       const review = evaluateReview(manifest.records[id], hashes);
       if (!fs.existsSync(dir)) review.errors.push("Question directory missing");
       if (review.errors.length) review.status = "UNREVIEWED";
-      if (review.status === "APPROVED") review.credit = reviewCredit(manifest.records[id]);
+      if (review.status === "APPROVED") review.log = reviewLog(manifest.records[id]);
       questions.set(id, review);
       errors.push(...review.errors.map((message) => `${id}: ${message}`));
       const chapter = exercises[id]?.ch ?? "unknown";
