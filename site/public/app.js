@@ -622,7 +622,6 @@ $("lang-switch").addEventListener("click", () => {
   store.set("ab.lang", lang);
   store.set("analog-bibles-lang", lang);
   applyLanguage();
-  if (state.search && searchReference(state.search)) loadSearch(lang === "zh");
   if (state.missingQuestionId !== null) {
     const url = new URL(location.href);
     url.searchParams.set("lang", lang);
@@ -842,8 +841,6 @@ function searchMatches(q) {
   return matchOffset(searchDocument(q, currentTextQuery().chinese)) >= 0;
 }
 
-const usesChineseIndex = (query) => searchReference(query) ? lang === "zh" : hasHan(query);
-
 function loadSearch(chinese = false) {
   const url = chinese ? window.AB?.searchZh : window.AB?.search;
   const loaded = chinese ? searchTextZh : searchText;
@@ -874,13 +871,10 @@ function loadSearch(chinese = false) {
     .finally(() => {
       if (chinese) searchLoadZh = null;
       else searchLoad = null;
-      if (state.ready && state.search && usesChineseIndex(state.search) === chinese) {
-        if (searchReference(state.search)) renderSearchResults();
-        else {
-          refilter(pendingSearchId || state.cards[state.index]?.id);
-          if (chinese ? searchTextZh : searchText) pendingSearchId = undefined;
-          render(state.index);
-        }
+      if (state.ready && state.search && !searchReference(state.search) && hasHan(state.search) === chinese) {
+        refilter(pendingSearchId || state.cards[state.index]?.id);
+        if (chinese ? searchTextZh : searchText) pendingSearchId = undefined;
+        render(state.index);
       }
     });
   if (chinese) searchLoadZh = pending;
@@ -1053,14 +1047,28 @@ function emptyResults() {
   return `<p class="empty">${message}${clear}</p>`;
 }
 
-function searchExcerpt(q) {
-  const reference = searchReference(state.search);
-  const doc = searchDocument(q, usesChineseIndex(state.search));
-  if (!doc) return "";
-  const { line } = doc;
-  const at = reference ? 0 : Math.max(0, matchOffset(doc) - 24);
+function excerptAt(line, at) {
   const end = at + 100;
   return `${at ? "…" : ""}${line.slice(at, end)}${line.length > end ? "…" : ""}`;
+}
+
+function searchExcerpt(q) {
+  const reference = searchReference(state.search);
+  const doc = searchDocument(q, reference ? lang === "zh" : hasHan(state.search));
+  if (!doc) return "";
+  return excerptAt(doc.line, reference ? 0 : Math.max(0, matchOffset(doc) - 24));
+}
+
+// Reference matching only needs metadata. Share the reader's bilingual
+// bundles for visible snippets when no keyword index is cached.
+async function fillReferenceExcerpt(button, q, currentId) {
+  const files = await bundle(q, q.id === currentId ? "auto" : "low");
+  if (!files || !button.isConnected) return;
+  const raw = lang === "zh" ? files["instruction.zh.md"] || files["instruction.md"] : files["instruction.md"];
+  const excerpt = document.createElement("span");
+  excerpt.className = "search-excerpt";
+  excerpt.textContent = excerptAt(plainSearchText(raw), 0);
+  button.append(excerpt);
 }
 
 function renderSearchResults() {
@@ -1081,6 +1089,11 @@ function renderSearchResults() {
       ${excerpt ? `<span class="search-excerpt">${esc(excerpt)}</span>` : ""}
     </button></li>`;
   }).join("");
+  if (searchReference(state.search)) {
+    list.querySelectorAll("button").forEach((button, i) => {
+      if (!button.querySelector(".search-excerpt")) fillReferenceExcerpt(button, results[i], currentId);
+    });
+  }
   if (focused) [...list.querySelectorAll("button")].find((button) => button.dataset.searchId === focused)?.focus({ preventScroll: true });
   $("search-more").hidden = state.cards.length <= searchLimit;
   $("search-retry").hidden = message !== t("searchIndexFailed");
@@ -2875,12 +2888,12 @@ function applySearch(value, keepId) {
   state.search = value.trim().slice(0, SEARCH_MAX);
   searchLimit = SEARCH_PAGE_SIZE;
   pendingSearchId = undefined;
-  if (state.search) {
-    const chinese = usesChineseIndex(state.search);
-    if (!searchReference(state.search) && !(chinese ? searchTextZh : searchText || state.all[0]?.t)) {
+  if (state.search && !searchReference(state.search)) {
+    const chinese = hasHan(state.search);
+    if (!(chinese ? searchTextZh : searchText || state.all[0]?.t !== undefined)) {
       pendingSearchId = keepId;
+      loadSearch(chinese);
     }
-    loadSearch(chinese);
   }
   refilter(keepId);
 }
@@ -2894,9 +2907,6 @@ function setSearch(value) {
   render(state.index);
 }
 
-$("search").addEventListener("focus", () => {
-  if (!state.search && !composingSearch) loadSearch();
-});
 $("search").addEventListener("compositionstart", () => {
   composingSearch = true;
   clearTimeout(searchTimer);

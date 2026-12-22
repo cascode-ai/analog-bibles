@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Opt in before external styles load so a cold navigation keeps the wafer transition. -->
+<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
 <!-- reader-meta -->
 <title>Analog Bibles</title>
 <link rel="canonical" href="https://analog-bibles.tokenzhang.com/browse">

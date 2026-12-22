@@ -156,6 +156,6 @@ export async function startBrowser() {
       const { data } = await cdp("Page.captureScreenshot", { format: "png" });
       fs.writeFileSync(filename, Buffer.from(data, "base64"));
     }
-    return { cdp, evaluate, waitFor, viewport, open, screenshot, requests, errors, close };
+    return { origin, cdp, evaluate, waitFor, viewport, open, screenshot, requests, errors, close };
   } catch (error) { await close(); throw error; }
 }

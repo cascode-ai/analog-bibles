@@ -1441,9 +1441,8 @@ body:not(.distraction-free) .toolbar :is(#prev, #next):enabled:hover {
 /* Review state keeps its own warning colour. */
 .review-status { --oxide: #b65d45; --oxide-soft: #f1e2dc; }
 
-@view-transition { navigation: auto; }
 .book-bar { position: fixed; inset: 0 0 auto 0; z-index: 50; height: 3px; background: var(--book); view-transition-name: die-flood; transition: background-color .3s ease; }
-::view-transition-group(die-flood) { animation-duration: .42s; animation-timing-function: cubic-bezier(.3, .7, .1, 1); }
+::view-transition-group(die-flood) { animation-duration: .25s; animation-timing-function: cubic-bezier(.3, .7, .1, 1); }
 
 .top { background: var(--bg); border-bottom-color: var(--border); box-shadow: none; padding-top: 12px; }
 
@@ -1488,7 +1487,6 @@ body:not(.distraction-free) .toolbar :is(#prev, #next):enabled:hover {
 .export-menu > summary, .image-download, .formula-copy-button { background: transparent; }
 .site-foot { border-top-color: var(--border); }
 @media print { .book-bar { display: none; } }
-@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
 
 /* Study mode uses the same answer pane and keeps hidden content out of print. */
 [data-solution-hidden] > .cols > .solution-panel > :is(.solution-tabs, .solution-content),
