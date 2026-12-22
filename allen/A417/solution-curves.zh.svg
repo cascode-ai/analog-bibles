@@ -125,7 +125,7 @@
 <circle cx="481.875" cy="237.5" r="4" fill="white" stroke="#1565c0" stroke-width="2"/>
 <circle cx="553.125" cy="195" r="4" fill="white" stroke="#1565c0" stroke-width="2"/>
 <circle cx="624.375" cy="152.5" r="4" fill="white" stroke="#1565c0" stroke-width="2"/>
-<text x="228.9375" y="360.75" fill="#087f5b" text-anchor="end" font-size="13">最大台阶 2 LSB：DNL = +1</text>
-<text x="303.75" y="288.5" fill="#087f5b" text-anchor="middle" font-size="13">台阶 0：DNL = −1</text>
+<text x="280" y="368" fill="#087f5b" text-anchor="start" font-size="13">001→010：最大台阶 2 LSB，DNL = +1</text>
+<text x="303.75" y="288.5" fill="#087f5b" text-anchor="middle" font-size="13">010→011：台阶 0，DNL = −1</text>
 <text x="360.75" y="390.5" fill="#253047" text-anchor="start" font-size="14">DNL = +1.5 需台阶 2.5 LSB，</text>
 <text x="360.75" y="410.5" fill="#253047" text-anchor="start" font-size="14">会使某个电平越出其允许范围</text></g></svg>

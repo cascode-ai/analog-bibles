@@ -19,7 +19,7 @@ $$
 \quad\Rightarrow\quad V_{in}-0.7\ \mathrm V=1\ \mathrm V,\qquad V_{in}=1.7\ \mathrm V .
 $$
 
-10 µA 时 M2 的 $V_{SG2}=0.7+\sqrt{2(10\ \mu\mathrm A)/(50\ \mu\mathrm{A/V^2})}=1.33$ V，所以输出比 $V_{DD}$ 低 1.33 V。
+10 µA 时 M2 的 $V_{SG2}=0.7+\sqrt{2(10\ \mu\mathrm A)/(50\ \mu\mathrm{A/V^2})}=1.33$ V，所以输出比 $V_{DD}$ 低 1.33 V。这也就是 $V_{SD3}$，它小于 M3 的过驱动电压 $\sqrt{2(100\ \mu\mathrm A)/(50\ \mu\mathrm{A/V^2})}=2$ V。因此按这些尺寸 M3 实际上会工作在三极管区；以下仍按题目要求，把所有晶体管都当作饱和处理。
 
 ### 第 3 步 — 小信号参数
 
