@@ -17,7 +17,7 @@ Hand estimates at 27 °C:
 
 Expected score ≈ 8.5 (ICMR) + 7–9 (gain within ±0.1–0.3 of 10 over temperature) + 4.5–5 (bandwidth) + 10 (power) ≈ 30–32.
 
-Temperature: $K' \propto T^{-1.5}$ and $V_T$ falls with T, so the bias current, $g_m$ and $f_{-3\,\mathrm{dB}}$ change by roughly ±5–10 % between 0 and 55 °C, while the transconductance-ratio gain stays within a few percent.
+Temperature: $K' \propto T^{-1.5}$ (falling ≈ 24% from 0 to 55 °C), while $|V_T|$ drops with $T$ and partly offsets it in the diode-stack bias. As a result, from 0 to 55 °C the bias and supply currents fall by about 10% (roughly ±5% around 27 °C; simulated supply current 84.9 → 76.2 µA), and $g_m$ and $f_{-3\,\mathrm{dB}}$ (which scale as $\sqrt{K'I}$) fall by about 17% (roughly ±9–10% around 27 °C; simulated 5.90 → 4.89 MHz), while the transconductance-ratio gain stays within a few percent (simulated 10.009 → 9.996).
 
 ## Grading notes
 

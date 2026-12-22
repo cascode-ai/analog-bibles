@@ -42,8 +42,8 @@ independent of $I_{TAIL}$, because both $g_m$ and $1/R_o$ are proportional to th
 
 - Systematic offset: the pnp cascode mirror delivers only $1-(4\beta_p+2)/(\beta_p^2+4\beta_p+2)=0.925$ of its input current, so the output is in its active range only when $Q_1$ carries 8% more than $Q_2$: $V_I\approx V_T\ln(1/0.925)=+2.0$ mV.
 - Width: with a gain of $4.8\times10^{4}$, a 1.5-V output swing takes only about 30 μV of input.
-- Upper limit: $Q_6$ saturates when the output rises above its base, $V_{SUP}-2|V_{BE}|\approx1.26$ V, by a few tenths of a volt (≈ 1.5–1.8 V).
-- Lower limit: $Q_4$'s base is 1.3 V above the emitter node (≈ −0.6 V), so its emitter is near 0 V, and it saturates when the output falls to about 0.1–0.2 V.
+- Upper limit (at $I_{TAIL} = 100\ \mu\mathrm{A}$): with $|V_{BE}| = V_T\ln(I_C/I_{S,pnp}) \approx 0.62$ V, $Q_6$'s base sits at $V_{SUP}-2|V_{BE}|\approx1.26$ V and its emitter at $V_{SUP}-|V_{BE}|\approx1.88$ V. Gain begins rolling off once $V_O$ rises a few tenths of a volt above the base (≈ 1.5–1.6 V), and saturation limits $V_O$ to $V_{SUP}-|V_{BE}|-V_{EC,\mathrm{sat}}$ ≈ 1.7–1.8 V.
+- Lower limit (at $I_{TAIL} = 100\ \mu\mathrm{A}$): with $V_{BE,npn} \approx 0.60$ V, the $Q_1$/$Q_2$ emitter node is near −0.60 V and $Q_4$'s base is 1.3 V higher (≈ +0.70 V), placing $Q_4$'s emitter near +0.10 V; $Q_4$ saturates when the output falls to about 0.1–0.25 V.
 
 ### Step 6 — SPICE check
 

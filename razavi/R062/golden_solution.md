@@ -12,4 +12,9 @@ The ideal square-law saturation model applies for $V_{ov} = V_{GS}-V_{TH}>0$ and
 
 ## Grading notes
 
-The parabola, square-root curve, and inverse-square curve carry equal weight. +2: all three shapes and their corresponding conditions are correct. +1: all shapes right with one exponent misstated as a slip. 0: two of three correct. -2 (asserted as fact): two or more wrong shapes (e.g., linear $I_D$ vs overdrive, $W/L \propto 1/V_{ov}$ at constant $I_D$ together with another error).
+The parabola, square-root curve, and inverse-square curve carry equal weight on the −2 to +2 scale.
+
+- +2: All three shapes ($I_D \propto V_{ov}^2$ at constant $W/L$, $V_{ov} \propto \sqrt{I_D}$ at constant $W/L$, and $W/L \propto 1/V_{ov}^2$ at constant $I_D$) and their corresponding constant-parameter and boundary conditions are correct.
+- +1: Two of the three curves are correct (with the third missing or wrong, e.g., taking $W/L \propto 1/V_{ov}$ at constant $I_D$ while the other two curves are right), or all three qualitative shapes are right with one minor slip (such as a single misstated exponent or an omitted condition).
+- 0: Only one of the three curves is correct, with the other two missing or wrong without asserting the errors listed under −2.
+- −2 (asserted as fact): Wrong shapes are asserted as fact on two or more curves (including all three curves wrong), e.g., copying the given $g_m$ plots to assert linear $I_D$ vs overdrive at constant $W/L$ together with $W/L \propto 1/V_{ov}$ at constant $I_D$, or claiming $W/L$ increases with overdrive at constant $I_D$ alongside another wrong shape.

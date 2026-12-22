@@ -102,9 +102,9 @@ wrdata iv.txt iout
 | $V_{G2}=V_t+2V_{ov}$ | 0.80 V | 0.799 V |
 | $V_{DS1}=V_{ov}$ | 0.10 V | 0.103 V |
 | $I_{OUT}$ | 50 μA | 48.2 μA |
-| $R_o$ at $V_{OUT}=1$ V | ≥ 100 MΩ | 119 MΩ (`.tf`); 117–135 MΩ from slopes |
-| $\Delta I_{OUT}$ per volt | < 0.02% | 0.015–0.017% |
-| Lowest $V_{OUT}$ with both devices active | 0.2 V | ≈ 0.2 V (current flat to 0.001% from 0.2 V up) |
+| $R_o$ at $V_{OUT}=1$ V | ≥ 100 MΩ | 119 MΩ (`.tf`); 116–135 MΩ from 1-V slopes |
+| $\Delta I_{OUT}$ per volt | < 0.02% | 0.015–0.018% |
+| Lowest $V_{OUT}$ with both devices active | 0.2 V | ≈ 0.2 V (current flat to about 0.05% from 0.2 V to 3 V) |
 
 ![ngspice IOUT versus VOUT of the designed cascode mirror from 0 to 3 V, flat from about 0.2 V](/q/grsim-04-07/solution-iv.svg)
 

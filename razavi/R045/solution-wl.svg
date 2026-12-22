@@ -1,29 +1,94 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" role="img">
-<title>R045 constant drain-current sizing curve</title>
-<desc>For ID 0.5 mA and mu_n Cox 134 microampere per volt squared, W over L equals 7.46 volt squared divided by overdrive squared.</desc>
-<rect x="0" y="0" width="760" height="460" fill="white"/>
-<line x1="95" y1="390" x2="620" y2="390" stroke="black" stroke-width="2"/>
-<line x1="95" y1="390" x2="95" y2="55" stroke="black" stroke-width="2"/>
-<path d="M123 78 C145 180 160 255 181 313 C205 346 240 363 270 371 C325 380 390 384 460 386 C520 388 575 389 620 389" fill="none" stroke="#075985" stroke-width="3"/>
-<line x1="206" y1="55" x2="206" y2="390" stroke="#aaa" stroke-width="1" stroke-dasharray="5 5"/>
-<line x1="270" y1="55" x2="270" y2="390" stroke="#aaa" stroke-width="1" stroke-dasharray="5 5"/>
-<line x1="620" y1="55" x2="620" y2="390" stroke="#aaa" stroke-width="1" stroke-dasharray="5 5"/>
-<text x="123" y="410" font-size="14" text-anchor="middle">0.1</text>
-<text x="181" y="410" font-size="14" text-anchor="middle">0.2</text>
-<text x="270" y="410" font-size="14" text-anchor="middle">0.4</text>
-<text x="460" y="410" font-size="14" text-anchor="middle">0.8</text>
-<text x="620" y="410" font-size="14" text-anchor="middle">1.0</text>
-<text x="86" y="394" font-size="14" text-anchor="end">0</text>
-<text x="86" y="352" font-size="14" text-anchor="end">100</text>
-<text x="86" y="310" font-size="14" text-anchor="end">200</text>
-<text x="86" y="226" font-size="14" text-anchor="end">400</text>
-<text x="86" y="142" font-size="14" text-anchor="end">600</text>
-<text x="86" y="64" font-size="14" text-anchor="end">800</text>
-<text x="360" y="445" font-size="16" text-anchor="middle">VGS − VTH (V)</text>
-<text x="25" y="225" font-size="16" text-anchor="middle" transform="rotate(-90 25 225)">W/L</text>
-<text x="395" y="90" font-size="14">ID = 0.5 mA</text>
-<text x="395" y="112" font-size="14">mu_n Cox = 134 microA/V²</text>
-<text x="395" y="134" font-size="14">W/L = 7.46/Vov²</text>
-<text x="395" y="170" font-size="14">inverse-square</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="540" viewBox="0 0 760 540" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">R045 constant drain-current sizing curve</title>
+<desc id="desc">Linear-axis plot of W/L = 7.463 / Vov^2 for ID = 0.5 mA and mu_n Cox = 134 uA/V^2 over Vov = 0.1 to 1.0 V. Key values: W/L = 746 at 0.1 V, 186.6 at 0.2 V, 46.6 at 0.4 V, 20.7 at 0.6 V, and 7.5 at 1.0 V.</desc>
+<rect width="760" height="540" fill="#ffffff"/>
+<g font-family="Segoe UI, PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#243840">
+<text x="96" y="38" font-size="20" font-weight="600" fill="#172033">Constant-I<tspan font-size="12" dy="3.5">D</tspan><tspan dy="-3.5">&#8203;</tspan> sizing curve: W/L vs. V<tspan font-size="12" dy="3.5">GS</tspan><tspan dy="-3.5">&#8203;</tspan> − V<tspan font-size="12" dy="3.5">TH</tspan><tspan dy="-3.5">&#8203;</tspan> (R045)</text>
+<text x="96" y="63" font-size="13.5" fill="#475569">Example: I<tspan font-size="10.5" dy="3">D</tspan><tspan dy="-3">&#8203;</tspan> = 0.5 mA, μ<tspan font-size="10.5" dy="3">n</tspan><tspan dy="-3">&#8203;</tspan>C<tspan font-size="10.5" dy="3">ox</tspan><tspan dy="-3">&#8203;</tspan> = 134 μA/V<tspan font-size="10.5" dy="-5">2</tspan><tspan dy="5">&#8203;</tspan>, square-law saturation (λ = 0)</text>
+<line x1="96.0" y1="420.0" x2="96.0" y2="425.0" stroke="#334155" stroke-width="1.2"/>
+<text x="96.0" y="442.0" text-anchor="middle" font-size="13.5" fill="#334155">0</text>
+<line x1="156.0" y1="84.0" x2="156.0" y2="420.0" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="156.0" y1="420.0" x2="156.0" y2="425.0" stroke="#334155" stroke-width="1.2"/>
+<text x="156.0" y="442.0" text-anchor="middle" font-size="13.5" fill="#334155">0.1</text>
+<line x1="216.0" y1="84.0" x2="216.0" y2="420.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="216.0" y1="420.0" x2="216.0" y2="425.0" stroke="#334155" stroke-width="1.2"/>
+<text x="216.0" y="442.0" text-anchor="middle" font-size="13.5" fill="#334155">0.2</text>
+<line x1="276.0" y1="84.0" x2="276.0" y2="420.0" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="276.0" y1="420.0" x2="276.0" y2="425.0" stroke="#334155" stroke-width="1.2"/>
+<text x="276.0" y="442.0" text-anchor="middle" font-size="13.5" fill="#334155">0.3</text>
+<line x1="336.0" y1="84.0" x2="336.0" y2="420.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="336.0" y1="420.0" x2="336.0" y2="425.0" stroke="#334155" stroke-width="1.2"/>
+<text x="336.0" y="442.0" text-anchor="middle" font-size="13.5" fill="#334155">0.4</text>
+<line x1="396.0" y1="84.0" x2="396.0" y2="420.0" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="396.0" y1="420.0" x2="396.0" y2="425.0" stroke="#334155" stroke-width="1.2"/>
+<text x="396.0" y="442.0" text-anchor="middle" font-size="13.5" fill="#334155">0.5</text>
+<line x1="456.0" y1="84.0" x2="456.0" y2="420.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="456.0" y1="420.0" x2="456.0" y2="425.0" stroke="#334155" stroke-width="1.2"/>
+<text x="456.0" y="442.0" text-anchor="middle" font-size="13.5" fill="#334155">0.6</text>
+<line x1="516.0" y1="84.0" x2="516.0" y2="420.0" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="516.0" y1="420.0" x2="516.0" y2="425.0" stroke="#334155" stroke-width="1.2"/>
+<text x="516.0" y="442.0" text-anchor="middle" font-size="13.5" fill="#334155">0.7</text>
+<line x1="576.0" y1="84.0" x2="576.0" y2="420.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="576.0" y1="420.0" x2="576.0" y2="425.0" stroke="#334155" stroke-width="1.2"/>
+<text x="576.0" y="442.0" text-anchor="middle" font-size="13.5" fill="#334155">0.8</text>
+<line x1="636.0" y1="84.0" x2="636.0" y2="420.0" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="636.0" y1="420.0" x2="636.0" y2="425.0" stroke="#334155" stroke-width="1.2"/>
+<text x="636.0" y="442.0" text-anchor="middle" font-size="13.5" fill="#334155">0.9</text>
+<line x1="696.0" y1="84.0" x2="696.0" y2="420.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="696.0" y1="420.0" x2="696.0" y2="425.0" stroke="#334155" stroke-width="1.2"/>
+<text x="696.0" y="442.0" text-anchor="middle" font-size="13.5" fill="#334155">1.0</text>
+<line x1="91.0" y1="420.0" x2="96.0" y2="420.0" stroke="#334155" stroke-width="1.2"/>
+<text x="85.0" y="424.5" text-anchor="end" font-size="13.5" fill="#334155">0</text>
+<line x1="96.0" y1="378.0" x2="696.0" y2="378.0" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="91.0" y1="378.0" x2="96.0" y2="378.0" stroke="#334155" stroke-width="1.2"/>
+<text x="85.0" y="382.5" text-anchor="end" font-size="13.5" fill="#334155">100</text>
+<line x1="96.0" y1="336.0" x2="696.0" y2="336.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="91.0" y1="336.0" x2="96.0" y2="336.0" stroke="#334155" stroke-width="1.2"/>
+<text x="85.0" y="340.5" text-anchor="end" font-size="13.5" fill="#334155">200</text>
+<line x1="96.0" y1="294.0" x2="696.0" y2="294.0" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="91.0" y1="294.0" x2="96.0" y2="294.0" stroke="#334155" stroke-width="1.2"/>
+<text x="85.0" y="298.5" text-anchor="end" font-size="13.5" fill="#334155">300</text>
+<line x1="96.0" y1="252.0" x2="696.0" y2="252.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="91.0" y1="252.0" x2="96.0" y2="252.0" stroke="#334155" stroke-width="1.2"/>
+<text x="85.0" y="256.5" text-anchor="end" font-size="13.5" fill="#334155">400</text>
+<line x1="96.0" y1="210.0" x2="696.0" y2="210.0" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="91.0" y1="210.0" x2="96.0" y2="210.0" stroke="#334155" stroke-width="1.2"/>
+<text x="85.0" y="214.5" text-anchor="end" font-size="13.5" fill="#334155">500</text>
+<line x1="96.0" y1="168.0" x2="696.0" y2="168.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="91.0" y1="168.0" x2="96.0" y2="168.0" stroke="#334155" stroke-width="1.2"/>
+<text x="85.0" y="172.5" text-anchor="end" font-size="13.5" fill="#334155">600</text>
+<line x1="96.0" y1="126.0" x2="696.0" y2="126.0" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="91.0" y1="126.0" x2="96.0" y2="126.0" stroke="#334155" stroke-width="1.2"/>
+<text x="85.0" y="130.5" text-anchor="end" font-size="13.5" fill="#334155">700</text>
+<line x1="96.0" y1="84.0" x2="696.0" y2="84.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="91.0" y1="84.0" x2="96.0" y2="84.0" stroke="#334155" stroke-width="1.2"/>
+<text x="85.0" y="88.5" text-anchor="end" font-size="13.5" fill="#334155">800</text>
+<line x1="96.0" y1="84.0" x2="96.0" y2="420.0" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="96.0" y1="420.0" x2="696.0" y2="420.0" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="156.00" y1="106.57" x2="156.00" y2="420.0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M 153.95 84.00 L 154.12 85.97 L 154.29 87.93 L 154.46 89.86 L 154.63 91.79 L 154.80 93.69 L 154.98 95.58 L 155.15 97.45 L 155.32 99.30 L 155.49 101.14 L 155.66 102.97 L 155.83 104.77 L 156.00 106.57" fill="none" stroke="#075985" stroke-width="2.2" stroke-dasharray="4 4" opacity="0.65"/>
+<path d="M 156.00 106.57 L 157.50 121.67 L 159.00 135.71 L 160.50 148.78 L 162.00 160.96 L 163.50 172.35 L 165.00 183.00 L 166.50 192.98 L 168.00 202.34 L 169.50 211.13 L 171.00 219.40 L 172.50 227.19 L 174.00 234.54 L 175.50 241.47 L 177.00 248.02 L 178.50 254.22 L 180.00 260.09 L 181.50 265.65 L 183.00 270.92 L 184.50 275.93 L 186.00 280.70 L 187.50 285.23 L 189.00 289.54 L 190.50 293.65 L 192.00 297.57 L 193.50 301.30 L 195.00 304.87 L 196.50 308.28 L 198.00 311.55 L 199.50 314.67 L 201.00 317.65 L 202.50 320.52 L 204.00 323.26 L 205.50 325.89 L 207.00 328.42 L 208.50 330.85 L 210.00 333.18 L 211.50 335.42 L 213.00 337.57 L 214.50 339.65 L 216.00 341.64 L 217.50 343.56 L 219.00 345.42 L 220.50 347.20 L 222.00 348.93 L 223.50 350.59 L 225.00 352.19 L 226.50 353.74 L 228.00 355.24 L 229.50 356.69 L 231.00 358.09 L 232.50 359.44 L 234.00 360.75 L 235.50 362.02 L 237.00 363.24 L 238.50 364.43 L 240.00 365.58 L 241.50 366.70 L 243.00 367.78 L 244.50 368.83 L 246.00 369.85 L 247.50 370.84 L 249.00 371.80 L 250.50 372.73 L 252.00 373.63 L 253.50 374.51 L 255.00 375.37 L 256.50 376.20 L 258.00 377.01 L 259.50 377.79 L 261.00 378.55 L 262.50 379.30 L 264.00 380.02 L 265.50 380.73 L 267.00 381.41 L 268.50 382.08 L 270.00 382.73 L 271.50 383.37 L 273.00 383.98 L 274.50 384.59 L 276.00 385.17 L 279.00 386.31 L 282.00 387.38 L 285.00 388.41 L 288.00 389.39 L 291.00 390.33 L 294.00 391.22 L 297.00 392.07 L 300.00 392.89 L 303.00 393.67 L 306.00 394.41 L 309.00 395.13 L 312.00 395.82 L 315.00 396.47 L 318.00 397.10 L 321.00 397.71 L 324.00 398.29 L 327.00 398.85 L 330.00 399.39 L 333.00 399.91 L 336.00 400.41 L 339.00 400.89 L 342.00 401.35 L 345.00 401.80 L 348.00 402.23 L 351.00 402.65 L 354.00 403.05 L 357.00 403.44 L 360.00 403.81 L 363.00 404.17 L 366.00 404.52 L 369.00 404.86 L 372.00 405.19 L 375.00 405.50 L 378.00 405.81 L 381.00 406.11 L 384.00 406.40 L 387.00 406.68 L 390.00 406.95 L 393.00 407.21 L 396.00 407.46 L 399.00 407.71 L 402.00 407.95 L 405.00 408.18 L 408.00 408.41 L 411.00 408.63 L 414.00 408.84 L 417.00 409.05 L 420.00 409.25 L 423.00 409.45 L 426.00 409.64 L 429.00 409.82 L 432.00 410.01 L 435.00 410.18 L 438.00 410.35 L 441.00 410.52 L 444.00 410.68 L 447.00 410.84 L 450.00 411.00 L 453.00 411.15 L 456.00 411.29 L 459.00 411.44 L 462.00 411.58 L 465.00 411.71 L 468.00 411.85 L 471.00 411.98 L 474.00 412.10 L 477.00 412.23 L 480.00 412.35 L 483.00 412.47 L 486.00 412.58 L 489.00 412.69 L 492.00 412.80 L 495.00 412.91 L 498.00 413.02 L 501.00 413.12 L 504.00 413.22 L 507.00 413.32 L 510.00 413.42 L 513.00 413.51 L 516.00 413.60 L 519.00 413.69 L 522.00 413.78 L 525.00 413.87 L 528.00 413.95 L 531.00 414.04 L 534.00 414.12 L 537.00 414.20 L 540.00 414.28 L 543.00 414.35 L 546.00 414.43 L 549.00 414.50 L 552.00 414.57 L 555.00 414.64 L 558.00 414.71 L 561.00 414.78 L 564.00 414.85 L 567.00 414.91 L 570.00 414.98 L 573.00 415.04 L 576.00 415.10 L 579.00 415.16 L 582.00 415.22 L 585.00 415.28 L 588.00 415.34 L 591.00 415.39 L 594.00 415.45 L 597.00 415.50 L 600.00 415.56 L 603.00 415.61 L 606.00 415.66 L 609.00 415.71 L 612.00 415.76 L 615.00 415.81 L 618.00 415.86 L 621.00 415.91 L 624.00 415.95 L 627.00 416.00 L 630.00 416.04 L 633.00 416.09 L 636.00 416.13 L 639.00 416.17 L 642.00 416.22 L 645.00 416.26 L 648.00 416.30 L 651.00 416.34 L 654.00 416.38 L 657.00 416.41 L 660.00 416.45 L 663.00 416.49 L 666.00 416.53 L 669.00 416.56 L 672.00 416.60 L 675.00 416.63 L 678.00 416.67 L 681.00 416.70 L 684.00 416.74 L 687.00 416.77 L 690.00 416.80 L 693.00 416.83 L 696.00 416.87" fill="none" stroke="#075985" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="310" y="104" width="372" height="92" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="324" y1="126" x2="352" y2="126" stroke="#075985" stroke-width="3"/>
+<text x="360" y="131" font-size="14" font-weight="600" fill="#0f172a">W/L = 2I<tspan font-size="10.5" dy="3">D</tspan><tspan dy="-3">&#8203;</tspan>/(μ<tspan font-size="10.5" dy="3">n</tspan><tspan dy="-3">&#8203;</tspan>C<tspan font-size="10.5" dy="3">ox</tspan><tspan dy="-3">&#8203;</tspan>V<tspan font-size="10.5" dy="3">ov</tspan><tspan dy="-3">&#8203;</tspan><tspan font-size="10.5" dy="-5">2</tspan><tspan dy="5">&#8203;</tspan>) ≈ 7.463 / V<tspan font-size="10.5" dy="3">ov</tspan><tspan dy="-3">&#8203;</tspan><tspan font-size="10.5" dy="-5">2</tspan><tspan dy="5">&#8203;</tspan></text>
+<text x="324" y="157" font-size="13.5" fill="#334155">Inverse-square: W/L ∝ 1 / (V<tspan font-size="10.5" dy="3">GS</tspan><tspan dy="-3">&#8203;</tspan> − V<tspan font-size="10.5" dy="3">TH</tspan><tspan dy="-3">&#8203;</tspan>)<tspan font-size="10.5" dy="-5">2</tspan><tspan dy="5">&#8203;</tspan></text>
+<text x="324" y="181" font-size="13" fill="#475569">Halving V<tspan font-size="10.5" dy="3">ov</tspan><tspan dy="-3">&#8203;</tspan> quadruples W/L (0.4 → 0.2 V: 46.6 → 186.6)</text>
+<circle cx="156.00" cy="106.57" r="3.2" fill="#ffffff" stroke="#075985" stroke-width="1.8"/>
+<text x="168.0" y="111.6" text-anchor="start" font-size="13" font-weight="500" fill="#075985">(0.1 V, 746)</text>
+<circle cx="216.00" cy="341.64" r="3.2" fill="#ffffff" stroke="#075985" stroke-width="1.8"/>
+<text x="228.0" y="335.6" text-anchor="start" font-size="13" font-weight="500" fill="#075985">(0.2 V, 186.6)</text>
+<line x1="336.00" y1="396.61" x2="342.0" y2="371.0" stroke="#64748b" stroke-width="1"/>
+<circle cx="336.00" cy="400.41" r="3.2" fill="#ffffff" stroke="#075985" stroke-width="1.8"/>
+<text x="342.0" y="366.4" text-anchor="start" font-size="13" font-weight="500" fill="#075985">(0.4 V, 46.6)</text>
+<line x1="456.00" y1="407.49" x2="462.0" y2="382.0" stroke="#64748b" stroke-width="1"/>
+<circle cx="456.00" cy="411.29" r="3.2" fill="#ffffff" stroke="#075985" stroke-width="1.8"/>
+<text x="462.0" y="377.3" text-anchor="start" font-size="13" font-weight="500" fill="#075985">(0.6 V, 20.7)</text>
+<line x1="696.00" y1="413.07" x2="692.0" y2="388.0" stroke="#64748b" stroke-width="1"/>
+<circle cx="696.00" cy="416.87" r="3.2" fill="#ffffff" stroke="#075985" stroke-width="1.8"/>
+<text x="692.0" y="382.9" text-anchor="end" font-size="13" font-weight="500" fill="#075985">(1.0 V, 7.5)</text>
+<text x="396.0" y="472" text-anchor="middle" font-size="15.5" font-weight="500" fill="#1e293b">Overdrive voltage V<tspan font-size="10.5" dy="3">GS</tspan><tspan dy="-3">&#8203;</tspan> − V<tspan font-size="10.5" dy="3">TH</tspan><tspan dy="-3">&#8203;</tspan> (V)</text>
+<text x="30" y="252.0" text-anchor="middle" font-size="15.5" font-weight="500" fill="#1e293b" transform="rotate(-90 30 252.0)">W/L</text>
+<text x="96" y="504" font-size="12.5" fill="#475569">Linear axes; solid curve over V<tspan font-size="10.5" dy="3">ov</tspan><tspan dy="-3">&#8203;</tspan> = 0.1–1.0 V (dashed top shows vertical asymptote V<tspan font-size="10.5" dy="3">ov</tspan><tspan dy="-3">&#8203;</tspan> → 0).</text>
+<text x="96" y="524" font-size="12.5" fill="#475569">At V<tspan font-size="10.5" dy="3">ov</tspan><tspan dy="-3">&#8203;</tspan> = 1.0 V, W/L = 7.5 (non-zero; horizontal asymptote). Weak inversion enters below ~0.05–0.1 V.</text>
+</g>
 </svg>
-

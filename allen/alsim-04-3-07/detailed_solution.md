@@ -44,7 +44,7 @@ For [Fig. 2], M5 is removed, the second 10-µA source feeds node 3 directly, and
 | $V_{DS1}$ | 0.262 V | 0.282 V |
 | $i_{OUT}$ | **10.19 µA** | **7.62 µA** |
 
-In [Fig. 1] the two drain voltages agree to within 36 mV. In [Fig. 2] they differ by 0.55 V, which through the LEVEL-3 static-feedback term ($\sigma\approx0.036$) and channel-length modulation costs M1 about a quarter of its current.
+In [Fig. 1] the two drain voltages agree to about 36 mV. In [Fig. 2] they differ by 0.55 V, which through the LEVEL-3 static-feedback term ($\sigma\approx0.036$) and channel-length modulation costs M1 about a quarter of its current.
 
 ### Step 4 — Output characteristics
 
@@ -55,6 +55,6 @@ In [Fig. 1] the two drain voltages agree to within 36 mV. In [Fig. 2] they diffe
 | [Fig. 1] $i_{OUT}$ (µA) | 9.93 | 10.03 | 10.19 | 10.67 |
 | [Fig. 2] $i_{OUT}$ (µA) | 7.41 | 7.48 | 7.62 | 8.01 |
 
-With the modification, $i_{OUT}$ stays within 1% of 10 µA from 0.36 to 1.44 V and is 1.9% high at 2 V. It is exactly 10 µA near $v_{OUT}\approx0.86$ V, where M2's $V_{DS}$ equals M5's, so the whole output stack mirrors the bias stack. Above that, the residual rise with $v_{OUT}$ is the finite output resistance (about 6 MΩ with this card), not a mirror error. The knee is still near 0.3–0.4 V, so the swing advantage of the high-swing connection is kept. The original circuit is 24% low at every output voltage.
+With the modification, $i_{OUT}$ stays within 1% of 10 µA from 0.36 to 1.44 V and is 1.9% high at 2 V. It is exactly 10 µA near $v_{OUT}\approx0.86$ V, where M2's $V_{DS}$ equals M5's, so the whole output stack mirrors the bias stack. Above that, the residual rise with $v_{OUT}$ is the finite output resistance (about 6 MΩ with this card), not a mirror error. The knee is still near 0.3–0.4 V, so the swing advantage of the high-swing connection is kept. The original circuit is 20–26% low across 0.5–5 V (24% low at 2 V).
 
 A LEVEL-1 run with the hand parameters shows the same ranking with smaller errors: 10.06 µA for [Fig. 1] against 9.48 µA for [Fig. 2] at 2 V. The improvement comes from equalising the drain–source voltages of M3 and M1, not from a higher output resistance.

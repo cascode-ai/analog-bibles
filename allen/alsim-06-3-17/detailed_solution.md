@@ -74,10 +74,10 @@ $$
 **Bandwidth, compensation and power.**
 
 $$
-GB=\frac{g_{m1}}{C_c}=\frac{411\ \mu\mathrm S}{2.5\ \mathrm{pF}}=26.2\ \mathrm{MHz}.
+GB=\frac{g_{m1}}{2\pi C_c}=\frac{411\ \mu\mathrm S}{2\pi(2.5\ \mathrm{pF})}=26.2\ \mathrm{MHz}.
 $$
 
-The output pole $g_{m6}/C_L=26.7$ MHz is almost at GB, so without compensation of that pole the phase margin would be only about 45°. The nulling resistor places the zero on that pole, which requires $R_z=(C_c+C_L)/(g_{m6}C_c)=5/g_{m6}=2.97$ kΩ. MZ (1/1, gate at 2.5 V, source at node a ≈ −1.65 V, $V_T\approx0.86$ V with body effect) gives $R_z=1/[K'_N(4.15-0.86)]=2.77$ kΩ. The remaining nondominant roots (the $R_zC$ pole at node a and the mirror pole) leave an estimated 65–70° once the junction capacitances are included.
+The output pole $g_{m6}/(2\pi C_L)=26.8$ MHz is almost at GB, so without compensation of that pole the phase margin would be only about 45°. The nulling resistor places the zero on that pole, which requires $R_z=(C_c+C_L)/(g_{m6}C_c)=5/g_{m6}=2.97$ kΩ. MZ (1/1, gate at 2.5 V, source at node a ≈ −1.65 V, $V_T\approx0.86$ V with body effect) gives $R_z=1/[K'_N(4.15-0.86)]=2.77$ kΩ. The remaining nondominant roots (the $R_zC$ pole at node a and the mirror pole) leave an estimated 65–70° once the junction capacitances are included.
 
 $$
 P_{diss}=(5\ \mathrm V)(13.5+33.8+128.5)\ \mu\mathrm A=0.88\ \mathrm{mW}.
@@ -133,7 +133,7 @@ The operating point gives $I_{ref}=14.4\ \mu$A, $I_5=36.8\ \mu$A, $I_7=146.9\ \m
 
 | | $A_{vd}$ | OVSR | SR | $R_{id}$ | ICMR | CMRR | GB | $\phi(GB)$ | $P_{diss}$ |
 |---|---|---|---|---|---|---|---|---|---|
-| Hand values | 3.9 × 10⁴ (91.9 dB) | 4.59 V | 9.5 V/µs | ∞ | 3.84 V | 7.3 × 10⁴ | 26.2 MHz | ≈ 65–70° | 0.88 mW |
+| Hand values | 3.9 × 10⁴ (91.9 dB) | 4.59 V | 9.5 V/µs | ∞ | 3.84 V | 7.3 × 10⁴ (97 dB) | 26.2 MHz | ≈ 65–70° | 0.88 mW |
 | SPICE values | 4.78 × 10⁴ (93.6 dB) | 4.94 V (+2.45/−2.49 V) | 10.8 V/µs | ∞ (MOS gates) | 3.98 V (−2.49 to +1.49 V) | 1.1 × 10⁵ (101 dB) | 25.8 MHz | 66.1° | 0.99 mW |
 
 The differences between the two rows have clear causes.

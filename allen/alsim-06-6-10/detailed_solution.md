@@ -34,10 +34,10 @@ The simple argument, "moving the supplies is a common-mode input of $-V_{cm}$, s
 
 ### Step 3 — When it equals 1/CMRR
 
-$1/\mathrm{CMRR}=|A_c|/A_v$, so the reading approximates it only when the "1" is negligible:
+$1/\mathrm{CMRR}=|A_c|/A_v$, so the magnitude of the reading approximates it only when the "1" is negligible (with $A_v\gg|A_c|$):
 
 $$
-\frac{V_{out}}{V_{cm}}\approx\frac{A_c}{A_v}\quad\text{only if}\quad|A_c|\gg1 .
+\left|\frac{V_{out}}{V_{cm}}\right|\approx\frac{|A_c|}{A_v}=\frac{1}{\mathrm{CMRR}}\quad\text{only if}\quad 1\ll|A_c|\ll A_v\qquad\left(\frac{V_{out}}{V_{cm}}\approx-\frac{A_c}{A_v}\right).
 $$
 
 A typical op amp has $|A_c|\lesssim1$. Then the reading is dominated by $1/A_v$, and the scheme does not measure the CMRR. Equivalently, moving both supplies together excites both supply gains. Since shifting every node by the same amount changes nothing, $A_{dd}+A_{ss}=1-A_c$, and the result is the combined supply rejection:
@@ -57,11 +57,12 @@ A two-stage op amp was simulated three ways at 10 Hz:
 |---|---|
 | $A_v$ | 3336 (70.5 dB) |
 | $A_c$ | +0.216 (−13.3 dB) |
+| $1/A_v$ | 3.00 × 10⁻⁴ (−70.5 dB) |
 | Formula $(1-A_c)/(1+A_v-A_c/2)$ | 2.350 × 10⁻⁴ (−72.6 dB) |
-| Simulated $V_{out}/V_{cm}$, [Fig. 1] | 2.349 × 10⁻⁴ (−72.6 dB) |
+| Simulated $V_{out}/V_{cm}$, [Fig. 1] | 2.350 × 10⁻⁴ (−72.6 dB) |
 | 1/CMRR from the direct configuration | 6.47 × 10⁻⁵ (−83.8 dB) |
 
-The simulation reproduces the derived formula exactly. Because $A_c=0.22$ is small, the [Fig. 1] reading is off from the true 1/CMRR by the factor $(1-A_c)/A_c=3.6$, i.e. 11 dB. The scheme would understate this op amp's CMRR by 11 dB.
+The simulation reproduces the derived formula accurately (and matches the combined supply rejection $1/\mathrm{PSRR}^+ + 1/\mathrm{PSRR}^-$, where $A_{dd}\approx+1.068$ and $A_{ss}\approx-0.284$ satisfy $A_{dd}+A_{ss}=0.784=1-A_c$). Because $A_c=+0.216$ is small, the [Fig. 1] reading is off from the true 1/CMRR by the exact factor $|1-A_c|/|A_c|=(1-A_c)/A_c=3.63$, i.e. 11.2 dB (≈ 11 dB). The scheme would understate this op amp's CMRR by about 11 dB.
 
 ### Step 5 — Practical problems
 

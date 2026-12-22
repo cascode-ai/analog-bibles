@@ -34,16 +34,16 @@ $$
 
 ### 第 3 步 — 何时等于 1/CMRR
 
-$1/\mathrm{CMRR}=|A_c|/A_v$，所以只有当“1”可以忽略时，读数才近似等于它：
+$1/\mathrm{CMRR}=|A_c|/A_v$，因此只有当分子中的“1”可以忽略（且 $A_v\gg|A_c|$）时，读数的幅值才近似等于它：
 
 $$
-\frac{V_{out}}{V_{cm}}\approx\frac{A_c}{A_v}\quad\text{only if}\quad|A_c|\gg1 .
+\left|\frac{V_{out}}{V_{cm}}\right|\approx\frac{|A_c|}{A_v}=\frac{1}{\mathrm{CMRR}}\quad\text{仅当}\quad 1\ll|A_c|\ll A_v\qquad\left(\frac{V_{out}}{V_{cm}}\approx-\frac{A_c}{A_v}\right).
 $$
 
 典型运放的 $|A_c|\lesssim1$。此时读数由 $1/A_v$ 主导，该方案测不出 CMRR。等价地说，两个电源一起移动同时激励了两个电源增益。由于所有节点平移同一量不会改变任何东西，$A_{dd}+A_{ss}=1-A_c$，结果是两路电源抑制的合成：
 
 $$
-\frac{V_{out}}{V_{cm}}=\frac{A_{dd}+A_{ss}}{1+A_v-A_c/2}\approx\frac{1}{\mathrm{PSRR}^+}+\frac{1}{\mathrm{PSRR}^-}\quad(\text{with signs}).
+\frac{V_{out}}{V_{cm}}=\frac{A_{dd}+A_{ss}}{1+A_v-A_c/2}\approx\frac{1}{\mathrm{PSRR}^+}+\frac{1}{\mathrm{PSRR}^-}\quad(\text{计入符号}).
 $$
 
 ### 第 4 步 — 仿真验证
@@ -57,11 +57,12 @@ $$
 |---|---|
 | $A_v$ | 3336（70.5 dB） |
 | $A_c$ | +0.216（−13.3 dB） |
+| $1/A_v$ | 3.00 × 10⁻⁴（−70.5 dB） |
 | 公式 $(1-A_c)/(1+A_v-A_c/2)$ | 2.350 × 10⁻⁴（−72.6 dB） |
-| 仿真的 $V_{out}/V_{cm}$，[图 1] | 2.349 × 10⁻⁴（−72.6 dB） |
+| 仿真的 $V_{out}/V_{cm}$，[图 1] | 2.350 × 10⁻⁴（−72.6 dB） |
 | 由直接测量电路得到的 1/CMRR | 6.47 × 10⁻⁵（−83.8 dB） |
 
-仿真完全重现了推导出的公式。由于 $A_c=0.22$ 很小，[图 1] 的读数与真正的 1/CMRR 相差 $(1-A_c)/A_c=3.6$ 倍，即 11 dB。该方案会把这个运放的 CMRR 低估 11 dB。
+仿真结果精确复现了推导公式（并与两路电源抑制的合成 $1/\mathrm{PSRR}^+ + 1/\mathrm{PSRR}^-$ 一致，其中 $A_{dd}\approx+1.068$、$A_{ss}\approx-0.284$，满足 $A_{dd}+A_{ss}=0.784=1-A_c$）。由于 $A_c=+0.216$ 很小，[图 1] 的读数与真实 1/CMRR 相差精确因子 $|1-A_c|/|A_c|=(1-A_c)/A_c=3.63$ 倍，即 11.2 dB（约 11 dB）。该方案会将这个运放的 CMRR 低估约 11 dB。
 
 ### 第 5 步 — 实际问题
 

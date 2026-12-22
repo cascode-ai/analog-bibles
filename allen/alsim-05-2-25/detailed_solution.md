@@ -111,7 +111,7 @@ VD vd 0 DC 0 AC 1
 
 ![Simulated magnitude of the differential gain from 1 kHz to 1 GHz at 0 °C and 55 °C, with the −3 dB points marked](/q/alsim-05-2-25/solution-frequency.svg)
 
-The gain stays at 10.00 ± 0.01 over the whole common-mode range above −3.5 V and collapses below it as the tail device enters triode. The bandwidth falls by 17% from 0 to 55 °C because all bias currents, and hence $g_{m6}$, drop with mobility. The gain does not, since it is a $g_m$ ratio. The hand estimates (gain 9.97, 5.5 MHz, 0.80 mW and −3.5 V at 27 °C) agree with the simulation.
+The gain stays at 10.00 ± 0.01 over the whole common-mode range above −3.5 V and collapses below it as the tail device enters triode. The bandwidth falls by 17% from 0 to 55 °C because both mobility ($K'$, down 24%) and the bias currents (down 10%, total supply current 84.9 → 76.2 µA) drop with temperature, reducing $g_{m6} = \sqrt{2K'_P(W/L)_6I_6}$. The gain does not, since it is a $g_m$ ratio. The hand estimates (gain 9.97, 5.5 MHz, 0.80 mW and −3.5 V at 27 °C) agree with the simulation.
 
 ### Step 6 — Score
 

@@ -10,7 +10,7 @@ $$
 V_{ON}=\sqrt{\frac{2I_o}{K'(W/L)}}=\sqrt{\frac{2(100\ \mu\mathrm A)}{(21.6\ \mu\mathrm{A/V^2})(100)}}=0.30\ \mathrm V\ (\text{LOW}),\qquad 0.275\ \mathrm V\ (\text{HIGH}),
 $$
 
-so $V_{MIN}$ near 0.25–0.3 V is the practical floor for this term (about 17–20 points). A cascode would make the curve flatter but would double $V_{MIN}$; with λ ≈ 0.01 V⁻¹ the simple output only drifts by about 1 µA/V, so the single device is the better trade.
+so when the current band is kept tight around 100 µA, $V_{MIN}$ near 0.25–0.3 V is the practical floor for a single output device (about 17–20 points; pushing $V_{MIN}$ down toward 0.20 V in triode would require widening $\Delta I_o$ toward 20 µA to lower line AB to ≈ 90 µA). A cascode would make the curve flatter but would double $V_{MIN}$; with λ ≈ 0.01 V⁻¹ the simple output only drifts by about 1 µA/V, so the single device is the better trade.
 
 The reference must be built from MOSFETs and the 5-V supply only. A self-biased β-multiplier with $(W/L)_2=4(W/L)_1$ and a source resistor $R$ gives
 
@@ -128,4 +128,4 @@ $$
 The second term is capped, so a cascode output would not raise it and would lower the first term. Three caveats apply.
 - The compensation relies on $K'$ and $V_T$ moving together as in the HIGH and LOW model sets. Independent corners, such as high $K'$ with high $V_T$, would not be cancelled.
 - The self-biased loop has a gain close to 1, so the current is sensitive to device ratios: changing $W_{P6}$ by 4% moves $I_{REF}$ by about 9%. Mismatch between MP6 and MP4 would therefore show up amplified.
-- The uncompensated version of Step 1 (gate of MR at 5 V) would score about 17 + 13.5 ≈ 30, in the usual range for this problem.
+- The uncompensated version of Step 1 (gate of MR at 5 V) would score about 17 + 13.5 ≈ 30, in the typical range for an uncompensated design.

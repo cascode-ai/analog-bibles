@@ -65,12 +65,15 @@ VIN inp 0 DC -0.1 PULSE(-0.1 0.1 3U 10N 10N 1U 2U)
 
 ![Simulated drain current of M6 during the steps with 20 pF, rising to 202 µA on the rising edge and dropping to 15 µA on the falling edge](/q/alsim-06-6-11/solution-id6.svg)
 
-| Step | $C_L$ = 20 pF overshoot | $C_L$ = 10 pF overshoot | $I_{D6}$ excursion (20 pF) |
+| Step | $C_L$ = 20 pF | $C_L$ = 10 pF | $I_{D6}$ excursion (20 pF) |
 |---|---|---|---|
-| ±5 mV (linear) | 14.7% / 15.0% | — | negligible |
-| −0.1 → +0.1 V | 10.4% | 2.3% | 98 → 202 µA |
-| +0.1 → −0.1 V | 22.9% | 6.4% | 98 → 15 µA |
+| ±5 mV (linear overshoot) | +14.6% / −15.1% | +3.7% / −3.9% | 98 → 104 / 94 µA |
+| −0.1 → +0.1 V overshoot | +10.4% | +2.3% | 98 → 202 µA |
+| +0.1 → −0.1 V overshoot | −22.9% | −6.4% | 98 → 15 µA |
+| ±1 V large-signal slew rate (−0.5 ↔ +0.5 V) | +10.2 / −4.2 V/µs | +10.2 / −6.8 V/µs | 98 → 337 / 0 µA |
 
-The 10-pF run, with more phase margin overall, gives the few-percent versus larger negative overshoot pattern of [Fig. 2]. The 20-pF run shows the same asymmetry more strongly.
+The 10-pF run (open-loop phase margin ≈ 64° at $f_u = 5.3$ MHz) reproduces the ≈ 2.3% versus ≈ 6.4% overshoot pattern of the textbook's [Fig. 2] (≈ 2.5–3% and ≈ 7–7.5%). The 20-pF run (phase margin ≈ 53° at $f_u = 4.7$ MHz) shows the same asymmetry more strongly (+10.4% vs −22.9%).
 
-The positive overshoot is smaller because the rising edge increases M6's current and $g_{m6}$, which raises the nondominant pole and the phase margin. The falling edge starves M6, because M7 can only sink its fixed bias, so $g_{m6}$ and the phase margin collapse. The same mechanism makes the large-signal negative slew rate smaller than the positive one. A larger output-stage bias current, enough for M7 to supply the $C_L$ and $C_c$ currents, or a push–pull output stage would make the two overshoots equal.
+The same class-A asymmetry governs the large-signal slew rate. On a large rising step (±1 V), M6 readily sources ≈ 337 µA (with 20 pF), so slewing is set by the first-stage tail current charging $C_c$: $SR^+ \approx I_5/C_c \approx 30.3\ \mu\mathrm{A}/3\ \mathrm{pF} \approx +10.2\ \mathrm{V/\mu s}$ for both loads. On a large falling step, M6 cuts off and M7's fixed sink current $I_7$ (≈ 95–102 µA over ±1 V, ≈ 98.6 µA at 0 V) must discharge both $C_L$ and $C_c$, bounding $|SR^-| < I_7/C_L \approx 5\ \mathrm{V/\mu s}$ with 20 pF. Specifically, with 20 pF, M6's gate rapidly climbs and clamps near $V_{DD}$ (driving M4 into triode), placing $C_c$ effectively in parallel with $C_L$ so $|SR^-| \approx I_7/(C_L + C_c) \approx 98.6\ \mu\mathrm{A}/23\ \mathrm{pF} \approx 4.3\ \mathrm{V/\mu s}$ (simulated −4.2 V/µs including output parasitics). With 10 pF, M4 remains saturated over most of the ramp and delivers $I_4 \approx 28\text{–}29\ \mu\mathrm{A}$ into $C_c$, giving $|SR^-| \approx (I_7 - I_4)/C_L \approx 7.0\ \mathrm{V/\mu s}$ (simulated −6.8 V/µs).
+
+In summary, the positive overshoot is smaller because the rising edge increases M6's current and $g_{m6}$, which raises the nondominant pole and the phase margin. The falling edge starves M6, because M7 can only sink its fixed bias, so $g_{m6}$ and the phase margin collapse. A larger output-stage bias current, enough for M7 to supply the $C_L$ and $C_c$ currents, or a push–pull output stage would make the two overshoots equal.

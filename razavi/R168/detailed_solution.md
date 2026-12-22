@@ -58,8 +58,6 @@ $$
 
 The tail resistance reduces the common-mode current by a factor of about 74.2. The differential output takes the voltage difference across the two loads, which vanishes for equal loads in this model.
 
-For comparison, a self-consistent small-signal solution that also includes the Table 2.1 input-device values \(r_{O1,2}=20\ \mathrm{k\Omega}\) and \(g_{mb}\simeq0.713\ \mathrm{mS}\) gives \(|A_{DM}|\simeq6.67\), \(|A_{CM-DM}|\simeq3.71\times10^{-4}\), and \(\mathrm{SNR}\simeq1.80\times10^3\) (65.1 dB). This is accepted alongside the hand-model result.
-
 ### 4. Output amplitudes and SNR
 
 In Fig. 4.32, the signal source drives the left gate relative to the right gate. Its small-signal contribution can be decomposed into a differential input of $v_{dm}$ and a common-mode input of $v_{dm}/2$. The signal gain for that connection is $A_{DM}+A_{CM-DM}/2$. The second term contributes about $2.47\ \mu\mathrm V$ peak-to-peak for a $10\ \mathrm{mV}$ signal, so either calculation gives $73.4\ \mathrm{mV}$ peak-to-peak to three significant figures. The noise voltage drives both gates equally.
@@ -75,3 +73,5 @@ V_{o,\mathrm{noise,pp}}&=|A_{CM-DM}|(100\ \mathrm{mV})\approx49.3\ \mu\mathrm V,
 $$
 
 The amplitude ratio in decibels is $20\log_{10}(\mathrm{SNR})\approx63.45\ \mathrm{dB}$. As a check, using only the differential component of the signal gives $\mathrm{SNR}\approx(|A_{DM}|/|A_{CM-DM}|)(10/100)$, which agrees to the stated precision.
+
+For comparison, a self-consistent small-signal solution that also includes the Table 2.1 input-device values \(r_{O1,2}=20\ \mathrm{k\Omega}\) and \(g_{mb}\simeq0.713\ \mathrm{mS}\) gives \(|A_{DM}|\simeq6.67\), \(|A_{CM-DM}|\simeq3.71\times10^{-4}\), and \(\mathrm{SNR}\simeq1.80\times10^3\) (65.1 dB). This is accepted alongside the hand-model result.
