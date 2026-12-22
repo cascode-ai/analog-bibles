@@ -25,8 +25,8 @@ function problemMeta(id, lang) {
   const chapter = chapterTitles[book]?.[ch]?.[zh ? 0 : 1];
   const topic = chapter ? " · " + chapter : "";
   const description = escapeHtml(zh
-    ? `${name} 第 ${ch} 章${topic}。查看习题 ${number} 的中英文题目与参考答案，或使用自学模式先独立作答。`
-    : `${name} Chapter ${ch}${topic}. Try Problem ${number} in study mode or read the problem and reference answer in English and Chinese.`);
+    ? `${name} 第 ${ch} 章${topic}。查看习题 ${number} 的中英文题目与参考答案，也可以先藏起答案独立作答。`
+    : `${name} Chapter ${ch}${topic}. Try Problem ${number} with the answer hidden, or read the problem and reference answer in English and Chinese.`);
   const link = "https://analog-bibles.tokenzhang.com/browse?id=" + encodeURIComponent(id) + "&amp;lang=";
   return `<title>${title}</title>
 <meta name="description" content="${description}">

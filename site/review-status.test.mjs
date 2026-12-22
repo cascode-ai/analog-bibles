@@ -3,7 +3,8 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
-import { evaluateReview, hashQuestion, scanReviews, REVIEW_SCOPE, AGENT_REQUIRED_AFTER } from "./review-status.mjs";
+import { evaluateReview, hashQuestion, reviewLog, scanReviews, REVIEW_SCOPE, AGENT_REQUIRED_AFTER } from "./review-status.mjs";
+import { mergeHistory } from "../tools/record-approval.mjs";
 
 const files = ["instruction.md", "golden_solution.md", "detailed_solution.md", "instruction.zh.md", "figure-1.png"];
 function fixture(t) {
@@ -53,6 +54,34 @@ test("added/removed files and missing core content invalidate approval", (t) => 
   const missing = { ...hashes };
   delete missing["golden_solution.md"];
   assert.equal(evaluateReview({ ...approved, hashes: missing }, missing).status, "UNREVIEWED");
+});
+
+test("the published log names every reviewer with time and never includes an email address", (t) => {
+  const { root, write, hashes, approved } = fixture(t);
+  const at = "2026-11-19T00:00Z";
+  const log = (names, history) => reviewLog({ ...approved, humanApproval: { ...approved.humanApproval, ...names }, ...(history && { history }) });
+  assert.deepEqual(log({ reviewer: "Zhishuai Zhang", agent: "Claude Opus 5.6 [extra]" }), [{ by: "Zhishuai Zhang", ai: "Claude Opus 5.6 [extra]", at }]);
+  assert.deepEqual(log({ reviewer: "Zhishuai Zhang", agent: "none" }), [{ by: "Zhishuai Zhang", at }]);
+  assert.deepEqual(log({ reviewer: "someone@example.com" }), [{ at }]);
+  assert.deepEqual(log({ reviewer: "Zhishuai Zhang" }, [
+    { reviewer: "local-audit-human-reviewer", approvedAt: "2026-11-01T08:30:15.123Z" },
+    { reviewer: "local-admin@example.invalid (local-developer)", agent: "Model [max]", approvedAt: "2026-11-10T09:00:00Z" },
+  ]), [{ by: "Zhishuai Zhang", at }, { by: "lmm2024", ai: "Model [max]", at: "2026-11-10T09:00Z" }, { by: "lmm2024", at: "2026-11-01T08:30Z" }]);
+  write({ R001: approved });
+  assert.deepEqual(scanReviews(root).questions.get("R001").log, [{ by: "test-human", at }]);
+  for (const change of [{ status: "IN_REVIEW" }, { hashes: {} }]) {
+    write({ R001: { ...approved, ...change } });
+    assert.equal(scanReviews(root).questions.get("R001").log, undefined);
+  }
+  for (const history of [{}, [{}], [{ reviewer: " ", approvedAt: at }], [{ reviewer: "a", approvedAt: "yesterday" }], [{ reviewer: "a", agent: "", approvedAt: "2026-11-01T00:00:00Z" }]]) {
+    assert.equal(evaluateReview({ ...approved, history }, hashes).status, "UNREVIEWED");
+  }
+});
+
+test("a new approval keeps the earlier ones in order and without duplicates", () => {
+  const a = { reviewer: "A", approvedAt: "2026-11-01T00:00:00Z" }, b = { kind: "human", decision: "APPROVED", reviewer: "B", agent: "Model [max]", approvedAt: "2026-11-02T00:00:00Z" };
+  const now = { reviewer: "C", approvedAt: "2026-11-03T00:00:00Z" };
+  assert.deepEqual(mergeHistory(now, [b, a], [now, a]), [a, { reviewer: "B", agent: "Model [max]", approvedAt: b.approvedAt }]);
 });
 
 test("scanner rejects nonexistent questions, counts effective statuses by book/chapter", (t) => {

@@ -14,7 +14,7 @@ h1,p{margin:0}
 .brand{display:flex;gap:10px;align-items:center;font-size:18px;font-weight:650;letter-spacing:-.03em}
 .brand svg{width:32px;height:32px;flex:none}
 .nav{display:flex;align-items:center;gap:8px;color:#a9bcc4}
-.nav .icon-btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:1px solid transparent;border-radius:6px;background:transparent;color:#a9bcc4;transition:border-color .15s,background .15s,color .15s}
+.nav .icon-btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:1px solid #9cb3ca33;border-radius:8px;background:#0f202b99;color:#a9bcc4;transition:border-color .15s,background .15s,color .15s}
 .nav .icon-btn:hover{border-color:#b5cad638;background:#0f202be6;color:#f7e1bb}
 .nav .icon-btn svg{width:20px;height:20px;display:block}
 .mono{font:11px/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase}

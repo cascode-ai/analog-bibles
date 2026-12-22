@@ -469,6 +469,30 @@ test("reading layout and existing browser behavior", { timeout: 300000 }, async 
     await split();
   });
 
+  await t.test("the toolbar and the solution tabs stay on one row at every width", async t => {
+    t.after(() => b.viewport(1440, 900));
+    for (const lang of ["zh", "en"]) for (const width of [360, 601, 736, 900, 1000, 1211, 1440]) {
+      await b.viewport(width, 900);
+      await b.open("/browse?scope=razavi&id=R050&lang=" + lang);
+      const rows = await b.evaluate(`(() => {
+        // Controls share a row when their middles are within half a control of the first one.
+        const rows = selector => {
+          const middles = [...document.querySelectorAll(selector)].filter(el => el.getClientRects().length)
+            .map(el => { const r = el.getBoundingClientRect(); return r.top + r.height / 2; });
+          return Math.max(...middles) - Math.min(...middles) < 16 ? 1 : 2;
+        };
+        const lines = [...document.querySelectorAll("#item [role=tab]")].map(tab => tab.getBoundingClientRect().height);
+        return { toolbar: rows(".toolbar :is(button, #goto)"), tabs: rows("#item .solution-tabs :is([role=tab], .feedback-open)"), tallest: Math.max(...lines),
+          overflow: document.documentElement.scrollWidth > innerWidth };
+      })()`);
+      const at = lang + " " + width;
+      assert.equal(rows.toolbar, 1, at + ": toolbar rows");
+      assert.equal(rows.tabs, 1, at + ": tab rows");
+      assert.ok(rows.tallest < 50, at + ": a tab label wraps");
+      assert.equal(rows.overflow, false, at + ": page overflows");
+    }
+  });
+
   await t.test("next, previous, goto, chapter navigation", async () => {
     await b.open("/browse?scope=razavi&id=R050&lang=en");
     await click("#next");
@@ -514,7 +538,7 @@ test("reading layout and existing browser behavior", { timeout: 300000 }, async 
   await t.test("shareable focus links preserve language, search and lazy loading", async () => {
     const before = b.requests.length;
     await b.open("/browse?scope=razavi&id=R050&view=focus&lang=zh");
-    assert.equal(await b.evaluate('document.getElementById("reading-view").textContent'), "多题");
+    assert.equal(await b.evaluate('document.getElementById("reading-view").textContent'), "滚动浏览");
     assert.equal(await b.evaluate('state.all.some(q => "t" in q)'), false);
     assert.ok(!b.requests.slice(before).some((r) => /\/assets\/search\./.test(r.path)));
     await click('[data-kind="level"][data-key="hard"]');
@@ -959,10 +983,8 @@ test("reading layout and existing browser behavior", { timeout: 300000 }, async 
         for (const id of ["navigation-trigger","prev","next"]) {
           assert.ok(await b.evaluate(`(() => {const r=document.getElementById('${id}').getBoundingClientRect();return r.width>=44&&r.height>=44;})()`));
         }
-        for (const id of ["prev-ch","next-ch","study-mode"]) {
-          assert.equal(await b.evaluate(`document.getElementById('${id}').getClientRects().length`),0);
-        }
-        assert.equal(await b.evaluate('document.querySelectorAll(\'.navigation-quick-actions [data-proxy="prev-ch"], .navigation-quick-actions [data-proxy="next-ch"]\').length'),2);
+        assert.equal(await b.evaluate(`document.getElementById('study-mode').getClientRects().length`),0);
+        assert.equal(await b.evaluate('document.querySelectorAll(".navigation-quick-actions :is(#prev-ch, #next-ch, #mobile-random)").length'),3);
         assert.ok(await b.evaluate('(() => {const t=document.querySelector(".toolbar").getBoundingClientRect();return t.height<70;})()'));
       }
     }
@@ -984,6 +1006,8 @@ test("reading layout and existing browser behavior", { timeout: 300000 }, async 
     await b.viewport(1440,960);
     assert.equal(await b.evaluate('document.getElementById("side").hidden'),true);
     await b.viewport(390,800);
+    // The breakpoint listener runs with the next frame; do not race it.
+    await b.evaluate('new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))');
     await b.evaluate('document.activeElement.blur()');
     await b.cdp("Input.dispatchKeyEvent",{type:"keyDown",key:"/",code:"Slash"});
     assert.equal(await b.evaluate('document.activeElement.id'),"search");

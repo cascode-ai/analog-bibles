@@ -38,7 +38,13 @@
         "instruction.zh.md": "9e4378fa5b67254da6d8844fa5e7f1d60c881d8ae1190ddbcafe762acdec1b0b",
         "solution-waveforms.svg": "8027156036bfb635e26b4c0bf3a413ccfb814ecff79eabc166652311a436c31d",
         "solution-waveforms.zh.svg": "7a5de2cc8f433565cd5f51b8b35a18ce4ee50e654a0b40dc5eb6ed043e5d64e4"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-01T13:28:11.904Z"
+        }
+      ]
     },
     "A003": {
       "status": "APPROVED",
@@ -422,7 +428,13 @@
         "golden_solution.zh.md": "5a3e7016e2059bd772bdc8f73a9024ad70d63c4641f19f7cafc950860ce68fdb",
         "instruction.md": "a26c700894347c45fa85616aec069fae7b417213242b43077ef3fc227ae46161",
         "instruction.zh.md": "01f0b3cba19caaeafa855e1d6334e79890ed758fadb5dcaa09ef441ecfc853e1"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-17T03:14:18.610Z"
+        }
+      ]
     },
     "A023": {
       "status": "APPROVED",
@@ -664,7 +676,13 @@
         "golden_solution.zh.md": "5b9e9db142ec894b16d87ce643db1c0f94686d6ceba85277aaaf3c3f6bcb6bd5",
         "instruction.md": "06a7e6f80ec6960bd87ce732264e9e9a79f925f6855f945583a81a0c7f97879e",
         "instruction.zh.md": "8c810d83abc645a0cffa8f55ef3071cd1cd39d0d27f2eac38ee06eb1a36222dd"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-17T04:33:07.539Z"
+        }
+      ]
     },
     "A036": {
       "status": "APPROVED",
@@ -684,7 +702,13 @@
         "golden_solution.zh.md": "1b2d62a8b73ab8a7fd0dca1064b3bc248947fbd518913de93449a9f8ede469ed",
         "instruction.md": "51a96e53fa7ee0ee9f33e8c03407293206db8483bc8355c598d2e6e90659ccea",
         "instruction.zh.md": "0ed13fc12a1a3fc5b84e283e596a647dbc4ad4802b7888460388665008e78fcc"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-17T04:33:07.539Z"
+        }
+      ]
     },
     "A037": {
       "status": "APPROVED",
@@ -704,7 +728,13 @@
         "golden_solution.zh.md": "20236d57a54c9403caaa6f4bdb790fff2b8d63f1ba2f8aae6e512f14a5a13691",
         "instruction.md": "3b2fee63628e19bf28e27e43e5def908800fe6a535c34c520be3d74a1c536204",
         "instruction.zh.md": "dcdef39f9b72d11dc604a4bd749660cdf15dd6d6fec8f1682403e646b3e3c376"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-17T05:39:47.754Z"
+        }
+      ]
     },
     "A038": {
       "status": "APPROVED",
@@ -3397,7 +3427,13 @@
         "instruction.zh.md": "1c67ec13e961caee96748bf95212ff826ed45ad84046d07107d98b13255ff054",
         "solution-curves.svg": "c1e72ab03f0f89de10a36ba65dc0615d8642517e4d8162ffe0effb5dfb0d4e3a",
         "solution-curves.zh.svg": "8f3d14738f61406c831f69e66ac9fa196dbf69514e6a07e386f5ab655e05c956"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-01T13:00:36.751Z"
+        }
+      ]
     },
     "G026": {
       "status": "APPROVED",
@@ -3435,7 +3471,13 @@
         "golden_solution.zh.md": "e32086333a6346507ab60242c2b1439c7e2312828551dc22e69545ccb2dc6934",
         "instruction.md": "c00e148be5dd86a6577c501d1f7af681ce2a17c2d0713b0bfaf93832f31f4cb4",
         "instruction.zh.md": "f731ea93b3c6cc7ebbf5d762e1e974b9d36b5a9d679d64bcdeacec060d9434ce"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-14T03:48:55.340Z"
+        }
+      ]
     },
     "G028": {
       "status": "APPROVED",
@@ -3457,7 +3499,13 @@
         "instruction.zh.md": "47c6ed522ae1f2a6ba9c0819a55a295ae46e74677f262c8822c6a137f9c983f0",
         "solution-curves.svg": "7f05a2f0333f6e44945380bc1c4f2df50eb10445019efa084c5e2e09b44a54e0",
         "solution-curves.zh.svg": "0f3c5f540c614545de800dbc895039cf86a113ba0d42f4843b840a5d77638726"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-14T03:48:55.340Z"
+        }
+      ]
     },
     "G029": {
       "status": "APPROVED",
@@ -4006,7 +4054,13 @@
         "golden_solution.zh.md": "eb80dcd54b0034a322b84bef2f0bdce41d37d14a7bf2e85f35d0c9b5e60b39ca",
         "instruction.md": "fd8b1c48484a9f5d1ec01b0e67ccbbab80b79cb32279ffae62bab40d8b614e10",
         "instruction.zh.md": "c1d87cc200c393e90115e64b8bcc4e87cb372c34b24351471e2cb119078cbfd2"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-20T07:31:36.136Z"
+        }
+      ]
     },
     "G058": {
       "status": "APPROVED",
@@ -5816,7 +5870,14 @@
         "solution-edge.zh.svg": "4356fd3889e2397dc5f0f56a784d5e67b00e8916e7ad246eacf23f5b68860bec",
         "solution-waveform.svg": "8b00f640715e39cfb6566baa72ada042b2a6bae69cf4683c0901bf1a7985a12f",
         "solution-waveform.zh.svg": "b39249e8ffd70b19332cde40a57411fd0855cefb61670c6b624de69887b0596a"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "Zhishuai Zhang",
+          "agent": "Claude Opus 5.6 [extra]",
+          "approvedAt": "2026-12-22T22:28:45.340Z"
+        }
+      ]
     },
     "G348": {
       "status": "APPROVED",
@@ -6297,7 +6358,13 @@
         "instruction.zh.md": "db6d2164db6807815a25161095199aeabfd60a1d74779bba89bc74ecbafb0d21",
         "solution-curves.svg": "7ec9513e900e0cfb29e0d79ad19efa72e88187ef1c9bd3b8245c5beff6e07a4a",
         "solution-curves.zh.svg": "3c7e82f69ca1be31c0c4a390ad65fd097dced2dc554954ccaf445954e026f8b3"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-audit-human-reviewer",
+          "approvedAt": "2026-11-20T07:57:23.954Z"
+        }
+      ]
     },
     "R002": {
       "status": "APPROVED",
@@ -6317,7 +6384,13 @@
         "golden_solution.zh.md": "19563b5a44e2a675554c9a8b7fb1c6f6504a13ba710b469ebcd09a24009ed558",
         "instruction.md": "ffcd9f1c6b82117785620c7461c985766826fd2922b62097ddef6f791f46936c",
         "instruction.zh.md": "65810a494c199d51bab48a19c2b8bd599dfc28bfe0e2a6206c96a93f11c44d56"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-audit-human-reviewer",
+          "approvedAt": "2026-11-20T08:29:26.593Z"
+        }
+      ]
     },
     "R003": {
       "status": "APPROVED",
@@ -6337,7 +6410,13 @@
         "instruction.zh.md": "5ff1075658f55b56537fccea2ab9cbeb2ffe945283fa840e0d8b6b4ead58b93f",
         "solution-curves.svg": "b9c0d05575580f15046cd68815bd4c55f01839fa92a513b1a8a742cfd32bb738",
         "solution-curves.zh.svg": "65582c75cd58b70ceb596a16ab8101dd85ff21c0af25255592144ae5dbe314b6"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-audit-human-reviewer",
+          "approvedAt": "2026-11-20T10:06:24.314Z"
+        }
+      ]
     },
     "R004": {
       "status": "APPROVED",
@@ -6357,7 +6436,13 @@
         "instruction.zh.md": "fdbd6e4d0b0f26b713438184833ca2d28a0693800372e1efe28e09ed6ff36dfc",
         "solution-curves.svg": "b41b632f5e981b8a69059e958d25884021ffac0b31cbc596396fbc44f1606812",
         "solution-curves.zh.svg": "59cac6f109d9fcd73500ad980b1cea322ccc8388fa33ca9bf45d4dfa425b3f78"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-audit-human-reviewer",
+          "approvedAt": "2026-11-20T10:36:46.260Z"
+        }
+      ]
     },
     "R005": {
       "status": "APPROVED",
@@ -6377,7 +6462,13 @@
         "instruction.zh.md": "6ffd186355b47f5f06641d4bfc859f8d8b80b865f71d3cfed6213bd7364370f7",
         "solution-curves.svg": "6593d8a17a678edefd2e4acfc0d6ac1a3916722ffb10c91f2951e073980ae1a9",
         "solution-curves.zh.svg": "1242f8e4558a6a587eac0065ece75ff3e6be963a5936e3c99b24abfa0695a733"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-audit-human-reviewer",
+          "approvedAt": "2026-11-20T10:42:26.620Z"
+        }
+      ]
     },
     "R006": {
       "status": "APPROVED",
@@ -6399,7 +6490,17 @@
         "review-curves.svg": "d77fe24b03c1b1dd0eb6fd96e91535d6671732fae6775477bc0c24fc3ea98865",
         "solution-curves.svg": "e311ef8b8663f64c74781dab3b4210d7dadc8dc159da36c1d02b14fa4b2d52eb",
         "solution-curves.zh.svg": "3baa80f545aa3ae4aef41ef6ad871f50cb054f8426e53ce63c4c4e4f3af658d2"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-audit-human-reviewer",
+          "approvedAt": "2026-11-20T14:56:37.404Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-25T09:45:12.582Z"
+        }
+      ]
     },
     "R007": {
       "status": "APPROVED",
@@ -6421,7 +6522,17 @@
         "review-curves.svg": "5fe1e002f39f177c40b1338b4d424ba590189ec9cc69fcab52523a5c5f08b383",
         "solution-curves.svg": "9ea6073a654d7e210bb5a9db65b8558927cfaff30c0e45eb07da2bc46a296659",
         "solution-curves.zh.svg": "d1d713c8d06c573bd26ae87599f2938405099d392807252359bc2b65059b92ef"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-audit-human-reviewer",
+          "approvedAt": "2026-11-20T14:56:37.404Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-25T09:57:48.182Z"
+        }
+      ]
     },
     "R008": {
       "status": "APPROVED",
@@ -6443,7 +6554,17 @@
         "review-curves.svg": "1dfd3341eead8d97286bf159272613896dcb244e00ac334cfd8c5685a2316048",
         "solution-curves.svg": "635242cb2e9f551e02faa952800908dd1dfaebde7fa8f1fd54054cc57bb6e6f1",
         "solution-curves.zh.svg": "b09482179671af3c00c8c5cc3d0a1f13f7f60facb059d60acd0919e8dd6d5160"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-audit-human-reviewer",
+          "approvedAt": "2026-11-20T14:56:37.404Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-25T09:46:30.352Z"
+        }
+      ]
     },
     "R009": {
       "status": "APPROVED",
@@ -6465,7 +6586,17 @@
         "review-curves.svg": "cbb71963dbade5af88771c0529f9a235b0671ba11c21799a1f5c2f207dbb7080",
         "solution-curves.svg": "93a4533d40615e9e55a8406c6272221e3b1927e70adacd9aab1bce095689b4cf",
         "solution-curves.zh.svg": "8704fc25f7d09c316c7b7d7620d5acc033008974459c1ef6802de2322f43623b"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-audit-human-reviewer",
+          "approvedAt": "2026-11-20T15:10:16.023Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-25T09:59:50.790Z"
+        }
+      ]
     },
     "R010": {
       "status": "APPROVED",
@@ -6487,7 +6618,17 @@
         "review-curves.svg": "cd9b7700077f86f9d4cae3a772055184750bd824aa8f122d1c3b3c5e9ae1d91d",
         "solution-curves.svg": "ad4ea7b04de2ae1c82a0e6e14adcfd9979bce3fdb75de81e87b8fe352e6fdc88",
         "solution-curves.zh.svg": "0c241aaa0e24630d2a1b26df06ae1451de45e5af23a98a6bc6dcf8a3974c33c1"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-audit-human-reviewer",
+          "approvedAt": "2026-11-20T14:56:37.404Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-25T09:56:25.081Z"
+        }
+      ]
     },
     "R011": {
       "status": "APPROVED",
@@ -6508,7 +6649,17 @@
         "instruction.zh.md": "372b3f26c718dd9abacfb6a71aa62523c5c892be281cb5402f7bd87ffab35e46",
         "solution-curves.svg": "7818cfdac937efbbbe18fe7cdda2340496a20aaf29f48e0ade4ae86d4af4cc3d",
         "solution-curves.zh.svg": "fa203e8b5d7d75479fa321bb6ee38531ed65646d686593d36c0f6abb8e0da412"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-24T06:01:23.047Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-27T07:29:44Z"
+        }
+      ]
     },
     "R012": {
       "status": "APPROVED",
@@ -6529,7 +6680,17 @@
         "instruction.zh.md": "fcfde96f6988afe00084c1e31fa883fe9ad305736cedb339a2d71d3bddf39324",
         "solution-curves.svg": "19701d94e98ffbe93b46de76a830556924029175c1345ea9211e99fc2a50f604",
         "solution-curves.zh.svg": "9164e74d8832e8b5da3b11f6f0087c4744e8ee691b2f45845db14ab32919fea4"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-24T06:48:56.138Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-27T07:29:44Z"
+        }
+      ]
     },
     "R013": {
       "status": "APPROVED",
@@ -6552,7 +6713,17 @@
         "instruction.zh.md": "fb0601c30826091c0ffcb1c700b005527897d146ea584040befbf6fd25149220",
         "solution-r013.svg": "56cd1634ff3778d5855e85d207315a0d5307cb8ea02d4b31e1999fbef8391a5e",
         "solution-r013.zh.svg": "adc776d7f2c83e11e0e187cdb99aa6624d5b842e84a7df77430838863c0cb4f4"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-24T05:49:59.216Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-27T07:29:44Z"
+        }
+      ]
     },
     "R014": {
       "status": "APPROVED",
@@ -6575,7 +6746,17 @@
         "solution-r014-gm.zh.svg": "fbcd2895f4cd0427b520af62379bf60eafa908388470adbfa92039ddf263f487",
         "solution-r014.svg": "80ef10df789d55b8f76455128a9eaa11728f1de918dcad6847eaa467d1435efd",
         "solution-r014.zh.svg": "055d39fe8b508fbde662acc7c96e7ef6ee7e2bceef27f95067d064e60852bad5"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-24T03:33:52.727Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-27T07:29:44Z"
+        }
+      ]
     },
     "R015": {
       "status": "APPROVED",
@@ -6598,7 +6779,17 @@
         "solution-r015-gm.zh.svg": "e1e01c9d5ac79fd4da6318e899f8d8897239fcc9fbf5d009cdcc3abc04ae0089",
         "solution-r015.svg": "4b7246065484b0463463a1e3678567c2426b3977fa82768d32b6380e75849b49",
         "solution-r015.zh.svg": "0fe8b4b2f1c117f0a99e1fc0ce0b4d7cd56da78413062f145fb9059cfd81e27f"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-24T03:17:34.045Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-27T07:29:44Z"
+        }
+      ]
     },
     "R016": {
       "status": "APPROVED",
@@ -6619,7 +6810,17 @@
         "instruction.zh.md": "cdbc425420afd375435b57ca962932c814407a871be45cfd1d54443c8488c1a5",
         "solution-r016.svg": "d6f4fcf16428227da519aad1178bb0ab1d22816b0b84cb154bc53129ba7edfb9",
         "solution-r016.zh.svg": "5fd47c7fe460afd654a990f87db53ef70a2bc994bc9bcdf1b7fc04221b2be4f7"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-24T03:49:30.756Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-27T07:29:44Z"
+        }
+      ]
     },
     "R017": {
       "status": "APPROVED",
@@ -6640,7 +6841,17 @@
         "instruction.zh.md": "2fc086171b947e1a03013d1268656a0ba740a1af4f44edb01ce1ad04e5873f44",
         "solution-transfer.svg": "a6b04d01fe84cd0ebd94d80bb309818000438fc099c9fea1911f37bf2165b522",
         "solution-transfer.zh.svg": "5e66fa3554a2e18c25daf0bdcf87c9cc5c0990b62ba03df2ca66d0878a5c1204"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-24T06:49:18.259Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-27T07:29:44Z"
+        }
+      ]
     },
     "R018": {
       "status": "APPROVED",
@@ -6661,7 +6872,17 @@
         "instruction.zh.md": "7668193b87a4ef54535edcbba3447af9ff29f0fbcd8be62dd6614b026a0ae889",
         "solution-transfer.svg": "7fe21aeec4f7e3afae4083385f5797cffcd98707a0ba9c4c1b87dfb6a5398c85",
         "solution-transfer.zh.svg": "5cc4096f9dab7ecdb47fce683b5cd018ae468341b5c967f0e6b4f6e9e1e6e8f3"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-24T06:51:50.151Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-27T07:29:44Z"
+        }
+      ]
     },
     "R019": {
       "status": "APPROVED",
@@ -6682,7 +6903,17 @@
         "instruction.zh.md": "325dea15bcc005aa564f506afeda94e775acb9be020eb7220f9b64f394b292cf",
         "solution-r019.svg": "aa8fba48636b4f74359b43c62eed35b0f502bfe7e6bee4ef80253073a8abcf26",
         "solution-r019.zh.svg": "f2c6c690be2bb7fed7dc399fef18fcb95a98e0e39a038162ae0899ef1017e8b0"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-24T05:39:13.689Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-27T07:29:44Z"
+        }
+      ]
     },
     "R020": {
       "status": "APPROVED",
@@ -6703,7 +6934,17 @@
         "instruction.zh.md": "f72c5f1241bdd10aec8bb51a071b4b8b4711dfba804d1af41fd93403c731d1c6",
         "solution-r020.svg": "44e1877b36c6db6e8ddaaef0d4e5315f512d0ddc9c066020e983d7a85eafe2a3",
         "solution-r020.zh.svg": "600b61576d5ae4c7ad0b327af3ed754f5d8cf83783586e859beb5a1b60ceb1ae"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-24T05:26:19.801Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-27T07:29:44Z"
+        }
+      ]
     },
     "R021": {
       "status": "APPROVED",
@@ -6724,7 +6965,13 @@
         "instruction.zh.md": "9da3b74f49f225eb7417872f093a5fc55bf60df656bf16cc3248bdd554d1439f",
         "solution-vout.svg": "2363dd7ac334cd2ddfe3fc6330d258e663f320e22f51e8219713c8ca6cce2a7c",
         "solution-vout.zh.svg": "d7dc4bc3dce725b543732c9055fad18843c2c5b444e08ef341398a25cce75518"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-24T16:05:39.164Z"
+        }
+      ]
     },
     "R022": {
       "status": "APPROVED",
@@ -6745,7 +6992,17 @@
         "instruction.zh.md": "3e6358c881495b51151d79c811719b476739e335693dc211325113d12f74b7bb",
         "solution-transfer.svg": "d4655c5127eb40cfc68f1f241b61ef298f9f9ca42f1a8ae3f450e7e801622484",
         "solution-transfer.zh.svg": "9043bcc5daab76887441c6eecbc637c5da62e5f1f5ed49d081c8fd7250f3cc17"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-24T14:57:41.934Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-27T07:29:44Z"
+        }
+      ]
     },
     "R023": {
       "status": "APPROVED",
@@ -6768,7 +7025,17 @@
         "solution-current.zh.svg": "cc0723f2bfd1ebf6a525385873ef63e59c1993d879b6da0ef999214515545038",
         "solution-voltage.svg": "941881a9d146ae8eca879f04bc0469fd04ef88dd8b779de73eb9bc9f1120e520",
         "solution-voltage.zh.svg": "0c36a6b11fcbf327ce4c73dcfe1bd887508270feccbe284316b78c4949cf6c90"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-24T15:05:50.183Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-27T07:29:44Z"
+        }
+      ]
     },
     "R024": {
       "status": "APPROVED",
@@ -6791,7 +7058,17 @@
         "solution-current.zh.svg": "b5f688a92c87051f31514920d7e564b7d08faf9176498ca8ef9ddc3d95120546",
         "solution-voltage.svg": "5b02816cc996c37c340303fa31ebad9387adc31bf931624980bc1b2e4a019a81",
         "solution-voltage.zh.svg": "d53f63f40ac3c88e73815bd89564a42ebe90208a0390251243ba7a22374dca82"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-24T15:57:41.385Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-27T07:29:44Z"
+        }
+      ]
     },
     "R025": {
       "status": "APPROVED",
@@ -6814,7 +7091,13 @@
         "solution-current.zh.svg": "265c687b27bf66d15cba0dfd8d5f7d1ba2ce552e4b715438e6957cdd9261919b",
         "solution-voltage.svg": "231de98c4d9f571a7d3ae96f043813e8486d3c55a370fac1b47f92d0e8a124a2",
         "solution-voltage.zh.svg": "047252d7016eec26fd901c247a5a05b2de33e5c41c57104fb5fe19a07f9775e4"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-24T15:08:11.455Z"
+        }
+      ]
     },
     "R026": {
       "status": "APPROVED",
@@ -6837,7 +7120,13 @@
         "solution-current.zh.svg": "c5c65645c87d62e952c60ecbde327e54800f779ffaae610f4887260fea39504a",
         "solution-voltage.svg": "3cefeb29f205ec94dc0fef8dd9b81e9f7872b6f9669181fc25e59658a824c5d9",
         "solution-voltage.zh.svg": "af9a9309cff41593239fcaf682cbd98f40008eefe5e2c23df8ab536d98c53f1d"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-24T16:10:09.317Z"
+        }
+      ]
     },
     "R027": {
       "status": "APPROVED",
@@ -6862,7 +7151,13 @@
         "solution-current.zh.svg": "2abcaf47a39f64fbeb5c1b67176559dc690cba2cfc57e5a5ffb6df5847facb80",
         "solution-voltage.svg": "2fd8762ecb3dfff70c05b8496cbf68447193ff7b2b017aa9ac3af1e906c4c61a",
         "solution-voltage.zh.svg": "ac184c7053b0599c4b5e5fc73d0ceac2f421eafe8dff05da5fcb235518bc29cb"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-24T16:38:44.591Z"
+        }
+      ]
     },
     "R028": {
       "status": "APPROVED",
@@ -6887,7 +7182,13 @@
         "solution-current.zh.svg": "4b7985e7964cc2c62c1c48f2e1c6f4e17f95cfb5527954b7a77d36f6d1ecb8ec",
         "solution-voltage.svg": "a9f00c8bbdcfee9adc4ad6ffd1c51796a14a429dbe7d320dbd41be5e50d32754",
         "solution-voltage.zh.svg": "25ec3f7ca9075f8cd4a0d2a83e20dbd3df4daa204895fd0d3bcac41341996cb0"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-24T16:44:29.045Z"
+        }
+      ]
     },
     "R029": {
       "status": "APPROVED",
@@ -6910,7 +7211,13 @@
         "solution-ix.zh.svg": "df3b4bfd091b27af2e7aee22fea912cefe98a62f2e5147ea84d16a99d4a481d4",
         "solution-vx.svg": "9bb18925a3a23937c776a71db817b20bcbfc228811102dc4dc3b230b7eb160f0",
         "solution-vx.zh.svg": "dd3c8fb707a84ab5765102e6f2a73b6c92ac6a6471d3a4e39134909681b098bb"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-24T16:54:48.477Z"
+        }
+      ]
     },
     "R030": {
       "status": "APPROVED",
@@ -6933,7 +7240,13 @@
         "solution-ix.zh.svg": "dc69c11afc83f6cd1212bf64c37d1635b6dcfae9b636718e6a420f78241512ba",
         "solution-vx.svg": "1ba0bf587d6a5ea79f4db808ac71f77dcd186e000d6c2230ab2cda949863d0a4",
         "solution-vx.zh.svg": "4b8a614de4039619f5ba26eba95ff29e7715f897a0ecf82176c8aeaadb05bfe6"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-24T16:55:56.115Z"
+        }
+      ]
     },
     "R031": {
       "status": "APPROVED",
@@ -6954,7 +7267,13 @@
         "instruction.zh.md": "627a19ffd12507753de4a5741cc1f4a67ac5f1973f8b44479c4a3a0f3546b9a6",
         "solution-waveform.svg": "4bab0556f86dbf7abec9da51b48d70c51668bb37dd221d9b8553bdf440d19e4d",
         "solution-waveform.zh.svg": "cdcef051fc1139254d1b8bbec26a69654115845c91012d07d091ef6fd99ad056"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-26T03:35:53.560Z"
+        }
+      ]
     },
     "R032": {
       "status": "APPROVED",
@@ -6996,7 +7315,13 @@
         "instruction.zh.md": "c19a70c1ae9adda0a90c5a0e5c3a0a9158407227200f9789f7f335c7efd4e9ed",
         "solution-vx.svg": "7f276c25ed8ab5f79f8a2f86b7c024aa48c905f8c6daaada8b249e587daf6db1",
         "solution-vx.zh.svg": "91c5cfacda530a47cfce6b57ac650e7fb4a1190e3ff1d4e261c90f695e97df74"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-26T08:30:39.833Z"
+        }
+      ]
     },
     "R034": {
       "status": "APPROVED",
@@ -7017,7 +7342,13 @@
         "instruction.zh.md": "aaeea489c178784db43977015df53aee9c24eb4d36cb6ff3413e1f260889dcf5",
         "solution-vx.svg": "8c59689fd19fd87e2d307c644f4803555a1546b627ff6378cd1a08314fb68edb",
         "solution-vx.zh.svg": "9fb314eb039f397dc17bb8ed1febd6708dcfb65a84c376c9b916e4df4793e927"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-26T09:01:56.482Z"
+        }
+      ]
     },
     "R035": {
       "status": "APPROVED",
@@ -7038,7 +7369,13 @@
         "instruction.zh.md": "2da6fe47d5085af095674842039e9bd223d1eae37e2a39a2a53d730779c74689",
         "solution-vx.svg": "1f575a7189466aaa1ba4998404acdc80166e9cf55a657834583444c4ec9c45d7",
         "solution-vx.zh.svg": "0c78c74c03e2aae4d1b0712d3440be2a7113d23cb0c3105a8da1c9210eda125d"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-26T08:58:26.465Z"
+        }
+      ]
     },
     "R036": {
       "status": "APPROVED",
@@ -7059,7 +7396,13 @@
         "instruction.zh.md": "d566f6f1f3d455010e527b4f69066f3b552abd24e6b452e1055f8b56f59c8c73",
         "solution-vx.svg": "62ea41768f6f778de84e49675740636761aaf588a86d604faa2d018bef305dd4",
         "solution-vx.zh.svg": "6cb8a7ad4d5be6b747d6f7d9700614f1ad481fe95369edb70c4d789b3aaa9cea"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-26T09:54:30.395Z"
+        }
+      ]
     },
     "R037": {
       "status": "APPROVED",
@@ -7101,7 +7444,13 @@
         "instruction.zh.md": "070b29c891afe6935ec5e0b9b4f56a3ff6af8d9e1d6047b9e6acc971429fbdd2",
         "solution-vx.svg": "560729292f6309129d5ba7d7d692316e16a167d42ad1863ab19054a345843e64",
         "solution-vx.zh.svg": "091c907f627e3155168c6a83f4fb5700401c4019cf0079ec968837ae3f380238"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-26T10:00:00.254Z"
+        }
+      ]
     },
     "R039": {
       "status": "APPROVED",
@@ -7198,7 +7547,17 @@
         "golden_solution.zh.md": "117780f9358cb287df7fa4cf4423df59fbea36298b8ba13567192252a1f080cf",
         "instruction.md": "1ff83f64d0478f9ac6996fa267439a3763b96fb924cff0aa6e76fe9110d03fc8",
         "instruction.zh.md": "87ed7e69332690d6edea4cdc55f1865f123e66cbc3224153bbc8d1d6b551439c"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-26T12:02:27.391Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-07T06:33:09.187Z"
+        }
+      ]
     },
     "R044": {
       "status": "APPROVED",
@@ -7238,7 +7597,13 @@
         "instruction.zh.md": "255ac5c25072dd9ff50276a3f3a1fa3ba0be0afa261b2e31966211889d1d25ce",
         "solution-wl.svg": "e8e8962410a5660448f46d62705637fc3c3f7649641785876516127e61bbeed6",
         "solution-wl.zh.svg": "1b3762d528090f45d1a4bf14f328f02422d83b7ac988efee591d4dd4a370ef2b"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-26T12:09:38.986Z"
+        }
+      ]
     },
     "R046": {
       "status": "APPROVED",
@@ -7259,7 +7624,13 @@
         "instruction.zh.md": "d20b3d45cf8206b5ee80f4691a9b06a82bcc6d5d10a94473e115f22942ad5f7c",
         "solution-wl.svg": "b0bc1cae774e31ad2d93647939eec648ecc23d5c27ed70488dca65af7dc4d77c",
         "solution-wl.zh.svg": "5e0efc90e23283978f2e4cef1e7cb39d021e8cc7392ce402d6fa675d02791a09"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-26T12:21:01.333Z"
+        }
+      ]
     },
     "R047": {
       "status": "APPROVED",
@@ -7342,7 +7713,13 @@
         "golden_solution.zh.md": "7db392a606e30b2035da41edc7acd0cbc70f147439bf97447fedacbd8ba603ac",
         "instruction.md": "d4e49177256d0a7d8fe270d489bf7a19ac1a9eba349b9daf9242eead0d7f0f7d",
         "instruction.zh.md": "b27b18ed6044738398a015ed7495c10ba716b361dc4ae0b3351f326d8129e813"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-26T12:41:54.617Z"
+        }
+      ]
     },
     "R051": {
       "status": "APPROVED",
@@ -7419,7 +7796,13 @@
         "solution-gm.zh.svg": "4046eee871e4b9b2ab9df7b11afc745bfef8cda42c31ee2a31beac38c87e6df0",
         "solution-ix.svg": "bf9dc9a268d4e37a0221a0145bf8b0a47455a9b3b859db77465fbaff2b25b9f7",
         "solution-ix.zh.svg": "c34fd8e4b0b5040d7b975d90746ec5206edec84855c39408a2574209d9731491"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-26T16:47:39.160Z"
+        }
+      ]
     },
     "R055": {
       "status": "APPROVED",
@@ -7442,7 +7825,13 @@
         "solution-gm.zh.svg": "308ba00d8855606e5eca810eb3393c450fe0e77a5d68300f929e0760ade7b802",
         "solution-ix.svg": "9fe76e68a09ed6f2dda9d625b25d50988dbc3ce5334e47903b3066ba0c720de9",
         "solution-ix.zh.svg": "ab28a169cc1a3cf7bf7c45a5c6292317e56fd4335e0d95e987bd39d276e43150"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-26T16:28:23.247Z"
+        }
+      ]
     },
     "R056": {
       "status": "APPROVED",
@@ -7461,7 +7850,13 @@
         "golden_solution.zh.md": "212f82c2e887cfaae634a3b80469e5044ec8cb51d368b9c0bc3a81e03d380afb",
         "instruction.md": "33fadf9f57b6dcaeb0750cd0631e12f3f00cb821100017a6ea0d87b3c5cfea5c",
         "instruction.zh.md": "1b8ef96603dc32e4294d46489cd30f5be3d3e7db45fe4abfda47d214c61f919d"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-26T16:52:50.791Z"
+        }
+      ]
     },
     "R057": {
       "status": "APPROVED",
@@ -7484,7 +7879,13 @@
         "solution-vx.zh.svg": "2449ff323f9aaa56eab65b2b9602e678897da8f5ac7e25920d191ca6b2569501",
         "solution-vy.svg": "a8748701d368cee07f6c6daa270140c05a4b559b23c1153d3bbc76cb0fa7585d",
         "solution-vy.zh.svg": "894fba4a36df179b2621b6364c9435c720095f564765e9dcf0ead61e3d0b7f66"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-26T17:01:07.918Z"
+        }
+      ]
     },
     "R058": {
       "status": "APPROVED",
@@ -7508,7 +7909,17 @@
         "solution-vx.zh.svg": "5c198b1188245739924f4bb90d76da66ebe13ad007140ecb6fe197fab4197e75",
         "solution-vy.svg": "7db49feafb47765825a1d8a8fec0a4ba27619d9c160e05a8bfcf92058c6967e8",
         "solution-vy.zh.svg": "781f0b94d90bd18add259575b2cdb9aadffe33d31ba2b0dde50cf4d1fad5744a"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-27T02:29:26.229Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-07T14:22:48.131Z"
+        }
+      ]
     },
     "R059": {
       "status": "APPROVED",
@@ -7527,7 +7938,13 @@
         "golden_solution.zh.md": "7a790af0212217f802c6d68688766eafad41ee0df2535cde6a9a90f438a0630c",
         "instruction.md": "d3872ec07bd7b6b2d22fb94317b28bb56dd41003de6d434e7b327a6fb5f1b312",
         "instruction.zh.md": "5e36b41fe707aedd376af9ef51f17f11b637f396e132579951f2f4e1e274ee46"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-27T02:47:38.680Z"
+        }
+      ]
     },
     "R060": {
       "status": "APPROVED",
@@ -7545,7 +7962,13 @@
         "golden_solution.zh.md": "fb59c118b50c585b273769a8bcff7c89d15280ad0056106ca9fdd863cfcdb6d5",
         "instruction.md": "a46ba2e512fd3dc68f251d3c6746b96d94dd0a8fad07c6057de4928aec7d8a89",
         "instruction.zh.md": "5d8b23cb69952547f18048ea2bfbca3f0fdd53cb2b73dc6bcd4804f9a8f5d8f5"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-27T02:44:44.449Z"
+        }
+      ]
     },
     "R061": {
       "status": "APPROVED",
@@ -7586,7 +8009,13 @@
         "instruction.zh.md": "d9d66a0012d2d91bd2c493a649b348261c762c3dc55a005f8f78240c15247d75",
         "solution-01.svg": "af0d3e46b7bd93750bc8563e8679708f191fe9245fce6d8c64356472115df71d",
         "solution-01.zh.svg": "7ac13312543bad5c4220ed20567d00b56a1918ad7a25cc564f858c902a03f628"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-27T08:20:21.125Z"
+        }
+      ]
     },
     "R063": {
       "status": "APPROVED",
@@ -7608,7 +8037,13 @@
         "instruction.zh.md": "006a711faf914f30292de93a96ed5a0c553aed0ce2055b30d90f7cce2e9043c3",
         "solution-01.svg": "b7ef94bf9c9f9670ca15fc34e224afab8fea458589967e8ca7a327c663d69b30",
         "solution-01.zh.svg": "86ed90fcddb6916f24c0c3abacaeea18619f0fa26038e1216ae586bddc17bac1"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-27T08:38:01.825Z"
+        }
+      ]
     },
     "R064": {
       "status": "APPROVED",
@@ -7632,7 +8067,13 @@
         "golden_solution.zh.md": "8d3976dab715ceb717f78747f7e6f8b8bdfb322470fb3a5fc99640514dc9fcb7",
         "instruction.md": "58caed4d2965be6436c5a1af392fca20a931e1c8d9f0ab40c8369ca31a4c4763",
         "instruction.zh.md": "f948b863243eb08410334f4d0c9943902372815d560fd2bdf9a03d8c522233d4"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-27T08:44:09.899Z"
+        }
+      ]
     },
     "R065": {
       "status": "APPROVED",
@@ -7653,7 +8094,13 @@
         "golden_solution.zh.md": "a23d859c7a977c660f2081b5c89eeb8420eb3ce2bec98b6a727f7de3536446fb",
         "instruction.md": "108f085c82e2ceaf18603c469023c4a55a173f712af81374c8807d9f79cf40c8",
         "instruction.zh.md": "a4ddbcd13540fc7f691921292443204fbf1a6595093cc90cf7ba0c82e5d51e60"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-27T08:46:24.032Z"
+        }
+      ]
     },
     "R066": {
       "status": "APPROVED",
@@ -7672,7 +8119,13 @@
         "golden_solution.zh.md": "9147889b1cbbf46de36e93706021b2924042402e293905cb978451f3d955247c",
         "instruction.md": "e1089884e7fd18f7a71caec9a93f9be203725f7b204c912bcd8ddba66d09f397",
         "instruction.zh.md": "33de16aab6acddeddd9243c19cca8ce7787fa14695537cc15fafd26f0741e3e1"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-27T08:49:42.419Z"
+        }
+      ]
     },
     "R067": {
       "status": "APPROVED",
@@ -7693,7 +8146,13 @@
         "golden_solution.zh.md": "3c1f2780ecd42e5775bc39780f2a1137312d841fcf7e9d39415fa3350f683b6f",
         "instruction.md": "76af5b5fc57e30771142b6e498e8d3d490ed2716c5a5f9637ded27082a71369c",
         "instruction.zh.md": "65dab305ffd04b77743ed6ee55377e5f711f1ff5bb3cbf3168721a62a0581ec7"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-27T08:53:52.029Z"
+        }
+      ]
     },
     "R068": {
       "status": "APPROVED",
@@ -7712,7 +8171,13 @@
         "golden_solution.zh.md": "17a3aa4a247b2404ce78e814205735c14c322952c7af44b78bb445486c0cf706",
         "instruction.md": "9aaeafd3efb8986f2f2480eb56253d480a9e8780c2a82b37123e3a7a1d04b241",
         "instruction.zh.md": "6e281bd55c6ff2dbef6d3e1c8f68d0e4738a9e8dfb247362effbcca03714d0ce"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-27T08:55:44.509Z"
+        }
+      ]
     },
     "R069": {
       "status": "APPROVED",
@@ -7733,7 +8198,13 @@
         "golden_solution.zh.md": "8f98aad8db009c04885cc1196b325143f1c7c69826f5a4936914386a3b2d10a2",
         "instruction.md": "a9f1df3579b99369e19862196bbc5022406f3cfdcab14318de07528d289e1fbb",
         "instruction.zh.md": "33a7b175cf4f3cf5e10fae68eacfe7886ad708d31b4115afeb179bf998d20637"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-27T08:58:50.449Z"
+        }
+      ]
     },
     "R070": {
       "status": "APPROVED",
@@ -7752,7 +8223,13 @@
         "golden_solution.zh.md": "acc2a089e11c450457720cf3fa0b6974f260a0b7aa20b004c573c480b24b3567",
         "instruction.md": "e1cbbb372fddb946980173172d8c0381050f2d284d8451317c5fcd6dba291d86",
         "instruction.zh.md": "b0157be6ace4b5d7be713194228b340f90b0bc63aea217d9840e21346af83b72"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-27T09:01:09.015Z"
+        }
+      ]
     },
     "R071": {
       "status": "APPROVED",
@@ -7771,7 +8248,13 @@
         "golden_solution.zh.md": "85dae6279f3273250408610ffadcae6b992dae5bd8fc9cf2cb877ef8d5e214b9",
         "instruction.md": "f992becc43ab5d2050b82c1ed90151fefbc792bde945e8ef9d7c0d0d35acfb74",
         "instruction.zh.md": "3f5cfe3e0aefe964ec1f637769c1aabecea77aec2f194293209248ef3f367e1a"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-27T09:44:13.243Z"
+        }
+      ]
     },
     "R072": {
       "status": "APPROVED",
@@ -7790,7 +8273,13 @@
         "golden_solution.zh.md": "db7b685c644e7f28bd486a70a41cbe864b7d807a841ffa713511f8054391a7f1",
         "instruction.md": "931bd4e65bd2aa7f011511331c418a9dd5c3fb4979bad408c890902a3fac6566",
         "instruction.zh.md": "ff18c36c9c4f82039073680fd8f5fbbee0ab8dd64b24a06ea91077ab70fc4b62"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-27T10:56:35.933Z"
+        }
+      ]
     },
     "R073": {
       "status": "APPROVED",
@@ -7808,7 +8297,13 @@
         "golden_solution.zh.md": "fcc674970a530afc4e0a4d857af22498846c44aec84bb4e552a0b3fe47e8832c",
         "instruction.md": "4e4f83a9f2a7a945162849b97a99134191d9b10c7bbf1ce7bbca2d648a1e17b2",
         "instruction.zh.md": "16a1b26292fad4ca32b9b60278b39cfa88caa8be25d3e236b390d9091a6bd1c4"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-27T11:04:03.819Z"
+        }
+      ]
     },
     "R074": {
       "status": "APPROVED",
@@ -7828,7 +8323,13 @@
         "instruction.zh.md": "4cd895932d43d1e56b6b7a58946854b3cd096a88faa9936fe8c2012eb1b04a86",
         "solution-gain.svg": "b124dff2bdaed3d2b177088adf333f1691201ce8b5c4ca3187c942668d27c07b",
         "solution-gain.zh.svg": "e5670e985884c47b5b4f9a3e7c0bf1ede48a4b2ec13089eeef5980306cd9ff50"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-27T13:42:22.125Z"
+        }
+      ]
     },
     "R075": {
       "status": "APPROVED",
@@ -7852,7 +8353,13 @@
         "solution-gain.zh.svg": "9ceb0befe096aa53e0af613ca85a983d6c7298ec07ef4bf146f384eb5a3084e6",
         "solution-gm.svg": "bada10e03f3f4ca087b73132fba37728236ad69b0d63f8c3a66ca874cb10e04e",
         "solution-gm.zh.svg": "a63e974fe00a777640f1f4847a03cc41d42e4356058eddd9e8bef47b19e74b43"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-27T13:13:02.380Z"
+        }
+      ]
     },
     "R076": {
       "status": "APPROVED",
@@ -7872,7 +8379,13 @@
         "instruction.zh.md": "f6bd4bfc5b9c8fefb628848b79d076d66ecea34e477ac93de86cf4ae7eb6520e",
         "solution-gain.svg": "d58d20381fcf0a6f1153299e61de48d1127a7d656685a9efff7a2fd5b45a8b89",
         "solution-gain.zh.svg": "a48ff2b96bcab960337c0f1a4999503103bdb6c607a5c9799deafeba97e7f0c4"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-27T13:30:08.856Z"
+        }
+      ]
     },
     "R077": {
       "status": "APPROVED",
@@ -7896,7 +8409,13 @@
         "solution-gain.zh.svg": "1c1169292fd5ba2b6ccd11ff8bbd00c87fce10dd67ddfb8715501d71e64f31f0",
         "solution-gm.svg": "5b70f878708f9d8aaa34adeda87450bd7a87d7eaf862197ec6a5ea4e63af8a97",
         "solution-gm.zh.svg": "6f6c77f7b0d3de222ac6141f4920417f832017405288499116e4eea0c2a4c0ce"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-27T13:40:30.067Z"
+        }
+      ]
     },
     "R078": {
       "status": "APPROVED",
@@ -7916,7 +8435,13 @@
         "instruction.zh.md": "e6d4d33880c459d190ca0143c3ced04d6dffbfd7c122b921f2fca1ac48372eb5",
         "solution-intrinsic-gain.svg": "82c3e816036bfcb6ed09512709bf469f8bdd71de06f767bd191a7f10469e8916",
         "solution-intrinsic-gain.zh.svg": "adcc8b3d23362d7c7b4f5220637fc39f6643b0eb61270361bf369fe2122cfbbe"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-27T15:08:51.630Z"
+        }
+      ]
     },
     "R079": {
       "status": "APPROVED",
@@ -7936,7 +8461,13 @@
         "instruction.zh.md": "150e5fdf0aa1d0624d7967054c45ef84ba80f09102329c7a8e650f6833239965",
         "solution-intrinsic-gain.svg": "4eb6dd8d700e9aef1ca966509d0a924028603a9409709a8fa1cd935b9d13dcf5",
         "solution-intrinsic-gain.zh.svg": "d7fb600a815dc3a48008db9e92928a722fc3e6c370029d36bd4ae6cecd331eef"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-27T15:13:40.528Z"
+        }
+      ]
     },
     "R080": {
       "status": "APPROVED",
@@ -7962,7 +8493,13 @@
         "solution-output-resistance.zh.svg": "173699d12551939976a991a5ba10971311936564d801f99e28215b23892e3011",
         "solution-transconductance.svg": "c397c0f052d05e7a6d6403fcc1f4b1dea25beac9bd72d6b2b2d13255257e2a12",
         "solution-transconductance.zh.svg": "cd45296888f998aacf7f914de0f242c12b5f1e82074191e061920ce1dd2cbf1e"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-27T15:18:10.633Z"
+        }
+      ]
     },
     "R081": {
       "status": "APPROVED",
@@ -7983,7 +8520,13 @@
         "golden_solution.zh.md": "87adb90afecf0252f10d39ddb9f19134b0891744acd991a8a9b019e86b1f1363",
         "instruction.md": "a389e3c25ee39cf6387f26eb5bbd3267ddb8936184c358ab59c3a717cdf8f9fd",
         "instruction.zh.md": "ac08e3e63cebb463b01b946ea550c1f196c79f4b47a205dfe1b0c6c16739acbf"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-27T15:38:52.885Z"
+        }
+      ]
     },
     "R082": {
       "status": "APPROVED",
@@ -8004,7 +8547,17 @@
         "golden_solution.zh.md": "6926521892f0c704f2684463ee84d978b52b39ea80cf37ef93d576e03e41c064",
         "instruction.md": "36421536088cc5b81f447d75170ef33fc4b7afab9650d1257190907ed1290efd",
         "instruction.zh.md": "65b34defd2173f1b6d7954fdc807d437abf26906bd621754c6cf86e9a3918ce4"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-27T15:48:05.850Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-08T13:33:28.858Z"
+        }
+      ]
     },
     "R083": {
       "status": "APPROVED",
@@ -8025,7 +8578,13 @@
         "golden_solution.zh.md": "aa8dbf788677e8fd9ce819da598226373de789466797bdb59bdc9d25ca02c3ea",
         "instruction.md": "d8f0b89a9285e6a62828e02a5bd9f5199921830d2777df46f58196c286e6bf18",
         "instruction.zh.md": "17b41845efc13e73bd1979c90d0eb76a6c09959d6fa4283e6ce9619b5ddcdafa"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-27T15:53:13.970Z"
+        }
+      ]
     },
     "R084": {
       "status": "APPROVED",
@@ -8046,7 +8605,13 @@
         "golden_solution.zh.md": "6cd73393cecc019e9c5dc210275f0078b7422263debb11294992f31d92ec76e4",
         "instruction.md": "8a6403dd3d6458ae29512d9ac9b6e74d5e67d7f59ce30cdcbe13bace1c66c976",
         "instruction.zh.md": "2e9dafa7ad365a5e13dcf56b4bcdc60065c29bebbb86489c3ed527480c1a636e"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-27T15:56:27.828Z"
+        }
+      ]
     },
     "R085": {
       "status": "APPROVED",
@@ -8067,7 +8632,13 @@
         "golden_solution.zh.md": "03cd97292d724ca4dfb59a9c33825183a415f74cb211b4d33ba231b92b9e910c",
         "instruction.md": "54f558f79f480a1b023fbb2085364791340a23f919c03de3d783398b355b8c77",
         "instruction.zh.md": "926a1091d35aaa0854ed2ce60720eb4b7ba1b9b8638958619d1d8a0ce45377f8"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-27T16:18:43.991Z"
+        }
+      ]
     },
     "R086": {
       "status": "APPROVED",
@@ -8088,7 +8659,13 @@
         "instruction.zh.md": "47640552dcf44ee7f7c357eb1c3b432470c857431c25a242413a8121005eea9d",
         "solution-gain.svg": "7255cae0f06e00b13ccf4284149bb50310a4839add64ccf323d6bb58227780ca",
         "solution-gain.zh.svg": "c611f9c060d577eb956164e98380de0589f044fce955928f06379aaaa6416bd9"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-27T16:46:46.804Z"
+        }
+      ]
     },
     "R087": {
       "status": "APPROVED",
@@ -8109,7 +8686,13 @@
         "golden_solution.zh.md": "06a4d09f5be0f947221d2bf9f53cc9f4740d6db698a5845f64b3a1e5910af365",
         "instruction.md": "88616b13ec2241c14896de4dd812b7a89a02ebdcd051f2a175f72fe50ac44d3d",
         "instruction.zh.md": "2106ce784f5020f9e09ce7d16b1108d6fe57620dec149df60081ab6a1af76a60"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-27T16:49:45.290Z"
+        }
+      ]
     },
     "R088": {
       "status": "APPROVED",
@@ -8132,7 +8715,13 @@
         "instruction.zh.md": "da434b24b04eaa1cdad0976cb022c656be12ffe65db2ab8a7abeb956f9748c27",
         "solution-01.svg": "20c9f09590187e0b658821cc5dfbd77691b850c96ec125fb22968b9e29009c8b",
         "solution-01.zh.svg": "03489089aaff79144462067b5a186c8ccb75a03bda48fb6d7890d74cec3e95ef"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-28T03:43:24.681Z"
+        }
+      ]
     },
     "R089": {
       "status": "APPROVED",
@@ -8155,7 +8744,13 @@
         "instruction.zh.md": "11851ae53643451503370a4cfd936bea25f7401f23368df91bdd9f73f0961b03",
         "solution-01.svg": "9bdb57ac4a5081c20a986e74f6c81be4df8b77eaa232cc28f680428234502825",
         "solution-01.zh.svg": "5ace3538491bde7d22efcd71066f707c697b072678002ee9ffdb5652b7c0a419"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-27T17:05:18.592Z"
+        }
+      ]
     },
     "R090": {
       "status": "APPROVED",
@@ -8179,7 +8774,17 @@
         "instruction.zh.md": "4cb337f94b1c9c65f787170e649a96f4a1b5f3ed3eca9d19af7d931f3bb068e3",
         "solution-01.svg": "ad8f3691974fb13711b53b1da5b927232b4ea3f32bc878225fafc88a5e545d2e",
         "solution-01.zh.svg": "f6f724794c6f8c104e1f4811d1e7f282089a9aa2f8e113032de63bbd6f764891"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-27T17:09:12.648Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-08T13:36:16.162Z"
+        }
+      ]
     },
     "R091": {
       "status": "APPROVED",
@@ -8202,7 +8807,13 @@
         "instruction.zh.md": "d346452faa526b1efd3c78ababc4fd979896447d71c1a876af38da397ed3aef4",
         "solution-vout.svg": "e1efb9d2078e0be758e197324c9987d1dd720ce5d2a14382407575a62e2f0e06",
         "solution-vout.zh.svg": "4e8418f800f637ffcf6fd5f7fa82e6e763bd4d9334af319f5f899933679883b0"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-28T05:45:03.494Z"
+        }
+      ]
     },
     "R092": {
       "status": "APPROVED",
@@ -8225,7 +8836,13 @@
         "instruction.zh.md": "d687b0e84d62f22f45125c27a8a8dfcc5b269c1fb4854bd8387cf5224cc41dd0",
         "solution-vout.svg": "8d78868e41e43f44759b4c57ae7c7a101a15b26f0d06478921432ff861189bc9",
         "solution-vout.zh.svg": "331cacce75ed8abfb3d32058018878ecefeb1aed624118d63bbad392a95b1e9c"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-28T06:52:12.419Z"
+        }
+      ]
     },
     "R093": {
       "status": "APPROVED",
@@ -8246,7 +8863,13 @@
         "instruction.zh.md": "43288243e428c16d622dbe2981176927785f0cdf762e5e95a630d4fda60fe782",
         "solution-vout.svg": "5571a8c0057c42472d439cea81aa9de1464d97faa3e5f06c9d59d0040e026722",
         "solution-vout.zh.svg": "6679b2ce0c9a3f73e617de3c706e57d8d72f2981e63bfd3c6f0e58cf5dcb2283"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-28T08:20:42.172Z"
+        }
+      ]
     },
     "R094": {
       "status": "APPROVED",
@@ -8267,7 +8890,13 @@
         "instruction.zh.md": "4cd74409bc0d85f8ed5b4c34f980b1d79cd8d54671720cc86e2dac338b7cb953",
         "solution-vout.svg": "d797df07dae261804aff1ff0210a616742eb65eee4a3291a91d112a6c0593599",
         "solution-vout.zh.svg": "1f907ad5f0dfe85497e10f39bf4ac3de7f587fbd6d1a60dc4a3e59419031996f"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-28T07:50:38.241Z"
+        }
+      ]
     },
     "R095": {
       "status": "APPROVED",
@@ -8290,7 +8919,13 @@
         "instruction.zh.md": "8d1170ca52c5789f831be3401b403bcdc1ddec9d94f6c61706380d65f2b9d530",
         "solution-plot.svg": "39c61e9915de3fba908f2a6cd4c660b3b71f592b9376b5f94aa4aeb4ca5b14f1",
         "solution-plot.zh.svg": "7ca6c6e8d77b06ac23e78f19a996160c5d880285d88f1c43d1f9699646595e2f"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-28T08:32:28.900Z"
+        }
+      ]
     },
     "R096": {
       "status": "APPROVED",
@@ -8311,7 +8946,13 @@
         "instruction.zh.md": "9b9007f23247cf67de62b88c7185eed5c7ba78ec0ba6187516815e4ea5641483",
         "solution-plot.svg": "81707096e07e4b0cd07107cabbd1bc10c8e6171c727db759280fe64c2e2a79f8",
         "solution-plot.zh.svg": "b014d54c7e5b8a5b8b9542f3b3ce4d1861eb963f85f267614617ec4afc59cae1"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-28T08:39:46.844Z"
+        }
+      ]
     },
     "R097": {
       "status": "APPROVED",
@@ -8332,7 +8973,13 @@
         "instruction.zh.md": "9accb5056579f5d156bcf801bbff58147c2266a26e790453cebf5b93188bfe1e",
         "solution-plot.svg": "980b97a91bd8ff897805860ee837c19c968ef11a80a7a3425aad3a3b3e201e9f",
         "solution-plot.zh.svg": "c342537ae17f919c5a0d21df46ee0d13299058aa85c543975981854e29421f0d"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-28T08:39:18.034Z"
+        }
+      ]
     },
     "R098": {
       "status": "APPROVED",
@@ -8355,7 +9002,13 @@
         "instruction.zh.md": "abadcd412e5c96286b82bc5c9cb125848855a8617c9938277189d440bf5df621",
         "solution-transfer.svg": "d1daf79f00765fb70f5441543b6fa6f0aa13160ff36f1ac0478be461884ef4c0",
         "solution-transfer.zh.svg": "79632bae9c8f6746a2f3a05e92f4c0c8a206ff61357259339736f3323409191d"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-28T08:43:57.501Z"
+        }
+      ]
     },
     "R099": {
       "status": "APPROVED",
@@ -8378,7 +9031,13 @@
         "instruction.zh.md": "c51a188aae1cb230cf9e7d418798c889313c6a2d29ba75130f62ba11486cb770",
         "solution-transfer.svg": "ad003676e4290a9267172f5d4fc6a718521ec810d734f376bb22e772cc7d379e",
         "solution-transfer.zh.svg": "f3ef74d65093d51004283cbc1f7f79ce7a8bed85665b5e248ac8f8f64cf146b8"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-28T08:46:08.848Z"
+        }
+      ]
     },
     "R100": {
       "status": "APPROVED",
@@ -8399,7 +9058,13 @@
         "instruction.zh.md": "d059bd4178552c4f0b2623762b07b14d0e3716d9780d1059c9de91e0b946dafd",
         "solution-transfer.svg": "bd9afa6f882d6da417989d27805368c1243c0fa6b00a144dcdaf4505fda260af",
         "solution-transfer.zh.svg": "dcae6e5441c02b9874d3ef0d4dab6c905846b69b72d560563659f84cbadbdf1f"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-28T08:50:59.866Z"
+        }
+      ]
     },
     "R101": {
       "status": "APPROVED",
@@ -8420,7 +9085,13 @@
         "instruction.zh.md": "38c38d05ac81f0fbbfb0cbf1107ce7abe7e60bcb9748bd6a6a0dd0b03afb8c18",
         "solution-01.svg": "ba6c6f5126a26fd6f3265d310384796e79019b64c108a322ff9594402d0757b0",
         "solution-01.zh.svg": "2e996efd4b9f2ae5aaa9c5d82052b437bc453271694116bb8e9a507b7044e497"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-28T10:00:03.301Z"
+        }
+      ]
     },
     "R102": {
       "status": "APPROVED",
@@ -8441,7 +9112,13 @@
         "instruction.zh.md": "ad9340286ca1de38c7a629d27b44aca71c37d00ed9d062f6de5a7d8b7ccc4706",
         "solution-01.svg": "723f88f581e1271482918354e9777f930b3ef8ae22ee4cc49b5795545cc643f5",
         "solution-01.zh.svg": "520eb5395423c5ee5d33285c05b9c81708d5040a621e2258c62839e18e7931bb"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-28T13:08:12.178Z"
+        }
+      ]
     },
     "R103": {
       "status": "APPROVED",
@@ -8462,7 +9139,13 @@
         "instruction.zh.md": "4fd258af0c7928d7b59029930fe52ca7544e3eb18055e8f67efd40e01dade675",
         "solution-01.svg": "d5dfa2f00745da0883ab9b5befb99d34470a3998d9ac08ecad0a02a4f7c0addc",
         "solution-01.zh.svg": "aea27e2cbf67ed818d89c4927a993f05a33cd79ba03de5b421c849742fbe4021"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-28T14:20:02.083Z"
+        }
+      ]
     },
     "R104": {
       "status": "APPROVED",
@@ -8483,7 +9166,13 @@
         "instruction.zh.md": "f134c84baa0276e9d48699850875996978df6a4ae902109b41c4b13f64c07bcd",
         "solution-01.svg": "0bb27abcd26c5436efd76385838d6cdf139c202277f4a737b86084902f409538",
         "solution-01.zh.svg": "98ca92872f949fce029f79a40bffcf16017e0ee8573b104ee36d0dd48f7df031"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-28T14:55:04.082Z"
+        }
+      ]
     },
     "R105": {
       "status": "APPROVED",
@@ -8504,7 +9193,13 @@
         "instruction.zh.md": "e796687b8e2a91db1d0973e41704813b1f4ec84aa398fce0c31c83bb4e54cb61",
         "solution-r105.svg": "d3e44c3e789276625c8185dec1356947290534e000363a22818f1b28c944a133",
         "solution-r105.zh.svg": "56e2e8b52f8d02d8656b273de5908cf1b6267a9ea0bd10e73a5b4fb57f29d259"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-28T16:40:32.043Z"
+        }
+      ]
     },
     "R106": {
       "status": "APPROVED",
@@ -8525,7 +9220,13 @@
         "instruction.zh.md": "e88870e3b7a4746fa58544abf59f81467f97140125b283891f5b26f5b4f934bc",
         "solution-r106.svg": "3a99b738493d6684c61d2672be69983466a00775feede43353e1ec1867d2f3e8",
         "solution-r106.zh.svg": "494f7919bb5524bf65ea250b29cbf5792e4d0adfddc714be8a02e40a20cff241"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-28T16:22:07.923Z"
+        }
+      ]
     },
     "R107": {
       "status": "APPROVED",
@@ -8546,7 +9247,13 @@
         "instruction.zh.md": "5b7fe6d0e1a42eb508a52aef57ac1931cc163a5a2f6a8487bc2bb4f3f64699a8",
         "solution-r107.svg": "703010d93a21b928268a16ba13c5ab06a6be8f5206041aa73ae38695b6b87e1b",
         "solution-r107.zh.svg": "843d07df1a9fdb15f0d54c8d9cfb64c830f6714cff31f95503e620b1ae9542c3"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-28T17:19:55.510Z"
+        }
+      ]
     },
     "R108": {
       "status": "APPROVED",
@@ -8567,7 +9274,13 @@
         "instruction.zh.md": "8f432ff0bc72cab35e1461235e5c63175f27058a041205201d841cd215b8b81d",
         "solution-01.svg": "bc332568b53dda8d87b69b55f5c8b0b6d890e54af023c2881636646afa3cb1ef",
         "solution-01.zh.svg": "27916f1acada76eb5e9183badfc6ffe6cd658782415d8dc662f542b245baa975"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-28T10:27:04.711Z"
+        }
+      ]
     },
     "R109": {
       "status": "APPROVED",
@@ -8588,7 +9301,13 @@
         "instruction.zh.md": "d315a13aa7c44575981172deddba4b2871aa944fe453d5876ef9deec6ee90e54",
         "solution-01.svg": "771f3ef20742cdca0c300249e6c088070cbf02d8fcc40ebb781537f53555cac0",
         "solution-01.zh.svg": "e7c3fff47a19c0d12609627a4fdfecca32cdbfe301d2a4f3e3770e7fa090bbec"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-28T10:33:09.168Z"
+        }
+      ]
     },
     "R110": {
       "status": "APPROVED",
@@ -8609,7 +9328,13 @@
         "golden_solution.zh.md": "52b53339b43cfb8ad356b4ac0839d247adc5baced308be2d3f4ae88fbae2ddcf",
         "instruction.md": "f1b19e8eb06ba89f2b0da7697c36d17c305b15e683e007dd36f6f32cc4e2a76e",
         "instruction.zh.md": "82031c18366de61ce6d2bb7079224943d69d46f53c690ccaab5a4a3a0de60174"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-28T10:36:00.219Z"
+        }
+      ]
     },
     "R111": {
       "status": "APPROVED",
@@ -8630,7 +9355,13 @@
         "golden_solution.zh.md": "77a76082967dec9e8837f176381c394bccbc364db5b33d00aac4290b1c4e6511",
         "instruction.md": "6aaef7f02160b57a61fbf53d2a8ec2cfe71fb21fef6c4649646b52a4a7ad3b4b",
         "instruction.zh.md": "a7212edbc876bfa2dfd1674464de705a30d0260bba444a45d6b2584f845f45ad"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-29T05:37:40.117Z"
+        }
+      ]
     },
     "R112": {
       "status": "APPROVED",
@@ -8651,7 +9382,13 @@
         "golden_solution.zh.md": "a6c63ca7e8963f8a664cb021d2186651f5feda7d21c8155d5c6dbc46280f5437",
         "instruction.md": "cd22902a08eb88aaedb7093b128ee47bc275768fcb4985bb638063753986942e",
         "instruction.zh.md": "c193d96182b3ddded0994b9142c69234b361dffb086beb1809a333e7843aee33"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-29T05:49:41.618Z"
+        }
+      ]
     },
     "R113": {
       "status": "APPROVED",
@@ -8672,7 +9409,13 @@
         "golden_solution.zh.md": "24d9aa0c11f0ba46ca82a5bd70ffa7662f0a336b244a4f6ee2258d9a8999ac50",
         "instruction.md": "1280b0be19a152f0938415179f228063efaf625f6ea2f4bed00fbee40492b1e7",
         "instruction.zh.md": "6bee3531ca013f51262202076784bf9a40430c62f37280f562818ff5a9578c1f"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-29T05:56:33.919Z"
+        }
+      ]
     },
     "R114": {
       "status": "APPROVED",
@@ -8693,7 +9436,13 @@
         "golden_solution.zh.md": "726d49b05d97cc79eedc516590450d5f7f2de3cefe0a5a55d0d286d6e2e7bfdb",
         "instruction.md": "3ca8418a28bf3a142f247cc08a56a1120a8bd18db8d13433ee4ffa0c389ad431",
         "instruction.zh.md": "6e1f7bd806d952d442d1bd5cc0f6dc95720e25064b927996350dbc7dc8d449d8"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-29T05:59:07.612Z"
+        }
+      ]
     },
     "R115": {
       "status": "APPROVED",
@@ -8716,7 +9465,13 @@
         "golden_solution.zh.md": "22320d6e86e29b8899721a20c45b694c7e35be77b6358cbe5eefef7fbde07f1f",
         "instruction.md": "664aa339aff5c36555b97a12fe1236a4380ba6d9cc7d4e636307a07427643599",
         "instruction.zh.md": "d0a004fa6638d9649a033bcd3b97e955e4b0aa02db99e7814b28641ff28cb85f"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-29T06:34:41.370Z"
+        }
+      ]
     },
     "R116": {
       "status": "APPROVED",
@@ -8737,7 +9492,13 @@
         "golden_solution.zh.md": "c309ec1d13c25d2681beb065d54a54a559c7bf415c0a828e93cfe12d5f8fbd9e",
         "instruction.md": "2af09b4cc79d48649ce712444d75592592f03d4c635954d2865facc50f45b95f",
         "instruction.zh.md": "15f67fa466d0b8f44bdbde52e7f0ef47f45b8a6e14a59c6e335bb63b9d7317c2"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-29T08:01:25.713Z"
+        }
+      ]
     },
     "R117": {
       "status": "APPROVED",
@@ -8758,7 +9519,13 @@
         "golden_solution.zh.md": "f6d67a5f7ba7003ee64effbdf63c8ad5cd5724c7127ceb163deb513c0ff0a97d",
         "instruction.md": "ae150d2f96fc2be4b0d40cc546a331ae899f8f55f0ca5c9f24fc1834c29ca02d",
         "instruction.zh.md": "7c6a4aed6e4fa87edc1711c0c7b7599b56027b78738742e6ebafdf41bf4b3025"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-29T08:03:17.377Z"
+        }
+      ]
     },
     "R118": {
       "status": "APPROVED",
@@ -8779,7 +9546,13 @@
         "golden_solution.zh.md": "bb3cbcbbecf0d3e9cca9e50d99e5a0ca348d314d186d5e9b574512067440fb5d",
         "instruction.md": "bf39a04343f1a97557a8aa30aa0cfe82e1f1903870b5f54b3bd911db1e34123e",
         "instruction.zh.md": "7b77d321c9ad891e00640c206e0fff51999a6a63d311b47d2079ae0e43b2032c"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-29T08:04:43.245Z"
+        }
+      ]
     },
     "R119": {
       "status": "APPROVED",
@@ -8800,7 +9573,13 @@
         "golden_solution.zh.md": "ea5ea941f69bf8797cae3ed357d1079cd608a50da77d7e7982f80c7b72df5193",
         "instruction.md": "c9e5a37b27ae003d6020a14469db76f2fb454a9e2cf4bbcc078091b1a006647c",
         "instruction.zh.md": "ec3fb7ab4760ee8e4d0567c141780f0158d698007ec87cb15be01f73e431b760"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-29T08:08:00.353Z"
+        }
+      ]
     },
     "R120": {
       "status": "APPROVED",
@@ -8821,7 +9600,13 @@
         "golden_solution.zh.md": "e8d0772368dd34f839c8e9887a6c39dd01c0b5703096eddc1faff57a0a9599d7",
         "instruction.md": "096f20ef8d05573ac5d193608f88deca82598c8eaad6c6755784df3697b0cc5a",
         "instruction.zh.md": "241f8345949dcb1ab013852c6848010bf17ebab2c74bf900147768f9e3c9a56d"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-11-29T08:15:38.450Z"
+        }
+      ]
     },
     "R121": {
       "status": "APPROVED",
@@ -8842,7 +9627,13 @@
         "golden_solution.zh.md": "a7f6ce6d6d762770f41d52ed34eaa7ef57ebacf70864dddc34b75e1c17e9e12a",
         "instruction.md": "84c604f40e990e1ecc6debaf1aa2f6ad45d208046da3aea6700c07fa82a900c0",
         "instruction.zh.md": "21ebf93e30f696c7fb5fb6cdbd10d494ecf9ada9542ad38a17216ccc3bc27833"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "Token Zhang (tokenzhang)",
+          "approvedAt": "2026-12-01T23:29:12.723Z"
+        }
+      ]
     },
     "R122": {
       "status": "APPROVED",
@@ -8863,7 +9654,13 @@
         "golden_solution.zh.md": "0ec235b2de47e12c627bba68cfd763279cf5c718dcd87a2e893204602e817a9e",
         "instruction.md": "950248ece91bc1dfc122ba1c9c71e340bc481d855dffae4bb63b2ec1caba5e38",
         "instruction.zh.md": "c0dafe540f6f9f03e0421cc846fadcdd2276e4521f20d17fa6fdcb67f9c4e275"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "Token Zhang (tokenzhang)",
+          "approvedAt": "2026-12-01T23:29:12.723Z"
+        }
+      ]
     },
     "R123": {
       "status": "APPROVED",
@@ -8884,7 +9681,13 @@
         "instruction.zh.md": "099001be0749c53f77e878a1685201e8e214b8bafbdf24290f201c1cab4b38c3",
         "solution-waveforms.svg": "8d2eccd95d54cd836233185a9f78e7a49f6879e14ec3b2a63090d14dc64e9e20",
         "solution-waveforms.zh.svg": "fc50c5f444b018ddf75f1b145eb80cbb6365024b330449240a299d4b8903e2f1"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "Token Zhang (tokenzhang)",
+          "approvedAt": "2026-12-01T23:29:12.723Z"
+        }
+      ]
     },
     "R124": {
       "status": "APPROVED",
@@ -8905,7 +9708,13 @@
         "instruction.zh.md": "42ddd58385b3a319ff92a59e4f755802c420276c65abe3a3d3a44665305255fe",
         "solution-waveforms.svg": "28b88f74ab8e784fe72c6eb1a86d924c6ddcf4875c963c03275243a1bc12b977",
         "solution-waveforms.zh.svg": "9c34214a2f6d096b63d5a04e7db66a520bdd62841b06434bd9438f7ebc39dc05"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "Token Zhang (tokenzhang)",
+          "approvedAt": "2026-12-01T23:29:12.723Z"
+        }
+      ]
     },
     "R125": {
       "status": "APPROVED",
@@ -8926,7 +9735,13 @@
         "instruction.zh.md": "77af61a95c2c161632ed85a025fe4194b2c038f5d2fbabae87a58461571a5cbc",
         "solution-waveforms.svg": "b1affcee537a314dcc6f41c8bcbe3641690b5a60f3ccc99cb2ee3a64239e945f",
         "solution-waveforms.zh.svg": "a11d517bec5632ed59aaec4b8abc925d6a65b097bf98174074715f76150b4b22"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "Token Zhang (tokenzhang)",
+          "approvedAt": "2026-12-01T23:29:12.723Z"
+        }
+      ]
     },
     "R126": {
       "status": "APPROVED",
@@ -8945,7 +9760,13 @@
         "golden_solution.zh.md": "3bbb3c58ccde7d1c60ea6b05a947c67a18ec88fc82662dbe3d30fc9f42eb1710",
         "instruction.md": "cae1414f82637bf65fd433c8f9014eb057f687af5442b00c0f8dcf0f0f636117",
         "instruction.zh.md": "02da019ac77962bba8c6aca2a2073a0c756fbcb22251ea6ba4cf1f7494792e49"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "Token Zhang (tokenzhang)",
+          "approvedAt": "2026-12-01T23:29:12.723Z"
+        }
+      ]
     },
     "R127": {
       "status": "APPROVED",
@@ -8966,7 +9787,13 @@
         "golden_solution.zh.md": "00466f1f96e3c6e841590fd8f4e3076203ed0a87c8ea44a106174c6f33cb58f2",
         "instruction.md": "957d688c825ac0ed610162990c337b12bc44e3c4ba1158d386fec8c8f8ac6066",
         "instruction.zh.md": "1f73c7a0db6199a90eee2d73586fab4a4b184f8efed642fc1c8df73315f77be7"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "Token Zhang (tokenzhang)",
+          "approvedAt": "2026-12-01T23:29:12.723Z"
+        }
+      ]
     },
     "R128": {
       "status": "APPROVED",
@@ -8985,7 +9812,13 @@
         "golden_solution.zh.md": "e50d8f32d44af1d5fef1dc98f8d0731d71af9d13a71dc3c8f248179c7ca70636",
         "instruction.md": "642bbbb99a08bca954c0b15787f388b7521ddc2deef7481ef674910b4372b3b8",
         "instruction.zh.md": "25f9c450de501129074b12923735aa9cbea23afb7c63b9be90d922f5400d007b"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "Token Zhang (tokenzhang)",
+          "approvedAt": "2026-12-01T23:29:12.723Z"
+        }
+      ]
     },
     "R129": {
       "status": "APPROVED",
@@ -9004,7 +9837,13 @@
         "golden_solution.zh.md": "b25be46023a39a33ddb4472b320715982a47fbe296532d899a30737da184821f",
         "instruction.md": "665e29894321e7443157f8ff6e02f91fd6130e2cd58548de4e6cca8920b31ed3",
         "instruction.zh.md": "8b54fafb27c09333b483f15acd83fdcc0a63c2ecb4605a0d9382aeb6b88d98de"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "Token Zhang (tokenzhang)",
+          "approvedAt": "2026-12-01T23:29:12.723Z"
+        }
+      ]
     },
     "R130": {
       "status": "APPROVED",
@@ -9025,7 +9864,13 @@
         "golden_solution.zh.md": "bb38d6e1aac5624f1d30aac546aeb80e1b536388349e62f43e2e7b2d5e4d0b07",
         "instruction.md": "6e32741bc7af6cb0b6c37196b537f3eb8cee308ad68e80c2d9c0dfb6a6055eb5",
         "instruction.zh.md": "be012335d2bb5e2bcfaba72dfcd7175d65c12496597538cd0a841ab3084d5217"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "Token Zhang (tokenzhang)",
+          "approvedAt": "2026-12-01T23:29:12.723Z"
+        }
+      ]
     },
     "R131": {
       "status": "APPROVED",
@@ -9044,7 +9889,13 @@
         "golden_solution.zh.md": "8a16a5071dfdb300d8c61e33e6888052350645260fee3d0e2fe11c0377bf593c",
         "instruction.md": "7cc0d60a92fc7bcd5a2e2513c1bb33d54d86bfa237c43571c6400f39a5d56b24",
         "instruction.zh.md": "6795f3ada59f7d629b34b00e37eae3f5135f90e445058e267b7daad6fedd4396"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "Token Zhang (tokenzhang)",
+          "approvedAt": "2026-12-01T23:29:12.723Z"
+        }
+      ]
     },
     "R132": {
       "status": "APPROVED",
@@ -9063,7 +9914,13 @@
         "golden_solution.zh.md": "1efdcaebd41d532f8771179f72d104102fa8ddda293ffc41b33654787ff4ac9f",
         "instruction.md": "29e6480665670d27f69b77ca3080d6d3430f8bda9db93522365482933324e2c7",
         "instruction.zh.md": "ba909b1c595735d1dbeb10e9046600625a6a960ee8eb80a9bceb1f8d46ed9420"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "Token Zhang (tokenzhang)",
+          "approvedAt": "2026-12-01T23:29:12.723Z"
+        }
+      ]
     },
     "R133": {
       "status": "APPROVED",
@@ -9082,7 +9939,13 @@
         "golden_solution.zh.md": "db2b2fd0fbe26a9eb57779acb88bf74b3bb40d7d908d9d6340dc23b9aa74e076",
         "instruction.md": "5d1cb5469f0f1dab15fff5f0bfd56fd6b08bde36c3877e2e0a519a4732997518",
         "instruction.zh.md": "e972d4e0144a5175445e6781a94f0e39acbb4cfdc314f54c1b0b8ca5c980acb6"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "Token Zhang (tokenzhang)",
+          "approvedAt": "2026-12-01T23:29:12.723Z"
+        }
+      ]
     },
     "R134": {
       "status": "APPROVED",
@@ -9101,7 +9964,13 @@
         "golden_solution.zh.md": "815850674db41bc0b803868bff51169912ba6ea28cb6cec3a54feb09c9fa591f",
         "instruction.md": "8eb6e34203b145673ca24d09bb6766af8a09e718c8d333b7c4c1f7894bb3a369",
         "instruction.zh.md": "e1e79e0967fe2a357cef37a284d30f368fd3c02c576a8c86f304f600ac9cf024"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "Token Zhang (tokenzhang)",
+          "approvedAt": "2026-12-01T23:29:12.723Z"
+        }
+      ]
     },
     "R135": {
       "status": "APPROVED",
@@ -9122,7 +9991,13 @@
         "instruction.zh.md": "be05a2a030e1f9b6358a0bac40cb3514a8ca0f8a112964795fe8691a0a06202b",
         "solution-gain.svg": "85679228d67b7ee52da90f278480228b63d55ba79b46f41fa9a5e295450740b8",
         "solution-gain.zh.svg": "ae66ac6eeb2208bf990b40834de339274c8184728e77c4fabe00673c9f89e4b4"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "Token Zhang (tokenzhang)",
+          "approvedAt": "2026-12-01T23:29:12.723Z"
+        }
+      ]
     },
     "R136": {
       "status": "APPROVED",
@@ -9143,7 +10018,13 @@
         "instruction.zh.md": "0421d64776a16f89bb9c483faece015616be97c1e89fb377c6ddf9e36b1258c8",
         "solution-gain.svg": "121bb264d53b2f05aff62760f4e3c80528735d27b06ddce907fc6e10cb587a0f",
         "solution-gain.zh.svg": "86f8bb1bf348931c25e7a8c5d95981a53d0c17845faef6049ede371f637cce93"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "Token Zhang (tokenzhang)",
+          "approvedAt": "2026-12-01T23:29:12.723Z"
+        }
+      ]
     },
     "R137": {
       "status": "APPROVED",
@@ -9162,7 +10043,13 @@
         "golden_solution.zh.md": "b7fbd903ef17f3694017843280a731207e48ccef3fbdb452030b49b4af71250e",
         "instruction.md": "d86bb0959a16800ca54973f555ad90007ecdd1d221769cc049bd5ba91a2c8416",
         "instruction.zh.md": "e2fa32ac6f7b6fce20d38999001c6721243f65dcec0eb819a59f16d9c3e49e6a"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "Token Zhang (tokenzhang)",
+          "approvedAt": "2026-12-01T23:29:12.723Z"
+        }
+      ]
     },
     "R138": {
       "status": "APPROVED",
@@ -9181,7 +10068,13 @@
         "golden_solution.zh.md": "fd653999625bdddf1c4684428c3c364d0ce5d727810fef10946cfbbbafed62e9",
         "instruction.md": "7a0e0edd42a003bf5f925a4d98cf26093db7c1a68f8a6401986ad1a1ce2da017",
         "instruction.zh.md": "00a0782cd6552980b2f93a3be43ed0de7972732855724b1ec8e331fff59cee41"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "Token Zhang (tokenzhang)",
+          "approvedAt": "2026-12-01T23:29:12.723Z"
+        }
+      ]
     },
     "R139": {
       "status": "APPROVED",
@@ -9205,7 +10098,17 @@
         "instruction.zh.md": "ad07427a5e4823aae4ba06612f19c03a07441c4b804d9ca2e817af923591a2d6",
         "solution-01.svg": "3f404786f03a119a8384f44b1b80f1a8868c0c3b6bec3e6c80c2b7edf5183a23",
         "solution-01.zh.svg": "221863ef90847efc699d3e16eac1e1522383c7dd70bba60ad941de39b46667a8"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "Token Zhang (tokenzhang)",
+          "approvedAt": "2026-12-01T23:29:12.723Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-08T13:38:31.551Z"
+        }
+      ]
     },
     "R140": {
       "status": "APPROVED",
@@ -9224,7 +10127,13 @@
         "golden_solution.zh.md": "bfd5be30eab9dcd218aff86f80d179d9b4bef96d4a66881a60c8fe8149166307",
         "instruction.md": "7ad9094aca4f408fac274d5456ed82c0564e079aac9c5e141f176d6644e3b457",
         "instruction.zh.md": "e07de7e842840284e1b05b3c81a22538fefa26d9ccc27632d60feb4e592f61f3"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "Token Zhang (tokenzhang)",
+          "approvedAt": "2026-12-01T23:29:12.723Z"
+        }
+      ]
     },
     "R141": {
       "status": "APPROVED",
@@ -9264,7 +10173,17 @@
         "golden_solution.zh.md": "a186aa39eaeedc379feffa8a22e19c61c44a9a9e20dd1f90ce94856bf5e97453",
         "instruction.md": "379ac8a5dd99333bfbc1df27a3d432794953798380c3d3a1393d1b6458e156d2",
         "instruction.zh.md": "8556b6ba502a5b3634a56c096f52094bfa728bfb819242e8d892397f086503d1"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "Token Zhang (tokenzhang)",
+          "approvedAt": "2026-12-01T23:29:12.723Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-08T13:38:31.551Z"
+        }
+      ]
     },
     "R143": {
       "status": "APPROVED",
@@ -9283,7 +10202,17 @@
         "golden_solution.zh.md": "f8d02a9a14fef9b08ea46094a5b5a94bd35ecfa1638ca354fe80cb20d166c63a",
         "instruction.md": "f1b182fa6ec678facf6a4e955286a6561f4c74904406ce680c16f7e1ea58f6fc",
         "instruction.zh.md": "7b15db37c1a8b5cb320e2f78015beadba0eee38afc7cf549f3d9c54ef509085a"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "Token Zhang (tokenzhang)",
+          "approvedAt": "2026-12-01T23:29:12.723Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-08T14:10:39.776Z"
+        }
+      ]
     },
     "R144": {
       "status": "APPROVED",
@@ -9304,7 +10233,17 @@
         "golden_solution.zh.md": "4eb71269e869b9e06605ef680ca0d339115d8626915d8280a22d7796b223553a",
         "instruction.md": "59efa78b97df0a12154ca93cadfea84654051723738b8f0805de5fb7bb4ddcca",
         "instruction.zh.md": "216d2befb0289e8aba9d96d51b4af6c3d284498d5648cb615b083401441dcf19"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "Token Zhang (tokenzhang)",
+          "approvedAt": "2026-12-01T23:29:12.723Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-08T14:10:39.776Z"
+        }
+      ]
     },
     "R145": {
       "status": "APPROVED",
@@ -9326,7 +10265,13 @@
         "golden_solution.zh.md": "65542aa868de996c1189ca6e39c29f451361e7760019cdb0bed16757fb1d9fa0",
         "instruction.md": "608d4a2c495700c18d77676c62b1ae86b6c4b1927d2e07b15cd28bab6890f4b7",
         "instruction.zh.md": "13ad8f87329d98fc9de60b100d58d2f9e21fbab64cc0db092d86bbb9741bcc21"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "Token Zhang (tokenzhang)",
+          "approvedAt": "2026-12-01T23:29:12.723Z"
+        }
+      ]
     },
     "R146": {
       "status": "APPROVED",
@@ -9348,7 +10293,17 @@
         "golden_solution.zh.md": "5c09269c574cd7d32fbd7f8e551c8369a432ace98c612454cd93e9e10c03f296",
         "instruction.md": "a76b7bac7d84d3244977bd66ec8703fddecd9b5ac7773aa20cf7ef8c96b8862a",
         "instruction.zh.md": "961a235d691a6137b9bb25c9b8206c35a97105ddb13e4c62172266335cf48433"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "Token Zhang (tokenzhang)",
+          "approvedAt": "2026-12-01T23:29:12.723Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-08T14:10:39.776Z"
+        }
+      ]
     },
     "R147": {
       "status": "APPROVED",
@@ -9369,7 +10324,13 @@
         "golden_solution.zh.md": "9228dfd47bd215c4d035f0b295cbe1657931a3b1c7b3e907e6f52240b695b446",
         "instruction.md": "72c6a1f78775578f11c26657be43cf61fe52c6b318e1b06b6c2e3b5485b6cba3",
         "instruction.zh.md": "f319741152ed3e1c00b43a0f20ba3ced1f4e736b640028b1951cd79c31a07760"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "Token Zhang (tokenzhang)",
+          "approvedAt": "2026-12-01T23:29:12.723Z"
+        }
+      ]
     },
     "R148": {
       "status": "APPROVED",
@@ -9390,7 +10351,13 @@
         "golden_solution.zh.md": "83a0c71b575f70a093d2689f8122e8773b6e6862cb0080b86abe338fb75b00d6",
         "instruction.md": "f1709839cde8d385bfa4f1efcc344b5a1cba252815979bcc5b6de1a861f832b3",
         "instruction.zh.md": "b1cfab0fa18575f83ae1db5b3a8774b7ee0922c3fc8833f6d933dfd9b4620408"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "Token Zhang (tokenzhang)",
+          "approvedAt": "2026-12-01T23:29:12.723Z"
+        }
+      ]
     },
     "R149": {
       "status": "APPROVED",
@@ -9430,7 +10397,17 @@
         "golden_solution.zh.md": "9c1c5dacb94168fc2543d79894e6beacd080eb1c93548c76f499b69d6020c37b",
         "instruction.md": "4e4c2d8a9b5c6cd3e8c44fa3a93ed1ace53997eface3c0fa8cb35bce3c25d5e9",
         "instruction.zh.md": "202021860a743cb563080ac1b01fb2fc57113a578fa4e1bbcbbf0b4d4d19c58b"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-02T16:43:30.798Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:01:09.052Z"
+        }
+      ]
     },
     "R151": {
       "status": "APPROVED",
@@ -9453,7 +10430,17 @@
         "instruction.zh.md": "e3620ad9fd8dafc5be4d2179f233f0769257d6f187f5e1ee00afbf938a55c35b",
         "solution-gain.svg": "307b2d01003b137ab7b273778eb56ddc5aba76d2557ced70bcc2bdbf8b8835e7",
         "solution-gain.zh.svg": "1d2984f617a5da8ed4a9060d375279c2d927f1ff911a16399c57056acb5ee870"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-02T16:49:20.356Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:01:09.052Z"
+        }
+      ]
     },
     "R152": {
       "status": "APPROVED",
@@ -9477,7 +10464,17 @@
         "instruction.zh.md": "00ae28a5249205606563f59ef75db5c061d17017373c61ae4849fa1992cbc6e7",
         "solution-common-mode.svg": "3726b68cff195ec32754d06712a73e778695189601c8cdb36ef8d7c21abd6ba2",
         "solution-common-mode.zh.svg": "704c919cf66040fcee92bff46be243dc11b5b192787499adf6ea6569849d9d6d"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-02T16:52:47.669Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:01:09.052Z"
+        }
+      ]
     },
     "R153": {
       "status": "APPROVED",
@@ -9496,7 +10493,17 @@
         "golden_solution.zh.md": "007e41ef8e325e1a8c83336492cc67f8b4e2030b6451025d1fc7354c1d6d970f",
         "instruction.md": "a1ead08fa5801bb2f0e50fa68c5a550ffc25ad3c72ef444650d49e38e0dfaeae",
         "instruction.zh.md": "87848f3762d34bca4434b4394e0dc5ce2f5813fdf1a47edea8994e9ca27b80a6"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-02T16:55:38.746Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:01:09.052Z"
+        }
+      ]
     },
     "R154": {
       "status": "APPROVED",
@@ -9515,7 +10522,17 @@
         "golden_solution.zh.md": "4ae462f08e375b23f3845936a22cd8eb29297d07f5c0db74b2911829f1a800fa",
         "instruction.md": "6156140387c0ca113e13e4c859caa585ebdb2caa57c2f5649b50889601ba4638",
         "instruction.zh.md": "d51bf2407eb8fb74cae8c31a7e5c8eb5d172c5705ccd804d7494b1310de098cb"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-02T16:58:40.557Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:01:09.052Z"
+        }
+      ]
     },
     "R155": {
       "status": "APPROVED",
@@ -9533,7 +10550,13 @@
         "golden_solution.zh.md": "8f894718ba27df80ab4fad4143163968d48c7f0e48172b3054ff833068ef48da",
         "instruction.md": "5d65aab315e6af32635d4162cd1ea8945c7b6ebbf0353bb903d5cab3b21ce07c",
         "instruction.zh.md": "d09c6e587a31aed3b206acafc5ae5cc5b78ed8c08499433e9596fe8b5c43caa9"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-02T16:59:26.983Z"
+        }
+      ]
     },
     "R156": {
       "status": "APPROVED",
@@ -9551,7 +10574,13 @@
         "golden_solution.zh.md": "8b4648c86ab64b8866ce2c3a57a9b6f5210b0938bd338860660a0657ce44a5d2",
         "instruction.md": "60a79009f460be18045eed071709e5fc74bc790b31683081f4d7b55c28c0b6a2",
         "instruction.zh.md": "07abec86fdfd45e998f36b4649f15d21f0fa6469ac2259eef46193b46a7072b5"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-02T16:59:57.613Z"
+        }
+      ]
     },
     "R157": {
       "status": "APPROVED",
@@ -9569,7 +10598,13 @@
         "golden_solution.zh.md": "e95966a44787faf82a88b078bf0d80246ae48202538b3b97bfa88172bd1d8400",
         "instruction.md": "76b7bc192f4da2ce88c616660ba453471f8cd3f1bbbf3e6d687be558152d0976",
         "instruction.zh.md": "c1a4ad41d6bcd05907dc31f3b4e89b8b335d01eb3d0de72dd1427ee380f12289"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-02T17:00:47.840Z"
+        }
+      ]
     },
     "R158": {
       "status": "APPROVED",
@@ -9587,7 +10622,13 @@
         "golden_solution.zh.md": "c43fc4c177c7b35432c54c621697777f646f7bcee1fba68a4c8e9aba079c74af",
         "instruction.md": "8c05c875918e4ae74d6b3533f81c406ade5532cb0da5dc5f758eaf52956bbdb7",
         "instruction.zh.md": "50b2631107274d053ea89eda152e72880a53216e5e61f4111bfbc05775ceee91"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-02T17:01:27.998Z"
+        }
+      ]
     },
     "R159": {
       "status": "APPROVED",
@@ -9605,7 +10646,13 @@
         "golden_solution.zh.md": "ac97dbc401a92aa074270c144a1bff4f2e8dfa8642f290997a9458ffbc985531",
         "instruction.md": "6538acd856480b911d9ad094030c0513b27f47b872fc7729c4221023204f96c1",
         "instruction.zh.md": "1c3c65e8b016ed8b6100d12f764992e7f5b7161026cac91dc5f29c2e53e40586"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-02T17:02:18.735Z"
+        }
+      ]
     },
     "R160": {
       "status": "APPROVED",
@@ -9623,7 +10670,13 @@
         "golden_solution.zh.md": "a3b10458966b04a86e9b8118cfeb645058a70deaf33d54a10c8ee69f3039c086",
         "instruction.md": "9fac135cc8eae74b9345f84dd794bee7c5459384a755fb0799e143b257dcda45",
         "instruction.zh.md": "3bf5cdd025de04e7a71d46cb163500aa54c6b9c9725903398fcc91e416dfac75"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-02T17:02:59.371Z"
+        }
+      ]
     },
     "R161": {
       "status": "APPROVED",
@@ -9641,7 +10694,13 @@
         "golden_solution.zh.md": "360eb5e82d6a644c616d0c17b001baa3ed8d770393c1dd59efd5916985d20e36",
         "instruction.md": "767850e883731111c44a36626772afdadfa862078683b7550c9e2721f678ca25",
         "instruction.zh.md": "39a966e41383b082b3458ac28867a03d97d47f03b20fd1eb6d7a3cf93da03979"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T03:42:30.818Z"
+        }
+      ]
     },
     "R162": {
       "status": "APPROVED",
@@ -9659,7 +10718,13 @@
         "golden_solution.zh.md": "9b6c66fb10698e06632cd7cb61313e376f70c9564cbd48d97a6ad9e95c098760",
         "instruction.md": "11ddf2967536ccc8c3c762348d0db0d25ca70151dd93819269718ea0bebfea12",
         "instruction.zh.md": "a2be09fa0d97cfdbe603d0cb421c80900aa59d6a94dbc29a70b428080cbaade9"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T03:58:14.606Z"
+        }
+      ]
     },
     "R163": {
       "status": "APPROVED",
@@ -9677,7 +10742,13 @@
         "golden_solution.zh.md": "f4084d744564be281793131fe054c75c7e15e6d932c52cd7ef87c586c442c1b9",
         "instruction.md": "28107ba5837f089c31b9b06000489bdebad3b563c4bb151ba31cdbd998493a90",
         "instruction.zh.md": "5df280f481558d1d560816cd9aa9e33eebecd3e61294793bd4b8554cb8d2ec69"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T05:26:32.649Z"
+        }
+      ]
     },
     "R164": {
       "status": "APPROVED",
@@ -9695,7 +10766,13 @@
         "golden_solution.zh.md": "1656b2c8fe38e880d6dc2deb005d3a836724e3cc1b994d4c3816c9300a94e4fa",
         "instruction.md": "b9c08a7b7bf468736a05741636f0e67725190eea2f5a72d2798364ccb025b501",
         "instruction.zh.md": "a0343d742a89c073b9b05c0b82d4ab6c9ea433091b80fd48755898fb9e8a8c5a"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T05:27:39.515Z"
+        }
+      ]
     },
     "R165": {
       "status": "APPROVED",
@@ -9713,7 +10790,13 @@
         "golden_solution.zh.md": "fca8f58258e30f6dbc08eeb7f6f5abfd1acd251f437ee5637b7b9fbfac386b95",
         "instruction.md": "43433c2fb9f626e1d8fe75d547686965806a02719f4e154f6d000adcc1bcf6e6",
         "instruction.zh.md": "04ded73983f91aebcb40160415f69382fe5f04e670f4fa24b5f7520f965ae88b"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T05:35:58.844Z"
+        }
+      ]
     },
     "R166": {
       "status": "APPROVED",
@@ -9731,7 +10814,13 @@
         "golden_solution.zh.md": "004faf8c878ac5bcd496da40f0ff09ceb84893c3c535ae3f2f9b4f7f46827686",
         "instruction.md": "bb8fc829231452fafed3af30c90a2e399d06b3ba1fca75268424fa79c86eb5de",
         "instruction.zh.md": "a22163633d7a63854c51f1b2b7adcf9d5ea4b80c94114eed4c97a0077082ee75"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T05:37:35.827Z"
+        }
+      ]
     },
     "R167": {
       "status": "APPROVED",
@@ -9752,7 +10841,17 @@
         "instruction.zh.md": "b43ca81510f5562d74016946b71b0f473a3e4d7a857c886ac46e928a4a181e98",
         "solution-steering.svg": "c46f042e27beeee5a7e9d1733161d16cce16c66962080a3f231089d104bc3292",
         "solution-steering.zh.svg": "e63de3b8ece618bc6a24fc797a3926bf598b14c26a39dc52d4e578a41fb41e11"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T05:41:28.861Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:01:09.052Z"
+        }
+      ]
     },
     "R168": {
       "status": "APPROVED",
@@ -9774,7 +10873,21 @@
         "golden_solution.zh.md": "47e2eab5a607d2b3964e866f899c12e23e34c8ac57dfe19b3d3aa83082ea693f",
         "instruction.md": "f7405130226d2213b5fcebfb00425c047598e9a7b6c7466b3835885317b43218",
         "instruction.zh.md": "77f54f725bfd656ff95d26da873a4be158fd19d19b8b469e4eae5c289ad880f7"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T05:52:12.870Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:01:09.052Z"
+        },
+        {
+          "reviewer": "lmm2024",
+          "approvedAt": "2026-12-09T16:07:31.402Z"
+        }
+      ]
     },
     "R169": {
       "status": "APPROVED",
@@ -9795,7 +10908,17 @@
         "golden_solution.zh.md": "b950a77d980131096fb663519f3c8b4cfe12470a2542014366d73a3b9a9aae27",
         "instruction.md": "7a8e3571dfa09a0866c56fc9bf2b2667bad50aad7ab9a9412add8c8899d36cb7",
         "instruction.zh.md": "b54da2f94e3e83917953ca5e8587b6561b5cbdd23c8ceeec48312e018375ea38"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T05:53:00.274Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:01:09.052Z"
+        }
+      ]
     },
     "R170": {
       "status": "APPROVED",
@@ -9816,7 +10939,17 @@
         "golden_solution.zh.md": "9685343d08d9f644d64c5b53d5776fac7bc21537d75723e9ca0abd2bebbaef5d",
         "instruction.md": "956d83d2ce762c1083a170b96d4b94c31c9b30d7d4917a2f3c51520ba36804e5",
         "instruction.zh.md": "7319599322d9eec165062e31b7ff1c0964cd54c1a50a2a146f340189373340f6"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T05:54:33.155Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:01:09.052Z"
+        }
+      ]
     },
     "R171": {
       "status": "APPROVED",
@@ -9837,7 +10970,17 @@
         "golden_solution.zh.md": "3108997443ac33ccad031ed4aaa100ace70093c29b23b788eaa2d07aca39aee8",
         "instruction.md": "5fc75f06d3cb71bbffbf6380b3cc4ca1a3a86eaee9c84f356ace94b4df8ff8a8",
         "instruction.zh.md": "394023b3afd0712a7a82e96df596ece944d585200a8bc0d54551dfcc4308651f"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T10:13:30.314Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:01:09.052Z"
+        }
+      ]
     },
     "R172": {
       "status": "APPROVED",
@@ -9856,7 +10999,17 @@
         "golden_solution.zh.md": "fbd6eda11fb6fb725b57ef1123dd135b35b3e9dadec366f0bcd3670851de79bb",
         "instruction.md": "bf8e40f073097cc26c361da6cc1be296dc16d5b22bd85b6a550ac987a2540612",
         "instruction.zh.md": "4bc8f2f41b19248b49421da4ebef1f07514a3379110e7dff11ad554ab4e8bea5"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T10:20:33.918Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:01:09.052Z"
+        }
+      ]
     },
     "R173": {
       "status": "APPROVED",
@@ -9877,7 +11030,17 @@
         "instruction.zh.md": "89639e4233dc0d34423055d33370b72829fc05680fe60db93e7048813b8902c5",
         "solution-gain.svg": "d65255c1af216c14d08d6f638162b451286e39d9386091a366967eadaa237213",
         "solution-gain.zh.svg": "ca89160d0241f33e007f7e50c3495b15bce90eeea95932b3ac0f39a3b3a4e6f5"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T10:24:35.448Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:01:09.052Z"
+        }
+      ]
     },
     "R174": {
       "status": "APPROVED",
@@ -9898,7 +11061,17 @@
         "golden_solution.zh.md": "c5a412a361399599a0ee1f29a36ab8e651163e96957435f7185d8494784d9c11",
         "instruction.md": "b0ba01246680d9234b3ae60c3b2375187f44e981edaf00d4772092ae19b33766",
         "instruction.zh.md": "fc60a03ad788dd7c8fccc514288ae8f670cf387ad3568dd3bfa5f0f4377c8d42"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T10:33:47.752Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:01:09.052Z"
+        }
+      ]
     },
     "R175": {
       "status": "APPROVED",
@@ -9919,7 +11092,17 @@
         "golden_solution.zh.md": "8e979a68b119a43e88c7e2093a65308a844b5b53285950fd1e464344329b8c92",
         "instruction.md": "eb9a8b2936d036acd39cc3fef43c11235becc9fe3dc9ea74fad3de2f33d09cc2",
         "instruction.zh.md": "403b31e68b232dcb9d7da656def2949cf6f01c62a2476f351982027c60284fdb"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T10:36:47.583Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:01:09.052Z"
+        }
+      ]
     },
     "R176": {
       "status": "APPROVED",
@@ -9938,7 +11121,17 @@
         "golden_solution.zh.md": "86d648d5b7265a9f9d5129a930b4ebb3740c56de8a685f28eb94837985b72438",
         "instruction.md": "b37a6a7d8290f9273882e397372136244e959c7d95fe7fc8dfe807f1f6f8b95e",
         "instruction.zh.md": "61beb5cbdffcdb7239ac89f9972c8aad2aa07ca3f78d0be185e71013191a46d9"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T10:48:24.425Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:01:09.052Z"
+        }
+      ]
     },
     "R177": {
       "status": "APPROVED",
@@ -9957,7 +11150,17 @@
         "golden_solution.zh.md": "5f6fe6424e32cf31f7586da61b669bef4743fae3fc66a76eccc181f6f41d2478",
         "instruction.md": "163dee3e4f306b37469470f1835d5613133e73fc17c18d8d170c5f26c15f6ff0",
         "instruction.zh.md": "684154c0c5ac895c7f1c45314f96524a5cf7d2d4a6848ce1bcc4547dd1aff96b"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T11:14:46.481Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:01:09.052Z"
+        }
+      ]
     },
     "R178": {
       "status": "APPROVED",
@@ -9978,7 +11181,17 @@
         "golden_solution.zh.md": "2ede2632b046303d917eb618577f41de4e2667a386f7cd664f2c229d5e77f682",
         "instruction.md": "a0e56faedfc62e0fa8aa7c0b66dad6b80038c3412440261efbdcec866fc00ca5",
         "instruction.zh.md": "6e5d560b94785c0ad19c4f6cce3e47fb2cfd03c8e749c3c6847736e58c60c74f"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T11:18:23.337Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:01:09.052Z"
+        }
+      ]
     },
     "R179": {
       "status": "APPROVED",
@@ -9997,7 +11210,17 @@
         "golden_solution.zh.md": "c7103cc01c6abbc324d9a986e6210faa481575e44b8129d0b2f5b95e6348f8dc",
         "instruction.md": "5f010dc45dd8cc77fb299cb92b07eff45f5b71268af7520276afb836a9dd5c98",
         "instruction.zh.md": "b694d2abf08c504fbee678db78e24121ada3aafb22d8e44105f45339fc746d91"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T11:19:40.103Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:01:09.052Z"
+        }
+      ]
     },
     "R180": {
       "status": "APPROVED",
@@ -10016,7 +11239,17 @@
         "golden_solution.zh.md": "13aa7900701701ff99535375ac60b64ef8b2e94047f00804fb6145c1b5b26b65",
         "instruction.md": "f5fa3fb5ae365f15a84f43581528d1f4af041c4eb1cd5ade8d40c8349ea0fc2e",
         "instruction.zh.md": "a06203c748e6bd85a3efae4de8aa301cd642d0efe43a3b0e1ddcd9134540bccb"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T11:04:48.024Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:01:09.052Z"
+        }
+      ]
     },
     "R181": {
       "status": "APPROVED",
@@ -10039,7 +11272,17 @@
         "instruction.zh.md": "45cccef91dc08a037b805c80c988fda129d2000d9dfb96b7c615b90b38f4b799",
         "solution-vout.svg": "71dbd9344782bc9c489aa13a05112e5f07f6a302ccc74ef66d7c1ac01554568d",
         "solution-vout.zh.svg": "e48cf052d28e3071ddad1f396b4bd7e68ce59fc43606b8e967ac5d78c862aaf6"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T11:37:32.448Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:01:09.052Z"
+        }
+      ]
     },
     "R182": {
       "status": "APPROVED",
@@ -10060,7 +11303,17 @@
         "instruction.zh.md": "599610e300bde9ca33edf5560d9c89725f6f366897fe6448434634e57b6c6e78",
         "solution-vout.svg": "9a3a4591ae5e244a2fe77f63a724f759a4cdf2bada67aad7f15a92f72ad7f32a",
         "solution-vout.zh.svg": "fb0a15543f5028f2c75cb3b8cd41bea9a2e3180d6d5d672ef7b42613d6551d5c"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T11:38:41.927Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:03:31.390Z"
+        }
+      ]
     },
     "R183": {
       "status": "APPROVED",
@@ -10083,7 +11336,17 @@
         "instruction.zh.md": "35d6a285815bdad96aa7eeb75611efab9b4415ebef56cfbe5d6b3fc63a16b299",
         "solution-vout.svg": "d527e797da6dcd9044a244927e4e8bd00478ebb46434fba3a1072e4c7bc063b8",
         "solution-vout.zh.svg": "4449c219db9d11d3095dc56dbe6b7b85d85a26f9d6dca42ae25aa11c89032c48"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T11:44:00.729Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:03:31.390Z"
+        }
+      ]
     },
     "R184": {
       "status": "APPROVED",
@@ -10104,7 +11367,17 @@
         "instruction.zh.md": "baa2749ca2d7fff8e2380889d307925315890b1c40d4a4d92831c62d8b3a1cfc",
         "solution-vout.svg": "984dce9f8e4c11df510f5a6503731b664f678a3975ddfeca1cb0ecf1aa1e1750",
         "solution-vout.zh.svg": "44829db7af204337c398bef1910eccd9b845a2bcaec0b74dd1dc22d1f8e3799a"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T11:47:46.396Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:03:11.725Z"
+        }
+      ]
     },
     "R185": {
       "status": "APPROVED",
@@ -10127,7 +11400,17 @@
         "instruction.zh.md": "31a234d9f86eafed2bd39eae560cb5bff16fd5665906d2ad038fa90b7c7abba6",
         "solution-vout.svg": "c6e650d829a951992fbc73caae2264b94178f67908ce9eade2ba3c4057b52dd4",
         "solution-vout.zh.svg": "a450629e8263f6c25dcf82a7e004357a6f968487a822c960944b8e6ce8c78fa1"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T11:48:26.720Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:03:11.725Z"
+        }
+      ]
     },
     "R186": {
       "status": "APPROVED",
@@ -10148,7 +11431,17 @@
         "instruction.zh.md": "2f3f9a9f18f22ae2ec362e6c553ff2959671a254580e73687aa97272aa7cec1e",
         "solution-vout.svg": "3abffa06a504b17728e50de1888fe1dc98337b20192e174680fd91c8a64c4ee7",
         "solution-vout.zh.svg": "129a3df231772128a016eda471610b81b156d930a6b4585dced8c65ef10960ec"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T11:50:18.385Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:03:11.725Z"
+        }
+      ]
     },
     "R187": {
       "status": "APPROVED",
@@ -10171,7 +11464,17 @@
         "instruction.zh.md": "98d2a0aa4496289363c40cc18c602bec62cb656a690a231d8b7a60ddf2f22bc1",
         "solution-transfer.svg": "66b2dc18245d9bb79ab82ca195a8243066b800be1fff88e9222bffcb7d7a61b6",
         "solution-transfer.zh.svg": "0babc0df235d89c1a0c3f90b961e4fc0f8275a282c36b68872cd35da2678f6ad"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T11:51:52.721Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:03:11.725Z"
+        }
+      ]
     },
     "R188": {
       "status": "APPROVED",
@@ -10192,7 +11495,17 @@
         "instruction.zh.md": "9c57bb52ec512a33e48382de114298a80b702e069e4175f3ed1231687400ace9",
         "solution-transfer.svg": "427e5f7d3aafe2695a7e7a2ee51580c638bb80261b50dcbf1582445ed2a7d534",
         "solution-transfer.zh.svg": "2a26679d5aadc416c4988fa0b012b0b9bf263a07508ca65119545f5c980194e2"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T11:52:20.012Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:03:11.725Z"
+        }
+      ]
     },
     "R189": {
       "status": "APPROVED",
@@ -10215,7 +11528,17 @@
         "instruction.zh.md": "3497bb18bec0675e9a9ba53c10f772b1b5d9dbf3076111ebb8241f6fd6f3dacc",
         "solution-transfer.svg": "4589b7366b73a94f707371f3605f23e13620521c1b34ffc96c9179cbe36a43c8",
         "solution-transfer.zh.svg": "219393edba7edb589f68f5b85b76006b5fc5ad2f5a2421c307d9491b5231431d"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T11:53:22.637Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:01:09.052Z"
+        }
+      ]
     },
     "R190": {
       "status": "APPROVED",
@@ -10236,7 +11559,17 @@
         "instruction.zh.md": "6794590d87a3ec93c4e173718172f00b51fdeb2210397d624c8faebedbecfdac",
         "solution-transfer.svg": "297dff2bee0935448b45c55a391b010ac011866398f4b2c744b1518744e52077",
         "solution-transfer.zh.svg": "9d7a365041630262692d211a530f4aae13a7d481b3167082b58bc9d654ea4fb4"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T11:54:17.526Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:03:11.725Z"
+        }
+      ]
     },
     "R191": {
       "status": "APPROVED",
@@ -10259,7 +11592,17 @@
         "instruction.zh.md": "f70c9cdd650508e94608f2e926362754f1db8490cd66ad96f5b4464269211d4f",
         "solution-vout.svg": "0c93aa05549eb6caf3f4d1e73ced08fa72de98cfcbcce8b939566f4da44b8070",
         "solution-vout.zh.svg": "1668ea6e65a2c00ac308abbbbb96c4575857b502ba9fc97c979dbfd577f2a06c"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T12:28:28.492Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:03:11.725Z"
+        }
+      ]
     },
     "R192": {
       "status": "APPROVED",
@@ -10280,7 +11623,17 @@
         "instruction.zh.md": "546419a251d74906df3462ed51db2445bcef2c885c47734a8705beaae98fdb78",
         "solution-vout.svg": "6d476d871b4414e09185fc66a01a820661892bd868c0ea7eaede68c01f65478a",
         "solution-vout.zh.svg": "d576709b9d00fb064ce8668afcb06fd74621888516604cae8bf8c5a746ab157f"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T13:04:26.449Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:03:11.725Z"
+        }
+      ]
     },
     "R193": {
       "status": "APPROVED",
@@ -10301,7 +11654,17 @@
         "instruction.zh.md": "0895d5208e89dff094d0bd22eac4dbe22a08a30cbedabe541304ded3341fd9a9",
         "solution-vout.svg": "f0a990d1f3f175311360209b76ecc89353b1558e8fe2997a85e372ad5d0c0cdc",
         "solution-vout.zh.svg": "ddf8f427799e9a8043abc7324a9d3eee5365d8ba3fa27ac991a87aca51e62939"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T15:59:40.242Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:01:09.052Z"
+        }
+      ]
     },
     "R194": {
       "status": "APPROVED",
@@ -10322,7 +11685,17 @@
         "instruction.zh.md": "c67e19782b292a2625b7b6b154dc9d41e0c8ba314999db8c621449ae0f44d1e2",
         "solution-vout.svg": "9c0912bb9396f2df232e8ba355a24840836ab6e3f8e7cccd4192dddeaafe5835",
         "solution-vout.zh.svg": "50d1549d4b14d088ae8c9722c986872867b2394aa0a899379587a35bd5c48dde"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T13:13:12.272Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:03:11.725Z"
+        }
+      ]
     },
     "R195": {
       "status": "APPROVED",
@@ -10346,7 +11719,21 @@
         "instruction.zh.md": "1247a6da34c2012d6000d43122a45b239e90b453d220b1b5538b9642ee20a5e7",
         "solution-transfer.svg": "9226e420c75b74737fe4f666dce8c2eee9f503a2141136e8f62cdc3acb382c41",
         "solution-transfer.zh.svg": "4a62e276ba080093442ca1557b423e43c80fef7b8e2178bb987d81285a3015f3"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T13:31:43.179Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:03:11.725Z"
+        },
+        {
+          "reviewer": "lmm2024",
+          "approvedAt": "2026-12-09T16:07:31.402Z"
+        }
+      ]
     },
     "R196": {
       "status": "APPROVED",
@@ -10367,7 +11754,17 @@
         "instruction.zh.md": "3790f193a6f0e985a405c307072b006035bc76929ceabbb090f9f2f8974795ee",
         "solution-transfer.svg": "00fd3d6d497268b4c4cf6b840473843d831f3ebb69c9ecfc3575f6c40bf934b2",
         "solution-transfer.zh.svg": "80023c7ecb03c657a134098f5df38c4aaf93df3ff8021c085a87a9fe94e985de"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T13:39:44.747Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:03:11.725Z"
+        }
+      ]
     },
     "R197": {
       "status": "APPROVED",
@@ -10388,7 +11785,17 @@
         "golden_solution.zh.md": "66cea2dd7c077017b78997128ecc9c1549b3e42d9d7caf930a47d90662921d2c",
         "instruction.md": "6b91047570eba27fc4e7ebff459e83ac184e2ae2e176c5fd9b4977c3478f64e7",
         "instruction.zh.md": "f6f2932c38428df4770a09c6539531a6565d0f00b9782f615dbd5b40f6239786"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T13:42:37.856Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:01:09.052Z"
+        }
+      ]
     },
     "R198": {
       "status": "APPROVED",
@@ -10409,7 +11816,17 @@
         "golden_solution.zh.md": "e5c964614b9606fee87572eac830b48577be99c9a136917d5be2ffa0978b48cc",
         "instruction.md": "01f1e8ebb9834cfa584a330418f272681a02c864ed871901e1ad203606875619",
         "instruction.zh.md": "3cd31aeba0e8d7a30d0fe8ae71a262103472abcda5c5eea89ab9224af37ea095"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T13:46:06.015Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:03:11.725Z"
+        }
+      ]
     },
     "R199": {
       "status": "APPROVED",
@@ -10430,7 +11847,17 @@
         "golden_solution.zh.md": "09832705de00c5ab9221010291d3392a92ea00783714d2a8435e1a925da609d7",
         "instruction.md": "989c5c5800cd548b5821c5e9389a1deb5cd2f387614417dc9b2adaef82682158",
         "instruction.zh.md": "1176153f7dbd1aad09b40fab977fa218ea71360a264e8944c2bd20a58f5db08e"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T13:48:21.061Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:01:09.052Z"
+        }
+      ]
     },
     "R200": {
       "status": "APPROVED",
@@ -10452,7 +11879,21 @@
         "golden_solution.zh.md": "fc6b6884aece25aaae4bac2f8a2a58f39a6c1bc0c0f76710c43a2910f2ac9833",
         "instruction.md": "5dd0f64d07d95448dd54dea86444c76ff8cdc86ca83e05ef2e57f4596eda8c3d",
         "instruction.zh.md": "0dc6b51b41acbbdbb5d933e99f9aebacadb169790193f0dbcfd18838b7ceb71a"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T13:51:10.430Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:01:09.052Z"
+        },
+        {
+          "reviewer": "lmm2024",
+          "approvedAt": "2026-12-09T16:07:31.402Z"
+        }
+      ]
     },
     "R201": {
       "status": "APPROVED",
@@ -10473,7 +11914,17 @@
         "golden_solution.zh.md": "33069cbeb9566c9126cbab2405e2cff0b483d6f680503b484b6af55ecb249ba9",
         "instruction.md": "e62c85c35e2f9069e37a183831f8f2fd3df13e8c1f33f02c5b013670e8866e16",
         "instruction.zh.md": "9f8e37b17d0a2d988617d6bd15648aba23cfdfebf379007ca1d509110da879fd"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T13:54:34.002Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:01:09.052Z"
+        }
+      ]
     },
     "R202": {
       "status": "APPROVED",
@@ -10494,7 +11945,17 @@
         "golden_solution.zh.md": "5b4c326907cb18479b73d0ceaf926523aed9391c83208bb794e538512b4e22cd",
         "instruction.md": "8bbbcd58344b02ca7165f8a9fd26f8dfa7fd22d2ba364b14c255d27d4eaa1557",
         "instruction.zh.md": "b61c41c2403d6748ad7c40f3484ebc142c0b51f88227d7a8db8c970e88ed6fc1"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T14:40:06.043Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:01:09.052Z"
+        }
+      ]
     },
     "R203": {
       "status": "APPROVED",
@@ -10515,7 +11976,17 @@
         "golden_solution.zh.md": "b77ed7e3485badef849619e55c985bb86e06c83c39fa9c1a1cc834da5e4d6f7c",
         "instruction.md": "5ee6782b9bcb16b3f3cde361a8404054b052ba9dfca144d53c792da82ab0d32b",
         "instruction.zh.md": "86e995ed5794cfab62f63c6c099111a6fa553a8c23277baf3b779d6b1df6c8d1"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T16:21:51.743Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:03:11.725Z"
+        }
+      ]
     },
     "R204": {
       "status": "APPROVED",
@@ -10536,7 +12007,17 @@
         "golden_solution.zh.md": "219449f098b4167e91fa85a5298b6815c5e745b46aad48812e3ca339b71ca2de",
         "instruction.md": "e1f8ba3f5b6164fc40da7e50b97c96d61f5d2f5c4f997fb06327ef8cba7feb90",
         "instruction.zh.md": "60c55e918ad8870cd9c60dfb0254c1dddbc041c55d8e2d4b6a3156e8c051e76a"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T16:21:51.743Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:01:09.052Z"
+        }
+      ]
     },
     "R205": {
       "status": "APPROVED",
@@ -10557,7 +12038,17 @@
         "instruction.zh.md": "d7922cdc1d9ff827a7ff8657727d2e747c0c24feb7cb5820084a75e7fcbc7d48",
         "solution-transfer.svg": "49b2443f69ff928ff5e458cde5240b91e6270312987cac92cce5584949b5047f",
         "solution-transfer.zh.svg": "cf3361638e84b162c19de3445d144a7948b9d91aac0dce49cadb05bb4c190c56"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T16:21:51.743Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:03:11.725Z"
+        }
+      ]
     },
     "R206": {
       "status": "APPROVED",
@@ -10578,7 +12069,17 @@
         "golden_solution.zh.md": "cce425d6a5f7365ac01ed01060e04a915286f6c2d68e61c1479c5929bef23d8d",
         "instruction.md": "a4110ba171d2cbf30ac63a6f649f9e1b7c45536e331470812ea191f961cd741e",
         "instruction.zh.md": "567bf9311008974b488dc859002b60d5f5c7938b59ddd92212fe94d984761bd4"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T16:21:51.743Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:01:09.052Z"
+        }
+      ]
     },
     "R207": {
       "status": "APPROVED",
@@ -10599,7 +12100,17 @@
         "instruction.zh.md": "fc058b269a6e251d8aafdf685650c9acc0258c265171d9ea1f6f7039dafd1e2b",
         "solution-transfer.svg": "7eca25a50c75ae7641be580decb717a82cc38a6c5397da9795b9053a575cc398",
         "solution-transfer.zh.svg": "05cc00997f92001c3e19c05be944d2f944386f7656708b59f8794da7fe99ffd9"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T16:21:51.743Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:03:11.725Z"
+        }
+      ]
     },
     "R208": {
       "status": "APPROVED",
@@ -10620,7 +12131,17 @@
         "golden_solution.zh.md": "66041f962b3880017c89516bfda463af1f8a00e607f70a64c296c69287154d6c",
         "instruction.md": "37258bebd48124db57ff9c5448e582bee7f324fb92cc61d0ac3bee76f32fc613",
         "instruction.zh.md": "23ccdcc458c610ffc2d4925f64fc123937c16fa6259048a1e216f5bb8c7644dc"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T16:21:51.743Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:01:09.052Z"
+        }
+      ]
     },
     "R209": {
       "status": "APPROVED",
@@ -10639,7 +12160,17 @@
         "golden_solution.zh.md": "8ea4f89cadec06a180080fb46610c7fd6790f1cc4c48e6bf41f21a2597a86141",
         "instruction.md": "de45325d9d4c32e4c68ec1d9fbf233e7bedfab72fd4d25b6c65bca949f0098e3",
         "instruction.zh.md": "73713dcad3107d5e1ff584d0055ca6ab7ad87d16e61ee0c24c5051cd34485406"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T16:21:51.743Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:01:09.052Z"
+        }
+      ]
     },
     "R210": {
       "status": "APPROVED",
@@ -10661,7 +12192,21 @@
         "golden_solution.zh.md": "aaa06670f17f084a4a9272486bca68a1b612ee58e059c791ba075104152b70be",
         "instruction.md": "0f96749654c1879f8d9bde760ea813494549f63e04367ee07afc8051d7551ea3",
         "instruction.zh.md": "843b6e4dec7c2f2844f99f22a070324d3986664468c6274b498676456f186fb8"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T16:21:51.743Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:01:09.052Z"
+        },
+        {
+          "reviewer": "lmm2024",
+          "approvedAt": "2026-12-09T16:07:31.402Z"
+        }
+      ]
     },
     "R211": {
       "status": "APPROVED",
@@ -10682,7 +12227,17 @@
         "golden_solution.zh.md": "50b50d47bbecb4c771d3efca6354e334a3ceb170bf5e09b24952a4b49db95eaa",
         "instruction.md": "82c80b64eff12ab9ce67ccc80e7239a805ee4d66353cc2bde7f1d2337948b175",
         "instruction.zh.md": "59a88f3717c489bae7bb600bb0691b108cd423fd98aa45c6a5e182f45a8922ae"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T16:57:15.657Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:01:09.052Z"
+        }
+      ]
     },
     "R212": {
       "status": "APPROVED",
@@ -10704,7 +12259,21 @@
         "instruction.zh.md": "76f52fb06ac405554344815df97834e6f3c8a601a83177a7a5031ec548079735",
         "solution-outputs.svg": "e596d8898f4b6df190a10cd16fc1b430c40a1ce6a8c4d40492ad976132594157",
         "solution-outputs.zh.svg": "394c8510a1e9964a7732d70463b4ec2482ed70696ee02e64f53a71b9e738f629"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T16:57:15.657Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:03:11.725Z"
+        },
+        {
+          "reviewer": "lmm2024",
+          "approvedAt": "2026-12-09T16:07:31.402Z"
+        }
+      ]
     },
     "R213": {
       "status": "APPROVED",
@@ -10723,7 +12292,17 @@
         "golden_solution.zh.md": "9eb97cbe20f6e06f08898c7423aa9d8bd578acaefe17c7765f22610d96c6c381",
         "instruction.md": "453c762361f076ad55ec3bfd2cce5a69f5c7225ffc42299dc087246cfa472388",
         "instruction.zh.md": "6e91d413b4bb11cc6a22e658d08b8bcf0e497bcefac37fdeaa84379d5caa20cd"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T16:57:15.657Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:03:11.725Z"
+        }
+      ]
     },
     "R214": {
       "status": "APPROVED",
@@ -10742,7 +12321,17 @@
         "golden_solution.zh.md": "cf3442b3ae48518836a5efa26fad15a8f2f7fa43f3399a5fed79c272d9212e27",
         "instruction.md": "f9bacfd5173ba4f1ed3da2f2526a8e11466d28f15d8dfb6f80fe8dbb26d5d518",
         "instruction.zh.md": "3e1e936f114a27a5933f675eade46001889bdb8ea959ff0420af6f2e44c940ff"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-03T16:57:15.657Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:03:11.725Z"
+        }
+      ]
     },
     "R215": {
       "status": "APPROVED",
@@ -10763,7 +12352,17 @@
         "golden_solution.zh.md": "0466141071622d7bdc7aeb7edd891f41e65be398f2bdb2891919989b64dc1212",
         "instruction.md": "1c317eed78bf5f082e3f4c1ffd6dee8ff84f86c7622cad9605e1c063fcfa123a",
         "instruction.zh.md": "a7dd1207b3bc03283cb5545997406d2e7019a1336df02cec65b0df6a4324b232"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-04T02:46:52.592Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:03:11.725Z"
+        }
+      ]
     },
     "R216": {
       "status": "APPROVED",
@@ -10802,7 +12401,17 @@
         "golden_solution.zh.md": "3a6cd1df1575157f9f08ec29adf2266eaf7f5c49e17e4dfa60181108d1d73c7b",
         "instruction.md": "73e2359ddd453a39a055af6eae3cc456bd2174c7d323e4cdfa1ca2f35c1923e0",
         "instruction.zh.md": "42f5abd0f59b4d1bfac61990b606964b3acff4963df4c8e408cee96807739a0d"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-04T02:46:52.592Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:01:09.052Z"
+        }
+      ]
     },
     "R218": {
       "status": "APPROVED",
@@ -10823,7 +12432,17 @@
         "golden_solution.zh.md": "4d170178aff613f935b50c1be741832b0eaf81d0a677bdf52424fea1d05c4467",
         "instruction.md": "3ab549551ea6b11d5fd8341c53f670e8566e3076c28d401aab731afe4eaa6219",
         "instruction.zh.md": "15bebd2dc6bd6e5678983367a2e06411ff3f68e8aeb4148de66720b0275c091c"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-04T02:46:52.592Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:01:09.052Z"
+        }
+      ]
     },
     "R219": {
       "status": "APPROVED",
@@ -10844,7 +12463,17 @@
         "golden_solution.zh.md": "273080c0d24dcab8c296fdbf897475aae30d717d79daa34543e625ebf8544f64",
         "instruction.md": "bb5323187e969bf7d998557dddd51f967ee0caca10bc66ea835c694227f3492e",
         "instruction.zh.md": "a5e7901fdebc3912c5bfc785fe4dc751e88c2f9b6558c670771693cd45d82c24"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-04T02:46:52.592Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:03:11.725Z"
+        }
+      ]
     },
     "R220": {
       "status": "APPROVED",
@@ -10891,7 +12520,21 @@
         "golden_solution.zh.md": "45851c6b16957fcba61c7b944ab1bec7d27814f0fff168fe308a7e1419a34422",
         "instruction.md": "edfeb9d34472d8ca2b55e87dd511fb9a7b2f5e50a1bdca85c63958fceb2eb626",
         "instruction.zh.md": "383bea7b1dd2f8ab153a81762d5a44dc0a8daddfb51ead7c7887df38cca5cda8"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-04T02:58:51.455Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:01:09.052Z"
+        },
+        {
+          "reviewer": "lmm2024",
+          "approvedAt": "2026-12-09T16:07:31.402Z"
+        }
+      ]
     },
     "R222": {
       "status": "APPROVED",
@@ -10956,7 +12599,17 @@
         "golden_solution.zh.md": "917918fc65f75b8ff2327e023f91ffe656f92e38d88351d87db7f68f930e61d9",
         "instruction.md": "cfa5828a8771c9904f80b818ef7a230b858179308fd481585a1dcfc9e794e5d3",
         "instruction.zh.md": "a268617394ba61b78f9e70d24f2512c2ccdb0206ae3aeee74f3d176827f55d33"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-04T02:58:51.455Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-09T15:01:09.052Z"
+        }
+      ]
     },
     "R225": {
       "status": "APPROVED",
@@ -10975,7 +12628,13 @@
         "golden_solution.zh.md": "c5b957d8e713f13f8ef842a4c01f62196fee23aafec8ebcc7d94449bf68f6897",
         "instruction.md": "740540a8298a7f8f88999ac412fa8b1c806f623c5552861e4348a468615be972",
         "instruction.zh.md": "441c2ac21609d78b0241d26e146deb0982280fae34c868fb95781d9e7eeb9f1e"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-04T08:28:48.613Z"
+        }
+      ]
     },
     "R226": {
       "status": "APPROVED",
@@ -10994,7 +12653,13 @@
         "golden_solution.zh.md": "66769125e5ce5926fbfa62349d77ae810c760f79d546ac842c6f104f78625cb1",
         "instruction.md": "44fc375489b16622277202602613e89ca6ef23aa22f873ad0ca4eb4ec014c377",
         "instruction.zh.md": "1d9b16f6d36d9aeb36058cbcbce556d3357868acd76647766ff8ca62d1efdc65"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-04T08:28:48.613Z"
+        }
+      ]
     },
     "R227": {
       "status": "APPROVED",
@@ -11013,7 +12678,13 @@
         "golden_solution.zh.md": "4683d8e6bb2344b00c63f9f3f3fc26e8696aa1df676b20232aa718eb6a066324",
         "instruction.md": "806ddf6cf0efb12c4f026c791b0c28d6876591a07205ac097bbf29e6b38f5578",
         "instruction.zh.md": "b22141c34ee91615bb14da708d9726f838fae4dc781643b3bb66fd000405e847"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-04T08:28:48.613Z"
+        }
+      ]
     },
     "R228": {
       "status": "APPROVED",
@@ -11032,7 +12703,17 @@
         "golden_solution.zh.md": "f29de54e3e64ef8a75bc877c8b967443b192bfad0960a49add006f706927d491",
         "instruction.md": "5abfee9dd4250c93fef770dc6d444c62761eec7a635929b9dde8e6e9ecbbff57",
         "instruction.zh.md": "d35e5b2989100bffed507e4d0c0e1a5fa123383e9ce12d4ee16a29862fc557f7"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-04T08:28:48.613Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-10T10:30:14.406Z"
+        }
+      ]
     },
     "R229": {
       "status": "APPROVED",
@@ -11051,7 +12732,17 @@
         "golden_solution.zh.md": "205f335d524bc876568c0e71d232f465840a83dc0a1053c1124be76daad6b170",
         "instruction.md": "09b5f8c26b6a5d416e89e4b4b4dcf4a2fc4affaea903c3bfbe0bad45e6f77f42",
         "instruction.zh.md": "55233b475e05ee39703c895890d6f969ea7a3a6080db6beb93ee749a24154035"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-04T08:28:48.613Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-10T10:30:14.406Z"
+        }
+      ]
     },
     "R230": {
       "status": "APPROVED",
@@ -11074,7 +12765,13 @@
         "instruction.zh.md": "e2744aac3e8efc6ef75ac4e7e6a034060033c0dc8d0d7b88703c1c0eb0d4b07b",
         "solution-iout.svg": "19b829985b98ab2e47a2ff0f8a53143176f347673d816de27d45004a49ce36d9",
         "solution-iout.zh.svg": "db9d2fc9503f3217e595a14465ec587fa573d08bfb94fa1261952b54fb7d2a58"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-04T09:18:02.583Z"
+        }
+      ]
     },
     "R231": {
       "status": "APPROVED",
@@ -11093,7 +12790,13 @@
         "golden_solution.zh.md": "c8ba5c558a7cce12849d3c95c44b55c0f40299b43ccdaf5e89ae02f8f745eafb",
         "instruction.md": "9d0d68b69a8ff3a22f32ec98a71e2400c492aa63648688dd969c0d1935fed61c",
         "instruction.zh.md": "98623496c331871048ee7c3c6b41f6f2a2194b2e63a942252321b373b36d036f"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-04T09:18:02.583Z"
+        }
+      ]
     },
     "R232": {
       "status": "APPROVED",
@@ -11112,7 +12815,13 @@
         "golden_solution.zh.md": "34e6b099f96fff8461874e31d0c1add9d1658a269fec3ee4a63a0b44c93d4dd2",
         "instruction.md": "95c39e8e6ac8c5efb5580e5e635d68a5b7fa8df5412cc3fe168a633bd2ba9f34",
         "instruction.zh.md": "c4b71a0555ddf87f28afe3ca508f8b49ad8a6a11ce24973741e716466e5a764c"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-04T09:18:02.583Z"
+        }
+      ]
     },
     "R233": {
       "status": "APPROVED",
@@ -11135,7 +12844,13 @@
         "instruction.zh.md": "9386e96fd8f4131fd4fefa149d92fe9c5907090cdf61ca6350f4a4299ca2c375",
         "solution-transfer.svg": "3b005b3cecc87959bc7cc6d7a19096aa8e67e64036d9e84ff708e0217dc4f15c",
         "solution-transfer.zh.svg": "d7ff4fb904c6fa31480ef2ec806ceaedd2ec88bfe7761f3d61b589ef968d8c18"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-04T09:18:02.583Z"
+        }
+      ]
     },
     "R234": {
       "status": "APPROVED",
@@ -11154,7 +12869,13 @@
         "golden_solution.zh.md": "ff2fedd74e6ae0056c428217d3c3dd770d487945c3cf825dcc0f8ad236292b94",
         "instruction.md": "44731958c1fc11eebbd86f44a5e5f8333058efe02034bb0145203b7c90ce5593",
         "instruction.zh.md": "f976d9313f480d1bfd237ae5bb187125e1dc4c8baf215897355a4a68208b57c6"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-04T09:18:02.583Z"
+        }
+      ]
     },
     "R235": {
       "status": "APPROVED",
@@ -11173,7 +12894,13 @@
         "golden_solution.zh.md": "4decd7d11e8fbccdebf87053b041c0d9197865de15c71decff7ce6ce124784db",
         "instruction.md": "22ef53fd010345f750df79306858b22202103a2d08aa105d2f82311aa7da1791",
         "instruction.zh.md": "a5d59d0d1f411186b3dee234f4061f7ba510b02d503e6af89cd2c9e48c190616"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-04T09:18:02.583Z"
+        }
+      ]
     },
     "R236": {
       "status": "APPROVED",
@@ -11194,7 +12921,13 @@
         "golden_solution.zh.md": "34bff5a43e20559fefe520d7c879c60cb8b5294d489ee5e69d869e23227d1c86",
         "instruction.md": "08ae73c86f5fe3401d6b04c6c241bc7b545e578d0a354bdd906bf4b9722f18c8",
         "instruction.zh.md": "9c282f95af4ca981f609d71334d866b5e1ba5ce342c3aca3700b71edc96a270a"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-04T09:33:04.470Z"
+        }
+      ]
     },
     "R237": {
       "status": "APPROVED",
@@ -11213,7 +12946,13 @@
         "golden_solution.zh.md": "ffb674f9b8054f08555c949426803c2167ab5bf8fd3c3577479d1bd31a8672e3",
         "instruction.md": "f3b7f529f9d1904a30b328414064232b2b53f0e091ba74483c646e83a08f01f2",
         "instruction.zh.md": "64e5f1cb58707bf5d5d71aab599acccd1a4994615cb7b4ffd434a548e796ab50"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-04T09:33:04.470Z"
+        }
+      ]
     },
     "R238": {
       "status": "APPROVED",
@@ -11234,7 +12973,13 @@
         "golden_solution.zh.md": "568d46c610b5f15f5c20b43cee1b42698a7132a656b0b41ac07c110b1fb76ae9",
         "instruction.md": "57b1a8956edcb72f25496919b155fdee8b2b0898a709ba1058c08a33e286a8b7",
         "instruction.zh.md": "70ec42c536445a616e24a6ec2601aeda89cf9b2612a7ff21cae10b789790dc2f"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-04T09:33:04.470Z"
+        }
+      ]
     },
     "R239": {
       "status": "APPROVED",
@@ -11255,7 +13000,13 @@
         "golden_solution.zh.md": "0e48e6679d215d2fa2f2446434aad631a4f27a3e347b296417fd5534fe78d0b0",
         "instruction.md": "fc6941c91ca274c98a875c2c0a13def40d8255d1fc0cdffd7d85e7b059bf6329",
         "instruction.zh.md": "501086ff79df33df9549e3beb8625f8ebc5f64c8fc016ac95090ea520c914436"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-04T09:33:04.470Z"
+        }
+      ]
     },
     "R240": {
       "status": "APPROVED",
@@ -11274,7 +13025,13 @@
         "golden_solution.zh.md": "a85ed5e1225339bffea96cb1e7bf24f05dca4894950a219b56d08a944331fd88",
         "instruction.md": "371f659a5ee935c63e564be48db2cb4f594bd7360d70aee65890578b743d85f0",
         "instruction.zh.md": "fa806893eca8209c9fdecc901fac771def58b7524808f8edd408a8fc52d9b424"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-04T09:33:04.470Z"
+        }
+      ]
     },
     "R241": {
       "status": "APPROVED",
@@ -11293,7 +13050,13 @@
         "golden_solution.zh.md": "2f86c82746e5f8d9c6571b8d4085306183fef9a5b433258ad029f66964cc03fe",
         "instruction.md": "9e9f777568ef88cc759e20019f1b347bdf2203e2763d2caaa6dc5d008c0f7c3a",
         "instruction.zh.md": "e9424660f2edf9c390f253fb67e9a224a89f6d8ccba820bfbf1d6b0b3f76f96d"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-04T12:17:27.746Z"
+        }
+      ]
     },
     "R242": {
       "status": "APPROVED",
@@ -11314,7 +13077,13 @@
         "golden_solution.zh.md": "ef1b41776955b132d818493d9345585992b6eec47bea25398956d030031d7192",
         "instruction.md": "f82f3b9ceaddc7b2f276eeac7ca775690f8d1a38933bc8353367d3a55b557c35",
         "instruction.zh.md": "a7f9824eff1f892bf2eddc088094c6b648265950d824fa9793a3a90854d10804"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-04T12:17:27.746Z"
+        }
+      ]
     },
     "R243": {
       "status": "APPROVED",
@@ -11335,7 +13104,13 @@
         "instruction.zh.md": "0823db890aa354c5355d8819179a35694e2437b2f6d4c2cef37a7b0842d580f0",
         "solution-node-voltages.svg": "86b70f547f67e1b2beb2139d72f3cfddd6b2ad2e05200330ed2b4b203018de66",
         "solution-node-voltages.zh.svg": "844a26ecc6945288d7f6abb2a6462f7aa36bd6dba8235d69514d6dc7e62b358a"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-04T12:17:27.746Z"
+        }
+      ]
     },
     "R244": {
       "status": "APPROVED",
@@ -11356,7 +13131,13 @@
         "instruction.zh.md": "d886a590aaf2b80a23c5b4290af0aea4de4e8a4990beccc3f79ea502efb89c2c",
         "solution-node-voltages.svg": "527e8b17af1da03fec1cf561571196e3103e3d67cd27d31bed41d94a2c66a593",
         "solution-node-voltages.zh.svg": "a904886c125a724815e54c23258de2f7b1a4608d427ceef691c272c3dec56f31"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-04T12:17:27.746Z"
+        }
+      ]
     },
     "R245": {
       "status": "APPROVED",
@@ -11377,7 +13158,13 @@
         "instruction.zh.md": "cb331fa4ac298b391847bf42e9a44efb4bf1e98c852fc131aa277ad596e1d028",
         "solution-voltage-sweep.svg": "4bf08e5ef96b02aa2fc5e949f505bcdd16e29008bc7de9859d71e3f824cb1893",
         "solution-voltage-sweep.zh.svg": "d8ecacd0b181c474616e4ed4914b2a268d673da634fa60a6079d48416f597fb1"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-04T12:17:27.746Z"
+        }
+      ]
     },
     "R246": {
       "status": "APPROVED",
@@ -11398,7 +13185,13 @@
         "instruction.zh.md": "3d1edc535e427946b2421a9036be51cabea925c31524e636b8c27f2b8c91166a",
         "solution-voltage-sweep.svg": "768865a40ac98daba02eccde8341f7f365f2ae14fdc8e6ebba408a8c02de9d73",
         "solution-voltage-sweep.zh.svg": "d4509e1c2b1581a2e2c47933090c722d1ad2e0eae97089c8a804bf2f386055bb"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-04T16:19:09.641Z"
+        }
+      ]
     },
     "R247": {
       "status": "APPROVED",
@@ -11419,7 +13212,13 @@
         "instruction.zh.md": "ef0c4289cc2e8fa585803823cc49859045a1f67146facc0264eca6302f729b72",
         "solution-voltage-sweep.svg": "dc3125687f866cffe0247e4173cb3e6fb52209801f808c16821deabbd115d9ba",
         "solution-voltage-sweep.zh.svg": "59c39fd5f6f1623bc9ff8021c7e9658d34375891f56a7711526b2650f2d2dac8"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-04T16:19:09.641Z"
+        }
+      ]
     },
     "R248": {
       "status": "APPROVED",
@@ -11440,7 +13239,13 @@
         "instruction.zh.md": "64e9652fe1e22158a71f6b1922beca3a5cb575cb3cc7ece4efc37269d921b78b",
         "solution-voltage-sweep.svg": "0d017b69c6801552fb3bf765d9f7e8a73456612478eccd230e9946b9aabb0a3c",
         "solution-voltage-sweep.zh.svg": "04dbff95c3ea32bed72c78f1040c99669946647b5c31bcae7a15ef44a3df6d5c"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-04T16:19:09.641Z"
+        }
+      ]
     },
     "R249": {
       "status": "APPROVED",
@@ -11461,7 +13266,13 @@
         "instruction.zh.md": "f86eeb7b2083969a0f23ea5b7c8b49ee4c512e76fbf5ba9b15de3751b80fe5b6",
         "solution-voltages.svg": "8f99b52301cd6a96a6e5a5fe4e22a90e567894bca32b4665908d88cc26bee44f",
         "solution-voltages.zh.svg": "f32c887294e6d08d4f7ccab9d76d607bfdb06fb166680580856e0cb41a5bc5ee"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-04T15:13:22.382Z"
+        }
+      ]
     },
     "R250": {
       "status": "APPROVED",
@@ -11482,7 +13293,13 @@
         "instruction.zh.md": "f4bc1f656713ed395f4e418601a757bde0572cb897ad65745ee856b243ec78be",
         "solution-voltages.svg": "ecad7d24e7b369b8286332d37120cba2ce2576f7c1a56a4167151e594de8f8fd",
         "solution-voltages.zh.svg": "9dc9be9a637838aadfc0247c5f16e9a49ddcda2b0bcf5b20da72db4017820f51"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-04T15:17:32.048Z"
+        }
+      ]
     },
     "R251": {
       "status": "APPROVED",
@@ -11503,7 +13320,13 @@
         "instruction.zh.md": "99254492d06f20f61d9bfb6e3fbe7d45e5d57344bbb772b0c6bca89b48c98368",
         "solution-voltages.svg": "33802ad3eb1cebb9e0341f187bd6fb6c202f0ac7eaacb04240121e944c1b9b10",
         "solution-voltages.zh.svg": "7a8821363ee11219ac7d0ef2f6b857a61ceb74bc6dcfd308414d098eb21b3c0e"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-04T15:30:24.755Z"
+        }
+      ]
     },
     "R252": {
       "status": "APPROVED",
@@ -11524,7 +13347,13 @@
         "instruction.zh.md": "f6e2d54d53d97239d3a768980b0ed24ecce85f5995331b15f1bc7e3ad1c783c4",
         "solution-voltages.svg": "de9e0e3f7ad530c02d9b4cacc27553d16c4cc6d692c68be3dca879ce138d16bf",
         "solution-voltages.zh.svg": "295dd1892e1cc677989355f94c4f6336b2c1e47118b351d0296ae713e24a39f0"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-04T15:48:26.702Z"
+        }
+      ]
     },
     "R253": {
       "status": "APPROVED",
@@ -11545,7 +13374,13 @@
         "instruction.zh.md": "3cb065c2b663527b4579815cb3c6afee66d4a3a343ad7d7b737edecaa04cefd2",
         "solution-node-voltages.svg": "23ebaeef53b80350099eaae503aba60db5c6d18461b4984456caecbdd94a45cd",
         "solution-node-voltages.zh.svg": "66c28f402cad3f6bb9772829a5b4ef049255cbee7bd7b47c08d50a6877bacefe"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-04T16:34:23.438Z"
+        }
+      ]
     },
     "R254": {
       "status": "APPROVED",
@@ -11566,7 +13401,13 @@
         "instruction.zh.md": "517195a37e2d1e3d259544ad20d36f5147748d8c8f1818b9ccdf19090b5087dd",
         "solution-node-voltages.svg": "dd1e9669f4e6a60ac4656524abcc7aa2c6de5d5fb8e931a0ea76826b787f21e1",
         "solution-node-voltages.zh.svg": "b63ca305bfc5ee70b99062a31188ce15a30087d31f00e4730552680d4ec3d5c3"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-04T16:37:22.756Z"
+        }
+      ]
     },
     "R255": {
       "status": "APPROVED",
@@ -11589,7 +13430,13 @@
         "instruction.zh.md": "676d0263ad6d032b62bd7a5a65cdafe4f1b0a8e6f042a6fb94e525fe22175f4c",
         "solution-node-voltages.svg": "27d04f3b80c75ed2f16957a666a6c3921e2db0f4678fdf77c92df39913da287d",
         "solution-node-voltages.zh.svg": "5da3ee16be84006c0b6a8e8b98a2fb22c5ee9f526e695b8fb22ae6107af390df"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-04T16:29:01.381Z"
+        }
+      ]
     },
     "R256": {
       "status": "APPROVED",
@@ -11610,7 +13457,13 @@
         "instruction.zh.md": "fb97795355e31ada490a40537074121a5ac54b925fd9db79be9886ccc8d7c562",
         "solution-node-voltages.svg": "154f1e75de3c0f40808f6a3a0eb8ce872cf7f364fee8700a0088d8d77a13394a",
         "solution-node-voltages.zh.svg": "bbc94cdc4e2153c58acb3ee315a7b42a7f116ada4548f6e838d200603e7f78a2"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-04T17:42:41.526Z"
+        }
+      ]
     },
     "R257": {
       "status": "APPROVED",
@@ -11631,7 +13484,13 @@
         "instruction.zh.md": "94f3712ba9f901ac63381d37b82869822c8ead57e82d90912105b72deaa35602",
         "solution-voltages.svg": "f66d62128f7b781157a384e8fe0ddbcf9abe1a4cfd96e5bf88c4c1115d39826b",
         "solution-voltages.zh.svg": "69422f317bf11f27025058d8885d498f2c9c5983f2509ac3a423a38a5d6eb149"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-04T17:42:41.526Z"
+        }
+      ]
     },
     "R258": {
       "status": "APPROVED",
@@ -11652,7 +13511,13 @@
         "instruction.zh.md": "892c5edc771fc74653a18826e67f9fb68ba30ee26b0df1c53e78185a0d2ab387",
         "solution-sweep.svg": "0ebaa4bdf6a941f7ddb533a6cc9d137978ba0d20641e9976dbb57cf0575278a5",
         "solution-sweep.zh.svg": "6bae7621956922a11a869ea3dc84eed64646c7d417f98e67ff4b80e6a933594d"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-04T17:42:41.526Z"
+        }
+      ]
     },
     "R259": {
       "status": "APPROVED",
@@ -11673,7 +13538,13 @@
         "instruction.zh.md": "23b097aeb48071788f754201d55aadfeac2c218f21cb8942fc43e95b8be06116",
         "solution-sweep.svg": "4da152c2c3914fea3fb19275fa75d96aa758cc8fff8b84f1f47e1fe450a78e1f",
         "solution-sweep.zh.svg": "765fd2a51b76381e22152478a8d698cf72452ce8442c6acbbbc23ac1e95f10d9"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-04T17:03:47.078Z"
+        }
+      ]
     },
     "R260": {
       "status": "APPROVED",
@@ -11693,7 +13564,17 @@
         "golden_solution.zh.md": "d31b233d010404323af9630f5ff0a873cf3ec5ab74766426d03ad8119feeeefe",
         "instruction.md": "7bb0ec4739fed98174a8dbd24d5006252abd47219f1f98c262e7bea395af4a74",
         "instruction.zh.md": "70f1a71ce603f7034817215653500dedc1efc6fba5c6a694ee8df0e405bece5a"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-04T16:46:59.203Z"
+        },
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-10T10:30:14.406Z"
+        }
+      ]
     },
     "R261": {
       "status": "APPROVED",
@@ -12781,7 +14662,13 @@
         "instruction.zh.md": "a4fc33a165c95e067645cebd9023bfdb959962603f8576f432e6cd3a695185b0",
         "solution-impedance.svg": "45942c912d7f2d0c75b6c35c23f51a5becfb5c721337f9c225d20d5f72b25589",
         "solution-impedance.zh.svg": "3ff057b44043dc156fb2008d2e67def1d7c30fd51a8894cc0f164f1590bbea03"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-15T14:16:55.713Z"
+        }
+      ]
     },
     "R313": {
       "status": "APPROVED",
@@ -12803,7 +14690,13 @@
         "golden_solution.zh.md": "9e239f2e4a4fbe432f3d9754614bb45536aca68f4d06183b45e71efe8e369260",
         "instruction.md": "f7013d53c7268f7be07ed18f1f9f2188330ee9b5e7af6c31aa33ebcc633af95b",
         "instruction.zh.md": "7ae8817061052dd1de01b5d8570a4788e2ab9ee02e7d0ca6398c2e07037d4f46"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-15T14:40:53.884Z"
+        }
+      ]
     },
     "R314": {
       "status": "APPROVED",
@@ -12825,7 +14718,13 @@
         "golden_solution.zh.md": "3c60490236cad8a017f16a2c57386b17cd312407f0686c5cabc0866023f004b4",
         "instruction.md": "ed2efa3a0933f3da998f37741ffcd3f67c148175ff265a14167eac045a3d828b",
         "instruction.zh.md": "365e3de1ca5fdd0bded0c6b3fdda8ef37d0620e5d02e1359cd28053135809c06"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "local-admin@example.invalid (local-developer)",
+          "approvedAt": "2026-12-15T14:16:55.713Z"
+        }
+      ]
     },
     "R315": {
       "status": "APPROVED",
@@ -14440,7 +16339,14 @@
         "instruction.zh.md": "b61587361ba920e769151e63b23d00834050a8071f294790989af3fd9ebd7b19",
         "solution-waveform.svg": "350f00ecc9d875915702da733c87ed86497b4db71eb70a3389bf2a6f7c4ff431",
         "solution-waveform.zh.svg": "728d7eeeaa05c7f23a805b51aab260b547ec692fcb7e5f22ce17d2fab1e24430"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "Zhishuai Zhang",
+          "agent": "Claude Opus 5.6 [extra]",
+          "approvedAt": "2026-12-22T22:28:45.340Z"
+        }
+      ]
     },
     "R599": {
       "status": "APPROVED",
@@ -14936,7 +16842,14 @@
         "instruction.zh.md": "6d425bdb26087b0dfed352e49b0321886d4fa4147e0862b5bff4b152979f8a56",
         "solution-curves.svg": "df15153989fc2850fc681b860f43c593d8bc01a8dde593c4c56584df9c1d4164",
         "solution-curves.zh.svg": "6aae931e1a22808cd44fca282d79778855156c137f4cdcdc1f2e81e9bbca1953"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "Zhishuai Zhang",
+          "agent": "Claude Opus 5.6 [extra]",
+          "approvedAt": "2026-12-22T22:28:45.340Z"
+        }
+      ]
     },
     "R689": {
       "status": "APPROVED",
@@ -14958,7 +16871,14 @@
         "instruction.zh.md": "6d425bdb26087b0dfed352e49b0321886d4fa4147e0862b5bff4b152979f8a56",
         "solution-curves.svg": "94a424cc97a25746b78ef466c1024b0adc0f6ea55a2aae4480e2c1e517914085",
         "solution-curves.zh.svg": "d8cb5969b26c56d43a2aecb45ebed018156473333d9400b997435dac45406260"
-      }
+      },
+      "history": [
+        {
+          "reviewer": "Zhishuai Zhang",
+          "agent": "Claude Opus 5.6 [extra]",
+          "approvedAt": "2026-12-22T22:28:45.340Z"
+        }
+      ]
     },
     "R690": {
       "status": "APPROVED",

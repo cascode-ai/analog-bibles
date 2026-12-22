@@ -74,6 +74,8 @@ for (const book of books) {
         versionedImages: true,
         id,
         reviewStatus: reviews.questions.get(id)?.status ?? "UNREVIEWED",
+        // Who approved it, with which AI and when, newest first; approved questions only.
+        ...(reviews.questions.get(id)?.log && { reviews: reviews.questions.get(id).log }),
         book,
         ...(Object.hasOwn(simulations, id) ? { sim: 1 } : {}),
         level,

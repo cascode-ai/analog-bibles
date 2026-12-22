@@ -97,7 +97,7 @@ test('Study mode keeps solutions hidden until each question is revealed', { time
     await click(hide);
   });
 
-  await t.test('navigation, Focus mode, language changes and reload', async () => {
+  await t.test('navigation, language changes and reload', async () => {
     await click(reveal);
     await click('#next');
     await waitForQuestion('R007');
@@ -105,14 +105,6 @@ test('Study mode keeps solutions hidden until each question is revealed', { time
     await click('#prev');
     await waitForQuestion('R006');
     assert.equal(await hidden(), true);
-    await click('#reader-focus');
-    assert.equal(await b.evaluate('document.body.classList.contains("distraction-free")'), true);
-    assert.equal(await hidden(), true);
-    assert.equal(await visible(reveal), true);
-    await click(reveal);
-    assert.equal(await visible(hide), true);
-    await click(hide);
-    await b.cdp('Input.dispatchKeyEvent', { type: 'keyDown', key: 'f', code: 'KeyF' });
     await click('#lang-switch');
     await waitForQuestion('R006');
     assert.equal(await hidden(), true);
@@ -426,32 +418,6 @@ test('responsive reading context, navigation and bookmarks', { timeout: 120000 }
     assert.notEqual(peekSurface.actual, 'rgba(0, 0, 0, 0)');
     await click('.question-peek button');
     assert.deepEqual(b.errors, []);
-  });
-  await t.test('explicit focus keeps the answer state and provides a desktop directory', async () => {
-    await b.viewport(1440, 960);
-    await b.open('/browse?id=R377&lang=zh');
-    await ready();
-    await click('[data-solution-tab=detailed]');
-    await b.evaluate('document.querySelector(".solution-panel").scrollTop=240');
-    const before = await b.evaluate('document.querySelector(".solution-panel").scrollTop');
-    await click('#reader-focus');
-    await b.evaluate('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
-    assert.equal(await b.evaluate('document.body.classList.contains("distraction-free")'), true);
-    assert.equal(await b.evaluate('getComputedStyle(document.querySelector(".top")).display'), 'none');
-    assert.equal(await b.evaluate('document.querySelector(".solution-panel").scrollTop'), before);
-    await click('#navigation-trigger');
-    assert.equal(await b.evaluate('document.getElementById("navigation-dialog").open'), true);
-    await click('#navigation-done');
-    await b.evaluate('document.activeElement.blur()');
-    await b.cdp('Input.dispatchKeyEvent', {type:'keyDown',key:'f',code:'KeyF'});
-    assert.equal(await b.evaluate('state.distractionFree'), false);
-    assert.equal(await b.evaluate('document.querySelector("#item [data-solution-tab][aria-selected=true]").dataset.solutionTab'), 'detailed');
-    await b.viewport(320, 740);
-    await b.evaluate('state.distractionFree = true; updateReaderFocus()');
-    assert.equal(await b.evaluate('document.documentElement.scrollWidth>innerWidth'), false);
-    assert.equal(await b.evaluate('getComputedStyle(document.querySelector(".toolbar-main")).display'), 'none');
-    assert.equal(await b.evaluate('getComputedStyle(document.getElementById("prev")).display'), 'flex');
-    assert.equal(await b.evaluate('getComputedStyle(document.getElementById("next")).display'), 'flex');
   });
   await t.test('image arrival settles and honors reduced motion', async () => {
     await b.viewport(1440, 900);

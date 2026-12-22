@@ -49,13 +49,9 @@ const STRINGS = {
     shortcutChapter: "Previous / next chapter",
     shortcutSearch: "Focus search",
     shortcutHelp: "Open this help",
-    shortcutFocus: "Toggle distraction-free reading",
-    readerFocus: "Focus mode",
-    readerFocusTitle: "Toggle distraction-free reading (F)",
     shortcutEscape: "Close a dialog or image",
     prev: "Previous question (←)",
     next: "Next question (→)",
-    random: "Random",
     randomTitle: "A random question (R)",
     loading: "Loading…",
     loadFailed: "Failed to load.",
@@ -84,8 +80,8 @@ const STRINGS = {
     focus: "Single question",
     listView: "Scrolling list",
     singleQuestion: "Single question",
-    multipleQuestions: "Multiple questions",
-    readingViewTitle: (focus) => focus ? "Switch to multiple-question browsing" : "Switch to single-question reading",
+    multipleQuestions: "Scroll view",
+    readingViewTitle: (focus) => focus ? "Scroll through many questions on one page" : "Read one question at a time",
     solution: "Solution",
     expandSteps: "Expand all steps",
     collapseStep: "Collapse step",
@@ -112,7 +108,8 @@ const STRINGS = {
     exercise: (e) => `Problem ${e}`,
     chapterNeedsBook: "Pick one book (Razavi, Gray or Allen) to step by chapter",
     detailed: "Detailed solution",
-    studyMode: "Study mode",
+    studyMode: "Hide answers",
+    studyModeTitle: "Answers stay hidden until you reveal them",
     solutionHidden: "Solution hidden.",
     revealSolution: "Reveal solution",
     hideSolution: "Hide solution",
@@ -131,6 +128,11 @@ const STRINGS = {
     downloadImage: "Download original",
     downloadFailed: "Could not download this image.",
     unreviewed: "Unreviewed",
+    reviewed: "Reviewed",
+    reviewer: (name) => `Reviewer: ${name}`,
+    reviewerAi: (model) => ` with ${model}`,
+    reviewCount: (n) => `${n} reviews`,
+    reviewLogNote: "Earlier reviews covered the version at that time.",
     versionUnverified: "Version unverified",
     revisionHistory: "Revision history",
     feedback: "Report a problem",
@@ -200,13 +202,9 @@ const STRINGS = {
     shortcutChapter: "上一章 / 下一章",
     shortcutSearch: "聚焦搜索框",
     shortcutHelp: "打开快捷键说明",
-    shortcutFocus: "切换无干扰阅读",
-    readerFocus: "专注模式",
-    readerFocusTitle: "切换专注阅读 (F)",
     shortcutEscape: "关闭弹窗或图片",
     prev: "上一题 (←)",
     next: "下一题 (→)",
-    random: "随机",
     randomTitle: "随机一道题 (R)",
     loading: "加载中…",
     loadFailed: "加载失败。",
@@ -234,9 +232,9 @@ const STRINGS = {
     earlier: "↑ 显示前面的题",
     focus: "单题阅读",
     listView: "连续浏览",
-    singleQuestion: "单题",
-    multipleQuestions: "多题",
-    readingViewTitle: (focus) => focus ? "切换到多题浏览" : "切换到单题阅读",
+    singleQuestion: "单题阅读",
+    multipleQuestions: "滚动浏览",
+    readingViewTitle: (focus) => focus ? "在一页里连续滚动看多道题" : "一次只看一道题",
     solution: "解答",
     expandSteps: "全部展开",
     collapseStep: "收起这一步",
@@ -263,7 +261,8 @@ const STRINGS = {
     exercise: (e) => `习题 ${e}`,
     chapterNeedsBook: "先选一本书（Razavi、Gray 或 Allen）才能按章跳转",
     detailed: "详细步骤",
-    studyMode: "自学模式",
+    studyMode: "先藏答案",
+    studyModeTitle: "先自己做，答案点开才显示",
     solutionHidden: "答案已隐藏。",
     revealSolution: "揭晓答案",
     hideSolution: "隐藏答案",
@@ -282,6 +281,11 @@ const STRINGS = {
     downloadImage: "下载原图",
     downloadFailed: "图片下载失败。",
     unreviewed: "未审核",
+    reviewed: "已审核",
+    reviewer: (name) => `审核人: ${name}`,
+    reviewerAi: (model) => `, ${model}`,
+    reviewCount: (n) => `共 ${n} 次`,
+    reviewLogNote: "较早的审核针对当时的版本。",
     versionUnverified: "版本未核实",
     revisionHistory: "修订历史",
     feedback: "反馈此题",
@@ -366,7 +370,6 @@ const state = {
   // Browse opens one question at a time (question left, answer right); the
   // scrolling list of cards is the alternative, ?view=list.
   focus: params.get("view") !== "list",
-  distractionFree: false,
   studyMode: params.get("study") === "1" || store.get("ab.studyMode") === "1",
   studyQuestionId: null,
   revealedSolutions: new Set(),
@@ -483,7 +486,7 @@ function closeNavigation() {
 }
 
 function openNavigation(focusSearch = false) {
-  if (!compactNavigation?.matches && !state.distractionFree) {
+  if (!compactNavigation?.matches) {
     setSidebar(false);
     if (focusSearch) $("search").focus();
     return;
@@ -529,7 +532,7 @@ for (const dialog of [navigationDialog, shortcutsDialog]) {
   });
 }
 compactNavigation?.addEventListener("change", () => {
-  if (!compactNavigation.matches && !state.distractionFree && navigationDialog.open) {
+  if (!compactNavigation.matches && navigationDialog.open) {
     closeNavigation();
     $("sidebar-toggle").focus({ preventScroll: true });
   }
@@ -1214,39 +1217,7 @@ function syncUrl() {
   readingView.title = t("readingViewTitle", state.focus);
   readingView.setAttribute("aria-label", readingView.title);
   $("mobile-reading-view").textContent = readingView.textContent;
-  updateReaderFocus();
 }
-
-function updateReaderFocus() {
-  if (!state.focus) state.distractionFree = false;
-  document.body.classList.toggle('distraction-free', state.distractionFree);
-  const button = $('reader-focus');
-  button.hidden = !state.focus;
-  button.textContent = t('readerFocus');
-  button.title = t('readerFocusTitle');
-  button.setAttribute('aria-pressed', String(state.distractionFree));
-}
-
-function toggleReaderFocus() {
-  if (!state.focus) return;
-  const question = document.querySelector('.question-panel');
-  const answer = document.querySelector('.solution-panel');
-  if (!question || !answer) return;
-  const left = question.scrollTop, right = answer.scrollTop;
-  const offset = answer.getBoundingClientRect().top - headerBottom();
-  const bounded = readerBounded(answer);
-  state.distractionFree = !state.distractionFree;
-  updateReaderFocus();
-  requestAnimationFrame(() => {
-    question.scrollTop = left;
-    answer.scrollTop = right;
-    if (!bounded) window.scrollBy(0, answer.getBoundingClientRect().top - headerBottom() - offset);
-    refreshReaderExperience();
-    scheduleSolutionNavigation();
-  });
-}
-
-$('reader-focus').addEventListener('click', toggleReaderFocus);
 
 function solutionHidden(card) {
   return state.studyMode && !state.revealedSolutions.has(card.dataset.qid);
@@ -1348,6 +1319,28 @@ function warmNeighbors(reader, direction) {
   });
 }
 
+// Who approved the question, with which AI and when. More than one approval
+// folds into a list with the newest first.
+function reviewTime(at) {
+  const d = new Date(at), two = (n) => String(n).padStart(2, "0");
+  return `<time datetime="${esc(at)}">${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())} ${two(d.getHours())}:${two(d.getMinutes())}</time>`;
+}
+
+function reviewCredit(q) {
+  if (q.reviewStatus !== "APPROVED") return "";
+  const log = q.reviews ?? [];
+  const row = ({ by, ai, at }) => `[${reviewTime(at)}] ${esc((by ? t("reviewer", by) : t("reviewed")) + (ai ? t("reviewerAi", ai) : ""))}`;
+  const names = [...new Set(log.map((review) => review.by).filter(Boolean))];
+  const body = !log.length ? `<span class="reviewed-by">${t("reviewed")}</span>`
+    : log.length === 1 ? `<span class="reviewed-by">${row(log[0])}</span>`
+    : `<details class="review-log">
+        <summary><span class="reviewed-by">[${reviewTime(log[0].at)}] ${esc(names.length ? t("reviewer", names.join(", ")) : t("reviewed"))} · ${t("reviewCount", log.length)}</span></summary>
+        <ol>${log.map((review) => `<li>${row(review)}</li>`).join("")}</ol>
+        <p>${t("reviewLogNote")}</p>
+      </details>`;
+  return `<footer class="card-foot">${body}</footer>`;
+}
+
 function cardHead(q) {
   const repo = "https://github.com/cascode-ai/analog-bibles";
   const historyUrl = `${repo}/commits/main/${encodeURIComponent(q.book)}/${encodeURIComponent(q.id)}/`;
@@ -1392,7 +1385,7 @@ function cardBody(q) {
           <div class="solution-tablist" role="tablist" aria-label="${esc(t("solution"))}">
             ${["answer", "detailed", "grading"].map((key) => `<button type="button" role="tab" id="${q.id}-tab-${key}" aria-controls="${q.id}-panel-${key}" aria-selected="${key === "answer"}" tabindex="${key === "answer" ? 0 : -1}" data-solution-tab="${key}"${key !== "answer" ? " hidden" : ""}><span class="tab-label">${t(key)}</span>${key === "detailed" ? '<span class="tab-steps"></span>' : ""}</button>`).join("")}
           </div>
-          <button type="button" class="btn feedback-open" aria-haspopup="dialog" aria-controls="feedback-dialog" disabled>${t("feedback")}</button>
+          <button type="button" class="btn feedback-open" title="${esc(t("feedback"))}" aria-haspopup="dialog" aria-controls="feedback-dialog" disabled>${t("feedback")}</button>
           <button type="button" class="btn" data-hide-solution hidden>${t("hideSolution")}</button>
         </div>
         <div class="solution-content" role="tabpanel" id="${q.id}-panel-answer" aria-labelledby="${q.id}-tab-answer" tabindex="-1" data-solution-content="answer" data-print-label="${esc(t("answer"))}">
@@ -1417,7 +1410,8 @@ function cardBody(q) {
         </div>` : ""}
         <div class="solution-content grading" role="tabpanel" id="${q.id}-panel-grading" aria-labelledby="${q.id}-tab-grading" tabindex="-1" data-solution-content="grading" data-print-label="${esc(t("grading"))}" hidden><div class="md"></div></div>
       </section>
-    </div>`;
+    </div>
+    ${reviewCredit(q)}`;
 }
 
 // Fetches a card's question and answer into it; false if the card has since
@@ -1457,6 +1451,7 @@ async function fillCard(el, q) {
   if (versionConfirmed) {
     el.dataset.contentVersion = q.v;
   } else {
+    el.querySelector(".card-foot")?.remove();
     let badge = el.querySelector(".head > .review-status");
     if (!badge) {
       badge = document.createElement("span");
@@ -2585,7 +2580,6 @@ function updatePosition() {
   $("total").textContent = `/ ${num(total)}`;
   const q = state.cards[state.index];
   const byChapter = state.scope !== "random";
-  $("chapter").textContent = q && byChapter ? (state.scope === "all" ? `${bookName(q.book)} · ` : "") + t("chapter", q.ch) : "";
   for (const id of ["prev-ch", "next-ch"]) {
     $(id).disabled = !byChapter || (state.chapter ? !adjacentChapter(id === "prev-ch" ? -1 : 1) : !total);
     $(id).title = byChapter ? t(id === "prev-ch" ? "prevCh" : "nextCh") : t("chapterNeedsBook");
@@ -2777,17 +2771,16 @@ document.addEventListener("click", async (event) => {
       state.focus = true;
     } else state.focus = !state.focus;
     render(state.index);
-  } else if (target.id === "prev-ch") {
-    jumpChapter(-1);
-  } else if (target.id === "next-ch") {
-    jumpChapter(1);
+  } else if (target.id === "prev-ch" || target.id === "next-ch") {
+    closeNavigation();
+    jumpChapter(target.id === "prev-ch" ? -1 : 1);
   } else if (target.id === "prev") {
     go(state.index - 1);
   } else if (target.id === "next") {
     go(state.index + 1);
-  } else if (target.id === "random" || target.id === "mobile-random") {
+  } else if (target.id === "mobile-random") {
     jumpRandom();
-    if (target.id === "mobile-random") closeNavigation();
+    closeNavigation();
   } else if (target.dataset.zoom) {
     event.preventDefault();
     openZoom(target.dataset.zoom, target);
@@ -2863,11 +2856,6 @@ document.addEventListener("keydown", (event) => {
   }
   if (event.target.closest("input, textarea, select, [data-reader-overflow]")) return;
   if (event.target.isContentEditable) return;
-  if (event.key.toLowerCase() === 'f' && state.focus) {
-    event.preventDefault();
-    toggleReaderFocus();
-    return;
-  }
   if (event.key === "ArrowLeft" && event.shiftKey) jumpChapter(-1);
   else if (event.key === "ArrowRight" && event.shiftKey) jumpChapter(1);
   else if (event.key === "ArrowLeft") go(state.index - 1);
