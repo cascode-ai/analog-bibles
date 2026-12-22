@@ -48,6 +48,8 @@ In the $W/L$ row, going from 0.4 V to 0.2 V multiplies $W/L$ by 8 (19.5 → 156)
 - **upper half:** $g_m$ falling as $3I_D/V_{ov}$ for larger overdrives (a hyperbola, 1.5 times the square-law curve), and flattening toward $I_D/(\xi V_T)$ as $V_{ov}$ drops below about 0.12 V;
 - **lower half:** $W/L$ (plotted downward) huge at small overdrive and collapsing as $V_{ov}^{-3}$, more steeply than the square law's $V_{ov}^{-2}$, approaching the axis at large overdrive.
 
+![g_m and W/L versus overdrive at constant I_D](/q/R523/solution-curves.svg)
+
 ### Result
 
 At constant $I_D$, with $\beta = kW/L$:

@@ -47,6 +47,8 @@ Each factor of 8 in $W/L$ (10 → 80 → 640) halves $V_{ov}$ and doubles $g_m$.
 - **upper half:** $g_m$ rising from the origin with a vertical tangent, concave, growing as $(W/L)^{1/3}$, more slowly than the square law's $\sqrt{W/L}$, and finally levelling off below the dashed line $I_D/(\xi V_T)$;
 - **lower half:** $V_{ov}$ coming down from very large values at small $W/L$ and decaying as $(W/L)^{-1/3}$, more slowly than the square law's $(W/L)^{-1/2}$, approaching zero at large $W/L$.
 
+![g_m and overdrive versus W/L at constant I_D](/q/R520/solution-curves.svg)
+
 ### Result
 
 At constant $I_D$, with $\beta \propto W/L$:

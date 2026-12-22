@@ -31,7 +31,7 @@ $$
 
 | $I_D$ (µA) | 10 | 20 | 40 | 80 | 160 | 320 | 640 |
 |---|---|---|---|---|---|---|---|
-| $V_{ov}$ (V), plotted downward | 0.100 | 0.126 | 0.159 | 0.200 | 0.252 | 0.318 | 0.400 |
+| $V_{ov}$ (V), plotted downward | 0.100 | 0.126 | 0.159 | 0.200 | 0.252 | 0.317 | 0.400 |
 | $g_m$ (mS), plotted upward | 0.30 | 0.48 | 0.76 | 1.20 | 1.90 | 3.02 | 4.80 |
 
 From 10 µA to 80 µA to 640 µA (factors of 8), $V_{ov}$ doubles each time (0.1 → 0.2 → 0.4 V) and $g_m$ quadruples (0.3 → 1.2 → 4.8 mS). Each doubling of $I_D$ multiplies $g_m$ by 1.59 (e.g. 0.30 → 0.48 mS).
@@ -41,6 +41,8 @@ From 10 µA to 80 µA to 640 µA (factors of 8), $V_{ov}$ doubles each time (0.1
 - **lower half:** $V_{ov}$ also leaving the origin vertically, concave, growing as $I_D^{1/3}$: it bends over more strongly and becomes flatter than the square law's $\sqrt{I_D}$.
 
 At extremely small currents a real transistor would enter weak inversion ($g_m \approx I_D/(\xi V_T)$), outside the given saturation law; this does not change the shapes over the plotted range.
+
+![g_m and overdrive versus I_D at constant W/L](/q/R521/solution-curves.svg)
 
 ### Step 4 — Why the exponents differ from the square law
 

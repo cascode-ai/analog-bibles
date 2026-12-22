@@ -32,6 +32,8 @@ For example, at $V_{ov} = 0.3$ V: $g_m = 30\times0.09 = 2.7$ mS and $I_D = 10\ti
 - **upper half:** a parabola tangent to the horizontal axis at the origin and curving upward (in place of the square law's straight line);
 - **lower half:** a cubic, also tangent to the axis at the origin, staying close to it for small $V_{ov}$ and then plunging downward ever faster (in place of the square law's parabola).
 
+![g_m and I_D versus overdrive at constant W/L](/q/R519/solution-curves.svg)
+
 ### Step 4 — Relation between the two curves
 
 $$\frac{g_m}{I_D} = \frac{\beta V_{ov}^2}{\beta V_{ov}^3/3} = \frac{3}{V_{ov}},$$
