@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="640" viewBox="0 0 740 640" role="img" aria-labelledby="title desc">
+<title id="title">虚线框的开关电容实现  A544</title>
+<desc id="desc">电容 C1 左极板经 phi1 开关接 x(n)，经 phi2·y 开关接 +0.5VREF，经 phi2·y 反开关接 -0.5VREF；右极板经 phi1 开关接地，经 phi2 开关接运放反相输入。C2 跨接运放，输出 w 送到量化器，y 控制参考开关。下方为 phi1 与 phi2 的不交叠时序。</desc>
+<rect width="740" height="640" fill="#ffffff"/>
+<g font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#243840">
+<text x="94" y="39" font-size="21" font-weight="600">虚线框的开关电容实现  A544</text>
+<text x="94" y="64" font-size="13.5">C<tspan font-size="11" dy="3">1</tspan><tspan dy="-3">​</tspan> = C<tspan font-size="11" dy="3">2</tspan><tspan dy="-3">​</tspan>；φ<tspan font-size="11" dy="3">1</tspan><tspan dy="-3">​</tspan>、φ<tspan font-size="11" dy="3">2</tspan><tspan dy="-3">​</tspan> 不交叠</text>
+<path d="M 128 104 H 540 V 392 H 60 V 104 H 128" fill="none" stroke="#7b8a92" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<text x="70" y="138" text-anchor="start" font-size="14.5" fill="#243840">+0.5V<tspan font-size="11" dy="3">REF</tspan><tspan dy="-3">​</tspan></text>
+<path d="M 74 150 H 156.4 M 193.6 150 H 236" fill="none" stroke="#243840" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="160" cy="150" r="3.6" fill="#ffffff" stroke="#243840" stroke-width="2"/>
+<circle cx="190" cy="150" r="3.6" fill="#ffffff" stroke="#243840" stroke-width="2"/>
+<path d="M 163 148 L 187 136" fill="none" stroke="#243840" stroke-width="2" stroke-linejoin="round"/>
+<text x="175" y="130" text-anchor="middle" font-size="14" fill="#8b4521">φ<tspan font-size="11" dy="3">2</tspan><tspan dy="-3">​</tspan>·y</text>
+<text x="14" y="225" text-anchor="start" font-size="14.5" fill="#243840">x(n)</text>
+<path d="M 48 220 H 156.4 M 193.6 220 H 236" fill="none" stroke="#243840" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="160" cy="220" r="3.6" fill="#ffffff" stroke="#243840" stroke-width="2"/>
+<circle cx="190" cy="220" r="3.6" fill="#ffffff" stroke="#243840" stroke-width="2"/>
+<path d="M 163 218 L 187 206" fill="none" stroke="#243840" stroke-width="2" stroke-linejoin="round"/>
+<text x="175" y="200" text-anchor="middle" font-size="14" fill="#8b4521">φ<tspan font-size="11" dy="3">1</tspan><tspan dy="-3">​</tspan></text>
+<text x="70" y="278" text-anchor="start" font-size="14.5" fill="#243840">−0.5V<tspan font-size="11" dy="3">REF</tspan><tspan dy="-3">​</tspan></text>
+<path d="M 74 290 H 156.4 M 193.6 290 H 236" fill="none" stroke="#243840" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="160" cy="290" r="3.6" fill="#ffffff" stroke="#243840" stroke-width="2"/>
+<circle cx="190" cy="290" r="3.6" fill="#ffffff" stroke="#243840" stroke-width="2"/>
+<path d="M 163 288 L 187 276" fill="none" stroke="#243840" stroke-width="2" stroke-linejoin="round"/>
+<text x="175" y="270" text-anchor="middle" font-size="14" fill="#8b4521">φ<tspan font-size="11" dy="3">2</tspan><tspan dy="-3">​</tspan>·ȳ</text>
+<path d="M 236 150 V 290" fill="none" stroke="#243840" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="236" cy="220" r="3.4" fill="#243840"/>
+<path d="M 236 220 H 276 M 276 203 V 237 M 286 203 V 237 M 286 220 H 348.4" fill="none" stroke="#243840" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="281" y="194" text-anchor="middle" font-size="15" fill="#243840">C<tspan font-size="11" dy="3">1</tspan><tspan dy="-3">​</tspan></text>
+<circle cx="332" cy="220" r="3.4" fill="#243840"/>
+<path d="M 332 220 V 250.4" fill="none" stroke="#243840" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="332" cy="254" r="3.6" fill="#ffffff" stroke="#243840" stroke-width="2"/>
+<circle cx="332" cy="284" r="3.6" fill="#ffffff" stroke="#243840" stroke-width="2"/>
+<path d="M 330 281 L 318 257" fill="none" stroke="#243840" stroke-width="2" stroke-linejoin="round"/>
+<text x="344" y="274" text-anchor="start" font-size="14" fill="#8b4521">φ<tspan font-size="11" dy="3">1</tspan><tspan dy="-3">​</tspan></text>
+<path d="M 332 287.6 V 296" fill="none" stroke="#243840" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 332 296 V 308 M 321 308 H 343 M 325 312.5 H 339 M 329 317 H 335" fill="none" stroke="#243840" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="352" cy="220" r="3.6" fill="#ffffff" stroke="#243840" stroke-width="2"/>
+<circle cx="382" cy="220" r="3.6" fill="#ffffff" stroke="#243840" stroke-width="2"/>
+<path d="M 355 218 L 379 206" fill="none" stroke="#243840" stroke-width="2" stroke-linejoin="round"/>
+<text x="367" y="200" text-anchor="middle" font-size="14" fill="#8b4521">φ<tspan font-size="11" dy="3">2</tspan><tspan dy="-3">​</tspan></text>
+<path d="M 385.6 220 H 416" fill="none" stroke="#243840" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="402" cy="220" r="3.4" fill="#243840"/>
+<path d="M 416 200 V 284 L 480 242 Z" fill="#f4f7f9" stroke="#243840" stroke-width="2" stroke-linejoin="round"/>
+<text x="422" y="225" text-anchor="start" font-size="17" fill="#243840">−</text>
+<text x="422" y="269" text-anchor="start" font-size="17" fill="#243840">+</text>
+<path d="M 416 264 H 402 V 280" fill="none" stroke="#243840" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 402 280 V 292 M 391 292 H 413 M 395 296.5 H 409 M 399 301 H 405" fill="none" stroke="#243840" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 402 220 V 150 H 440 M 440 133 V 167 M 450 133 V 167 M 450 150 H 506 V 242" fill="none" stroke="#243840" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="445" y="125" text-anchor="middle" font-size="15" fill="#243840">C<tspan font-size="11" dy="3">2</tspan><tspan dy="-3">​</tspan></text>
+<path d="M 480 242 H 576" fill="none" stroke="#243840" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="506" cy="242" r="3.4" fill="#243840"/>
+<text x="520" y="234" text-anchor="start" font-size="15.5" fill="#243840">w</text>
+<path d="M 576 222 V 298 L 636 260 Z" fill="#f4f7f9" stroke="#243840" stroke-width="2" stroke-linejoin="round"/>
+<text x="582" y="247" text-anchor="start" font-size="17" fill="#243840">+</text>
+<text x="582" y="283" text-anchor="start" font-size="17" fill="#243840">−</text>
+<path d="M 576 278 H 562 V 294" fill="none" stroke="#243840" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 562 294 V 306 M 551 306 H 573 M 555 310.5 H 569 M 559 315 H 565" fill="none" stroke="#243840" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 636 260 H 690" fill="none" stroke="#243840" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="664" cy="260" r="3.4" fill="#243840"/>
+<text x="698" y="265" text-anchor="start" font-size="15.5" fill="#243840">y</text>
+<text x="604" y="208" text-anchor="middle" font-size="14" fill="#243840">量化器</text>
+<path d="M 664 260 V 366 H 175 V 300" fill="none" stroke="#8b4521" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M 170 308 L 175 299 L 180 308" fill="none" stroke="#8b4521" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="300" y="358" text-anchor="middle" font-size="13.5" fill="#8b4521">y 选择参考电平（1 位 DAC）</text>
+<path d="M 94 446 H 100.6 V 420 H 128.4 V 446 H 182.6 V 420 H 210.4 V 446 H 264.6 V 420 H 292.4 V 446 H 346.6 V 420 H 374.4 V 446 H 428.6 V 420 H 456.4 V 446 H 510.6 V 420 H 538.4 V 446 H 592.6 V 420 H 620.4 V 446 H 676" fill="none" stroke="#354b56" stroke-width="2" stroke-linejoin="round"/>
+<text x="81" y="439" text-anchor="end" font-size="15" fill="#243840">φ<tspan font-size="11" dy="3">1</tspan><tspan dy="-3">​</tspan></text>
+<path d="M 94 488 H 141.6 V 462 H 169.4 V 488 H 223.6 V 462 H 251.4 V 488 H 305.6 V 462 H 333.4 V 488 H 387.6 V 462 H 415.4 V 488 H 469.6 V 462 H 497.4 V 488 H 551.6 V 462 H 579.4 V 488 H 633.6 V 462 H 661.4 V 488 H 676" fill="none" stroke="#354b56" stroke-width="2" stroke-linejoin="round"/>
+<text x="81" y="481" text-anchor="end" font-size="15" fill="#243840">φ<tspan font-size="11" dy="3">2</tspan><tspan dy="-3">​</tspan></text>
+<text x="385" y="511" text-anchor="middle" font-size="14" fill="#243840">时间</text>
+<text x="94" y="544" text-anchor="start" font-size="14" fill="#304853">φ<tspan font-size="11" dy="3">1</tspan><tspan dy="-3">​</tspan>：C<tspan font-size="11" dy="3">1</tspan><tspan dy="-3">​</tspan> 采样 x(n)，积分器保持。</text>
+<text x="94" y="569" text-anchor="start" font-size="14" fill="#304853">φ<tspan font-size="11" dy="3">2</tspan><tspan dy="-3">​</tspan>：左极板接 ±0.5V<tspan font-size="11" dy="3">REF</tspan><tspan dy="-3">​</tspan>，电荷转移到 C<tspan font-size="11" dy="3">2</tspan><tspan dy="-3">​</tspan>：w ← w + (C<tspan font-size="11" dy="3">1</tspan><tspan dy="-3">​</tspan>/C<tspan font-size="11" dy="3">2</tspan><tspan dy="-3">​</tspan>)(x − 0.5V<tspan font-size="11" dy="3">REF</tspan><tspan dy="-3">​</tspan>y)，y = ±1。</text>
+<text x="94" y="594" text-anchor="start" font-size="14" fill="#304853">量化器在 φ<tspan font-size="11" dy="3">2</tspan><tspan dy="-3">​</tspan> 结束、w 稳定后锁存；y 用于下一个 φ<tspan font-size="11" dy="3">2</tspan><tspan dy="-3">​</tspan>，形成一个周期的延迟。</text>
+</g>
+</svg>

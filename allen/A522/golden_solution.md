@@ -12,6 +12,8 @@ Encoder (one valid design). Number the comparators $c_1$ (tap $0.125V_{REF}$, bo
 
 (Bubble-error-tolerant variants, such as 3-input AND gates or a Gray-code ROM, are refinements of the same scheme.)
 
+![Encoder logic diagram with transition detectors and three OR gates](/q/A522/solution-drawing.svg)
+
 ## Grading notes
 
 +2: the reason (2^N codes have only 2^N − 1 transitions, one comparator per transition, thermometer code) and an encoder that gives the correct word for every input with the stated comparator polarity (1 when $V^*_{in}$ is below the tap). Any correct logic is accepted: one-hot detection plus OR/ROM, minimized sum-of-products, inverters followed by a standard thermometer-to-binary encoder, a ones-counter, etc. The solver's own bit naming is fine. +1: correct reason and correct encoder structure but one output equation wrong, or the encoder described only in words (one-hot + ROM) without the gate-level equations. 0: correct reason, but the encoder ignores the comparator polarity and produces the complement or a wrong code; or a correct encoder with no or a wrong reason. −2 (asserted as fact): claims $2^N$ (or $N$) comparators are needed, or an encoder that is clearly wrong (e.g., output bits taken directly from three comparator outputs).

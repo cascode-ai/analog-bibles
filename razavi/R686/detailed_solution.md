@@ -32,6 +32,8 @@ CMOS needs an **n-well mask** (regions for the PMOS devices) and **n+/p+ select 
 
 **10. Passivation — Mask 7 (pad openings).** Deposit a passivation layer over the chip and open the bonding pads.
 
+![Nine cross sections of the NMOS-only two-metal process with the mask used at each step](/q/R686/solution-drawing.svg)
+
 ### Step 4 — The count
 
 | # | Mask | Purpose |

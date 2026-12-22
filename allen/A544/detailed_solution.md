@@ -24,6 +24,8 @@ $$
 
 Each plate of $C_1$ is switched only between voltage sources and ground or virtual ground, so the parasitic capacitances on its plates do not transfer charge to $C_2$: the integrator is parasitic-insensitive.
 
+![Switched-capacitor integrator with 1-bit DAC switches, quantizer and clock phases](/q/A544/solution-drawing.svg)
+
 ### Step 3 — Charge transfer
 
 At the end of $\phi_1$, $C_1$ holds $x$ on its left plate and 0 V on its right plate, so its right-plate charge is $C_1(0-x)=-C_1x$; the integrator holds. During $\phi_2$ the left plate goes to $V_D=\pm0.5V_{REF}$ and the right plate to the virtual ground, so its charge becomes $C_1(0-V_D)=-C_1V_D$. The difference, $C_1(x-V_D)$, must come from the virtual-ground plate of $C_2$, whose charge is $C_2(0-w)$:

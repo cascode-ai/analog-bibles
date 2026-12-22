@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="640" viewBox="0 0 740 640" role="img" aria-labelledby="title desc">
+<title id="title">Encoder for the 3-bit flash ADC  A522</title>
+<desc id="desc">Comparator outputs c1 to c7 enter at the left. Six AND gates with one inverted input and one inverter form h1 to h7, where hn is NOT cn AND c(n+1). Three OR columns form the outputs: MSB from h4 to h7, middle bit from h2, h3, h6 and h7, LSB from h1, h3, h5 and h7.</desc>
+<rect width="740" height="640" fill="#ffffff"/>
+<g font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#243840">
+<text x="94" y="39" font-size="21" font-weight="600">Encoder for the 3-bit flash ADC  A522</text>
+<text x="94" y="64" font-size="13.5">c<tspan font-size="11" dy="3">k</tspan><tspan dy="-3">​</tspan> = 1 when V*<tspan font-size="11" dy="3">in</tspan><tspan dy="-3">​</tspan> &lt; (k/8)V<tspan font-size="11" dy="3">REF</tspan><tspan dy="-3">​</tspan></text>
+<text x="84" y="445" text-anchor="end" font-size="16" fill="#243840">c<tspan font-size="11" dy="3">1</tspan><tspan dy="-3">​</tspan></text>
+<path d="M 94 440 H 150 V 423 H 227.6" fill="none" stroke="#243840" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M 236 397 H 256 A 17 17 0 0 1 256 431 H 236 Z" fill="#f4f7f9" stroke="#243840" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="231.6" cy="423" r="4.2" fill="#ffffff" stroke="#243840" stroke-width="2"/>
+<path d="M 273 414 H 650" fill="none" stroke="#176971" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="300" y="407" text-anchor="start" font-size="15" fill="#176971">h<tspan font-size="11" dy="3">1</tspan><tspan dy="-3">​</tspan></text>
+<text x="326" y="407" text-anchor="start" font-size="14.5" fill="#304853">= c̄<tspan font-size="11" dy="3">1</tspan><tspan dy="-3">​</tspan>c<tspan font-size="11" dy="3">2</tspan><tspan dy="-3">​</tspan></text>
+<text x="84" y="393" text-anchor="end" font-size="16" fill="#243840">c<tspan font-size="11" dy="3">2</tspan><tspan dy="-3">​</tspan></text>
+<path d="M 94 388 H 150 V 371 H 227.6" fill="none" stroke="#243840" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="150" cy="388" r="3.4" fill="#243840"/>
+<path d="M 150 388 V 405 H 236" fill="none" stroke="#243840" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M 236 345 H 256 A 17 17 0 0 1 256 379 H 236 Z" fill="#f4f7f9" stroke="#243840" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="231.6" cy="371" r="4.2" fill="#ffffff" stroke="#243840" stroke-width="2"/>
+<path d="M 273 362 H 650" fill="none" stroke="#176971" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="300" y="355" text-anchor="start" font-size="15" fill="#176971">h<tspan font-size="11" dy="3">2</tspan><tspan dy="-3">​</tspan></text>
+<text x="326" y="355" text-anchor="start" font-size="14.5" fill="#304853">= c̄<tspan font-size="11" dy="3">2</tspan><tspan dy="-3">​</tspan>c<tspan font-size="11" dy="3">3</tspan><tspan dy="-3">​</tspan></text>
+<text x="84" y="341" text-anchor="end" font-size="16" fill="#243840">c<tspan font-size="11" dy="3">3</tspan><tspan dy="-3">​</tspan></text>
+<path d="M 94 336 H 150 V 319 H 227.6" fill="none" stroke="#243840" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="150" cy="336" r="3.4" fill="#243840"/>
+<path d="M 150 336 V 353 H 236" fill="none" stroke="#243840" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M 236 293 H 256 A 17 17 0 0 1 256 327 H 236 Z" fill="#f4f7f9" stroke="#243840" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="231.6" cy="319" r="4.2" fill="#ffffff" stroke="#243840" stroke-width="2"/>
+<path d="M 273 310 H 650" fill="none" stroke="#176971" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="300" y="303" text-anchor="start" font-size="15" fill="#176971">h<tspan font-size="11" dy="3">3</tspan><tspan dy="-3">​</tspan></text>
+<text x="326" y="303" text-anchor="start" font-size="14.5" fill="#304853">= c̄<tspan font-size="11" dy="3">3</tspan><tspan dy="-3">​</tspan>c<tspan font-size="11" dy="3">4</tspan><tspan dy="-3">​</tspan></text>
+<text x="84" y="289" text-anchor="end" font-size="16" fill="#243840">c<tspan font-size="11" dy="3">4</tspan><tspan dy="-3">​</tspan></text>
+<path d="M 94 284 H 150 V 267 H 227.6" fill="none" stroke="#243840" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="150" cy="284" r="3.4" fill="#243840"/>
+<path d="M 150 284 V 301 H 236" fill="none" stroke="#243840" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M 236 241 H 256 A 17 17 0 0 1 256 275 H 236 Z" fill="#f4f7f9" stroke="#243840" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="231.6" cy="267" r="4.2" fill="#ffffff" stroke="#243840" stroke-width="2"/>
+<path d="M 273 258 H 650" fill="none" stroke="#176971" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="300" y="251" text-anchor="start" font-size="15" fill="#176971">h<tspan font-size="11" dy="3">4</tspan><tspan dy="-3">​</tspan></text>
+<text x="326" y="251" text-anchor="start" font-size="14.5" fill="#304853">= c̄<tspan font-size="11" dy="3">4</tspan><tspan dy="-3">​</tspan>c<tspan font-size="11" dy="3">5</tspan><tspan dy="-3">​</tspan></text>
+<text x="84" y="237" text-anchor="end" font-size="16" fill="#243840">c<tspan font-size="11" dy="3">5</tspan><tspan dy="-3">​</tspan></text>
+<path d="M 94 232 H 150 V 215 H 227.6" fill="none" stroke="#243840" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="150" cy="232" r="3.4" fill="#243840"/>
+<path d="M 150 232 V 249 H 236" fill="none" stroke="#243840" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M 236 189 H 256 A 17 17 0 0 1 256 223 H 236 Z" fill="#f4f7f9" stroke="#243840" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="231.6" cy="215" r="4.2" fill="#ffffff" stroke="#243840" stroke-width="2"/>
+<path d="M 273 206 H 650" fill="none" stroke="#176971" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="300" y="199" text-anchor="start" font-size="15" fill="#176971">h<tspan font-size="11" dy="3">5</tspan><tspan dy="-3">​</tspan></text>
+<text x="326" y="199" text-anchor="start" font-size="14.5" fill="#304853">= c̄<tspan font-size="11" dy="3">5</tspan><tspan dy="-3">​</tspan>c<tspan font-size="11" dy="3">6</tspan><tspan dy="-3">​</tspan></text>
+<text x="84" y="185" text-anchor="end" font-size="16" fill="#243840">c<tspan font-size="11" dy="3">6</tspan><tspan dy="-3">​</tspan></text>
+<path d="M 94 180 H 150 V 163 H 227.6" fill="none" stroke="#243840" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="150" cy="180" r="3.4" fill="#243840"/>
+<path d="M 150 180 V 197 H 236" fill="none" stroke="#243840" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M 236 137 H 256 A 17 17 0 0 1 256 171 H 236 Z" fill="#f4f7f9" stroke="#243840" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="231.6" cy="163" r="4.2" fill="#ffffff" stroke="#243840" stroke-width="2"/>
+<path d="M 273 154 H 650" fill="none" stroke="#176971" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="300" y="147" text-anchor="start" font-size="15" fill="#176971">h<tspan font-size="11" dy="3">6</tspan><tspan dy="-3">​</tspan></text>
+<text x="326" y="147" text-anchor="start" font-size="14.5" fill="#304853">= c̄<tspan font-size="11" dy="3">6</tspan><tspan dy="-3">​</tspan>c<tspan font-size="11" dy="3">7</tspan><tspan dy="-3">​</tspan></text>
+<text x="84" y="133" text-anchor="end" font-size="16" fill="#243840">c<tspan font-size="11" dy="3">7</tspan><tspan dy="-3">​</tspan></text>
+<path d="M 94 128 H 150 V 102 H 236" fill="none" stroke="#243840" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="150" cy="128" r="3.4" fill="#243840"/>
+<path d="M 150 128 V 145 H 236" fill="none" stroke="#243840" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M 236 90 L 260 102 L 236 114 Z" fill="#f4f7f9" stroke="#243840" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="264.5" cy="102" r="4.2" fill="#ffffff" stroke="#243840" stroke-width="2"/>
+<path d="M 269 102 H 650" fill="none" stroke="#176971" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="300" y="95" text-anchor="start" font-size="15" fill="#176971">h<tspan font-size="11" dy="3">7</tspan><tspan dy="-3">​</tspan></text>
+<text x="326" y="95" text-anchor="start" font-size="14.5" fill="#304853">= c̄<tspan font-size="11" dy="3">7</tspan><tspan dy="-3">​</tspan></text>
+<path d="M 440 102 V 476" fill="none" stroke="#8b4521" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="440" cy="258" r="5" fill="#8b4521"/>
+<circle cx="440" cy="206" r="5" fill="#8b4521"/>
+<circle cx="440" cy="154" r="5" fill="#8b4521"/>
+<circle cx="440" cy="102" r="5" fill="#8b4521"/>
+<path d="M 416 470 Q 440 482 464 470 Q 462 500 440 514 Q 418 500 416 470 Z" fill="#fbf1ea" stroke="#8b4521" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M 440 514 V 530" fill="none" stroke="#8b4521" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="440" y="548" text-anchor="middle" font-size="15" fill="#8b4521">MSB</text>
+<path d="M 530 102 V 476" fill="none" stroke="#8b4521" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="530" cy="362" r="5" fill="#8b4521"/>
+<circle cx="530" cy="310" r="5" fill="#8b4521"/>
+<circle cx="530" cy="154" r="5" fill="#8b4521"/>
+<circle cx="530" cy="102" r="5" fill="#8b4521"/>
+<path d="M 506 470 Q 530 482 554 470 Q 552 500 530 514 Q 508 500 506 470 Z" fill="#fbf1ea" stroke="#8b4521" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M 530 514 V 530" fill="none" stroke="#8b4521" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="530" y="548" text-anchor="middle" font-size="15" fill="#8b4521">Middle</text>
+<path d="M 620 102 V 476" fill="none" stroke="#8b4521" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="620" cy="414" r="5" fill="#8b4521"/>
+<circle cx="620" cy="310" r="5" fill="#8b4521"/>
+<circle cx="620" cy="206" r="5" fill="#8b4521"/>
+<circle cx="620" cy="102" r="5" fill="#8b4521"/>
+<path d="M 596 470 Q 620 482 644 470 Q 642 500 620 514 Q 598 500 596 470 Z" fill="#fbf1ea" stroke="#8b4521" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M 620 514 V 530" fill="none" stroke="#8b4521" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="620" y="548" text-anchor="middle" font-size="15" fill="#8b4521">LSB</text>
+<text x="94" y="590" text-anchor="start" font-size="14" fill="#304853">The gates on the left find the single transition in the thermometer code. For code 0 every h is 0.</text>
+<text x="94" y="615" text-anchor="start" font-size="14" fill="#304853">Each column on the right is one 4-input OR gate. A dot marks an h line that feeds it.</text>
+</g>
+</svg>
