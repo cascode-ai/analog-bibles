@@ -151,6 +151,8 @@ $$
 
 随着 $T$ 升高，$V_{BE}$ 越来越低于 $E_g/q$，同时 $(4+m)V_T$ 项增大，因此分子的增长比 $T$ 略快。$V_{BE}(T)$ 的这种弯曲正是限制一阶带隙基准（bandgap reference）性能的因素。
 
+![200 K 到 400 K 内 V_BE 的温度系数及 V_BE](/q/R546/solution-curves.zh.svg)
+
 ### 结果
 
 $\partial V_{BE}/\partial T$ 处处为负，其绝对值随温度缓慢增大：

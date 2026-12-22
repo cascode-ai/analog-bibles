@@ -13,6 +13,8 @@ Derivation:
 - In terms of the time skew $\Delta t = \phi_0/(2\pi f_H)$: $t_2 - t_1 = (1/f_H - \Delta t)\,f_H/(f_H - f_L)$.
 - For comparison, raising the frequency (as in the figure) needs only $\phi_0$ of phase gain.
 
+![V_CK, V_out and V_cont when the VCO is slowed between t_1 and t_2](/q/R649/solution-curves.svg)
+
 ## Grading notes
 
 +2: $t_2 - t_1 = (2\pi - \phi_0)/[2\pi(f_H - f_L)]$ or an equivalent form, with the reasoning that a lower frequency makes the VCO slip back until its edges meet the next reference edges (total lag 2π). Also needed: a correct description of the redrawn waveforms ($V_{cont}$ stepped down between $t_1$ and $t_2$, a longer VCO period, edges drifting later until they coincide with $V_{CK}$ edges). +1: correct time with a sketchy or partly missing waveform description. 0: right reasoning with a 2π (Hz versus rad/s) conversion slip in the result, or correct waveforms with the time left undetermined. -2 (asserted as fact): $t_2 - t_1 = \phi_0/[2\pi(f_H - f_L)]$ (treating the lower frequency as removing the lag directly), a claim that lowering the frequency cannot align the phases, or waveforms with a shorter VCO period between $t_1$ and $t_2$.

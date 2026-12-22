@@ -151,6 +151,8 @@ With $T$ from 200 to 400 K on the horizontal axis and the TC (about âˆ’1.35 to â
 
 As $T$ rises, $V_{BE}$ falls further below $E_g/q$ while the $(4+m)V_T$ term grows, so the numerator grows slightly faster than $T$. This curvature of $V_{BE}(T)$ is what limits first-order bandgap references.
 
+![Temperature coefficient of V_BE and V_BE itself from 200 K to 400 K](/q/R546/solution-curves.svg)
+
 ### Result
 
 $\partial V_{BE}/\partial T$ is negative everywhere and its magnitude grows slowly with temperature:

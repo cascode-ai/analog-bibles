@@ -86,6 +86,8 @@ $$Z_{in} = 2R_0\ \Big\|\ \left[\frac{2}{G_{m1}G_{m2}R_0} + s\,\frac{2C_1}{G_{m1}
 
 反馈使 $Z_{in}$ 除以 $1 + T(s)$，而 $T(s)$ 在 $1/(R_0C_1)$ 以上以 20 dB/dec 的速率下降，因此 $Z_{in}$ 逐渐回升到开环值 $2R_0$。
 
+![对数坐标下 Z_in 幅值随频率的变化](/q/R405/solution-curves.zh.svg)
+
 ### 结果
 
 $$Z_{in} = \frac{2R_0\,(1 + sR_0C_1)}{1 + G_{m1}G_{m2}R_0^2 + sR_0C_1} = 2R_0\ \Big\|\ \left[\frac{2}{G_{m1}G_{m2}R_0} + s\,\frac{2C_1}{G_{m1}G_{m2}}\right]$$

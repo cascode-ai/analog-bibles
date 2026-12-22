@@ -60,6 +60,8 @@ With $T$ horizontal, the curve is a branch of the hyperbola $y = -C/T$ with $C =
 - it rises with slope $+C/T^2$ (2.4 nV/K³ at 300 K) and is concave down, since the second derivative of $-C/T$ is $-2C/T^3 < 0$;
 - toward $T \to 0$ it would diverge to $-\infty$, but the model applies only over the normal operating range.
 
+![Second derivative of V_BE versus temperature](/q/R547/solution-curves.svg)
+
 ### Step 4 — What the result means: curvature of $V_{BE}(T)$
 
 $V_{BE}(T)$ is **concave down**: its slope, already about −1.5 mV/K, becomes slightly more negative as temperature rises. Over 100 K near room temperature the slope changes by roughly $0.72\ \mu\mathrm{V/K^2}\times100\ \mathrm{K} \approx 0.07$ mV/K, about 5 %.

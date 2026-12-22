@@ -64,6 +64,8 @@ $$t_2 - t_1 = \frac{1 - 0.25}{1 - 0.8} = 3.75, \qquad t_2 = 6.0 .$$
 
 After $t = 6$ the VCO edges fall at 7, 8, 9, …, exactly on the reference edges. Over the interval the reference completes 3.75 cycles and the VCO 3.0, i.e. $0.75 = 1 - \phi_0/2\pi$ fewer.
 
+![V_CK, V_out and V_cont when the VCO is slowed between t_1 and t_2](/q/R649/solution-curves.svg)
+
 ### Result
 
 With the VCO frequency lowered from $f_H$ to $f_L$, the VCO's lag grows from $\phi_0$ at the rate $2\pi(f_H - f_L)$. The edges first realign when the lag reaches one full cycle ($2\pi$), so the minimum interval is

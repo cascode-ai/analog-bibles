@@ -86,6 +86,8 @@ Normalized example with $G_{m1}G_{m2}R_0^2 = 99$ (plateaus a factor of 100 apart
 
 The feedback lowers $Z_{in}$ by $1 + T(s)$, and $T(s)$ falls at 20 dB/dec above $1/(R_0C_1)$, so $Z_{in}$ climbs back toward the open-loop $2R_0$.
 
+![Magnitude of Z_in versus frequency on log axes](/q/R405/solution-curves.svg)
+
 ### Result
 
 $$Z_{in} = \frac{2R_0\,(1 + sR_0C_1)}{1 + G_{m1}G_{m2}R_0^2 + sR_0C_1} = 2R_0\ \Big\|\ \left[\frac{2}{G_{m1}G_{m2}R_0} + s\,\frac{2C_1}{G_{m1}G_{m2}}\right]$$
