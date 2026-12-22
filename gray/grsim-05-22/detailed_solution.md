@@ -41,7 +41,7 @@ $$
 \left(\frac WL\right)_2=\frac{2(1\ \mathrm{mA}+3.3\ \mu\mathrm A)}{(57.5\ \mu\mathrm{A/V^2})(0.2080\ \mathrm V)^2}=807 .
 $$
 
-The large size is forced by the body effect: $|V_t|$ rises by 0.51 V and leaves only 0.21 V of overdrive. Without it, $(W/L)_2$ would come out near 200 and the stage would clip well before −1 V.
+The large size is forced by the body effect: $|V_t|$ rises by 0.51 V and leaves only 0.21 V of overdrive. Without it, $(W/L)_2$ would come out near 67 and the stage would clip well before −1 V.
 
 ### Step 4 — Size $M_4$, $M_5$ for 100-µA idling with minimum area
 
@@ -49,16 +49,16 @@ At $V_o=0$ both output devices carry 100 µA with $V_{SB1}=V_{BS2}=2.5$ V:
 
 $$
 V_{GS1}=\underbrace{0.855}_{V_{t1}}+\sqrt{\frac{2(100\ \mu\mathrm A)}{(127\ \mu)(58.3)}}=0.855+0.164=1.019\ \mathrm V,\qquad
-V_{SG2}=1.102+0.066=1.167\ \mathrm V .
+V_{SG2}=\underbrace{1.1015}_{|V_{t2}|}+\sqrt{\frac{2(100\ \mu\mathrm A)}{(57.5\ \mu)(807)}}=1.1015+0.0657=1.167\ \mathrm V .
 $$
 
-So the diode pair at 10 µA must drop $V_{GS4}+V_{SG5}=2.186$ V. Their common source $S$ sits at $V_{GS1}-V_{GS4}\approx+0.06$ V, giving $V_{t4}=0.858$ V and $|V_{t5}|=1.094$ V; the overdrives must therefore sum to $C=0.235$ V. Minimizing $(W/L)_4+(W/L)_5=\dfrac{2I}{k_n'V_{ov4}^2}+\dfrac{2I}{k_p'V_{ov5}^2}$ subject to $V_{ov4}+V_{ov5}=C$ (set the derivative with respect to $V_{ov4}$ to zero):
+So the diode pair at 10 µA must drop $V_{GS4}+V_{SG5}=2.1865$ V ($\approx 2.186$ V). Their common source $S$ sits at $V_{GS1}-V_{GS4}\approx+0.060$ V, giving $V_{t4}=0.858$ V and $|V_{t5}|=1.094$ V; the overdrives must therefore sum to $C=0.2345$ V. Minimizing $(W/L)_4+(W/L)_5=\dfrac{2I}{k_n'V_{ov4}^2}+\dfrac{2I}{k_p'V_{ov5}^2}$ subject to $V_{ov4}+V_{ov5}=C$ (set the derivative with respect to $V_{ov4}$ to zero):
 
 $$
-\frac{1}{k_n'V_{ov4}^3}=\frac{1}{k_p'V_{ov5}^3}\;\Rightarrow\;\frac{V_{ov5}}{V_{ov4}}=\left(\frac{k_n'}{k_p'}\right)^{1/3}=1.303 .
+\frac{1}{k_n'V_{ov4}^3}=\frac{1}{k_p'V_{ov5}^3}\;\Rightarrow\;\frac{V_{ov5}}{V_{ov4}}=\left(\frac{k_n'}{k_p'}\right)^{1/3}=1.302 .
 $$
 
-This gives $V_{ov4}=0.102$ V, $V_{ov5}=0.133$ V, and
+This gives $V_{ov4}=0.1018$ V, $V_{ov5}=0.1326$ V, and
 
 $$
 \left(\frac WL\right)_4=15.2,\qquad\left(\frac WL\right)_5=19.8 .
@@ -105,7 +105,7 @@ Vin vi 0 -1.72
 |---|---|---|
 | $V_i$ for $V_o=0$ | $-2.5+0.7+0.079=-1.721$ V | −1.7224 V |
 | Idling current in $M_1$, $M_2$ | 100 µA | 117 µA |
-| Node $S$, node $A$ at $V_o=0$ | 0.060 V, 1.019 V | 0.060 V, 1.018 V |
+| Node $S$, node $A$ at $V_o=0$ | 0.060 V, 1.019 V | 0.059 V, 1.017 V |
 | Positive limit | +1.0 V | +1.09 V |
 | Negative limit | −1.0 V | −1.05 V |
 | Gain at $V_o=0$ | — | −180 |
