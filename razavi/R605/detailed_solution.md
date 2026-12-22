@@ -71,6 +71,8 @@ falls as $1/I$: improving both *together* is paid for with power.
 
 **Headroom.** With $R_D$ fixed, raising $I$ lowers the drain bias $V_{DD} - IR_D$ while $V_{ov}$ grows, so eventually $V_{DS}$ falls below $V_{ov}$ plus the output swing and the transistor leaves saturation. The gain $g_mR_D \propto \sqrt I$ also grows, enlarging the output swing for the fixed $V_m$ and tightening this limit.
 
+![Normalized THD, power and input-referred noise versus I](/q/R605/solution-curves.svg)
+
 ### Result
 
 At fixed $W/L$ and $R_D$, increasing $I$ raises both $V_{ov} \propto \sqrt I$ and $g_m \propto \sqrt I$:
