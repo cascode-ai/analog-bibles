@@ -8,7 +8,7 @@ $\eta = \dfrac{V_p}{2(V_{DD}-V_{SS})} = \dfrac{V_p}{4V_{DD}}$.
 
 The maximum possible efficiency is 25%, reached when the output swings to the rails ($V_p = (V_{DD}-V_{SS})/2 = V_{DD}$), the same as a Class A amplifier.
 
-- Supply power: M1's drain current is $I_Q + i_L$, whose average is $I_Q$, and M2 sinks $I_Q$, so the supplies deliver $(V_{DD}-V_{SS})I_Q$; the load receives $V_p^2/(2R_L)$.
+- Supply power: with the external load resistor $R_L$ (not shown in [Fig. 1]) connected from $v_{OUT}$ to ground carrying $i_L = i_{OUT} = v_{OUT}/R_L$, M1's drain current is $I_Q + i_L$, whose average is $I_Q$, and M2 sinks $I_Q$, so the supplies deliver $(V_{DD}-V_{SS})I_Q$; the load receives $V_p^2/(2R_L)$.
 - Practical refinement: if the gate of M1 cannot be driven above $V_{DD}$, the top of the swing is limited to $V_{DD} - V_{GS1} = V_{DD} - V_{T1} - V_{ON1}$ (the bottom limit $V_{SS}+V_{DS2(sat)}$ ≈ $V_{SS}$ is less restrictive), so $\eta_{max} \approx (V_{DD}-V_{GS1})/(4V_{DD})$: about 20% for ±5 V (21.5% from the 0.7-V threshold drop alone, a little less with M1's overdrive). The body effect (neglected here) lowers it further.
 
 ## Grading notes

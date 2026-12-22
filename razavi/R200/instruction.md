@@ -1,1 +1,1 @@
-Assuming that all the transistors in the circuit of Fig. 4.44(d) are saturated and $\lambda \neq 0$, calculate the small-signal differential voltage gain of the circuit.
+Assuming that the circuit of Fig. 4.44(d) is symmetric ($M_1 = M_2$, $M_3 = M_4$, and $R_1 = R_2$), all the transistors are saturated, and $\lambda \neq 0$, calculate the small-signal differential voltage gain of the circuit.

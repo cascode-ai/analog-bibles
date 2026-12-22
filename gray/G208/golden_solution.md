@@ -11,4 +11,4 @@ $v_o/v_i \approx -69.5$.
 
 ## Grading notes
 
-+2: −69.5 (±4%), with the current division between $R_B$ and $r_{\pi2}$ and the larger $r_{\pi1}$ handled. +1: $Q_1$'s collector current omitted (−68.7) or a small slip. 0: correct method, arithmetic error. −2 (asserted as fact): bleed resistor ignored in the small-signal circuit (giving −49 with the old bias or ≈ −88 with the new one), or $R_S$ ignored.
++2: −69.5 (±4%), with both collector currents counted, the current division between $R_B$ and $r_{\pi2}$ included, and $r_{\pi1} = 52\ \mathrm{k\Omega}$ (from $I_{C1} = 50\ \mu\mathrm{A}$) handled. +1: $Q_1$'s collector current omitted (−68.7) or a small slip. 0: correct method, arithmetic error. −2 (asserted as fact): bleed resistor ignored in the small-signal circuit (giving −49 with the old bias or ≈ −74 with the new one), or $R_S$ ignored.

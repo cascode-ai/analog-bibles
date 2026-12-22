@@ -27,4 +27,4 @@ $$
 I_{REF}=\tfrac12\beta(V_{GS1}-V_{TH})^2(1+\lambda V_{GS1}),\qquad
 I_1=\tfrac12\beta_4(V_{GS4}-V_{TH})^2[1+\lambda(V_{DD}-V_{G3})].
 $$
-由此得 $V_{GS1}=V_{GS0}=0.88515\ \mathrm V$、$V_{GS4}=0.71250\ \mathrm V$、$V_{G3}=1.05779\ \mathrm V$。对 $M_2$ 漏节点，令 $M_2$ 和 $M_3$ 的平方律电流相等，其中 $V_{GS3}=V_{G3}-V_{DS2}$、$V_{DS3}=2\ \mathrm V-V_{DS2}$。解得 $V_{DS2}=0.18588\ \mathrm V$，略高于 $V_{ov2}=0.18515\ \mathrm V$。$M_3$、$M_4$ 的漏源电压也高于各自过驱动。所得 $I_{out}=93.576\ \mu\mathrm A$，验证此偏置下电流偏低 $6.42\%$。
+由此得 $V_{GS1}=V_{GS0}=0.88515\ \mathrm V$、$V_{GS4}=0.71250\ \mathrm V$、$V_{G3}=1.05779\ \mathrm V$。对 $M_2$ 漏节点（$M_3$ 源极），令 $M_2$ 和 $M_3$ 的平方律电流相等，其中 $V_{GS3}=V_{G3}-V_{DS2}$、$V_{DS3}=2\ \mathrm V-V_{DS2}$。解得 $V_{DS2}=0.18588\ \mathrm V$，略高于 $V_{ov2}=0.18515\ \mathrm V$。$M_3$、$M_4$ 的漏源电压也高于各自过驱动。所得 $I_{out}=93.576\ \mu\mathrm A$，验证此偏置下电流偏低 $6.42\%$。

@@ -4,7 +4,7 @@
 
 ### 第 1 步 — 输送给负载的功率
 
-负载电流为 $i_L=v_{OUT}/R_L=(V_p/R_L)\sin\omega t$，负载平均功率为
+图外负载电阻 $R_L$（[图 1] 中未示出）接在输出端 $v_{OUT}$ 与地之间，负载电流为 $i_L = i_{OUT} = v_{OUT}/R_L = (V_p/R_L)\sin\omega t$，负载平均功率为
 
 $$
 P_{R_L}=\frac{1}{T}\int_0^T\frac{v_{OUT}^2}{R_L}\,dt=\frac{V_p^2}{2R_L}.

@@ -2,7 +2,7 @@
 
 ## Reference answer
 
-With current mirrors replacing the I→I stage, M4 and M5 become diode-connected NMOS loads for M1 and M2; M4 is mirrored by M7 (drain to the output node), and M5 is mirrored by M6 (drain into the diode side M8/M10 of the PMOS cascode mirror, which mirrors it to the output through M9/M11). The output current is $i_{out} = B g_{m1}v_{id}$, B being the mirror ratio $(W/L)_7/(W/L)_4 = (W/L)_6/(W/L)_5$. (The other pairing, M4→M6 and M5→M7, works equally, with the output polarity reversed.)
+With current mirrors replacing the I→I stage, M4 and M5 become diode-connected NMOS loads for M1 and M2; M4 is mirrored by M7 (drain to the output node), and M5 is mirrored by M6 (drain into the diode side M8/M10 of the PMOS cascode mirror, which mirrors it to the output through M9/M11). Taking $v_+$ at the gate of M1 and $v_-$ at the gate of M2 ($v_{id} = v_+ - v_-$), which matches the left-hand terminal labels and the actual polarity of the folded-cascode circuit in [Fig. 1] (the −/+ markings inside the equivalent op-amp symbol on the right of the original figure are swapped), the output current is $i_{out} = B g_{m1}v_{id}$, $B$ being the mirror ratio $(W/L)_7/(W/L)_4 = (W/L)_6/(W/L)_5$. (The other pairing, M4→M6 and M5→M7, works equally, with the output polarity reversed.)
 
 Gain: the output node sees $r_{ds7}$ of the simple NMOS mirror output in parallel with the cascode PMOS output ($\approx g_{m9}r_{ds9}r_{ds11}$), so $R_{out} \approx r_{ds7}$ and $A_v \approx Bg_{m1}r_{ds7} = \dfrac{Bg_{m1}}{\lambda_N I_7} = \dfrac{2g_{m1}}{\lambda_N I_3}$ (with $I_7 = BI_3/2$): a single-stage ($g_m r_{ds}$-level) gain; the cascoded PMOS side cannot raise it because the resistances are in parallel.
 

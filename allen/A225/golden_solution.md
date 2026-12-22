@@ -10,7 +10,7 @@ Others (square law, λ neglected in the large-signal calculation, which is the c
 - C2 = C4 = $V_{DD}-V_T$ (load current going to zero as the follower cuts off); C6 = $V_{DD}$ for any $V_{BP}$ (the follower cuts off and the p-channel source pulls the output to $V_{DD}$).
 So Circuit 1 alone has the lowest $v_o(\max)$.
 
-With finite λ: at $v_{in} = V_{DD}$, $v_o = V_{DD}/2$ both n-devices of C5 have equal $V_{DS}$, so C5 < $V_{DD}/2$ only if $V_{BN} > V_{DD}/2$. Combining this with the Circuit 2 current bound (including λ, with $\lambda_P = 2\lambda_N$) shows that this requires $\lambda_N \ge 1/(2V_T)$ (e.g. ≥ 0.7 V⁻¹ for $V_T$ = 0.7 V), far outside any strong-inversion device; for realistic λ, Circuit 1 remains the unique answer. (Level-1 check, $V_{DD}$ = 3 V, $V_T$ = 0.7 V, $\lambda_N$ = 0.05 V⁻¹, $V_{BN}$ at the largest common current: C1 1.50 V, C3 1.62 V, C5 1.69 V, C4 2.30 V, C2 and C6 at the rail.)
+With finite λ: at $v_{in} = V_{DD}$, $v_o = V_{DD}/2$ both n-devices of C5 have equal $V_{DS}$, so C5 < $V_{DD}/2$ only if $V_{BN} > V_{DD}/2$. Combining this with the Circuit 2 current bound (including λ, with $\lambda_P = 2\lambda_N$) shows that this requires $\lambda_N \ge 1/(2V_T)$ (e.g. ≥ 0.7 V⁻¹ for $V_T$ = 0.7 V), far outside any strong-inversion device; for realistic λ, Circuit 1 remains the unique answer. Level-1 check ($V_{DD} = 3$ V, $V_T = 0.7$ V, $\lambda_N = 0.05\ \mathrm{V^{-1}}$, bulk tied to source, $V_{BN} = 1.298$ V at the largest saturated common current): C1 1.50 V, C3 1.62 V, C5 1.70 V, C2 and C4 2.30 V ($V_{DD}-V_T$), C6 3.00 V ($V_{DD}$).
 
 ## Grading notes
 

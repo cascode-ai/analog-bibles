@@ -4,11 +4,11 @@
 
 ### Model and conditions
 
-Use the low-frequency saturation model. The drain-to-source current increment is $i_d=g_m v_{gs}+v_{ds}/r_O$, with bulks and supply at ac ground. Exchanging the halves reverses the differential-mode increments. The common source node stays in place under this exchange, so its small-signal voltage is zero and there is no small-signal drop across the tail transistor's output resistance.
+Use the low-frequency saturation model. The drain-to-source current increment is $i_d=g_m v_{gs}+v_{ds}/r_O$, with bulks and supply at ac ground. By symmetry ($M_1 = M_2$, $M_3 = M_4$, and $R_1 = R_2$), exchanging the halves reverses the differential-mode increments. The common source node stays in place under this exchange, so its small-signal voltage is zero and there is no small-signal drop across the tail transistor's output resistance.
 
 ### Step 1 — Half circuit and KCL
 
-Call the left output (drains of $M_1$, $M_3$) X, the right output Y, the junction of $R_1$ and $R_2$ (the PMOS gates) N and the common source node of $M_1$, $M_2$ P. Apply $v_{in1} = +v_d/2$, $v_{in2} = -v_d/2$ with $v_d = v_{in1} - v_{in2}$; by symmetry $v_Y = -v_X$ and P is a virtual ground. The gates draw no current, so the currents in $R_1$ and $R_2$ are equal:
+Call the left output (drains of $M_1$, $M_3$) X, the right output Y, the junction of $R_1$ and $R_2$ (the PMOS gates) N and the common source node of $M_1$, $M_2$ P. Apply $v_{in1} = +v_d/2$, $v_{in2} = -v_d/2$ with $v_d = v_{in1} - v_{in2}$; by symmetry $v_Y = -v_X$ and P is a virtual ground. The gates draw no current, so the currents in $R_1$ and $R_2$ are equal; with $R_1 = R_2$:
 
 $$\frac{v_X - v_N}{R_1} = \frac{v_N - v_Y}{R_1}\quad\Longrightarrow\quad v_N = \frac{v_X + v_Y}{2} = 0 .$$
 
