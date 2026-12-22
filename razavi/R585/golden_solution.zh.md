@@ -6,3 +6,5 @@
 3. 从 $t_1$ 到 $t_1 + \Delta t$（$S_1$ 仍导通）：对于 P 点的变化，电路是一个反相放大器，因此 $V_{out} = \Delta V_2 - (C_1/C_2)[V_{in}(t) - V_{in0}]$。对于插图中上升的输入，$V_{out}$ 斜坡下降。
 4. $S_1$ 在 $t_1 + \Delta t$ 时刻关断：其与输入相关的沟道电荷（channel charge）和栅极馈通使 $V_P$ 降低 $\Delta V_P$，因此 $V_{out}$ 向上跳变 $(C_1/C_2)\Delta V_P$。随后在 Δt 时间内保持平坦，因为 P 处于浮空状态且 X 上的电荷守恒。
 5. $S_3$ 在 $t_1 + 2\Delta t$ 时刻导通：P 被拉到 0 V。$S_3$ 的沟道电荷及其上升栅极的馈通由地提供，至多引起一个短暂的毛刺（glitch）。随着放大器的建立（或压摆），$V_{out}$ 变化 $(C_1/C_2)[V_{in}(t_1 + \Delta t) - \Delta V_P]$，到达最终值 $(C_1/C_2)V_{in0} + \Delta V_2$。
+
+![输出波形及开关时序、V_in](/q/R585/solution-waveform.zh.svg)

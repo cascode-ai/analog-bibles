@@ -8,6 +8,8 @@ Sketch: a staircase with one step per 10-ns clock cycle, 10 steps per 100-ns inp
 
 Exact discrete-time check: $|H| = (C_1/C_2)/|1 - e^{-j\omega T}| = 1/[2\sin(\pi/10)] = 1.62$, giving 0.81 V.
 
+![Staircase integrator output with V_in](/q/R588/solution-waveform.svg)
+
 ## Grading notes
 
 +2: $R_{eq}$ = 10 kΩ and an amplitude of ≈ 0.8 V (0.75–0.85 V), with a staircase of 10 steps per input cycle and a 90° shift from the (inverted) integration; any dc level stated as set by the initial conditions is accepted. +1: amplitude right with an incomplete sketch (no staircase or no phase). 0: right $R_{eq}$ and formula with an arithmetic slip. -2 (asserted as fact): the circuit treated as an amplifier of gain $C_1/C_2$ (amplitude 0.5 V), a 2π error (≈ 5 V), or $R_{eq} = f_{CK}/C_1$ or $1/(2\pi C_1f_{CK})$.

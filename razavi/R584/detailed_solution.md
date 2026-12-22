@@ -95,6 +95,8 @@ $$
 
 The output is a train of 10-ns-wide rectangular pulses, one every 20 ns, returning to zero in between: a **return-to-zero** sample-and-hold waveform. Each flat pulse top equals the input at the start of that pulse (the end of the preceding sampling phase), so the tops follow the sine (0 to 1 V, period 100 ns). In a real circuit the op amp must slew and settle at each pulse edge, so the output is valid only near the end of each hold phase.
 
+![Return-to-zero sample-and-hold output with V_in](/q/R584/solution-waveform.svg)
+
 ### Result
 
 $V_{out}$ is a **return-to-zero** sample-and-hold waveform with unity, noninverting gain:

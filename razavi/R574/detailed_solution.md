@@ -86,6 +86,8 @@ Plot $g_{m1}$ (0 to about 13 mS) against $t$ (0 to a few ns):
 
 On a plot of $1/g_{m1}$ the same information is a straight line starting at 81 Ω with slope $1/(2C_H) = 0.5\ \Omega/\mathrm{ps}$. Because this resistance grows without bound, no single time constant describes the charging.
 
+![g_m1 versus time after the clock edge](/q/R574/solution-waveform.svg)
+
 ### Result
 
 $$g_{m1}(t) = \beta\left(V_{DD} - V_{out} - V_{TH}\right) = \frac{g_{m0}}{1 + t/\tau_0},$$

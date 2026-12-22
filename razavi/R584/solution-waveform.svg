@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="500" viewBox="0 0 740 500" role="img" aria-labelledby="title desc">
+<title id="title">Return-to-zero sample-and-hold output  R584</title>
+<desc id="desc">The input is a 10-MHz sine from 0 to 1 V. The output is zero in each sampling phase and holds 0.794, 0.976, 0.500, 0.024 and 0.206 V in the hold phases, repeating every 100 ns.</desc>
+<rect width="740" height="500" fill="#ffffff"/>
+<g font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#243840">
+<text x="94" y="39" font-size="21" font-weight="600">Return-to-zero sample-and-hold output  R584</text>
+<text x="94" y="64" font-size="13.5">10-MHz input, 50-MHz clock, 50% duty cycle</text>
+<path d="M 94 114 L 94.0 90 L 143.5 90 L 143.5 114 L 193.0 114 L 193.0 90 L 242.5 90 L 242.5 114 L 292.0 114 L 292.0 90 L 341.5 90 L 341.5 114 L 391.0 114 L 391.0 90 L 440.5 90 L 440.5 114 L 490.0 114 L 490.0 90 L 539.5 90 L 539.5 114 L 589.0 114 L 589.0 90 L 638.5 90 L 638.5 114 L 688.0 114" fill="none" stroke="#354b56" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="81" y="107" text-anchor="end" font-size="15" fill="#243840">Sample</text>
+<rect x="143.5" y="140" width="49.5" height="236" fill="#f3f6f8"/>
+<rect x="242.5" y="140" width="49.5" height="236" fill="#f3f6f8"/>
+<rect x="341.5" y="140" width="49.5" height="236" fill="#f3f6f8"/>
+<rect x="440.5" y="140" width="49.5" height="236" fill="#f3f6f8"/>
+<rect x="539.5" y="140" width="49.5" height="236" fill="#f3f6f8"/>
+<rect x="638.5" y="140" width="49.5" height="236" fill="#f3f6f8"/>
+<line x1="94.0" y1="376" x2="94.0" y2="381" stroke="#354b56" stroke-width="1"/>
+<text x="94.0" y="398" text-anchor="middle" font-size="15" fill="#243840">0</text>
+<line x1="193.0" y1="140" x2="193.0" y2="376" stroke="#e3e9ed" stroke-width="1"/>
+<line x1="193.0" y1="376" x2="193.0" y2="381" stroke="#354b56" stroke-width="1"/>
+<text x="193.0" y="398" text-anchor="middle" font-size="15" fill="#243840">20</text>
+<line x1="292.0" y1="140" x2="292.0" y2="376" stroke="#e3e9ed" stroke-width="1"/>
+<line x1="292.0" y1="376" x2="292.0" y2="381" stroke="#354b56" stroke-width="1"/>
+<text x="292.0" y="398" text-anchor="middle" font-size="15" fill="#243840">40</text>
+<line x1="391.0" y1="140" x2="391.0" y2="376" stroke="#e3e9ed" stroke-width="1"/>
+<line x1="391.0" y1="376" x2="391.0" y2="381" stroke="#354b56" stroke-width="1"/>
+<text x="391.0" y="398" text-anchor="middle" font-size="15" fill="#243840">60</text>
+<line x1="490.0" y1="140" x2="490.0" y2="376" stroke="#e3e9ed" stroke-width="1"/>
+<line x1="490.0" y1="376" x2="490.0" y2="381" stroke="#354b56" stroke-width="1"/>
+<text x="490.0" y="398" text-anchor="middle" font-size="15" fill="#243840">80</text>
+<line x1="589.0" y1="140" x2="589.0" y2="376" stroke="#e3e9ed" stroke-width="1"/>
+<line x1="589.0" y1="376" x2="589.0" y2="381" stroke="#354b56" stroke-width="1"/>
+<text x="589.0" y="398" text-anchor="middle" font-size="15" fill="#243840">100</text>
+<line x1="688.0" y1="140" x2="688.0" y2="376" stroke="#e3e9ed" stroke-width="1"/>
+<line x1="688.0" y1="376" x2="688.0" y2="381" stroke="#354b56" stroke-width="1"/>
+<text x="688.0" y="398" text-anchor="middle" font-size="15" fill="#243840">120</text>
+<line x1="94" y1="364.0" x2="688" y2="364.0" stroke="#e3e9ed" stroke-width="1"/>
+<line x1="89" y1="364.0" x2="94" y2="364.0" stroke="#354b56" stroke-width="1"/>
+<text x="81" y="369.0" text-anchor="end" font-size="15" fill="#243840">0</text>
+<line x1="94" y1="314.0" x2="688" y2="314.0" stroke="#e3e9ed" stroke-width="1"/>
+<line x1="89" y1="314.0" x2="94" y2="314.0" stroke="#354b56" stroke-width="1"/>
+<text x="81" y="319.0" text-anchor="end" font-size="15" fill="#243840">0.25</text>
+<line x1="94" y1="264.0" x2="688" y2="264.0" stroke="#e3e9ed" stroke-width="1"/>
+<line x1="89" y1="264.0" x2="94" y2="264.0" stroke="#354b56" stroke-width="1"/>
+<text x="81" y="269.0" text-anchor="end" font-size="15" fill="#243840">0.5</text>
+<line x1="94" y1="214.0" x2="688" y2="214.0" stroke="#e3e9ed" stroke-width="1"/>
+<line x1="89" y1="214.0" x2="94" y2="214.0" stroke="#354b56" stroke-width="1"/>
+<text x="81" y="219.0" text-anchor="end" font-size="15" fill="#243840">0.75</text>
+<line x1="94" y1="164.0" x2="688" y2="164.0" stroke="#e3e9ed" stroke-width="1"/>
+<line x1="89" y1="164.0" x2="94" y2="164.0" stroke="#354b56" stroke-width="1"/>
+<text x="81" y="169.0" text-anchor="end" font-size="15" fill="#243840">1</text>
+<line x1="94" y1="140" x2="94" y2="376" stroke="#354b56" stroke-width="1.5"/>
+<line x1="94" y1="376" x2="688" y2="376" stroke="#354b56" stroke-width="1.5"/>
+<path d="M 94.0 264.0 L 96.47 260.86 L 98.95 257.72 L 101.42 254.59 L 103.9 251.47 L 106.38 248.36 L 108.85 245.26 L 111.33 242.19 L 113.8 239.13 L 116.28 236.1 L 118.75 233.1 L 121.22 230.13 L 123.7 227.19 L 126.17 224.29 L 128.65 221.42 L 131.12 218.6 L 133.6 215.82 L 136.07 213.1 L 138.55 210.42 L 141.03 207.79 L 143.5 205.22 L 145.97 202.71 L 148.45 200.26 L 150.93 197.87 L 153.4 195.55 L 155.88 193.29 L 158.35 191.1 L 160.82 188.99 L 163.3 186.95 L 165.78 184.98 L 168.25 183.1 L 170.72 181.29 L 173.2 179.57 L 175.68 177.93 L 178.15 176.37 L 180.62 174.9 L 183.1 173.52 L 185.57 172.22 L 188.05 171.02 L 190.53 169.91 L 193.0 168.89 L 195.47 167.97 L 197.95 167.14 L 200.43 166.41 L 202.9 165.77 L 205.38 165.23 L 207.85 164.79 L 210.32 164.44 L 212.8 164.2 L 215.28 164.05 L 217.75 164.0 L 220.22 164.05 L 222.7 164.2 L 225.18 164.44 L 227.65 164.79 L 230.12 165.23 L 232.6 165.77 L 235.07 166.41 L 237.55 167.14 L 240.03 167.97 L 242.5 168.89 L 244.97 169.91 L 247.45 171.02 L 249.93 172.22 L 252.4 173.52 L 254.88 174.9 L 257.35 176.37 L 259.82 177.93 L 262.3 179.57 L 264.77 181.29 L 267.25 183.1 L 269.73 184.98 L 272.2 186.95 L 274.68 188.99 L 277.15 191.1 L 279.62 193.29 L 282.1 195.55 L 284.57 197.87 L 287.05 200.26 L 289.52 202.71 L 292.0 205.22 L 294.48 207.79 L 296.95 210.42 L 299.43 213.1 L 301.9 215.82 L 304.38 218.6 L 306.85 221.42 L 309.32 224.29 L 311.8 227.19 L 314.27 230.13 L 316.75 233.1 L 319.23 236.1 L 321.7 239.13 L 324.18 242.19 L 326.65 245.26 L 329.12 248.36 L 331.6 251.47 L 334.07 254.59 L 336.55 257.72 L 339.02 260.86 L 341.5 264.0 L 343.98 267.14 L 346.45 270.28 L 348.93 273.41 L 351.4 276.53 L 353.88 279.64 L 356.35 282.74 L 358.82 285.81 L 361.3 288.87 L 363.77 291.9 L 366.25 294.9 L 368.73 297.87 L 371.2 300.81 L 373.68 303.71 L 376.15 306.58 L 378.62 309.4 L 381.1 312.18 L 383.57 314.9 L 386.05 317.58 L 388.52 320.21 L 391.0 322.78 L 393.48 325.29 L 395.95 327.74 L 398.43 330.13 L 400.9 332.45 L 403.38 334.71 L 405.85 336.9 L 408.32 339.01 L 410.8 341.05 L 413.27 343.02 L 415.75 344.9 L 418.23 346.71 L 420.7 348.43 L 423.18 350.07 L 425.65 351.63 L 428.12 353.1 L 430.6 354.48 L 433.07 355.78 L 435.55 356.98 L 438.02 358.09 L 440.5 359.11 L 442.98 360.03 L 445.45 360.86 L 447.93 361.59 L 450.4 362.23 L 452.88 362.77 L 455.35 363.21 L 457.82 363.56 L 460.3 363.8 L 462.77 363.95 L 465.25 364.0 L 467.73 363.95 L 470.2 363.8 L 472.68 363.56 L 475.15 363.21 L 477.62 362.77 L 480.1 362.23 L 482.57 361.59 L 485.05 360.86 L 487.52 360.03 L 490.0 359.11 L 492.48 358.09 L 494.95 356.98 L 497.43 355.78 L 499.9 354.48 L 502.38 353.1 L 504.85 351.63 L 507.32 350.07 L 509.8 348.43 L 512.27 346.71 L 514.75 344.9 L 517.23 343.02 L 519.7 341.05 L 522.17 339.01 L 524.65 336.9 L 527.12 334.71 L 529.6 332.45 L 532.08 330.13 L 534.55 327.74 L 537.02 325.29 L 539.5 322.78 L 541.98 320.21 L 544.45 317.58 L 546.92 314.9 L 549.4 312.18 L 551.88 309.4 L 554.35 306.58 L 556.83 303.71 L 559.3 300.81 L 561.77 297.87 L 564.25 294.9 L 566.73 291.9 L 569.2 288.87 L 571.67 285.81 L 574.15 282.74 L 576.62 279.64 L 579.1 276.53 L 581.58 273.41 L 584.05 270.28 L 586.52 267.14 L 589.0 264.0 L 591.48 260.86 L 593.95 257.72 L 596.42 254.59 L 598.9 251.47 L 601.38 248.36 L 603.85 245.26 L 606.33 242.19 L 608.8 239.13 L 611.27 236.1 L 613.75 233.1 L 616.23 230.13 L 618.7 227.19 L 621.17 224.29 L 623.65 221.42 L 626.12 218.6 L 628.6 215.82 L 631.08 213.1 L 633.55 210.42 L 636.02 207.79 L 638.5 205.22 L 640.98 202.71 L 643.45 200.26 L 645.92 197.87 L 648.4 195.55 L 650.88 193.29 L 653.35 191.1 L 655.83 188.99 L 658.3 186.95 L 660.77 184.98 L 663.25 183.1 L 665.73 181.29 L 668.2 179.57 L 670.67 177.93 L 673.15 176.37 L 675.62 174.9 L 678.1 173.52 L 680.58 172.22 L 683.05 171.02 L 685.52 169.91 L 688.0 168.89" fill="none" stroke="#176971" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<path d="M 94.0 364.0 L 143.5 364.0 L 143.5 205.22 L 193.0 205.22 L 193.0 364.0 L 242.5 364.0 L 242.5 168.89 L 292.0 168.89 L 292.0 364.0 L 341.5 364.0 L 341.5 264.0 L 391.0 264.0 L 391.0 364.0 L 440.5 364.0 L 440.5 359.11 L 490.0 359.11 L 490.0 364.0 L 539.5 364.0 L 539.5 322.78 L 589.0 322.78 L 589.0 364.0 L 638.5 364.0 L 638.5 205.22 L 688.0 205.22" fill="none" stroke="#8b4521" stroke-width="3.1" stroke-linejoin="round"/>
+<text x="168.25" y="225.22" text-anchor="middle" font-size="13.5" fill="#8b4521">0.794</text>
+<text x="267.25" y="159.89" text-anchor="middle" font-size="13.5" fill="#8b4521">0.976</text>
+<text x="366.25" y="255.0" text-anchor="middle" font-size="13.5" fill="#8b4521">0.500</text>
+<text x="465.25" y="349.11" text-anchor="middle" font-size="13.5" fill="#8b4521">0.024</text>
+<text x="564.25" y="342.78" text-anchor="middle" font-size="13.5" fill="#8b4521">0.206</text>
+<line x1="520" y1="59" x2="546" y2="59" stroke="#176971" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="554" y="64" text-anchor="start" font-size="14" fill="#243840">V<tspan font-size="11" dy="3">in</tspan><tspan dy="-3">​</tspan></text>
+<line x1="604" y1="59" x2="630" y2="59" stroke="#8b4521" stroke-width="3.1"/>
+<text x="638" y="64" text-anchor="start" font-size="14" fill="#243840">V<tspan font-size="11" dy="3">out</tspan><tspan dy="-3">​</tspan></text>
+<text x="36" y="258" text-anchor="middle" font-size="16" fill="#243840" transform="rotate(-90 36 258)">Voltage (V)</text>
+<text x="391" y="423" text-anchor="middle" font-size="17" fill="#243840">Time t (ns)</text>
+<text x="94" y="456" text-anchor="start" font-size="14" fill="#304853">Sampling (white): the op amp is in unity-gain feedback, so V<tspan font-size="11" dy="3">out</tspan><tspan dy="-3">​</tspan> ≈ 0 while the capacitor tracks V<tspan font-size="11" dy="3">in</tspan><tspan dy="-3">​</tspan>.</text>
+<text x="94" y="480" text-anchor="start" font-size="14" fill="#304853">Hold (shaded): V<tspan font-size="11" dy="3">out</tspan><tspan dy="-3">​</tspan> equals the sampled value, noninverted with unity gain. Settling is not drawn.</text>
+</g>
+</svg>
