@@ -46,4 +46,4 @@ $$
 T_0=119.7\ \mu\mathrm s,\qquad f_{-3\text{dB}}\approx\frac1{2\pi T_0}=1.33\ \mathrm{kHz}.
 $$
 
-An exact nodal analysis also gives 1.33 kHz, because the Miller capacitor creates a clearly dominant pole. Its effective input capacitance is about $C_F(1+g_mR_{\text{out}})\approx1.4$ nF, so the bandwidth drops about 35 times compared with the stage without it (46 kHz), while the low-frequency transresistance stays at 5.7 MΩ.
+An exact nodal analysis also gives 1.33 kHz, because the Miller capacitor creates a clearly dominant pole. Its effective input capacitance is about $C_F(1+g_mR_{\text{out}})\approx27.5$ nF, so the bandwidth drops about 35 times compared with the stage without it (46 kHz), while the low-frequency transresistance stays at 5.7 MΩ.

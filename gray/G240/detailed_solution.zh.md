@@ -29,7 +29,7 @@ $$
 令 $i_{in}=0$，在每个电容的两端注入测试电流 $i_x$，求解三个节点方程（节点 A 的 KCL：经 $M_4$ 流出的电流为 $G_m(v_A-v_B)$；节点 B：$M_4$ 电流流入，$G_mv_B$ 流出；节点 C：经 $M_2$ 流入 $G_m(v_A-v_C)$，经 $M_1$ 流出 $G_mv_B$）。两个代表性例子：
 
 - $C_{gs2}$，从 A 到 C：节点 A 给出 $G_m(v_A-v_B)=i_x$，节点 B 给出 $G_mv_B=G_m(v_A-v_B)$，故 $v_B=i_x/G_m$，$v_A=2i_x/G_m$；节点 C 给出 $G_m(v_A-v_C)=G_mv_B+i_x$，故 $v_A-v_C=2i_x/G_m$，$R=2/G_m$。
-- $C_{gs4}$，从 A 到 B：节点 A 给出 $G_m(v_A-v_B)=i_x$；节点 B 给出 $G_mv_B=i_x-i_x=0$，故 $R=v_A-v_B=1/G_m$。
+- $C_{gs4}$，从 A 到 B：节点 A 给出 $G_m(v_A-v_B)=i_x$；节点 B 给出 $G_mv_B=i_x-i_x=0$，故 $R=(v_A-v_B)/i_x=1/G_m$。
 
 用同样的方法得到全部结果：
 

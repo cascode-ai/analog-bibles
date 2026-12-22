@@ -5,9 +5,9 @@
 The low-frequency transresistance is $v_o/i_i = +\beta_1(r_{o1}\|r_{o2}) = 50\times113.9\ \mathrm{k\Omega} \approx +5.7$ MΩ (the 20-pF capacitor has no effect at low frequency); $T_0 \approx 120\ \mu$s → $f_{-3\text{dB}} \approx 1.3$ kHz.
 
 - Bias as without the capacitor: $I_C = 0.31$ mA, $g_m = 11.9$ mA/V, $r_{\pi1} = 4.19\ \mathrm{k\Omega}$, $R_{\text{out}} = r_{o1}\|r_{o2} = 114\ \mathrm{k\Omega}$; $C_{\pi1} = 475$ pF, $C_{\mu1} = 0.236$ pF.
-- The added 20 pF is in parallel with $C_{\mu1}$: total 20.24 pF seeing $r_{\pi1} + R_{\text{out}} + g_mR_{\text{out}}r_{\pi1} = 5.81$ MΩ → 117.6 µs.
+- The added 20 pF is in parallel with $C_{\mu1}$: total $C_F = 20.24$ pF seeing $r_{\pi1} + R_{\text{out}} + g_mR_{\text{out}}r_{\pi1} = 5.81$ MΩ → 117.6 µs.
 - Other time constants unchanged: $C_{\pi1}$ 1.99 µs, $C_{cs2}$ 52 ns, $C_{\mu2}$ 37 ns, the rest ≈ 2 ns.
-- $T_0 = 119.7\ \mu$s → 1.33 kHz (exact: 1.33 kHz): the Miller-multiplied 20-pF capacitor (effective ≈ 1.4 nF) sets a dominant pole, ≈ 35 times lower than without it.
+- $T_0 = 119.7\ \mu$s → 1.33 kHz (exact: 1.33 kHz): the Miller-multiplied feedback capacitance $C_F$ (effective $C_F(1+g_mR_{\text{out}}) \approx 27.5$ nF) sets a dominant pole, ≈ 35 times lower than without it.
 
 ## Grading notes
 

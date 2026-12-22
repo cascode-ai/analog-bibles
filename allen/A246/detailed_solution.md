@@ -14,7 +14,9 @@ The other pairing (M4 to M6 and M5 to M7) works equally well, with the output po
 
 ### Step 2 — Output current
 
-With $v_+$ at M1, $v_-$ at M2 and $v_{id}=v_+-v_-$, the p-channel pair splits the tail current $I_3$ as $i_{D1}=I_3/2-g_{m1}v_{id}/2$ and $i_{D2}=I_3/2+g_{m1}v_{id}/2$. KCL at the output:
+In the transistor-level folded-cascode circuit of [Fig. 1], raising the gate of p-channel M1 reduces $i_{D1}$, so $i_{D6} = I_4 - i_{D1}$ increases and the PMOS cascode mirror M8–M11 sources more current into $v_{out}$, while lowering the gate of M2 increases $i_{D2}$ and reduces $i_{D7} = I_5 - i_{D2}$ sunk from $v_{out}$. Hence M1 is the noninverting (+) input and M2 is the inverting (−) input, matching the left-hand terminal labels of [Fig. 1] (the −/+ markings inside the equivalent op-amp symbol on the right are swapped in the original figure).
+
+With $v_+$ at M1, $v_-$ at M2 and $v_{id}=v_+-v_-$ (preserving this polarity convention), the p-channel pair splits the tail current $I_3$ as $i_{D1}=I_3/2-g_{m1}v_{id}/2$ and $i_{D2}=I_3/2+g_{m1}v_{id}/2$. KCL at the output:
 
 $$
 i_{out}=Bi_{D2}-Bi_{D1}=Bg_{m1}v_{id}.

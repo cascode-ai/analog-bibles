@@ -74,7 +74,11 @@ $$\left(\frac WL\right)_1 = \left(\frac WL\right)_3 = 2\left(\frac WL\right)_2 =
 
 $$|V_{DS2}| = V_{DD} - V_{out} = 3 - 2.5 = 0.5\ \mathrm{V},$$
 
-so saturation needs $|V_{ov}| < 0.5$ V. Choose $|V_{ov}| = 0.3$ V, leaving a 0.2-V margin. With $W/L = 2|I_D|/(\mu_pC_{ox}V_{ov}^2)$:
+so saturation needs $|V_{ov}| \le 0.5$ V, which sets the zero-margin lower bound
+
+$$\left(\frac{W}{L}\right)_{2,4,\min} = \frac{2(50\ \mu\mathrm{A})}{(38.4\ \mu\mathrm{A/V^2})(0.5\ \mathrm{V})^2} = \frac{100}{9.6} \approx 10.42$$
+
+(at this boundary $|V_{ov}| = 0.5$ V with no margin; for instance, $(W/L)_{2,4} = 10$ gives $|V_{ov}| = 0.510$ V and already puts $M_2$ slightly in triode). Choose $|V_{ov}| = 0.3$ V, leaving a 0.2-V margin. With $W/L = 2|I_D|/(\mu_pC_{ox}V_{ov}^2)$:
 
 $$
 \begin{aligned}
@@ -83,7 +87,7 @@ $$
 \end{aligned}
 $$
 
-for example $29\ \mu\mathrm{m}/1\ \mu\mathrm{m}$ and $58\ \mu\mathrm{m}/1\ \mu\mathrm{m}$. The overdrive is a free choice as long as it stays well below 0.5 V; any $(W/L)_{2,4} \gtrsim 10$ works in principle. Long channels reduce channel-length modulation and mismatch, both of which disturb the current ratios.
+for example $29\ \mu\mathrm{m}/1\ \mu\mathrm{m}$ and $58\ \mu\mathrm{m}/1\ \mu\mathrm{m}$. The overdrive is a free choice as long as it stays comfortably below 0.5 V: in principle any $(W/L)_{2,4} > 10.42$ (i.e. $\gtrsim 10.4$) keeps $|V_{ov}| < 0.5$ V, and practical designs choose a larger ratio (e.g., $(W/L)_{2,4} \gtrsim 12$, or 29 as above) for headroom margin. Long channels reduce channel-length modulation and mismatch, both of which disturb the current ratios.
 
 **Gate voltage:**
 
@@ -115,11 +119,11 @@ A PMOS-input OTA would be marginal: its maximum input level is about $V_{DD} - |
 
 - **PTAT condition:** $I_{D2}R_1 = 2V_T\ln(2n) = 50$ mV, so $2n \approx 2.63$ and $n \approx 1.3$.
 - **Resistor:** $R_2 \approx 17$ kΩ from $(1 + R_2/R_1)(50\ \mathrm{mV}/300\ \mathrm{K}) = 2\times1.5$ mV/K (16.8 kΩ with the $17.2V_T$ rule; 18 kΩ if the −1.5 mV/K slope is assigned to $Q_{1,2}$). $V_{out} \approx 2.5$ V.
-- **PMOS sizes:** $(W/L)_1 = (W/L)_3 = 2(W/L)_2 = 2(W/L)_4$, e.g. $(W/L)_{2,4} \approx 29$ and $(W/L)_{1,3} \approx 58$ for a 0.3-V overdrive. This keeps $M_2$ saturated with its 0.5 V of $|V_{DS}|$; the gate line sits at about 1.9 V.
+- **PMOS sizes:** $(W/L)_1 = (W/L)_3 = 2(W/L)_2 = 2(W/L)_4$, e.g. $(W/L)_{2,4} \approx 29$ and $(W/L)_{1,3} \approx 58$ for a 0.3-V overdrive (zero-margin saturation lower bound $(W/L)_{2,4} \approx 10.42$, where $|V_{ov}| = 0.5$ V). This keeps $M_2$ saturated with its 0.5 V of $|V_{DS}|$; the gate line sits at about 1.9 V.
 - **Op amp:** a single-stage five-transistor OTA with an NMOS input pair and PMOS mirror load. Its inputs at about 1.6 V and output at about 1.9 V fall within its ranges. Inverting input at X, non-inverting input at Y.
 
 **Common mistake.** Designing as if there were a single junction per side, i.e. $I_{D2}R_1 = V_T\ln n$ (or $V_T\ln(2n)$) and $\partial V_{out}/\partial T = -1.5\ \mathrm{mV/K} + \ldots$. This gives a wrong $n$ and $R_2 \approx 8$ kΩ; both the PTAT voltage and the negative TC are doubled by the two stacked junctions.
 
 **Common mistake.** Ignoring the 2:1 current ratio, either in $\Delta V_{EB}$ (writing $V_T\ln n$ instead of $V_T\ln(2n)$) or in the transistor sizes (making all four PMOS equal). With a shared gate voltage, a PMOS carrying twice the current must be twice as wide.
 
-**Common mistake.** Choosing a large overdrive (small $W/L$) for the PMOS devices. $M_2$ has only $3 - 2.5 = 0.5$ V across it, so an overdrive above 0.5 V (for example $W/L = 5$, giving $|V_{ov}| = 0.72$ V) pushes $M_2$ into triode and destroys the current ratio.
+**Common mistake.** Choosing a large overdrive (small $W/L$) for the PMOS devices. $M_2$ has only $3 - 2.5 = 0.5$ V across it, so an overdrive above 0.5 V (any $(W/L)_{2,4} < 10.42$, for example $W/L = 10$ giving $|V_{ov}| = 0.510$ V or $W/L = 5$ giving $|V_{ov}| = 0.72$ V) pushes $M_2$ into triode and destroys the current ratio.

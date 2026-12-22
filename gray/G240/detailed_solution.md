@@ -29,7 +29,7 @@ At low frequency $i_{in}$ flows through $M_4$ and $M_3$: $G_mv_B=i_{in}$ and $G_
 With $i_{in}=0$, inject a test current $i_x$ across each capacitor's terminals and solve the three node equations (KCL at A: current leaving through $M_4$ is $G_m(v_A-v_B)$; at B: $M_4$ current in, $G_mv_B$ out; at C: $G_m(v_A-v_C)$ in through $M_2$, $G_mv_B$ out through $M_1$). Two representative cases:
 
 - $C_{gs2}$, from A to C: KCL at A gives $G_m(v_A-v_B)=i_x$, at B $G_mv_B=G_m(v_A-v_B)$, so $v_B=i_x/G_m$, $v_A=2i_x/G_m$; at C, $G_m(v_A-v_C)=G_mv_B+i_x$, so $v_A-v_C=2i_x/G_m$ and $R=2/G_m$.
-- $C_{gs4}$, from A to B: at A, $G_m(v_A-v_B)=i_x$; at B, $G_mv_B=i_x-i_x=0$, so $R=v_A-v_B=1/G_m$.
+- $C_{gs4}$, from A to B: at A, $G_m(v_A-v_B)=i_x$; at B, $G_mv_B=i_x-i_x=0$, so $R=(v_A-v_B)/i_x=1/G_m$.
 
 The same procedure gives all entries:
 

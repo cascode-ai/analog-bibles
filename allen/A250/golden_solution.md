@@ -12,4 +12,4 @@ $\Phi_M = 180° - \arctan\dfrac{GB}{|p_1|} - \arctan\dfrac{GB}{|p_2|} - \arctan\
 
 ## Grading notes
 
-+2: correct phase expression with the RHP zero contributing lag, dominant pole ≈ 90°, and the result $|p_2| = 1.22\,GB$. +1: correct result with the "at least" (monotonicity) argument missing. 0: right method, arithmetic slip. −2 (asserted as fact): RHP zero treated as adding phase lead (gives $|p_2| \approx 0.86\,GB$), or the dominant pole ignored entirely.
++2: correct phase expression with the RHP zero contributing lag, dominant pole ≈ 90°, and the result $|p_2| \ge 1.22\,GB$ (including the "at least" / monotonicity argument). +1: correct boundary $|p_2| = 1.22\,GB$ with the "at least" (monotonicity) argument missing. 0: right method, arithmetic slip. −2 (asserted as fact): RHP zero treated as adding phase lead (gives $|p_2| = \frac{9}{11}\,GB \approx 0.82\,GB$), or the dominant pole ignored entirely.

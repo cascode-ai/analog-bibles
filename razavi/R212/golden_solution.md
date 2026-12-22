@@ -19,9 +19,9 @@ To sweep $V_{in1}$ and $V_{in2}$ differentially over the full $0$ to $V_{DD}=3$ 
 
 ## Grading notes
 
-The two parts have equal weight.
+The two parts have equal weight on the -2 to +2 scale.
 
 - +2: Common mode 2.78–2.83 V and two mirrored curves near 3 V in the middle, with only millivolt changes near balance and large drops toward 2.1 V near the ends.
-- +1: Correct bias and middle, with end behavior missing or misplaced, or the reverse.
-- 0: Correct bias and a generic fixed-load differential-pair sketch.
+- +1: Correct bias, with either the middle or the end behavior of the sweep right and the other missing or misplaced (outside the -2 case); or a correct sweep with a minor arithmetic or rounding slip in the bias using the right model.
+- 0: Only one of the two parts is correct (outside the +1 and -2 cases), for example a correct bias with a missing or generic fixed-load differential-pair sketch, or a correct sweep with the bias missing or miscomputed without a model error.
 - -2 (asserted as fact): Bias from an incorrect model or wrong gate-voltage interpretation, or rail-to-rail switching at balance.

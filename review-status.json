@@ -1279,6 +1279,44 @@
         "instruction.zh.md": "b04edc1c7708d3d6a2f45de9412a367daf7698b254a9a9ec490e2b5515837126"
       }
     },
+    "A217": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Zhishuai Zhang",
+        "approvedAt": "2026-12-22T22:54:38.157Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "8a317e1d8ed7221eec2019f52676d5cedad6dc1afc6321a5498fefdaae400637",
+        "detailed_solution.zh.md": "abe8bacc67a8d53786c30b1e739ae31e7f486c1cbcc74ed99a87f35619687dce",
+        "figure-01.png": "bdfd3ad02d8b47ccae26b2ce5514c1d6628b92eff6c3f2dd30af7db2d0548231",
+        "golden_solution.md": "abb4e1faaa6ebd457951d49bd3ea5b27a2bc6c82d5967829a2886789cac6afb8",
+        "golden_solution.zh.md": "0cf31168b3313ed0d9ddc648e930a6c341f4331ad6cd819b0c17b0580078f910",
+        "instruction.md": "3cef5acf44db7c2c86926f340c3b073a4dbeb0b1060075efba193147ef038c9b",
+        "instruction.zh.md": "d09b3b149ee247f4db3589dec7545e3d460dc614350de682dbf424880a81a896"
+      }
+    },
+    "A225": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Zhishuai Zhang",
+        "approvedAt": "2026-12-22T22:54:38.157Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "ddc7f2c70711e8973c54a9fb4932fc70b202027bb1aeb313ac27e96b3852fb66",
+        "detailed_solution.zh.md": "2dc4beba9e6e2f3f64d2226c4c1ecfab639b65fa4ffa0f61a813487af4771576",
+        "figure-01.png": "e10186bdd596523d0ae61232d9a39de7b532f6afe1e9dea4901c4082320ffec0",
+        "golden_solution.md": "80b668dbf5c207b751741a0d491238fa14b77fb610526c21e0010d6ae9e89266",
+        "golden_solution.zh.md": "3a5865bc02651a0792b0d698136e56edebe71e8776907033c70773b016c07704",
+        "instruction.md": "6072c7541849b839666378396bc745e1d279a0850dd4c14e3500749e338b4ef1",
+        "instruction.zh.md": "1ad3b9c7238a2193f580dc9cd4b9706a68e7b5e35c9cc12cecad0ac7ff5ebf6d"
+      }
+    },
     "A227": {
       "status": "APPROVED",
       "scope": "question-directory-v1",
@@ -1338,6 +1376,66 @@
         "instruction.zh.md": "2c1eaf8cc5d465785e113846d8cf8eca05af9646a68dfe664eeaa28ed91b8da7"
       }
     },
+    "A237": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Zhishuai Zhang",
+        "approvedAt": "2026-12-22T22:54:38.157Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "9a665fdd0a93e79adb24c76e269d9ffe0de2af813d97ecbfff42f543df5c464e",
+        "detailed_solution.zh.md": "b0529e33f4b055d73213f8b8f909b7e2e0151d7b267a3685cffab6d878904bbf",
+        "diagram-01.cir": "20b4601c4f645702db4fb4560aaaca2698aa4021d3d2867e097d88c492720354",
+        "diagram-01.svg": "07432ea730b25e5094e209f53c0b2b81cd3b49d98ec52cfc11fb627a928f8688",
+        "figure-01.png": "e8e8401f67f600c1623e25b46de708fe67dfb038193de96fe70f8bd5a1a14053",
+        "golden_solution.md": "b75784972b789bc0604186283d256163d53294aa77d5fa6b4fc7681038dcef2e",
+        "golden_solution.zh.md": "5f6332eabc86c77e62cfe2afa84a3033c37722181943aff8cad9505cff8970d4",
+        "instruction.md": "e59a115649c689f9325a93ec43d60b905a7ada9ee08f69123a5a19b38ab65b9d",
+        "instruction.zh.md": "8bcace2893c19d8a589b94110372ed0bffe4005876f22f1057f1ac279749ea05"
+      }
+    },
+    "A246": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Zhishuai Zhang",
+        "approvedAt": "2026-12-22T22:54:38.157Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "4cb947810c64b3ac4c46fa95cb62c5995d21c8715feab12bb39578e0f196e862",
+        "detailed_solution.zh.md": "5f562a8755f278a4b54e882a2e1b94003764bbb10148d002a1919fae4fe2251a",
+        "diagram-01.cir": "6489e92201fa4e1f173e8d7384b282ff07ab33b342b2ba8ed7c27b44672c1b2e",
+        "diagram-01.svg": "eba85ef19b40c52f72aa4bd86ec5ae69aecec2b1510b261df03db8f653b7e9c7",
+        "figure-01.png": "1ed9f0cca9dd731d26bda40a47b68c7d7b1797766bc9b442779f2d72b807a5a7",
+        "golden_solution.md": "ff766b7fb9e3fcd51ebc2132e5fcac3ad77a4c9094ec09b224da2368b43d7e09",
+        "golden_solution.zh.md": "5777895ce6e497199e736375e5f670ebf45e74e6da907d8fb0a176233d569770",
+        "instruction.md": "dc63cb554a91908e85b2bbae4bcc25d12224313c6b8836a24668ea2b7fd697cf",
+        "instruction.zh.md": "395121060e8a9e5bfb8303843ffa923271bb9254f1babe2b4d7c54c2ad74b7f5"
+      }
+    },
+    "A250": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Zhishuai Zhang",
+        "approvedAt": "2026-12-22T22:54:38.157Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "f4f6b0fa85de2d66cdfdb091816f091390223c5eb6d970631b85539b1691a10b",
+        "detailed_solution.zh.md": "ef5586a0cf765b0dfc8ae910f0390c58e844222defd70adb84e7c5e4afa85cab",
+        "golden_solution.md": "7afe88aaf06875dea6a51e5ae1788acf3ec3f3842bfbe022ad43115f7cc9894f",
+        "golden_solution.zh.md": "5380112e622a1712be179136eb691bc9271a11127a42014d17fc4fb0ae6f598b",
+        "instruction.md": "c69f39239a84c3f04ddd1f9c65d80833dba914a6192054230998c7db3df0b9e4",
+        "instruction.zh.md": "06de61082d885222610a2d5c9d93099460ba06b73a6026aa77aaf84a267b4a84"
+      }
+    },
     "A254": {
       "status": "APPROVED",
       "scope": "question-directory-v1",
@@ -1354,6 +1452,27 @@
         "golden_solution.zh.md": "9aafe46db48f4fb2aec4f0b19b80d39b326a765a4f5e9900e120b100dc4093bb",
         "instruction.md": "209480808a46b7aa07c6ee7eac6e22abd2b10eb9cfdac7eb4fcdff6810f62ad9",
         "instruction.zh.md": "88ff08c5b66c0385bdf14a2fa2199fd7408206d403ebcaf628956fc63068f5cd"
+      }
+    },
+    "A265": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Zhishuai Zhang",
+        "approvedAt": "2026-12-22T22:54:38.157Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "8b4bf352a9ec28b10100edea26de06a4d0ac572cc38fe259c797941e5f4fe986",
+        "detailed_solution.zh.md": "f6cfcbe1f1a0c2160cdd00a8a3be458bf28ac16c8517c365564bbff77353b086",
+        "diagram-01.cir": "316ab677985f48422b3444d14d5bf6a4f6f5d99a26fcfcd4e9aead4bdb3ef608",
+        "diagram-01.svg": "fb233829ffda7c1d7bb620007e442a74a614defa110fbb1e2fe1efd38cd72a62",
+        "figure-01.png": "efb0aa33fc1ea5a606ef291f8b32012b491257502adf5d8b9a4321f9898751a2",
+        "golden_solution.md": "951a38ad395d97d81690452d410fd57167684ad8784ffd21974ead3b0cac1edb",
+        "golden_solution.zh.md": "14ed14a233d66165de6fdb9a4c19e5b751179f96d66144ac34fd5863787bb5ef",
+        "instruction.md": "8eaa879009102cbaaed3ef66ede031f2aa8fa56140529c1fef086e000d1adca0",
+        "instruction.zh.md": "9bfe401112d0c49240959275cca6de09f9942870dc22da16e19f938e0c0decf2"
       }
     },
     "A280": {
@@ -1551,6 +1670,25 @@
         "golden_solution.zh.md": "a47c7df7eefa91e36c07e2b71a511a876d8990deb10e4b48ea22380045da81c5",
         "instruction.md": "802a961b00925a29c6fed67302bb1fcde201114cf64aff2aa5825ad9a8920c65",
         "instruction.zh.md": "298970ab1f1abed82dd868fcb8e53b0ebb4af07cf0e134d39d692da9fcac1309"
+      }
+    },
+    "A381": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Zhishuai Zhang",
+        "approvedAt": "2026-12-22T22:54:38.157Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "0782ffd8485cf9a1e24e72dc7700acead083eae98af598e1ac3b8d95a14dad24",
+        "detailed_solution.zh.md": "a6a0487c32af34ec271a294c248a04e8c73dae1c53006478b1bc784b57db44d3",
+        "figure-01.png": "b1fb193558d2b88b866a3001a8c9693e472c7f4b044d2450398cf0a54642df14",
+        "golden_solution.md": "132e820ea3496d5a1677e3c5c11efdb8e4f76b1bc804371c717643642edb020a",
+        "golden_solution.zh.md": "722c05539adf9b1832e3a537c60a519a674eb07bd1718a8a39a62c255ba5789d",
+        "instruction.md": "fe1b6cd99fbaf9965ff3693c30d1b48eebc50d3dc5c66ae6a314267c842709c5",
+        "instruction.zh.md": "3b225b1798c28b75d42a4a021439398a6673655f6c342452f7a7529eadee26de"
       }
     },
     "A413": {
@@ -3493,6 +3631,25 @@
         "instruction.zh.md": "ecaea98848ec74fe5ebfc7019546762a74ea44a3b2e2bb9223577d121647ec14"
       }
     },
+    "G097": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Zhishuai Zhang",
+        "approvedAt": "2026-12-22T22:54:38.157Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "c13c420c87d598658c71781c6b93bf9915a111cd104408580677641fea76a684",
+        "detailed_solution.zh.md": "0e2b1965c967151ad5950d10d725ed9cddb8a2f21f693d7647f7fe097ef824e4",
+        "figure-01.png": "4f6ef64312d09fef04040e4e9badb799c2dc35ab9b385ec052bdf8c228836388",
+        "golden_solution.md": "271521eea2b81ef158aadc3823f3b2b40af81cc3180795826614222553c43e0d",
+        "golden_solution.zh.md": "5de4ced350080aacdd5817f70c387e465fe78c7c8db4cda164af5181a16e33a5",
+        "instruction.md": "b61d696d192dc342f5f86c292089e0625b30e8b874419d1d807dd2db587428c2",
+        "instruction.zh.md": "583e43329535812d4424a20b16ff9aa6dadace4b47a9704a93c5ec678229f314"
+      }
+    },
     "G100": {
       "status": "APPROVED",
       "scope": "question-directory-v1",
@@ -3529,6 +3686,25 @@
         "golden_solution.zh.md": "1304414a6729df6e00cee85772565d59a7c47a2f7484fa6ac32edece9832c11f",
         "instruction.md": "ed418972ac27f6a8e58c916f7b915f26591b6457eeb3a632ac844bcad6345fec",
         "instruction.zh.md": "967e70fdfc10a36509a907f7d2803988967c68a3e5ec14f778bdf279a2882e29"
+      }
+    },
+    "G109": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Zhishuai Zhang",
+        "approvedAt": "2026-12-22T22:54:38.157Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "e50ae0d9c2a1d25ef526a0bc2fe3cb100693da4c017ff3b75913ce490d836c41",
+        "detailed_solution.zh.md": "a6a159b6ce08075e56730caf8ad60e13115fdd18e0895b5fa594611e9b929da3",
+        "figure-01.png": "0dd851e4025b9eeadd3b91a57de3810c70c1f8fd8b01e2e503b900cff86c1a97",
+        "golden_solution.md": "f499836f3f259328cc3fd6b0fd035995af4703157f87b7fa41b7e8bacaa8120f",
+        "golden_solution.zh.md": "730a91f7c257557bba550a451c0b1e19fa15961bd8b0cd246a765c89b7026352",
+        "instruction.md": "90dd978f266ac6098e01e7b7ce13b3d7c28a2ca5d06de648134752e613e342dd",
+        "instruction.zh.md": "a3104bd0767043f914ec80f07f584b7cafcf678c417a996290c325d0717fa061"
       }
     },
     "G113": {
@@ -3762,6 +3938,47 @@
         "instruction.zh.md": "9e51f7d1f721791c9c87f8b799df9f1aa3ed67d4585acf1828042a1e33e59ab8"
       }
     },
+    "G176": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Zhishuai Zhang",
+        "approvedAt": "2026-12-22T22:54:38.157Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "f02e516afff9a1c6d296aba628b37d9275d989fb6e9086b6a1c68932c651b0e1",
+        "detailed_solution.zh.md": "230d291bf272a64b163a8080eb27a7b070e3c15b6779829333a317244727bd15",
+        "figure-01.png": "f81994053128dd3c7b1c10ee38c13d387a064db3108a51447b325ff8f3794aad",
+        "golden_solution.md": "bb2002a7da4c0581c880d199e293d71d5fdcd6e01f579ebc2eedc701080be2e9",
+        "golden_solution.zh.md": "387737cffac9bed6bbafe8fe57f98c0b5cddeb342b32a998ef667b904540b2e6",
+        "instruction.md": "61b6bd46892cbe1e7acc415b01cec1312c5ada002e4eefb21d5e9d89b892bf80",
+        "instruction.zh.md": "65d7f86fdba3642fea7cd71bdc00864fab916be1c49501002e46cfd8c346f8c2"
+      }
+    },
+    "G177": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Zhishuai Zhang",
+        "approvedAt": "2026-12-22T22:54:38.157Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "102e9b8895a744ca616d82592de1d4f859add63b62936ed56af031757d6736b7",
+        "detailed_solution.zh.md": "70dae90a6d49371472e3985eeb3d1480d32057cc50d8939bef90eb2a99321646",
+        "figure-01.png": "d74fa1012c3909e671fb62bd749d1d4f5ac01bc4e310326c49f5d62819b263da",
+        "figure-02.png": "191de6092f183526848c5a0a6750191cde6cf4502be9e714c5014c8638ba3e2b",
+        "figure-03.png": "d50cf01168be774c3b9b343a9286ba2a1f88260a6ba2e516179fc4c2dab3fd59",
+        "figure-04.png": "cf6cb332a7dfd141c11046518522379b4911ad60290c75340ccbee020394c854",
+        "golden_solution.md": "64e172fc366d231ee00c25ecdc7490471675a190082fc2bd10d3d9672b6419d4",
+        "golden_solution.zh.md": "3056529a44bc090717e5e032b89d18ea96d78b829ded79d4e847040cf5001c0c",
+        "instruction.md": "20c295aa4a39c0cd22d7ae3e4a573e3f0932c070d56fedc049cf39d79f4c54d9",
+        "instruction.zh.md": "b09fb339903da5c2a7254c25ee1b397651cdb50e508778f2aab73f481a4a4b51"
+      }
+    },
     "G181": {
       "status": "APPROVED",
       "scope": "question-directory-v1",
@@ -3842,6 +4059,44 @@
         "instruction.zh.md": "81238306dbcd4bdf5539ddaa03e937a09d15a81eda4eff451d03dddd55b7e977"
       }
     },
+    "G206": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Zhishuai Zhang",
+        "approvedAt": "2026-12-22T22:54:38.157Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "d88bb7ae1570872e7cc64426e953018ce3fe6dc85d63a0c478d6d7bdc6135e53",
+        "detailed_solution.zh.md": "1c3b74e2209e10eccd385fd6fb216cb6259a6cf0144e6306d91a9f2741338a05",
+        "figure-01.png": "87ace1d85758c33939fb2d970dcd24d11f8cd4c1244f109fe889ba6527229b75",
+        "golden_solution.md": "03429f3c7e1f347cacca8885c4d35ea9c469166a60a507061162bd39ba78fced",
+        "golden_solution.zh.md": "690cbb2146e6f2356f31027a2e300274cc43fc8ccebb867ee1774ef5710fb241",
+        "instruction.md": "2b40534ba939f93be4f8d615825b9bd0c9ef7db201f480bf6d434edefbbed50a",
+        "instruction.zh.md": "f161dc265b05a7ac62a67296caec7a5855ca2df7b39fbc63c91cb23af3e21ac8"
+      }
+    },
+    "G208": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Zhishuai Zhang",
+        "approvedAt": "2026-12-22T22:54:38.157Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "78a5596995f31a02f1891b020509e6678a25f72f179941f14bf2201324c51c64",
+        "detailed_solution.zh.md": "082fea328a3cdcb40a4e28fe8842f90b353d0703d26cf533c8621cb118ffc649",
+        "figure-01.png": "87ace1d85758c33939fb2d970dcd24d11f8cd4c1244f109fe889ba6527229b75",
+        "golden_solution.md": "82f8349a56e6aea176763af631ac6887d4860b9779c6c78d950e0c8009f81ca1",
+        "golden_solution.zh.md": "01238ee0cd8d56eef6b159f0f16206cca04fee2444b1e18caa9bedb4c2d3b94e",
+        "instruction.md": "bd62011874cb09ed28a46b74ac0102899942c5bc8b5f9b765204a1b388189003",
+        "instruction.zh.md": "c952fbe42d2b70522570e1201f5803d09d8b13a5a06a1fdb715f272ea325f9e9"
+      }
+    },
     "G212": {
       "status": "APPROVED",
       "scope": "question-directory-v1",
@@ -3878,6 +4133,63 @@
         "golden_solution.zh.md": "befe7e4d181ba389ad670e4fe4e5a0b906c32c9558287f1a793f44bc0787418e",
         "instruction.md": "24e1e3ab48e0243173c65e2697c1200bfb67a02b12faef7b69ae3f70e286ddae",
         "instruction.zh.md": "c7df1af823a98041c7d65704b9c51f8a0221fa7a0471006680d8abe8b01bb38a"
+      }
+    },
+    "G218": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Zhishuai Zhang",
+        "approvedAt": "2026-12-22T22:54:38.157Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "a7673d27727bed6f2ccb5afa247753524dcb337e42fefe45809b8436c24061fc",
+        "detailed_solution.zh.md": "91eac8e9cb269f4f6ccea5f234cd4d62aae8f98fe000312eda673a1efd7d7f02",
+        "figure-01.png": "87ace1d85758c33939fb2d970dcd24d11f8cd4c1244f109fe889ba6527229b75",
+        "golden_solution.md": "01b27941c1c5021a5dfab2a9e4961ad51a1bcb0753e792148d05ed127dffda9e",
+        "golden_solution.zh.md": "f0eee2b3572892e05390c1d3aacd188c3cf274e8d35a2ae0febdc0732bbb9628",
+        "instruction.md": "488b02d17701966ef2598d99fcd610fda1cc3714cb9cbbf8bc3ac5f5c7b51e64",
+        "instruction.zh.md": "f5bf65acf6373b42b800e2850367019e621e48256f9c9e756956830405c8e03d"
+      }
+    },
+    "G221": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Zhishuai Zhang",
+        "approvedAt": "2026-12-22T22:54:38.157Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "9af135f651e95431f9fd87e09f1fde833998b8e57c8046cc8cb0df43e9c83592",
+        "detailed_solution.zh.md": "18ab6804a72abbf1f581e1af4fa3c97c9c55b3bbd1d996d045e3cdee462ab72b",
+        "figure-01.png": "c06b168ae7cc8470387e0f0c1a94374e78a9776a16ad5272b5e651916ad62659",
+        "golden_solution.md": "a5dfb700d99fa826823ea655568f993dac013e6feb44a3879325825c171bdb64",
+        "golden_solution.zh.md": "2194c8eacea6a884441f8753479e7c48e2e30560b3be278af3c62861be320f2a",
+        "instruction.md": "cf73d6e7b0d6c3389287b8488bd4f8cb56d3984fde02b8e6f3962f4331743dbe",
+        "instruction.zh.md": "bbed0b4a29a19ab7dabb608cb9d9a353d9ff253a50d76609fe96eac41a4d9363"
+      }
+    },
+    "G222": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Zhishuai Zhang",
+        "approvedAt": "2026-12-22T22:54:38.157Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "10c3ed5a426585e8f1d4bdf2b4bf1a42d7432625b1a106c54bc61f4905af47f6",
+        "detailed_solution.zh.md": "bf7731a710098fc1b70f0f5a9ba9fc34e9ed1d44fa66ec39e05c4174746a553f",
+        "figure-01.png": "c06b168ae7cc8470387e0f0c1a94374e78a9776a16ad5272b5e651916ad62659",
+        "golden_solution.md": "93181ce2f7ab520ae74c0caeb125cf61f49d997abd7c935250fcd73d9a481697",
+        "golden_solution.zh.md": "ff2661a7b047a7d7988f6f8c7ec287649acc6c4e6b0fac28284af92882f4ab91",
+        "instruction.md": "7ea334e7b2987ced841176fb29b029de61145f538cb927a12962aeef5bb3696f",
+        "instruction.zh.md": "f59f11e75d8a281436ccea3baa3fcb2ddc6b7a17aa8302d5901c7974a2067466"
       }
     },
     "G223": {
@@ -3935,6 +4247,25 @@
         "golden_solution.zh.md": "7c50d9bf6f74f5af987a9b1af0aa697292e2bd6d955e68fa086e1f7b568c23c4",
         "instruction.md": "97160db773ce8af6f26e04db089d45dd2d1ac47dc2c242d8f4de7395593c1d0a",
         "instruction.zh.md": "dba0c7c9a8e93874416b3129b46f12df1aaed01f7d53c3965e8198c73f597830"
+      }
+    },
+    "G240": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Zhishuai Zhang",
+        "approvedAt": "2026-12-22T22:54:38.157Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "ef971a72eafe73ad3e862b38646da09d2c011a7a1098848363d209daf267e6f2",
+        "detailed_solution.zh.md": "cebf81737b701501cd2ce4bbd89b3e96e56971d288aa056cd29232b7f12a750d",
+        "figure-01.png": "66bdf13a8ed08d3fb54599e5f183d036f631ac9f6e87e5e6e1048677ead0c9e2",
+        "golden_solution.md": "a643c3d806de78fed59d3cc4e39368227ce64411ab490c39b3bc361cf3c90d32",
+        "golden_solution.zh.md": "22d3cd783065bdf53302dbed09bb24f374462ed162234a5dff40a2fc972954e7",
+        "instruction.md": "183eaab63f9de8e487758551acf5a8cbbb059305736afb4e859e34da3af3d86a",
+        "instruction.zh.md": "1f6286703254ca82583f4741519ea525adaf8800b2e0196a2b9d18da28a8d0f4"
       }
     },
     "G248": {
@@ -8575,19 +8906,19 @@
       "humanApproval": {
         "kind": "human",
         "decision": "APPROVED",
-        "reviewer": "lmm2024",
-        "approvedAt": "2026-12-09T16:07:31.402Z"
+        "reviewer": "Zhishuai Zhang",
+        "approvedAt": "2026-12-22T22:54:38.157Z"
       },
       "hashes": {
-        "detailed_solution.md": "017de3793829753abbd3b2e2cfe96d7cc1f23084dde2babe36edb65f7a6e7ee4",
-        "detailed_solution.zh.md": "0d2c82c3f93c378aae891cd16fc65f80f0474ff2ce830b21683c36d3556f9c2c",
+        "detailed_solution.md": "601d52da2e8ad15fb9e9cc4a95dc5d9a06f2b7eead73b8bd922ed004476bf788",
+        "detailed_solution.zh.md": "e2d701d126ef59cc995fb628e1e92c055c69c0775fc96704cb403f35ffda99b8",
         "diagram-01.cir": "26d5882cd09b0b4b5b117070ea6ce7aa7756a2cdba99df2bde6eda230b4c42ec",
         "diagram-01.svg": "5e127345afbcce2f7b14367c27f67146ae329d871ee4aacb45326aae71b6e4e9",
         "figure-01.png": "d8735cd96042c5d4106303c3558901d9b2f217a72c679558263ce0e9f07f39ab",
         "golden_solution.md": "2fde611ff66a2324220af6ed6f199460cdba45f3c82c6a45b2712140a8c0f62b",
         "golden_solution.zh.md": "fc6b6884aece25aaae4bac2f8a2a58f39a6c1bc0c0f76710c43a2910f2ac9833",
-        "instruction.md": "170ce51245603a7655bdba080a98270d67f3c439b2da2a904e7a0a542b0bda76",
-        "instruction.zh.md": "02c1ddd481877cca5e4de5a65a30ab1ed121961487e0f4d4c52c880adc79c040"
+        "instruction.md": "5dd0f64d07d95448dd54dea86444c76ff8cdc86ca83e05ef2e57f4596eda8c3d",
+        "instruction.zh.md": "0dc6b51b41acbbdbb5d933e99f9aebacadb169790193f0dbcfd18838b7ceb71a"
       }
     },
     "R201": {
@@ -8783,8 +9114,8 @@
       "humanApproval": {
         "kind": "human",
         "decision": "APPROVED",
-        "reviewer": "lmm2024",
-        "approvedAt": "2026-12-09T16:07:31.402Z"
+        "reviewer": "Zhishuai Zhang",
+        "approvedAt": "2026-12-22T22:54:38.157Z"
       },
       "hashes": {
         "detailed_solution.md": "61d159f32123a4f13ae5895ad7f767feaf43a61602e7d6c181e453610125abff",
@@ -8792,8 +9123,8 @@
         "diagram-01.cir": "01e28152fcae0f5b5fbdcde89d021b73d500a4458224be662a69e6ae72bda0bb",
         "diagram-01.svg": "b581c292b753a189a315a70009172af783d27d0355a3901a555b3e09c2b9996b",
         "figure-01.png": "93ecbcee11f755cc9c62fccdbccee317fba3de83ac6e18c141163bbf0d416a15",
-        "golden_solution.md": "699190665d6441b28fc9eedbb4e8e18f1e6cb97efe0ff803e9b3e75ff9a864da",
-        "golden_solution.zh.md": "f0ca6638e064462766181f509a7fe297830e81e118664abbe1514e6a5b9b4aa3",
+        "golden_solution.md": "9f29481cfde57e954538458acb6a32c0b0fbdb43ea7890b00406a9be159b2caf",
+        "golden_solution.zh.md": "aaa06670f17f084a4a9272486bca68a1b612ee58e059c791ba075104152b70be",
         "instruction.md": "0f96749654c1879f8d9bde760ea813494549f63e04367ee07afc8051d7551ea3",
         "instruction.zh.md": "843b6e4dec7c2f2844f99f22a070324d3986664468c6274b498676456f186fb8"
       }
@@ -8825,15 +9156,15 @@
       "humanApproval": {
         "kind": "human",
         "decision": "APPROVED",
-        "reviewer": "lmm2024",
-        "approvedAt": "2026-12-09T16:07:31.402Z"
+        "reviewer": "Zhishuai Zhang",
+        "approvedAt": "2026-12-22T22:54:38.157Z"
       },
       "hashes": {
         "detailed_solution.md": "2225281053cb20fb9bd54e1be935e409b6572ba1273357cfe51712f86bcff9e0",
         "detailed_solution.zh.md": "91793c1025a27a66b659772dceaa52179b876345823705bd512f9b0d6fc97249",
         "figure-01.png": "16ef7549f1d2ef867cc11b24ba5b1ad7ef3e5092f273930d836e76a084ff22d6",
-        "golden_solution.md": "bbc9d343e59170a96b80a73076782b6a871314195656c8f3714bb38dbc3e12b3",
-        "golden_solution.zh.md": "f5d2bdf2433294ff7e547f5ae0f9c13fe61b444784b584ca6584b84c9ef46192",
+        "golden_solution.md": "976bbab30d624aaae930be702540336d9f7ac29bc566428d77173204c37225f8",
+        "golden_solution.zh.md": "fd898020515cbf08c93116ce3f8c27be53ee3075c7313e1c90e16f25c2056f7c",
         "instruction.md": "db4c2ef0146953e1e84e719c86eb6896e5aca60b4de092b4de70a6074c9c1e44",
         "instruction.zh.md": "76f52fb06ac405554344815df97834e6f3c8a601a83177a7a5031ec548079735",
         "solution-outputs.svg": "e596d8898f4b6df190a10cd16fc1b430c40a1ce6a8c4d40492ad976132594157",
@@ -9814,12 +10145,12 @@
       "humanApproval": {
         "kind": "human",
         "decision": "APPROVED",
-        "reviewer": "local-admin@example.invalid (local-developer)",
-        "approvedAt": "2026-12-10T10:30:14.406Z"
+        "reviewer": "Zhishuai Zhang",
+        "approvedAt": "2026-12-22T22:54:38.157Z"
       },
       "hashes": {
-        "detailed_solution.md": "86fdf59f48be6450ccb1f78a3df2c57684615dcb446fbd6361ac62f31683c53d",
-        "detailed_solution.zh.md": "d86fdd961c3deec8391a88f6c5248fbb744d6e1b265b1ca431a0286f8a586a9b",
+        "detailed_solution.md": "3a5a813ea31b56ae4d3b90bff2ae4d2af30f233ba9284d6ee408a7bebb90991f",
+        "detailed_solution.zh.md": "535538b8461533985ad862a0370fff9614a03a671fbf530a17c2a5f2c0bd0b8d",
         "figure-01.png": "9af79ae6f944716b46d10b596a09267c4b7b149f5e3b0299088298ed26ab78a1",
         "golden_solution.md": "2e741d3dc75327cfc5f1603f4b7048cbb2952e9ed177e9e5e87eb809a2a9af63",
         "golden_solution.zh.md": "d31b233d010404323af9630f5ff0a873cf3ec5ab74766426d03ad8119feeeefe",
@@ -11571,6 +11902,26 @@
         "instruction.zh.md": "c45182709f1db56dec88baea75376a0174c6ae4b4bb6da659194547bb4e1a51a"
       }
     },
+    "R471": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Zhishuai Zhang",
+        "approvedAt": "2026-12-22T22:54:38.157Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "48d05045b9152125672066cc82b46223c571cfe51f2df387c885fa6bb1b7118d",
+        "detailed_solution.zh.md": "343d24f0f99d80991ca1a5a7c1e430a6a34c941e4314710bcb7b8f3f24d93c5a",
+        "diagram-01.cir": "b09a7861a7e04b1f9a15aadfc99a41abef130fc0dd8a9b04519ddfedae2e5b43",
+        "diagram-01.svg": "6c5bfec67a55fe6de9a7a01244ab517b5f495acc33315ad98f9f0dde92add0b8",
+        "golden_solution.md": "0425fdfb68dda2ad795222cbb997788d73f9d2723a604396f14a5421bb08e6e5",
+        "golden_solution.zh.md": "f1b7535242f5e215a06877b16bd89dedc50bd70582d7467f0add3052af225f3c",
+        "instruction.md": "7981452b52b026b4abd06ab072218697b178b3e8bb0e6d836fcea1b9e3a8cc29",
+        "instruction.zh.md": "8423f70f063af3a0491d9d2e21412f671d1ad0d6b158a3864aa701636c8b9be1"
+      }
+    },
     "R485": {
       "status": "APPROVED",
       "scope": "question-directory-v1",
@@ -11838,6 +12189,25 @@
         "instruction.zh.md": "161795a67b29b4f5832a5833a6dbb7090ffc9aa8ccca4aca45dea9ed555cb367"
       }
     },
+    "R542": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Zhishuai Zhang",
+        "approvedAt": "2026-12-22T22:54:38.157Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "9b7b7a60ed5f6b3004d3a3ff64789888aee2425388c433b5c42247b83fd60890",
+        "detailed_solution.zh.md": "217c7e2ab19ed5e69d2b729b1fccc2b737bf541eae7933e60d1b19641737c8cd",
+        "figure-01.png": "d36466d8ea309168ea6319109a7a9fbd63051eb1c1374a50f0e6346a2cbef27e",
+        "golden_solution.md": "0a0b90145785fae359d4b8afc1bf8b0f71e5f06fc4e8a870e7f51ab940b7bc5b",
+        "golden_solution.zh.md": "cee8fc8fa89607ff082f0a0005722d0fedb0e677c749dfd5a78dba9ab438728e",
+        "instruction.md": "d4bf2a689a0758f1addee3a2ea49241f988e2e6f47768fb01d9fc536514bb0af",
+        "instruction.zh.md": "59992ac4aacbcf87db30475739839764310134809c045bf9ddba126b24fa5afb"
+      }
+    },
     "R543": {
       "status": "APPROVED",
       "scope": "question-directory-v1",
@@ -11897,6 +12267,27 @@
         "instruction.zh.md": "dad445f8a50e5e8609c66ba9901a1c6dce0fefc0dcf6a692c9c2128155eb08d5",
         "solution-curves.svg": "ed03731064fd0c059b32ef3f068630cebd33dec4fc141a3419a9e3566a1a0dde",
         "solution-curves.zh.svg": "449f8492939a643386c2867ebbfeb29dc469430e134e1272931d3a968374a19c"
+      }
+    },
+    "R550": {
+      "status": "APPROVED",
+      "scope": "question-directory-v1",
+      "humanApproval": {
+        "kind": "human",
+        "decision": "APPROVED",
+        "reviewer": "Zhishuai Zhang",
+        "approvedAt": "2026-12-22T22:54:38.157Z"
+      },
+      "hashes": {
+        "detailed_solution.md": "5adee3cfa93aecac6266f37c0f8d53768b887dd26e119b64eb3007c04449ed9c",
+        "detailed_solution.zh.md": "a21d926297aaccf1ecedcbdd626aae8f4c792112c90624ccdd4173112f0eef08",
+        "diagram-01.cir": "62c85a9d0df409821dbcc5b96ea7a6992d4637caa4b9bc3bad9e4cd5ff839dea",
+        "diagram-01.svg": "753a52a583f22737b0edebc94f35c25bcd236d0ac660ce6aa506ee5a74b89296",
+        "figure-01.png": "d36466d8ea309168ea6319109a7a9fbd63051eb1c1374a50f0e6346a2cbef27e",
+        "golden_solution.md": "a0f37081f82f42a1af9006e65ef1b982f4ebd0aefd7e76201f2008d5d11856ce",
+        "golden_solution.zh.md": "4c718aaca90b90ae1449925c1e77ab0e39fedd8ee2c24208798bbd0afb10a1d2",
+        "instruction.md": "24a4b5baa837a1b6a6a8979760406d445ace85a69af4e3bf50b61a952cc33c3c",
+        "instruction.zh.md": "9a156cef41e5fa32c820790ed4300538a36f5760c4909853ed905e64194a1c2f"
       }
     },
     "R551": {

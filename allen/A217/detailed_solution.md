@@ -4,7 +4,7 @@ Write the average load power and the average supply power for a sinusoidal outpu
 
 ### Step 1 — Power delivered to the load
 
-The load current is $i_L=v_{OUT}/R_L=(V_p/R_L)\sin\omega t$, so the average load power is
+With the external load resistor $R_L$ (not shown in [Fig. 1]) connected from the $v_{OUT}$ terminal to ground, the load current is $i_L = i_{OUT} = v_{OUT}/R_L = (V_p/R_L)\sin\omega t$, so the average load power is
 
 $$
 P_{R_L}=\frac{1}{T}\int_0^T\frac{v_{OUT}^2}{R_L}\,dt=\frac{V_p^2}{2R_L}.

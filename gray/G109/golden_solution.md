@@ -11,4 +11,7 @@ $|V_{OS}| \approx 31$ mV.
 
 ## Grading notes
 
-+2: 30–33 mV with the load threshold mismatch scaled by $V_{ovN}/|V_{ovP}|$ (here 1) and the W/L terms weighted by $V_{ovN}/2$. +1: correct structure with a small slip (e.g. 28–35 mV). 0: one of the four contributions omitted. -2 (asserted as fact): W/L mismatch weighted by $V_{ov}$ instead of $V_{ov}/2$ (≈ 53 mV), mismatch terms claimed to cancel, or the load threshold mismatch added unscaled together with other formula errors leading to a clearly different value (e.g. > 45 mV or < 20 mV).
+- +2: 30–33 mV with the load threshold mismatch scaled by $V_{ovN}/|V_{ovP}|$ (here 1) and the $W/L$ terms weighted by $V_{ovN}/2$.
+- +1: correct structure with a small slip (e.g. 28–35 mV).
+- 0: one of the four contributions omitted (≈ 21–26 mV), or the right mismatch structure with a larger bias or arithmetic slip outside the +1 band (e.g. using 100 µA per side, ≈ 36 mV).
+- −2 (asserted as fact): $W/L$ mismatch terms alone weighted by $V_{ovN}$ instead of $V_{ovN}/2$ (≈ 42.7 mV), the entire $V_{ovN}/2$ bracket weighted by $V_{ovN}$ (also doubling the load threshold term, ≈ 52.7 mV), mismatch terms claimed to cancel, or the load threshold mismatch added unscaled together with other formula errors leading to a clearly different value (e.g. > 40 mV or < 20 mV).

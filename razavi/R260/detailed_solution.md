@@ -27,4 +27,4 @@ $$
 I_{REF}=\tfrac12\beta(V_{GS1}-V_{TH})^2(1+\lambda V_{GS1}),\qquad
 I_1=\tfrac12\beta_4(V_{GS4}-V_{TH})^2[1+\lambda(V_{DD}-V_{G3})].
 $$
-They give $V_{GS1}=V_{GS0}=0.88515\ \mathrm V$, $V_{GS4}=0.71250\ \mathrm V$, and $V_{G3}=1.05779\ \mathrm V$. At node $D_2$, equate the square-law currents of $M_2$ and $M_3$ with $V_{GS3}=V_{G3}-V_{DS2}$ and $V_{DS3}=2\ \mathrm V-V_{DS2}$. The root $V_{DS2}=0.18588\ \mathrm V$ slightly exceeds $V_{ov2}=0.18515\ \mathrm V$. $M_3$ and $M_4$ also have drain-source voltages above their overdrives. The resulting $I_{out}=93.576\ \mu\mathrm A$ confirms a deficit of $6.42\%$ at this bias.
+They give $V_{GS1}=V_{GS0}=0.88515\ \mathrm V$, $V_{GS4}=0.71250\ \mathrm V$, and $V_{G3}=1.05779\ \mathrm V$. At the drain node of $M_2$ (the source of $M_3$), equate the square-law currents of $M_2$ and $M_3$ with $V_{GS3}=V_{G3}-V_{DS2}$ and $V_{DS3}=2\ \mathrm V-V_{DS2}$. The root $V_{DS2}=0.18588\ \mathrm V$ slightly exceeds $V_{ov2}=0.18515\ \mathrm V$. $M_3$ and $M_4$ also have drain-source voltages above their overdrives. The resulting $I_{out}=93.576\ \mu\mathrm A$ confirms a deficit of $6.42\%$ at this bias.
