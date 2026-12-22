@@ -99,7 +99,8 @@ RF out g 30k
 .model qn npn is=1e-16 bf=100
 .temp 27.4
 .ac dec 50 1e5 1e10
-.noise v(out) IIN dec 1 1e3 1e9
+.noise v(out) IIN dec 50 1e3 1e9
+* Exact -3-dB point check: .noise v(out) IIN lin 1 651.4e6 651.4e6
 .end
 ```
 
@@ -115,4 +116,4 @@ The simulated high-frequency values are about 6% above the hand estimate, which 
 
 ### Step 6 — Effect of $r_b=200\ \Omega$
 
-Adding RB $=200\ \Omega$ to the bipolar model leaves the bias and the −3-dB frequency essentially unchanged (649 MHz). It adds the thermal noise of $r_b$ at the base of $Q_1$ (and of $Q_3$), which reaches the gate of $M_1$ strongly attenuated: the base voltage of the common-base device is divided by about $g_{m1}(1\ \mathrm{k\Omega}+83\ \Omega)\approx25$ when referred to the gate. The low-frequency density is unchanged, set by $R_F$, and the density at the −3-dB frequency rises by only about 2.5%, from $2.13\times10^{-23}$ to $2.19\times10^{-23}$ A²/Hz.
+Adding RB $=200\ \Omega$ to the bipolar model leaves the bias and the −3-dB frequency essentially unchanged (649 MHz). It adds the thermal noise of $r_b$ at the base of $Q_1$, together with a comparable contribution from the diode-connected bias transistor $Q_2$ whose $r_b$ noise couples directly onto the $Q_1$ base bias node (the $r_b$ noise of $Q_3$ is attenuated by the preceding gain and is negligible). Both reach the gate of $M_1$ strongly attenuated: from KCL at the drain of $M_1$, $i_{e1}=(v_{b1}+g_{m1}R_{L1}v_g)/(R_{L1}+r_{e1})$, so a voltage at the base of the common-base device is divided by $g_{m1}R_{L1}\approx23$ when referred to the gate (adding about $0.4\ \Omega$ from $Q_1$ and $0.3\ \Omega$ from $Q_2$, under $1\ \Omega$ in total, to the $\sim31\ \Omega$ input-referred noise resistance). The low-frequency density is unchanged, set by $R_F$, and the density at the −3-dB frequency rises by only about 2.5%, from $2.13\times10^{-23}$ to $2.19\times10^{-23}$ A²/Hz.

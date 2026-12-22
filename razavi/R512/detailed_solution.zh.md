@@ -50,7 +50,7 @@ $$\frac{1 - sa}{s^2(1 + s\tau)} = \frac{A}{s^2} + \frac{B}{s} + \frac{C}{1 + s\t
 
 其中 $A = 1$（两边乘以 $s^2$ 后令 $s = 0$），
 
-$$C = \frac{1 + a/\tau}{1/\tau^2} = \tau^2 + a\tau = \tau(\tau + a)\quad (\text{at } s = -1/\tau),$$
+$$C = \frac{1 + a/\tau}{1/\tau^2} = \tau^2 + a\tau = \tau(\tau + a)\quad (\text{当 } s = -1/\tau),$$
 
 $$B = \frac{d}{ds}\left[\frac{1 - sa}{1 + s\tau}\right]_{s=0} = \left[\frac{-a(1 + s\tau) - (1 - sa)\tau}{(1 + s\tau)^2}\right]_{s=0} = -(a + \tau).$$
 
@@ -95,6 +95,8 @@ $$\boxed{V_{out}(t) = \frac{I_{SS}}{C_F}\,t\,u(t) - \frac{I_{SS}}{g_m}\left(1 + 
 | 5 | 5.00 | −2 | 0.013 | 3.013 |
 
 **波形。** $V_{out}$ 从 0 开始，初始斜率为 $-I_{SS}/C_L$，先下凹到零以下，在 $t_{min}$ 处转向，随后过零，并趋近渐近线 $\frac{I_{SS}}{C_F}t - \frac{I_{SS}}{g_m}\left(1 + \frac{C_L}{C_F}\right)$，即一条斜率为 $I_{SS}/C_F$、被阶跃向下平移的斜坡。
+
+![CF = CL 时构成 Vout(t) 的各项（斜坡、负阶跃、衰减正指数）、渐近线及合成输出波形](/q/R512/solution-waveforms.zh.svg)
 
 ### 第 8 步 — 最小值出现的时刻及其数值
 

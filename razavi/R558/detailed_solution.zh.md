@@ -77,7 +77,7 @@ $$V_{out} = V_{EB}(I_1 + I_2) + \frac{C_2}{C_1}V_T\ln\left(1 + \frac{I_2}{I_1}\r
 
 选取
 
-$$\frac{C_2}{C_1}\frac{k}{q}\ln\left(1 + \frac{I_2}{I_1}\right) = 1.5\ \mathrm{mV/K}, \qquad\text{i.e.}\qquad \frac{C_2}{C_1}\ln\left(1 + \frac{I_2}{I_1}\right) \approx 17.4\quad (k/q = 86.17\ \mu\mathrm{V/K}).$$
+$$\frac{C_2}{C_1}\frac{k}{q}\ln\left(1 + \frac{I_2}{I_1}\right) = 1.5\ \mathrm{mV/K}, \qquad\text{即}\qquad \frac{C_2}{C_1}\ln\left(1 + \frac{I_2}{I_1}\right) \approx 17.4\quad (k/q = 86.17\ \mu\mathrm{V/K}).$$
 
 例如：$I_2 = 7I_1$（$\ln 8 = 2.08$），$C_2 \approx 8.4C_1$，得到 $V_{out} \approx V_{EB} + 17.4V_T \approx V_{EB} + 0.45\ \mathrm{V} \approx 1.2$ V。比值 $I_2/I_1$ 必须与温度无关（两个电流都从同一个基准镜像得到），这样第二项才严格为 PTAT。电容比精确，且几乎与温度无关。电流的绝对值只决定 $V_{EB}$ 的工作点。
 

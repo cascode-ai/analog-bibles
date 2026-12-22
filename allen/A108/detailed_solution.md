@@ -4,7 +4,7 @@ The question is where each device's current ends up. Identify the physical struc
 
 ### Step 1 — [Fig. 1]: isolated vertical npn transistors
 
-A true vertical npn that can be isolated from the substrate has an n⁺ emitter, a p base and an n collector (an n-well or deep n-well) that forms a reverse-biased junction with the grounded p-substrate. In [Fig. 1] the collector currents of Q1 and Q2 are the reference currents $I_1$ and $I_2$: they come from the PMOS mirror (Q1 directly, Q2 through $R_1$) and leave through the emitters, Q1's via $R_2$, to the ground return. None of this current crosses the collector–substrate junction.
+A true vertical npn that can be isolated from the substrate has an n⁺ emitter, a p base and an n collector (an n-well or deep n-well) that forms a reverse-biased junction with the grounded p-substrate. In [Fig. 1], Q1's collector receives $I_1$ directly from the PMOS mirror ($I_{C1} = I_1$), and Q2's diode-connected collector–base node receives $I_2$ through $R_1$ (strictly $I_2 = I_{C2} + I_{B1} + I_{B2}$, so $I_{C2} \approx I_2$ for large $\beta$). All of $I_1$ and $I_2$ leave through the emitters (Q1's via $R_2$, Q2's directly) to the ground return. None of this current crosses the collector–substrate junction.
 
 The only substrate current is the leakage of that reverse-biased isolation junction, typically picoamperes to nanoamperes, many orders of magnitude below the microampere reference currents.
 
@@ -30,6 +30,6 @@ $$
 
 ### Step 4 — Comparison
 
-The reference of [Fig. 1] injects far less current into the substrate than that of [Fig. 2]: the isolated vertical transistors return their collector current to the circuit, while the diodes of [Fig. 2] are substrate pnp transistors that dump most of the reference current into the substrate.
+The reference of [Fig. 1] injects far less current into the substrate than that of [Fig. 2]: the isolated vertical transistors keep their collector currents within the circuit (coming from the PMOS mirror and $R_1$ and leaving via the emitters to ground), while the diodes of [Fig. 2] are substrate pnp transistors that dump most of the reference current into the substrate.
 
 This matters because substrate current flows through the substrate resistance to the substrate contacts. It produces local substrate potential drops, couples noise into other circuits on the die and can forward-bias junctions that trigger latch-up. This is a reason to prefer the isolated-transistor reference when such transistors are available.

@@ -72,6 +72,8 @@ $$V_X(t) \approx \frac{C_1}{G_m}\,\frac{dV_{in}}{dt}:$$
 
 运放只有在产生（电流）/$G_m$ 大小的输入误差时，才能吸收电容电流 $C_1\,dV_{in}/dt$。这一近似给出 $\omega C_1/G_m = (6.283\times10^{8})(1\ \mathrm{pF})(100\ \Omega) = 62.8$ mV 和 90° 的超前，与精确值 62.4 mV 和 86.4° 很接近。
 
+![输入 V_in 与节点 X 处 62.4 mV 的波形](/q/R569/solution-waveform.zh.svg)
+
 ### 第 5 步 — 对采样的影响
 
 $C_1$ 两端的电压为 $V_{in} - V_X = (1 - H)V_{in}$，其中

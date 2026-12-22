@@ -22,7 +22,7 @@ The divider draws $V_X/(R_1 + R_2)$. KCL at the output:
 
 $$I_X = \frac{V_X\,(1 + \beta A)}{R_0} + \frac{V_X}{R_1 + R_2}, \qquad Z_{out} = \frac{V_X}{I_X} = \frac{R_0}{1 + \beta A(s)}\ \Big\|\ (R_1 + R_2) .$$
 
-The voltage across $R_0$ is $(1 + \beta A)$ times $V_X$, so the output looks $(1 + \beta A)$ times stiffer. In most practical cases $R_1 + R_2 \gg R_0/(1 + \beta A)$, and the divider's own loading can be dropped:
+The voltage across $R_0$ is $(1 + \beta A)$ times $V_X$, so the output looks $(1 + \beta A)$ times stiffer. To neglect the divider's own loading across the entire frequency range—including high frequencies where $A(s) \to 0$ and the amplifier branch approaches $R_0$—we require $R_1 + R_2 \gg R_0$ (which automatically guarantees $R_1 + R_2 \gg R_0/(1 + \beta A)$ at low frequencies):
 
 $$Z_{out}(s) \approx \frac{R_0}{1 + \beta A(s)} .$$
 
@@ -50,7 +50,7 @@ So $Z_{out}$ has
 
 $$Z_{out} = \frac{R_0(R_1 + R_2)(1 + s/\omega_0)}{(R_0 + R_1 + R_2)(1 + s/\omega_0) + A_0R_2},$$
 
-which goes from $R_0(R_1 + R_2)/(R_0 + R_1 + R_2 + A_0R_2)$ at low frequency to $R_0\parallel(R_1 + R_2)$ at high frequency, with the same shape.
+which goes from $R_0(R_1 + R_2)/(R_0 + R_1 + R_2 + A_0R_2)$ at low frequency to $R_0\parallel(R_1 + R_2)$ at high frequency, keeping the same shape with the zero still at $\omega_z = \omega_0$ and the pole shifted to $\omega_p' = \omega_0\left[1 + \dfrac{A_0R_2}{R_0 + R_1 + R_2}\right]$.
 
 ### Step 4 — Plot of $|Z_{out}|$
 
@@ -61,6 +61,8 @@ On log–log axes:
 - **$\omega \ll \omega_0$:** flat at $R_0/(1 + \beta A_0)$.
 - **$\omega_0 \ll \omega \ll (1 + \beta A_0)\omega_0$:** $|Z_{out}| \approx R_0\,\omega/[(1 + \beta A_0)\omega_0]$, a rise of **+20 dB/decade**.
 - **$\omega \gg (1 + \beta A_0)\omega_0$:** flat at $R_0$.
+
+![Closed-loop output impedance magnitude |Z_out(jω)| versus frequency](/q/R403/solution-01.svg)
 
 Example with $1 + \beta A_0 = 100$:
 
@@ -92,7 +94,7 @@ Neglecting the current drawn by $R_1 + R_2$, with $\beta = R_2/(R_1 + R_2)$:
 
 $$Z_{out}(s) = \frac{R_0}{1 + \beta A(s)} = R_0\,\frac{1 + s/\omega_0}{1 + \beta A_0 + s/\omega_0} = \frac{R_0}{1 + \beta A_0}\cdot\frac{1 + s/\omega_0}{1 + s/[(1 + \beta A_0)\omega_0]} .$$
 
-$|Z_{out}|$ is flat at $R_0/(1 + \beta A_0)$ up to the zero at $\omega_0$, rises at +20 dB/dec up to the pole at $(1 + \beta A_0)\omega_0$, and is flat at $R_0$ above it. Equivalently $Z_{out} = R_0\parallel[R_0/(\beta A_0) + sL]$ with $L = R_0/(\beta A_0\omega_0)$. The rise happens because the loop gain $\beta A(s)$, which lowers $Z_{out}$, falls with frequency. With the divider included, $Z_{out} = \dfrac{R_0(R_1 + R_2)(1 + s/\omega_0)}{(R_0 + R_1 + R_2)(1 + s/\omega_0) + A_0R_2}$, which has the same shape and ends at $R_0\parallel(R_1 + R_2)$.
+$|Z_{out}|$ is flat at $R_0/(1 + \beta A_0)$ up to the zero at $\omega_0$, rises at +20 dB/dec up to the pole at $(1 + \beta A_0)\omega_0$, and is flat at $R_0$ above it. Equivalently $Z_{out} = R_0\parallel[R_0/(\beta A_0) + sL]$ with $L = R_0/(\beta A_0\omega_0)$. The rise happens because the loop gain $\beta A(s)$, which lowers $Z_{out}$, falls with frequency. With the divider included, $Z_{out} = \dfrac{R_0(R_1 + R_2)(1 + s/\omega_0)}{(R_0 + R_1 + R_2)(1 + s/\omega_0) + A_0R_2}$, which has the same shape—rising from $R_0(R_1 + R_2)/(R_0 + R_1 + R_2 + A_0R_2)$ at low frequency (zero at $\omega_0$) to $R_0\parallel(R_1 + R_2)$ above the shifted pole $\omega_0[1 + A_0R_2/(R_0 + R_1 + R_2)]$.
 
 **Common mistake.** Putting a **pole** at $\omega_0$ in $Z_{out}$ and drawing $|Z_{out}|$ falling with frequency. The amplifier's pole is in the denominator of $1 + \beta A$, hence in the *numerator* of $Z_{out}$: it becomes a zero.
 

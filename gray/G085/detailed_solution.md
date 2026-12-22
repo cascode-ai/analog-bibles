@@ -44,7 +44,7 @@ $r_{\pi4}$ appears in parallel with $R_E$ because part of the emitter current re
 
 ### Step 4 — Output resistance of the whole stage
 
-A test current into the output divides between $Q_4$ and $Q_2$. The part entering the collector of $Q_2$ sees about $2r_{o2}$ (the emitter of $Q_1$ degenerates $Q_2$ by $1/g_m$). That current leaves through the emitter of $Q_1$, flows through $Q_3$, and is mirrored back into the output by $Q_4$. This doubles its effect, so the $Q_2$ side contributes $r_{o2}$, as in the undegenerated stage. Hence
+A test current into the output divides between $Q_4$ and $Q_2$. The part entering the collector of $Q_2$ sees about $2r_{o2}$ (the emitter of $Q_1$ degenerates $Q_2$ by $1/g_m$). That current leaves $Q_2$'s emitter, enters the emitter of $Q_1$, exits $Q_1$'s collector into $Q_3$, and is mirrored back to the output by $Q_4$. This doubles its effect, so the $Q_2$ side contributes $r_{o2}$, as in the undegenerated stage. Hence
 
 $$
 R_o\approx r_{o2}\,\|\,R_{o4}=2.6\ \mathrm{M\Omega}\,\|\,4.57\ \mathrm{M\Omega}=1.66\ \mathrm{M\Omega}.

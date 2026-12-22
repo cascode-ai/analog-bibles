@@ -10,7 +10,7 @@ $$
 V_{SG5}=I_{M3}R_{S3}.
 $$
 
-In normal operation $I_{M3}R_{S3}<|V_{TP}|$ and M5 is off, so the amplifier is unchanged apart from a small loss of swing.
+In normal operation $I_{M3}R_{S3}<|V_{TP}|$ and M5 is off, so the clamp does not affect the amplifier (leaving only the swing loss and source degeneration from $R_{S3}$, discussed in Step 4).
 
 ### Step 2 — Sensing the sinking current (M2)
 
@@ -22,7 +22,7 @@ The protected stage: $R_{S3}$ from $V_{DD}$ to the source of M3, M5 from $V_{DD}
 
 ### Step 3 — How the clamps limit the current
 
-Output shorted to ground: the dangerous input is a high $v_{IN}$, for which M1 pulls both gate nodes down, turning M3 on hard (and M2 off). $I_{M3}$ rises until $I_{M3}R_{S3}$ reaches about $|V_{TP}|$. M5 then turns on and injects current into the gate node of M3, pulling that gate up toward the source of M3 and reducing $V_{SG3}$. This is negative feedback: more output current gives more clamp current and less gate drive. $R_1$ (or the active load that replaces it) and M1 set the current M5 must supply. The loop settles at
+Output shorted to ground: the dangerous input is a high $v_{IN}$, for which M1 pulls both gate nodes down, turning M3 on hard (and M2 off). $I_{M3}$ rises until $I_{M3}R_{S3}$ reaches about $|V_{TP}|$. M5 then turns on and injects current into the gate node of M3, pulling that gate up toward the source of M3 and reducing $V_{SG3}$. This is negative feedback: more output current gives more clamp current and less gate drive. Because M5 is connected in parallel with $R_1$ between $V_{DD}$ and the gate of M3, both pull the gate node up against M1's pull-down current ($I_{M5} + I_{R1} = I_{M1}$, so $I_{M5} = I_{M1} - I_{R1}$): M5 works against M1, while $R_1$ shares the pull-up current with M5. The loop settles at
 
 $$
 I_{M3,\max}\approx\frac{|V_{TP}|+V_{ON5}}{R_{S3}}\approx\frac{|V_{TP}|}{R_{S3}},
@@ -30,7 +30,7 @@ $$
 
 where $V_{ON5}$ is the small overdrive M5 needs to conduct the required clamp current.
 
-Output shorted to $V_{DD}$: when $I_{M2}R_{S2}\approx V_{TN}$, M4 turns on in parallel with M1 and pulls the gate of M2 down, limiting
+Output shorted to $V_{DD}$: the dangerous input is a low $v_{IN}$ (M1 off or weak), for which $R_1$ (or the active load replacing it) pulls both gate nodes up, turning M2 on hard (and M3 off). When $I_{M2}R_{S2}\approx V_{TN}$, M4 turns on in parallel with M1 and pulls the gate of M2 down against $R_1$ (or the active load, with $I_{M4}=I_{R1}$ when M1 is off), limiting
 
 $$
 I_{M2,\max}\approx\frac{V_{TN}+V_{ON4}}{R_{S2}}\approx\frac{V_{TN}}{R_{S2}} .
@@ -42,4 +42,4 @@ The battery moves both gate nodes together, so clamping one output device moment
 
 The limit is set by the sense resistors: for example, a 10-mA limit with $|V_{TP}|\approx V_{TN}\approx0.7$ V needs $R_{S}\approx70\ \Omega$. Choose the limit below the safe current of M2 and M3 (and of the metal), and make the clamps fast enough to act before damage.
 
-Series sensing costs output swing (up to about one threshold at the limit current) and adds $R_S$ to the output resistance. A variant without series resistors uses small replica transistors that share gate and source with M3 (and with M2), scaled 1:N, so they carry $I_{OUT}/N$. Each replica current is compared with a reference current $I_{lim}/N$ from an opposite-type current source at a common node, and that node drives a clamp that pulls the corresponding output gate back once the limit is exceeded. This keeps the full swing but depends on device matching.
+Series sensing costs output swing (up to about one threshold at the limit current) and introduces source degeneration on the common-source output transistors M2 and M3. In normal saturated operation, degenerating a common-source device with $R_S$ increases its output resistance by $[1+(g_m+g_{mb})r_o]R_S \approx (g_m+g_{mb})r_oR_S$ (much larger than $R_S$) while reducing its effective transconductance by a factor of $1+(g_m+g_{mb})R_S$; only in the deep triode region near the supply-rail swing limits does $R_S$ simply add in series with $r_{ds}$ to increase the output resistance by $R_S$. A variant without series resistors uses small replica transistors that share gate and source with M3 (and with M2), scaled 1:N, so they carry $I_{OUT}/N$. Each replica current is compared with a reference current $I_{lim}/N$ from an opposite-type current source at a common node, and that node drives a clamp that pulls the corresponding output gate back once the limit is exceeded. This keeps the full swing but depends on device matching.

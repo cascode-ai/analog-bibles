@@ -4,7 +4,7 @@
 
 ### 第 1 步 — 起作用的噪声源
 
-信号源电阻为 $R_S$ 时，总等效输入噪声电压为 $4kTR_S+\overline{v_i^2}+\overline{i_i^2}R_S^2$。理想电压源的 $R_S=0$，只剩 $\overline{v_i^2}$。（对该 MOS 级而言 $\overline{i_i^2}=0$，因为栅极不取电流且忽略了 $C_{gs}$。）
+在带宽 $\Delta f$ 内，信号源电阻为 $R_S$ 时，总等效输入均方噪声电压为 $4kTR_S\Delta f+\overline{v_i^2}+\overline{i_i^2}R_S^2$。理想电压源的 $R_S=0$，只剩 $\overline{v_i^2}$。（对该 MOS 级而言 $\overline{i_i^2}=0$，因为栅极不取电流且忽略了 $C_{gs}$。）
 
 ### 第 2 步 — 点噪声电压谱密度
 

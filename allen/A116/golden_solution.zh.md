@@ -1,6 +1,6 @@
-$v_{OUT}(\max) = 4.3$ V，$v_{OUT}(\min) = 0.418$ V，$A_v \approx -1.97$ V/V，$R_{out} \approx 13.3$ kΩ，$f_{-3\,\mathrm{dB}} \approx 11.7$ MHz。右半平面零点（right-half-plane zero）位于 ≈ 47 GHz 处。
+$v_{OUT}(\max) = 4.3$ V，$v_{OUT}(\min) = 0.419$ V，$A_v \approx -1.97$ V/V，$R_{out} \approx 13.3$ kΩ，$f_{-3\,\mathrm{dB}} \approx 11.7$ MHz。右半平面零点（right-half-plane zero）位于 ≈ 47 GHz 处。
 
-- 摆幅：$v_{OUT}(\max) = V_{DD} - |V_{TP}| = 4.3$ V。$v_{OUT}(\min) = 4.3 - 4.3/\sqrt{1 + \beta_2/\beta_1} = 4.3 - 4.3/\sqrt{1 + 50/220} = 0.418$ V（$v_{IN} = V_{DD}$）。它与电流无关。
+- 摆幅：$v_{OUT}(\max) = V_{DD} - |V_{TP}| = 4.3$ V。$v_{OUT}(\min) = 4.3 - 4.3/\sqrt{1 + \beta_2/\beta_1} = 4.3 - 4.3/\sqrt{1 + 50/220} = 0.419$ V（$v_{IN} = V_{DD}$）。它与电流无关。
 - $g_{m1} = \sqrt{2 \cdot 110\ \mu \cdot 2 \cdot 50\ \mu} = 148.3\ \mu$S，$g_{m2} = \sqrt{2 \cdot 50\ \mu \cdot 1 \cdot 50\ \mu} = 70.7\ \mu$S，$g_{ds1} = 2\ \mu$S，$g_{ds2} = 2.5\ \mu$S。
 - $A_v = -g_{m1}/(g_{m2} + g_{ds1} + g_{ds2}) = -148.3/75.2 = -1.97$（忽略 $g_{ds}$ 时为 $-g_{m1}/g_{m2} = -2.10$）。
 - $R_{out} = 1/75.2\ \mu\mathrm{S} = 13.3$ kΩ（只计 $g_{m2}$ 时为 14.1 kΩ）。

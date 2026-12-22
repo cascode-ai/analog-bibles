@@ -7,7 +7,7 @@ Hand analysis: $V_{TRP}^+ \approx +0.152$ V, $V_{TRP}^- \approx -0.152$ V.
 - $v_{GS1} = 0.7+\sqrt{2(8.33)/(110\cdot10)} = 0.823$ V, $v_{GS2} = 0.7+\sqrt{2(41.67)/1100} = 0.975$ V (common source node, so the thresholds and body effect cancel in the difference).
 - $V_{TRP}^+ = v_{GS2}-v_{GS1} = 0.152$ V; by symmetry (M7 = 5× M4) $V_{TRP}^- = -0.152$ V. Compared with $i_5 = 20\ \mu$A (±0.096 V) the hysteresis grows as $\sqrt{i_5}$.
 
-Expected simulation: a symmetric hysteresis loop of $v_{o2}$ (high ≈ 2.5 V for negative $v_{in}$, low ≈ 0.8 V for positive $v_{in}$) with trip points ≈ ±0.14 V for the LEVEL-1 model (channel-length modulation shifts the M6/M3 current ratio slightly) and ≈ ±0.11 V for the LEVEL-3 model (mobility degradation and short-channel effects).
+Expected simulation: a symmetric hysteresis loop of $v_{o2}$ (high ≈ 2.5 V for negative $v_{in}$, low ≈ 0.8 V for positive $v_{in}$) with trip points ≈ ±0.14 V for the LEVEL-1 model (primarily due to channel-length modulation in the input pair M1–M2 raising their effective transconductance parameter) and ≈ ±0.11 V for the LEVEL-3 model (primarily due to the higher intrinsic $K'_N = \mu_{0N}C_{ox} \approx 162.8\ \mu\mathrm{A/V^2}$ from UO = 660 and TOX = 140 Å, along with short-channel and subthreshold effects).
 
 ## Grading notes
 

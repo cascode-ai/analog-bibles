@@ -95,6 +95,8 @@ One input cycle lasts $1/(10\ \mathrm{MHz}) = 100$ ns, i.e. $100/10 = 10$ clock 
 - It traces a **10-MHz sinusoid of about 0.8 V amplitude**, stepping *down* while the input is positive and *up* while it is negative, with its extremes at the input's zero crossings (90° shift).
 - **DC level.** The integrator's infinite DC gain leaves the average level to the initial condition: starting from 0 V, the staircase stays between 0 and −1.54 V (centred near −0.8 V). In practice a reset or a feedback path must define it.
 
+![Staircase integrator output with V_in](/q/R588/solution-waveform.svg)
+
 ### Result
 
 $R_{eq} = 1/(C_1f_{CK}) = 10\ \mathrm{k}\Omega$, so the circuit behaves like an RC integrator with $|V_{out}/V_{in}| = 1/(\omega R_{eq}C_2) = 1/0.628 = 1.59$ at 10 MHz:

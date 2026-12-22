@@ -2,11 +2,11 @@
 
 ## Reference answer
 
-$|V_{OS}|_{\max} \approx 0.364\ \mathrm{V} + 0.2\sqrt{I_{SS}/(110\ \mu\mathrm{A/V^2})}$, ≈ 0.55 V at $I_{SS} = 100\ \mu$A. With the load assumed perfectly matched (input pair only): $0.3 + 0.1\sqrt{I_{SS}/110\ \mu} \approx 0.40$ V.
+$|V_{OS}|_{\max} \approx 0.364\ \mathrm{V} + 0.2\sqrt{I_{SS}/(110\ \mu\mathrm{A/V^2})}$, ≈ 0.55 V at $I_{SS} = 100\ \mu$A. With the load assumed perfectly matched (input pair only): $0.3\ \mathrm{V} + 0.1\sqrt{I_{SS}/(110\ \mu\mathrm{A/V^2})} \approx 0.40$ V.
 
 - Assumptions: square-law devices, λ and body effect neglected (M1 and M2 share a source). Paired devices can sit at opposite ends of their tolerance bands, which is very pessimistic: real matched-pair mismatch is millivolts, since the tabulated spreads are process (lot-to-lot) variations common to all devices. $V_{OS}$ is the input that restores the balanced condition $I_2 = I_4$ with the output at the mirror-node voltage.
 - $\beta_1 = \beta_2 = K'_N \cdot 1$ and $\beta_3 = \beta_4 = K'_P \cdot 0.1$. At balance $V_{ov1} = \sqrt{I_{SS}/\beta_1}$ and $g_{m3}/g_{m1} = \sqrt{\beta_3/\beta_1} = \sqrt{5/110} = 0.213$.
-- First-order: $V_{OS} \approx \Delta V_{T12} + (g_{m3}/g_{m1})\Delta V_{T34} + \frac{V_{ov1}}{2}\left(\frac{\Delta\beta_{12}}{\beta} + \frac{\Delta\beta_{34}}{\beta}\right)$. Worst case: $\Delta V_T = 0.3$ V for each pair and $\Delta\beta/\beta = 0.2$ for each pair, with signs adding: $0.3 + 0.064 + 0.2V_{ov1}$.
+- First-order: $V_{OS} = V_{GS1} - V_{GS2} \approx \Delta V_{T12} - (g_{m3}/g_{m1})\Delta V_{T34} + \frac{V_{ov1}}{2}\left(\frac{\Delta\beta_{34}}{\beta} - \frac{\Delta\beta_{12}}{\beta}\right)$, with $\Delta V_{T12} = V_{T1} - V_{T2}$, $\Delta V_{T34} = |V_{T3}| - |V_{T4}|$, $\Delta\beta_{12} = \beta_1 - \beta_2$, and $\Delta\beta_{34} = \beta_3 - \beta_4$. Worst case ($|\Delta V_T| = 0.3$ V and $|\Delta\beta/\beta| = 0.2$ for each pair, with signs chosen so all four terms add): $|V_{OS}|_{\max} \approx 0.3\ \mathrm{V} + 0.064\ \mathrm{V} + 0.2V_{ov1}$.
 - At $I_{SS} = 100\ \mu$A, $V_{ov1} = 0.953$ V, giving 0.555 V. Solving the large-signal equations at the worst corner gives the same 0.555 V. The input-pair part alone is $0.3 + \sqrt{I_{SS}/(0.9\beta_1)} - \sqrt{I_{SS}/(1.1\beta_1)} = 0.396$ V. (This bias needs a large supply: $V_{SG3} \approx 0.7 + 4.5$ V with $W_3/L_3 = 0.1$.)
 
 ## Grading notes

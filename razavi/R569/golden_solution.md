@@ -9,6 +9,8 @@ $V_X$ is a 100-MHz sinusoid with a peak amplitude of ≈ 62 mV (0.0624 V), leadi
 - For $V_{in} = 1\ \mathrm{V}\cdot\sin\omega t$: $V_X(t) = 62.4\ \mathrm{mV}\cdot\sin(\omega t + 86.4°)$, centered on the op amp's dc level (0 V).
 - So the "virtual ground" carries a 62-mV ripple, and the voltage across $C_1$ ($V_{in} - V_X$) has an amplitude of 0.998 V and lags $V_{in}$ by ≈ 3.6°.
 
+![V_in and the 62.4 mV waveform at node X](/q/R569/solution-waveform.svg)
+
 ## Grading notes
 
 +2: a 100-MHz sinusoid with an amplitude of 60–65 mV and a phase lead of ≈ 86° (a stated lead of "≈ 90°" is accepted when the amplitude is right). +1: amplitude right but phase not given, or the approximate $\omega C_1/G_m$ = 63 mV with the phase stated as exactly 90°. 0: correct transfer function with an arithmetic error in the amplitude. -2 (asserted as fact): X treated as an ideal virtual ground (no waveform), an amplitude near 1 V, or a lagging or inverted waveform.

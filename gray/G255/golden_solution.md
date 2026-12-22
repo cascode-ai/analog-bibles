@@ -11,4 +11,4 @@ $v_o/i_i \approx -10.0$ kΩ (−9999.97 Ω), $T \approx 3.58\times10^5$, $Z_{in}
 
 ## Grading notes
 
-+2: all four within ±5% with $r_\pi$ loading of each following stage and $r_o$ included. +1: one value off by a slip, or $r_o$ neglected (T ≈ 4.2×10⁵, $Z_{in}$ ≈ 8.1 mΩ, $Z_{out}$ ≈ 7.9 mΩ) with an otherwise correct method. 0: two of four correct, e.g. $r_\pi$ loading of the next stages omitted. −2 (asserted as fact): positive gain, impedances multiplied by $(1+T)$, or $T$ off by more than an order of magnitude.
++2: all four within ±5% with $r_\pi$ loading of each following stage and $r_o$ included. +1: one value off by a slip, or $r_o$ neglected ($T \approx 4.2\times10^5$, $Z_{in} \approx 8.1$ mΩ, $Z_{out} \approx 7.9$ mΩ) with an otherwise correct method. 0: two of four correct, or $r_\pi$ loading of the following stages ($Q_2, Q_3$) omitted (leaving only $v_o/i_i$ accurate while $T$, $Z_{in}$, and $Z_{out}$ are off by ~3.5×). −2 (asserted as fact): positive gain, impedances multiplied by $(1+T)$, or $T$ off by more than an order of magnitude (e.g., omitting $r_\pi$ at all three bases, including $Q_1$).

@@ -2,10 +2,10 @@
 
 ### 对称偏置与尾电阻的节点方程
 
-两输入直流值均为 $V_0$ 时，两器件的控制电压同为 $V_0-V_P$，偏置电流同为 $I_0=V_P/(2R_T)$，小信号跨导同为 $g_m$。若各器件的电流只由控制电压决定，例如忽略沟道长度调制和体效应的饱和 MOSFET，则
+两输入直流值均为 $V_0$ 时，两器件的控制电压同为 $V_0-V_P$，偏置电流同为 $I_0=V_P/(2R_T)$，小信号跨导同为 $g_m$。按图 4.20 定义两器件的控制电压增量为 $\Delta V_1=\Delta V_{in1}-\Delta V_P$、$\Delta V_2=\Delta V_{in2}-\Delta V_P$；若各器件的电流只由控制电压决定，例如忽略沟道长度调制和体效应的饱和 MOSFET，则
 $$
-\Delta I_1=g_m(\Delta V_{in1}-\Delta V_P),\qquad
-\Delta I_2=g_m(\Delta V_{in2}-\Delta V_P).
+\Delta I_1=g_m\Delta V_1=g_m(\Delta V_{in1}-\Delta V_P),\qquad
+\Delta I_2=g_m\Delta V_2=g_m(\Delta V_{in2}-\Delta V_P).
 $$
 
 <!-- diagram: diagram-01.cir -->

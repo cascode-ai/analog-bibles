@@ -96,6 +96,8 @@ Example with $C_F = C_L$ (then $\tau = C_F/g_m$, and in units of $I_{SS}/g_m$ th
 
 **Shape.** $V_{out}$ starts at 0 with slope $-I_{SS}/C_L$, dips below zero, turns around at $t_{min}$, crosses zero, and approaches the asymptote $\frac{I_{SS}}{C_F}t - \frac{I_{SS}}{g_m}\left(1 + \frac{C_L}{C_F}\right)$, a ramp of slope $I_{SS}/C_F$ shifted down by the step.
 
+![Component terms (ramp, negative step, decaying exponential), asymptote, and total output waveform Vout(t) for CF = CL in units of ISS/gm versus t/τ](/q/R512/solution-waveforms.svg)
+
 ### Step 8 — Time and value of the minimum
 
 $$\frac{dV_{out}}{dt} = \frac{I_{SS}}{C_F} - \frac{I_{SS}}{g_m}\left(1 + \frac{C_L}{C_F}\right)\frac{g_m}{C_L}e^{-t/\tau} = \frac{I_{SS}}{C_F} - I_{SS}\left(\frac{1}{C_L} + \frac{1}{C_F}\right)e^{-t/\tau} = 0$$

@@ -86,6 +86,8 @@ $$g_{m1} \approx \frac{g_{m0}\tau_0}{t} = \frac{2C_H}{t},$$
 
 在 $1/g_{m1}$ 的曲线上，同样的信息表现为一条从 81 Ω 出发、斜率为 $1/(2C_H) = 0.5\ \Omega/\mathrm{ps}$ 的直线。由于该电阻无限增大，充电过程无法用单一时间常数描述。
 
+![时钟上升沿之后 g_m1 随时间的变化](/q/R574/solution-waveform.zh.svg)
+
 ### 结果
 
 $$g_{m1}(t) = \beta\left(V_{DD} - V_{out} - V_{TH}\right) = \frac{g_{m0}}{1 + t/\tau_0},$$

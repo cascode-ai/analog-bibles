@@ -4,7 +4,7 @@ With an ideal voltage source the source impedance is zero, so only the equivalen
 
 ### Step 1 — Which generator matters
 
-The total equivalent input noise voltage with a source resistance $R_S$ is $4kTR_S+\overline{v_i^2}+\overline{i_i^2}R_S^2$. For the ideal source $R_S=0$, leaving $\overline{v_i^2}$. (For this MOS stage $\overline{i_i^2}=0$ anyway, because the gate draws no current and $C_{gs}$ is neglected.)
+In a bandwidth $\Delta f$, the total mean-square equivalent input noise voltage with a source resistance $R_S$ is $4kTR_S\Delta f+\overline{v_i^2}+\overline{i_i^2}R_S^2$. For the ideal source $R_S=0$, leaving $\overline{v_i^2}$. (For this MOS stage $\overline{i_i^2}=0$ anyway, because the gate draws no current and $C_{gs}$ is neglected.)
 
 ### Step 2 — Spot noise voltage density
 

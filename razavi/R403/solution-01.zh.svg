@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 526" width="760" height="526" font-family="Arial, Helvetica, 'PingFang SC', 'Microsoft YaHei', sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">R403 闭环输出阻抗幅值 |Z_out(jω)| 随频率变化曲线</title>
+<desc id="desc">对数坐标下闭环输出阻抗归一化幅值 |Z_out(jω)|/R_0 随归一化角频率 ω/ω_0 的波特幅频特性曲线（示例取 1 + βA_0 = 100，忽略分压器负载 R_1 + R_2 ≫ R_0）。曲线在零点 ω_0 以下平坦，等于 R_0/(1 + βA_0)（相对 R_0 为 −40 dB）；在 ω_0 与极点 (1 + βA_0)ω_0 之间以 +20 dB/十倍频程上升（呈感性）；在极点以上趋于开环输出电阻 R_0（0 dB）。</desc>
+<rect x="0" y="0" width="760" height="526" fill="#FFFFFF"/>
+<text x="380" y="34" text-anchor="middle" font-size="19.5" font-weight="700" fill="#1F2F42">闭环输出阻抗幅值 |Z<tspan baseline-shift="sub" font-size="12.5">out</tspan>(jω)| 随频率变化曲线</text>
+<text x="380" y="58" text-anchor="middle" font-size="12.5" fill="#4A5F75">示例：1 + βA<tspan baseline-shift="sub" font-size="9">0</tspan> = 100  ·  忽略分压器负载（R<tspan baseline-shift="sub" font-size="9">1</tspan> + R<tspan baseline-shift="sub" font-size="9">2</tspan> ≫ R<tspan baseline-shift="sub" font-size="9">0</tspan>）  ·  中频段呈感性（+20 dB/十倍频程）</text>
+<rect x="96" y="94" width="560" height="260" fill="#F8FBFD"/>
+<line x1="169.17" y1="94" x2="169.17" y2="354" stroke="#EAF0F6" stroke-width="0.8"/>
+<line x1="190.61" y1="94" x2="190.61" y2="354" stroke="#EAF0F6" stroke-width="0.8"/>
+<line x1="217.61" y1="94" x2="217.61" y2="354" stroke="#EAF0F6" stroke-width="0.8"/>
+<line x1="290.91" y1="94" x2="290.91" y2="354" stroke="#EAF0F6" stroke-width="0.8"/>
+<line x1="312.35" y1="94" x2="312.35" y2="354" stroke="#EAF0F6" stroke-width="0.8"/>
+<line x1="339.35" y1="94" x2="339.35" y2="354" stroke="#EAF0F6" stroke-width="0.8"/>
+<line x1="412.65" y1="94" x2="412.65" y2="354" stroke="#EAF0F6" stroke-width="0.8"/>
+<line x1="434.08" y1="94" x2="434.08" y2="354" stroke="#EAF0F6" stroke-width="0.8"/>
+<line x1="461.09" y1="94" x2="461.09" y2="354" stroke="#EAF0F6" stroke-width="0.8"/>
+<line x1="534.39" y1="94" x2="534.39" y2="354" stroke="#EAF0F6" stroke-width="0.8"/>
+<line x1="555.82" y1="94" x2="555.82" y2="354" stroke="#EAF0F6" stroke-width="0.8"/>
+<line x1="582.83" y1="94" x2="582.83" y2="354" stroke="#EAF0F6" stroke-width="0.8"/>
+<line x1="96" y1="349.28" x2="656" y2="349.28" stroke="#EAF0F6" stroke-width="0.8"/>
+<line x1="96" y1="291.31" x2="656" y2="291.31" stroke="#EAF0F6" stroke-width="0.8"/>
+<line x1="96" y1="252.99" x2="656" y2="252.99" stroke="#EAF0F6" stroke-width="0.8"/>
+<line x1="96" y1="195.01" x2="656" y2="195.01" stroke="#EAF0F6" stroke-width="0.8"/>
+<line x1="96" y1="156.69" x2="656" y2="156.69" stroke="#EAF0F6" stroke-width="0.8"/>
+<line x1="96" y1="98.72" x2="656" y2="98.72" stroke="#EAF0F6" stroke-width="0.8"/>
+<line x1="96" y1="320.30" x2="656" y2="320.30" stroke="#D6E1EB" stroke-width="1"/>
+<line x1="90" y1="320.30" x2="96" y2="320.30" stroke="#26384F" stroke-width="1.2"/>
+<text x="86" y="324.80" text-anchor="end" font-size="12.5" fill="#233449">0.01</text>
+<line x1="656" y1="320.30" x2="662" y2="320.30" stroke="#26384F" stroke-width="1.2"/>
+<text x="666" y="324.80" text-anchor="start" font-size="12" fill="#4A5F75">−40 dB</text>
+<line x1="96" y1="224.00" x2="656" y2="224.00" stroke="#D6E1EB" stroke-width="1"/>
+<line x1="90" y1="224.00" x2="96" y2="224.00" stroke="#26384F" stroke-width="1.2"/>
+<text x="86" y="228.50" text-anchor="end" font-size="12.5" fill="#233449">0.1</text>
+<line x1="656" y1="224.00" x2="662" y2="224.00" stroke="#26384F" stroke-width="1.2"/>
+<text x="666" y="228.50" text-anchor="start" font-size="12" fill="#4A5F75">−20 dB</text>
+<line x1="96" y1="127.70" x2="656" y2="127.70" stroke="#D6E1EB" stroke-width="1"/>
+<line x1="90" y1="127.70" x2="96" y2="127.70" stroke="#26384F" stroke-width="1.2"/>
+<text x="86" y="132.20" text-anchor="end" font-size="12.5" fill="#233449">1</text>
+<line x1="656" y1="127.70" x2="662" y2="127.70" stroke="#26384F" stroke-width="1.2"/>
+<text x="666" y="132.20" text-anchor="start" font-size="12" fill="#4A5F75">0 dB</text>
+<line x1="132.52" y1="94" x2="132.52" y2="354" stroke="#D6E1EB" stroke-width="1"/>
+<line x1="132.52" y1="354" x2="132.52" y2="360" stroke="#26384F" stroke-width="1.2"/>
+<text x="132.52" y="376" text-anchor="middle" font-size="12.5" fill="#233449">0.1</text>
+<line x1="254.26" y1="94" x2="254.26" y2="354" stroke="#8FA7BE" stroke-width="1.2" stroke-dasharray="4 4"/>
+<line x1="254.26" y1="354" x2="254.26" y2="360" stroke="#26384F" stroke-width="1.2"/>
+<text x="254.26" y="376" text-anchor="middle" font-size="12.5" font-weight="600" fill="#233449">1</text>
+<line x1="376.00" y1="94" x2="376.00" y2="354" stroke="#D6E1EB" stroke-width="1"/>
+<line x1="376.00" y1="354" x2="376.00" y2="360" stroke="#26384F" stroke-width="1.2"/>
+<text x="376.00" y="376" text-anchor="middle" font-size="12.5" fill="#233449">10</text>
+<line x1="497.74" y1="94" x2="497.74" y2="354" stroke="#8FA7BE" stroke-width="1.2" stroke-dasharray="4 4"/>
+<line x1="497.74" y1="354" x2="497.74" y2="360" stroke="#26384F" stroke-width="1.2"/>
+<text x="497.74" y="376" text-anchor="middle" font-size="12.5" font-weight="600" fill="#233449">100</text>
+<line x1="619.48" y1="94" x2="619.48" y2="354" stroke="#D6E1EB" stroke-width="1"/>
+<line x1="619.48" y1="354" x2="619.48" y2="360" stroke="#26384F" stroke-width="1.2"/>
+<text x="619.48" y="376" text-anchor="middle" font-size="12.5" fill="#233449">1000</text>
+<text x="254.26" y="394" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0B698A">ω<tspan baseline-shift="sub" font-size="8.5">z</tspan> = ω<tspan baseline-shift="sub" font-size="8.5">0</tspan>（零点）</text>
+<text x="497.74" y="394" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0B698A">ω<tspan baseline-shift="sub" font-size="8.5">p</tspan> = (1 + βA<tspan baseline-shift="sub" font-size="8.5">0</tspan>)ω<tspan baseline-shift="sub" font-size="8.5">0</tspan>（极点）</text>
+<line x1="96" y1="94" x2="96" y2="354" stroke="#26384F" stroke-width="1.6"/>
+<line x1="96" y1="354" x2="656" y2="354" stroke="#26384F" stroke-width="1.6"/>
+<line x1="656" y1="94" x2="656" y2="354" stroke="#9EB2C4" stroke-width="1.1"/>
+<line x1="96" y1="94" x2="656" y2="94" stroke="#D6E1EB" stroke-width="1"/>
+<text x="30" y="224.0" text-anchor="middle" font-size="13.5" fill="#1F2F42" transform="rotate(-90 30 224.0)">归一化幅值  |Z<tspan baseline-shift="sub" font-size="9.5">out</tspan>(jω)| / R<tspan baseline-shift="sub" font-size="9.5">0</tspan>（对数）</text>
+<text x="734" y="224.0" text-anchor="middle" font-size="12.5" fill="#4A5F75" transform="rotate(90 734 224.0)">相对 R<tspan baseline-shift="sub" font-size="9.5">0</tspan> 的分贝值（dB）</text>
+<text x="376.0" y="418" text-anchor="middle" font-size="13.5" fill="#1F2F42">归一化角频率  ω / ω<tspan baseline-shift="sub" font-size="9.5">0</tspan>（对数坐标）</text>
+<polyline points="96.00,320.30 254.26,320.30 497.74,127.70 656.00,127.70" fill="none" stroke="#AC5B34" stroke-width="2.2" stroke-dasharray="7 5"/>
+<polyline points="96.00,320.24 98.33,320.24 100.67,320.23 103.00,320.23 105.33,320.22 107.67,320.21 110.00,320.21 112.33,320.20 114.67,320.19 117.00,320.18 119.33,320.17 121.67,320.16 124.00,320.15 126.33,320.13 128.67,320.12 131.00,320.10 133.33,320.08 135.67,320.06 138.00,320.04 140.33,320.02 142.67,319.99 145.00,319.96 147.33,319.93 149.67,319.90 152.00,319.86 154.33,319.82 156.67,319.78 159.00,319.73 161.33,319.68 163.67,319.63 166.00,319.57 168.33,319.50 170.67,319.43 173.00,319.35 175.33,319.27 177.67,319.17 180.00,319.07 182.33,318.96 184.67,318.84 187.00,318.72 189.33,318.58 191.67,318.42 194.00,318.26 196.33,318.08 198.67,317.89 201.00,317.68 203.33,317.45 205.67,317.21 208.00,316.95 210.33,316.66 212.67,316.36 215.00,316.03 217.33,315.67 219.67,315.30 222.00,314.89 224.33,314.45 226.67,313.99 229.00,313.49 231.33,312.96 233.67,312.40 236.00,311.80 238.33,311.17 240.67,310.50 243.00,309.79 245.33,309.04 247.67,308.25 250.00,307.42 252.33,306.55 254.67,305.64 257.00,304.69 259.33,303.70 261.67,302.67 264.00,301.60 266.33,300.49 268.67,299.34 271.00,298.15 273.33,296.93 275.67,295.67 278.00,294.38 280.33,293.05 282.67,291.69 285.00,290.30 287.33,288.88 289.67,287.43 292.00,285.96 294.33,284.46 296.67,282.93 299.00,281.39 301.33,279.82 303.67,278.23 306.00,276.62 308.33,275.00 310.67,273.36 313.00,271.70 315.33,270.03 317.67,268.35 320.00,266.65 322.33,264.94 324.67,263.23 327.00,261.50 329.33,259.76 331.67,258.02 334.00,256.27 336.33,254.51 338.67,252.74 341.00,250.97 343.33,249.19 345.67,247.41 348.00,245.63 350.33,243.84 352.67,242.04 355.00,240.25 357.33,238.45 359.67,236.65 362.00,234.84 364.33,233.04 366.67,231.23 369.00,229.43 371.33,227.62 373.67,225.81 376.00,224.00 378.33,222.19 380.67,220.38 383.00,218.57 385.33,216.77 387.67,214.96 390.00,213.16 392.33,211.35 394.67,209.55 397.00,207.75 399.33,205.96 401.67,204.16 404.00,202.37 406.33,200.59 408.67,198.81 411.00,197.03 413.33,195.26 415.67,193.49 418.00,191.73 420.33,189.98 422.67,188.24 425.00,186.50 427.33,184.77 429.67,183.06 432.00,181.35 434.33,179.65 436.67,177.97 439.00,176.30 441.33,174.64 443.67,173.00 446.00,171.38 448.33,169.77 450.67,168.18 453.00,166.61 455.33,165.07 457.67,163.54 460.00,162.04 462.33,160.57 464.67,159.12 467.00,157.70 469.33,156.31 471.67,154.95 474.00,153.62 476.33,152.33 478.67,151.07 481.00,149.85 483.33,148.66 485.67,147.51 488.00,146.40 490.33,145.33 492.67,144.30 495.00,143.31 497.33,142.36 499.67,141.45 502.00,140.58 504.33,139.75 506.67,138.96 509.00,138.21 511.33,137.50 513.67,136.83 516.00,136.20 518.33,135.60 520.67,135.04 523.00,134.51 525.33,134.01 527.67,133.55 530.00,133.11 532.33,132.70 534.67,132.33 537.00,131.97 539.33,131.64 541.67,131.34 544.00,131.05 546.33,130.79 548.67,130.55 551.00,130.32 553.33,130.11 555.67,129.92 558.00,129.74 560.33,129.58 562.67,129.42 565.00,129.28 567.33,129.16 569.67,129.04 572.00,128.93 574.33,128.83 576.67,128.73 579.00,128.65 581.33,128.57 583.67,128.50 586.00,128.43 588.33,128.37 590.67,128.32 593.00,128.27 595.33,128.22 597.67,128.18 600.00,128.14 602.33,128.10 604.67,128.07 607.00,128.04 609.33,128.01 611.67,127.98 614.00,127.96 616.33,127.94 618.67,127.92 621.00,127.90 623.33,127.88 625.67,127.87 628.00,127.85 630.33,127.84 632.67,127.83 635.00,127.82 637.33,127.81 639.67,127.80 642.00,127.79 644.33,127.79 646.67,127.78 649.00,127.77 651.33,127.77 653.67,127.76 656.00,127.76" fill="none" stroke="#0B698A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="132.52" cy="320.09" r="3.3" fill="#0B698A"/>
+<circle cx="254.26" cy="305.80" r="4.5" fill="#FFFFFF" stroke="#0B698A" stroke-width="2.2"/>
+<circle cx="376.00" cy="224.00" r="3.3" fill="#0B698A"/>
+<circle cx="497.74" cy="142.20" r="4.5" fill="#FFFFFF" stroke="#0B698A" stroke-width="2.2"/>
+<circle cx="619.48" cy="127.91" r="3.3" fill="#0B698A"/>
+<text x="175.1" y="341.3" text-anchor="middle" font-size="12" font-weight="600" fill="#AC5B34">低频平台  R<tspan baseline-shift="sub" font-size="9">0</tspan>/(1 + βA<tspan baseline-shift="sub" font-size="9">0</tspan>)</text>
+<text x="576.9" y="115.7" text-anchor="middle" font-size="12" font-weight="600" fill="#AC5B34">高频平台  R<tspan baseline-shift="sub" font-size="9">0</tspan></text>
+<line x1="202.2" y1="266.0" x2="250.26" y2="301.80" stroke="#0B698A" stroke-width="1.2" opacity="0.8"/>
+<rect x="110.0" y="222.0" width="128" height="44" rx="5" fill="#FFFFFF" fill-opacity="0.95" stroke="#B9CEDE" stroke-width="1"/>
+<text x="174.0" y="240.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0B698A">零点 ω<tspan baseline-shift="sub" font-size="8.5">0</tspan></text>
+<text x="174.0" y="257.0" text-anchor="middle" font-size="11" fill="#233449">+3 dB（0.0141 R<tspan baseline-shift="sub" font-size="8.5">0</tspan>）</text>
+<line x1="350.8" y1="172.0" x2="373.00" y2="219.00" stroke="#AC5B34" stroke-width="1.2" opacity="0.8"/>
+<rect x="264.0" y="128.0" width="140" height="44" rx="5" fill="#FFFFFF" fill-opacity="0.95" stroke="#DEC5B7" stroke-width="1"/>
+<text x="334.0" y="146.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#AC5B34">+20 dB/十倍频程</text>
+<text x="334.0" y="163.0" text-anchor="middle" font-size="10.8" fill="#4A5F75">感性上升段（|Z<tspan baseline-shift="sub" font-size="8">out</tspan>| ∝ ω）</text>
+<line x1="531.0" y1="194.0" x2="501.74" y2="146.20" stroke="#0B698A" stroke-width="1.2" opacity="0.8"/>
+<rect x="507.0" y="194.0" width="138" height="44" rx="5" fill="#FFFFFF" fill-opacity="0.95" stroke="#B9CEDE" stroke-width="1"/>
+<text x="576.0" y="212.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0B698A">极点 (1 + βA<tspan baseline-shift="sub" font-size="8.5">0</tspan>)ω<tspan baseline-shift="sub" font-size="8.5">0</tspan></text>
+<text x="576.0" y="229.0" text-anchor="middle" font-size="11" fill="#233449">−3 dB（0.707 R<tspan baseline-shift="sub" font-size="8.5">0</tspan>）</text>
+<text x="385.0" y="240.0" text-anchor="start" font-size="11" fill="#233449">(10, 0.100)</text>
+<line x1="168" y1="448" x2="206" y2="448" stroke="#0B698A" stroke-width="3" stroke-linecap="round"/>
+<text x="215" y="452.5" font-size="12.5" fill="#233449">精确幅值 |Z<tspan baseline-shift="sub" font-size="9">out</tspan>(jω)| / R<tspan baseline-shift="sub" font-size="9">0</tspan></text>
+<line x1="416" y1="448" x2="454" y2="448" stroke="#AC5B34" stroke-width="2.2" stroke-dasharray="7 5"/>
+<text x="463" y="452.5" font-size="12.5" fill="#233449">折线波特渐近线</text>
+<line x1="36" y1="468" x2="724" y2="468" stroke="#E2EAF1" stroke-width="1"/>
+<text x="380" y="490" text-anchor="middle" font-size="11" fill="#4A5F75">注：若计入分压器负载，曲线形状相同，由低频 R<tspan baseline-shift="sub" font-size="8.5">0</tspan>(R<tspan baseline-shift="sub" font-size="8.5">1</tspan>+R<tspan baseline-shift="sub" font-size="8.5">2</tspan>) / (R<tspan baseline-shift="sub" font-size="8.5">0</tspan>+R<tspan baseline-shift="sub" font-size="8.5">1</tspan>+R<tspan baseline-shift="sub" font-size="8.5">2</tspan>+A<tspan baseline-shift="sub" font-size="8.5">0</tspan>R<tspan baseline-shift="sub" font-size="8.5">2</tspan>)（零点仍在 ω<tspan baseline-shift="sub" font-size="8.5">0</tspan>）</text>
+<text x="380" y="509" text-anchor="middle" font-size="11" fill="#4A5F75">上升至高频 R<tspan baseline-shift="sub" font-size="8.5">0</tspan> ‖ (R<tspan baseline-shift="sub" font-size="8.5">1</tspan>+R<tspan baseline-shift="sub" font-size="8.5">2</tspan>)，极点移至 ω<tspan baseline-shift="sub" font-size="8.5">0</tspan>[1 + A<tspan baseline-shift="sub" font-size="8.5">0</tspan>R<tspan baseline-shift="sub" font-size="8.5">2</tspan> / (R<tspan baseline-shift="sub" font-size="8.5">0</tspan>+R<tspan baseline-shift="sub" font-size="8.5">1</tspan>+R<tspan baseline-shift="sub" font-size="8.5">2</tspan>)]。</text>
+</svg>

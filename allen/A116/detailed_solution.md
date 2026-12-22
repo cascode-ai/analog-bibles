@@ -11,7 +11,7 @@ With $\beta_1=K'_N(W_1/L_1)=220\ \mu\mathrm{A/V^2}$ and $\beta_2=K'_P(W_2/L_2)=5
 
 $$
 v_{OUT}(\min)=(V_{DD}-V_T)\left[1-\frac1{\sqrt{1+\beta_2/\beta_1}}\right]
-=4.3\ \mathrm V-\frac{4.3\ \mathrm V}{\sqrt{1+50/220}}=0.418\ \mathrm V .
+=4.3\ \mathrm V-\frac{4.3\ \mathrm V}{\sqrt{1+50/220}}=0.419\ \mathrm V .
 $$
 
 Both limits are set by the transfer curve and do not depend on the bias current. (Keeping $\lambda$ of M2 in the lower-limit equation raises it to about 0.5 V.)

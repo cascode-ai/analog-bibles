@@ -2,11 +2,13 @@
 
 ## Reference answer
 
-$C ≈ 7.8$ pF; slew rate ≈ 77 V/μs, i.e. about 38.5 times the original 2 V/μs.
+$C \approx 7.8$ pF; slew rate $\approx 77$ V/μs, i.e. about 38.5 times the original 2 V/μs.
 
-- Original: $g_{m1} = 10\text{ μA}/26\text{ mV} = 0.385$ mA/V; $\omega_u = g_{m1}/C = 0.385\text{ mA/V}/10\text{ pF} = 3.85 \times 10^7$ rad/s (6.1 MHz); SR $= I_{EE}/C = 20\text{ μA}/10\text{ pF} = 2$ V/μs.
-- PMOS input: same $\omega_u$ requires $C = g_m/\omega_u = 300\text{ μA/V}/3.85 \times 10^7 = 7.8$ pF.
-- New SR $= 600\text{ μA}/7.8\text{ pF} = 77$ V/μs. Improvement factor $= (I_{xm}/g_{mI})_{\text{new}}/(I_{xm}/g_{mI})_{\text{old}} = (600/300\text{ V})/(20\text{ μA}/0.385\text{ mA/V}) = 2\text{ V}/0.052\text{ V} = 38.5$.
+- Original: input-stage transconductance $g_{mI} = g_{m1} = 10\ \mu\mathrm{A}/26\ \mathrm{mV} = 0.385\ \mathrm{mA/V}$; $\omega_u = g_{mI}/C = (0.385\ \mathrm{mA/V})/(10\ \mathrm{pF}) = 3.85 \times 10^7\ \mathrm{rad/s}$ (6.1 MHz); $\mathrm{SR} = I_{EE}/C = 20\ \mu\mathrm{A}/10\ \mathrm{pF} = 2\ \mathrm{V/\mu s}$.
+- PMOS input: with $g_{mI} = g_m = 300\ \mu\mathrm{A/V}$, the same $\omega_u$ requires $C = g_{mI}/\omega_u = (300\ \mu\mathrm{A/V})/(3.85 \times 10^7\ \mathrm{rad/s}) = 7.8\ \mathrm{pF}$.
+- New $\mathrm{SR} = I_{EE}/C = 600\ \mu\mathrm{A}/7.8\ \mathrm{pF} = 77\ \mathrm{V/\mu s}$. Improvement factor $= (I_{EE}/g_{mI})_{\text{new}}/(I_{EE}/g_{mI})_{\text{old}} = (600\ \mu\mathrm{A}/300\ \mu\mathrm{A/V})/(20\ \mu\mathrm{A}/0.385\ \mathrm{mA/V}) = 2\ \mathrm{V}/0.052\ \mathrm{V} = 38.5$.
+
+(Note: 77 V/μs is the input-stage-limited slew rate; if the 300-μA second-stage pull-up source in [Fig. 1] is left unchanged, the positive-going slew rate is limited to $300\ \mu\mathrm{A}/7.8\ \mathrm{pF} \approx 38.5\ \mathrm{V/\mu s}$, so the second-stage bias must be raised to $\ge 600\ \mu\mathrm{A}$ to achieve 77 V/μs in both directions.)
 
 ## Grading notes
 

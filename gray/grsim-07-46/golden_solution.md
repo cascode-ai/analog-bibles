@@ -8,4 +8,4 @@ Short-circuit: with $C_{\text{in}}$ shorted ($v_x = 0$), $C$ sees $R_o$ → 0.25
 
 ## Grading notes
 
-Hand part: +2 needs $|p_1| \approx 1.0\times10^3$ rad/s (≈ 159 Hz) and $|p_2| \approx 1.0\times10^{12}$ rad/s, with the Miller-type resistance $\approx a_vR$ for $C$. A correct simulation confirms both poles (±2%). −2 (asserted as fact): $C$'s resistance taken as $R$ only (pole at ≈ 1 MHz), or the nondominant pole computed from $R_oC_{\text{in}}$ without the feedback (≈ 1 GHz).
+Hand part: +2 needs $|p_1| \approx 1.0\times10^3$ rad/s (≈ 159 Hz) and $|p_2| \approx 1.0\times10^{12}$ rad/s (≈ 159 GHz), with the Miller-type resistance $\approx a_vR$ for $C$. A correct simulation confirms both poles (±2%). −2 (asserted as fact): $C$'s resistance taken as $R$ only (pole at $10^6$ rad/s ≈ 159 kHz), or the nondominant pole computed from $R_oC_{\text{in}}$ without the feedback ($10^9$ rad/s ≈ 159 MHz).

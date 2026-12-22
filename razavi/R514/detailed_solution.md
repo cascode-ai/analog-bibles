@@ -75,13 +75,13 @@ $$r = \frac{0.35}{0.116} = 3.017,\qquad \lambda = \frac{2.017}{1 - 0.603} = \fra
 
 ### Step 6 — The trend and its interpretation
 
-**$\lambda$ decreases as the overdrive increases**, by more than a factor of 2 (from about 5 to about 2.1 V⁻¹) from 200 mV to 350 mV. Equivalently, $r_OI_D \approx 1/\lambda$ grows with overdrive.
+**$\lambda$ decreases as the overdrive increases**, by more than a factor of 2 (from about 5 to about 2.1 V⁻¹) from 200 mV to 350 mV. In the linear model $I_D = I_0(1 + \lambda V_{DS})$, $r_O = (\lambda I_0)^{-1}$ gives $r_O I_0 = 1/\lambda$ exactly, so at a given $V_{DS}$, $r_O I_D = 1/\lambda + V_{DS}$ grows with overdrive. (Because $\lambda V_{DS}$ is roughly 0.4–5 here, far from small, the long-channel approximation $r_O I_D \approx 1/\lambda$ does not hold numerically: on the 350 mV curve $r_O I_0 = 1/\lambda \approx 0.47\ \mathrm{V}$, whereas at $V_{DS} = 0.6\ \mathrm{V}$ with $I_D \approx 0.82\ \mathrm{mA}$, $r_O I_D = 1/\lambda + V_{DS} \approx 1.07\ \mathrm{V}$.)
 
-Much of a short device's output slope comes from drain-induced barrier lowering, $\Delta V_{TH} \approx -\eta\,\Delta V_{DS}$. With $I_D \propto (V_{GS} - V_{TH})^2$,
+Much of a short device's output slope comes from drain-induced barrier lowering (DIBL), $\Delta V_{TH} \approx -\eta\,\Delta V_{DS}$. Under a power-law model $I_D \propto (V_{GS} - V_{TH})^\alpha$, where $\alpha$ is about 1–1.5 for a velocity-saturated 40-nm device (and $\alpha = 2$ in the long-channel square-law limit),
 
-$$\frac{1}{I_D}\frac{\partial I_D}{\partial V_{DS}} \approx \frac{2\eta}{V_{GS} - V_{TH}} ,$$
+$$\frac{1}{I_D}\frac{\partial I_D}{\partial V_{DS}} \approx \frac{\alpha\eta}{V_{GS} - V_{TH}} ,$$
 
-inversely proportional to the overdrive: a fixed threshold shift matters more when the overdrive is small. Accordingly, $\lambda(V_{GS} - V_{TH})$ in the table is roughly constant (0.75–1.0, dimensionless).
+which remains inversely proportional to the overdrive: a fixed threshold shift matters more when the overdrive is small. Accordingly, $\lambda(V_{GS} - V_{TH})$ in the table is roughly constant (0.75–1.0, dimensionless).
 
 All these values are 20–50 times the $\lambda \approx 0.1\ \mathrm{V^{-1}}$ of long-channel examples: a minimum-length 40-nm transistor has $r_O \approx 1.3\ \mathrm{k\Omega}$ at about 0.8 mA (350 mV curve), an intrinsic gain $g_mr_O$ of only about 5–10.
 

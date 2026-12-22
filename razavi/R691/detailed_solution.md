@@ -99,6 +99,8 @@ $$V_{out} = 1.5 - \sqrt{1.5^2 - 0.5^2} = 0.086\ \mathrm{V}.$$
 
 **Sketch.** Both curves have the inverter shape. The no-implant curve leaves 3 V immediately at $V_{in} = 0$, switches at 1.0 V instead of 1.45 V, and is at 0 V from 2.0 V on instead of 2.2 V: it is shifted to the left, and its transition region (where both devices conduct) is wider, 2.0 V instead of 1.5 V.
 
+![CMOS inverter transfer curves comparing target thresholds and no threshold-adjust implant for r = 1](/q/R691/solution-curves.svg)
+
 ### Step 6 — Consequences
 
 - **Asymmetric noise margins.** The switching point moves well below $V_{DD}/2 = 1.5$ V, so the low-side noise margin shrinks.
@@ -116,7 +118,7 @@ At $V_M$, $V_{ov1} = S/(1 + r)$ and $V_{ov2} = rS/(1 + r)$, where $S = V_{ov1} +
 Without the threshold-adjust implant, with $r = \sqrt{\mu_n(W/L)_1/[\mu_p(W/L)_2]}$:
 
 - The output starts falling at $V_{in} \approx 0$ (instead of 0.7 V) and reaches 0 at $V_{in} = V_{DD} - |V_{THP}| = 2.0$ V (instead of 2.2 V); both devices conduct over 0–2.0 V instead of 0.7–2.2 V.
-- The switching threshold drops from $V_M = (2.2 + 0.7r)/(1 + r)$ to $V_M = 2.0/(1 + r)$, a left shift of $(0.2 + 0.7r)/(1 + r)$: 1.45 V → 1.00 V for $r = 1$, 1.22 V → 0.70 V for equal $W/L$ ($r = 1.87$).
+- The switching threshold drops from $V_M = (2.2 + 0.7r)/(1 + r)$ to $V_M = 2.0/(1 + r)$, a left shift of $(0.2 + 0.7r)/(1 + r)$: 1.45 V → 1.00 V for $r = 1$, 1.22 V → 0.70 V for equal $W/L$ ($r = 1.87$, nominal process $\mu_n/\mu_p \approx 3.5$).
 - The curve is shifted left with a wider transition; the crowbar current at $V_M$ is about 1.8 times larger, the NMOS leaks at $V_{in} = 0$, and (with $\lambda$) the gain at $V_M$ is about 0.75 of its target value.
 
 **Common mistake.** Considering only the NMOS threshold. The missing implant also raises $|V_{THP}|$ to 1 V, which moves the point where $M_2$ turns off from 2.2 V to 2.0 V and weakens the PMOS; leaving it out gives $V_M = 2.2/(1 + r)$ and the wrong right-hand break point.

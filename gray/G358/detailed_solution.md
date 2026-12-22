@@ -33,4 +33,4 @@ $$
 v_{eq,\mathrm{rms}}=57.6\ \mu\mathrm V .
 $$
 
-The result is essentially the thermal noise of the two 100-MΩ source resistors; the amplifier adds only 0.0013% in mean square. By comparison, the super-β bipolar pair gives about 63 µV in the same conditions, because its 0.1-nA base current noise flowing in 100 MΩ adds about 16% to the source noise. For very high source impedances the negligible gate current makes the MOS input stage the quieter choice.
+The result is essentially the thermal noise of the two 100-MΩ source resistors; the amplifier adds only 0.0013% in mean square. By comparison, the super-β bipolar pair gives about 63 µV in the same conditions, because its 0.1-nA base current noise flowing in 100 MΩ accounts for ≈ 16% of the total mean-square noise (adding ≈ 19% in mean square, or ≈ 9% in rms voltage). For very high source impedances the negligible gate current makes the MOS input stage the quieter choice.

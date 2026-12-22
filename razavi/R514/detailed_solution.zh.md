@@ -75,13 +75,13 @@ $$r = \frac{0.35}{0.116} = 3.017,\qquad \lambda = \frac{2.017}{1 - 0.603} = \fra
 
 ### 第 6 步 — 趋势及其解释
 
-**$\lambda$ 随过驱动电压增大而减小**：从 200 mV 到 350 mV，减小的倍数超过 2（从约 5 降到约 2.1 V⁻¹）。等价地，$r_OI_D \approx 1/\lambda$ 随过驱动电压增大。
+**$\lambda$ 随过驱动电压增大而减小**：从 200 mV 到 350 mV，减小的倍数超过 2（从约 5 降到约 2.1 V⁻¹）。在线性模型 $I_D = I_0(1 + \lambda V_{DS})$ 中，$r_O = (\lambda I_0)^{-1}$ 严格给出 $r_O I_0 = 1/\lambda$，因此在给定 $V_{DS}$ 下，$r_O I_D = 1/\lambda + V_{DS}$ 随过驱动电压增大。（由于此处 $\lambda V_{DS}$ 约为 0.4–5，远非小量，长沟道近似 $r_O I_D \approx 1/\lambda$ 在数值上并不成立：例如在 350 mV 曲线上，$r_O I_0 = 1/\lambda \approx 0.47\ \mathrm{V}$，而在 $V_{DS} = 0.6\ \mathrm{V}$、$I_D \approx 0.82\ \mathrm{mA}$ 处，$r_O I_D = 1/\lambda + V_{DS} \approx 1.07\ \mathrm{V}$。）
 
-短沟道器件的输出斜率很大一部分来自漏致势垒降低（drain-induced barrier lowering），$\Delta V_{TH} \approx -\eta\,\Delta V_{DS}$。利用 $I_D \propto (V_{GS} - V_{TH})^2$，
+短沟道器件的输出斜率很大一部分来自漏致势垒降低（DIBL，drain-induced barrier lowering），$\Delta V_{TH} \approx -\eta\,\Delta V_{DS}$。在速度饱和幂律模型 $I_D \propto (V_{GS} - V_{TH})^\alpha$（40-nm 器件中 $\alpha$ 约为 1–1.5，长沟道平方律极限下为 $\alpha = 2$）下，
 
-$$\frac{1}{I_D}\frac{\partial I_D}{\partial V_{DS}} \approx \frac{2\eta}{V_{GS} - V_{TH}} ,$$
+$$\frac{1}{I_D}\frac{\partial I_D}{\partial V_{DS}} \approx \frac{\alpha\eta}{V_{GS} - V_{TH}} ,$$
 
-它与过驱动电压成反比：过驱动电压较小时，同样的阈值偏移影响更大。相应地，表中的 $\lambda(V_{GS} - V_{TH})$ 大致恒定（0.75–1.0，无量纲）。
+依然与过驱动电压成反比：过驱动电压较小时，同样的阈值偏移影响更大。相应地，表中的 $\lambda(V_{GS} - V_{TH})$ 大致恒定（0.75–1.0，无量纲）。
 
 所有这些值都是长沟道例子中 $\lambda \approx 0.1\ \mathrm{V^{-1}}$ 的 20–50 倍：最小沟长的 40-nm 晶体管在约 0.8 mA（350 mV 曲线）时 $r_O \approx 1.3\ \mathrm{k\Omega}$，本征增益（intrinsic gain）$g_mr_O$ 只有约 5–10。
 

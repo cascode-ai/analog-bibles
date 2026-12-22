@@ -72,6 +72,8 @@ $$V_X(t) \approx \frac{C_1}{G_m}\,\frac{dV_{in}}{dt}:$$
 
 the op amp absorbs the capacitor current $C_1\,dV_{in}/dt$ only by developing an input error of (current)/$G_m$. This approximation gives $\omega C_1/G_m = (6.283\times10^{8})(1\ \mathrm{pF})(100\ \Omega) = 62.8$ mV and a 90° lead, close to the exact 62.4 mV and 86.4°.
 
+![V_in and the 62.4 mV waveform at node X](/q/R569/solution-waveform.svg)
+
 ### Step 5 — Consequence for sampling
 
 The voltage across $C_1$ is $V_{in} - V_X = (1 - H)V_{in}$, with

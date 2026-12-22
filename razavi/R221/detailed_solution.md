@@ -2,10 +2,10 @@
 
 ### Symmetric bias and tail-resistor KCL
 
-With equal DC inputs $V_0$, both devices have the same control voltage $V_0-V_P$ and the same bias current $I_0=V_P/(2R_T)$. Their common incremental transconductance is $g_m$. In the model where each current depends only on its control voltage, such as a saturated MOSFET with channel-length modulation and body effect omitted,
+With equal DC inputs $V_0$, both devices have the same control voltage $V_0-V_P$ and the same bias current $I_0=V_P/(2R_T)$. Their common incremental transconductance is $g_m$. Defining the incremental control voltages of Fig. 4.20 as $\Delta V_1=\Delta V_{in1}-\Delta V_P$ and $\Delta V_2=\Delta V_{in2}-\Delta V_P$, in the model where each current depends only on its control voltage, such as a saturated MOSFET with channel-length modulation and body effect omitted,
 $$
-\Delta I_1=g_m(\Delta V_{in1}-\Delta V_P),\qquad
-\Delta I_2=g_m(\Delta V_{in2}-\Delta V_P).
+\Delta I_1=g_m\Delta V_1=g_m(\Delta V_{in1}-\Delta V_P),\qquad
+\Delta I_2=g_m\Delta V_2=g_m(\Delta V_{in2}-\Delta V_P).
 $$
 
 <!-- diagram: diagram-01.cir -->

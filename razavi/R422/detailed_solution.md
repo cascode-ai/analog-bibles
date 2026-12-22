@@ -89,6 +89,6 @@ Each output can swing from $V_{in,CM} - V_{TH1} \approx 0.54$ V (with the body e
 
 **Common mistake.** Using $V_{DD} - |V_{GS3}|$ or $V_{in,CM} - V_{GS1}$ as swing limits. The edges of saturation are set by the PMOS **overdrive** and the NMOS **threshold**, not by the full gate–source voltages.
 
-**Common mistake.** Ignoring the body effect in the lower limit. The source of $M_1$ sits about 0.27 V above its bulk, which raises $V_{TH1}$ to about 0.76 V and costs about 60 mV of swing per output.
+**Common mistake.** Ignoring the body effect in the lower limit. Because the source of $M_1$ sits about 0.27 V above its bulk, $V_{TH1}$ rises to about 0.76 V; with $V_{in,CM} = 1.3$ V fixed and an ideal tail source, this lowers $V_{out,min} = V_{in,CM} - V_{TH1}$ and actually increases the swing by about 60 mV per output (so ignoring the body effect underestimates the swing by about 60 mV per output, or about 120 mV differentially).
 
 **Common mistake.** Computing the gain with $r_{O1}$ or $r_{O3}$ alone. Both connect the output to an ac ground, so they are in parallel.

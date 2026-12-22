@@ -50,7 +50,7 @@ t = 80\ \mathrm{ns}:&\quad \theta = 288^\circ,\quad V_{in} = 0.5 + 0.5(-0.9511) 
 \end{aligned}
 $$
 
-**Mid-track points** (for the curved parts): $V_{in}(5\ \mathrm{ns}) = 0.5 + 0.5\sin18^\circ = 0.655$ V, $V_{in}(25) = 1.000$ V (the peak), $V_{in}(45) = 0.5 + 0.5\sin162^\circ = 0.655$ V, $V_{in}(65) = 0.5 + 0.5\sin234^\circ = 0.096$ V, $V_{in}(85) = 0.5 + 0.5\sin306^\circ = 0.096$ V.
+**Mid-track points** (for the curved parts): $V_{in}(5\ \mathrm{ns}) = 0.5 + 0.5\sin18^\circ = 0.655$ V, $V_{in}(25) = 1.000$ V (the peak), $V_{in}(45) = 0.5 + 0.5\sin162^\circ = 0.655$ V, $V_{in}(65) = 0.5 + 0.5\sin234^\circ = 0.095$ V, $V_{in}(85) = 0.5 + 0.5\sin306^\circ = 0.095$ V.
 
 **Slope while tracking.** $dV_{in}/dt = V_0\omega_0\cos\theta$, with $V_0\omega_0 = 0.5\ \mathrm{V}\times2\pi\times10^7\ \mathrm{s^{-1}} = 3.14\times10^7$ V/s $= 31.4$ mV/ns. The steepest tracking slope is 31.4 mV/ns (at 0 and 50 ns); near the peak and the trough it is $\pm9.7$ mV/ns ($\cos72^\circ = 0.309$).
 
@@ -67,14 +67,16 @@ $$
 | 40 → 50 | track | 0.794 → 0.655 → 0.500 V, falling |
 | 50 → 60 | hold | flat at **0.500 V** |
 | 60 | closes | jumps down from 0.500 to 0.206 V |
-| 60 → 70 | track | 0.206 → 0.096 → 0.024 V, falling |
+| 60 → 70 | track | 0.206 → 0.095 → 0.024 V, falling |
 | 70 → 80 | hold | flat at **0.024 V** |
 | 80 | closes | no jump: $V_{in}(80) = 0.024$ V equals the held value |
-| 80 → 90 | track | 0.024 → 0.096 → 0.206 V, rising |
+| 80 → 90 | track | 0.024 → 0.095 → 0.206 V, rising |
 | 90 → 100 | hold | flat at **0.206 V** |
 | 100 | closes | jumps up from 0.206 to 0.500 V; the pattern repeats |
 
-To sketch it, draw the input sinusoid (0 to 1 V, period 100 ns) lightly. The output lies on it during 0–10, 20–30, 40–50, 60–70 and 80–90 ns; in each gap it is a horizontal line at the level where the previous tracking segment ended, followed by a vertical step back onto the sine. Each step equals how far the input moved during the 10-ns hold: largest where the sine is steepest (0.29 V at 60 ns), zero where the hold straddles an extremum (at 80 ns, since the trough at 75 ns falls mid-hold).
+To sketch it, draw the input sinusoid (0 to 1 V, period 100 ns) lightly. The output lies on it during 0–10, 20–30, 40–50, 60–70 and 80–90 ns; in each gap it is a horizontal line at the level where the previous tracking segment ended, followed by a vertical step back onto the sine. Each step equals how far the input moved during the 10-ns hold: largest where the sine is steepest (0.294 V at both 60 ns and 100 ns), zero where the hold straddles an extremum (at 80 ns, since the trough at 75 ns falls mid-hold).
+
+![Track-and-hold output waveform V_out(t) with input sinusoid V_in(t) and 50-MHz clock CK over one 100-ns input period](/q/R583/solution-01.svg)
 
 ### Step 5 — Observations
 

@@ -57,6 +57,8 @@ Normalized to a starting design $(W/L)_0$:
 
 THD rises linearly, noise falls, power stays flat. Very large $W/L$ eventually drives the pair into weak inversion, where $g_m$ saturates at about $I/(\zeta V_T)$ and both curves level off; very small $W/L$ needs a large overdrive and eats into the saturation headroom.
 
+![Normalized THD, input-referred thermal noise, and constant power versus W/L](/q/R604/solution-01.svg)
+
 ### Step 5 — Trade-offs
 
 **Noise versus linearity at fixed power.** Widening the devices lowers the overdrive: the noise falls, but $V_m$ covers a larger fraction of the pair's linear range ($\approx \sqrt2V_{ov}$), so HD3 rises. With the transistor term of the noise and $g_mV_{ov} = 2I$:

@@ -10,7 +10,7 @@ $$
 v_o=1000\,(v_{id}+V_{OS}),\qquad 0\le v_o\le5\ \mathrm V .
 $$
 
-对比阈值高 $0.5$ LSB 的输入，即使 40 mV 失调的符号与判决相反，输出也必须达到 5 V：
+对比阈值高 $0.5$ LSB 的输入，即使 40 mV 失调与判决相反（$V_{OS}=-40\ \mathrm{mV}$），输出也必须达到 5 V：
 
 $$
 1000\,(0.5\ \text{LSB}-40\ \mathrm{mV})\ge5\ \mathrm V
@@ -18,7 +18,17 @@ $$
 0.5\ \text{LSB}\ge40\ \mathrm{mV}+5\ \mathrm{mV}=45\ \mathrm{mV},
 $$
 
-故 $1$ LSB $\ge90$ mV。对比阈值低 $0.5$ LSB、输出须为 0 V 的输入，得到同样的界限。
+故 $1\ \text{LSB}\ge90\ \mathrm{mV}$。
+
+对比阈值低 $0.5$ LSB 且失调与判决相反（$V_{OS}=+40\ \mathrm{mV}$）的输入，按题设不对称传输模型，只要 $v_{id}+V_{OS}\le0$ 输出即到达 0 V 电源轨：
+
+$$
+1000\,(-0.5\ \text{LSB}+40\ \mathrm{mV})\le0\ \mathrm V
+\;\Longrightarrow\;
+0.5\ \text{LSB}\ge40\ \mathrm{mV},
+$$
+
+得到较松的界限 $1\ \text{LSB}\ge80\ \mathrm{mV}$。因此，最坏情况由驱动至 $+5\ \mathrm V$ 方向主导，即 $1\ \text{LSB}\ge90\ \mathrm{mV}$。
 
 ### 第 2 步 — 位数
 

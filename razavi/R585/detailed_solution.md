@@ -119,6 +119,8 @@ $\Delta V_P$, $V_{in1}$ and everything after $t_1$ cancel out of the final value
 
 $\Delta V_2$ and $(C_1/C_2)\Delta V_P$ are small (millivolts for small switches), and the ramp in the first $\Delta t$ is small if $\Delta t$ is short; the final rise to $(C_1/C_2)V_{in0}$ is the large, signal-carrying transition.
 
+![Output waveform with the switch timing and V_in](/q/R585/solution-waveform.svg)
+
 ### Result
 
 $$V_{out,final} = \frac{C_1}{C_2}\,V_{in0} + \Delta V_2, \qquad \Delta V_2 \approx \frac{\alpha_2W_2L_2C_{ox}(V_{DD} - V_{TH}) + W_2C_{ov}V_{DD}}{C_2},$$

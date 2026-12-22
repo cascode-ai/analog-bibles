@@ -22,7 +22,7 @@ $$I_{R_0} = \frac{V_X - (-\beta A V_X)}{R_0} = \frac{V_X\,(1 + \beta A)}{R_0} .$
 
 $$I_X = \frac{V_X\,(1 + \beta A)}{R_0} + \frac{V_X}{R_1 + R_2}, \qquad Z_{out} = \frac{V_X}{I_X} = \frac{R_0}{1 + \beta A(s)}\ \Big\|\ (R_1 + R_2) .$$
 
-$R_0$ 两端的电压是 $V_X$ 的 $(1 + \beta A)$ 倍，因此输出端看起来“硬”了 $(1 + \beta A)$ 倍。在大多数实际情况下 $R_1 + R_2 \gg R_0/(1 + \beta A)$，分压器本身的负载效应可以忽略：
+$R_0$ 两端的电压是 $V_X$ 的 $(1 + \beta A)$ 倍，因此输出端看起来“硬”了 $(1 + \beta A)$ 倍。若要在全频段（包括高频 $A(s) \to 0$、放大器支路趋于 $R_0$ 时）都忽略分压器本身的负载效应，严格条件为 $R_1 + R_2 \gg R_0$（该条件在低频下自然满足 $R_1 + R_2 \gg R_0/(1 + \beta A)$）：
 
 $$Z_{out}(s) \approx \frac{R_0}{1 + \beta A(s)} .$$
 
@@ -50,7 +50,7 @@ $$Z_{out}(s) = \frac{R_0}{1 + \beta A_0}\cdot\frac{1 + s/\omega_0}{1 + \dfrac{s}
 
 $$Z_{out} = \frac{R_0(R_1 + R_2)(1 + s/\omega_0)}{(R_0 + R_1 + R_2)(1 + s/\omega_0) + A_0R_2},$$
 
-它从低频时的 $R_0(R_1 + R_2)/(R_0 + R_1 + R_2 + A_0R_2)$ 变化到高频时的 $R_0\parallel(R_1 + R_2)$，曲线形状相同。
+它从低频时的 $R_0(R_1 + R_2)/(R_0 + R_1 + R_2 + A_0R_2)$ 变化到高频时的 $R_0\parallel(R_1 + R_2)$，曲线形状不变：零点仍在 $\omega_z = \omega_0$，极点移至 $\omega_p' = \omega_0\left[1 + \dfrac{A_0R_2}{R_0 + R_1 + R_2}\right]$。
 
 ### 第 4 步 — $|Z_{out}|$ 的曲线
 
@@ -61,6 +61,8 @@ $$|Z_{out}(j\omega)| = R_0\,\frac{\sqrt{1 + (\omega/\omega_0)^2}}{\sqrt{(1 + \be
 - **$\omega \ll \omega_0$：** 平坦，等于 $R_0/(1 + \beta A_0)$。
 - **$\omega_0 \ll \omega \ll (1 + \beta A_0)\omega_0$：** $|Z_{out}| \approx R_0\,\omega/[(1 + \beta A_0)\omega_0]$，以 **+20 dB/十倍频程**的斜率上升。
 - **$\omega \gg (1 + \beta A_0)\omega_0$：** 平坦，等于 $R_0$。
+
+![闭环输出阻抗幅值 |Z_out(jω)| 随频率变化曲线](/q/R403/solution-01.zh.svg)
 
 以 $1 + \beta A_0 = 100$ 为例：
 
@@ -92,7 +94,7 @@ $$Z_{out} = R_0\ \Big\|\ \left(\frac{R_0}{\beta A_0} + sL\right), \qquad L = \fr
 
 $$Z_{out}(s) = \frac{R_0}{1 + \beta A(s)} = R_0\,\frac{1 + s/\omega_0}{1 + \beta A_0 + s/\omega_0} = \frac{R_0}{1 + \beta A_0}\cdot\frac{1 + s/\omega_0}{1 + s/[(1 + \beta A_0)\omega_0]} .$$
 
-$|Z_{out}|$ 在 $\omega_0$ 处的零点以下平坦，等于 $R_0/(1 + \beta A_0)$；然后以 +20 dB/dec 上升，直到 $(1 + \beta A_0)\omega_0$ 处的极点；在此之上平坦，等于 $R_0$。等价地，$Z_{out} = R_0\parallel[R_0/(\beta A_0) + sL]$，其中 $L = R_0/(\beta A_0\omega_0)$。这种上升是因为降低 $Z_{out}$ 的环路增益 $\beta A(s)$ 随频率升高而下降。计入分压器时，$Z_{out} = \dfrac{R_0(R_1 + R_2)(1 + s/\omega_0)}{(R_0 + R_1 + R_2)(1 + s/\omega_0) + A_0R_2}$，其曲线形状相同，最终趋于 $R_0\parallel(R_1 + R_2)$。
+$|Z_{out}|$ 在 $\omega_0$ 处的零点以下平坦，等于 $R_0/(1 + \beta A_0)$；然后以 +20 dB/dec 上升，直到 $(1 + \beta A_0)\omega_0$ 处的极点；在此之上平坦，等于 $R_0$。等价地，$Z_{out} = R_0\parallel[R_0/(\beta A_0) + sL]$，其中 $L = R_0/(\beta A_0\omega_0)$。这种上升是因为降低 $Z_{out}$ 的环路增益 $\beta A(s)$ 随频率升高而下降。计入分压器时，$Z_{out} = \dfrac{R_0(R_1 + R_2)(1 + s/\omega_0)}{(R_0 + R_1 + R_2)(1 + s/\omega_0) + A_0R_2}$，曲线形状相同，由低频的 $R_0(R_1 + R_2)/(R_0 + R_1 + R_2 + A_0R_2)$（零点仍在 $\omega_0$）上升至偏移极点 $\omega_0[1 + A_0R_2/(R_0 + R_1 + R_2)]$ 以上的高频平台 $R_0\parallel(R_1 + R_2)$。
 
 **常见错误。** 认为 $Z_{out}$ 在 $\omega_0$ 处有一个**极点**，并把 $|Z_{out}|$ 画成随频率下降。放大器的极点位于 $1 + \beta A$ 的分母中，因而位于 $Z_{out}$ 的**分子**中：它变成了零点。
 

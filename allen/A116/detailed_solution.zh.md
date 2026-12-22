@@ -11,7 +11,7 @@ $\beta_1=K'_N(W_1/L_1)=220\ \mu\mathrm{A/V^2}$，$\beta_2=K'_P(W_2/L_2)=50\ \mu\
 
 $$
 v_{OUT}(\min)=(V_{DD}-V_T)\left[1-\frac1{\sqrt{1+\beta_2/\beta_1}}\right]
-=4.3\ \mathrm V-\frac{4.3\ \mathrm V}{\sqrt{1+50/220}}=0.418\ \mathrm V .
+=4.3\ \mathrm V-\frac{4.3\ \mathrm V}{\sqrt{1+50/220}}=0.419\ \mathrm V .
 $$
 
 两个极限都由传输特性决定，与偏置电流无关。（若在下限方程中保留 M2 的 $\lambda$，下限升至约 0.5 V。）

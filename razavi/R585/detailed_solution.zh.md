@@ -119,6 +119,8 @@ $\Delta V_P$、$V_{in1}$ 以及 $t_1$ 之后的一切都从最终值中消掉了
 
 $\Delta V_2$ 和 $(C_1/C_2)\Delta V_P$ 都很小（对于小尺寸开关为毫伏量级），若 $\Delta t$ 很短，第一个 $\Delta t$ 内的斜坡也很小；最后上升到 $(C_1/C_2)V_{in0}$ 的过程才是携带信号的大幅跳变。
 
+![输出波形及开关时序、V_in](/q/R585/solution-waveform.zh.svg)
+
 ### 结果
 
 $$V_{out,final} = \frac{C_1}{C_2}\,V_{in0} + \Delta V_2, \qquad \Delta V_2 \approx \frac{\alpha_2W_2L_2C_{ox}(V_{DD} - V_{TH}) + W_2C_{ov}V_{DD}}{C_2},$$
