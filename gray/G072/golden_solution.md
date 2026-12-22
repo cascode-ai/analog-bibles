@@ -2,12 +2,35 @@
 
 ## Reference answer
 
-$$A_{dm} = -\frac{g_m\,(R_C \| \tfrac{R_L}{2})}{1 + g_m \tfrac{R_E}{2}\left(1 + \tfrac{1}{\beta_0}\right)} \approx -\frac{R_C \| (R_L/2)}{1/g_m + R_E/2},\qquad A_{cm} = 0,$$
-$$R_{id} = 2\left[r_\pi + (\beta_0+1)\frac{R_E}{2}\right] = 2r_\pi + (\beta_0+1)R_E,\qquad R_{ic} \to \infty .$$
+Use the BJT small-signal model with $i_c=g_m v_{be}=\beta_0 i_b$, $i_e=(\beta_0+1)i_b$, and $r_\pi=\beta_0/g_m$. The supply rails are at ac ground, and the ideal $I_{EE}$ current sources are open in the small-signal circuit.
 
-- Differential mode: the circuit is symmetric and driven antisymmetrically, so the midpoints of $R_L$ and $R_E$ stay at ac ground. The half circuit is a CE stage with load $R_C \| (R_L/2)$ and emitter degeneration $R_E/2$; $v_{od}/2 = A\,(v_{id}/2)$, so $A_{dm}$ equals the half-circuit gain above. Its input resistance is $r_\pi + (\beta_0+1)R_E/2$, and $R_{id}$ is twice that.
-- Common mode: both sides move together, so no current flows in $R_L$ or $R_E$ (they can be opened). Each emitter then sees only the ideal current source $I_{EE}$ (infinite impedance), so the emitter current, and hence the collector current, cannot change: $A_{cm} = 0$ (CMRR → ∞), and no small-signal base current flows: $R_{ic} \to \infty$ (finite only through $r_o$, $r_\mu$ and the current sources' output resistances, all neglected).
+### Differential mode
+
+The inputs are $\pm v_{id}/2$. The midpoints of $R_L$ and $R_E$ are at ac ground by symmetry, so the half-circuit collector load is $R_C\parallel(R_L/2)$ and its emitter resistance is $R_E/2$. With $i_b$ taken at the left base,
+$$
+v_{i1}=i_b\left[r_\pi+(\beta_0+1)\frac{R_E}{2}\right],
+\qquad
+v_{o1}=-\beta_0i_b\left(R_C\parallel\frac{R_L}{2}\right).
+$$
+Since $v_{od}=2v_{o1}$ and $v_{id}=2v_{i1}$,
+$$
+A_{dm}=-\frac{g_m\left(R_C\parallel\frac{R_L}{2}\right)}
+{1+g_m\frac{R_E}{2}\left(1+\frac{1}{\beta_0}\right)},
+\qquad
+R_{id}=2r_\pi+(\beta_0+1)R_E.
+$$
+For $\beta_0\gg 1$, $A_{dm}\approx-\dfrac{R_C\parallel(R_L/2)}{1/g_m+R_E/2}$.
+
+### Common mode
+
+Both inputs equal $v_{ic}$. Each bridging resistor has equal voltages at its ends, so neither carries signal current. With the current source open, emitter KCL gives $i_e=(\beta_0+1)i_b=0$. Thus $i_b=i_c=0$ and $v_{oc}=0$, giving
+$$
+A_{cm}=0,\qquad R_{ic}=\infty.
+$$
 
 ## Grading notes
 
-Four results. +2: $A_{dm}$ with load $R_C \| (R_L/2)$ and degeneration $R_E/2$ (the $(1+1/\beta_0)$ factor optional), $A_{cm} = 0$, $R_{id} = 2r_\pi + (\beta_0+1)R_E$, $R_{ic} = \infty$, with half-circuit reasoning. +1: one minor slip (e.g. $\beta_0$ for $\beta_0+1$ is fine; a missing factor in one place). 0: about half right (e.g. $A_{dm}$ and $R_{id}$ right but $A_{cm}$ given as $-R_C/R_E$-type finite value with no reasoning). −2 (asserted as fact): $R_L$ or $R_E$ used at full value instead of halves in the differential half circuit, $R_L$ or $R_E$ included in the common-mode half circuit, or $A_{dm}$ independent of $R_E$.
+- +2 for all four results with half-circuit reasoning. Use $R_C\parallel(R_L/2)$ and $R_E/2$ for $A_{dm}$. The factor $1+1/\beta_0$ is optional. The other results are $A_{cm}=0$, $R_{id}=2r_\pi+(\beta_0+1)R_E$, and $R_{ic}=\infty$.
+- +1 for one minor slip, such as using $\beta_0$ in place of $\beta_0+1$ in $R_{id}$ or omitting a factor in one place.
+- 0 for about half correct, for example, correct $A_{dm}$ and $R_{id}$ but a finite $A_{cm}$ of the form $-R_C/R_E$ without justification.
+- −2 for asserting that the differential half circuit uses the full $R_L$ or $R_E$, that the common-mode half circuit includes $R_L$ or $R_E$, or that $A_{dm}$ is independent of $R_E$.

@@ -1,48 +1,156 @@
 # 详细步骤 - G055
 
-用混合 π 模型写出增益，把 $g_m$、$r_\pi$ 和 $r_o$ 用 $I_C$ 表示，再对 $I_C$ 求增益幅值的最大值。增益是两部分的乘积：一是在大电流下变差的输入分压，二是跨导乘负载，其中两个因子相互制约。
+假设晶体管工作在正向有源区，采用混合 $\pi$ 小信号模型，其中 $r_b=0$，$V_T=kT/q$。发射极直接接地，信号源电压 $v_i$ 经 $R_S$ 加到基极。集电极经 $R_C$ 接到直流电源 $V_{CC}$，该电源在小信号电路中为交流地。输出 $v_o$ 为集电极对地电压。
 
 ### 第 1 步 — 增益表达式
 
-$r_b=0$ 时，$R_S$ 和 $r_\pi$ 在基极构成分压器，集电极节点看到 $R_C\parallel r_o$：
+由于 $r_b=0$，$R_S$ 与 $r_\pi$ 构成输入分压器：
 
 $$
-\frac{v_o}{v_i}=-\frac{r_\pi}{R_S+r_\pi}\,g_m\,(R_C\parallel r_o)=-\frac{\beta_0\,(R_C\parallel r_o)}{R_S+r_\pi},
+v_\pi=v_i\frac{r_\pi}{R_S+r_\pi}.
 $$
 
-其中利用了 $g_mr_\pi=\beta_0$。代入 $g_m=I_C/V_T$、$r_\pi=\beta_0V_T/I_C$ 和 $r_o=V_A/I_C$：
+受控电流 $g_mv_\pi$ 从集电极流向发射极。$R_C$ 和 $r_o$ 都将集电极接到交流地，因此集电极小信号电压为 $-g_mv_\pi(R_C\parallel r_o)$。由此得到
 
 $$
-\frac{v_o}{v_i}=-\frac{\beta_0R_CV_AI_C}{(V_A+I_CR_C)(I_CR_S+\beta_0V_T)} .
+\frac{v_o}{v_i}
+=-\frac{r_\pi}{R_S+r_\pi}\,g_m\,(R_C\parallel r_o)
+=-\frac{\beta_0(R_C\parallel r_o)}{R_S+r_\pi},
 $$
+
+这里利用了 $g_mr_\pi=\beta_0$。代入
+
+$$
+g_m=\frac{I_C}{V_T},\qquad
+r_\pi=\frac{\beta_0V_T}{I_C},\qquad
+r_o=\frac{V_A}{I_C},
+$$
+
+并注意
+
+$$
+R_C\parallel r_o
+=\frac{R_C(V_A/I_C)}{R_C+V_A/I_C}
+=\frac{R_CV_A}{V_A+I_CR_C},
+$$
+
+得到
+
+$$
+\boxed{\frac{v_o}{v_i}
+=-\frac{\beta_0R_CV_AI_C}
+{(V_A+I_CR_C)(I_CR_S+\beta_0V_T)}}.
+$$
+
+该式同时包含输入分压损耗和有限输出电阻造成的负载效应。
 
 ### 第 2 步 — 最优集电极电流
 
-记 $|A_v|=\beta_0R_CV_A\,I_C/D$，其中
+对正的 $I_C$，最大化增益幅值。记
 
 $$
-D(I_C)=(V_A+I_CR_C)(I_CR_S+\beta_0V_T)=R_CR_SI_C^2+(V_AR_S+\beta_0V_TR_C)I_C+\beta_0V_TV_A .
+\left|\frac{v_o}{v_i}\right|
+=\beta_0R_CV_A\,\frac{I_C}{D(I_C)},
 $$
 
-$d(I_C/D)/dI_C=0$ 要求 $D=I_CD'$，即 $R_CR_SI_C^2+(\ldots)I_C+\beta_0V_TV_A=2R_CR_SI_C^2+(\ldots)I_C$，故
+其中
 
 $$
-R_CR_SI_C^2=\beta_0V_TV_A\quad\Rightarrow\quad I_{C,\text{opt}}=\sqrt{\frac{\beta_0V_TV_A}{R_SR_C}} .
+\begin{aligned}
+D(I_C)
+&=(V_A+I_CR_C)(I_CR_S+\beta_0V_T)\\
+&=R_CR_SI_C^2+(V_AR_S+\beta_0V_TR_C)I_C+\beta_0V_TV_A.
+\end{aligned}
 $$
 
-在该电流下 $R_C/r_o=r_\pi/R_S$：输出端的负载效应与输入端的衰减达到平衡。
+对 $I_C/D$ 求导：
+
+$$
+\frac{d}{dI_C}\left(\frac{I_C}{D}\right)
+=\frac{D-I_CD'}{D^2}.
+$$
+
+内部最优点满足 $D=I_CD'$。代入后得到
+
+$$
+R_CR_SI_C^2+(V_AR_S+\beta_0V_TR_C)I_C+\beta_0V_TV_A
+=2R_CR_SI_C^2+(V_AR_S+\beta_0V_TR_C)I_C,
+$$
+
+所以
+
+$$
+R_CR_SI_C^2=\beta_0V_TV_A.
+$$
+
+因此
+
+$$
+\boxed{I_{C,\mathrm{opt}}=\sqrt{\frac{\beta_0V_TV_A}{R_SR_C}}}.
+$$
+
+由于在该正参数模型中，增益幅值在 $I_C\to0^+$ 和 $I_C\to\infty$ 时都趋于零，该驻点是全局最大值。在最优点，
+
+$$
+\frac{R_C}{r_o}
+=\frac{I_CR_C}{V_A}
+=\frac{\beta_0V_T}{I_CR_S}
+=\frac{r_\pi}{R_S},
+$$
+
+说明输出负载效应与输入衰减达到平衡。
 
 ### 第 3 步 — 最优点的增益
 
-代入 $I_{C,\text{opt}}$（$I_CR_C=\sqrt{\beta_0V_TV_AR_C/R_S}$，$I_CR_S=\sqrt{\beta_0V_TV_AR_S/R_C}$）并化简：
+把 $I_C/D(I_C)$ 的分子和分母同时除以 $I_C$，便可用 $D(I_C)/I_C$ 表示增益幅值。
 
 $$
-\left|\frac{v_o}{v_i}\right|_{\max}=\frac{\beta_0V_AR_C}{\left(\sqrt{\beta_0V_TR_C}+\sqrt{V_AR_S}\right)^2}=\frac{V_A}{V_T}\,\frac{x^2}{(1+x)^2},\qquad x=\frac{I_{C,\text{opt}}R_C}{V_A}=\sqrt{\frac{\beta_0V_TR_C}{V_AR_S}} .
+\frac{I_C}{D(I_C)}=\frac{1}{D(I_C)/I_C},\qquad
+\frac{D(I_C)}{I_C}
+=R_CR_SI_C+V_AR_S+\beta_0V_TR_C+\frac{\beta_0V_TV_A}{I_C}.
 $$
 
-增益为反相。它永远不超过本征增益 $V_A/V_T=g_mr_o$，只有在 $x\gg1$ 时才接近该值。
+在 $I_C=I_{C,\mathrm{opt}}$ 时，由条件 $R_CR_SI_C^2=\beta_0V_TV_A$ 可知，首尾两项相等，均为 $\sqrt{\beta_0V_TV_AR_SR_C}$。因此
+
+$$
+\begin{aligned}
+\frac{D(I_{C,\mathrm{opt}})}{I_{C,\mathrm{opt}}}
+&=V_AR_S+\beta_0V_TR_C+2\sqrt{\beta_0V_TV_AR_SR_C}\\
+&=\left(\sqrt{V_AR_S}+\sqrt{\beta_0V_TR_C}\right)^2.
+\end{aligned}
+$$
+
+令
+
+$$
+x=\frac{I_{C,\mathrm{opt}}R_C}{V_A}
+=\sqrt{\frac{\beta_0V_TR_C}{V_AR_S}}.
+$$
+
+将化简后的分母代入增益幅值公式，得到
+
+$$
+\boxed{\left|\frac{v_o}{v_i}\right|_{\max}
+=\frac{\beta_0V_AR_C}
+{\left(\sqrt{\beta_0V_TR_C}+\sqrt{V_AR_S}\right)^2}
+=\frac{V_A}{V_T}\frac{x^2}{(1+x)^2}}.
+$$
+
+带符号的增益为
+
+$$
+\boxed{\left.\frac{v_o}{v_i}\right|_{\mathrm{opt}}
+=-\frac{\beta_0V_AR_C}
+{\left(\sqrt{\beta_0V_TR_C}+\sqrt{V_AR_S}\right)^2}}.
+$$
 
 ### 第 4 步 — 增益在两端下降的原因
 
-- **$I_C$ 很小时**：$r_\pi\gg R_S$，$r_o\gg R_C$，故 $A_v\approx-g_mR_C=-I_CR_C/V_T$，与 $I_C$ 成正比，跨导太小。
-- **$I_C$ 很大时**：$r_\pi=\beta_0V_T/I_C$ 远小于 $R_S$，只有 $r_\pi/(R_S+r_\pi)\propto1/I_C$ 的一部分 $v_i$ 到达基极；该级趋于电流增益极限 $-\beta_0(R_C\parallel r_o)/R_S$。同时 $r_o=V_A/I_C$ 降到 $R_C$ 以下，负载也按 $1/I_C$ 减小。两种效应都使增益下降。
+- $I_C$ 很小时：$r_\pi=\beta_0V_T/I_C\gg R_S$，且 $r_o=V_A/I_C\gg R_C$。因此输入分压近似为 1，集电极负载近似为 $R_C$，从而
+  $$
+  \frac{v_o}{v_i}\approx-g_mR_C=-\frac{I_CR_C}{V_T}.
+  $$
+  跨导过小，所以增益幅值近似随 $I_C$ 线性增加。
+
+- $I_C$ 很大时：$r_\pi\ll R_S$，输入分压因子
+  $r_\pi/(R_S+r_\pi)\approx\beta_0V_T/(I_CR_S)$，按 $1/I_C$ 减小。同时 $r_o=V_A/I_C\ll R_C$，所以 $R_C\parallel r_o\approx V_A/I_C$。因此增益下降并趋于零，输入衰减和输出负载变小共同造成这种下降。

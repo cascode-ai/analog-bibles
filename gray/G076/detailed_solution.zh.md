@@ -4,34 +4,87 @@
 
 ### 第 1 步 — 饱和电流与基区宽度
 
-对受主浓度为 $N_A$ 的均匀掺杂基区，少子分布在基区宽度 $W_B$ 上呈线性，因此
+采用常用的正向放大区短基区扩散模型。对受主浓度为 $N_A$ 的均匀掺杂基区，少子电子浓度在基区宽度 $W_B$ 上近似呈线性分布。集电极饱和电流为
 
 $$
-I_S=\frac{qAD_nn_i^2}{N_AW_B}\quad\Rightarrow\quad I_S\propto\frac1{W_B}.
+I_S=\frac{qAD_nn_i^2}{N_AW_B}
+\quad\Rightarrow\quad I_S\propto\frac{1}{W_B},
 $$
 
-两个晶体管的其他因素（$A$、$N_A$、$D_n$、$n_i$）都相同，故
+其中 $q$ 为元电荷，$A$ 为发射区面积，$D_n$ 为基区电子扩散系数，$n_i$ 为本征载流子浓度。
+
+两个晶体管除基区宽度以外的其他因素均相同，故
 
 $$
-\frac{I_{S1}}{I_{S2}}=\frac{W_{B2}}{W_{B1}},\qquad \frac{\Delta I_S}{I_S}=-\frac{\Delta W_B}{W_B}.
+\frac{I_{S1}}{I_{S2}}=\frac{W_{B2}}{W_{B1}}.
+$$
+
+令 $\Delta W_B=W_{B1}-W_{B2}$、$\Delta I_S=I_{S1}-I_{S2}$，以标称值 $W_B$ 和 $I_S$ 为基准，可得一阶相对失配关系
+
+$$
+\frac{\Delta I_S}{I_S}\approx-\frac{\Delta W_B}{W_B}.
 $$
 
 ### 第 2 步 — 失调条件
 
-输入失调电压是使 $V_{od}=0$ 的差模输入。集电极电阻相等时，这要求 $I_{C1}=I_{C2}$。利用 $I_C=I_S\exp(V_{BE}/V_T)$，
+图 1 中，$Q_1$ 和 $Q_2$ 共用电压为 $V_E$ 的射极节点。两个集电极分别通过相等的电阻 $R_C$ 接到 $+V_{CC}$，因此
 
 $$
-V_{OS}=V_{BE1}-V_{BE2}=V_T\ln\frac{I_{C1}}{I_{S1}}-V_T\ln\frac{I_{C2}}{I_{S2}}=V_T\ln\frac{I_{S2}}{I_{S1}}=V_T\ln\frac{W_{B1}}{W_{B2}} .
+V_{o1}=V_{CC}-I_{C1}R_C,
+\qquad
+V_{o2}=V_{CC}-I_{C2}R_C.
 $$
 
-尾电阻只决定共模电流，不进入 $V_{OS}$，因此 $R_{\text{TAIL}}\to\infty$ 不改变结果。
+输入失调电压是使差模输出为零（$V_{od}=V_{o1}-V_{o2}=0$）所需的差模输入。由上述方程可知，此时要求 $I_{C1}=I_{C2}$。
+
+理想输入电压源将 $V_{i1}$ 和 $V_{i2}$ 直接加到两个基极。由于 $V_{BE1}=V_{i1}-V_E$ 且 $V_{BE2}=V_{i2}-V_E$，定义平衡时的输入失调电压为
+
+$$
+V_{OS}=V_{i1}-V_{i2}=V_{BE1}-V_{BE2}.
+$$
+
+利用正向放大区的集电极电流关系式（忽略厄利效应），
+
+$$
+I_C=I_S\exp(V_{BE}/V_T)
+\quad\Rightarrow\quad
+V_{BE}=V_T\ln\frac{I_C}{I_S},
+$$
+
+可得
+
+$$
+\begin{aligned}
+V_{OS}
+&=V_T\ln\frac{I_{C1}}{I_{S1}}
+ -V_T\ln\frac{I_{C2}}{I_{S2}}\\
+&=V_T\ln\frac{I_{S2}}{I_{S1}}\\
+&=V_T\ln\frac{W_{B1}}{W_{B2}}.
+\end{aligned}
+$$
+
+$R_{\text{TAIL}}\to\infty$ 时，与理想尾电流源并联的电阻相当于开路。电流源仍以 $I_{\text{TAIL}}$ 为差分对提供偏置电流。共同的射极电压在输入电压差中抵消，相等的集电极电流在对数差中抵消。
 
 ### 第 3 步 — 数值
 
-对 10% 的失配，利用线性化 $\ln(1+x)\approx x$：
+当基区宽度失配较小时，写出 $W_{B1}/W_{B2}=1+\Delta W_B/W_{B2}$。利用线性化 $\ln(1+x)\approx x$，并在一阶近似下以标称宽度 $W_B$ 作分母，可得
 
 $$
-|V_{OS}|\approx V_T\frac{\Delta W_B}{W_B}=(26\ \mathrm{mV})(0.1)=2.6\ \mathrm{mV}.
+V_{OS}\approx V_T\frac{\Delta W_B}{W_B}.
 $$
 
-若 10% 严格相对其中一个器件而言，则为 $V_T\ln1.1=2.5$ mV。基区较宽的晶体管 $I_S$ 较小，需要较大的 $V_{BE}$ 才能流过相同电流。基区宽度失配也会按比例改变 $\beta_F$，但基极没有串联电阻时，由此产生的基极电流差不会造成失调电压。
+代入题给的失配幅度 $|\Delta W_B|/W_B=0.1$ 和 $V_T=26$ mV，
+
+$$
+|V_{OS}|\approx(26\ \mathrm{mV})(0.1)=2.6\ \mathrm{mV}.
+$$
+
+若较宽的基区恰为较窄基区的 1.1 倍，则利用对数表达式得到
+
+$$
+|V_{OS}|=(26\ \mathrm{mV})\ln 1.1\approx 2.5\ \mathrm{mV}.
+$$
+
+基区较宽的晶体管 $I_S$ 较小，需要较大的 $V_{BE}$ 才能流过相同的集电极电流。因此 $W_{B1}>W_{B2}$ 时 $V_{OS}>0$，$W_{B1}<W_{B2}$ 时 $V_{OS}<0$。
+
+基区宽度失配也可能改变 $\beta_F$。图 1 中的理想输入电压源直接驱动基极，因此由此产生的基极电流差不会在输入端引起额外的压降。

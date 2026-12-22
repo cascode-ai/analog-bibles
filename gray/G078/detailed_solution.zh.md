@@ -1,55 +1,78 @@
-# 详细步骤 - G078
+# 详细解答 - G078
 
-只有负载失配；两个晶体管及其 $g_m$ 相同，且 $r_o\to\infty$，所以每个漏极电流只取决于栅极电压和尾节点电压，与负载无关。用半边电路的论证求出纯差模输入和纯共模输入下的漏极电流，再乘以不相等的负载，得到全部四个增益。记 $\bar R=(R_1+R_2)/2=10\ \mathrm{k\Omega}$，$\Delta R=R_1-R_2=0.2\ \mathrm{k\Omega}$。
+### 小信号模型
+
+两管的源极共接于电压为 $v_t$ 的尾节点，该节点经 $r_{\text{tail}}$ 接地。两管的漏极分别经负载 $R_1$、$R_2$ 接到交流地。记 $M_k$ 的小信号漏极电流为 $i_{dk}$，以从漏极流向源极为正。两管跨导均为 $g_m$，$r_o$ 为无穷大，且忽略体效应。由晶体管模型和漏极节点方程得
+
+$$
+i_{dk}=g_m(v_{ik}-v_t),\qquad v_{ok}=-R_ki_{dk},\qquad k=1,2.
+$$
+
+负载电阻通过电流到电压的转换影响漏极电压。先分别求纯差模和纯共模输入时的电流，再取输出电压之差及平均值，得到四个增益。记平均负载为 $\bar R=(R_1+R_2)/2=10\ \mathrm{k\Omega}$，负载之差为 $\Delta R=R_1-R_2=0.2\ \mathrm{k\Omega}$。
 
 ### 第 1 步 — 差模输入时的漏极电流
 
-加 $v_{i1}=v_{id}/2$、$v_{i2}=-v_{id}/2$。晶体管相同且 $r_o$ 无穷大时，漏极电流为 $g_m(v_{i1}-v_t)$ 和 $g_m(v_{i2}-v_t)$，其中 $v_t$ 为尾节点电压。尾节点的 KCL：二者之和流入 $r_{\text{tail}}$，
+令 $v_{ic}=0$，则 $v_{i1}=v_{id}/2$、$v_{i2}=-v_{id}/2$。两路小信号电流之和等于流过尾电阻的电流。对尾节点应用基尔霍夫电流定律，得
 
 $$
-g_m(v_{i1}+v_{i2}-2v_t)=\frac{v_t}{r_{\text{tail}}}\quad\xrightarrow{\;v_{i1}+v_{i2}=0\;}\quad v_t=0 .
+g_m(v_{i1}+v_{i2}-2v_t)=\frac{v_t}{r_{\text{tail}}}.
 $$
 
-因此尾节点保持交流地，且
+由于 $v_{i1}+v_{i2}=0$，得到 $(2g_m+1/r_{\text{tail}})v_t=0$，所以 $v_t=0$。尾节点是两个半边电路的交流虚地，因此
 
 $$
-i_{d1}=-i_{d2}=g_m\frac{v_{id}}2 .
+i_{d1}=-i_{d2}=g_m\frac{v_{id}}{2}.
 $$
-
-负载失配不影响这一点，因为 $r_o\to\infty$ 时负载不影响漏极电流。
 
 ### 第 2 步 — 差模输入下的增益
 
-每个输出为 $v_{o}=-i_dR$（电源为交流地）：
+将第 1 步求得的电流分别乘以对应的负载电阻并取负，得到
 
 $$
-v_{o1}=-g_m\frac{v_{id}}2R_1,\qquad v_{o2}=+g_m\frac{v_{id}}2R_2 .
+v_{o1}=-g_m\frac{v_{id}}{2}R_1,\qquad v_{o2}=+g_m\frac{v_{id}}{2}R_2.
+$$
+
+两输出相减时，两项负载贡献相加。取平均值时，剩下与负载之差成正比的一项。于是
+
+$$
+A_{dm}=\frac{v_{o1}-v_{o2}}{v_{id}}
+=-\frac{g_m(R_1+R_2)}{2}
+=-g_m\bar R
+=-(1\ \mathrm{mA/V})(10\ \mathrm{k\Omega})=-10,
 $$
 
 $$
-A_{dm}=\frac{v_{o1}-v_{o2}}{v_{id}}=-\frac{g_m(R_1+R_2)}2=-g_m\bar R=-(1\ \mathrm{mA/V})(10\ \mathrm{k\Omega})=-10,
-$$
-
-$$
-A_{dm-cm}=\frac{(v_{o1}+v_{o2})/2}{v_{id}}=-\frac{g_m(R_1-R_2)}4=-\frac{(1\ \mathrm{mA/V})(0.2\ \mathrm{k\Omega})}4=-0.05 .
+A_{dm-cm}=\frac{(v_{o1}+v_{o2})/2}{v_{id}}
+=-\frac{g_m(R_1-R_2)}{4}
+=-\frac{(1\ \mathrm{mA/V})(0.2\ \mathrm{k\Omega})}{4}=-0.05.
 $$
 
 ### 第 3 步 — 共模输入时的漏极电流
 
-加 $v_{i1}=v_{i2}=v_{ic}$。两个漏极电流相等，$i_d=g_m(v_{ic}-v_t)$，二者一起流入 $r_{\text{tail}}$：$v_t=2i_dr_{\text{tail}}$。因此每个器件都有 $2r_{\text{tail}}$ 的源极负反馈（source degeneration）：
+令 $v_{id}=0$，则 $v_{i1}=v_{i2}=v_{ic}$。两管的栅源电压相同，小信号电流均为 $i_d$。尾电阻中流过 $2i_d$，所以 $v_t=2i_dr_{\text{tail}}$。在每个半边电路中，这等效于电流 $i_d$ 流过源极电阻 $2r_{\text{tail}}$ 所产生的电压。代入晶体管模型可得
 
 $$
-i_{d1}=i_{d2}=\frac{g_mv_{ic}}{1+2g_mr_{\text{tail}}},\qquad 1+2g_mr_{\text{tail}}=1+2(1\ \mathrm{mA/V})(1\ \mathrm{M\Omega})=2001 .
+\begin{aligned}
+i_d&=g_m(v_{ic}-2i_dr_{\text{tail}}),\\
+i_{d1}=i_{d2}=i_d&=\frac{g_mv_{ic}}{1+2g_mr_{\text{tail}}},\\
+1+2g_mr_{\text{tail}}&=1+2(1\ \mathrm{mA/V})(1\ \mathrm{M\Omega})=2001.
+\end{aligned}
 $$
 
 ### 第 4 步 — 共模输入下的增益
 
+两漏极电压分别为 $v_{o1}=-R_1i_d$ 和 $v_{o2}=-R_2i_d$，平均值为 $-\bar R i_d$，差值为 $-\Delta R i_d$。代入第 3 步求得的电流，得到
+
 $$
-A_{cm}=\frac{(v_{o1}+v_{o2})/2}{v_{ic}}=-\frac{g_m\bar R}{1+2g_mr_{\text{tail}}}=-\frac{10}{2001}=-5.0\times10^{-3},
+A_{cm}=\frac{(v_{o1}+v_{o2})/2}{v_{ic}}
+=-\frac{g_m\bar R}{1+2g_mr_{\text{tail}}}
+=-\frac{10}{2001}\approx-5.0\times10^{-3},
 $$
 
 $$
-A_{cm-dm}=\frac{v_{o1}-v_{o2}}{v_{ic}}=-\frac{g_m\Delta R}{1+2g_mr_{\text{tail}}}=-\frac{0.2}{2001}=-1.0\times10^{-4}.
+A_{cm-dm}=\frac{v_{o1}-v_{o2}}{v_{ic}}
+=-\frac{g_m\Delta R}{1+2g_mr_{\text{tail}}}
+=-\frac{0.2}{2001}\approx-1.0\times10^{-4}.
 $$
 
-两个共模输入增益都被尾电阻抑制，而 $A_{dm-cm}=-0.05$ 不受抑制：无论 $r_{\text{tail}}$ 多大，差模输入都使两个漏极电流大小相等、方向相反，不相等的负载把它转换成共模输出。
+四个增益的单位均为 V/V。增大 $r_{\text{tail}}$ 会减小两个共模输入增益的幅值。差模输入下，尾电流在一阶小信号模型中保持恒定，不相等的负载将大小相等、方向相反的漏极电流变化转换为共模输出。

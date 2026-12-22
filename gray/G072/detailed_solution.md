@@ -1,44 +1,64 @@
 # Detailed solution - G072
 
-The circuit is symmetric about its vertical center line, and $R_L$ and $R_E$ are the only elements that cross it. Decompose the inputs into differential and common-mode parts: in the differential mode the midpoints of $R_L$ and $R_E$ are at ac ground, so each resistor is split into two halves to ground; in the common mode no current crosses the center line, so $R_L$ and $R_E$ are open.
+### Small-signal model
 
-### Step 1 — Differential-mode half circuit
+In Fig. 1, $R_L$ joins the two collectors, $R_E$ joins the two emitters, and each collector connects through its own $R_C$ to $+V_{CC}$. Each emitter has its own ideal bias current sink $I_{EE}$ to $-V_{EE}$. For small signals, the supply rails are at ac ground and the current sinks are open because their currents are constant.
 
-Apply $v_{i1}=v_{id}/2$ and $v_{i2}=-v_{id}/2$. By antisymmetry every node voltage on the right is the negative of its mirror on the left, so the point at the middle of each resistor that crosses the line stays at 0 V. Splitting $R_L$ and $R_E$ into two equal halves, the left half circuit is a common-emitter stage with
-
-- collector load $R_C\,\|\,(R_L/2)$ ($R_C$ to the ac-grounded supply, $R_L/2$ to the grounded midpoint),
-- emitter resistor $R_E/2$ to ground (the ideal $I_{EE}$ is an open circuit for signals).
-
-### Step 2 — Differential-mode gain
-
-For a common-emitter stage with emitter resistance $R$, the emitter current is $g_m(1+1/\beta_0)v_{be}$, so the base voltage is $v_b=v_{be}[1+g_mR(1+1/\beta_0)]$ and the collector voltage is $-g_mv_{be}$ times the load. With $R=R_E/2$, $v_b=v_{id}/2$ and $v_{o1}=v_{od}/2$:
-
+Linearize each matched BJT about its forward-active bias point, with $I_C=\alpha_0 I_{EE}$, $g_m=I_C/V_T$, and $r_\pi=\beta_0/g_m$. With $r_o$, $r_\mu$, and $r_b$ neglected as specified, the small-signal relations are
 $$
-A_{dm}=\frac{v_{od}}{v_{id}}=\frac{v_{o1}}{v_{id}/2}
-=-\frac{g_m\left(R_C\,\|\,\tfrac{R_L}{2}\right)}{1+g_m\tfrac{R_E}{2}\left(1+\tfrac1{\beta_0}\right)}
-\approx-\frac{R_C\,\|\,(R_L/2)}{1/g_m+R_E/2}.
+v_{be}=v_b-v_e=r_\pi i_b,\qquad
+i_c=g_m v_{be}=\beta_0 i_b,\qquad
+i_e=i_b+i_c=(\beta_0+1)i_b.
 $$
+Here $v_b$ and $v_e$ are the base and emitter voltages, $i_b$ and $i_c$ enter the base and collector, and $i_e$ leaves the emitter. Use $i_b$ of the left transistor in both input-resistance definitions.
 
-### Step 3 — Differential-mode input resistance
+### Differential mode
 
-The half circuit's input resistance, looking into the base, is $r_\pi+(\beta_0+1)R_E/2$; the base current $i_b$ is driven by $v_{id}/2$, so
+Apply $v_{i1}=v_{id}/2$ and $v_{i2}=-v_{id}/2$. The circuit is symmetric and the excitation is antisymmetric, so the voltages at the two ends of each bridging resistor are equal in magnitude and opposite in sign. The midpoint of each resistor is therefore at ac ground. In the left half circuit the collector sees $R_C\parallel(R_L/2)$ to ground, and the emitter sees $R_E/2$ to ground.
 
+Use the emitter resistor voltage to relate the applied base voltage to $i_b$, and use the collector load to find the output. A positive $i_c$ draws current from the collector node, so the output voltage has a minus sign.
 $$
-R_{id}=\frac{v_{id}}{i_b}=2\left[r_\pi+(\beta_0+1)\frac{R_E}{2}\right]=2r_\pi+(\beta_0+1)R_E .
-$$
-
-### Step 4 — Common mode
-
-Apply $v_{i1}=v_{i2}=v_{ic}$. Now both sides behave identically, so the two ends of $R_L$ are at the same voltage, as are the two ends of $R_E$; neither carries current, and both can be removed. Each emitter is then connected only to its ideal current source $I_{EE}$, which has infinite small-signal resistance. KCL at the emitter forces the small-signal emitter current to zero:
-
-$$
-(\beta_0+1)i_b=0\quad\Rightarrow\quad i_b=0,\qquad i_c=\beta_0i_b=0 .
+\begin{aligned}
+v_{i1}&=v_{be}+v_e
+=r_\pi i_b+i_e\frac{R_E}{2}
+=i_b\left[r_\pi+(\beta_0+1)\frac{R_E}{2}\right],\\
+v_{o1}&=-i_c\left(R_C\parallel\frac{R_L}{2}\right)
+=-\beta_0 i_b\left(R_C\parallel\frac{R_L}{2}\right).
+\end{aligned}
 $$
 
-With no collector current change, $v_{o1}=v_{o2}=0$ and $v_{oc}=0$:
-
+The right output is $-v_{o1}$, so $v_{od}=2v_{o1}$. Both $v_{od}$ and $v_{id}$ are twice their corresponding half-circuit voltages. Taking the ratio and substituting $r_\pi=\beta_0/g_m$ gives
 $$
-A_{cm}=0,\qquad R_{ic}=\frac{v_{ic}}{i_b}\to\infty .
+\begin{aligned}
+A_{dm}
+&=\frac{2v_{o1}}{2v_{i1}}
+=-\frac{\beta_0\left(R_C\parallel\frac{R_L}{2}\right)}
+{r_\pi+(\beta_0+1)\frac{R_E}{2}}\\
+&=-\frac{g_m\left(R_C\parallel\frac{R_L}{2}\right)}
+{1+g_m\frac{R_E}{2}\left(1+\frac{1}{\beta_0}\right)}.
+\end{aligned}
+$$
+For $\beta_0\gg 1$, set $1+1/\beta_0\approx1$ to obtain $A_{dm}\approx-\dfrac{R_C\parallel(R_L/2)}{1/g_m+R_E/2}$.
+
+The input resistance uses the full differential voltage and the base current of one transistor. Dividing the base-voltage equation by $i_b$ and multiplying by two gives
+$$
+R_{id}=\frac{2v_{i1}}{i_b}
+=2\left[r_\pi+(\beta_0+1)\frac{R_E}{2}\right]
+=2r_\pi+(\beta_0+1)R_E.
 $$
 
-The emitters simply follow $v_{ic}$ with $v_{be}=0$. The common-mode rejection is therefore infinite under the stated idealizations; in practice $A_{cm}$ and $R_{ic}$ become finite only through the output resistance of the $I_{EE}$ sources and the neglected $r_o$ and $r_\mu$.
+### Common mode
+
+Apply $v_{i1}=v_{i2}=v_{ic}$. The two collectors have equal voltages, and the two emitters have equal voltages. The signal currents through $R_L$ and $R_E$ are zero. With the ideal current sink also open for small signals, emitter KCL in either half gives
+$$
+i_e=(\beta_0+1)i_b=0
+\quad\Rightarrow\quad
+i_b=0,\qquad i_c=0,\qquad v_{be}=0.
+$$
+Thus the emitters follow the inputs. Each collector voltage is $-i_cR_C=0$, so the average output is zero. A nonzero common-mode input draws zero base current. Therefore
+$$
+A_{cm}=\frac{v_{oc}}{v_{ic}}=0,
+\qquad
+R_{ic}=\infty.
+$$
+The common-mode rejection ratio is infinite in this ideal model.

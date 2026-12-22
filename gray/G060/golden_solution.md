@@ -2,13 +2,29 @@
 
 ## Reference answer
 
-$R_i = \dfrac{r_o + R_D}{1 + g_m r_o}$: about 505 Ω for $R_D = 10$ kΩ and about 1.0 kΩ (999.5 Ω) for $R_D = 1$ MΩ.
+The input resistance $R_i$ is about $505\ \Omega$ for $R_D=10\ \mathrm{k\Omega}$ and about $1.0\ \mathrm{k\Omega}$ for $R_D=1\ \mathrm{M\Omega}$.
 
-- $g_m = \sqrt{2\mu_n C_{ox}(W/L) I_D} = \sqrt{2 (200\ \mu)(100)(100\ \mu)} = 2$ mA/V; $r_o = 1/(\lambda I_D) = 1/(0.01 \times 100\ \mu\mathrm{A}) = 1\ \mathrm{M\Omega}$; $g_m r_o = 2000$.
-- Input resistance at the source with the gate grounded (no body effect): KCL gives $i_i = g_m v_i + (v_i - v_o)/r_o$ with $v_o = i_i R_D$, so $R_i = (r_o + R_D)/(1 + g_m r_o)$.
-- $R_D = 10$ kΩ: $(1\ \mathrm{M} + 10\ \mathrm{k})/2001 = 504.7\ \Omega$ (close to $1/g_m = 500\ \Omega$).
-- $R_D = 1$ MΩ (the parallel ideal current source adds nothing to the small-signal load): $(1\ \mathrm{M} + 1\ \mathrm{M})/2001 = 999.5\ \Omega$, about twice $1/g_m$, because the drain load is now comparable to $r_o$.
+At $I_D=100\ \mu\mathrm A$, use the saturation square-law approximation for $g_m$ and retain channel-length modulation through $r_o$. With body effect neglected,
+
+$$
+g_m\approx\sqrt{2\mu_n C_{ox}(W/L)I_D}=2\ \mathrm{mA/V},\qquad
+r_o\approx\frac{1}{\lambda I_D}=1\ \mathrm{M\Omega},\qquad
+g_mr_o=2000.
+$$
+
+The gate and $V_{DD}$ are at ac ground. Let $v_i$ and $v_o$ be the small-signal source and drain voltages, and let $i_i$ enter the source. The node equations give
+
+$$
+i_i=g_mv_i+\frac{v_i-v_o}{r_o},\qquad v_o=i_iR_D,
+\qquad R_i=\frac{v_i}{i_i}=\frac{r_o+R_D}{1+g_mr_o}.
+$$
+
+- For $R_D=10\ \mathrm{k\Omega}$, $R_i=(1\ \mathrm{M\Omega}+10\ \mathrm{k\Omega})/2001\approx504.7\ \Omega$, close to $1/g_m=500\ \Omega$.
+- For $R_D=1\ \mathrm{M\Omega}$, the ideal parallel current source supplies the dc bias and is open in the small-signal circuit. Thus $R_i=(2\ \mathrm{M\Omega})/2001\approx999.5\ \Omega$, about $2/g_m$ because $R_D=r_o$.
 
 ## Grading notes
 
-+2: both values within ±3% (≈ 505 Ω and ≈ 1.0 kΩ), with the formula $(r_o + R_D)/(1 + g_m r_o)$ or an equivalent derivation. +1: first value given as $1/g_m = 500$ Ω with the second correct, or a small arithmetic slip. 0: first value right but the second given as ≈ 500 Ω (drain-load effect missed). −2 (asserted as fact): $R_i$ computed as $1/g_m$ for both cases while claiming $R_D$ has no effect, $R_i = r_o$, $R_i = 1/(g_m + g_{mb})$ with an invented $g_{mb}$, or $g_m$ off by a formula error (e.g. 1 mA/V or 4 mA/V).
+- +2 points if both values are within $\pm3\%$ of the reference values (about $505\ \Omega$ and $1.0\ \mathrm{k\Omega}$) and the answer gives $(r_o+R_D)/(1+g_mr_o)$ or an equivalent derivation.
+- +1 point if the first value is given as $1/g_m=500\ \Omega$ with the second correct, or if there is a small arithmetic slip.
+- 0 points if the first value is correct but the second is given as about $500\ \Omega$, missing the effect of the drain load.
+- −2 points if the answer asserts $R_i=1/g_m$ in both cases and claims that $R_D$ has no effect, asserts $R_i=r_o$, uses $R_i=1/(g_m+g_{mb})$ with an invented $g_{mb}$, or gives an incorrect $g_m$ due to a formula error (for example, $1\ \mathrm{mA/V}$ or $4\ \mathrm{mA/V}$).

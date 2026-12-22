@@ -1,70 +1,77 @@
-# 详细步骤 - G064
+# 详细解答 - G064
 
-此时 $R=100\ \mathrm{k\Omega}$ 从源极节点额外吸取电流，因此过驱动电压（overdrive voltage）和阈值都依赖于 $V_O$。先迭代求解偏置方程，再在源极列出计入 $g_{mb}$ 和电导 $1/R$ 的 KCL。
+### 1. 建立直流偏置方程
 
-### 第 1 步 — 偏置方程
+栅极电压为 $3\ \mathrm V+v_i$，漏极接 $5\ \mathrm V$ 电源。源极是输出节点，$R$ 和理想 $200\ \mu\mathrm A$ 电流沉均从该节点向地抽取电流。衬底接地，因此直流时 $V_{GS}=3\ \mathrm V-V_O$，$V_{SB}=V_O$。
 
-源极节点的 KCL：晶体管提供 200 µA 电流源的电流，再加上 $R$ 中的电流，
-
+漏极电流经源极流入输出节点。对该节点应用基尔霍夫电流定律（KCL），得到
 $$
 I_D=200\ \mu\mathrm A+\frac{V_O}{R}.
 $$
 
-饱和区中栅源电压等于阈值加过驱动电压；衬底接地，故 $V_{SB}=V_O$：
-
+令 $\beta=\mu_n C_{ox}(W/L)=(90\ \mu\mathrm{A/V^2})(10)=900\ \mu\mathrm{A/V^2}$，并用 $V_{OV}=V_{GS}-V_t$ 表示过驱动电压。先假设 NMOS 导通并处于饱和区，即 $V_{OV}>0$ 且 $V_{DS}\ge V_{OV}$。在 $\lambda=0$ 时，饱和区平方律和体效应关系为
 $$
-V_O=3\ \mathrm V-V_t-\sqrt{\frac{2I_D}{\mu_nC_{ox}(W/L)}},\qquad
-V_t=V_{t0}+\gamma\left(\sqrt{2\phi_f+V_O}-\sqrt{2\phi_f}\right),
+I_D=\frac{\beta}{2}V_{OV}^2,\qquad
+V_t(V_O)=V_{t0}+\gamma\left(\sqrt{2\phi_f+V_O}-\sqrt{2\phi_f}\right).
+$$
+对 $V_{OV}$ 取正平方根，再利用 $V_{GS}=3\ \mathrm V-V_O$，得到
+$$
+V_O=3\ \mathrm V - V_t(V_O)-\sqrt{\frac{2(200\ \mu\mathrm A+V_O/R)}{\beta}}.
+$$
+阈值和过驱动电压均随 $V_O$ 变化，因此先用此方程求直流工作点，再计算增益。
+
+### 2. 求出 $V_O$ 并校验工作区
+
+从试算值 $1.500\ \mathrm V$ 开始。每次将当前估计值代入偏置方程右侧，得到下一次估计值。第一轮计算为
+$$
+\begin{aligned}
+I_D&=200\ \mu\mathrm A+\frac{1.500\ \mathrm V}{100\ \mathrm{k\Omega}}
+=215.00\ \mu\mathrm A,\\
+V_t&=0.7\ \mathrm V+(0.19\ \mathrm{V^{1/2}})
+\left(\sqrt{0.61\ \mathrm V+1.500\ \mathrm V}-\sqrt{0.61\ \mathrm V}\right)
+\approx0.82760\ \mathrm V,\\
+V_{OV}&=\sqrt{\frac{2(215.00\ \mu\mathrm A)}{900\ \mu\mathrm{A/V^2}}}
+\approx 0.69121\ \mathrm V.
+\end{aligned}
+$$
+下一次估计值为 $3\ \mathrm V-0.82760\ \mathrm V-0.69121\ \mathrm V\approx1.48119\ \mathrm V$。再迭代三轮，依次得到 $1.48272\ \mathrm V$、$1.48260\ \mathrm V$ 和 $1.48261\ \mathrm V$。将 $V_O\approx1.48261\ \mathrm V$ 代回同样的电流和电压关系，得到 $I_D\approx214.83\ \mu\mathrm A$、$V_t\approx0.82646\ \mathrm V$ 和 $V_{OV}\approx0.69094\ \mathrm V$。漏极电流中有 $V_O/R\approx14.83\ \mu\mathrm A$ 流经电阻。
+
+过驱动电压为正，故 NMOS 导通。漏源电压为 $V_{DS}=5\ \mathrm V-V_O\approx3.5174\ \mathrm V$，大于 $V_{OV}$，符合饱和区条件。
+
+### 3. 在直流工作点将漏极电流线性化
+
+固定 $V_{SB}$，对平方律中的 $V_{GS}$ 求导，得到栅极跨导
+$$
+g_m=\beta V_{OV}=\sqrt{2\beta I_D}
+\approx(900\ \mu\mathrm{A/V^2})(0.69094\ \mathrm V)=621.84\ \mu\mathrm S.
+$$
+固定 $V_{GS}$ 时，$V_{SB}$ 升高会使 $V_t$ 升高、$I_D$ 减小。由于 $V_{BS}=-V_{SB}$，小信号漏极电流中 $v_{bs}$ 的系数为正。阈值对 $V_{SB}$ 的变化率及由此得到的衬底跨导为
+$$
+\begin{aligned}
+\frac{\partial V_t}{\partial V_{SB}}
+&=\frac{\gamma}{2\sqrt{2\phi_f+V_{SB}}}
+=\frac{0.19\ \mathrm{V^{1/2}}}{2\sqrt{0.61\ \mathrm V+1.48261\ \mathrm V}}
+\approx0.06567,\\
+g_{mb}
+&=\frac{\partial I_D}{\partial V_{BS}}
+=g_m\frac{\partial V_t}{\partial V_{SB}}
+\approx40.84\ \mu\mathrm S.
+\end{aligned}
 $$
 
-其中 $\mu_nC_{ox}(W/L)=900\ \mu\mathrm{A/V^2}$，$\gamma=0.19\ \mathrm{V^{1/2}}$，$2\phi_f=0.61$ V。
+### 4. 用小信号 KCL 方程求增益
 
-### 第 2 步 — 不动点迭代求解
-
-从 $R\to\infty$ 的解 $V_O=1.505$ V 出发。以第一轮为例：$I_D=200\ \mu\mathrm A+1.505\ \mathrm V/100\ \mathrm{k\Omega}=215.05\ \mu$A，然后
-
-$$
-V_t=0.7+0.19\left(\sqrt{0.61+1.505}-\sqrt{0.61}\right)=0.8279\ \mathrm V,\qquad
-\sqrt{\frac{2(215.05\ \mu\mathrm A)}{900\ \mu\mathrm{A/V^2}}}=0.6913\ \mathrm V,
-$$
-
-$$
-V_O=3-0.8279-0.6913=1.4808\ \mathrm V .
-$$
-
-重复迭代很快收敛：
-
-| 轮次 | $I_D$ (µA) | $V_t$ (V) | $V_{GS}-V_t$ (V) | 新 $V_O$ (V) |
-|---|---|---|---|---|
-| 1 | 215.05 | 0.8279 | 0.6913 | 1.4808 |
-| 2 | 214.81 | 0.8263 | 0.6909 | 1.4828 |
-| 3 | 214.83 | 0.8265 | 0.6909 | 1.4826 |
-
-所以 $V_O=1.483$ V，$I_D=214.8\ \mu$A，$V_t=0.826$ V。$R$ 中额外的 14.8 µA 使过驱动电压增大，$V_O$ 比 $R\to\infty$ 时低约 22 mV。$V_{DS}=5-1.483=3.52$ V 大于 $V_{GS}-V_t=0.691$ V，器件处于饱和区。
-
-### 第 3 步 — 小信号参数
-
-$$
-g_m=\sqrt{2\mu_nC_{ox}\frac WL I_D}=\sqrt{2(900\ \mu\mathrm{A/V^2})(214.8\ \mu\mathrm A)}=0.622\ \mathrm{mA/V},
-$$
-
-$$
-\chi=\frac{\gamma}{2\sqrt{2\phi_f+V_{SB}}}=\frac{0.19\ \mathrm{V^{1/2}}}{2\sqrt{0.61\ \mathrm V+1.483\ \mathrm V}}=0.0657,
-\qquad g_{mb}=\chi g_m=40.8\ \mu\mathrm{A/V}.
-$$
-
-### 第 4 步 — 增益
-
-由 $v_{gs}=v_i-v_o$、$v_{bs}=-v_o$，小信号漏极电流 $g_m(v_i-v_o)-g_{mb}v_o$ 必须经 $R$ 流出源极节点（理想电流源和 $\lambda=0$ 不增加电导）：
-
+理想电流沉的小信号电流为零，且 $\lambda=0$ 时晶体管的输出电导为零。因此，晶体管流入源极节点的小信号电流经 $R$ 流出。栅极信号为 $v_i$，源极信号为 $v_o$，衬底接地。将 $v_{gs}=v_i-v_o$ 和 $v_{bs}=-v_o$ 代入源极节点方程，得到
 $$
 g_m(v_i-v_o)-g_{mb}v_o=\frac{v_o}{R}
-\quad\Rightarrow\quad
-\frac{v_o}{v_i}=\frac{g_mR}{1+(g_m+g_{mb})R}.
+\quad\Longrightarrow\quad
+g_m v_i=\left(g_m+g_{mb}+\frac{1}{R}\right)v_o.
 $$
-
+衬底跨导和负载电导都使分母增大，因而增益小于 1。取 $1/R=10.00\ \mu\mathrm S$，得到
 $$
-\frac{v_o}{v_i}=\frac{(0.622\ \mathrm{mA/V})(100\ \mathrm{k\Omega})}{1+(0.663\ \mathrm{mA/V})(100\ \mathrm{k\Omega})}=\frac{62.2}{67.3}=0.924 .
+\frac{v_o}{v_i}
+=\frac{g_m}{g_m+g_{mb}+1/R}
+\approx\frac{621.84\ \mu\mathrm S}{(621.84+40.84+10.00)\ \mu\mathrm S}
+\approx0.924.
 $$
-
-体效应（$g_{mb}R$ 项，约 6% 的损失）和有限负载（分母中的 1，约 1.5%）都使增益低于 1。答案为 $V_O=1.48$ V，$v_o/v_i=0.924$。
+直流输出电压为 $V_O\approx1.48\ \mathrm V$，小信号增益为 $v_o/v_i\approx0.924$。

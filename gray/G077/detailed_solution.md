@@ -1,37 +1,67 @@
 # Detailed solution - G077
 
-Zero differential output with identical loads requires equal drain currents. Find the gate-source voltage each device needs to carry the same current, linearize the difference in the $W/L$ mismatch, and evaluate it at the bias overdrive.
+The input offset is the differential gate voltage needed to bring the two output voltages to equality. Find the branch current at that balance point, then use the square law to find the gate voltage each device needs to carry that current.
 
-### Step 1 — Bias overdrive
+### Step 1 — Balance condition and bias overdrive
 
-$L_{\text{eff}}=1\ \mu\mathrm m-2(0.09\ \mu\mathrm m)=0.82\ \mu$m, so $W/L_{\text{eff}}=10/0.82=12.20$. With $R_{\text{TAIL}}\to\infty$, each device carries $I_D=I_{\text{TAIL}}/2=25\ \mu$A at balance. From the square law,
+In Fig. 1, the drains of $M_1$ and $M_2$ connect to $+V_{DD}$ through equal resistors $R_D$. For each branch, $V_{oi}=V_{DD}-I_{Di}R_D$ for $i=1,2$. Thus $V_{o1}=V_{o2}$ requires $I_{D1}=I_{D2}$. The two sources share the tail node. With $R_{\text{TAIL}}\to\infty$, the parallel resistor branch carries zero current and Kirchhoff's current law gives $I_{D1}+I_{D2}=I_{\text{TAIL}}$. The balanced current in each device is therefore $I_D=I_{\text{TAIL}}/2=25\ \mu\mathrm A$.
 
-$$
-V_{ov}=V_{GS}-V_t=\sqrt{\frac{2I_D}{k'(W/L_{\text{eff}})}}=\sqrt{\frac{2(25\ \mu\mathrm A)}{(194\ \mu\mathrm{A/V^2})(12.20)}}=0.1454\ \mathrm V .
-$$
-
-### Step 2 — Offset expression
-
-The offset is the gate-voltage difference that gives $I_{D1}=I_{D2}=I_D$:
+Use the saturation square law given in the problem,
 
 $$
-V_{OS}=V_{GS1}-V_{GS2}=(V_{t1}-V_{t2})+\sqrt{\frac{2I_D}{k'(W/L)_1}}-\sqrt{\frac{2I_D}{k'(W/L)_2}} .
+I_{Di}=\frac{k'_n}{2}a_i(V_{GSi}-V_t)^2,\qquad
+a_i=\frac{W_i}{L_{\text{eff},i}}.
 $$
 
-Write $(W/L)_{1,2}=(W/L)(1\pm\tfrac12\delta)$ with $\delta=\Delta(W/L)/(W/L)$. Since $\sqrt{2I_D/k'(W/L)}\propto(W/L)^{-1/2}$, a first-order expansion gives
+This model uses the positive overdrive solution for a conducting NMOS in saturation, where $V_{DSi}\ge V_{GSi}-V_t$. For the nominal device,
 
 $$
-V_{OS}\approx\Delta V_t-\frac{V_{ov}}2\,\frac{\Delta(W/L)}{W/L}.
+L_{\text{eff}}=L-2L_d-X_d
+=1\ \mu\mathrm m-2(0.09\ \mu\mathrm m)-0
+=0.82\ \mu\mathrm m,\qquad
+a=\frac{W}{L_{\text{eff}}}=\frac{10\ \mu\mathrm m}{0.82\ \mu\mathrm m}\approx12.20.
 $$
 
-The factor $1/2$ comes from the square root: a fractional change in $W/L$ needs only half that fractional change in overdrive to restore the current.
-
-### Step 3 — Numerical value
-
-With identical thresholds, $\Delta V_t=0$, and the worst-case mismatch is $|\delta|=0.02$:
+Solving the square law at the balanced branch current gives the nominal overdrive,
 
 $$
-|V_{OS}|=\frac{0.1454\ \mathrm V}{2}(0.02)=1.45\ \mathrm{mV}.
+V_{ov}=V_{GS}-V_t
+=\sqrt{\frac{2I_D}{k'_n a}}
+=\sqrt{\frac{2(25\ \mu\mathrm A)}{(194\ \mu\mathrm{A/V^2})(12.20)}}
+\approx0.1454\ \mathrm V.
 $$
 
-The device with the larger $W/L$ needs the smaller $V_{GS}$. The tail resistance sets only the common-mode current and does not enter the offset. The offset grows with $V_{ov}$, so a MOS pair biased at a low overdrive has a smaller $W/L$-mismatch offset; here $V_{ov}/2=73$ mV plays the role that $V_T=26$ mV plays in a bipolar pair.
+### Step 2 — Convert aspect-ratio mismatch to input offset
+
+Because the two sources share a node, their source voltage cancels in the gate-voltage difference. The same threshold $V_t$ appears in both gate-source voltages and cancels when they are subtracted. At the equal branch currents found in Step 1, the positive square root gives
+
+$$
+V_{OS}=V_{i1}-V_{i2}=V_{GS1}-V_{GS2}
+=\sqrt{\frac{2I_D}{k'_n a_1}}-\sqrt{\frac{2I_D}{k'_n a_2}}.
+$$
+
+Define $\delta=(a_1-a_2)/a$ as the signed fractional difference between the two effective aspect ratios, relative to the nominal ratio $a$. To evaluate the first-order effect around the nominal device, write $a_1=a(1+\delta/2)$ and $a_2=a(1-\delta/2)$. Factoring out the nominal overdrive from Step 1 gives
+
+$$
+V_{OS}=V_{ov}\left[(1+\delta/2)^{-1/2}-(1-\delta/2)^{-1/2}\right].
+$$
+
+Use $(1+x)^{-1/2}\approx1-x/2$ for $|x|\ll1$. Here $|x|=|\delta|/2=0.01$ in the worst case, so
+
+$$
+V_{OS}\approx V_{ov}\left[\left(1-\frac{\delta}{4}\right)-\left(1+\frac{\delta}{4}\right)\right]
+=-\frac{V_{ov}}{2}\delta.
+$$
+
+The factor of $1/2$ comes from the inverse square root. At fixed current, a small fractional increase in aspect ratio requires a fractional decrease in overdrive of half that size.
+
+### Step 3 — Worst-case offset
+
+Substitute $|\delta|=0.02$ and the nominal overdrive from Step 1 into the first-order result,
+
+$$
+|V_{OS}|\approx\frac{V_{ov}}{2}|\delta|
+=\frac{0.1454\ \mathrm V}{2}(0.02)\approx1.45\ \mathrm{mV}.
+$$
+
+If $M_1$ has the larger effective aspect ratio, it needs the smaller $V_{GS}$, so $V_{i1}-V_{i2}$ is negative at balance. Interchanging the two devices reverses the sign. For a given fractional mismatch, the offset magnitude scales with the nominal overdrive.

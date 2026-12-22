@@ -2,14 +2,60 @@
 
 ## Reference answer
 
-$R_i = r_{\pi1} \approx 20.8$ kΩ; $G_m \approx g_{m1} = 9.6$ mA/V; $R_o \approx 100.5$ MΩ ($\approx \beta_0 r_{o2} = 104$ MΩ); $A_v = -G_m R_o \approx -9.7\times10^5$ ($\approx -\beta_0 V_A/V_T = -1.0\times10^6$).
+For the CE-CB cascode in Fig. 1, Q1's emitter is grounded, Q1's collector drives the emitter of Q2, and Q2's base is at ac ground. Both transistors are modeled in forward-active operation with the hybrid-\(\pi\) model and \(r_o\) retained.
 
-- $g_m = 250\ \mu/26\ \mathrm{m} = 9.62$ mA/V, $r_\pi = 200/g_m = 20.8$ kΩ, $r_o = 130/250\ \mu = 520$ kΩ for both transistors.
-- $R_i = r_{\pi1}$ (base of $Q_1$).
-- $G_m$: $Q_1$'s collector current enters the low-impedance emitter of $Q_2$ and is passed on with current gain $\approx \alpha_0$, so $G_m \approx g_{m1}$ (more exactly $g_{m1}\alpha_0 r_{o1}/(r_{o1} + r_{e2}) \approx 9.57$ mA/V).
-- $R_o = r_{o2}\left[1 + \dfrac{g_{m2} r_{o1}}{1 + g_{m2} r_{o1}/\beta_0}\right] = 520\ \mathrm{k}\,[1 + 5000/26] = 100.5$ MΩ ($Q_1$'s $r_{o1}$ acts as emitter degeneration of $Q_2$; since $g_{m2}r_{o1} \gg \beta_0$ the result approaches $\beta_0 r_{o2}$).
-- $A_v = -G_m R_o = -9.62\ \mathrm{mA/V} \times 100.5\ \mathrm{M\Omega} \approx -9.7\times10^5$; with $R_o \approx \beta_0 r_{o2}$, $A_v \approx -g_{m1}\beta_0 r_{o2} = -\beta_0/\eta$, $\eta = V_T/V_A = 2\times10^{-4}$.
+\[
+g_m=\frac{I_C}{V_T}
+=\frac{250\,\mu\mathrm{A}}{26\,\mathrm{mV}}
+=9.62\,\mathrm{mA/V},\qquad
+r_\pi=\frac{\beta_0}{g_m}=20.8\,\mathrm{k}\Omega,\qquad
+r_o=\frac{V_A}{I_C}=520\,\mathrm{k}\Omega .
+\]
+
+Thus
+\[
+R_i=r_{\pi1}\approx 20.8\,\mathrm{k}\Omega .
+\]
+
+For the short-circuit transconductance, the usual cascode approximation gives
+\[
+G_m\approx g_{m1}=9.6\,\mathrm{mA/V}.
+\]
+Including the finite \(\beta_0\) of Q2 and the small \(r_{o1}\) current division gives
+\[
+\alpha_0=\frac{\beta_0}{\beta_0+1}=0.9950,\qquad
+r_{e2}=\frac{r_{\pi2}}{\beta_0+1}
+=\frac{\alpha_0}{g_{m2}}=103.5\,\Omega ,
+\]
+\[
+G_m\approx
+g_{m1}\alpha_0\frac{r_{o1}}{r_{o1}+r_{e2}}
+=9.57\,\mathrm{mA/V}.
+\]
+
+With the input set to zero, \(r_{o1}\) is the emitter-degeneration resistance for Q2. Let
+\[
+R_E=r_{o1},\qquad
+p=R_E\parallel r_{\pi2}=20.0\,\mathrm{k}\Omega .
+\]
+The output resistance looking into Q2's collector is
+\[
+R_o=r_{o2}\left[1+g_{m2}p\right]+p
+\]
+\[
+=(520\,\mathrm{k}\Omega)(1+192.3)+20.0\,\mathrm{k}\Omega
+\approx 100.5\,\mathrm{M}\Omega .
+\]
+The often-used approximation that drops the small final \(p\) term gives the same stated precision. Since \(g_{m2}r_{o1}/\beta_0=25\), the result is close to the finite-\(\beta_0\) limit \(\beta_0 r_{o2}=104\,\mathrm{M}\Omega\).
+
+For an ideal infinite-resistance load,
+\[
+A_{vo}=-G_mR_o
+\approx -(9.57\,\mathrm{mA/V})(100.5\,\mathrm{M}\Omega)
+\approx -9.6\times 10^5 .
+\]
+Using \(G_m\approx g_{m1}\) gives \(-9.7\times10^5\). The negative sign is due to inversion by the CE input stage.
 
 ## Grading notes
 
-+2: $R_i \approx 20.8$ kΩ, $G_m \approx 9.6$ mA/V, $R_o$ between 100 and 105 MΩ (exact or $\beta_0 r_{o2}$ approximation), $|A_v|$ between $9.5\times10^5$ and $1.01\times10^6$, negative (inverting). +1: one quantity off by a slip, or $(\beta_0+1) r_{o2}$-type variants. 0: input resistance and transconductance right but $R_o$ wrong by a missing step. −2 (asserted as fact): $R_o \approx g_{m2} r_{o2} r_{o1}$ (≈ 2.6 GΩ, the MOS-cascode result that ignores finite $\beta_0$), $R_o = r_{o2}$, or $G_m$ reduced by a large factor.
++2: Award full credit for \(R_i\approx20.8\,\mathrm{k}\Omega\), \(G_m\approx9.6\,\mathrm{mA/V}\), \(R_o\) between \(100\) and \(105\,\mathrm{M}\Omega\), and a negative \(A_{vo}\) with \(\lvert A_{vo}\rvert\) between \(9.5\times10^5\) and \(1.01\times10^6\). Either the finite-\(\beta_0\) result or the \(\beta_0r_{o2}\) approximation is acceptable.

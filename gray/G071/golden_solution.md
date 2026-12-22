@@ -2,13 +2,47 @@
 
 ## Reference answer
 
-$R_i \approx 14.6$ kΩ, $v_o/v_i \approx +137$ (non-inverting), $R_o = 10$ kΩ.
+For the topology in Fig. 1, both bases are at dc ground, the emitters are tied to the 10 kΩ tail resistor, and $Q_2$'s collector is connected to $+15$ V through $R_C=10 \mathrm{k\Omega}$. With the forward-active hybrid-$\pi$ model and neglecting $r_o$, $r_\mu$, and $r_b$,
 
-- Bias: the emitters sit at −0.7 V, so $I_{R_{\text{TAIL}}} = (15 - 0.7)/10\ \mathrm{k} = 1.43$ mA, split equally: $I_E = 0.715$ mA, $I_C = 0.711$ mA. $g_m = 27.4$ mA/V, $r_\pi = 7.31$ kΩ.
-- Input resistance: $Q_1$ is an emitter follower loaded by $R_{\text{TAIL}} \| r_{e2}$, with $r_{e2} = r_\pi/(\beta_0+1) = 36.4\ \Omega$: $R_i = r_{\pi1} + (\beta_0+1)(10\ \mathrm{k} \| 36.4\ \Omega) = 7.31\ \mathrm{k} + 7.28\ \mathrm{k} = 14.6$ kΩ ($\approx 2r_\pi$; equivalently $2(r_\pi \| R_{ic})$ with $R_{ic} = r_\pi + 2(\beta_0+1)R_{\text{TAIL}}$).
-- Gain: the emitter node follows with $v_e/v_i = \dfrac{(\beta_0+1)/r_\pi}{2(\beta_0+1)/r_\pi + 1/R_{\text{TAIL}}} = 0.499$; $Q_2$ (common base) gives $i_{c2} = -g_m v_e$, so $v_o = g_m R_C v_e$: $v_o/v_i = 27.4\ \mathrm{mA/V} \times 10\ \mathrm{k} \times 0.499 = 136.6$ (≈ $g_m R_C/2$, the single-ended output of a differential pair, minus a tiny common-mode term).
-- Output resistance: $r_o$ neglected, so the collector of $Q_2$ is an ideal current source and $R_o = R_C = 10$ kΩ.
+$$
+I_E=\frac{15-0.7}{2(10 \mathrm{k\Omega})}=0.715 \mathrm{mA},\quad
+I_C=\frac{200}{201}I_E=0.711 \mathrm{mA},
+$$
+
+$$
+g_m=\frac{I_C}{V_T}=27.4 \mathrm{mS},\quad
+r_\pi=\frac{\beta_0}{g_m}=7.31 \mathrm{k\Omega},\quad
+r_e=\frac{r_\pi}{\beta_0+1}=36.4 \Omega.
+$$
+
+The input resistance, voltage gain, and output resistance are
+
+$$
+R_i=r_\pi+(\beta_0+1)(R_{\mathrm{TAIL}}\parallel r_e)
+=7.31 \mathrm{k\Omega}+201(10 \mathrm{k\Omega}\parallel 36.4 \Omega)
+\approx 14.6 \mathrm{k\Omega},
+$$
+
+$$
+\frac{v_e}{v_i}
+=\frac{(\beta_0+1)/r_\pi}{2(\beta_0+1)/r_\pi+1/R_{\mathrm{TAIL}}}
+=0.499,
+\qquad
+\frac{v_o}{v_i}=g_mR_C\frac{v_e}{v_i}\approx +137,
+$$
+
+$$
+R_o=R_C=10 \mathrm{k\Omega}.
+$$
+
+The gain is non-inverting. The dc collector voltage of $Q_2$ is about $7.89$ V, so $V_{CE2}\approx 8.59$ V and the forward-active assumption is consistent.
 
 ## Grading notes
 
-+2: $R_i$ 14–15.2 kΩ, gain +132 to +140 (positive), $R_o = 10$ kΩ. Using $I_C \approx I_E$ ($I_C = 0.715$ mA, $g_m$ = 27.5 mS, $R_i \approx 2r_\pi \approx 14.5$ kΩ, gain ≈ +137.5) also earns +2. +1: gain magnitude right but sign wrong or unstated. 0: two of three right. −2 (asserted as fact): gain ≈ $g_m R_C$ (≈ 274) or negative gain from treating the circuit as a CE stage, $R_i = r_\pi$ or $(\beta_0+1)R_{\text{TAIL}}$ (≈ 2 MΩ, ignoring the low resistance at $Q_2$'s emitter), or $R_o$ other than 10 kΩ.
++2 points: all three results are correct within the following ranges, $R_i=14\text{--}15.2 \mathrm{k\Omega}$, $v_o/v_i=+132\text{--}+140$, and $R_o=10 \mathrm{k\Omega}$.
+
++1 point: the gain magnitude is correct but its positive sign is wrong or omitted, while the other two results are correct.
+
+Full credit also allows $I_C\approx  I_E$, giving $g_m\approx 27.5 \mathrm{mS}$, $R_i\approx 2r_\pi\approx 14.5 \mathrm{k\Omega}$, and $v_o/v_i\approx +137.5$.
+
+Deduct 2 points for asserting $v_o/v_i\approx  g_mR_C\approx 274$, a negative common-emitter gain, $R_i=r_\pi$, $R_i\approx (\beta_0+1)R_{\mathrm{TAIL}}\approx 2 \mathrm{M\Omega}$, or an output resistance other than $10 \mathrm{k\Omega}$.

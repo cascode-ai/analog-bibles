@@ -2,18 +2,46 @@
 
 ## Reference answer
 
-$r_o^c \approx 65$ kΩ for $I_{\text{BIAS}} = 1$ mA ($\approx r_{o1}\|r_{o2} = r_{o2}/2$) and $r_o^c \approx 87$ kΩ for $I_{\text{BIAS}} = 0$ ($\approx \tfrac{2}{3} r_{o2}$), with $r_{o2} = V_A/I_{C2} = 130$ kΩ.
+For $I_{C2}=1\ \mathrm{mA}$, the small-signal output resistance at the common collector is $65.0\ \mathrm{k\Omega}$ at $I_{\text{BIAS}}=1\ \mathrm{mA}$ and $86.7\ \mathrm{k\Omega}$ at $I_{\text{BIAS}}=0$.
 
-General result (base of $Q_1$ at ac ground, test voltage $v_x$ at the collectors, node $b_2$ = emitter of $Q_1$ = base of $Q_2$):
-$$\frac{1}{r_o^c} = \frac{1}{r_{o2}} + \frac{r_{\pi1} + r_{\pi2} + g_{m2} r_{\pi1} r_{\pi2}}{r_{o1}\left(r_{\pi1} + r_{\pi2} + g_{m1} r_{\pi1} r_{\pi2}\right) + r_{\pi1} r_{\pi2}} \approx \frac{1}{r_{o2}} + \frac{(\beta_0+1) r_{\pi1} + r_{\pi2}}{r_{o1}\left[r_{\pi1} + (\beta_0+1) r_{\pi2}\right]}.$$
-Dependence on $I_{\text{BIAS}}$: $I_{C1} = \frac{\beta_0}{\beta_0+1}\left(I_{\text{BIAS}} + I_{C2}/\beta_F\right)$, and with $n = I_{C2}/I_{C1} = r_{\pi1}/r_{\pi2} = r_{o1}/r_{o2}$,
-$$r_o^c \approx r_{o2} \,\Big\|\, r_{o2}\,\frac{n\,(n + \beta_0 + 1)}{(\beta_0+1)\,n + 1}.$$
+### Dependence on $I_{\text{BIAS}}$
 
-Derivation: KCL at $b_2$: the emitter current of $Q_1$, $-g_{m1}v_{b2} - v_{b2}/r_{\pi1} + (v_x - v_{b2})/r_{o1}$, equals $v_{b2}/r_{\pi2}$, giving $v_{b2}$; then $i_x = [-g_{m1}v_{b2} + (v_x - v_{b2})/r_{o1}] + g_{m2}v_{b2} + v_x/r_{o2}$. The current through $r_{o1}$ reaches the base of $Q_2$ and is amplified, so $r_{o1}$ does not simply appear in parallel.
+Use the forward-active hybrid-$\pi$ model, retaining both $r_o$ values and omitting $r_b$ and $r_\mu$. The base of $Q_1$ is at ac ground, the emitter of $Q_2$ is grounded, and the ideal bias current source is open for small signals. The emitter of $Q_1$ feeds both the bias current sink and the base of $Q_2$, so
 
-- $I_{\text{BIAS}} = 1$ mA: $I_{C1} \approx 1.0$ mA ($n \approx 1$): $g_{m1} = g_{m2} = 38.5$ mA/V, $r_{\pi1} = r_{\pi2} = 5.2$ kΩ, $r_{o1} = r_{o2} = 130$ kΩ. The second term is ≈ $1/r_{o1}$ (the $g_m$ terms cancel), so $r_o^c \approx 130\|130 = 65.0$ kΩ.
-- $I_{\text{BIAS}} = 0$: $I_{C1} = 4.98\ \mu$A, $r_{\pi1} = 1.045$ MΩ $= (\beta_0+1) r_{\pi2}$, $r_{o1} = 26.1$ MΩ $\approx \beta_0 r_{o2}$; the second branch is $\approx 2 r_{o1}/(\beta_0+1) \approx 2 r_{o2}$ = 260 kΩ, so $r_o^c \approx 130\|260 = 86.7$ kΩ. (Half of the $r_{o1}$ current enters the base of $Q_2$ and is multiplied by $\beta_0$.)
+$$
+I_{C1}=\frac{\beta_F}{\beta_F+1}
+\left(I_{\text{BIAS}}+\frac{I_{C2}}{\beta_F}\right).
+$$
+
+For each transistor, $g_m=I_C/V_T$, $r_\pi=\beta_0/g_m$, and $r_o=V_A/I_C$. Let $v_x$ be the common-collector test voltage and $v$ the voltage at the emitter of $Q_1$, which is also the base of $Q_2$. The node equation and the total current $i_x$ entering the two collectors give
+
+$$
+\begin{aligned}
+\frac{v_x-v}{r_{o1}}&=\left(g_{m1}+\frac{1}{r_{\pi1}}+\frac{1}{r_{\pi2}}\right)v,\\
+i_x&=\frac{v_x}{r_{o2}}+\left(g_{m2}+\frac{1}{r_{\pi1}}+\frac{1}{r_{\pi2}}\right)v.
+\end{aligned}
+$$
+
+With $n=I_{C2}/I_{C1}=r_{\pi1}/r_{\pi2}=r_{o1}/r_{o2}$, eliminating $v$ gives $r_o^c=v_x/i_x$ as
+
+$$
+r_o^c=r_{o2}\,\Big\|\,r_{o2}\frac{n(n+\beta_0+1+\beta_0V_T/V_A)}{(\beta_0+1)n+1},
+$$
+
+where $\|$ denotes a parallel combination. The second term includes the response of $Q_2$ to the signal coupled through $r_{o1}$.
+
+### At the two specified bias currents
+
+Here $r_{o2}=130\ \mathrm V/(1\ \mathrm{mA})=130\ \mathrm{k\Omega}$ and $\beta_0 V_T/V_A=0.0400$. Substitution into the preceding expression gives
+
+| $I_{\text{BIAS}}$ | $I_{C1}$ | $n$ | Effective resistance in parallel with $r_{o2}$ | $r_o^c$ |
+|---|---:|---:|---:|---:|
+| $1\ \mathrm{mA}$ | $1.00\ \mathrm{mA}$ | $1$ | $130\ \mathrm{k\Omega}$ | $65.0\ \mathrm{k\Omega}$ |
+| $0$ | $4.98\ \mathrm{\mu A}$ | $201$ | $260\ \mathrm{k\Omega}$ | $86.7\ \mathrm{k\Omega}$ |
 
 ## Grading notes
 
-+2: both numerical values within ±4% (65 kΩ and 87 kΩ) and a correct general expression or a correct description of how $r_o^c$ depends on $I_{\text{BIAS}}$ (from $\tfrac{2}{3}r_{o2}$ at $I_{\text{BIAS}} = 0$ toward $r_{o1}\|r_{o2}$ as $I_{\text{BIAS}}$ grows, $r_{o1}$ itself falling as $I_{C1}$ rises). +1: both values right but the general dependence only sketched, or one value with a small slip. 0: one of the two values correct. −2 (asserted as fact): $r_o^c = r_{o2} = 130$ kΩ for both cases (feedback through $r_{o1}$ ignored), $r_o^c = r_{o1}\|r_{o2}$ with $r_{o1} = 26$ MΩ for $I_{\text{BIAS}} = 0$ (≈ 129 kΩ), or values from treating the base of $Q_1$ as open.
+- +2 for both numerical values within ±4% of $65\ \mathrm{k\Omega}$ and $87\ \mathrm{k\Omega}$, respectively, with a correct general expression or a correct description of the dependence on $I_{\text{BIAS}}$. At fixed $I_{C2}$, $r_o^c$ decreases from about $\tfrac23r_{o2}$ at zero bias current to approximately $r_{o1}\|r_{o2}$ at the equal-current point $I_{C1}=I_{C2}$. The resistance $r_{o1}$ falls as $I_{C1}$ increases.
+- +1 if both numerical values are correct and the general dependence is only sketched, or if one value is correct and the other has a small slip.
+- 0 if only one of the two numerical values is correct and the +1 criterion is unmet.
+- −2 for asserting any of these results: $r_o^c=r_{o2}=130\ \mathrm{k\Omega}$ in both cases, which omits the coupling through $r_{o1}$, $r_o^c=r_{o1}\|r_{o2}\approx129\ \mathrm{k\Omega}$ at zero bias current using $r_{o1}\approx26\ \mathrm{M\Omega}$, or values computed with the base of $Q_1$ open.

@@ -1,64 +1,147 @@
 # Detailed solution - G071
 
-$Q_1$ is an emitter follower that drives the common emitter node; $Q_2$, with its base grounded, is a common-base stage fed from that node. Find the bias, solve the single emitter node for $v_e$, then pass the emitter current of $Q_2$ to $R_C$.
+The circuit in Fig. 1 has $Q_1$'s collector at $+15$ V, $Q_2$'s collector connected to $+15$ V through $R_C=10 \mathrm{k\Omega}$, both emitters tied to one node, and $Q_2$'s base grounded. The dc value of $v_i$ is zero, so $Q_1$'s base is also at ground. Use the forward-active hybrid-$\pi$ model and neglect $r_o$, $r_\mu$, and $r_b$.
 
-### Step 1 — DC bias
+### 1. DC bias and small-signal parameters
 
-Both bases are at 0 V (the dc value of $v_i$ is zero), so the common emitter node sits at $-V_{BE(\text{on})}=-0.7$ V. The tail resistor current splits equally between the identical transistors:
-
-$$
-I_{R_{\text{TAIL}}}=\frac{-0.7\ \mathrm V-(-15\ \mathrm V)}{10\ \mathrm{k\Omega}}=1.43\ \mathrm{mA},\qquad
-I_E=0.715\ \mathrm{mA},\qquad I_C=\frac{\beta_F}{\beta_F+1}I_E=0.711\ \mathrm{mA}.
-$$
+The common emitter node is approximately
 
 $$
-g_m=\frac{I_C}{V_T}=27.4\ \mathrm{mA/V},\qquad r_\pi=\frac{\beta_0}{g_m}=7.31\ \mathrm{k\Omega},\qquad
-r_{e}=\frac{r_\pi}{\beta_0+1}=36.4\ \Omega .
+V_E=-V_{BE(\mathrm{on})}=-0.7 \mathrm V.
 $$
 
-Check: $V_{CE2}=15\ \mathrm V-(0.711\ \mathrm{mA})(10\ \mathrm{k\Omega})+0.7\ \mathrm V=8.6$ V, so $Q_2$ is in the forward-active region.
-
-### Step 2 — Input resistance
-
-The emitter of $Q_1$ sees $R_{\text{TAIL}}$ in parallel with the emitter of $Q_2$. With its base grounded and $r_o$ neglected, the emitter of $Q_2$ looks like $r_\pi/(\beta_0+1)=r_e$. The follower reflects its emitter load by $(\beta_0+1)$:
+The tail current and the current in each transistor are therefore
 
 $$
-R_i=r_{\pi1}+(\beta_0+1)\left(R_{\text{TAIL}}\,\|\,r_{e2}\right)
-=7.31\ \mathrm{k\Omega}+201\,(10\ \mathrm{k\Omega}\,\|\,36.4\ \Omega)
-=7.31\ \mathrm{k\Omega}+7.28\ \mathrm{k\Omega}=14.6\ \mathrm{k\Omega}.
+I_{\mathrm{TAIL}}=\frac{(-0.7)-(-15)}{10 \mathrm{k\Omega}}
+=1.43 \mathrm{mA},
+\qquad
+I_E=\frac{I_{\mathrm{TAIL}}}{2}=0.715 \mathrm{mA}.
 $$
 
-Because $r_{e2}\ll R_{\text{TAIL}}$, $R_i\approx2r_\pi$: the source effectively sees the two base-emitter junctions in series, not the large $(\beta_0+1)R_{\text{TAIL}}\approx2$ MΩ.
-
-### Step 3 — Voltage at the emitter node
-
-KCL at the common emitter node $v_e$: the emitter current of $Q_1$, $(\beta_0+1)(v_i-v_e)/r_\pi$, flows in; the emitter current of $Q_2$, $(\beta_0+1)v_e/r_\pi$ (its base is at ground), and the current $v_e/R_{\text{TAIL}}$ flow out:
+Using the stated $\beta_F=\beta_0=200$,
 
 $$
-\frac{v_e}{v_i}=\frac{(\beta_0+1)/r_\pi}{2(\beta_0+1)/r_\pi+1/R_{\text{TAIL}}}
-=\frac{27.50\ \mathrm{mA/V}}{55.00\ \mathrm{mA/V}+0.10\ \mathrm{mA/V}}=0.4991 .
+I_C=\frac{\beta_0}{\beta_0+1}I_E
+=\frac{200}{201}(0.715 \mathrm{mA})
+=0.711 \mathrm{mA},
 $$
 
-The node moves about half as much as the input, as in a differential pair driven on one side.
-
-### Step 4 — Voltage gain
-
-For $Q_2$, $v_{be2}=0-v_e$, so its collector current is $i_{c2}=-g_mv_e$, and the output voltage across $R_C$ (supply at ac ground) is
-
 $$
-v_o=-i_{c2}R_C=g_mR_Cv_e
-\quad\Rightarrow\quad
-\frac{v_o}{v_i}=g_mR_C\frac{v_e}{v_i}=(27.36\ \mathrm{mA/V})(10\ \mathrm{k\Omega})(0.4991)=+137 .
+g_m=\frac{I_C}{V_T}
+=\frac{0.711 \mathrm{mA}}{26 \mathrm{mV}}
+=27.4 \mathrm{mS},
+\qquad
+r_\pi=\frac{\beta_0}{g_m}=7.31 \mathrm{k\Omega}.
 $$
 
-The gain is non-inverting: a rising $v_i$ raises the emitters, turns $Q_2$ down and lets $v_o$ rise. It is essentially $g_mR_C/2$, the single-ended output of a differential pair, reduced slightly by the current lost into $R_{\text{TAIL}}$.
-
-### Step 5 — Output resistance
-
-With $v_i=0$ and $r_o$ neglected, the collector of $Q_2$ is an ideal current source, so only $R_C$ remains at the output:
+For later use, the resistance looking into the emitter of $Q_2$, whose base is at ac ground, is
 
 $$
-R_o=R_C=10\ \mathrm{k\Omega}.
+r_e=\frac{r_\pi}{\beta_0+1}=36.4 \Omega.
 $$
 
-The results are $R_i=14.6\ \mathrm{k\Omega}$, $v_o/v_i=+137$ and $R_o=10\ \mathrm{k\Omega}$.
+As a bias check,
+
+$$
+V_{C2}=15-(0.711 \mathrm{mA})(10 \mathrm{k\Omega})
+=7.89 \mathrm V,
+\qquad
+V_{CE2}=V_{C2}-V_E=8.59 \mathrm V.
+$$
+
+Thus $Q_2$ is comfortably in forward-active operation.
+
+### 2. Overall input resistance
+
+At the common emitter node, $Q_1$ sees the parallel load
+
+$$
+R_L=R_{\mathrm{TAIL}}\parallel r_{e2}
+=10 \mathrm{k\Omega}\parallel 36.4 \Omega.
+$$
+
+An emitter load is reflected to the base of $Q_1$ by $\beta_0+1$. Consequently,
+
+$$
+R_i=r_{\pi1}+(\beta_0+1)R_L
+$$
+
+and, numerically,
+
+$$
+R_i=7.31 \mathrm{k\Omega}
++201(10 \mathrm{k\Omega}\parallel 36.4 \Omega)
+\approx 7.31 \mathrm{k\Omega}+7.28 \mathrm{k\Omega}
+=\boxed{14.6 \mathrm{k\Omega}}.
+$$
+
+The low emitter resistance of grounded-base $Q_2$ dominates the parallel load, which is why the result is close to $2r_\pi$, rather than close to $(\beta_0+1)R_{\mathrm{TAIL}}$.
+
+### 3. Voltage gain
+
+Let $v_e$ be the small-signal voltage of the common emitter node. The $Q_1$ emitter current entering the node is
+
+$$
+i_{e1}=\frac{\beta_0+1}{r_\pi}(v_i-v_e).
+$$
+
+The currents leaving through $Q_2$ and the tail resistor are
+
+$$
+i_{e2}=\frac{\beta_0+1}{r_\pi}v_e,
+\qquad
+i_{\mathrm{TAIL,ac}}=\frac{v_e}{R_{\mathrm{TAIL}}}.
+$$
+
+Applying KCL gives
+
+$$
+\frac{\beta_0+1}{r_\pi}(v_i-v_e)
+=
+\frac{\beta_0+1}{r_\pi}v_e+\frac{v_e}{R_{\mathrm{TAIL}}},
+$$
+
+so
+
+$$
+\frac{v_e}{v_i}
+=
+\frac{(\beta_0+1)/r_\pi}
+{2(\beta_0+1)/r_\pi+1/R_{\mathrm{TAIL}}}
+=
+\frac{27.50 \mathrm{mS}}
+{55.00 \mathrm{mS}+0.100 \mathrm{mS}}
+=0.4991.
+$$
+
+For $Q_2$, its base is ac grounded, hence $v_{be2}=-v_e$. Its collector-current signal is
+
+$$
+i_{c2}=g_mv_{be2}=-g_mv_e.
+$$
+
+The supply is ac ground, so the output voltage at the collector is
+
+$$
+v_o=-i_{c2}R_C=g_mR_Cv_e.
+$$
+
+Therefore,
+
+$$
+\frac{v_o}{v_i}
+=g_mR_C\frac{v_e}{v_i}
+=(27.4 \mathrm{mS})(10 \mathrm{k\Omega})(0.4991)
+\approx\boxed{+137}.
+$$
+
+The gain is positive because increasing $v_i$ raises $v_e$, reduces $Q_2$'s collector current, and raises its collector voltage $v_o$.
+
+### 4. Output resistance
+
+Set $v_i=0$, so the input source and $Q_1$'s base are ac grounded. With $r_o$ neglected, $Q_2$'s collector current source has no dependence on collector voltage. Looking into the output therefore sees only $R_C$ to ac ground:
+
+$$
+\boxed{R_o=R_C=10 \mathrm{k\Omega}}.
+$$
