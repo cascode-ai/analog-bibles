@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="620" viewBox="0 0 800 620" role="img" aria-labelledby="title desc" xml:lang="en">
-<title id="title">A417: largest DNL allowed by ±0.5 LSB INL</title><desc id="desc">Orange bars: range allowed by INL = ±0.5 LSB at each code; blue: example reaching DNL = ±1 LSB; ±1.5 LSB is impossible</desc>
+<title id="title">A417: largest DNL allowed by ±0.5 LSB INL</title><desc id="desc">Orange bars: outputs allowed by ±0.5 LSB INL; blue: example reaching ±1 LSB DNL (±1.5 LSB is impossible)</desc>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#253047"/></marker><marker id="back" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 10 0 L 0 5 L 10 10 z" fill="#253047"/></marker></defs>
 <rect width="800" height="620" fill="white"/><g font-family="Arial, Microsoft YaHei, sans-serif"><text x="35" y="32" fill="#172033" text-anchor="start" font-size="22">A417: largest DNL allowed by ±0.5 LSB INL</text>
-<text x="35" y="59" fill="#475569" text-anchor="start" font-size="15">Orange bars: range allowed by INL = ±0.5 LSB at each code; blue: example reaching DNL = ±1 LSB; ±1.5 LSB is impossible</text>
+<text x="35" y="59" fill="#475569" text-anchor="start" font-size="15">Orange bars: outputs allowed by ±0.5 LSB INL; blue: example reaching ±1 LSB DNL (±1.5 LSB is impossible)</text>
 <path d="M 90 450 L 660 450" fill="none" stroke="#cbd5e1" />
 <text x="78" y="455" fill="#475569" text-anchor="end" font-size="14">0</text>
 <path d="M 90 407.5 L 660 407.5" fill="none" stroke="#cbd5e1" />
@@ -125,7 +125,7 @@
 <circle cx="481.875" cy="237.5" r="4" fill="white" stroke="#1565c0" stroke-width="2"/>
 <circle cx="553.125" cy="195" r="4" fill="white" stroke="#1565c0" stroke-width="2"/>
 <circle cx="624.375" cy="152.5" r="4" fill="white" stroke="#1565c0" stroke-width="2"/>
-<text x="228.9375" y="360.75" fill="#087f5b" text-anchor="end" font-size="13">largest step 2 LSB: DNL = +1</text>
-<text x="303.75" y="288.5" fill="#087f5b" text-anchor="middle" font-size="13">step 0: DNL = −1</text>
+<text x="280" y="368" fill="#087f5b" text-anchor="start" font-size="13">001→010: largest step 2 LSB, DNL = +1</text>
+<text x="303.75" y="288.5" fill="#087f5b" text-anchor="middle" font-size="13">010→011: step 0, DNL = −1</text>
 <text x="360.75" y="390.5" fill="#253047" text-anchor="start" font-size="14">DNL = +1.5 needs a 2.5 LSB step,</text>
 <text x="360.75" y="410.5" fill="#253047" text-anchor="start" font-size="14">which would push a level outside its bar</text></g></svg>

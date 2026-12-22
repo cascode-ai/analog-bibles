@@ -364,8 +364,17 @@ test("reading layout and existing browser behavior", { timeout: 300000 }, async 
     assert.ok(await b.evaluate('document.querySelector(".q-answer").textContent.length > 20'));
   });
 
+  // Every published question has a detailed solution, so render the current one as if it had none.
+  const withoutDetailed = () => b.evaluate(`(async () => {
+    const q = state.cards[state.index], files = await bundle(q), original = bundle, sol = q.sol;
+    q.sol = false;
+    bundle = async () => Object.fromEntries(Object.entries(files).filter(([name]) => !name.startsWith('detailed_solution')));
+    try { await renderItem(); } finally { bundle = original; q.sol = sol; }
+  })()`);
+
   await t.test("unavailable tabs stay hidden and a new question starts with its reference answer", async () => {
-    await b.open("/browse?scope=allen&id=alsim-09-5-06&view=focus&lang=en");
+    await b.open("/browse?scope=razavi&id=R050&view=focus&lang=en");
+    await withoutDetailed();
     assert.equal(await b.evaluate('document.querySelector("[data-solution-tab=detailed]").hidden'), true);
     await b.open("/browse?scope=razavi&id=R050&lang=en");
     await click('[data-solution-tab="grading"]');
@@ -831,7 +840,7 @@ test("reading layout and existing browser behavior", { timeout: 300000 }, async 
     await click('[data-solution-tab=detailed]');
     await b.waitFor('solutionNavigation.size === 1');
     assert.equal(await b.evaluate('[...solutionNavigation.keys()].every(p=>p.isConnected)'),true);
-    await b.open('/browse?scope=allen&id=alsim-09-5-06&lang=zh');
+    await withoutDetailed();
     assert.equal(await b.evaluate('solutionNavigation.size'),0);
     assert.equal(await b.evaluate('document.querySelector("[data-solution-tab=detailed]").hidden'),true);
     assert.deepEqual(b.errors,[]);

@@ -19,7 +19,7 @@ $$
 \quad\Rightarrow\quad V_{in}-0.7\ \mathrm V=1\ \mathrm V,\qquad V_{in}=1.7\ \mathrm V .
 $$
 
-M2 at 10 µA has $V_{SG2}=0.7+\sqrt{2(10\ \mu\mathrm A)/(50\ \mu\mathrm{A/V^2})}=1.33$ V, so the output sits 1.33 V below $V_{DD}$.
+M2 at 10 µA has $V_{SG2}=0.7+\sqrt{2(10\ \mu\mathrm A)/(50\ \mu\mathrm{A/V^2})}=1.33$ V, so the output sits 1.33 V below $V_{DD}$. This is also $V_{SD3}$, and it is less than the overdrive of M3, $\sqrt{2(100\ \mu\mathrm A)/(50\ \mu\mathrm{A/V^2})}=2$ V. With these sizes M3 would therefore really be in the triode region; the rest of the solution follows the statement and treats all transistors as saturated.
 
 ### Step 3 — Small-signal parameters
 
