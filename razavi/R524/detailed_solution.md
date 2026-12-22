@@ -16,7 +16,7 @@ $$I_{D,half} = \frac{0.25\ \mathrm{mA}}{2} = 0.125\ \mathrm{mA}.$$
 
 <!-- diagram: diagram-01.cir -->
 
-Each half is the plotted device at 0.125 mA (at the lower $V_{GS}$ that this current needs). Reading the plot at 0.125 mA (between 7.7 kΩ at 0.1 mA and 5.8 kΩ at 0.15 mA):
+Each half is the plotted device at 0.125 mA (at the lower $V_{GS}$ that this current needs). Reading the plot at 0.125 mA (between 7.9 kΩ at 0.1 mA and 5.7 kΩ at 0.15 mA):
 
 $$r_O(W = 5\ \mu\mathrm{m},\ 0.125\ \mathrm{mA}) \approx 6.6\ \mathrm{k\Omega}.$$
 
