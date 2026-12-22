@@ -21,16 +21,16 @@ Zero offset and gain error fix $e_1=e_7=0$, and $|\text{DNL}_k|\le0.5$ LSB gives
 
 ### Step 2 — Largest symmetric excursion
 
-Suppose the walk reaches $+x$ at transition $i$ and $-x$ at transition $j$ (the order does not matter by symmetry). Let $a=i-1$, $b=|j-i|$ and $c$ be the numbers of steps before the first extreme, between the extremes and after the second, with $a+b+c=6$. Each step moves at most 0.5 LSB, so
+Suppose the walk reaches $+x$ at transition $i$ and $-x$ at transition $j$ ($x>0$). By sign symmetry, assume without loss of generality that $i<j$. Let $a=i-1$, $b=j-i$, and $c=7-j$ be the integer step counts before $+x$, between $+x$ and $-x$, and after $-x$, so $a+b+c=6$. Each step moves by at most 0.5 LSB, so
 
 $$
-x\le0.5a,\qquad 2x\le0.5b,\qquad x\le0.5c .
+x\le0.5a,\qquad 2x\le0.5b,\qquad x\le0.5c ,
 $$
 
-These would allow $x=0.75$ LSB only with $a=c=1.5$ and $b=3$, which are not integers; meeting them with integers would need $2+3+2=7$ steps. With six steps, the best integer splits are $(1,4,1)$, giving $\min(0.5,1,0.5)=0.5$, and $(2,2,2)$, giving $\min(1,0.5,1)=0.5$. Hence
+or equivalently $a\ge 2x$, $b\ge 4x$, and $c\ge 2x$. Without the integer constraint, summing gives $4x\le 0.5(a+b+c)=3$, allowing $x=0.75$ LSB only with fractional counts $a=c=1.5$ and $b=3$. With integer step counts, however, any $x>0.5$ LSB requires $a>1$, $b>2$, and $c>1$, hence $a\ge 2$, $b\ge 3$, and $c\ge 2$, which needs at least $2+3+2=7>6$ steps. With six steps, feasible integer splits such as $(1,4,1)$, $(2,2,2)$, or $(1,2,3)/(1,3,2)$ (and their reversals) all give at most $\min(0.5a,\,0.25b,\,0.5c)=0.5$ LSB. Hence
 
 $$
-\text{INL}_{sym,max}=\pm0.5\ \text{LSB}.
+\text{INL}_{\text{sym,max}}=\pm0.5\ \text{LSB}.
 $$
 
 ### Step 3 — A characteristic that reaches ±0.5 LSB

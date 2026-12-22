@@ -27,7 +27,7 @@ $$
 
 ### Step 2 — Resistance at node X
 
-With both inputs at ac ground, X sees $r_{O3}$ upward and the drain of $M_2$ downward. From P, $M_1$ (gate and drain at ac ground) looks like a diode-connected device, $R_S = (1/g_{m1}) \parallel r_{O1} = r_{O1}/(1 + g_{m1}r_{O1})$; the ideal tail source adds nothing. A test current $I_t$ into X flows through $M_2$ to P and then through $R_S$ to ground.
+With both inputs at ac ground, X sees $r_{O3}$ upward and the drain of $M_2$ downward. From P, $M_1$ (gate and drain at ac ground) looks like a diode-connected device, $R_S = (1/g_{m1}) \parallel r_{O1} = r_{O1}/(1 + g_{m1}r_{O1})$; the ideal tail source adds nothing. To find the downward resistance $R_{down}$ looking into the drain of $M_2$, first disconnect $r_{O3}$ and inject a test current $I_t$ into X: all of $I_t$ flows through $M_2$ to P and then through $R_S$ to ground.
 
 <!-- diagram: diagram-01.cir -->
 
@@ -42,7 +42,9 @@ $$
 
 With identical devices, $(1 + g_{m2}r_{O2})R_S = r_{O1} = r_{O2}$, so
 
-$$R_{down} = r_{O2} + r_{O2} = 2r_{O2} = 80\ \mathrm{k}\Omega ,$$
+$$R_{down} = \frac{V_X}{I_t} = r_{O2} + r_{O2} = 2r_{O2} = 80\ \mathrm{k}\Omega .$$
+
+Reconnecting $r_{O3}$ in parallel at node X gives
 
 $$R_X = R_{down} \parallel r_{O3} = \frac{80\times20}{80 + 20}\ \mathrm{k}\Omega = 16\ \mathrm{k}\Omega .$$
 

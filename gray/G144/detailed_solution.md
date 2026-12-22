@@ -24,7 +24,9 @@ Current sources:
 - $I_{\text{TAILP}}$: from $V_{DD}$ into the common-source node T of $M_{21}$ and $M_{22}$.
 - $I_{\text{BIASP}}$: from $V_{DD}$ into node Z, pulling Z up, the complement of $I_{\text{BIAS}}$ pulling its node down.
 
-Bodies may equally be connected as in the top circuit (each device to its own source); this does not change the topology.
+[Fig. 1] uses three-terminal MOSFET symbols with the body terminals omitted, which by convention denote bodies tied to the supply rails. In a standard single-well CMOS process, connect all n-channel bodies to $-V_{SS}$ and all p-channel bodies to $V_{DD}$ as listed in the table. Tying the body of a device whose source is not on a supply rail (such as the n-channel followers $M_{25}$ and $M_{26}$) to its own source requires an isolated-well or triple-well process; with rail-tied bodies, $V_X = V_Y$ at quiescent balance, so the body effect shifts $M_{25}$ and $M_{26}$ equally and does not disturb the circuit symmetry or quiescent bias currents.
+
+![Complementary bottom error amplifier and n-channel output transistor M2](/q/G144/solution-schematic.svg)
 
 ### Step 3 — Check the feedback polarity
 

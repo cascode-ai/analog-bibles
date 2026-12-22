@@ -9,8 +9,10 @@ Every device is replaced by its complement and the circuit is flipped between th
 - $M_{25}$, $M_{26}$: n-channel common-drain transistors with drains at $V_{DD}$; source of $M_{25}$ at node Y, source of $M_{26}$ at node X; their gates tied together to node Z.
 - $M_{27}$: n-channel, source at $-V_{SS}$, gate at node Y (mirrors $M_{23}$), drain at node Z.
 - $I_{\text{BIASP}}$: from $V_{DD}$ into node Z (pulling Z up, complement of $I_{\text{BIAS}}$ pulling down).
-- Bodies: n-channel to $-V_{SS}$, p-channel to $V_{DD}$ (or as in the top circuit).
+- Bodies: n-channel to $-V_{SS}$, p-channel to $V_{DD}$ (matching the omitted-body three-terminal convention of [Fig. 1] in a standard single-well CMOS process; tying non-rail-source devices such as $M_{25}$/$M_{26}$ to their own sources requires an isolated-well/triple-well process, and rail-tied bodies preserve quiescent symmetry since $V_X = V_Y$).
 Check of polarity: $V_i$ up → $M_{21}$ conducts less into X while $M_{24}$ sinks a fixed current → $M_{26}$ must supply more, so X (gate of $M_2$) falls → $M_2$ conducts less → $V_o$ rises, matching [Fig. 2] (bottom amplifier: $+$ input $V_o$, $-$ input $V_i$). Bias loop: $M_{27}$ and $M_{25}$ hold $M_{27}$'s current at $I_{\text{BIASP}}$, so $I_{D23} = I_{D24} = I_{\text{BIASP}}(W/L)_{23}/(W/L)_{27}$ and $I_{D2} = I_{\text{BIASP}}(W/L)_2/(W/L)_{27}$.
+
+![Complementary bottom error amplifier and n-channel output transistor M2](/q/G144/solution-schematic.svg)
 
 ## Grading notes
 

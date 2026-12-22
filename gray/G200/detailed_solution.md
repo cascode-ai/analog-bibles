@@ -37,7 +37,7 @@ $$
 With $v_i=0$:
 
 - $C_{gs}$ (gate to grounded source): $R_{gs0}=R_S=10$ kΩ.
-- $C_{gd}$ (gate to drain): a test current raises the gate by $i_xR_S$ and the drain by $i_xR_L+g_mR_L\cdot i_xR_S$, so
+- $C_{gd}$ (gate to drain): a test current from drain to gate raises the gate by $i_x R_S$ and lowers the drain by $i_x R_L + g_m R_L \cdot i_x R_S$, so $v_g - v_d = i_x(R_S + R_L + g_m R_L R_S)$ and
 $$
 R_{gd0}=R_S+R_L+g_mR_LR_S=10+5+96.8\ \mathrm{k\Omega}=111.8\ \mathrm{k\Omega}.
 $$

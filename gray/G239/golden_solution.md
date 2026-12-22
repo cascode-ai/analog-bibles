@@ -12,4 +12,4 @@ $i_o/i_i \approx 3.90$; $T_0 \approx 1.15$ ns → $f_{-3\text{dB}} \approx 139$ 
 
 ## Grading notes
 
-+2: gain ≈ 3.9 (4 accepted if base currents are explicitly neglected), $f_{-3\text{dB}}$ ≈ 125–150 MHz, and $t_r$ ≈ 2.3–2.8 ns. +1: one capacitance ($C_{cs1}$ or $C_{\mu2}$) omitted or $C_{je}$ omitted from $C_\pi$, result within ±15%. 0: $C_\pi$ computed incorrectly by a large factor but method right. −2 (asserted as fact): gain β-related (hundreds), $C_\pi$ taken as $C_{je}$ only and the GHz-range result presented, or the output node taken as dominant.
++2: gain ≈ 3.9 (4 accepted if base currents are explicitly neglected), $f_{-3\text{dB}}$ ≈ 125–150 MHz with all four node capacitances ($C_{\pi1}$, $C_{cs1}$, $C_{\pi2}$, $C_{\mu2}$) included (and $C_{je}$ included in $C_\pi$), and $t_r$ ≈ 2.3–2.8 ns. +1: $C_{cs1}$ and/or $C_{\mu2}$ omitted, or $C_{je}$ omitted from $C_\pi$, with the rest right (result within ±15%). 0: $C_\pi$ computed incorrectly by a large factor but method right. −2 (asserted as fact): gain β-related (hundreds), $C_\pi$ taken as $C_{je}$ only and the GHz-range result presented, or the output node taken as dominant.

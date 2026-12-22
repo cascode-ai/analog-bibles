@@ -1,6 +1,6 @@
 # Detailed solution - G171
 
-The input common-mode voltage $V_{IC}$ moves only the common-source node of the p-channel pair; the folding nodes are held fixed by $M_{11}$ and $M_{12}$. The range follows from keeping the tail device $M_5$ and the input devices $M_1$, $M_2$ in the active region, $|V_{DS}|\ge|V_{ov}|$. The two sides are symmetric, so $M_1$ represents both input devices.
+The input common-mode voltage $V_{IC}$ moves only the common-source node of the p-channel pair; the folding nodes are held fixed by the cascode devices $M_{1A}$, $M_{2A}$ and their gate bias $V_{\text{BIAS2}}$ (at $V_{\text{BIAS2}} - V_{GS1A} = -V_{SS} + V_{ov}$, placing the current sinks $M_{11}$, $M_{12}$ at the edge of the active region). The range follows from keeping the tail device $M_5$ and the input devices $M_1$, $M_2$ in the active region, $|V_{DS}|\ge|V_{ov}|$. The two sides are symmetric, so $M_1$ represents both input devices.
 
 ### Step 1 — Common-source node
 
@@ -22,7 +22,7 @@ $$
 
 ### Step 3 — Lower limit set by $M_1$, $M_2$
 
-The drains of $M_1$ and $M_2$ are the folding nodes, i.e. the drains of the current sinks $M_{11}$, $M_{12}$ (and the sources of $M_{1A}$, $M_{2A}$). With $M_{11}$, $M_{12}$ biased at the edge of the active region, $V_{DS11}=V_{ov}$, so
+The drains of $M_1$ and $M_2$ are the folding nodes, i.e. the drains of the current sinks $M_{11}$, $M_{12}$ (and the sources of the cascodes $M_{1A}$, $M_{2A}$). Because $M_{1A}$, $M_{2A}$ and $V_{\text{BIAS2}}$ fix these nodes so that $M_{11}$, $M_{12}$ sit at the edge of the active region, $V_{DS11}=V_{ov}$, so
 
 $$
 V_{D1}=-V_{SS}+V_{ov}=-V_{SS}+0.2\ \mathrm V,

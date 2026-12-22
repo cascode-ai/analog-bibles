@@ -14,7 +14,7 @@ $$V_{ov} = V_{GS} - V_{TH} = 3 - 0.7 = 2.3\ \mathrm{V}.$$
 
 在深线性区，沟道相当于源漏之间的一个电阻，其中 $W/L = 100\ \mu\mathrm{m}/0.5\ \mu\mathrm{m} = 200$：
 
-$$R_{tot} = \frac{1}{\mu_nC_{ox}\dfrac{W}{L}(V_{GS} - V_{TH})} = \frac{1}{(134\times10^{-6}\ \mathrm{A/V^2})(200)(2.3\ \mathrm{V})} = \frac{1}{0.06164\ \mathrm{A/V}} = 16.2\ \Omega .$$
+$$R_{tot} = \frac{1}{\mu_nC_{ox}\dfrac{W}{L}(V_{GS} - V_{TH})} = \frac{1}{(134\times10^{-6}\ \mathrm{A/V^2})(200)(2.3\ \mathrm{V})} = \frac{1}{0.06164\ \mathrm{A/V}} \approx 16.22\ \Omega .$$
 
 这**不是**该电容的串联电阻，因为电容电流并不是从沟道的一端流到另一端。
 
@@ -56,11 +56,11 @@ $$R_S = \frac{R_{tot}}{12}.$$
 
 ### 第 5 步 — 数值结果与一种更简单的估计
 
-$$R_S = \frac{R_{tot}}{12} = \frac{16.2\ \Omega}{12} = 1.35\ \Omega .$$
+$$R_S = \frac{R_{tot}}{12} \approx \frac{16.22\ \Omega}{12} \approx 1.35\ \Omega .$$
 
 **集总估计。** 如果栅极电荷全部从沟道中心进入，电流 $I/2$ 将流过每个半沟道电阻 $R_{tot}/2$，两半相互并联：
 
-$$R_S \approx \frac{R_{tot}}{2}\parallel\frac{R_{tot}}{2} = \frac{R_{tot}}{4} = \frac{16.2}{4} = 4.06\ \Omega .$$
+$$R_S \approx \frac{R_{tot}}{2}\parallel\frac{R_{tot}}{2} = \frac{R_{tot}}{4} \approx \frac{16.22\ \Omega}{4} \approx 4.06\ \Omega .$$
 
 这把 ESR 高估了 3 倍，因为实际上有很多电荷是在靠近接触端的地方进入的。
 
@@ -70,7 +70,7 @@ $$R_S \approx \frac{R_{tot}}{2}\parallel\frac{R_{tot}}{2} = \frac{R_{tot}}{4} = 
 
 $M_1$ 工作在深线性区，$V_{GS} = V_{DD} = 3$ V，$V_{ov} = 2.3$ V，由此得到源漏沟道电阻
 
-$$R_{tot} = \frac{1}{\mu_nC_{ox}(W/L)(V_{GS} - V_{TH})} = 16.2\ \Omega .$$
+$$R_{tot} = \frac{1}{\mu_nC_{ox}(W/L)(V_{GS} - V_{TH})} \approx 16.22\ \Omega .$$
 
 由于沟道是两端都有接触的分布式 RC 线，该 MOS 电容的等效串联电阻为
 

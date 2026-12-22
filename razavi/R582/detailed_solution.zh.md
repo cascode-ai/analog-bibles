@@ -20,11 +20,11 @@ $$\overline{n_1^2} = \frac{kT}{C_1} = \frac{kT}{C},$$
 
 采用两个电容电压的**平均值**和**差值**：
 
-$$\bar V = \frac{V_1 + V_2}{2}, \qquad V_d = V_1 - V_2, \qquad\text{so}\qquad V_2 = \bar V - \frac{V_d}{2}.$$
+$$\bar V = \frac{V_1 + V_2}{2}, \qquad V_d = V_1 - V_2, \qquad\text{故}\qquad V_2 = \bar V - \frac{V_d}{2}.$$
 
 **平均值固定不变。** 任何回路电流都是从 $C_1$ 流出、流入 $C_2$，因此 $dQ_1 = -dQ_2$；又因 $C_1 = C_2 = C$，总电荷 $C(V_1 + V_2)$ 不能改变，从而 $\bar V$ 也不能改变：
 
-$$\bar V = \frac{V_1 + V_{2,old}}{2} = V_{in}\text{-dependent signal} + \frac{n_1 + n_{2,old}}{2}.$$
+$$\bar V = \frac{V_1 + V_{2,old}}{2} = (\text{与 } V_{in} \text{ 有关的信号}) + \frac{n_1 + n_{2,old}}{2}.$$
 
 $M_2$ 的噪声根本不进入 $\bar V$。
 
@@ -42,15 +42,15 @@ $$\overline{V_d^2} = \frac{kT}{C_s} = \frac{kT}{C/2} = \frac{2kT}{C},$$
 
 $M_2$ 断开时，输出被保持在
 
-$$V_{out} = V_2 = \bar V - \frac{V_d}{2} = (\text{signal}) + \frac{n_1}{2} + \frac{n_{2,old}}{2} - \frac{V_d}{2}.$$
+$$V_{out} = V_2 = \bar V - \frac{V_d}{2} = (\text{信号}) + \frac{n_1}{2} + \frac{n_{2,old}}{2} - \frac{V_d}{2}.$$
 
 这三个噪声项互不相关，而把一个量乘以 $a$ 会使其方差乘以 $a^2$：
 
 $$
 \begin{aligned}
-\overline{\left(\tfrac{n_1}{2}\right)^2} &= \frac14\cdot\frac{kT}{C} = \frac{kT}{4C} &&\text{(from } M_1\text{)},\\
-\overline{\left(\tfrac{n_{2,old}}{2}\right)^2} &= \frac14\,\sigma_{old}^2 &&\text{(memory of earlier cycles)},\\
-\overline{\left(\tfrac{V_d}{2}\right)^2} &= \frac14\cdot\frac{2kT}{C} = \frac{kT}{2C} &&\text{(from } M_2\text{)}.
+\overline{\left(\tfrac{n_1}{2}\right)^2} &= \frac14\cdot\frac{kT}{C} = \frac{kT}{4C} &&\text{（来自 } M_1\text{）},\\
+\overline{\left(\tfrac{n_{2,old}}{2}\right)^2} &= \frac14\,\sigma_{old}^2 &&\text{（前面周期的记忆）},\\
+\overline{\left(\tfrac{V_d}{2}\right)^2} &= \frac14\cdot\frac{2kT}{C} = \frac{kT}{2C} &&\text{（来自 } M_2\text{）}.
 \end{aligned}
 $$
 
@@ -62,7 +62,7 @@ $$\sigma_{out}^2 = \frac{\sigma_{old}^2}{4} + \frac{kT}{4C} + \frac{kT}{2C} = \f
 
 若 $C_2$ 初始时无噪声（$\sigma_{old}^2 = 0$）：
 
-$$\overline{v_{n,out}^2}\Big|_{1st} = 0 + \frac{kT}{4C} + \frac{kT}{2C} = \frac{3kT}{4C}.$$
+$$\overline{v_{n,out}^2}\Big|_{\text{首次}} = 0 + \frac{kT}{4C} + \frac{kT}{2C} = \frac{3kT}{4C}.$$
 
 ### 第 5 步 — 许多周期后的稳态
 
@@ -106,7 +106,7 @@ $$\frac{kT}{4C} + \frac{1}{4}\cdot\frac{kT}{C} = \frac{kT}{2C} = \frac{kT}{C_1 +
 
 $M_2$ 关断后保持在 $C_2$ 上的采样噪声满足 $\sigma_{out}^2 = \sigma_{old}^2/4 + 3kT/(4C)$，因此
 
-$$\overline{v_{n,out}^2} = \frac{kT}{C}\quad\text{(steady state, after many cycles; rms } \sqrt{kT/C}\text{)},$$
+$$\overline{v_{n,out}^2} = \frac{kT}{C}\quad\text{（稳态，经过许多周期；rms 为 } \sqrt{kT/C}\text{）},$$
 
 而对于第一次转移（$C_2$ 初始时无噪声），$\overline{v_{n,out}^2} = 3kT/(4C)$。每次转移有两部分贡献：$M_1$ 在 $C_1$ 上留下的 $kT/C$，经电荷分享（charge sharing）后减小为 $kT/(4C)$；$M_2$ 在差值 $V_1 - V_2$ 上产生的 $2kT/C$，在输出端表现为 $kT/(2C)$。
 

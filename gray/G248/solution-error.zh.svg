@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="620" viewBox="0 0 800 620" role="img" aria-labelledby="title desc" xml:lang="zh">
-<title id="title">G248：误差电压 Sε</title><desc id="desc">限幅期间 Sε = Si − 1.5 V，峰值 0.5 V；其余时间 |Sε| ≤ 0.54 mV（此刻度下近似为零）</desc>
+<title id="title">G248：误差电压 Sε</title><desc id="desc">限幅期间 Sε = Si ∓ 1.5 V，峰值 ±0.5 V；其余时间 |Sε| ≤ 0.54 mV（此刻度下近似为零）</desc>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#253047"/></marker><marker id="back" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 10 0 L 0 5 L 10 10 z" fill="#253047"/></marker></defs>
 <rect width="800" height="620" fill="white"/><g font-family="Arial, Microsoft YaHei, sans-serif"><text x="35" y="32" fill="#172033" text-anchor="start" font-size="22">G248：误差电压 Sε</text>
-<text x="35" y="59" fill="#475569" text-anchor="start" font-size="15">限幅期间 Sε = Si − 1.5 V，峰值 0.5 V；其余时间 |Sε| ≤ 0.54 mV（此刻度下近似为零）</text>
+<text x="35" y="59" fill="#475569" text-anchor="start" font-size="15">限幅期间 Sε = Si ∓ 1.5 V，峰值 ±0.5 V；其余时间 |Sε| ≤ 0.54 mV（此刻度下近似为零）</text>
 <path d="M 90 110 L 90 450" fill="none" stroke="#cbd5e1" />
 <text x="90" y="475" fill="#475569" text-anchor="middle" font-size="14">0</text>
 <path d="M 232.5 110 L 232.5 450" fill="none" stroke="#cbd5e1" />

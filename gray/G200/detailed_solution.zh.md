@@ -37,7 +37,7 @@ $$
 令 $v_i=0$：
 
 - $C_{gs}$（栅极到接地的源极）：$R_{gs0}=R_S=10$ kΩ。
-- $C_{gd}$（栅极到漏极）：测试电流使栅极升高 $i_xR_S$，漏极升高 $i_xR_L+g_mR_L\cdot i_xR_S$，故
+- $C_{gd}$（栅极到漏极）：从漏极注入栅极的测试电流使栅极升高 $i_x R_S$、使漏极降低 $i_x R_L + g_m R_L \cdot i_x R_S$，因此 $v_g - v_d = i_x(R_S + R_L + g_m R_L R_S)$，故
 $$
 R_{gd0}=R_S+R_L+g_mR_LR_S=10+5+96.8\ \mathrm{k\Omega}=111.8\ \mathrm{k\Omega}.
 $$

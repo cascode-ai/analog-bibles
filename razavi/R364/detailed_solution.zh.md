@@ -79,7 +79,7 @@ $$\sqrt{\overline{I_{n,in}^2}} = \sqrt{1.656\times10^{-23}}\ \mathrm{A/\sqrt{Hz}
 
 $$\overline{V_{n,out}^2} = 4kT(\gamma g_mR_D^2 + R_D) = (1.656\times10^{-20})\left(\tfrac23\times5.177\times10^{-3}\times10^{6} + 1000\right) = (1.656\times10^{-20})(3451 + 1000) = 7.37\times10^{-17}\ \mathrm{V^2/Hz}.$$
 
-除以 $(g_mR_D)^2 = 5.177^2 = 26.8$ 得到 $2.75\times10^{-18}\ \mathrm{V^2/Hz}$，与第 3 步一致。若信号源内阻 $R_{src}$ 为有限值，输入噪声电流有一部分会流入 $R_{src}$，因此输入参考噪声电压和电流两者缺一不可。
+除以 $(g_mR_D)^2 = 5.177^2 = 26.8$ 得到 $2.75\times10^{-18}\ \mathrm{V^2/Hz}$，与第 3 步一致。当信号源内阻 $R_{\text{src}}$ 不为零时，输入参考噪声电流会在 $R_{\text{src}}$ 与共栅级输入电阻 $1/g_m$ 的并联阻抗 $R_{\text{src}} \parallel (1/g_m)$ 上产生噪声电压（部分电流流入共栅级输入端，而不再像 $R_{\text{src}} = 0$ 时那样全部被源内阻旁路），因此输入参考噪声电压和电流两者缺一不可。
 
 ### 结果
 
@@ -87,7 +87,7 @@ $$\overline{V_{n,in}^2} = 4kT\left(\frac{\gamma}{g_m} + \frac{1}{g_m^2R_D}\right
 
 $$\overline{I_{n,in}^2} = \frac{4kT}{R_D} = 1.66\times10^{-23}\ \mathrm{A^2/Hz} \quad\Longrightarrow\quad \sqrt{\overline{I_{n,in}^2}} \approx 4.07\ \mathrm{pA/\sqrt{Hz}},$$
 
-其中 $g_m = 5.18$ mS。（若计入体效应，电压噪声表达式中的 $g_m$ 应换成 $g_m + g_{mb}$，结果略低。）
+其中 $g_m = 5.18$ mS。（若计入体效应，电压增益将提高到 $(g_m + g_{mb})R_D$，而在题目给定的 $4kT\gamma g_m$ 沟道热噪声模型下，输入短路时的输出噪声功率不变；将其除以 $(g_m + g_{mb})^2R_D^2$ 可得 $\overline{V_{n,in}^2} = 4kT\left[\dfrac{\gamma g_m}{(g_m + g_{mb})^2} + \dfrac{1}{(g_m + g_{mb})^2R_D}\right]$，即比原值低一个因子 $g_m^2/(g_m + g_{mb})^2$，而 $\overline{I_{n,in}^2} = 4kT/R_D$ 不受影响。仅当改用更精细的沟道热噪声模型 $\overline{I_{n1}^2} = 4kT\gamma(g_m + g_{mb})$ 时，第一项才变为 $\gamma/(g_m + g_{mb})$。）
 
 **常见错误。** 在输入参考噪声电流中保留 $M_1$ 的噪声，即用**总**输出噪声（$7.37\times10^{-17}\ \mathrm{V^2/Hz}$）除以 $R_D^2$，得到约 8.6 pA/√Hz。输入端开路时，$M_1$ 的噪声电流会自行抵消（第 4 步）。
 

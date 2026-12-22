@@ -67,44 +67,42 @@ $$
 
 ### Step 5 — SPICE setup
 
-The large devices ($Q_1$, $Q_5$, $D_1$) use $I_S=10^{-15}$ A, $r_b=1\ \Omega$, $r_c=0.2\ \Omega$, $\beta_F=100$, $V_A=30$ V. The 1/100-size devices ($Q_2$, $Q_4$, $D_2$, $D_3$) have $I_S$ divided by 100 and series resistances multiplied by 100. The BIAS voltage of $Q_3$ is set to 11.275 V, which gives $|I_{C3}|=1.99$ mA at $V_o=0$. $V_i$ is swept finely because the positive half of the characteristic spans only tens of millivolts.
+The large devices ($Q_1$, $Q_5$, $D_1$) use $I_S=10^{-15}$ A, $r_b=1\ \Omega$, $r_c=0.2\ \Omega$, $\beta_F=100$, $V_A=30$ V. The 1/100-size devices ($Q_2$, $Q_4$, $D_2$, $D_3$) have $I_S$ divided by 100 and series resistances multiplied by 100. Since full BJT parameters are specified for $D_1$–$D_3$, they are modeled as base-collector-shorted (diode-connected) npn transistors (`QD1`–`QD3`). As shown in Fig. 1, $V_i$ is referenced to the −12 V rail (`vee`), so $Q_2$'s base node voltage relative to ground is $V_{B2} = V_i - 12$ V. The BIAS voltage of $Q_3$ is set to 11.275 V, which gives $|I_{C3}|=1.99$ mA at $V_o=0$. $V_i$ is swept finely from 1.0 V to 2.5 V because the positive half of the characteristic spans only tens of millivolts.
 
 ```spice
 * grsim-05-18 all-npn Darlington output stage
 .model qbig npn is=1e-15 bf=100 rb=1   rc=0.2 vaf=30
 .model qsml npn is=1e-17 bf=100 rb=100 rc=20  vaf=30
-.model q3   pnp is=1e-15 bf=100 rc=50 vaf=30
-.model dbig d is=1e-15 rs=0.2
-.model dsml d is=1e-17 rs=20
+.model q3   pnp is=1e-15 bf=100 rc=50  vaf=30
 VCC vcc 0 12
 VEE vee 0 -12
 VB  bias 0 11.275
-Q3 a bias vcc q3
-D3 a m dsml
-D2 m n dsml
-Q4 vcc a  e4  qsml
-Q5 vcc e4 out qbig
-D1 out n dbig
-Q2 n in b1  qsml
-Q1 n b1 vee qbig
-RL out 0 8
-Vi in 0 -10.5
-.dc Vi -11 -9.5 0.1m
+Q3  a   bias vcc q3
+QD3 a   a    m   qsml
+QD2 m   m    n   qsml
+Q4  vcc a    e4  qsml
+Q5  vcc e4   out qbig
+QD1 out out  n   qbig
+Q2  n   in   b1  qsml
+Q1  n   b1   vee qbig
+RL  out 0    8
+Vi  in  vee  1.5
+.dc Vi 1.0 2.5 0.1m
 .end
 ```
 
 ### Step 6 — Simulated transfer characteristic
 
-![Simulated dc transfer characteristic: inverting, very steep for positive output and logarithmic for negative output](/q/grsim-05-18/solution-transfer.svg)
+![Simulated dc transfer characteristic: inverting, very steep for positive output and exponential for negative output](/q/grsim-05-18/solution-transfer.svg)
 
-The characteristic is inverting (raising $V_i$ turns $Q_2$–$Q_1$ on harder and pulls $V_o$ down) and centered near $V_i=-12+V_{BE1}+V_{BE2}\approx-10.56$ V. Its two halves are very different:
+The characteristic is inverting (raising $V_i$ turns $Q_2$–$Q_1$ on harder and pulls $V_o$ down) and centered at $V_o=0$ near $V_i=V_{BE1}+V_{BE2}\approx 1.441$ V (corresponding to $V_{B2}=V_i-12\ \mathrm{V}\approx -10.559$ V relative to ground). Its two halves are very different:
 
 | $V_o$ (V) | +10 | +5 | 0 | −0.1 | −1 | −5 | −9 |
 |---|---|---|---|---|---|---|---|
-| $V_i$ (V) | −10.599 | −10.578 | −10.559 | −10.455 | −10.339 | −10.239 | −10.187 |
+| $V_i$ (V) | 1.401 | 1.422 | 1.441 | 1.545 | 1.661 | 1.760 | 1.812 |
 
 - **$V_o>0$.** The load current comes from $Q_5$, whose base current is supplied by $Q_3$; $Q_1$'s current changes only from about 2 mA to about 1.3 mA (the 0.13-mA Darlington base current, plus a drop in $|I_{C3}|$ as $Q_3$'s $|V_{CE}|$ shrinks). $V_i$ moves by just 40 mV for the whole positive swing (incremental gain about −250).
-- **$V_o<0$.** $Q_1$ must carry the load current itself, up to about 1.2 A, through $D_1$, so $V_i$ follows the logarithm of that current. The gain is much lower, and the curve has an exponential shape.
-- **Near $V_o=0$.** Neither path carries much current, so there is a short low-gain (crossover) segment: the first −0.1 V needs about 0.1 V of $V_i$.
+- **$V_o<0$.** $Q_1$ must carry the load current itself, up to about 1.2 A, through $D_1$, so $V_i \approx 2V_T\ln(I_{C1}/I_S)$ varies logarithmically with $|V_o|$. Equivalently, $|V_o| \propto \exp(V_i/2V_T)$, so the gain is much lower and the $V_o(V_i)$ curve drops with a concave-downward exponential shape ($dV_o/dV_i < 0$, $d^2V_o/dV_i^2 < 0$).
+- **Near $V_o=0$.** Neither path carries much current, so there is a short low-gain (crossover) segment: the first −0.1 V needs about 0.10 V of $V_i$.
 
-The simulated limits are +10.15 V and about −9.7 V, a little inside the hand values of ±10.4 V because the junction drops at 1.2–1.3 A are about 0.9 V rather than 0.7 V, and $r_c$ and the diode resistance add further drops. Past the negative knee $V_o$ creeps further negative only because the ideal source keeps forcing base current into the saturated $Q_2$. The simulated quiescent supply power at $V_o=0$ is 48.2 mW, matching Step 2.
+With diode-connected BJT models for $D_1$–$D_3$, the positive limit is +10.15 V and the negative saturation knee of $Q_2$ occurs at about −9.8 V near $V_i \approx 1.83$ V, reaching −9.98 V at $V_{CE2}=0.2$ V ($V_i \approx 2.24$ V). Both limits sit slightly inside the hand values of ±10.4 V because the junction drops at 1.2–1.3 A are about 0.9 V rather than 0.7 V, and $r_b$, $r_c$ add further drops. (If $D_1$–$D_3$ are instead simplified to two-terminal diodes with $r_s = 0.2\ \Omega$ and $20\ \Omega$, the extra $\approx 0.24$ V ohmic drop across $D_1$ at 1.2 A shifts the negative limit to about −9.7 V.) Past the negative knee $V_o$ creeps further negative only because the ideal voltage source keeps forcing base current into the saturated $Q_2$. The simulated quiescent supply power at $V_o=0$ is 48.1 mW, matching Step 2.

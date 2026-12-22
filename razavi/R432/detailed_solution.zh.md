@@ -9,7 +9,7 @@
 $$
 \begin{aligned}
 |V_{OD}| &= \sqrt{\frac{2(0.5\ \mathrm{mA})}{(38.4\ \mu\mathrm{A/V^2})(200)}} = \sqrt{0.1302}\ \mathrm{V} = 0.361\ \mathrm{V},\\
-|V_{GS}| &= 0.8 + 0.361 = 1.161\ \mathrm{V}\quad(\text{same for } M_5\text{–}M_8).
+|V_{GS}| &= 0.8 + 0.361 = 1.161\ \mathrm{V}\quad(\text{对 } M_5\text{–}M_8\text{ 均相同}).
 \end{aligned}
 $$
 

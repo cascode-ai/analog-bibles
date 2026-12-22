@@ -13,12 +13,12 @@ $$
 
 On the real axis, a point lies on the locus if the number of real poles and zeros to its right is odd. That holds between $-100$ Hz and $-100$ kHz (one pole to the right) and to the left of $-120$ kHz (three critical points to the right), but not between $-100$ kHz and $-120$ kHz (two to the right). Therefore:
 
-- the branch starting at $-100$ Hz moves left and ends on the zero at $-100$ kHz as $f$ increases;
-- the branch starting at $-120$ kHz moves left toward $-\infty$.
+- the branch starting at $-100$ Hz moves left toward the zero at $-100$ kHz, terminating at $-99.83$ kHz for $f = 1$ (and reaching $-100$ kHz as $f \to \infty$);
+- the branch starting at $-120$ kHz moves left, terminating at $-12.02$ MHz for $f = 1$ (and continuing toward $-\infty$ as $f \to \infty$).
 
 The two branches never meet, so there is no break-away point and the closed-loop poles stay real for every $f$.
 
-![Root locus on the negative real axis (log scale): branch 1 from −100 Hz to the zero at −100 kHz, branch 2 from −120 kHz to −∞, with the closed-loop poles for f = 10⁻³ and f = 1 marked](/q/G305/solution-root-locus.svg)
+![Root locus on the negative real axis (log-spaced |σ/2π|) with linear zooms near −120 kHz and −100 kHz: solid segments for f ∈ [0, 1] ending at −99.83 kHz and −12.02 MHz, dashed continuation for f > 1](/q/G305/solution-root-locus.svg)
 
 ### Step 3 — Closed-loop characteristic equation
 
@@ -36,7 +36,7 @@ $$
 | $f$ | $T_0$ | Equation (kHz) | Closed-loop poles | Zero |
 |---|---|---|---|---|
 | $10^{-3}$ | 100 | $s^2+132.1s+1212=0$ | $-9.92$ kHz, $-122.2$ kHz | $-100$ kHz |
-| 1 | $10^5$ | $s^2+12{,}120s+1.2\times10^6=0$ | $-99.83$ kHz, $-12.02$ MHz | $-100$ kHz |
+| 1 | $10^5$ | $s^2+12{,}120.1s+1.200\times10^6=0$ | $-99.83$ kHz, $-12.02$ MHz | $-100$ kHz |
 
 For example, for $f=10^{-3}$, $s=\tfrac12\left[-132.1\pm\sqrt{132.1^2-4\times1212}\right]=-9.92$ and $-122.2$ kHz.
 

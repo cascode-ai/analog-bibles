@@ -14,7 +14,7 @@ The surface is strongly inverted, and with $V_{DS} = 0 < V_{ov}$ the device is i
 
 In deep triode the channel is a resistor between source and drain, with $W/L = 100\ \mu\mathrm{m}/0.5\ \mu\mathrm{m} = 200$:
 
-$$R_{tot} = \frac{1}{\mu_nC_{ox}\dfrac{W}{L}(V_{GS} - V_{TH})} = \frac{1}{(134\times10^{-6}\ \mathrm{A/V^2})(200)(2.3\ \mathrm{V})} = \frac{1}{0.06164\ \mathrm{A/V}} = 16.2\ \Omega .$$
+$$R_{tot} = \frac{1}{\mu_nC_{ox}\dfrac{W}{L}(V_{GS} - V_{TH})} = \frac{1}{(134\times10^{-6}\ \mathrm{A/V^2})(200)(2.3\ \mathrm{V})} = \frac{1}{0.06164\ \mathrm{A/V}} \approx 16.22\ \Omega .$$
 
 This is **not** the series resistance of the capacitor, because the capacitor current does not flow from one end of the channel to the other.
 
@@ -56,11 +56,11 @@ $$R_S = \frac{R_{tot}}{12}.$$
 
 ### Step 5 — Numerical result and a simpler estimate
 
-$$R_S = \frac{R_{tot}}{12} = \frac{16.2\ \Omega}{12} = 1.35\ \Omega .$$
+$$R_S = \frac{R_{tot}}{12} \approx \frac{16.22\ \Omega}{12} \approx 1.35\ \Omega .$$
 
 **Lumped estimate.** If all the gate charge entered at the centre of the channel, the current $I/2$ would flow through each half-channel resistance $R_{tot}/2$, with the two halves in parallel:
 
-$$R_S \approx \frac{R_{tot}}{2}\parallel\frac{R_{tot}}{2} = \frac{R_{tot}}{4} = \frac{16.2}{4} = 4.06\ \Omega .$$
+$$R_S \approx \frac{R_{tot}}{2}\parallel\frac{R_{tot}}{2} = \frac{R_{tot}}{4} \approx \frac{16.22\ \Omega}{4} \approx 4.06\ \Omega .$$
 
 This overestimates the ESR by a factor of 3, because much of the charge actually enters close to the contacts.
 
@@ -70,7 +70,7 @@ This overestimates the ESR by a factor of 3, because much of the charge actually
 
 $M_1$ operates in deep triode with $V_{GS} = V_{DD} = 3$ V and $V_{ov} = 2.3$ V, giving a source-to-drain channel resistance
 
-$$R_{tot} = \frac{1}{\mu_nC_{ox}(W/L)(V_{GS} - V_{TH})} = 16.2\ \Omega .$$
+$$R_{tot} = \frac{1}{\mu_nC_{ox}(W/L)(V_{GS} - V_{TH})} \approx 16.22\ \Omega .$$
 
 Because the channel is a distributed RC line contacted at both ends, the equivalent series resistance of the MOS capacitor is
 

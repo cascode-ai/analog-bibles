@@ -7,7 +7,7 @@ $\sqrt{\overline{V_{n,in}^2}} \approx 1.66$ nV/√Hz ($2.75\times10^{-18}\ \math
 - $g_m = \sqrt{2(134\ \mu)(100)(1\ \mathrm{m})} = 5.18$ mS.
 - Voltage (input shorted, gain $g_mR_D$): $\overline{V_{n,in}^2} = 4kT\left(\dfrac{\gamma}{g_m} + \dfrac{1}{g_m^2R_D}\right) = 1.656\times10^{-20}\,(128.8 + 37.3) = 2.75\times10^{-18}$.
 - Current (input open): $M_1$'s noise cannot flow (the source node has no other path), so only $R_D$ contributes: $\overline{I_{n,in}^2} = 4kT/R_D = 1.656\times10^{-23}\ \mathrm{A^2/Hz}$.
-- (With body effect the voltage would be divided by $(g_m + g_{mb})^2$, slightly lower.)
+- (With body effect, the voltage gain rises to $(g_m + g_{mb})R_D$; under the given $4kT\gamma g_m$ model, dividing the output noise power by $(g_m + g_{mb})^2R_D^2$ gives $\overline{V_{n,in}^2} = 4kT\left[\dfrac{\gamma g_m}{(g_m + g_{mb})^2} + \dfrac{1}{(g_m + g_{mb})^2R_D}\right]$, slightly lower by the factor $g_m^2/(g_m + g_{mb})^2$, while $\overline{I_{n,in}^2}$ is unchanged.)
 
 ## Grading notes
 

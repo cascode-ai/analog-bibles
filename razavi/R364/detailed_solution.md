@@ -79,7 +79,7 @@ With the input shorted, the output noise is
 
 $$\overline{V_{n,out}^2} = 4kT(\gamma g_mR_D^2 + R_D) = (1.656\times10^{-20})\left(\tfrac23\times5.177\times10^{-3}\times10^{6} + 1000\right) = (1.656\times10^{-20})(3451 + 1000) = 7.37\times10^{-17}\ \mathrm{V^2/Hz}.$$
 
-Dividing by $(g_mR_D)^2 = 5.177^2 = 26.8$ gives $2.75\times10^{-18}\ \mathrm{V^2/Hz}$, matching Step 3. With a finite source resistance $R_{src}$, part of the input noise current flows into $R_{src}$, so both sources are needed.
+Dividing by $(g_mR_D)^2 = 5.177^2 = 26.8$ gives $2.75\times10^{-18}\ \mathrm{V^2/Hz}$, matching Step 3. Whenever the source resistance $R_{\text{src}}$ is nonzero, the input-referred noise current develops a noise voltage across the parallel combination $R_{\text{src}} \parallel (1/g_m)$ (with part of the noise current entering the CG input rather than being shunted to ground as when $R_{\text{src}} = 0$), so both the voltage and current noise sources are needed.
 
 ### Result
 
@@ -87,7 +87,7 @@ $$\overline{V_{n,in}^2} = 4kT\left(\frac{\gamma}{g_m} + \frac{1}{g_m^2R_D}\right
 
 $$\overline{I_{n,in}^2} = \frac{4kT}{R_D} = 1.66\times10^{-23}\ \mathrm{A^2/Hz} \quad\Longrightarrow\quad \sqrt{\overline{I_{n,in}^2}} \approx 4.07\ \mathrm{pA/\sqrt{Hz}},$$
 
-with $g_m = 5.18$ mS. (Including the body effect would replace $g_m$ by $g_m + g_{mb}$ in the voltage, lowering it slightly.)
+with $g_m = 5.18$ mS. (If the body effect were included, the voltage gain would increase to $(g_m + g_{mb})R_D$ while the shorted-input output noise power stays unchanged under the given $4kT\gamma g_m$ channel-noise model; dividing by $(g_m + g_{mb})^2R_D^2$ yields $\overline{V_{n,in}^2} = 4kT\left[\dfrac{\gamma g_m}{(g_m + g_{mb})^2} + \dfrac{1}{(g_m + g_{mb})^2R_D}\right]$, smaller by the factor $g_m^2/(g_m + g_{mb})^2$, whereas $\overline{I_{n,in}^2} = 4kT/R_D$ is unaffected. Only if a finer channel-noise model $\overline{I_{n1}^2} = 4kT\gamma(g_m + g_{mb})$ is adopted instead does the first term become $\gamma/(g_m + g_{mb})$.)
 
 **Common mistake.** Keeping $M_1$'s noise in the input-referred current, i.e. dividing the *total* output noise ($7.37\times10^{-17}\ \mathrm{V^2/Hz}$) by $R_D^2$, which gives about 8.6 pA/√Hz. With the input open, $M_1$'s noise current cancels itself (Step 4).
 
