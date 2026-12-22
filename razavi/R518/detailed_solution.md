@@ -39,6 +39,8 @@ $g_m/I_D = 15\ \mathrm{V^{-1}} = 3/(0.2\ \mathrm{V})$ at every point.
 
 **The sketch.** On the figure's axes, a straight line from the origin rising with slope $kV_{ov}^2$ above the $W/L$ axis ($g_m$), and one falling with slope $kV_{ov}^3/3$ below it ($I_D$). Neither has curvature, offset or saturation; doubling $W/L$ doubles both.
 
+![g_m and I_D versus W/L at constant overdrive](/q/R518/solution-curves.svg)
+
 ### Step 4 — Why the shapes do not depend on the device law
 
 At a fixed overdrive (and constant $L$), a transistor of width $2W$ is two transistors of width $W$ in parallel. Any law $I_D = (W/L)\,f(V_{ov})$ therefore gives $I_D \propto W/L$ and $g_m = (W/L)\,f'(V_{ov}) \propto W/L$; the law only sets the slopes. Plots at **constant $I_D$** or at **constant $W/L$** would look different, but the figure holds $V_{ov}$ constant.

@@ -40,6 +40,8 @@ For example, at $I_D = 100\ \mu\mathrm{A}$: $g_m = 15\ \mathrm{V^{-1}}\times100\
 
 **The sketch.** On the figure's axes, a straight line from the origin with slope $3/V_{ov}$ in the upper half ($g_m$) and one with slope $3/(kV_{ov}^3)$ in the lower half ($W/L$, plotted downward): the square-law shapes with different slopes.
 
+![g_m and W/L versus I_D at constant overdrive](/q/R522/solution-curves.svg)
+
 ### Result
 
 At constant $V_{GS} - V_{TH}$:
