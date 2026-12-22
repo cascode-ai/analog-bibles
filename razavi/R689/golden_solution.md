@@ -11,6 +11,8 @@ The curve, with $r = \sqrt{\mu_n(W/L)_1/[\mu_p(W/L)_2]}$:
 - $C_{ox}$ multiplies both sides of every current equation, so a thicker oxide common to both devices does not move $V_M$ or the break points. With channel-length modulation, the gain at $V_M$, $-(g_{m1}+g_{m2})(r_{O1}\|r_{O2})$, is also unchanged: $g_m \propto C_{ox}$ and $r_O \propto 1/C_{ox}$ at the same overdrives.
 - The currents are lower by the $C_{ox}$ ratio, so the inverter has weaker drive and slower edges.
 
+![Inverter V_out and normalized current versus V_in for the target and thicker oxide](/q/R689/solution-curves.svg)
+
 ## Grading notes
 
 +2: the curve is unchanged because $C_{ox}$ cancels (thresholds fixed); the inverter curve is described correctly ($V_{out} = 3$ V below 0.7 V, 0 above 2.2 V, sharp transition at $V_M = (V_{DD} - |V_{THP}| + rV_{THN})/(1+r)$ or the equivalent); lower current/slower operation mentioned.

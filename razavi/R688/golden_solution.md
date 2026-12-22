@@ -11,6 +11,8 @@ The curve (both in the target case and with the thick oxide), with $A = \sqrt{\m
 - Each equation has $C_{ox}$ on both sides, so the break points, the slope $-A$ and the end levels are unchanged. With channel-length modulation included, the curve is still unchanged: at a given operating point $g_m \propto C_{ox}$ and $r_O \propto 1/I_D \propto 1/C_{ox}$.
 - What does change: the bias current and the transconductances are lower by the $C_{ox}$ ratio, so the stage is slower. Its gate capacitances also drop, but the junction and load capacitances do not.
 
+![V_out and normalized current versus V_in for the target and thicker oxide](/q/R688/solution-curves.svg)
+
 ## Grading notes
 
 +2: concludes that the transfer characteristic is unchanged because $C_{ox}$ cancels in the current ratio (thresholds and mobilities fixed), describes the curve correctly (flat at $V_{DD} - |V_{THP}| = 2.2$ V up to $V_{in} = 0.7$ V, then a linear fall with slope $-\sqrt{\mu_n(W/L)_1/[\mu_p(W/L)_2]}$, then the triode region with a nonzero low level), and notes that the currents and speed are lower.

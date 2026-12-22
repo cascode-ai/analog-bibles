@@ -11,6 +11,8 @@ With $A = \sqrt{\mu_n(W/L)_1/[\mu_p(W/L)_2]}$:
 - Example for $A = 2$: target 2.2 V (flat) → triode break at 1.43 V → 0.22 V at $V_{in} = 3$ V; no implant 2.0 V at 0 → break at 0.67 V → 0.15 V at $V_{in} = 3$ V.
 - Consequence: for a given input bias the output operating point (and the stage's current) moves a lot, and the usable input range shifts down by 0.7 V. In reality, a subthreshold current flows at $V_{in} = 0$ because $V_{GS} = V_{THN}$, which pulls $V_{out}$ slightly below 2.0 V.
 
+![V_out versus V_in with and without the threshold-adjust implant](/q/R690/solution-curves.svg)
+
 ## Grading notes
 
 +2: uses $V_{THN} \approx 0$ and $|V_{THP}| \approx 1$ V and concludes: high level 2.0 V instead of 2.2 V, turn-on at $V_{in} \approx 0$ instead of 0.7 V, the same linear slope $-\sqrt{\mu_n(W/L)_1/[\mu_p(W/L)_2]}$ (the linear segment shifted left by 0.7 V and down by 0.2 V), and an earlier triode break with a lower floor. Breakpoints may be given symbolically or for an assumed size ratio.
