@@ -28,15 +28,15 @@ $$\beta = (134\ \mu\mathrm{A/V^2})(81) = 10.854\ \mathrm{mA/V^2}.$$
 
 Each device carries $I_D = I_{SS}/2 = 0.5$ mA at equilibrium, so from $I_D = \tfrac12\beta V_{ov}^2$:
 
-$$V_{ov} = \sqrt{\frac{2I_D}{\beta}} = \sqrt{\frac{2(0.5\ \mathrm{mA})}{10.854\ \mathrm{mA/V^2}}} = \sqrt{0.09213\ \mathrm{V^2}} = 0.304\ \mathrm{V},$$
+$$V_{ov} = \sqrt{\frac{2I_D}{\beta}} = \sqrt{\frac{2(0.5\ \mathrm{mA})}{10.854\ \mathrm{mA/V^2}}} = \sqrt{0.09213\ \mathrm{V^2}} = 0.3035\ \mathrm{V} \approx 0.304\ \mathrm{V},$$
 
-$$g_m = \beta V_{ov} = (10.854\ \mathrm{mA/V^2})(0.304\ \mathrm{V}) = 3.29\ \mathrm{mS}.$$
+$$g_m = \beta V_{ov} = (10.854\ \mathrm{mA/V^2})(0.3035\ \mathrm{V}) = 3.29\ \mathrm{mS}.$$
 
 Note that $I_{SS} = 2I_D = \beta V_{ov}^2$, i.e. $I_{SS}/\beta = V_{ov}^2$.
 
 ### Step 3 — Large-signal characteristic and its power series
 
-Let $\Delta V = V_{in1} - V_{in2}$ and $\Delta I = I_{D1} - I_{D2}$, with saturated devices and $\lambda = 0$. The shared source gives $\Delta V = \sqrt{2I_{D1}/\beta} - \sqrt{2I_{D2}/\beta}$; squaring twice, with $I_{D1} + I_{D2} = I_{SS}$ and $4I_{D1}I_{D2} = I_{SS}^2 - \Delta I^2$, gives the standard characteristic
+Let $\Delta V = V_{in1} - V_{in2}$ and $\Delta I = I_{D1} - I_{D2}$, with saturated devices and $\lambda = 0$. The shared source gives $\Delta V = \sqrt{2I_{D1}/\beta} - \sqrt{2I_{D2}/\beta}$; squaring twice, with $I_{D1} + I_{D2} = I_{SS}$ and $4I_{D1}I_{D2} = I_{SS}^2 - \Delta I^2$, gives the standard characteristic (valid for $|\Delta V| \le \sqrt{2I_{SS}/\beta} = \sqrt{2}\,V_{ov}$, while both devices conduct)
 
 $$\Delta I = \frac{\beta}{2}\Delta V\sqrt{\frac{4I_{SS}}{\beta} - \Delta V^2}.$$
 
@@ -65,17 +65,17 @@ Setting $\mathrm{HD_3} = 0.01$:
 $$
 \begin{aligned}
 V_m^2 &= 0.32\,V_{ov}^2,\\
-V_m &= \sqrt{0.32}\,V_{ov} = 0.566\,V_{ov}.
+V_m &= \sqrt{0.32}\,V_{ov} = 0.5657\,V_{ov} \approx 0.566\,V_{ov}.
 \end{aligned}
 $$
 
-A numerical Fourier analysis of the exact characteristic (which includes the compression of the fundamental and the $\Delta V^5$ term) gives a slightly smaller ratio, $V_m = 0.551\,V_{ov}$.
+A numerical Fourier analysis of the exact characteristic (which includes the compression of the fundamental and the $\Delta V^5$ term) gives a slightly smaller ratio, $V_m = 0.5507\,V_{ov}$ ($\approx 0.551\,V_{ov}$).
 
 ### Step 5 — Maximum swing of the 2-mV design
 
-$$V_m = 0.566\,V_{ov} = 0.566\times0.304\ \mathrm{V} = 0.172\ \mathrm{V}.$$
+$$V_m = \sqrt{0.32}\,V_{ov} = 0.5657\times0.3035\ \mathrm{V} = 0.172\ \mathrm{V}.$$
 
-The exact characteristic gives $0.551\times0.304 = 0.167$ V, so the answer is **about 0.17 V peak** (0.34 V peak-to-peak). No device turns off, since $V_m$ is well below $\sqrt2\,V_{ov} = 0.43$ V.
+The exact characteristic gives $0.5507\times0.3035 = 0.167$ V, so the answer is **about 0.17 V peak** (0.34 V peak-to-peak). No device turns off, since $V_m$ is well below $\sqrt2\,V_{ov} = 0.43$ V.
 
 ### Step 6 — The same pair designed for $V_{OS} \le 5$ mV
 
@@ -85,8 +85,8 @@ $$
 \begin{aligned}
 \sqrt{WL} &\ge 9/5 = 1.8\ \mu\mathrm{m}, \quad WL \ge 3.24\ \mu\mathrm{m}^2, \quad W = 6.48\ \mu\mathrm{m}, \quad W/L = 12.96,\\
 \beta &= (134\ \mu\mathrm{A/V^2})(12.96) = 1.7366\ \mathrm{mA/V^2},\\
-V_{ov} &= \sqrt{\frac{1\ \mathrm{mA}}{1.7366\ \mathrm{mA/V^2}}} = \sqrt{0.5758\ \mathrm{V^2}} = 0.759\ \mathrm{V},\\
-V_m &= 0.566\times0.759\ \mathrm{V} = 0.429\ \mathrm{V}\quad(0.418\ \mathrm{V\ exact}).
+V_{ov} &= \sqrt{\frac{1\ \mathrm{mA}}{1.7366\ \mathrm{mA/V^2}}} = \sqrt{0.5758\ \mathrm{V^2}} = 0.7588\ \mathrm{V} \approx 0.759\ \mathrm{V},\\
+V_m &= 0.5657\times0.7588\ \mathrm{V} = 0.429\ \mathrm{V}\quad(0.418\ \mathrm{V\ exact}).
 \end{aligned}
 $$
 
@@ -94,13 +94,13 @@ $$
 
 The ratio of the two swings equals the ratio of the overdrives:
 
-$$\frac{V_m(5\ \mathrm{mV})}{V_m(2\ \mathrm{mV})} = \frac{0.759}{0.304} = \sqrt{\frac{81}{12.96}} = \sqrt{6.25} = 2.5 .$$
+$$\frac{V_m(5\ \mathrm{mV})}{V_m(2\ \mathrm{mV})} = \frac{0.7588}{0.3035} = \sqrt{\frac{81}{12.96}} = \sqrt{6.25} = 2.5 .$$
 
 At fixed $L$ and tail current, both the offset and the overdrive scale as $1/\sqrt{W}$:
 
 $$V_{OS} = \frac{9\ \mathrm{mV\cdot\mu m}}{\sqrt{WL}} \propto \frac{1}{\sqrt W}, \qquad V_{ov} = \sqrt{\frac{I_{SS}}{\mu_nC_{ox}W/L}} \propto \frac{1}{\sqrt W}.$$
 
-So **the 1 %-THD swing is proportional to the allowed offset**: $V_m/V_{OS} = 0.172\ \mathrm{V}/2\ \mathrm{mV} = 86$ and $0.429\ \mathrm{V}/5\ \mathrm{mV} = 86$. The wider (6.25 times) low-offset pair has a larger transconductance (3.29 mS versus 1.32 mS) but a smaller overdrive, hence a narrower linear range; only a larger tail current (more power) or a longer channel avoids the trade-off.
+So **the 1 %-THD swing is proportional to the allowed offset**: $V_m/V_{OS} = 0.1717\ \mathrm{V}/2\ \mathrm{mV} \approx 86$ and $0.4293\ \mathrm{V}/5\ \mathrm{mV} \approx 86$ (about 84 with the exact characteristic). The wider (6.25 times) low-offset pair has a larger transconductance (3.29 mS versus 1.32 mS) but a smaller overdrive, hence a narrower linear range; only a larger tail current (more power) or a longer channel avoids the trade-off.
 
 | Design | $W$ | $W/L$ | $V_{ov}$ | $g_m$ | $V_m$ for 1 % THD |
 |---|---|---|---|---|---|

@@ -60,10 +60,10 @@ $$\Delta V_{out} \approx \frac{-0.1 - 0.1}{0.3\ \mathrm{V^{-1}}} = -0.67\ \mathr
 
 ### Step 4 — Consequence with realistic headroom: gain collapse
 
-With $V_{DD} = 1.8$ V, $V_{out} = 0.9$ V nominally and $V_{ov1} = V_{ov2} = 0.2$ V, solving the same equations (with the triode law where needed) gives:
+With $V_{DD} = 1.8$ V, $V_{out} = 0.9$ V nominally, $V_{ov1} = V_{ov2} = 0.2$ V, and the same $\pm10\ \%$ skew with $\lambda_n = 0.1\ \mathrm{V^{-1}}$ and $\lambda_p = 0.2\ \mathrm{V^{-1}}$, solving the continuous Level-1 equations (using $I_D = K(V_{ov}V_{DS} - \frac12V_{DS}^2)(1 + \lambda V_{DS})$ in triode) gives:
 
-- **FS:** $V_{out} = 0.17$ V $< V_{ov1}$, so $M_1$ is in triode; the gain falls to about 15 % of nominal, and the input-referred noise rises (about +18 %), because $g_{m1}$ collapses.
-- **SF:** $V_{SD2} = 0.18$ V $< V_{ov2}$, so $M_2$ is in triode; the gain falls to about 23 % of nominal.
+- **FS:** $V_{out} = 0.175$ V $< V_{ov1}$, so $M_1$ is in triode; the gain falls to about 15 % of nominal. Because $g_{m1}$ drops while $M_1$'s channel thermal noise stays high in triode ($\overline{I_n^2} = 4kT\cdot\frac23 g_{d0}\frac{1+\alpha+\alpha^2}{1+\alpha}$ with $\alpha = 1 - V_{DS}/V_{ov}$ and $g_{d0} = KV_{ov}(1+\lambda V_{DS})$, bridging saturation to $4kT g_{d0}$ at $V_{DS} = 0$), the input-referred noise rises by about **+27 %** (or about +18 % if the saturation expression $4kT\gamma g_m$ is retained in triode, as in SPICE Level 1).
+- **SF:** $V_{SD2} = 0.183$ V $< V_{ov2}$, so $M_2$ is in triode; the gain falls to about 23 % of nominal, and the input-referred noise also rises slightly (about **+5 %** with the triode channel-noise model, growing faster deeper in triode as $M_2$'s thermal noise approaches $4kT g_{d02}$ while $g_{m1}$ is reduced).
 
 Fixed-$V_{GS}$ biasing of this stage is therefore not robust at the skewed corners: the output operating point is undefined to within a large fraction of the supply. In practice the output level must be set by feedback (e.g. common-mode feedback in a differential version), or the stage must be biased with currents.
 
@@ -75,9 +75,13 @@ $$\Delta\ln I = \delta_n + \lambda_n'\,\frac{\delta_p - \delta_n}{\lambda_n' + \
 
 a weighted average in which the "stiffer" device (smaller $\lambda$) has the larger weight. For $\pm10\ \%$ and $\lambda_p = 2\lambda_n$: $\Delta\ln I \approx (2\times0.1 - 0.1)/3 = +3.3\ \%$ at FS and $-3.3\ \%$ at SF (the exact example gives $+1.8\ \%$ and $-3.7\ \%$).
 
-**Noise.** $\overline{V_{n,in}^2} \propto 1/I$ with $g_{m2}/g_{m1} = V_{ov1}/V_{ov2}$ fixed, so at FS and SF the noise changes only by this small current change: slightly below nominal at FS and slightly above at SF (for $\lambda_p > \lambda_n$), always between the FF and SS values.
+**Noise.** $\overline{V_{n,in}^2} \propto 1/I$ with $g_{m2}/g_{m1} = V_{ov1}/V_{ov2}$ fixed, so at FS and SF the noise changes only by this small current change: slightly below nominal at FS and slightly above at SF when $\lambda_p' > \lambda_n'$ (reversed if $\lambda_n' > \lambda_p'$, and slightly above nominal at both corners if $\lambda_n' = \lambda_p'$), always strictly between the FF and SS values.
 
-**Gain.** With $g_{ds} = \lambda I/(1 + \lambda V_{DS})$, $|A_v| = (2/V_{ov1})/(\lambda_n' + \lambda_p')$, and the shifted $V_{DS}$ values change the $\lambda'$ slightly: in the $V_{DD} = 3$ V example the gain is about 5 % higher at FS and 6 % lower at SF, a second-order effect.
+**Gain.** With $g_{ds} = \lambda I/(1 + \lambda V_{DS}) = \lambda' I$, $|A_v| = (2/V_{ov1})/(\lambda_n' + \lambda_p')$, and the shifted $V_{DS}$ values change $\lambda_n' + \lambda_p'$ slightly: since $\mathrm{d}(\lambda_n' + \lambda_p')/\mathrm{d}V_{out} = (\lambda_p')^2 - (\lambda_n')^2$, to first order
+
+$$\frac{\Delta|A_v|}{|A_v|} \approx -\frac{\Delta(\lambda_n' + \lambda_p')}{\lambda_n' + \lambda_p'} \approx \frac{\lambda_p' - \lambda_n'}{\lambda_p' + \lambda_n'}\,(\delta_n - \delta_p)$$
+
+(and for symmetric skew $\delta_n = -\delta_p = \delta$, the exact ratio is $|A_v|/|A_{v,\text{nom}}| = (1 - \delta^2)/(1 - r\delta)^2$ with $r = (\lambda_p' - \lambda_n')/(\lambda_p' + \lambda_n')$). Thus the sign depends on $\lambda_p'$ versus $\lambda_n'$: in the $V_{DD} = 3$ V example ($\lambda_n = 0.1$, $\lambda_p = 0.2\ \mathrm{V^{-1}}$, so $\lambda_p' > \lambda_n'$), the gain is about 5 % higher at FS and 6 % lower at SF; if $\lambda_n' > \lambda_p'$ the signs reverse, and if $\lambda_n' = \lambda_p'$ both corners dip slightly by $-\delta^2$ (−1.0 % for $\pm10\ \%$). This is a small, model-dependent effect compared with the DC operating-point shift.
 
 | Corner ($\pm10\ \%$, $V_{DD} = 3$ V) | $V_{out}$ | Current | Gain | Noise power |
 |---|---|---|---|---|
@@ -92,7 +96,7 @@ a weighted average in which the "stiffer" device (smaller $\lambda$) has the lar
 ### Result
 
 - **FF and SS:** both currents scale with $\mu C_{ox}$ and the output level stays put. $g_{m1} \propto \mu C_{ox}$ and $r_{O1}, r_{O2} \propto 1/\mu C_{ox}$, so the gain $|A_v| = 2/[(\lambda_n + \lambda_p)V_{ov1}]$ is **unchanged**; the input-referred noise power goes as $1/\mu C_{ox}$ (lower at FF, higher at SS, a stronger dependence than at constant current); the power goes as $\mu C_{ox}$.
-- **FS and SF:** the two fixed-$V_{GS}$ devices demand different currents. The output dc level moves by about $(\delta_p - \delta_n)/(\lambda_n + \lambda_p)$, roughly 0.7 V for a $\pm10\ \%$ skew: down at FS ($M_1$ toward triode), up at SF ($M_2$ toward triode). With realistic headroom one device leaves saturation and the gain collapses (at FS, where $M_1$ enters triode and $g_{m1}$ drops, the input-referred noise also rises). If both stay saturated, the current settles at a $\lambda$-weighted compromise; the gain changes only slightly (about +5 % at FS, −6 % at SF in the example) and the noise, which goes as $1/I$, moves only slightly (a little lower at FS, a little higher at SF, both between FF and SS).
+- **FS and SF:** the two fixed-$V_{GS}$ devices demand different currents. The output dc level moves by about $(\delta_p - \delta_n)/(\lambda_n + \lambda_p)$, roughly 0.7 V for a $\pm10\ \%$ skew: down at FS ($M_1$ toward triode), up at SF ($M_2$ toward triode). With realistic headroom one device leaves saturation, the gain collapses, and the input-referred noise rises (most sharply at FS, where $M_1$ enters triode and $g_{m1}$ drops, and more moderately at SF as $M_2$ enters triode). If both stay saturated, the current settles at a $\lambda'$-weighted compromise; the gain and noise (which goes as $1/I$) change only slightly, with signs governed by $\lambda_p'$ versus $\lambda_n'$ in the full-$\lambda$ model (when $\lambda_p' > \lambda_n'$, as in the example, gain is about +5 % at FS / −6 % at SF and noise is slightly lower at FS / slightly higher at SF; reversed when $\lambda_n' > \lambda_p'$), and the saturated noise always stays between FF and SS.
 
 **Common mistake.** Keeping $r_O$ constant while $g_m$ rises at FF, and concluding that the gain grows with $\mu C_{ox}$. With fixed $V_{GS}$ the current grows with $\mu C_{ox}$, so $r_O = 1/(\lambda I)$ falls by the same factor.
 

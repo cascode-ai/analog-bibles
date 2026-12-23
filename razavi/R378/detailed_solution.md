@@ -36,7 +36,7 @@ $$
 
 $$v_{gs} = V_G - V_S = V_S\,\frac{sCZ_1 - (1 + sCZ_1)}{1 + sCZ_1} = -\frac{V_S}{1 + sCZ_1}.$$
 
-The gate partly follows the source through $C_{GS}$, so $|v_{gs}| < |V_S|$.
+For a resistive (non-resonant) $Z_1$, the gate partly follows the source through $C_{GS}$, so $|v_{gs}| < |V_S|$.
 
 ### Step 3 — [Fig. 1]: source voltage and output current
 
@@ -136,16 +136,12 @@ $$V_n = I_n\,\frac{1 + sC_{GS}(Z_1 + Z_S)}{g_m - sC_{GS}Z_S\left(g_{mb} + 1/r_O\
 
 This depends on $Z_1$, $Z_S$ and frequency, so **no fixed gate-referred voltage, $I_n/g_m$ or otherwise, is equivalent to the channel noise current for arbitrary $Z_1$ and $Z_S$. The lemma does not hold in general.** It is recovered
 
-- exactly when $Z_1 = Z_S = 0$: then $I_{n,out1} = I_n$ and $I_{n,out2} = g_mV_n$;
+- exactly when $Z_1 = Z_S = 0$ (or $s = 0$): for $Z_1 = Z_S = 0$, $I_{n,out1} = I_n$ and $I_{n,out2} = g_mV_n$;
 - approximately when $|sC_{GS}(Z_1 + Z_S)| \ll 1$ and $|sC_{GS}Z_S(g_{mb} + 1/r_O)| \ll g_m$, i.e. at low frequencies or with small gate and source impedances.
 
 **Physical reason.** In [Fig. 2], $V_n$ drives a current through $Z_1$ and $C_{GS}$ into the source node, whereas in [Fig. 1] the gate network is excited only indirectly through $V_S$. Once $C_{GS}$ conducts, a single gate voltage source cannot reproduce both the channel current and the gate current.
 
-**Remark: repairing the representation.** An exact gate-referred model needs a second, fully correlated source: a current $I_g = sC_{GS}I_n/g_m$ injected from the source into the outer end of $Z_1$ (node G′, between $Z_1$ and $V_n$). For $g_{mb} = 0$ and $r_O \to \infty$, KCL at G′ ($V_{G'}/Z_1 = I_g - sCv_{gs}$) and at S ($V_S = Z_S[(g_m + sC)v_{gs} - I_g]$), with $v_{gs} = V_{G'} + V_n - V_S$, give
-
-$$v_{gs}\left[1 + g_mZ_S + sC(Z_1 + Z_S)\right] = V_n + (Z_1 + Z_S)I_g,$$
-
-so $g_mv_{gs} = I_n[1 + sC(Z_1 + Z_S)]/D$ with $V_n = I_n/g_m$: exactly $I_{n,out1}$, for any $Z_1$, $Z_S$.
+**Remark: repairing the representation.** An exact gate-referred model needs a second, fully correlated source. Placing $V_n = I_n/g_m$ directly in series with the gate (between node $G'$ on the gate side of $Z_1$ and the internal gate $G$, with $Z_1$ from ground to $G'$ so $v_{gs} = V_{G'} + V_n - V_S$) and injecting a current $I_g = sC_{GS}I_n/g_m = sC_{GS}V_n$ from $S$ into $G'$ cancels the extra $C_{GS}$ current drawn by $V_n$. Writing $v_{gs}' \equiv V_{G'} - V_S = v_{gs} - V_n$, we have $sCv_{gs} - I_g = sCv_{gs}'$ and $g_mv_{gs} = g_mv_{gs}' + I_n$, so KCL at $G'$ ($V_{G'}/Z_1 + sCv_{gs}' = 0$), KCL at $S$ ($g_mv_{gs}' + I_n - aV_S + sCv_{gs}' = V_S/Z_S$), and the drain current ($g_mv_{gs}' - aV_S + I_n$) become identical to those of [Fig. 1], recovering $I_{n,out1}$ exactly for any $Z_1$, $Z_S$, $g_{mb}$, and $r_O$.
 
 ### Result
 
@@ -155,7 +151,7 @@ $$D = 1 + Z_S\left(g_m + g_{mb} + \frac{1}{r_O}\right) + sC_{GS}\left[Z_1 + Z_S 
 
 $$I_{n,out1} = \frac{I_n\left[1 + sC_{GS}(Z_1 + Z_S)\right]}{D}, \qquad I_{n,out2} = \frac{V_n\left[g_m - sC_{GS}Z_S\left(g_{mb} + \dfrac{1}{r_O}\right)\right]}{D}.$$
 
-Equivalence would require $V_n = I_n[1 + sC_{GS}(Z_1 + Z_S)]/[g_m - sC_{GS}Z_S(g_{mb} + 1/r_O)]$, which depends on $Z_1$, $Z_S$ and frequency. **The lemma does not hold in general**; it holds exactly for $Z_1 = Z_S = 0$ and approximately when $|sC_{GS}(Z_1 + Z_S)| \ll 1$. An exact gate-referred model needs an additional, correlated gate noise current.
+Equivalence would require $V_n = I_n[1 + sC_{GS}(Z_1 + Z_S)]/[g_m - sC_{GS}Z_S(g_{mb} + 1/r_O)]$, which depends on $Z_1$, $Z_S$ and frequency. **The lemma does not hold in general**; it holds exactly for $Z_1 = Z_S = 0$ (or $s = 0$) and approximately when $|sC_{GS}(Z_1 + Z_S)| \ll 1$ and $|sC_{GS}Z_S(g_{mb} + 1/r_O)| \ll g_m$. An exact gate-referred model needs an additional, correlated gate noise current.
 
 (For $g_{mb} = 0$ and $r_O \to \infty$: $I_{n,out1} = I_n[1 + sC_{GS}(Z_1 + Z_S)]/[1 + g_mZ_S + sC_{GS}(Z_1 + Z_S)]$ and $I_{n,out2} = g_mV_n/[1 + g_mZ_S + sC_{GS}(Z_1 + Z_S)]$.)
 

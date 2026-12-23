@@ -4,7 +4,7 @@
 
 ### Step 1 — Nodes and the linearized device equation
 
-Call the common source of $M_1$ and $M_2$ node P, the drain of $M_1$ (source of $M_3$) node X, and the drain of $M_2$ (source of $M_4$) node Y. Only the cascodes are mismatched, $V_{TH3} - V_{TH4} = \Delta V_{TH}$; nominally $g_{m1} = g_{m2}$, $r_{O1} = r_{O2}$, $g_{m3} = g_{m4}$ and $r_{O3} = r_{O4}$. For small deviations, the current of a saturated device changes by
+Call the common source of $M_1$ and $M_2$ node P, the drain of $M_1$ (source of $M_3$) node X, and the drain of $M_2$ (source of $M_4$) node Y. Only the cascodes are mismatched, $V_{TH3} - V_{TH4} = \Delta V_{TH}$; nominally $g_{m1} = g_{m2}$, $r_{O1} = r_{O2}$, $g_{m3} = g_{m4}$ and $r_{O3} = r_{O4}$. Because $\gamma = 0$, body effect is absent ($g_{mb} = 0$), so for small deviations the current of a saturated device changes by
 
 $$\delta I_D = g_m\left(\delta V_{GS} - \delta V_{TH}\right) + \frac{\delta V_{DS}}{r_O},$$
 
@@ -32,7 +32,7 @@ Solving:
 
 $$\Delta V_S = V_X - V_Y = -\Delta V_{TH}\,\frac{g_{m3}}{g_{m3} + 1/r_{O3}} = -\Delta V_{TH}\,\frac{g_{m3}r_{O3}}{1 + g_{m3}r_{O3}} \approx -\Delta V_{TH}.$$
 
-Like a source follower, the cascode with the higher threshold must sit almost $\Delta V_{TH}$ lower at its source to carry the same current.
+Like a source follower, the cascode with the higher threshold must sit almost $\Delta V_{TH}$ lower at its source to carry the same current. (Because $\gamma = 0$, $g_{mb3} = 0$ and the unequal source voltages $V_X \neq V_Y$ do not introduce an extra body-effect threshold shift; if $\gamma \neq 0$, the denominator would contain $g_{m3} + g_{mb3} + 1/r_{O3}$.)
 
 ### Step 4 — The input pair must compensate for unequal drain voltages
 
@@ -52,13 +52,17 @@ The cascode mismatch acts like a voltage $\Delta V_{TH}$ applied to the *drain* 
 
 ### Step 5 — Cross-check with small-signal gains
 
-Model the mismatch as a source $-\Delta V_{TH}$ in series with the gate of $M_3$. With an ideal tail source only its differential part reaches $V_{out}$, and P is a virtual ground for it, so each side reduces to the half circuit below: $g_{m1}v_{in}$ from X to ground in parallel with $r_{O1}$; $g_{m3}(v_{g3} - v_X)$ from the output to X in parallel with $r_{O3}$; and $R_D$ from the output to ac ground.
+Model the mismatch as a source $-\Delta V_{TH}$ in series with the gate of $M_3$. With an ideal tail source only its differential part ($-\Delta V_{TH}/2$ at $M_3$ and $+\Delta V_{TH}/2$ at $M_4$, total differential excitation $-\Delta V_{TH}$) reaches $V_{out}$, and P is a virtual ground for differential signals. Since the differential-mode voltage gain of a symmetric pair equals the voltage gain of its half circuit, applying the full differential excitations $v_{in}$ and $v_{g3} = -\Delta V_{TH}$ to the half circuit below yields the differential output $v_{out}$ directly: $g_{m1}v_{in}$ from X to ground in parallel with $r_{O1}$; $g_{m3}(v_{g3} - v_X)$ from the output to X in parallel with $r_{O3}$; and $R_D$ from the output to ac ground.
 
 <!-- diagram: diagram-01.cir -->
 
 Let $R_{out} = r_{O1} + r_{O3} + g_{m3}r_{O3}r_{O1}$, the output resistance of the cascode.
 
-**Gain from the input (gate of $M_1$).** With the output shorted, KCL at X gives the short-circuit output current $i = g_{m1}v_{in}\,r_{O1}(1 + g_{m3}r_{O3})/R_{out}$. The output voltage is $-i\,(R_D \parallel R_{out})$, so
+**Gain from the input (gate of $M_1$)** (with $v_{g3} = 0$). Shorting the output to ac ground ($v_{out} = 0$) and applying KCL at X gives
+
+$$g_{m1}v_{in} + \frac{v_X}{r_{O1}} = -v_X\left(g_{m3} + \frac{1}{r_{O3}}\right) \quad\Longrightarrow\quad v_X = -\frac{g_{m1}v_{in}}{g_{m3} + 1/r_{O1} + 1/r_{O3}},$$
+
+so the short-circuit output current (flowing downward through $M_3$) is $i = -v_X(g_{m3} + 1/r_{O3}) = g_{m1}v_{in}\,r_{O1}(1 + g_{m3}r_{O3})/R_{out}$. The output voltage is $-i\,(R_D \parallel R_{out})$, so
 
 $$A_{in} = -\frac{g_{m1}r_{O1}(1 + g_{m3}r_{O3})}{R_{out}}\cdot\frac{R_DR_{out}}{R_D + R_{out}} = -\frac{g_{m1}r_{O1}(1 + g_{m3}r_{O3})\,R_D}{R_D + R_{out}} .$$
 
@@ -76,23 +80,23 @@ $$|V_{OS}| = \Delta V_{TH}\,\frac{|A_3|}{|A_{in}|} = \Delta V_{TH}\,\frac{g_{m3}
 
 in agreement with Step 4; the factor $R_D/(R_D + R_{out})$ is common to both gains and cancels.
 
-**Numerical check.** Take $\mu_nC_{ox}W/L = 5$ mA/V² for all devices, $V_{TH} = 0.5$ V, $\lambda = 0.1\ \mathrm{V^{-1}}$, $I_{SS} = 1$ mA, $V_{DD} = 3$ V, $V_b = 2$ V, input common-mode level 1.2 V and $\Delta V_{TH} = 10$ mV. Solving the large-signal square-law equations (with the $1 + \lambda V_{DS}$ factor) gives $V_X - V_Y = -9.8$ mV and $V_{OS} = 0.196$ mV, both for $R_D = 1$ kΩ and for $R_D = 2$ kΩ. The formula with $g_{m1}r_{O1} \approx 50$ and $g_{m3}r_{O3} \approx 51$–55 gives 0.195 mV.
+**Numerical check.** Take $\mu_nC_{ox}W/L = 5\ \mathrm{mA/V^2}$ for all devices, $V_{TH} = 0.5\ \mathrm{V}$, $\lambda = 0.1\ \mathrm{V^{-1}}$, $\gamma = 0$, $I_{SS} = 1\ \mathrm{mA}$, $V_{DD} = 3\ \mathrm{V}$, $V_b = 2\ \mathrm{V}$, input common-mode level $1.2\ \mathrm{V}$, and $\Delta V_{TH} = 10\ \mathrm{mV}$ ($V_{TH3} = 0.51\ \mathrm{V}$, $V_{TH4} = 0.50\ \mathrm{V}$). Solving the large-signal square-law equations (with the $1 + \lambda V_{DS}$ factor) gives $V_X - V_Y = -9.82\ \mathrm{mV}$ (at $R_D = 1\ \mathrm{k\Omega}$) and $-9.81\ \mathrm{mV}$ (at $R_D = 2\ \mathrm{k\Omega}$), with $V_{OS} = 0.1955\ \mathrm{mV}$ ($\approx 0.195\ \mathrm{mV}$) in both cases. Evaluating the small-signal formula at the nominal operating point ($g_{m1}r_{O1} \approx 50.3$, $g_{m3}r_{O3} \approx 54.6$ at $1\ \mathrm{k\Omega}$; $g_{m1}r_{O1} \approx 50.2$, $g_{m3}r_{O3} \approx 51.1$ at $2\ \mathrm{k\Omega}$) yields $0.1953\ \mathrm{mV}$ ($\approx 0.195\ \mathrm{mV}$) in both cases.
 
 ### Step 6 — What happens as $R_D \to \infty$
 
-Neither derivation contains $R_D$, so **the input-referred offset does not change** as $R_D \to \infty$. What changes:
+Neither derivation contains $R_D$, so **the input-referred offset does not change** as $R_D \to \infty$ (keeping all devices in saturation, i.e., taking the small-signal load resistance to infinity as with an ideal active/current-source load). What changes:
 
 - **Gain.** $|A_{in}| \to g_{m1}r_{O1}(1 + g_{m3}r_{O3})$, the full cascode gain, since the load no longer shunts $R_{out}$.
 - **Output offset.**
 $$V_{out,os} = |A_{in}|\,V_{OS} \to g_{m1}r_{O1}(1 + g_{m3}r_{O3})\cdot\frac{\Delta V_{TH}\,g_{m3}r_{O3}}{g_{m1}r_{O1}(1 + g_{m3}r_{O3})} = g_{m3}r_{O3}\,\Delta V_{TH} .$$
 
-Gain and output offset grow together, and the output offset tends to the finite value $g_{m3}r_{O3}\Delta V_{TH}$. (With $R_D \to \infty$ and an ideal tail source the output common-mode level is undefined, so a real design would need common-mode feedback; this does not affect the differential offset.)
+Gain and output offset grow together, and the output offset tends to the finite value $g_{m3}r_{O3}\Delta V_{TH}$. (With a fixed finite $V_{DD}$, increasing a passive resistor $R_D$ without bound would eventually drive $M_3$ and $M_4$ into triode; replacing $R_D$ by an ideal current-source load keeps them in saturation while leaving the output common-mode level undefined, so a real design requires common-mode feedback; this does not affect the differential offset.)
 
 ### Result
 
 $$|V_{OS,in}| = \Delta V_{TH}\,\frac{g_{m3}r_{O3}}{1 + g_{m3}r_{O3}}\cdot\frac{1}{g_{m1}r_{O1}} \approx \frac{\Delta V_{TH}}{g_{m1}r_{O1}},$$
 
-independent of $R_D$. The cascode threshold mismatch moves the drains of the input devices apart by about $\Delta V_{TH}$, and channel-length modulation turns this into an input offset reduced by the intrinsic gain $g_{m1}r_{O1}$. As $R_D \to \infty$ the input-referred offset is unchanged; the gain rises to $g_{m1}r_{O1}(1 + g_{m3}r_{O3})$ and the output offset rises to about $g_{m3}r_{O3}\Delta V_{TH}$.
+independent of $R_D$. The cascode threshold mismatch moves the drains of the input devices apart by about $\Delta V_{TH}$, and channel-length modulation turns this into an input offset reduced by the intrinsic gain $g_{m1}r_{O1}$. As $R_D \to \infty$ the input-referred offset is unchanged; the gain rises to $g_{m1}r_{O1}(1 + g_{m3}r_{O3})$ and the output offset rises to $g_{m3}r_{O3}\Delta V_{TH}$.
 
 **Common mistake.** Claiming the offset is zero because "a cascode cannot change the current". That holds only for $\lambda = 0$; with $\lambda \neq 0$ the shifted drain voltage changes the input device's current, and the input must compensate by $\Delta V_S/(g_{m1}r_{O1})$.
 

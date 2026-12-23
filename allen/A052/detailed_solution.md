@@ -4,7 +4,7 @@ Compute the three building blocks of the gate capacitance (gate-to-channel oxide
 
 ### Step 1 — Building-block capacitances
 
-With $W_{eff}=W=5\ \mu$m and $L_{eff}=L=1\ \mu$m:
+With $W_{eff}=W=5\ \mu\mathrm{m}$ and $L_{eff}=L=1\ \mu\mathrm{m}$:
 
 $$
 \begin{aligned}
@@ -29,7 +29,7 @@ $$
 The inversion layer shields the bulk from the gate, so $C_2$ no longer appears in $C_{GB}$. The channel is pinched off at the drain end and connected to the source; the channel charge then depends on $v_{GS}$ only, and the standard result assigns $\tfrac23$ of $C_2$ to the source and none to the drain:
 
 $$
-C_{GS}=C_1+\tfrac23C_2=1.10+\tfrac23(12.35)=9.33\ \mathrm{fF},\qquad C_{GD}=C_3=1.10\ \mathrm{fF},\qquad C_{GB}=2C_5=0.70\ \mathrm{fF}.
+C_{GS}=C_1+\tfrac23C_2=1.10+\tfrac23(12.35)\approx9.33\ \mathrm{fF},\qquad C_{GD}=C_3=1.10\ \mathrm{fF},\qquad C_{GB}=2C_5=0.70\ \mathrm{fF}.
 $$
 
 ### Step 4 — Nonsaturation and summary
@@ -37,7 +37,7 @@ $$
 The channel extends from source to drain, and for small $v_{DS}$ its charge is shared equally by the two ends, so $C_2$ is split in half:
 
 $$
-C_{GS}=C_{GD}=C_1+\tfrac12C_2=1.10+6.175=7.28\ \mathrm{fF},\qquad C_{GB}=2C_5=0.70\ \mathrm{fF}.
+C_{GS}=C_{GD}=C_1+\tfrac12C_2=1.10+6.175=7.275\ \mathrm{fF}\approx7.28\ \mathrm{fF},\qquad C_{GB}=2C_5=0.70\ \mathrm{fF}.
 $$
 
 | Region | $C_{GB}$ (fF) | $C_{GS}$ (fF) | $C_{GD}$ (fF) |
@@ -46,4 +46,4 @@ $$
 | Saturation | 0.70 | 9.33 | 1.10 |
 | Nonsaturation | 0.70 | 7.28 | 7.28 |
 
-The total gate capacitance is 15.25 fF when off and in nonsaturation, but 11.13 fF in saturation: there the channel charge varies with $v_{GS}$ as only $\tfrac23$ of $C_2$, and the drain-side remainder of the channel is pinched off. The regions differ mainly in which terminal the channel-area capacitance $C_2$ is attached to.
+The total gate capacitance is $15.25\ \mathrm{fF}$ when off and in nonsaturation (summing the unrounded $7.275\ \mathrm{fF}$ values in nonsaturation), but about $11.13\ \mathrm{fF}$ in saturation: because the channel tapers to pinch-off at the drain end, the total channel charge varies with $v_{GS}$ at only $\tfrac23$ of $C_2$. The regions differ mainly in which terminal the channel-area capacitance $C_2$ is attached to.

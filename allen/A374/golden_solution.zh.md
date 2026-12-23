@@ -1,7 +1,11 @@
-$V_{OH} \approx 2.43$ V，$V_{OL} = V_{SS} = -2.5$ V，$A_v(0) \approx 3300$ V/V，$V_{in}(\min) \approx 1.5$ mV，$p_1 = -6.75\times10^6$ rad/s（1.07 MHz），$p_2 = -4.21\times10^6$ rad/s（0.67 MHz）。
+$V_{OH} \approx 2.43$ V，$V_{OL} = V_{SS} = -2.5$ V，$A_v(0) \approx 3300$ V/V，$V_{in}(\min) \approx 1.49$ mV（$\approx 1.5$ mV），$p_1 = -6.75\times10^6$ rad/s（1.07 MHz），$p_2 = -4.21\times10^6$ rad/s（0.67 MHz）。
 
-- $V_{OH}$：M6 处于线性区，$V_{SG6} = 2.5$ V，M7 吸收 $I_7 = 234\ \mu$A：$V_{OH} = V_{DD} - (V_{DD}-V_{G6}-|V_{TP}|)\left[1-\sqrt{1-\dfrac{2I_7}{\beta_6(V_{DD}-V_{G6}-|V_{TP}|)^2}}\right]$，其中 $\beta_6 = 50\times38 = 1900\ \mu\mathrm{A/V^2}$：$2.5 - 1.8\,[1-\sqrt{1-0.0760}] = 2.5 - 0.070 = 2.43$ V。
-- $V_{OL}$：M6 截止，M7 将输出拉到 $V_{SS} = -2.5$ V。
-- 增益：$g_{m1} = \sqrt{2\cdot110\cdot3\cdot15}\ \mu\mathrm{S} = 99.5\ \mu$S，$g_{ds2}+g_{ds4} = 15\ \mu\mathrm{A}(0.04+0.05) = 1.35\ \mu$S → 第一级 73.7；$g_{m6} = \sqrt{2\cdot50\cdot38\cdot234}\ \mu\mathrm{S} = 943\ \mu$S，$g_{ds6}+g_{ds7} = 234\ \mu\mathrm{A}(0.09) = 21.1\ \mu$S → 第二级 44.8；$A_v(0) \approx 3300$。
-- $V_{in}(\min) = (2.43+2.5)/3300 \approx 1.49$ mV。
-- $p_1 = -(g_{ds2}+g_{ds4})/C_I = -1.35\ \mu\mathrm{S}/0.2\ \mathrm{pF} = -6.75\times10^6$ rad/s；$p_2 = -(g_{ds6}+g_{ds7})/C_{II} = -21.06\ \mu\mathrm{S}/5\ \mathrm{pF} = -4.21\times10^6$ rad/s。
+- $V_{OH}$：M6 处于线性区，$V_{SG6} = 2.5$ V，提供由 M7 吸收的电流 $I_7 = 234\ \mu$A：$V_{OH} = V_{DD} - (V_{DD}-V_{G6}-|V_{TP}|)\left[1-\sqrt{1-\dfrac{2I_7}{\beta_6(V_{DD}-V_{G6}-|V_{TP}|)^2}}\right]$，其中 $\beta_6 = (50\ \mu\mathrm{A/V^2})(38) = 1900\ \mu\mathrm{A/V^2}$：$2.5 - 1.8\,[1-\sqrt{1-0.0760}] = 2.5 - 0.070 = 2.43$ V（采用镜像比 $I_7 = 30\ \mu\mathrm{A}\times 35/4.5 = 233.3\ \mu$A 同样得 $2.43$ V）。
+- $V_{OL}$：M6 截止；无直流负载电流，M7 将输出拉到 $V_{SS} = -2.5$ V。
+- 增益：$I_{D1}=I_{D2}=I_{D4}=15\ \mu$A，得 $g_{m1} = \sqrt{2(110\ \mu\mathrm{A/V^2})(3)(15\ \mu\mathrm{A})} = 99.5\ \mu$S，$g_{ds2}+g_{ds4} = (15\ \mu\mathrm{A})(0.04+0.05)\ \mathrm{V^{-1}} = 1.35\ \mu$S → 第一级 $A_{v1} = -73.7$ V/V；$I_{D6}=I_{D7}=234\ \mu$A，得 $g_{m6} = \sqrt{2(50\ \mu\mathrm{A/V^2})(38)(234\ \mu\mathrm{A})} = 943\ \mu$S，$g_{ds6}+g_{ds7} = (234\ \mu\mathrm{A})(0.09\ \mathrm{V^{-1}}) = 21.06\ \mu$S → 第二级 $A_{v2} = -44.8$ V/V；总直流增益 $A_v(0) = A_{v1}A_{v2} \approx 3300$ V/V。
+- $V_{in}(\min) = (V_{OH}-V_{OL})/A_v(0) = (2.43+2.5)/3300 \approx 1.49$ mV（$\approx 1.5$ mV）。
+- $p_1 = -(g_{ds2}+g_{ds4})/C_I = -1.35\ \mu\mathrm{S}/0.2\ \mathrm{pF} = -6.75\times10^6$ rad/s（1.07 MHz）；$p_2 = -(g_{ds6}+g_{ds7})/C_{II} = -21.06\ \mu\mathrm{S}/5\ \mathrm{pF} = -4.21\times10^6$ rad/s（0.67 MHz）。
+
+## 评分说明
+
++2：在标准简化手算模型下六个物理量全部正确：$V_{OH}$ = 2.42–2.44 V，$V_{OL} = -2.5$ V，增益、输入分辨率与两个极点均在 ±5 % 以内（$A_v(0)$ = 3130–3470 V/V，$V_{in}(\min)$ = 1.42–1.57 mV，$|p_1|$ = 6.41–7.09 Mrad/s 或 1.02–1.13 MHz，$|p_2|$ = 4.00–4.42 Mrad/s 或 0.64–0.70 MHz）。极点写带负号的左半平面值或正值幅值、单位用 rad/s 或 Hz 只要标注清楚均可；采用镜像比 $I_7 = 30\ \mu\mathrm{A}\times(35/4.5) = 233.3\ \mu$A 或线性区一次近似 $V_{SD6} \approx I_7/[\beta_6(V_{SG6}-|V_{TP}|)]$（得 $V_{OH} \approx 2.43$ V）同样可得满分。在 $g_m$、$g_{ds}$ 及/或电流镜中自洽地保留 $(1+\lambda V_{DS})$ 因子同样可给 +2，即便此时小信号结果会偏离简化模型的 ±5 % 区间（例如 $A_v(0) \approx 4200\text{–}4400$ V/V，$V_{in}(\min) \approx 1.1\text{–}1.2$ mV，$|p_1| \approx 6.3\text{–}6.4$ Mrad/s，$|p_2| \approx 3.8\text{–}4.0$ Mrad/s）。+1：模型与工作区判断正确，仅有一个物理量因孤立算术或舍入失误出错（或将 $V_{OH}$ 直接取为 $V_{DD} = 2.5$ V 而其余五个量正确）。0：约一半物理量正确（例如增益与极点正确，但未计算而直接取 $V_{OH} = V_{DD}$ 且 $V_{OL}$ 或 $V_{in}(\min)$ 错误）。−1：仅有一两个物理量正确，跨级存在多处公式或参数代入错误，但未出现下述严重概念性错误。−2（作为事实断言）：用 $g_m$ 而非输出电导计算极点，增益公式代入错误电流（例如第一级 $g_m$ 或 $g_{ds}$ 误用 $30\ \mu$A 而非 $15\ \mu$A），混淆两级对应的电容（$C_I$ 与 $C_{II}$ 对调），或混淆 rad/s 与 Hz 导致极点相差 $2\pi$ 且未加标注。

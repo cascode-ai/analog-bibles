@@ -1,19 +1,19 @@
 # 详细步骤 - R470
 
-**思路。** 用短路输出电流（short-circuit output current）来分析。对每一半电路，求出从输入到输出电流的总信号跨导 $G_m$（慢速通路加快速通路，两者同相），以及该半电路中每个晶体管送到同一输出节点的总噪声电流。输入参考噪声等于输出噪声电流除以 $G_m$ 后再平方，并对两个独立的半边电路乘以因子 2。
+**思路。** 用短路输出电流（short-circuit output current）来分析。对每一半电路，求出半边电路的总信号跨导 $G_m = i_{sc,out1}/(v_{in}/2)$（慢速通路加快速通路，两者同相；它也等于差分总跨导 $(i_{sc,out1} - i_{sc,out2})/v_{in}$），以及该半电路中每个晶体管针对差分输出 $V_{out1} - V_{out2}$ 等效送到 $V_{out1}$ 的噪声电流。将单侧输出噪声电流谱密度除以 $G_m^2$ 再乘以因子 2（对应两个独立的匹配半边电路），即得输入参考热噪声电压谱密度。
 
 ### 第 1 步 — 信号跨导
 
-令 $R_1 = r_{O1}\parallel r_{O3}$，即 X（和 Y）处的电阻。对于差分输入（$\pm v_{in}/2$），两个尾电流节点都是虚地（virtual ground），注入 $V_{out1}$ 的电流是以下两项之和：
+记上方输入端（接 $M_1$ 和 $M_1'$ 栅极）为 $V_{in1}$，下方输入端（接 $M_2$ 和 $M_2'$ 栅极）为 $V_{in2}$，$M_1$/$M_3$ 漏极（$M_5$ 栅极）为节点 X，对称侧 $M_2$/$M_4$ 漏极（$M_6$ 栅极）为节点 Y。令 $R_1 = r_{O1}\parallel r_{O3}$ 为节点 X（和 Y）处的小信号电阻。对于差分输入（$v_{in1} = +v_{in}/2$，$v_{in2} = -v_{in}/2$），两个尾电流节点都是交流虚地（virtual ground，因此 $M_1$/$M_2$ 和 $M_1'$/$M_2'$ 的体效应均属纯共模，不影响差分量），注入 $V_{out1}$ 的短路电流是以下两项之和：
 
-- **慢速通路：** X 变化 $-g_{m1}R_1\,v_{in}/2$，因此 $M_5$ 从 $V_{out1}$ 抽取的电流**减少** $g_{m5}g_{m1}R_1\,v_{in}/2$，即它注入 $g_{m1}g_{m5}R_1\,v_{in}/2$；
-- **快速通路：** $M_2'$（栅极电压为 $-v_{in}/2$，漏极交叉连接到 $V_{out1}$）注入 $g_{m1'}\,v_{in}/2$。
+- **慢速通路：** $M_1$（PMOS，栅极电压 $+v_{in}/2$）从节点 X 抽取电流 $g_{m1}\,v_{in}/2$，使节点 X 变化 $v_X = -g_{m1}R_1\,v_{in}/2$；因此 $M_5$（NMOS）从 $V_{out1}$ 抽取的电流**减少** $g_{m5}g_{m1}R_1\,v_{in}/2$，即向 $V_{out1}$ 注入 $+g_{m1}g_{m5}R_1\,v_{in}/2$；
+- **快速通路：** $M_2'$（PMOS，栅极电压为 $-v_{in}/2$，漏极交叉连接到 $V_{out1}$，且由匹配得 $g_{m2'} = g_{m1'}$）向 $V_{out1}$ 注入 $+g_{m1'}\,v_{in}/2$。
 
-两者同相相加，因此每一半电路的跨导为
+两者同相相加，得 $i_{sc,out1} = (g_{m1}g_{m5}R_1 + g_{m1'})\,v_{in}/2$ 且 $i_{sc,out2} = -i_{sc,out1}$。因此半边电路（亦即差分）跨导为
 
-$$G_m = g_{m1}g_{m5}R_1 + g_{m1'} ,$$
+$$G_m = \frac{i_{sc,out1}}{v_{in}/2} = \frac{i_{sc,out1} - i_{sc,out2}}{v_{in}} = g_{m1}g_{m5}R_1 + g_{m1'},$$
 
-而取 $R_{out} = r_{O5}\parallel r_{O7}\parallel r_{O1'}$，差模增益（differential gain）为 $G_mR_{out}$。
+而取 $R_{out} = r_{O5}\parallel r_{O7}\parallel r_{O1'}$（利用 $r_{O2'} = r_{O1'}$），有 $v_{out1} = G_m R_{out}\,(v_{in}/2)$、$v_{out2} = -G_m R_{out}\,(v_{in}/2)$，故差模电压增益（differential voltage gain）为 $A_v = (v_{out1} - v_{out2})/v_{in} = G_m R_{out}$。
 
 ### 第 2 步 — 各噪声源及其到达 $V_{out1}$ 的方式
 
@@ -23,7 +23,7 @@ $$\overline{I_{n,direct}^2} = 4kT\gamma\,(g_{m5} + g_{m7} + g_{m1'}).$$
 
 （$M_2'$ 的噪声中两个快速差分对器件所共有的部分在差分输出中相互抵消，而差分部分把快速通路的尾电流节点视为虚地，因此对 $v_{out1} - v_{out2}$ 的净效果相当于其全部噪声电流都流入了 $V_{out1}$。）
 
-**节点 X 处（经慢速通路）。** $M_1$（对差分量而言其源极位于虚地）和 $M_3$ 向 X 注入 $4kT\gamma(g_{m1} + g_{m3})$，在 X 处产生 $I_{nX}R_1$，$M_5$ 再把它转换为输出电流 $g_{m5}R_1I_{nX}$：
+**节点 X 处（经慢速通路）。** 基于同样的共模/差模分解，$M_1$ 噪声的差分量把慢速通路的尾电流节点视为虚地，因此就差分输出而言，$M_1$ 和 $M_3$ 等效地向节点 X 注入 $4kT\gamma(g_{m1} + g_{m3})$，在 X 处产生 $I_{nX}R_1$，$M_5$ 再把它转换为输出电流 $g_{m5}R_1I_{nX}$：
 
 $$\overline{I_{n,via\,X}^2} = 4kT\gamma\,(g_{m1} + g_{m3})\,(g_{m5}R_1)^2 .$$
 
@@ -48,7 +48,8 @@ $$\overline{V_{n,out}^2} = 2\,\overline{I_{n,out1}^2}\,R_{out}^2 .$$
 $$
 \begin{aligned}
 \overline{V_{n,in}^2} &= \frac{2\,\overline{I_{n,out1}^2}\,R_{out}^2}{G_m^2R_{out}^2} = \frac{2\,\overline{I_{n,out1}^2}}{G_m^2}\\
-&= \frac{8kT\gamma\left[(g_{m1} + g_{m3})(g_{m5}R_1)^2 + g_{m1'} + g_{m5} + g_{m7}\right]}{\left(g_{m1}g_{m5}R_1 + g_{m1'}\right)^2}, \qquad R_1 = r_{O1}\parallel r_{O3}.
+&= \frac{8kT\gamma\left[(g_{m1} + g_{m3})(g_{m5}R_1)^2 + g_{m1'} + g_{m5} + g_{m7}\right]}{\left(g_{m1}g_{m5}R_1 + g_{m1'}\right)^2}\\
+&= \frac{16}{3}kT\,\frac{(g_{m1} + g_{m3})(g_{m5}R_1)^2 + g_{m1'} + g_{m5} + g_{m7}}{\left(g_{m1}g_{m5}R_1 + g_{m1'}\right)^2}, \qquad R_1 = r_{O1}\parallel r_{O3}.
 \end{aligned}
 $$
 
@@ -62,9 +63,9 @@ $$\overline{V_{n,in}^2} \approx 8kT\gamma\left[\frac{g_{m1} + g_{m3}}{g_{m1}^2} 
 
 ### 结果
 
-$$\overline{V_{n,in}^2} = \frac{8kT\gamma\left[(g_{m1} + g_{m3})(g_{m5}R_1)^2 + g_{m1'} + g_{m5} + g_{m7}\right]}{\left(g_{m1}g_{m5}R_1 + g_{m1'}\right)^2}, \qquad R_1 = r_{O1}\parallel r_{O3},\ \gamma = \tfrac23,$$
+$$\overline{V_{n,in}^2} = \frac{8kT\gamma\left[(g_{m1} + g_{m3})(g_{m5}R_1)^2 + g_{m1'} + g_{m5} + g_{m7}\right]}{\left(g_{m1}g_{m5}R_1 + g_{m1'}\right)^2} = \frac{16}{3}kT\,\frac{(g_{m1} + g_{m3})(g_{m5}R_1)^2 + g_{m1'} + g_{m5} + g_{m7}}{\left(g_{m1}g_{m5}R_1 + g_{m1'}\right)^2}, \qquad R_1 = r_{O1}\parallel r_{O3},\ \gamma = \tfrac23,$$
 
-当 $g_{m1}g_{m5}R_1 \gg g_{m1'}$ 时，它简化为 $\approx 8kT\gamma\left[\dfrac{g_{m1} + g_{m3}}{g_{m1}^2} + \dfrac{g_{m1'} + g_{m5} + g_{m7}}{(g_{m1}g_{m5}R_1)^2}\right]$。尾电流源只贡献共模噪声。
+当 $g_{m1}g_{m5}R_1 \gg g_{m1'}$ 时，它简化为 $\approx 8kT\gamma\left[\dfrac{g_{m1} + g_{m3}}{g_{m1}^2} + \dfrac{g_{m1'} + g_{m5} + g_{m7}}{(g_{m1}g_{m5}R_1)^2}\right] = \dfrac{16}{3}kT\left[\dfrac{g_{m1} + g_{m3}}{g_{m1}^2} + \dfrac{g_{m1'} + g_{m5} + g_{m7}}{(g_{m1}g_{m5}R_1)^2}\right]$。尾电流源只贡献共模噪声。
 
 **常见错误。** 使用 $G_m = g_{m1}g_{m5}R_1 - g_{m1'}$。漏极的交叉连接使快速通路同相相加。
 

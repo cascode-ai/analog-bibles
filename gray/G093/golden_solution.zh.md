@@ -1,5 +1,9 @@
-$R \approx 90$ kΩ（89.8 kΩ）；最小 $W/L = 10$。
+$R \approx 90$ kΩ（89.8 kΩ）；最小 $W/L = 10$（严格为 $W/L > 10$）。
 
-- KVL：$V_{GS2} = V_{GS1} - I_{IN}R$。由于两器件相同且处于弱反型区，$I_{OUT} = I_{IN}\exp\!\left(-\dfrac{I_{IN}R}{nV_T}\right)$。
-- $R = \dfrac{nV_T}{I_{IN}}\ln\dfrac{I_{IN}}{I_{OUT}} = \dfrac{1.5\times26\ \mathrm{mV}}{1\ \mu\mathrm{A}}\ln10 = 89.8$ kΩ。
-- 弱反型要求 $V_{GS} - V_t = nV_T\ln[I_D/((W/L)I_t)] < 0$，即 $W/L > I_D/I_t$：$M_1$（1 µA）需要 $W/L > 10$，$M_2$（0.1 µA）需要 $W/L > 1$。由于两晶体管相同，$W/L \ge 10$。
+- KVL：$V_{GS2} = V_{GS1} - I_{IN}R$（由于 $I_{G1} = I_{G2} = 0$，$I_{IN}$ 全部流经 $R$ 和 $M_1$）。两器件相同且处于弱反型区（$V_{DS} > 3V_T = 78$ mV），故 $I_{OUT} = I_{IN}\exp\!\left(-\dfrac{I_{IN}R}{nV_T}\right)$。
+- $R = \dfrac{nV_T}{I_{IN}}\ln\dfrac{I_{IN}}{I_{OUT}} = \dfrac{1.5\times26\ \mathrm{mV}}{1\ \mu\mathrm{A}}\ln10 = 39\ \mathrm{k\Omega}\times\ln 10 \approx 89.8$ kΩ（电阻压降 $I_{IN}R \approx 89.8$ mV）。对 $M_1$，在典型阈值电压 $V_t$ 下 $V_{DS1} = V_{GS2} = V_{GS1} - 89.8$ mV 远大于 $3V_T = 78$ mV；对 $M_2$，则要求外部输出偏置满足 $V_{DS2} > 3V_T = 78$ mV。
+- 弱反型要求 $V_{GS} - V_t = nV_T\ln[I_D/((W/L)I_t)] < 0$，即 $W/L > I_D/I_t$：$M_1$（$I_{D1} = 1$ µA）需要 $W/L > 10$，$M_2$（$I_{D2} = 0.1$ µA）需要 $W/L > 1$。由于两晶体管相同，两管同时处于弱反型区需满足 $W/L > 10$，由此得到边界最小值 $(W/L)_{\min} = 10$。
+
+## 评分说明
+
++2：$R$ 在 88–91 kΩ 范围内，且最小 $W/L = 10$（或写为 $W/L > 10$，由 $M_1$ 决定）。+1：$R$ 与 $W/L$ 均正确但论证不够严谨，或仅存在单一轻微算术失误导致数值略超出容差范围。0：$R$ 正确但最小 $W/L$ 错给为 1（仅考虑 $M_2$）或缺失；或最小 $W/L = 10$ 正确但 $R$ 缺失或因非概念性算术失误而错误。−2（作为事实断言）：误用强反型平方律公式，求 $R$ 时漏掉因子 $n$（例如得约 $59.9$ kΩ）或用 $\log_{10}$ 代替 $\ln$（例如得 $39$ kΩ），或将指数符号取反导致 $I_{OUT} > I_{IN}$。

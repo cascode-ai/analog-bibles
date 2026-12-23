@@ -44,9 +44,9 @@
 <circle cx="154.45070248248228" cy="168.75" r="4" fill="white" stroke="#1565c0" stroke-width="2"/>
 <circle cx="310.54929751751774" cy="168.75" r="4" fill="white" stroke="#1565c0" stroke-width="2"/>
 <circle cx="232.5" cy="248.75" r="4" fill="white" stroke="#1565c0" stroke-width="2"/>
-<text x="154.45070248248228" y="156.75" fill="#1565c0" text-anchor="middle" font-size="14">28.1 mW, 41°</text>
-<text x="310.54929751751774" y="156.75" fill="#1565c0" text-anchor="middle" font-size="14">139°</text>
-<text x="223.5" y="253.75" fill="#1565c0" text-anchor="end" font-size="14">20.1 mW</text>
+<text x="154.45070248248228" y="156.75" fill="#1565c0" text-anchor="middle" font-size="14">28.1 mW, 40.7°</text>
+<text x="310.54929751751774" y="156.75" fill="#1565c0" text-anchor="middle" font-size="14">139.3°</text>
+<text x="219" y="258" fill="#1565c0" text-anchor="end" font-size="14">20.1 mW</text>
 <circle cx="232.5" cy="180" r="4" fill="white" stroke="#ad3c00" stroke-width="2"/>
 <text x="232.5" y="200" fill="#ad3c00" text-anchor="middle" font-size="14">27 mW</text>
 <circle cx="232.5" cy="270" r="4" fill="white" stroke="#087f5b" stroke-width="2"/>

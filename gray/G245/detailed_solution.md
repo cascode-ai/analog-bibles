@@ -26,8 +26,8 @@ $$
 
 | Segment | $a_k$ | $T_k=a_kf$ | $A_k$ |
 |---|---|---|---|
-| 1, $\lvert S_o\rvert<7$ V | 50,000 | 5 | 8333 |
-| 2, $7<\lvert S_o\rvert<15$ V | 20,000 | 2 | 6667 |
+| 1, $\lvert S_o\rvert<7$ V | 50,000 | 5 | $50{,}000/6 \approx 8333$ |
+| 2, $7<\lvert S_o\rvert<15$ V | 20,000 | 2 | $20{,}000/3 \approx 6667$ |
 | 3, $\lvert S_o\rvert=15$ V | 0 | 0 | 0 |
 
 In saturation $a_3=0$, the loop gain vanishes and feedback cannot restore any slope.
@@ -44,7 +44,7 @@ $$
 S_{i2}=0.54\ \mathrm{mV}+(10^{-4})(15\ \mathrm V)=0.54+1.50=2.04\ \mathrm{mV}.
 $$
 
-As a check, segment 2 spans $8\ \mathrm V/6667=1.20$ mV, and $0.84+1.20=2.04$ mV.
+As a check, segment 2 spans $8\ \mathrm V/(20{,}000/3)=1.20$ mV, and $0.84+1.20=2.04$ mV.
 
 ### Step 4 — Overall characteristic
 
@@ -53,13 +53,13 @@ By odd symmetry,
 $$
 S_o=\begin{cases}
 8333\,S_i, & |S_i|\le0.84\ \mathrm{mV},\\
-\pm\left[7\ \mathrm V+6667\,(|S_i|-0.84\ \mathrm{mV})\right], & 0.84\le|S_i|\le2.04\ \mathrm{mV},\\
+\pm\left[7\ \mathrm V+6667\,(|S_i|-0.84\ \mathrm{mV})\right], & 0.84\ \mathrm{mV}\le|S_i|\le2.04\ \mathrm{mV},\\
 \pm15\ \mathrm V, & |S_i|\ge2.04\ \mathrm{mV},
 \end{cases}
 $$
 
-with the sign of $S_i$.
+with the sign of $S_i$ (using $A_1 = 50{,}000/6 \approx 8333$ and $A_2 = 20{,}000/3 \approx 6667$).
 
-![Closed-loop output versus input with breakpoints at 0.84 mV and 2.04 mV, and the open-loop characteristic for comparison](/q/G245/solution-curves.svg)
+![Closed-loop output versus input with breakpoints at ±0.84 mV and ±2.04 mV, and the open-loop characteristic for comparison](/q/G245/solution-curves.svg)
 
-The characteristic keeps the three-segment shape and the same ±15 V limit. Feedback reduces the slope ratio from $a_1/a_2=2.5$ to $A_1/A_2=1.25$, but with loop gains of only 5 and 2 the closed-loop slopes remain well short of $1/f=10{,}000$ and the change of slope stays clearly visible.
+The characteristic keeps the three-segment shape and the same ±15 V limit. Feedback halves the slope ratio from $a_1/a_2=2.5$ to $A_1/A_2=1.25$ and cuts the relative slope drop $(a_1-a_2)/a_1$ by a factor of $1+T_2=3$ (from $60\%$ to $20\%$), but with loop gains of only 5 and 2 the closed-loop slopes remain well short of $1/f=10{,}000$ and the change of slope stays clearly visible.

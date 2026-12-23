@@ -60,10 +60,10 @@ $$\Delta V_{out} \approx \frac{-0.1 - 0.1}{0.3\ \mathrm{V^{-1}}} = -0.67\ \mathr
 
 ### 第 4 步 — 实际电压余度下的后果：增益崩溃
 
-取标称值 $V_{DD} = 1.8$ V、$V_{out} = 0.9$ V，$V_{ov1} = V_{ov2} = 0.2$ V，求解同样的方程（必要时采用线性区公式）得：
+取标称值 $V_{DD} = 1.8$ V、$V_{out} = 0.9$ V，$V_{ov1} = V_{ov2} = 0.2$ V，并沿用第 3 步的 $\pm10\ \%$ 偏斜与 $\lambda_n = 0.1\ \mathrm{V^{-1}}$、$\lambda_p = 0.2\ \mathrm{V^{-1}}$，求解连续的 Level-1 方程（线性区采用 $I_D = K(V_{ov}V_{DS} - \frac12V_{DS}^2)(1 + \lambda V_{DS})$）得：
 
-- **FS：** $V_{out} = 0.17$ V $< V_{ov1}$，因此 $M_1$ 处于线性区；增益降至标称值的约 15 %，输入参考噪声上升（约 +18 %），因为 $g_{m1}$ 急剧下降。
-- **SF：** $V_{SD2} = 0.18$ V $< V_{ov2}$，因此 $M_2$ 处于线性区；增益降至标称值的约 23 %。
+- **FS：** $V_{out} = 0.175$ V $< V_{ov1}$，因此 $M_1$ 处于线性区；增益降至标称值的约 15 %。由于 $g_{m1}$ 下降而 $M_1$ 在线性区的沟道热噪声电流依然很高（长沟道线性区热噪声 $\overline{I_n^2} = 4kT\cdot\frac23 g_{d0}\frac{1+\alpha+\alpha^2}{1+\alpha}$，其中 $\alpha = 1 - V_{DS}/V_{ov}$、$g_{d0} = KV_{ov}(1+\lambda V_{DS})$，在夹断与 $V_{DS}=0$ 时的 $4kT g_{d0}$ 之间连续过渡），输入参考噪声上升约 **+27 %**（若在线性区仍沿用饱和公式 $4kT\gamma g_m$，如 SPICE Level 1 所为，则给出约 +18 %）。
+- **SF：** $V_{SD2} = 0.183$ V $< V_{ov2}$，因此 $M_2$ 处于线性区；增益降至标称值的约 23 %，输入参考噪声也略有上升（按线性区沟道噪声模型约 **+5 %**，且随着 $M_2$ 进一步深入线性区，其热噪声趋近 $4kT g_{d02}$ 而 $g_{m1}$ 减小，噪声增幅会更快增大）。
 
 因此，该级采用固定 $V_{GS}$ 偏置时，在偏斜工艺角下并不稳健：输出工作点的不确定范围可达电源电压的很大一部分。实际中必须由反馈来设定输出电平，例如在差分结构中采用共模反馈（common-mode feedback）；或者用电流来偏置该级。
 
@@ -75,9 +75,13 @@ $$\Delta\ln I = \delta_n + \lambda_n'\,\frac{\delta_p - \delta_n}{\lambda_n' + \
 
 这是一个加权平均，其中“更硬”的器件（$\lambda$ 较小）权重较大。对于 $\pm10\ \%$ 和 $\lambda_p = 2\lambda_n$：FS 下 $\Delta\ln I \approx (2\times0.1 - 0.1)/3 = +3.3\ \%$，SF 下为 $-3.3\ \%$（精确算例给出 $+1.8\ \%$ 和 $-3.7\ \%$）。
 
-**噪声。** $\overline{V_{n,in}^2} \propto 1/I$，且 $g_{m2}/g_{m1} = V_{ov1}/V_{ov2}$ 固定，因此在 FS 和 SF 下，噪声只随这一小的电流变化而变化：FS 下略低于标称值，SF 下略高于标称值（当 $\lambda_p > \lambda_n$ 时），总是介于 FF 和 SS 的值之间。
+**噪声。** $\overline{V_{n,in}^2} \propto 1/I$，且 $g_{m2}/g_{m1} = V_{ov1}/V_{ov2}$ 固定，因此在 FS 和 SF 下，噪声只随这一小的电流变化而变化：当 $\lambda_p' > \lambda_n'$ 时 FS 下略低于标称值、SF 下略高于标称值（若 $\lambda_n' > \lambda_p'$ 则符号相反，若 $\lambda_n' = \lambda_p'$ 则两角均略高于标称值），并且始终严格介于 FF 和 SS 的值之间。
 
-**增益。** 由 $g_{ds} = \lambda I/(1 + \lambda V_{DS})$，$|A_v| = (2/V_{ov1})/(\lambda_n' + \lambda_p')$，而偏移后的 $V_{DS}$ 值会使 $\lambda'$ 略有变化：在 $V_{DD} = 3$ V 的算例中，增益在 FS 下约高 5 %，在 SF 下约低 6 %，这是一个二阶效应。
+**增益。** 由 $g_{ds} = \lambda I/(1 + \lambda V_{DS}) = \lambda' I$，得 $|A_v| = (2/V_{ov1})/(\lambda_n' + \lambda_p')$，偏移后的 $V_{DS}$ 会使 $\lambda_n' + \lambda_p'$ 略有变化：由于 $\mathrm{d}(\lambda_n' + \lambda_p')/\mathrm{d}V_{out} = (\lambda_p')^2 - (\lambda_n')^2$，一阶上有
+
+$$\frac{\Delta|A_v|}{|A_v|} \approx -\frac{\Delta(\lambda_n' + \lambda_p')}{\lambda_n' + \lambda_p'} \approx \frac{\lambda_p' - \lambda_n'}{\lambda_p' + \lambda_n'}\,(\delta_n - \delta_p)$$
+
+（对于对称偏斜 $\delta_n = -\delta_p = \delta$，精确比值为 $|A_v|/|A_{v,\text{nom}}| = (1 - \delta^2)/(1 - r\delta)^2$，其中 $r = (\lambda_p' - \lambda_n')/(\lambda_p' + \lambda_n')$）。因此增益变化的符号取决于 $\lambda_p'$ 与 $\lambda_n'$ 的相对大小：在 $V_{DD} = 3$ V 的算例中（$\lambda_n = 0.1$、$\lambda_p = 0.2\ \mathrm{V^{-1}}$，故 $\lambda_p' > \lambda_n'$），增益在 FS 下约高 5 %，在 SF 下约低 6 %；若 $\lambda_n' > \lambda_p'$ 则符号相反；若 $\lambda_n' = \lambda_p'$ 则两个偏斜工艺角下均略微下降 $-\delta^2$（$\pm10\ \%$ 时为 −1.0 %）。与直流工作点的大幅偏移相比，这是一个较小的、与模型有关的效应。
 
 | 工艺角（$\pm10\ \%$，$V_{DD} = 3$ V） | $V_{out}$ | 电流 | 增益 | 噪声功率 |
 |---|---|---|---|---|
@@ -92,7 +96,7 @@ $$\Delta\ln I = \delta_n + \lambda_n'\,\frac{\delta_p - \delta_n}{\lambda_n' + \
 ### 结果
 
 - **FF 和 SS：** 两个电流都随 $\mu C_{ox}$ 缩放，输出电平保持不动。$g_{m1} \propto \mu C_{ox}$，$r_{O1}, r_{O2} \propto 1/\mu C_{ox}$，因此增益 $|A_v| = 2/[(\lambda_n + \lambda_p)V_{ov1}]$ **不变**；输入参考噪声功率按 $1/\mu C_{ox}$ 变化（FF 下较低，SS 下较高，比恒定电流时的依赖关系更强）；功耗按 $\mu C_{ox}$ 变化。
-- **FS 和 SF：** 两个固定 $V_{GS}$ 的器件要求不同的电流。输出直流电平移动约 $(\delta_p - \delta_n)/(\lambda_n + \lambda_p)$，对于 $\pm10\ \%$ 的偏斜约为 0.7 V：FS 下降低（$M_1$ 趋向线性区），SF 下升高（$M_2$ 趋向线性区）。在实际的电压余度下，会有一个器件离开饱和区，增益崩溃（在 FS 下，$M_1$ 进入线性区，$g_{m1}$ 下降，输入参考噪声也随之上升）。如果两个器件都保持饱和，电流会稳定在一个按 $\lambda$ 加权的折中值上；增益只略有变化（本例中 FS 下约 +5 %，SF 下约 −6 %），按 $1/I$ 变化的噪声也只略有变化（FS 下略低，SF 下略高，都介于 FF 与 SS 之间）。
+- **FS 和 SF：** 两个固定 $V_{GS}$ 的器件要求不同的电流。输出直流电平移动约 $(\delta_p - \delta_n)/(\lambda_n + \lambda_p)$，对于 $\pm10\ \%$ 的偏斜约为 0.7 V：FS 下降低（$M_1$ 趋向线性区），SF 下升高（$M_2$ 趋向线性区）。在实际的电压余度下，会有一个器件离开饱和区，增益崩溃，输入参考噪声也随之上升（FS 下 $M_1$ 进入线性区导致 $g_{m1}$ 下降，噪声上升最明显；SF 下 $M_2$ 进入线性区时噪声也会温和上升）。如果两个器件都保持饱和，电流会稳定在一个按 $\lambda'$ 加权的折中值上；增益与按 $1/I$ 变化的噪声都只略有变化，完整 $\lambda$ 模型下的变化符号由 $\lambda_p'$ 与 $\lambda_n'$ 的相对大小决定（如本例 $\lambda_p' > \lambda_n'$ 时，增益在 FS 下约 +5 %、SF 下约 −6 %，噪声在 FS 下略低、SF 下略高；若 $\lambda_n' > \lambda_p'$ 则相反），且饱和噪声始终介于 FF 与 SS 之间。
 
 **常见错误。** 在 FF 下 $g_m$ 增大时仍保持 $r_O$ 不变，从而断定增益随 $\mu C_{ox}$ 增大。在 $V_{GS}$ 固定时，电流随 $\mu C_{ox}$ 增大，因此 $r_O = 1/(\lambda I)$ 按同一因子减小。
 

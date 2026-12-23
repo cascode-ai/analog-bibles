@@ -4,7 +4,7 @@
 
 ### 第 1 步 — 两个电流之间的关系
 
-$M_1$ 的栅极位于 $R$ 的上端，其漏极（也就是 $M_2$ 的栅极）位于下端；两管源极都接地。由 KVL 得
+$M_1$ 的栅极位于 $R$ 的上端，其漏极（也就是 $M_2$ 的栅极）位于下端；两管源极都接地（因此均无体效应差异，阈值电压 $V_t$ 相同）。由 KVL 得
 
 $$
 V_{GS2}=V_{GS1}-I_{IN}R .
@@ -19,17 +19,17 @@ $$
 ### 第 2 步 — 所需的 $R$
 
 $$
-R=\frac{nV_T}{I_{IN}}\ln\frac{I_{IN}}{I_{OUT}}=\frac{(1.5)(26\ \mathrm{mV})}{1\ \mu\mathrm A}\ln10=(39\ \mathrm{k\Omega})(2.303)=89.8\ \mathrm{k\Omega}.
+R=\frac{nV_T}{I_{IN}}\ln\frac{I_{IN}}{I_{OUT}}=\frac{(1.5)(26\ \mathrm{mV})}{1\ \mu\mathrm A}\ln10=(39\ \mathrm{k\Omega})(2.3026)\approx89.8\ \mathrm{k\Omega}.
 $$
 
-电阻上的压降为 $I_{IN}R=89.8$ mV，即 $nV_T\ln10$，也就是弱反型电流变化十倍所需的栅压变化。$M_1$ 的 $V_{DS1}=V_{GS2}$，约为一个阈值电压，远大于 $3V_T=78$ mV，所以两个器件都满足指数律的适用条件。
+电阻上的压降为 $I_{IN}R\approx89.8$ mV，即 $nV_T\ln10$，也就是弱反型电流变化十倍所需的栅压变化。校验指数模型的适用条件 $V_{DS}>3V_T=78$ mV：对 $M_1$，$V_{DS1}=V_{GS2}=V_{GS1}-89.8$ mV（在弱反型边界 $W/L=10$ 处约为 $V_t-89.8$ mV），对于典型的 MOS 阈值电压（$V_t\gtrsim0.4$ V）远大于 $78$ mV，因此 $M_1$ 满足该条件；$M_2$ 的漏极是输出端，需由外部负载电路保证 $V_{DS2}>3V_T=78$ mV，使其同样适用该指数律。
 
 ### 第 3 步 — 最小 $W/L$
 
-将弱反型公式反解，得电流为 $I_D$ 时的过驱动电压：
+将弱反型公式反解，得漏极电流为 $I_D$ 时的 $V_{GS}-V_t$：
 
 $$
-V_{GS}-V_t=nV_T\ln\frac{I_D}{(W/L)I_t}<0\quad\Longleftrightarrow\quad\frac WL>\frac{I_D}{I_t}.
+V_{GS}-V_t=nV_T\ln\frac{I_D}{(W/L)I_t}<0\quad\Longleftrightarrow\quad\frac{W}{L}>\frac{I_D}{I_t}.
 $$
 
 | 器件 | $I_D$ | 所需 $W/L$ |
@@ -37,8 +37,10 @@ $$
 | $M_1$ | 1 µA | $>10$ |
 | $M_2$ | 0.1 µA | $>1$ |
 
-两个晶体管相同，所以由较大的电流决定下限：
+两个晶体管相同，因此较大的电流（$I_{D1}=I_{IN}$）给出更严格的要求 $W/L>10$，由此得到边界最小宽长比：
 
 $$
-\left(\frac WL\right)_{\min}=\frac{I_{IN}}{I_t}=\frac{1\ \mu\mathrm A}{0.1\ \mu\mathrm A}=10 .
+\left(\frac{W}{L}\right)_{\min}=\frac{I_{IN}}{I_t}=\frac{1\ \mu\mathrm A}{0.1\ \mu\mathrm A}=10 .
 $$
+
+当 $W/L=10$ 时，$M_1$ 恰好处于弱反型边界（$V_{GS1}=V_t$），而 $M_2$ 已深入弱反型区（$V_{GS2}=V_t-89.8\ \mathrm{mV}<V_t$）；取 $W/L>10$ 可使两管均严格工作在弱反型区（$V_{GS}-V_t<0$）。

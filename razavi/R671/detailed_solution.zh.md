@@ -50,7 +50,7 @@ $$g_m = \frac{2I_D}{V_{ov}} = \frac{2(1\ \mathrm{mA})}{0.1\ \mathrm{V}} = 20\ \m
 
 ### 结果
 
-$$R_{in} = \frac{1}{g_m} = 50\ \Omega\quad\text{(unchanged)}.$$
+$$R_{in} = \frac{1}{g_m} = 50\ \Omega\quad\text{（保持不变）}.$$
 
 在理想按比例缩小下，$g_m = \mu C_{ox}(W/L)(V_{GS} - V_{TH})$ 保持不变，因为 $C_{ox}$ 增大到 $\alpha$ 倍，而过驱动电压减小 $\alpha$ 倍（等价地，在 $g_m = 2I_D/V_{ov}$ 中，$I_D$ 减小 $\alpha$ 倍，$V_{ov}$ 也减小 $\alpha$ 倍）。输入阻抗仍为 50 Ω，而偏置电流和功耗都下降了。
 

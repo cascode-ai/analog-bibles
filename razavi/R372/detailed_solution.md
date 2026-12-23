@@ -26,7 +26,7 @@ V_X &= \frac{I_{n2} - g_{m1}v_{in} - I_{n1}}{g_{m2} + sC_X}.
 \end{aligned}
 $$
 
-### Step 3 — Current delivered to the output through $M_2$
+### Step 3 — Current through $M_2$ and output voltage
 
 The total current through $M_2$ from out to X is $I_2 = -g_{m2}V_X + I_{n2}$. Substituting $V_X$:
 
@@ -96,12 +96,14 @@ For $g_{m1} = g_{m2}$ this is $\omega = g_{m2}/C_X$, the pole of node X, normall
 
 ### Result
 
-$$\overline{V_{n,in}^2}(\omega) = 4kT\left(\frac{\gamma}{g_{m1}} + \frac{1}{g_{m1}^2R_D}\right) + \left(\frac{\omega C_X}{g_{m1}}\right)^2 4kT\left(\frac{\gamma}{g_{m2}} + \frac{1}{g_{m2}^2R_D}\right).$$
+$$\overline{V_{n,in}^2}(\omega) = 4kT\left(\frac{\gamma}{g_{m1}} + \frac{1}{g_{m1}^2R_D}\right) + \left(\frac{\omega C_X}{g_{m1}}\right)^2 4kT\left(\frac{\gamma}{g_{m2}} + \frac{1}{g_{m2}^2R_D}\right)$$
+
+(in $\mathrm{V^2/Hz}$, with $\omega = 2\pi f$).
 
 Equivalently: the $M_1$ term $4kT\gamma/g_{m1}$ is unchanged; $M_2$ contributes $4kT\gamma\,\omega^2C_X^2/(g_{m1}^2g_{m2})$; and the $R_D$ term $4kT/(g_{m1}^2R_D)$ is multiplied by $1 + \omega^2C_X^2/g_{m2}^2$. At low frequency $M_2$ contributes nothing; its noise (and the referred noise of $R_D$) rises as $\omega^2$ because $C_X$ opens a path for $M_2$'s noise current and reduces the signal gain.
 
 **Common mistake.** Declaring the cascode device noiseless at all frequencies. That holds only when X has no path to ac ground other than $M_2$; $C_X$ (and, in practice, $r_{O1}$) provides one.
 
-**Common mistake.** Dividing the output noise by the low-frequency gain $g_{m1}R_D$ instead of $g_{m1}R_Dg_{m2}/|g_{m2} + j\omega C_X|$. This misses the $\omega^2$ rise of the $R_D$ term and multiplies the $M_2$ term by $g_{m2}^2/(g_{m2}^2 + \omega^2C_X^2)$.
+**Common mistake.** Dividing the entire output noise by the low-frequency gain $g_{m1}R_D$ instead of $g_{m1}R_Dg_{m2}/|g_{m2} + j\omega C_X|$. This misses the $\omega^2$ rise of the $R_D$ term and multiplies both the $M_1$ and $M_2$ terms by $g_{m2}^2/(g_{m2}^2 + \omega^2C_X^2)$ (making $M_1$'s referred noise erroneously roll off and $M_2$'s saturate at high frequency).
 
 **Common mistake.** Concluding that $C_X$ *reduces* the noise because $M_1$'s output noise falls at high frequency. The signal falls by the same factor, so $M_1$'s input-referred noise is unchanged, while the other two terms grow.

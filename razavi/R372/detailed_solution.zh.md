@@ -26,7 +26,7 @@ V_X &= \frac{I_{n2} - g_{m1}v_{in} - I_{n1}}{g_{m2} + sC_X}.
 \end{aligned}
 $$
 
-### 第 3 步 — 经 $M_2$ 送到输出端的电流
+### 第 3 步 — 经 $M_2$ 的电流与输出电压
 
 流过 $M_2$（从 out 到 X）的总电流为 $I_2 = -g_{m2}V_X + I_{n2}$。代入 $V_X$：
 
@@ -96,12 +96,14 @@ $$\omega = \frac{g_{m1}}{C_X}\sqrt{\frac{A}{B}} .$$
 
 ### 结果
 
-$$\overline{V_{n,in}^2}(\omega) = 4kT\left(\frac{\gamma}{g_{m1}} + \frac{1}{g_{m1}^2R_D}\right) + \left(\frac{\omega C_X}{g_{m1}}\right)^2 4kT\left(\frac{\gamma}{g_{m2}} + \frac{1}{g_{m2}^2R_D}\right).$$
+$$\overline{V_{n,in}^2}(\omega) = 4kT\left(\frac{\gamma}{g_{m1}} + \frac{1}{g_{m1}^2R_D}\right) + \left(\frac{\omega C_X}{g_{m1}}\right)^2 4kT\left(\frac{\gamma}{g_{m2}} + \frac{1}{g_{m2}^2R_D}\right)$$
+
+（单位为 $\mathrm{V^2/Hz}$，其中 $\omega = 2\pi f$）。
 
 等价地说：$M_1$ 项 $4kT\gamma/g_{m1}$ 不变；$M_2$ 贡献 $4kT\gamma\,\omega^2C_X^2/(g_{m1}^2g_{m2})$；$R_D$ 项 $4kT/(g_{m1}^2R_D)$ 乘以 $1 + \omega^2C_X^2/g_{m2}^2$。低频时 $M_2$ 没有贡献；它的噪声（以及 $R_D$ 折算到输入端的噪声）按 $\omega^2$ 上升，因为 $C_X$ 为 $M_2$ 的噪声电流开辟了通路，并降低了信号增益。
 
 **常见错误。** 断言共源共栅器件在所有频率下都不产生噪声。这只在 X 点除 $M_2$ 外没有其他到交流地的通路时才成立；$C_X$（以及实际电路中的 $r_{O1}$）恰好提供了这样的通路。
 
-**常见错误。** 用低频增益 $g_{m1}R_D$ 而不是 $g_{m1}R_Dg_{m2}/|g_{m2} + j\omega C_X|$ 去除输出噪声。这样会漏掉 $R_D$ 项随 $\omega^2$ 的上升，并使 $M_2$ 项多乘了一个因子 $g_{m2}^2/(g_{m2}^2 + \omega^2C_X^2)$。
+**常见错误。** 用低频增益 $g_{m1}R_D$ 而不是 $g_{m1}R_Dg_{m2}/|g_{m2} + j\omega C_X|$ 去除整个输出噪声。这样会漏掉 $R_D$ 项随 $\omega^2$ 的上升，并使 $M_1$ 项和 $M_2$ 项都多乘了一个因子 $g_{m2}^2/(g_{m2}^2 + \omega^2C_X^2)$（导致高频下 $M_1$ 折算噪声虚假衰减、$M_2$ 噪声趋于饱和）。
 
 **常见错误。** 因为 $M_1$ 在输出端的噪声在高频时下降，就断定 $C_X$ 会**降低**噪声。信号也按相同的比例下降，因此 $M_1$ 的输入参考噪声不变，而另外两项会增大。

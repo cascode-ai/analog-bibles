@@ -16,7 +16,7 @@ $$
 i_D=\frac{K'W}{2L_i}\Big[F(V_{i-1})-F(V_i)\Big],\qquad F(V)=(V_G-V_T-V)^2,
 $$
 
-that is, $\dfrac{2L_i}{K'W}\,i_D=F(V_{i-1})-F(V_i)$. This form is the integral of the channel charge, $\int_{V_{i-1}}^{V_i}(V_G-V_T-V)\,dV$, between the two ends of the device.
+that is, $\dfrac{2L_i}{K'W}\,i_D=F(V_{i-1})-F(V_i)$. Equivalently, $\dfrac{L_i}{K'W}\,i_D=\int_{V_{i-1}}^{V_i}(V_G-V_T-V)\,dV=\tfrac12\big[F(V_{i-1})-F(V_i)\big]$, coming directly from integrating the channel inversion charge (proportional to $V_G-V_T-V$) between the two ends of the device.
 
 ### Step 2 — Sum over the series stack
 
@@ -36,7 +36,7 @@ which is the nonsaturation equation of a single transistor of width $W$ and leng
 
 ### Step 3 — Saturation and cutoff
 
-The lower devices cannot saturate while the stack conducts: device $i<n$ has $V_{GS,i}-V_T=V_G-V_{i-1}-V_T$ and $V_{DS,i}=V_i-V_{i-1}$, and since device $i+1$ conducts, $V_G-V_i>V_T$, so $V_{DS,i}<V_{GS,i}-V_T$. Only the top device M$n$ can saturate, when $V_G-V_D\le V_T$. Its channel is then pinched off at the drain end, and the drain-end term is replaced by zero, $F(V_n)\to0$. The same telescoping sum gives
+The lower devices cannot saturate while the stack conducts: device $i<n$ has $V_{GS,i}-V_T=V_G-V_{i-1}-V_T$ and $V_{DS,i}=V_i-V_{i-1}$, and since device $i+1$ conducts, $V_G-V_i>V_T$, so $V_{DS,i}<V_{GS,i}-V_T$. Only the top device M$n$ can saturate, when $V_G-V_D\le V_T$. Neglecting channel-length modulation ($\lambda=0$), its channel is pinched off at the drain end, and the drain-end term is replaced by zero, $F(V_n)\to0$. The same telescoping sum gives
 
 $$
 i_D=\frac{K'W}{2\sum L_i}(V_G-V_S-V_T)^2,
@@ -52,4 +52,4 @@ $$
 W_{eq}=W,\qquad L_{eq}=\sum_{i=1}^{n}L_i .
 $$
 
-Physically, the channels are joined end to end, so their lengths add while the width stays the same. The result requires a common $V_T$; with body effect, the upper devices, whose sources sit above $V_S$, would have higher thresholds and the telescoping would no longer be exact.
+Physically, the channels are joined end to end, so their lengths add while the width stays the same (preserving both the aspect ratio $W/\sum L_i$ and the total gate area $W\sum L_i$). The result requires a common $V_T$ and negligible channel-length modulation ($\lambda=0$); with body effect, the upper devices, whose sources sit above $V_S$, would have higher thresholds and the telescoping would no longer be exact.

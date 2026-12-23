@@ -1,5 +1,9 @@
-$A_{vd} = v_{out}/v_{in} \approx (g_mr_{ds})^2/3$；差分输出电阻 $\approx \tfrac23 g_mr_{ds}^2$（每个输出端对地为 $g_mr_{ds}^2/3$）。
+$A_{vd} = v_{out}/v_{in} \approx (g_m r_{ds})^2/3$；差分输出电阻 $R_{out,d} \approx \tfrac{2}{3} g_m r_{ds}^2$（每个输出端对交流地为 $R_{out,se} \approx g_m r_{ds}^2/3$），适用于低频、忽略体效应且 $g_m r_{ds} \gg 1$ 的条件。
 
-- 单端输出电阻：向上看，M6 对折叠节点作共源共栅，折叠节点的电阻为 $r_{ds4}\|r_{ds1} = r_{ds}/2$：$R_{up} \approx g_{m6}r_{ds6}(r_{ds}/2) = g_mr_{ds}^2/2$；向下看，M8 叠在 M10 之上：$R_{dn} \approx g_mr_{ds}^2$。$R_{out,se} = R_{up}\|R_{dn} = g_mr_{ds}^2/3$；两个输出端之间为 $2g_mr_{ds}^2/3$。
-- 跨导：输入对的电流 $\pm g_mv_{in}/2$ 流入共源共栅管的低阻源极（输出短路时 ≈ $1/g_m$），而不是折叠节点处的 $r_{ds}/2$，因此几乎全部到达输出：$i_{o} = \pm g_mv_{in}/2$。
-- 每个输出端：$v_o = \pm(g_m/2)(g_mr_{ds}^2/3)v_{in} = \pm(g_mr_{ds})^2v_{in}/6$；差分为 $(g_mr_{ds})^2/3$。（节点分析给出 0.336 $(g_mr_{ds})^2$。）
+- 差模半电路输出电阻：向上看入 M6，折叠节点对交流地的电阻为 $r_{ds4} \parallel r_{ds1} = r_{ds}/2$，故 $R_{up} \approx g_{m6} r_{ds6}(r_{ds}/2) = g_m r_{ds}^2/2$；向下看入 M8（叠在 M10 之上）得 $R_{dn} \approx g_{m8} r_{ds8} r_{ds10} = g_m r_{ds}^2$。两者并联得单端 $R_{out,se} = R_{up} \parallel R_{dn} \approx g_m r_{ds}^2/3$，两输出端之间为 $R_{out,d} = 2R_{out,se} \approx \tfrac{2}{3} g_m r_{ds}^2$。
+- 短路跨导：当 $v_{g1} = +v_{in}/2$、$v_{g2} = -v_{in}/2$ 时，M1 从左折叠节点抽取信号电流 $g_m v_{in}/2$，M2 向右折叠节点注入信号电流 $g_m v_{in}/2$。输出端对交流地短路时，从 M6/M7 源极看进去的电阻约为 $1/g_m \ll r_{ds}/2$，因此这些信号电流几乎全部经共源共栅管到达输出端：流入 $-$ 输出端（M6/M8）的信号电流为 $i_{o-} \approx -g_m v_{in}/2$，流入 $+$ 输出端（M7/M9）的信号电流为 $i_{o+} \approx +g_m v_{in}/2$。
+- 输出电压与增益：$v_{out}^- \approx -(g_m/2)(g_m r_{ds}^2/3)v_{in} = -(g_m r_{ds})^2 v_{in}/6$，$v_{out}^+ \approx +(g_m r_{ds})^2 v_{in}/6$，故差分输出 $v_{out} = v_{out}^+ - v_{out}^- \approx (g_m r_{ds})^2 v_{in}/3$，$A_{vd} = v_{out}/v_{in} \approx (g_m r_{ds})^2/3$。（精确节点分析给出 $A_{vd} = \dfrac{g_m r_{ds}(g_m r_{ds}+1)(g_m r_{ds}+2)}{3g_m r_{ds}+7} = \tfrac{1}{3}(g_m r_{ds})^2 + \tfrac{2}{9}g_m r_{ds} + \dots$，在 $g_m r_{ds} = 100$ 时为 $0.336\,(g_m r_{ds})^2$。）
+
+## 评分说明
+
++2：差模增益 $\approx (g_m r_{ds})^2/3$（或明确标明每端为 $\pm(g_m r_{ds})^2/6$）且差分输出电阻 $\approx \tfrac{2}{3} g_m r_{ds}^2$（或明确标明每端为 $g_m r_{ds}^2/3$），并在上方共源共栅支路中正确计入折叠节点电阻 $r_{ds}/2$。保留低阶项的精确形式（如 $R_{out,d} = \frac{2(g_m r_{ds}+2)(g_m r_{ds}+3)}{3g_m r_{ds}+7}\,r_{ds}$）同样给满分。+1：两项结果均正确但单端/差分标注不清晰，或推导思路正确但有轻微系数疏漏（例如将折叠节点电阻误取为 $r_{ds}$ 而非 $r_{ds}/2$，得到 $R_{out,se} \approx g_m r_{ds}^2/2$、$R_{out,d} \approx g_m r_{ds}^2$、$A_{vd} \approx (g_m r_{ds})^2/2$）。0：两项仅答对一项；遗漏 $R_{up}$ 与 $R_{dn}$ 的并联（例如给出 $R_{out,se} \approx g_m r_{ds}^2$ 或 $R_{out,d} \approx 2g_m r_{ds}^2$）；或在增益中再乘以基于开路共源共栅输入电阻的分流系数，例如 $1/(1+k)$（此处为 $1/3$）或误套单端折叠式共源共栅公式得到的 $(2+k)/(2+2k)$（此处为 $2/3$，其中 $k = R_{dn}/R_{up} = 2$），导致重复计入输出负载。−2（作为确定结论给出）：输出电阻仅为 $r_{ds}$ 量级（忽略共源共栅倍增作用）、增益仅为 $g_m r_{ds}$ 量级（按无共源共栅的单级估算），或错误断言两支路信号相消（$A_{vd} \approx 0$）。
