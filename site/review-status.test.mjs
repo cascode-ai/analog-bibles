@@ -3,8 +3,8 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
-import { evaluateReview, hashQuestion, reviewLog, scanReviews, REVIEW_SCOPE, AGENT_REQUIRED_AFTER } from "./review-status.mjs";
-import { mergeHistory } from "../tools/record-approval.mjs";
+import { evaluateReview, hashQuestion, loadReviewEvents, questionDigest, reviewLog, scanReviews, REVIEW_SCOPE, AGENT_REQUIRED_AFTER } from "./review-status.mjs";
+import { appendApprovals, channelFilename, compactReviews, mergeHistory } from "../tools/record-approval.mjs";
 
 const files = ["instruction.md", "golden_solution.md", "detailed_solution.md", "instruction.zh.md", "figure-1.png"];
 function fixture(t) {
@@ -142,4 +142,105 @@ test("approvals on/after AGENT_REQUIRED_AFTER require both human reviewer and ag
     evaluateReview({ ...approved, humanApproval: { ...approved.humanApproval, agent: "" } }, hashes).status,
     "UNREVIEWED"
   );
+});
+
+test("compact 1-hash reviews/*.jsonl supports concurrent appends, co-signing, stale-branch safety, invalidation, and compaction", (t) => {
+  const { root, dir, hashes } = fixture(t);
+  assert.equal(channelFilename("Zhishuai Zhang", "Gemini Neon [Extra High]"), "zhishuai-zhang-gemini.jsonl");
+  assert.equal(channelFilename("Zhishuai Zhang", "Claude Opus 5.6 [extra]"), "zhishuai-zhang-claude.jsonl");
+  assert.equal(channelFilename("Mengmeng Luo", "none"), "mengmeng-luo.jsonl");
+
+  // Reviewer A and Reviewer B concurrently append to separate files for the same question (0 conflict).
+  const resA = appendApprovals(root, {
+    reviewer: "Zhishuai Zhang",
+    agent: "Gemini Neon [Extra High]",
+    questions: ["razavi/R001"],
+    approvedAt: "2026-12-23T00:10:00Z",
+  });
+  const resB = appendApprovals(root, {
+    reviewer: "Mengmeng Luo",
+    agent: "Claude Opus 5.6 [extra]",
+    questions: ["razavi/R001"],
+    approvedAt: "2026-12-23T00:15:00Z",
+  });
+  assert.equal(resA.file, "reviews/zhishuai-zhang-gemini.jsonl");
+  assert.equal(resB.file, "reviews/mengmeng-luo-claude.jsonl");
+
+  // Verify the written line is ultra-compact: 5 fields, single 16-hex directory digest.
+  const written = JSON.parse(fs.readFileSync(path.join(root, resA.file), "utf8").trim());
+  assert.deepEqual(Object.keys(written), ["id", "sha", "by", "ai", "at"]);
+  assert.equal(written.sha, questionDigest(hashes));
+  assert.equal(written.sha.length, 16);
+
+  let report = scanReviews(root);
+  assert.equal(report.total.APPROVED, 1);
+  assert.deepEqual(report.errors, []);
+  assert.deepEqual(report.questions.get("R001").log, [
+    { by: "Mengmeng Luo", ai: "Claude Opus 5.6 [extra]", at: "2026-12-23T00:15Z" },
+    { by: "Zhishuai Zhang", ai: "Gemini Neon [Extra High]", at: "2026-12-23T00:10Z" },
+  ]);
+
+  // A later-arriving approval against a stale snapshot (old sha) must not break a current approval.
+  fs.appendFileSync(
+    path.join(root, "reviews", "colleague-stale.jsonl"),
+    JSON.stringify({
+      id: "R001",
+      sha: "0000000000000000",
+      by: "Colleague C",
+      ai: "Model [high]",
+      at: "2026-12-23T00:20:00Z",
+    }) + "\n",
+    "utf8",
+  );
+  report = scanReviews(root);
+  assert.equal(report.total.APPROVED, 1);
+  assert.deepEqual(report.errors, []);
+  assert.equal(report.questions.get("R001").log.length, 3);
+
+  // Explicit non-APPROVED status later in time supersedes earlier APPROVED events.
+  const revokeFile = path.join(root, "reviews", "zz-flag.jsonl");
+  fs.writeFileSync(revokeFile, JSON.stringify({ id: "R001", status: "NEEDS_REVISION", at: "2026-12-23T00:30:00Z" }) + "\n");
+  assert.equal(scanReviews(root).total.NEEDS_REVISION, 1);
+  fs.rmSync(revokeFile);
+
+  // Compaction folds all shards into 0000-compacted.jsonl without losing status or reviewer log.
+  const beforeLog = scanReviews(root).questions.get("R001").log;
+  const compacted = compactReviews(root);
+  assert.equal(compacted.events, 3);
+  assert.equal(compacted.removedShards, 3);
+  assert.deepEqual(fs.readdirSync(path.join(root, "reviews")), ["0000-compacted.jsonl"]);
+  const afterReport = scanReviews(root);
+  assert.equal(afterReport.total.APPROVED, 1);
+  assert.deepEqual(afterReport.questions.get("R001").log, beforeLog);
+
+  // Editing any single byte in the question directory invalidates the 1-hash approval immediately.
+  fs.appendFileSync(path.join(dir, "instruction.md"), "\nEdit\n");
+  assert.equal(scanReviews(root).total.UNREVIEWED, 1);
+
+  // Malformed JSONL fails closed.
+  fs.writeFileSync(path.join(root, "reviews", "bad.jsonl"), "{not-json\n");
+  assert.throws(() => loadReviewEvents(root), /Invalid review JSONL schema/);
+});
+
+test("append-only reviews/*.jsonl layers cleanly on top of frozen baseline review-status.json", (t) => {
+  const { root, approved, write } = fixture(t);
+  write({ R001: approved });
+  const beforeBaseline = fs.readFileSync(path.join(root, "review-status.json"), "utf8");
+
+  appendApprovals(root, {
+    reviewer: "Zhishuai Zhang",
+    agent: "Gemini Neon [Extra High]",
+    questions: ["razavi/R001"],
+    approvedAt: "2026-12-23T01:00:00Z",
+  });
+
+  // Frozen baseline file is never touched by appendApprovals.
+  assert.equal(fs.readFileSync(path.join(root, "review-status.json"), "utf8"), beforeBaseline);
+  const report = scanReviews(root);
+  assert.equal(report.total.APPROVED, 1);
+  assert.deepEqual(report.errors, []);
+  assert.deepEqual(report.questions.get("R001").log, [
+    { by: "Zhishuai Zhang", ai: "Gemini Neon [Extra High]", at: "2026-12-23T01:00Z" },
+    { by: "test-human", at: "2026-11-19T00:00Z" },
+  ]);
 });
