@@ -1483,3 +1483,141 @@ figure.diagram .pic { box-shadow: none; }
   .md .katex-display > .katex { font-size: 1.05em; }
   [data-reader-overflow]:not([data-scroll-end]) { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); }
 }
+
+/* ---------- Material and motion ----------
+   Questions are sheets of paper on a desk; controls are ink on that paper. Boxes,
+   fills and round corners are kept for things that really are separate objects. */
+:root {
+  --button-border: transparent;
+  --button-fill: transparent;
+  --control-radius: 6px;
+  --hover-ink: rgb(28 35 41 / .08);
+  --card: #fdfcf9;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .32 0 0 0 0 .25 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E");
+  --spring: linear(0, .01, .037 2.2%, .144 4.6%, .56 10.6%, .8 14.4%, .985 18.8%, 1.085 23.2%, 1.123 28.2%, 1.105 33.5%, 1.019 46%, .985 54%, .98 60%, 1.002 78%, 1);
+}
+body { background-image: var(--grain); }
+.toolbar, .site-foot { background-image: var(--grain); }
+
+/* Buttons: plain ink. Lift, shadow and a darker ground arrive on hover. */
+:is(.btn, .toolbar .steps button, .export-menu > summary, .top-actions :is(button, a), .solution-tools button,
+  .step-menu > summary, .dialog-close, #sidebar-toggle, .image-download) {
+  cursor: pointer;
+  translate: var(--pull-x, 0px) calc(var(--pull-y, 0px) + var(--lift, 0px));
+  transition: translate .15s ease-out, background-color .15s ease-out, box-shadow .15s ease-out, color .15s ease-out;
+}
+.export-menu > summary, .image-download, .step-menu > summary { border-color: transparent; border-radius: 6px; }
+.top-actions :is(.theme-toggle, .keyboard-help, .lang-switch) { border-color: transparent; background: transparent; color: var(--muted); }
+.solution-tools button:hover { transform: none; }
+:is(.btn, .toolbar .steps button, .export-menu > summary, .top-actions button, .solution-tools button)[data-springing] { transition: translate .55s var(--spring), background-color .15s ease-out, box-shadow .15s ease-out, color .15s ease-out; }
+@media (hover: hover) and (pointer: fine) {
+  :is(.btn, .toolbar .btn, .toolbar .steps button, .toolbar .steps :is(#prev, #next), .export-menu > summary, .top-actions button, .solution-tools button,
+    .step-menu > summary, .dialog-close, #sidebar-toggle, .image-download):hover:not(:disabled) {
+    --lift: -2px;
+    border-color: transparent;
+    background-color: color-mix(in srgb, var(--hover-ground, var(--bg)), #000 8%);
+    box-shadow: 0 1px 2px rgb(28 35 41 / .1), 0 5px 12px -4px rgb(28 35 41 / .28);
+    color: var(--text);
+  }
+}
+:is(.btn, .toolbar .steps button, .solution-tools button):disabled { border-color: transparent; background: transparent; opacity: .45; }
+dialog .btn, .question-panel .simulation-link, .study-prompt .btn, .reader-context .btn { --button-fill: rgb(28 35 41 / .055); --button-ink: var(--text); }
+.sim-lab .btn.sim-card-run:hover, .sim-lab button.btn.sim-primary:hover:not(:disabled) { background-color: color-mix(in srgb, var(--accent), #000 8%); color: var(--accent-ink); }
+.toolbar .steps :is(#prev, #next) { border-color: transparent; background: transparent; }
+.toolbar .steps #goto { border: 0; border-bottom: 1px solid var(--border-strong); border-radius: 0; background: transparent; transition: border-color .15s ease-out; }
+.toolbar .steps #goto:hover { border-color: var(--text); }
+.keyboard-help-icon { border-color: currentColor; }
+.solution-tablist button { transition: color .15s ease-out, background-color .15s ease-out; }
+@media (hover: hover) and (pointer: fine) { .solution-tablist button:hover { background: var(--hover-ink); } }
+
+/* Menus hang directly from their trigger: no gap for the pointer to fall through. */
+.export-menu-items, .step-menu-items { top: 100%; border-radius: 6px; background: var(--card, var(--surface)); }
+:is(.export-menu, .step-menu)[open] > :is(.export-menu-items, .step-menu-items) { animation: menu-drop .2s ease-out; }
+@keyframes menu-drop { from { opacity: 0; translate: 0 -8px; } }
+
+/* The sheet itself, with the edges of the stack showing underneath. */
+.single-reading .reader, .feed .item {
+  --bg: var(--card); --surface: var(--card); --surface-raised: var(--card); --surface-answer: var(--card); --hover-ground: var(--card);
+  position: relative; top: 0;
+  border: 1px solid rgb(28 35 41 / .09); border-radius: 10px; background: var(--card);
+  box-shadow: 0 1px 2px rgb(28 35 41 / .06), 0 14px 30px -18px rgb(28 35 41 / .3);
+  transition: top .15s ease-out, box-shadow .15s ease-out;
+}
+.single-reading .reader {
+  margin-bottom: 14px; padding-top: 10px;
+  box-shadow: 0 5px 0 -2px #f9f8f2, 0 5px 1px -1px rgb(28 35 41 / .2), 0 10px 0 -4px #f4f2ea, 0 10px 1px -3px rgb(28 35 41 / .18),
+    0 1px 2px rgb(28 35 41 / .06), 0 20px 34px -18px rgb(28 35 41 / .32);
+}
+@media (hover: hover) and (pointer: fine) {
+  .single-reading .reader:hover {
+    top: -2px;
+    box-shadow: 0 7px 0 -2px #f9f8f2, 0 7px 1px -1px rgb(28 35 41 / .24), 0 12px 0 -4px #f4f2ea, 0 12px 1px -3px rgb(28 35 41 / .2),
+      0 2px 4px rgb(28 35 41 / .08), 0 26px 40px -18px rgb(28 35 41 / .42);
+  }
+  .feed .item:hover { top: -2px; box-shadow: 0 2px 4px rgb(28 35 41 / .08), 0 20px 36px -18px rgb(28 35 41 / .42); }
+}
+.single-reading .reader > .head { background: transparent; }
+.single-reading .reader > .card-foot { margin-top: 8px; }
+.single-reading .main > .toolbar { border-bottom-color: transparent; }
+
+/* Figures and equations are printed on the sheet, not framed on it. */
+.reader .pic, .feed .item .pic { border-color: transparent; background: transparent; }
+.reader .pic img, .feed .item .pic img, .reader .md img, .feed .item .md img { mix-blend-mode: multiply; }
+.solution-content .md .katex-display, .question-panel .md .katex-display { background: transparent; padding-block: .3em; }
+
+/* Turning: the top card slides away and the next one rises from the stack. */
+.single-reading .reader { touch-action: pan-y pinch-zoom; }
+.reader[data-dragging] { cursor: grabbing; will-change: transform; transition: none; }
+.reader[data-dragging] .reader-context { visibility: hidden; }
+html[data-turn] #item { view-transition-name: question-card; }
+html[data-turn]::view-transition { pointer-events: none; }
+html[data-turn]::view-transition-group(root), html[data-turn]::view-transition-new(root) { animation: none; }
+html[data-turn]::view-transition-old(root) { display: none; }
+html[data-turn]::view-transition-group(question-card) { animation: none; }
+html[data-turn]::view-transition-image-pair(question-card) { isolation: auto; }
+html[data-turn]::view-transition-old(question-card), html[data-turn]::view-transition-new(question-card) { mix-blend-mode: normal; animation: .36s cubic-bezier(.3, .1, .15, 1) both; }
+html[data-turn="next"]::view-transition-old(question-card) { z-index: 1; animation-name: card-away; }
+html[data-turn="next"]::view-transition-new(question-card) { animation-name: card-rise; }
+html[data-turn="previous"]::view-transition-old(question-card) { animation-name: card-sink; }
+html[data-turn="previous"]::view-transition-new(question-card) { z-index: 1; animation-name: card-back; }
+@keyframes card-away { from { transform: translateX(var(--turn-from, 0px)); } 60% { opacity: 1; } to { transform: translateX(-72%) rotate(-5deg); opacity: 0; } }
+@keyframes card-rise { from { transform: translateY(12px) scale(.965); filter: brightness(.95); } }
+@keyframes card-back { from { transform: translateX(-72%) rotate(-5deg); opacity: 0; } 40% { opacity: 1; } }
+@keyframes card-sink { from { transform: translateX(var(--turn-from, 0px)); } to { transform: translateY(12px) scale(.965); filter: brightness(.95); } }
+
+/* Folding between the answer, the steps and the notes. */
+.solution-panel:has(> .fold) { position: relative; }
+.fold { position: absolute; left: 0; z-index: 2; clip-path: inset(0 -30px); perspective: 1500px; pointer-events: none; }
+.fold-half, .fold-flap { position: absolute; left: 0; width: 100%; overflow: hidden; }
+.fold-paper, .fold-face { background: var(--card); }
+.fold-flap { overflow: visible; transform-style: preserve-3d; will-change: transform; }
+.fold-face { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; }
+.fold-back { transform: rotateX(180deg); inset-block-end: auto; }
+.fold-sheet { position: absolute; left: 0; width: 100%; }
+.fold-shade { position: absolute; inset: 0; opacity: 0; }
+.fold-front { background: linear-gradient(rgb(28 35 41 / .05), rgb(28 35 41 / .3)); }
+.fold-rear { background: linear-gradient(rgb(28 35 41 / .3), rgb(28 35 41 / .05)); }
+.fold-under { background: linear-gradient(rgb(28 35 41 / .24), rgb(28 35 41 / .04) 60%); }
+@media print { .fold { display: none; } }
+
+/* The navigation bar: 80 px at rest, 64 px once the page has moved 80 px. A margin
+   makes up the difference, so nothing below it moves. Phones keep a low bar. */
+:root { --nav-full: 80px; --top-h: 80px; }
+:root[data-scrolled] { --top-h: 64px; }
+@media (max-width: 600px) { :root, :root[data-scrolled] { --nav-full: 56px; --top-h: 56px; } }
+.top {
+  height: var(--top-h); margin-bottom: calc(var(--nav-full) - var(--top-h)); padding-top: 0;
+  border-bottom: 1px solid var(--border);
+  transition: height .2s ease-out, margin-bottom .2s ease-out, background-color .2s ease-out, border-color .2s ease-out, box-shadow .2s ease-out;
+}
+.toolbar { transition: top .2s ease-out, background-color .2s ease-out; }
+:root[data-scrolled] .top {
+  border-bottom-color: transparent; background: rgb(255 255 255 / .72);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 rgb(28 35 41 / .07), 0 6px 18px -10px rgb(28 35 41 / .28);
+}
+@media (min-width: 1000px) and (min-height: 600px) {
+  /* The split reader fills the window: its panes gain the height the bar gives up. */
+  body.single-reading .top { margin-bottom: 0; }
+  .single-reading .layout { transition: height .2s ease-out; }
+}

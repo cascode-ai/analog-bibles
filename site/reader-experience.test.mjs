@@ -325,14 +325,14 @@ test('responsive reading context, navigation and bookmarks', { timeout: 120000 }
         offset: heading.getBoundingClientRect().top - top,
         textBehindHeading: text.getBoundingClientRect().top < heading.getBoundingClientRect().bottom,
         background: getComputedStyle(heading).backgroundColor,
-        pageBackground: getComputedStyle(document.body).backgroundColor,
+        cardBackground: getComputedStyle(document.getElementById('item')).backgroundColor,
       };
     })()`);
     assert.ok(heading.scrollTop > 0);
     assert.ok(Math.abs(heading.offset) < 1);
     assert.equal(heading.textBehindHeading, true);
     assert.match(heading.background, /^rgb\(/);
-    assert.equal(heading.background, heading.pageBackground);
+    assert.equal(heading.background, heading.cardBackground);
   });
   await t.test('sticky answer navigation masks scrolling content', async () => {
     for (const theme of ['light']) for (const width of [390, 1440]) {

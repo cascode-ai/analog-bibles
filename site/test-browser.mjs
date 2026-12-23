@@ -9,7 +9,8 @@ import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 import worker from "./worker.js";
 
-export async function startBrowser() {
+// Motion is off by default, so tests read settled pages; motion.test.mjs turns it on.
+export async function startBrowser({ motion = false } = {}) {
   const executable = [process.env.BROWSER_PATH,
     "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
     "C:/Program Files/Google/Chrome/Application/chrome.exe",
@@ -94,6 +95,10 @@ export async function startBrowser() {
   let sequence = 0;
   const pending = new Map();
   function cdp(method, params = {}) {
+    // Resetting media would switch motion back on behind a test's back.
+    if (method === "Emulation.setEmulatedMedia" && !motion && !params.features?.some(({ name }) => name === "prefers-reduced-motion")) {
+      params = { ...params, features: [...(params.features ?? []), { name: "prefers-reduced-motion", value: "reduce" }] };
+    }
     return new Promise((resolve, reject) => {
       const id = ++sequence;
       const timer = setTimeout(() => { pending.delete(id); reject(new Error(`CDP timeout: ${method}`)); }, 15000);
@@ -142,6 +147,7 @@ export async function startBrowser() {
     };
     await cdp("Runtime.enable");
     await cdp("Page.enable");
+    if (!motion) await cdp("Emulation.setEmulatedMedia");
     async function viewport(width, height) {
       await cdp("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: false });
     }
