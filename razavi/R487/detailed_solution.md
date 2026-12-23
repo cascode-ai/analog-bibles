@@ -52,11 +52,11 @@ $$SR = 0.5\ \mathrm{V/ns} = 500\ \mathrm{V/\mu s}\ \text{ in both directions, li
 
 Output pull-down capability:
 
-$$\frac{I_1}{C_Y} = \frac{0.5\ \mathrm{mA}}{1.2\ \mathrm{pF}} = 0.417\times10^9\ \mathrm{V/s} = 0.42\ \mathrm{V/ns}.$$
+$$\frac{I_1}{C_Y} = \frac{0.5\ \mathrm{mA}}{1.2\ \mathrm{pF}} \approx 0.417\times10^9\ \mathrm{V/s} \approx 0.42\ \mathrm{V/ns}.$$
 
 **Falling edge.** Now $0.42\ \mathrm{V/ns} < 0.5\ \mathrm{V/ns}$. Keeping up with X would require $I_{D4} = 0.5\ \mathrm{mA} - (1.2\ \mathrm{pF})(0.5\ \mathrm{V/ns}) = 0.5 - 0.6 = -0.1$ mA, which is impossible, so $M_4$ turns off and
 
-$$SR^- = \frac{I_1}{C_Y} \approx 0.42\ \mathrm{V/ns} = 417\ \mathrm{V/\mu s}.$$
+$$SR^- = \frac{I_1}{C_Y} \approx 0.417\ \mathrm{V/ns} = 417\ \mathrm{V/\mu s} \approx 0.42\ \mathrm{V/ns}.$$
 
 **Rising edge.** Still limited by X:
 
@@ -71,7 +71,7 @@ with $M_4$ supplying $I_1 + C_Y(0.5\ \mathrm{V/ns}) = 0.5 + 0.6 = 1.1$ mA during
 | (i) $C_X = C_Y = 0.5$ pF | 0.5 V/ns | 0.5 V/ns | node X: $(I_{SS}/2)/C_X$ |
 | (ii) $C_X = 0.5$ pF, $C_Y = 1.2$ pF | 0.5 V/ns | ≈ 0.42 V/ns | rising: node X; falling: output, $I_1/C_Y$ |
 
-(0.5 V/ns = 500 V/µs; 0.42 V/ns ≈ 417 V/µs.)
+(0.5 V/ns = 500 V/µs; $I_1/C_Y \approx 0.417$ V/ns = 417 V/µs $\approx 0.42$ V/ns.)
 
 **Common mistake.** Taking the node-X limit as $I_{SS}/C_X = 1$ V/ns. When X rises only $M_3$'s $I_{SS}/2$ charges $C_X$; when X falls, $M_2$ sinks $I_{SS}$ but $M_3$ still supplies $I_{SS}/2$, so the net current is again $I_{SS}/2$.
 

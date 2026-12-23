@@ -2,14 +2,14 @@
 
 ## Reference answer
 
-New compensation capacitor ≈ 2.06 pF; slew rate ≈ 9.7 V/μs, an improvement of $1 + g_{m1}R_E$ ≈ 4.85 times.
+New compensation capacitor $C' \approx 2.06\ \mathrm{pF}$ (unrounded $2.0635\ \mathrm{pF}$); slew rate $\mathrm{SR}' \approx 9.7\ \mathrm{V/\mu s}$ (unrounded $9.69\ \mathrm{V/\mu s}$), an improvement by a factor of $1 + g_{m1}R_E \approx 4.85$ (unrounded $4.846$).
 
-- Original: $g_{m1} = 0.385$ mA/V, $\omega_u = g_{m1}/C = 3.85 \times 10^7$ rad/s (6.1 MHz), SR = 2 V/μs.
-- With emitter degeneration: $g_{mI} = g_{m1}/(1 + g_{m1}R_E) = 0.385/(1 + 3.85) = 0.0794$ mA/V.
-- Same $\omega_u$: $C = g_{mI}/\omega_u = 10\text{ pF}/4.85 = 2.06$ pF.
-- SR $= I_{EE}/C = 20\text{ μA}/2.06\text{ pF} = 9.7$ V/μs (×4.85).
-- Expected simulation: with $C$ ≈ 2.06 pF the open-loop unity-gain frequency stays ≈ 6 MHz; the slew rate measured in a unity-gain follower with a large step is ≈ 9.7 V/μs. The input stage's linear range widens to roughly $\pm(I_{EE}R_E + 4V_T)$ ≈ ±0.3 V, so in a follower the slewing phase ends earlier and the linear settling ($\tau = 1/\omega_u$ ≈ 26 ns) is unchanged.
+- Original: $|I_{C1}| = I_{EE}/2 = 10\ \mu\mathrm{A}$, $g_{m1} = 10\ \mu\mathrm{A}/26\ \mathrm{mV} = 0.385\ \mathrm{mA/V}$ ($0.3846\ \mathrm{mA/V}$), $\omega_u = g_{m1}/C = 3.85 \times 10^7\ \mathrm{rad/s}$ ($f_u = 6.12\ \mathrm{MHz} \approx 6.1\ \mathrm{MHz}$), $\mathrm{SR} = I_{EE}/C = 2\ \mathrm{V/\mu s}$.
+- With emitter degeneration ($R_E = 10\ \mathrm{k\Omega}$ in each emitter): $G_{m1}' = g_{m1}/(1 + g_{m1}R_E) = 0.3846/(1 + 3.846) = 0.0794\ \mathrm{mA/V}$.
+- Same $\omega_u$: $C' = G_{m1}'/\omega_u = C/(1 + g_{m1}R_E) = 10\ \mathrm{pF}/4.846 = 2.06\ \mathrm{pF}$ ($2.0635\ \mathrm{pF}$).
+- New slew rate: $\mathrm{SR}' = I_{EE}/C' = 20\ \mu\mathrm{A}/2.0635\ \mathrm{pF} = 9.69\ \mathrm{V/\mu s} \approx 9.7\ \mathrm{V/\mu s}$ ($\times 4.85$).
+- SPICE check ($\beta = 100$, $V_A = 130\ \mathrm{V}$, $I_S = 10^{-15}\ \mathrm{A}$, $V_T = 26\ \mathrm{mV}$): with $C' = 2.0635\ \mathrm{pF}$ ($\approx 2.06\ \mathrm{pF}$), the open-loop unity-gain frequency stays at $f_u = 6.02\ \mathrm{MHz}$ (matching the original $6.02\ \mathrm{MHz}$); in a unity-gain follower ($V_o$ returned to $Q_1$'s base, which is the inverting input despite the $+$ and $-$ marks in [Fig. 1], and a $\pm 10\ \mathrm{V}$ step on $Q_2$'s base), the large-step slew rate rises from $1.97\ \mathrm{V/\mu s}$ to $9.53\ \mathrm{V/\mu s}$ in both directions ($\times 4.85$, about $1.6\%$ below hand due to finite-$\beta$ base currents). The input stage's linear range widens to roughly $\pm(I_{EE}R_E + 4V_T) \approx \pm 0.3\ \mathrm{V}$, so slewing ends earlier (settling within $10\ \mathrm{mV}$ of $+5\ \mathrm{V}$ at $1.11\ \mu\mathrm{s}$ vs. $5.11\ \mu\mathrm{s}$) while the linear settling time constant ($\tau = 1/\omega_u \approx 26\ \mathrm{ns}$) is unchanged.
 
 ## Grading notes
 
-Hand results: $C$ ≈ 2.06 pF (±5%), improvement ≈ 4.85× (±5%), SR ≈ 9.7 V/μs. A correct simulation shows a unity-gain frequency close to the original ≈ 6 MHz (±10%) and a slew rate ≈ 9–10 V/μs; small deviations come from finite β and the emitter resistors' effect on the mirror balance. A simulated slew rate unchanged at 2 V/μs indicates the capacitor was not reduced.
+Hand results: $C' \approx 2.06\ \mathrm{pF}$ ($\pm 5\%$), improvement $\approx 4.85\times$ ($\pm 5\%$), and $\mathrm{SR}' \approx 9.7\ \mathrm{V/\mu s}$ ($\pm 5\%$). A correct simulation shows an open-loop unity-gain frequency close to the original $\approx 6\ \mathrm{MHz}$ ($\pm 10\%$) and a large-step follower slew rate of $\approx 9\text{–}10\ \mathrm{V/\mu s}$ in both directions; the small ($\approx 1.6\%$) shortfall below the hand values comes from finite $\beta$ (base currents of $Q_1$–$Q_2$, the $Q_3$–$Q_4$ mirror error $\approx 2/\beta$, and the base current of $Q_5$), slightly offset by Early-voltage modulation of $Q_4$ (matched emitter resistors $R_E$ shift the common emitter node equally and do not disturb the mirror balance). A simulated slew rate unchanged at $\approx 2\ \mathrm{V/\mu s}$ indicates the capacitor was not reduced; rail latching indicates positive feedback from connecting $V_o$ to $Q_2$'s base instead of $Q_1$'s base.

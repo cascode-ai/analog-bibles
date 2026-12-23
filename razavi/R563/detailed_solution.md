@@ -4,7 +4,7 @@
 
 ### Step 1 — KCL at X and at Y
 
-$M_3$ has $K$ times the width of $M_4$ at the same $V_{GS}$, so $|I_{D3}| = K|I_{D4}|$, and $M_5$ copies $|I_{D4}|$ into $R_4$, so $V_{BG} = |I_{D4}|R_4$. With $V_Y = V_X = |V_{BE1}|$, $R_3$ and $R_2$ carry the CTAT currents $|V_{BE1}|/R_3$ and $|V_{BE1}|/R_2$. At X the current of $M_3$ splits between $Q_1$ and $R_3$; at Y the current of $M_4$ splits between the $R_1$–$Q_2$ branch and $R_2$:
+$M_3$ has $K$ times the aspect ratio $(W/L)$ of $M_4$ at the same $V_{GS}$ (and identical $V_{DS} = V_{DD} - |V_{BE1}|$), so $|I_{D3}| = K|I_{D4}|$; neglecting channel-length modulation, $M_5$ copies $|I_{D4}|$ into $R_4$, so $V_{BG} = |I_{D4}|R_4$. With $V_Y = V_X = |V_{BE1}|$, $R_3$ and $R_2$ carry the CTAT currents $|V_{BE1}|/R_3$ and $|V_{BE1}|/R_2$. At X the current of $M_3$ splits between $Q_1$ and $R_3$; at Y the current of $M_4$ splits between the $R_1$–$Q_2$ branch and $R_2$ (with base currents neglected, $I_{E1} = I_{C1}$ and $I_{E2} = I_{C2}$):
 
 $$K|I_{D4}| = I_{C1} + \frac{|V_{BE1}|}{R_3}, \qquad |I_{D4}| = I_{C2} + \frac{|V_{BE1}|}{R_2}.$$
 
@@ -40,7 +40,7 @@ I_{C2}R_1 = |V_{BE1}| - |V_{BE2}| &= V_T\ln\frac{I_{C1}}{I_S} - V_T\ln\frac{I_{C
 \end{aligned}
 $$
 
-So $I_{C2} = V_T\ln(nK)/R_1$ is PTAT, and the current-density ratio is now $nK$: $Q_1$ has $1/n$ the area *and* $K$ times the current of $Q_2$.
+So $I_{C2} = V_T\ln(nK)/R_1$ is PTAT (requiring $nK > 1$), and the current-density ratio is now $nK$: $Q_1$ has $1/n$ the area *and* $K$ times the current of $Q_2$.
 
 ### Step 4 — Output voltage and zero-TC condition
 
@@ -54,24 +54,26 @@ The bracket is a bandgap sum of about 1.2 V, which $R_4/R_2$ scales, so this top
 
 $$\frac{\partial V_{BG}}{\partial T} = \frac{R_4}{R_2}\left[\frac{\partial|V_{BE1}|}{\partial T} + \frac{R_2}{R_1}\cdot\frac{k}{q}\ln(nK)\right] = 0 .$$
 
-With $\partial|V_{BE1}|/\partial T = -1.5$ mV/K and $k/q \approx 0.087$ mV/K:
+With $\partial|V_{BE1}|/\partial T = -1.5$ mV/K and Razavi's $k/q \approx 0.087$ mV/K:
 
-$$\frac{R_2}{R_1}\ln(nK) = \frac{1.5}{0.087} \approx 17.2 .$$
+$$\frac{R_2}{R_1}\ln(nK) = \frac{1.5}{0.087} \approx 17.2$$
 
-**Example.** With $n = 8$:
+(using exact $k/q = 86.17\ \mu$V/K gives $1.5/0.08617 \approx 17.4$).
 
-- $K = 1$ (the original circuit): $\ln 8 = 2.08$, so $R_2/R_1 = 17.2/2.08 = 8.3$, and $R_3 = R_2$.
-- $K = 2$: $\ln 16 = 2.77$, so $R_2/R_1 = 17.2/2.77 = 6.2$, and $R_3 = R_2/2$.
+**Example.** With $n = 8$ (using the unrounded ratio $1.5/0.087 \approx 17.24$):
+
+- $K = 1$ (the original circuit): $\ln 8 \approx 2.08$, so $R_2/R_1 \approx 8.3$ ($8.4$ with exact $k/q$), and $R_3 = R_2$.
+- $K = 2$: $\ln 16 \approx 2.77$, so $R_2/R_1 \approx 6.2$ ($6.3$ with exact $k/q$), and $R_3 = R_2/2$.
 
 $R_4$ then sets the output level, $V_{BG} \approx (R_4/R_2)\times1.2$ V.
 
-**A side benefit.** An op-amp offset $V_{os}$ adds to the voltage across $R_1$ and reaches $V_{BG}$ multiplied by $R_4/R_1 = (R_4/R_2)(R_2/R_1)$. The larger density ratio $nK$ allows a smaller $R_2/R_1$ (6.2 instead of 8.3 in the example), so the offset is amplified less.
+**A side benefit.** An op-amp offset $V_{os}$ (so $V_Y = V_X + V_{os}$) appears across *both* $R_1$ and $R_2$ in parallel. Even treating $Q_1$ and $Q_2$ as fixed voltage sources ($1/g_m \to 0$), $V_{os}$ shifts $|I_{D4}|$ by $V_{os}(1/R_1 + 1/R_2) = V_{os}/(R_1 \parallel R_2)$ and reaches $V_{BG}$ multiplied by $R_4/(R_1 \parallel R_2) = (R_4/R_2)(1 + R_2/R_1)$. Including finite BJT $1/g_m$ raises the small-signal gain slightly further to $R_4/(Z_Y - KZ_X)$ with $Z_X = R_3 \parallel (1/g_{m1}) = [R_2 \parallel (1/g_{m2})]/K$ and $Z_Y = R_2 \parallel (R_1 + 1/g_{m2})$. For a given output voltage (fixed $R_4/R_2$), the larger density ratio $nK$ allows a smaller $R_2/R_1$, reducing the offset gain from $\approx 9.3\,(R_4/R_2)$ to $\approx 7.2\,(R_4/R_2)$ in the fixed-$V_{BE}$ estimate (and from $\approx 10.3\,(R_4/R_2)$ to $\approx 8.0\,(R_4/R_2)$ with finite $1/g_m$) in the $n = 8$ example above.
 
 ### Result
 
 Choose
 
-$$R_3 = \frac{R_2}{K}\qquad\text{and}\qquad\frac{R_2}{R_1}\ln(nK) \approx 17.2 .$$
+$$R_3 = \frac{R_2}{K}\qquad\text{and}\qquad\frac{R_2}{R_1}\ln(nK) \approx 17.2\quad(\text{or }\approx 17.4\text{ with exact }k/q = 86.17\ \mu\mathrm{V/K}).$$
 
 Then $I_{C1} = KI_{C2}$, $I_{C2} = V_T\ln(nK)/R_1$,
 

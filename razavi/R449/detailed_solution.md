@@ -1,6 +1,6 @@
 # Detailed solution - R449
 
-**Approach.** Model the five-transistor op amp as a single-pole transconductance amplifier, a current $g_{m1}(v_{in} - v_X)$ into $R_{out} = r_{O2}\parallel r_{O4}$. The output drives the capacitive divider $C_1$–$C_2$, whose midpoint X feeds the inverting input; KCL at the output gives a first-order closed-loop response whose time constant is the answer.
+**Approach.** Model the differential-pair op amp ($M_1$–$M_4$ with ideal tail current source $I_{SS}$) as a single-pole transconductance amplifier: a controlled current $g_{m1}(v_{in} - v_X)$ into $R_{out} = r_{O2}\parallel r_{O4}$. The output drives the capacitive divider $C_1$–$C_2$, whose midpoint X feeds the inverting input; KCL at the output gives a first-order closed-loop response whose time constant is the answer.
 
 ### Step 1 — Feedback polarity
 
@@ -8,23 +8,25 @@ Raising the gate of $M_1$ raises $I_{D1}$, which the mirror copies into $M_4$, p
 
 ### Step 2 — Op-amp parameters
 
+With all transistors in saturation and balanced bias currents, the long-channel saturation expressions $g_m = \sqrt{2\mu C_{ox}(W/L)I_D}$ and $r_O = 1/(\lambda I_D)$ give
+
 $$I_{D1} = I_{D2} = I_{D3} = I_{D4} = \frac{I_{SS}}{2} = 0.5\ \mathrm{mA}, \qquad \frac{W}{L} = \frac{100\ \mu\mathrm{m}}{0.5\ \mu\mathrm{m}} = 200 ,$$
 
-$$g_{m1} = g_{m2} = \sqrt{2\,(134\ \mu\mathrm{A/V^2})(200)(0.5\ \mathrm{mA})} = \sqrt{26.8\times10^{-6}}\ \mathrm{S} = 5.18\ \mathrm{mS},$$
+$$g_{m1} = g_{m2} = \sqrt{2\mu_nC_{ox}\left(\frac{W}{L}\right)I_{D1}} = \sqrt{2\,(134\ \mu\mathrm{A/V^2})(200)(0.5\ \mathrm{mA})} = \sqrt{26.8\times10^{-6}}\ \mathrm{S} = 5.177\ \mathrm{mS} \approx 5.18\ \mathrm{mS},$$
 
 $$
 \begin{aligned}
-r_{O2} &= \frac{1}{(0.1\ \mathrm{V^{-1}})(0.5\ \mathrm{mA})} = 20\ \mathrm{k}\Omega,\\
-r_{O4} &= \frac{1}{(0.2\ \mathrm{V^{-1}})(0.5\ \mathrm{mA})} = 10\ \mathrm{k}\Omega,\\
-R_{out} &= r_{O2}\parallel r_{O4} = \frac{20\times10}{20+10}\ \mathrm{k}\Omega = 6.67\ \mathrm{k}\Omega .
+r_{O2} &= \frac{1}{\lambda_n I_{D2}} = \frac{1}{(0.1\ \mathrm{V^{-1}})(0.5\ \mathrm{mA})} = 20\ \mathrm{k}\Omega,\\
+r_{O4} &= \frac{1}{\lambda_p I_{D4}} = \frac{1}{(0.2\ \mathrm{V^{-1}})(0.5\ \mathrm{mA})} = 10\ \mathrm{k}\Omega,\\
+R_{out} &= r_{O2}\parallel r_{O4} = \frac{20\times10}{20+10}\ \mathrm{k}\Omega = \frac{20}{3}\ \mathrm{k}\Omega \approx 6.667\ \mathrm{k}\Omega \approx 6.67\ \mathrm{k}\Omega .
 \end{aligned}
 $$
 
-With the mirror load the short-circuit output current is $g_{m1}(v_{in} - v_X)$, so $G_m = g_{m1}$ and
+With the current-mirror load under the standard $g_m r_O \gg 1$ approximation (here $g_{m1}r_{O1} \approx 104$ and $g_{m3}r_{O3} \approx 28$), the short-circuit output current is $g_{m1}(v_{in} - v_X)$, so $G_m \approx g_{m1}$, $R_{out} \approx r_{O2}\parallel r_{O4}$, and
 
-$$A_v = g_{m1}R_{out} = (5.18\ \mathrm{mS})(6.67\ \mathrm{k}\Omega) = 34.5 .$$
+$$A_v = g_{m1}R_{out} = (5.177\ \mathrm{mS})(6.667\ \mathrm{k}\Omega) = 34.51 \approx 34.5 .$$
 
-Transistor capacitances (including the mirror pole) are neglected, so $C_1$ and $C_2$ are the only capacitances.
+Transistor capacitances (including the mirror pole at the gates of $M_3$/$M_4$) are neglected, so $C_1$ and $C_2$ are the only capacitances. (Keeping finite $r_{O1}$ and $r_{O3}$ in an exact four-transistor nodal analysis gives $G_m = 5.04\ \mathrm{mS}$, $R_{out} = 6.72\ \mathrm{k}\Omega$, $A_v = 33.91$, and shifts the closed-loop time constant by only $+2.6\%$ to $93.6\ \mathrm{ps}$.)
 
 ### Step 3 — What the output sees: load capacitance and feedback factor
 
@@ -63,33 +65,35 @@ the open-loop $R_{out}C_s$ divided by $1 + \beta A_v$, the factor by which feedb
 
 ### Step 5 — Numerical time constant
 
+Using unrounded intermediate values:
+
 $$
 \begin{aligned}
-R_{out}C_s &= (6.67\ \mathrm{k}\Omega)(0.25\ \mathrm{pF}) = 1.667\ \mathrm{ns} \quad\text{(open-loop time constant)},\\
-1 + \beta A_v &= 1 + (0.5)(34.5) = 18.26,\\
-\tau &= \frac{1.667\ \mathrm{ns}}{18.26} = 91\ \mathrm{ps}.
+R_{out}C_s &= (6.667\ \mathrm{k}\Omega)(0.25\ \mathrm{pF}) = 1.667\ \mathrm{ns} \quad\text{(open-loop time constant)},\\
+1 + \beta A_v &= 1 + (0.5)(34.51) = 18.26,\\
+\tau &= \frac{1.667\ \mathrm{ns}}{18.26} = 91.3\ \mathrm{ps} \approx 91\ \mathrm{ps}.
 \end{aligned}
 $$
 
 For $\beta A_v \gg 1$,
 
-$$\tau \approx \frac{R_{out}C_s}{\beta g_{m1}R_{out}} = \frac{C_s}{\beta g_{m1}} = \frac{C_1C_2/(C_1 + C_2)}{g_{m1}C_1/(C_1 + C_2)} = \frac{C_2}{g_{m1}} = \frac{0.5\ \mathrm{pF}}{5.18\ \mathrm{mS}} = 97\ \mathrm{ps},$$
+$$\tau \approx \frac{R_{out}C_s}{\beta g_{m1}R_{out}} = \frac{C_s}{\beta g_{m1}} = \frac{C_1C_2/(C_1 + C_2)}{g_{m1}C_1/(C_1 + C_2)} = \frac{C_2}{g_{m1}} = \frac{0.5\ \mathrm{pF}}{5.177\ \mathrm{mS}} = 96.6\ \mathrm{ps} \approx 97\ \mathrm{ps},$$
 
-about 6 % above the exact value because $\beta A_v = 17$ is only moderately large.
+about $5.8\%$ ($\approx 6\%$) above the exact single-pole value because $\beta A_v = 17.3$ is only moderately large.
 
 ### Step 6 — Step response
 
-For a small input step of height $V_0$ (the input pair stays linear, so there is no slewing):
+For a small input step of height $V_0$ (the input pair stays linear, so there is no slewing, and with transistor capacitances neglected there is no direct feedthrough from $V_{in}$ to $V_{out}$, so $v_{out}(0^+) = 0$):
 
-$$V_{out}(t) = \frac{A_v}{1 + \beta A_v}\,V_0\left(1 - e^{-t/\tau}\right), \qquad \frac{A_v}{1 + \beta A_v} = \frac{34.5}{18.26} = 1.89 .$$
+$$V_{out}(t) = \frac{A_v}{1 + \beta A_v}\,V_0\left(1 - e^{-t/\tau}\right), \qquad \frac{A_v}{1 + \beta A_v} = \frac{34.51}{18.26} = 1.890 \approx 1.89 .$$
 
-The output rises with $\tau \approx 91$ ps toward $1.89V_0$, slightly below the ideal $1 + C_2/C_1 = 2$ because of the finite open-loop gain.
+The output rises with $\tau \approx 91\ \mathrm{ps}$ toward $1.89\,V_0$, slightly below the ideal $1 + C_2/C_1 = 2$ because of the finite open-loop gain.
 
 ### Result
 
-$$\tau = \frac{R_{out}\,\dfrac{C_1C_2}{C_1 + C_2}}{1 + A_v\dfrac{C_1}{C_1 + C_2}} = \frac{(6.67\ \mathrm{k}\Omega)(0.25\ \mathrm{pF})}{1 + 0.5\times34.5} \approx 91\ \mathrm{ps}$$
+$$\tau = \frac{R_{out}\,\dfrac{C_1C_2}{C_1 + C_2}}{1 + A_v\dfrac{C_1}{C_1 + C_2}} = \frac{(6.667\ \mathrm{k}\Omega)(0.25\ \mathrm{pF})}{1 + 0.5\times34.51} = 91.3\ \mathrm{ps} \approx 91\ \mathrm{ps}$$
 
-(≈ $C_2/g_{m1} = 97$ ps for large loop gain), with $g_{m1} = 5.18$ mS, $R_{out} = r_{O2}\parallel r_{O4} = 6.67$ kΩ and $A_v = 34.5$.
+($\approx C_2/g_{m1} = 96.6\ \mathrm{ps} \approx 97\ \mathrm{ps}$ for large loop gain), with $g_{m1} = 5.18\ \mathrm{mS}$, $R_{out} = r_{O2}\parallel r_{O4} = 6.67\ \mathrm{k}\Omega$, and $A_v = 34.5$.
 
 **Common mistake.** Giving the open-loop time constant $R_{out}C_s = 1.67$ ns. Closing the loop lowers the effective output resistance, and the time constant, by $1 + \beta A_v \approx 18$.
 

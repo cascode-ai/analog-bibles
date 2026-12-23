@@ -7,10 +7,10 @@ All five transistors share one base node and one emitter node (ground), so they 
 $Q_1$ and $Q_2$ have their collectors tied to their bases. They are diode-connected in parallel and take the input current through $R$, at $V_{CE1}=V_{CE2}=V_{BE}$. $Q_3$, $Q_4$ and $Q_5$ have their collectors joined at the output, at $V_{CE}=V_{OUT}$. In the forward-active region,
 
 $$
-I_C=I_Se^{V_{BE}/V_T}\left(1+\frac{V_{CE}}{V_A}\right),\qquad I_B=\frac{I_C}{\beta_F}.
+I_C=I_Se^{V_{BE}/V_T}\left(1+\frac{V_{CE}}{V_A}\right),\qquad I_B=\frac{I_S}{\beta_F}e^{V_{BE}/V_T}.
 $$
 
-With equal $V_{BE}$ and, for the moment, equal $V_{CE}$, every device carries the same $I_C$. Two devices set the current and three copy it, so the ideal ratio is $I_{OUT}/I_{IN}=3/2$.
+Because $r_\mu\to\infty$, the base current is independent of $V_{CE}$; at the reference bias $V_{CE}=V_{BE}$ (with $V_{BE}\ll V_A$), $I_B\approx I_C/\beta_F$, and all five transistors draw the same base current regardless of $V_{OUT}$. With equal $V_{BE}$ and, for the moment, equal $V_{CE}$, every device carries the same $I_C$. Two devices set the current and three copy it, so the ideal ratio is $I_{OUT}/I_{IN}=3/2$.
 
 ### Step 2 — Input current and $V_{BE}$
 
@@ -20,7 +20,7 @@ $$
 I_{IN}=\frac{V_{CC}-V_{BE}}R,\qquad V_{BE}=V_T\ln\frac{I_C}{I_S}.
 $$
 
-$V_{BE}$ depends only logarithmically on the current, so a few iterations converge. Starting from 0.7 V gives $I_C\approx0.706$ mA. Then $V_{BE}=(26\ \mathrm{mV})\ln(0.708\ \mathrm{mA}/5\times10^{-15}\ \mathrm A)=0.6676$ V, and
+$V_{BE}$ depends only logarithmically on the current, so a few iterations converge. Using the base-node KCL $I_C=I_{IN}/(2+5/\beta_F)$ from Step 3, starting from $V_{BE}=0.7$ V gives $I_{IN}=1.430$ mA, $I_C\approx0.706$ mA, and $V_{BE}=(26\ \mathrm{mV})\ln\bigl(0.706\ \mathrm{mA}/(5\times10^{-15}\ \mathrm A)\bigr)\approx0.6675$ V. One further iteration updates $I_C$ to $0.7078$ mA and converges to $V_{BE}=(26\ \mathrm{mV})\ln\bigl(0.7078\ \mathrm{mA}/(5\times10^{-15}\ \mathrm A)\bigr)=0.6676$ V, giving
 
 $$
 I_{IN}=\frac{15\ \mathrm V-0.6676\ \mathrm V}{10\ \mathrm{k\Omega}}=1.4332\ \mathrm{mA}.
@@ -64,7 +64,7 @@ The exact ratio form gives the same values to within 0.1 %. A SPICE simulation o
 
 ### Step 5 — Output resistance
 
-At the output, the three collectors are in parallel. Their bases and emitters are held at fixed voltages by the input side, so each transistor looks into its collector as $r_o=V_A/I_C$:
+At the output, the three collectors are in parallel. Because $r_\mu\to\infty$ (and $r_b=0$), varying $V_{OUT}$ feeds no small-signal current back to the common base node, so $v_{be3}=v_{be4}=v_{be5}=0$ and each transistor looks into its collector as $r_o=V_A/I_C$:
 
 $$
 r_o=\frac{130\ \mathrm V}{0.7078\ \mathrm{mA}}=184\ \mathrm{k\Omega},\qquad

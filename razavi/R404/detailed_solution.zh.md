@@ -16,9 +16,9 @@ $$V_X = \beta V_{out}, \qquad \beta = \frac{C_1}{C_1 + C_2} ,$$
 
 输出端对交流地短路时，输出端的噪声电流 $I_n$ 等效于输入端的噪声电压 $I_n/G_m$，其中 $G_m$ 是短路跨导。输出电阻在这个比值中被约去，因此计算时可以取 $\lambda = 0$。
 
-**$G_m$。** 加 $v_{in1} = v_d/2$，$v_{in2} = -v_d/2$。理想尾电流源不传导信号电流，因此对尾节点 P 列基尔霍夫电流定律（KCL）：
+**$G_m$。** 加 $v_{in1} = v_d/2$，$v_{in2} = -v_d/2$。理想尾电流源不传导信号电流，因此对尾节点 S 列基尔霍夫电流定律（KCL）：
 
-$$g_{m1}(v_{in1} - v_P) + g_{m2}(v_{in2} - v_P) = 0 \ \Longrightarrow\ v_P = \frac{v_{in1} + v_{in2}}{2} = 0 .$$
+$$g_{m1}(v_{in1} - v_S) + g_{m2}(v_{in2} - v_S) = 0 \ \Longrightarrow\ v_S = \frac{v_{in1} + v_{in2}}{2} = 0 .$$
 
 $M_1$ 中的电流为 $+g_{m1}v_d/2$，电流镜通过 $M_4$ 把它推入输出端；$M_2$ 从输出端抽取的电流**减少**了 $g_{m1}v_d/2$。因此
 
@@ -28,28 +28,28 @@ $$I_{out} = \frac{g_{m1}v_d}{2} + \frac{g_{m1}v_d}{2} = g_{m1}v_d \quad\Longrigh
 
 输入端接交流地，输出端短路。设二极管连接（diode-connected）节点为 A，即 $M_1$ 的漏极与 $M_3$、$M_4$ 的栅极所在的节点。
 
-**$M_1$。** 其噪声电流 $I_{n1}$ 在 $M_1$ 内部从 A 流向 P。对 P 列 KCL：
+**$M_1$。** 其噪声电流 $I_{n1}$ 在 $M_1$ 内部从 A 流向 S。对 S 列 KCL：
 
 $$
 \begin{aligned}
-g_{m1}(0 - v_P) + I_{n1} + g_{m2}(0 - v_P) &= 0\\
-v_P &= \frac{I_{n1}}{2g_{m1}} .
+g_{m1}(0 - v_S) + I_{n1} + g_{m2}(0 - v_S) &= 0\\
+v_S &= \frac{I_{n1}}{2g_{m1}} .
 \end{aligned}
 $$
 
-- $M_1$ 中的电流：$-g_{m1}v_P + I_{n1} = I_{n1}/2$，由 $M_4$ 推入输出端。
-- $M_2$ 中的电流：$-g_{m2}v_P = -I_{n1}/2$，因此 $M_2$ 也向输出端**增加**了 $I_{n1}/2$。
+- $M_1$ 中的电流：$-g_{m1}v_S + I_{n1} = I_{n1}/2$，由 $M_4$ 推入输出端。
+- $M_2$ 中的电流：$-g_{m2}v_S = -I_{n1}/2$，因此 $M_2$ 也向输出端**增加**了 $I_{n1}/2$。
 
 因此 $I_{n1}$ 全部到达输出端。
 
-**$M_2$。** 同样的计算表明（P 点电压变化 $I_{n2}/(2g_{m1})$，一半噪声经镜像传输，另一半直接流入），$I_{n2}$ 全部到达输出端。
+**$M_2$。** 同样的计算表明（S 点电压变化 $I_{n2}/(2g_{m1})$，一半噪声经镜像传输，另一半直接流入），$I_{n2}$ 全部到达输出端。
 
-**$M_3$。** 输入端接地时，$v_P = 0$，$M_1$ 不传导信号电流，因此 $I_{n3}$ 只能流过二极管连接器件自身的跨导。对 A 列 KCL：
+**$M_3$。** 输入端接地时，$v_S = 0$，$M_1$ 不传导信号电流，因此 $I_{n3}$ 只能流过二极管连接器件自身的跨导。对 A 列 KCL：
 
 $$
 \begin{aligned}
 g_{m3}(0 - v_A) + I_{n3} &= 0 \ \Longrightarrow\ v_A = \frac{I_{n3}}{g_{m3}},\\
-\text{current from } M_4 \text{ into the output} &= g_{m4}(0 - v_A) = -\frac{g_{m4}}{g_{m3}}I_{n3} = -I_{n3}.
+\text{由 } M_4 \text{ 流入输出端的电流} &= g_{m4}(0 - v_A) = -\frac{g_{m4}}{g_{m3}}I_{n3} = -I_{n3}.
 \end{aligned}
 $$
 
@@ -78,13 +78,13 @@ $$\overline{V_{n,in}^2}\Big|_{1/f} = \frac{2K_N}{C_{ox}(WL)_1f} + \frac{2K_P}{C_
 
 ### 第 5 步 — 闭合环路：电容不改变输入参考噪声
 
-把运放的全部噪声归并为一个与同相输入端串联的噪声源 $V_n$（$\overline{V_n^2}$ 由第 3–4 步给出；按图中所示极性，该输入端的电压为 $V_{in} - V_n$），并把运放视为增益为 $A_0$ 的无噪声放大器。
+把运放的全部噪声归并为一个与同相输入端串联的噪声源 $V_n$（$\overline{V_n^2}$ 由第 3–4 步给出；在下方等效电路中该同相输入端记为节点 $P$，按图中极性有 $V_P = V_{in} - V_n$），并把运放视为增益为 $A_0$ 的无噪声放大器。
 
 <!-- diagram: diagram-01.cir -->
 
 $$
 \begin{aligned}
-V_{out} &= A_0\,(V_{in} - V_n - V_X) = A_0\,(V_{in} - V_n - \beta V_{out})\\
+V_{out} &= A_0\,(V_P - V_X) = A_0\,(V_{in} - V_n - \beta V_{out})\\
 V_{out}\,(1 + \beta A_0) &= A_0\,(V_{in} - V_n)\\
 V_{out} &= \frac{A_0}{1 + \beta A_0}\,(V_{in} - V_n) .
 \end{aligned}
@@ -111,7 +111,7 @@ $$
 
 电容反馈网络没有噪声，也不改变输入参考噪声，因此电路的输入参考噪声就是运放的输入参考噪声：
 
-$$\overline{V_{n,in}^2} = \frac{8kT\gamma}{g_{m1}}\left(1 + \frac{g_{m3}}{g_{m1}}\right) + \frac{2K_N}{C_{ox}(WL)_1f} + \frac{2K_P}{C_{ox}(WL)_3f}\left(\frac{g_{m3}}{g_{m1}}\right)^2 \quad(\gamma = 2/3 \text{ for long-channel devices}),$$
+$$\overline{V_{n,in}^2} = \frac{8kT\gamma}{g_{m1}}\left(1 + \frac{g_{m3}}{g_{m1}}\right) + \frac{2K_N}{C_{ox}(WL)_1f} + \frac{2K_P}{C_{ox}(WL)_3f}\left(\frac{g_{m3}}{g_{m1}}\right)^2 \quad(\text{对长沟道器件，}\gamma = 2/3),$$
 
 它与 $C_1$ 和 $C_2$ 无关。尾电流源只贡献共模噪声。输出噪声等于该值乘以闭环增益的平方 $\approx(1 + C_2/C_1)^2$。
 

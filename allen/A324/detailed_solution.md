@@ -34,7 +34,7 @@ $$
 
 ### Step 2 — Output resistance at the drains of M2 and M6
 
-With the resistors excluded, a test source at the output node does not reach the gate of M2 (node X) or the gate of M6 (the gate of M4), so neither device produces a $g_m$ current. Only their output conductances remain:
+With the resistors excluded, a test source at the output node (the drains of M2 and M6) does not reach the gate of M2 (the drain of M1) or the gate of M6 (the gate of M4), so neither device produces a $g_m$ current. Only their output conductances remain (with $I_6 = I_2$ in dc):
 
 $$
 R_{out}=\frac1{g_{ds2}+g_{ds6}}=\frac1{(\lambda_N+\lambda_P)I_2}\ge1\ \mathrm{M\Omega}
@@ -44,7 +44,7 @@ $$
 
 Choose $I_2=11\ \mu$A, which gives $R_{out}=1/[(0.09\ \mathrm{V^{-1}})(11\ \mu\mathrm A)]=1.01\ \mathrm{M\Omega}$.
 
-The two specifications pull in opposite directions: a small $R_{in}$ needs a large current in M1, while a large $R_{out}$ needs a small current in M2. The mirror must therefore scale the current down by about 9:1.
+The two specifications pull in opposite directions: a small $R_{in}$ needs a large $g_{m1}$ (hence a relatively large $I_1$ for practical $W_1/L_1$ in strong inversion), while a large $R_{out}$ requires a small $I_2 \le 11.1\ \mu$A. The mirror therefore scales the current down (by about 9:1 for our choice of $I_1 = 100\ \mu$A and $I_2 = 11\ \mu$A).
 
 ### Step 3 — Mirror and current-source ratios
 
@@ -64,7 +64,7 @@ M5 and M6 supply the dc drain currents of M1 and M2 ($I_5=I_1$, $I_6=I_2$), so t
 
 ### Step 4 — The voltage gain quoted in the parenthesis
 
-Let $v_x$ be the drain of M1 and $v_y$ the drain of M2, with mirror ratio $K=I_2/I_1$, and neglect $g_{ds}$ at node X. KCL at the two nodes gives
+Let $v_x$ be the drain voltage of M1 and $v_y$ the drain voltage of M2, with mirror ratio $K=I_2/I_1$, and neglect $g_{ds1}+g_{ds5}$ at M1's drain. KCL at the two nodes gives
 
 $$
 \begin{aligned}

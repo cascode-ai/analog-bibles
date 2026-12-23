@@ -8,7 +8,7 @@ Every noise source ends up as a current into the output node, where it sees the 
 
 $$\overline{V_{n,in}^2} = \frac{\overline{I_{n,out}^2}\,R_{out}^2}{g_{m1}^2R_{out}^2} = \frac{\overline{I_{n,out}^2}}{g_{m1}^2},$$
 
-whatever $R_{out}$ is (it is very large with $\lambda = 0$). The output noise current consists of $M_1$'s channel noise, $4kT\gamma g_{m1}$, and the uncorrelated load noise current $\overline{I_{n,L}^2}$ of $M_2$ and $R_S$:
+whatever finite $R_{out}$ is (and in the $\lambda = 0$ limit where $R_{out} \to \infty$, equivalently by equating the short-circuit output noise current to $g_{m1}v_{n,in}$). The output noise current consists of $M_1$'s channel noise, $4kT\gamma g_{m1}$, and the uncorrelated load noise current $\overline{I_{n,L}^2}$ of $M_2$ and $R_S$:
 
 $$\overline{V_{n,in}^2} = \frac{4kT\gamma g_{m1} + \overline{I_{n,L}^2}}{g_{m1}^2} = \frac{4kT\gamma}{g_{m1}} + \frac{\overline{I_{n,L}^2}}{g_{m1}^2}.$$
 
@@ -156,7 +156,7 @@ $$\frac{8kT\gamma I_D/V_H}{4kTI_D/V_H} = 2\gamma = 2\times\frac23 = \frac43 ,$$
 
 so moving all the headroom onto $R_S$ cuts the load noise current by 4/3. The reason: carrying a current $I$ with a voltage $V$ across it, a resistor has noise current $4kT/R = 4kT\,I/V$, while a saturated MOSFET with overdrive $V$ has $4kT\gamma g_m = 4kT\gamma\cdot 2I/V$, noisier by $2\gamma > 1$.
 
-In practice $(W/L)_2 = 2I_D/[\mu_pC_{ox}(V_H - x)^2]$ grows without bound as $x \to V_H$, so $M_2$ gets the smallest practical overdrive (a wide device near the edge of strong inversion) and the rest of $V_H$ goes across $R_S$, with $V_b = V_{DD} - I_DR_S - |V_{TH2}| - |V_{ov2}|$. (For $\gamma < 2/3$ a stationary point $x = (2 - 3\gamma)V_H/(2 - \gamma)$ appears, but $f'$ changes from positive to negative there, so it is a noise *maximum*; the minimum is still at an endpoint.)
+In practice $(W/L)_2 = 2I_D/[\mu_pC_{ox}(V_H - x)^2]$ grows without bound as $x \to V_H$, so $M_2$ gets the smallest practical overdrive (a wide device near the edge of strong inversion) and the rest of $V_H$ goes across $R_S$, with $V_b = V_{DD} - I_DR_S - |V_{TH2}| - |V_{ov2}| = V_{DD} - V_H - |V_{TH2}|$. (For $0 < \gamma < 2/3$ a stationary point $x = (2 - 3\gamma)V_H/(2 - \gamma)$ appears, but $f'$ changes from positive to negative there, so it is a noise *maximum*; the minimum is still at an endpoint.)
 
 ### Result
 
@@ -170,7 +170,7 @@ $$R_S \to \frac{V_H}{I_D},$$
 
 with $M_2$'s overdrive made as small as practical (a wide $M_2$). The load noise then approaches $4kT/R_S = 4kTI_D/V_H$, compared with $8kT\gamma I_D/V_H$ for $R_S = 0$: an improvement by $2\gamma = 4/3$.
 
-**Common mistake.** Optimizing $\overline{I_{n,L}^2}$ with $g_{m2}$ held constant. With $I_D$ and $V_H$ fixed, $g_{m2} = 2I_D/(V_H - I_DR_S)$ rises with $R_S$; ignoring this gives wrong conclusions such as an interior optimum ($R_S = 1/g_{m2}$) or "make $R_S$ infinite".
+**Common mistake.** Optimizing $\overline{I_{n,L}^2}$ with $g_{m2}$ held constant (or mistaking the peak of the resistor noise term alone, $R_S = 1/g_{m2}$, for an optimum). With $I_D$ and $V_H$ fixed, $g_{m2} = 2I_D/(V_H - I_DR_S)$ rises with $R_S$; holding $g_{m2}$ fixed gives $\partial \overline{I_{n,L}^2}/\partial R_S \propto -(g_{m2}R_S + 2\gamma - 1) < 0$ for $\gamma = 2/3$, leading to the headroom-violating conclusion "make $R_S$ infinite" rather than the bounded optimum $R_S \to V_H/I_D$.
 
 **Common mistake.** Concluding that $R_S = 0$ is best because a resistor adds its own noise. It adds $4kTR_S$, but its degeneration divides $M_2$'s noise by $(1 + g_{m2}R_S)^2$, and for the same current and voltage a resistor ($4kTI/V$) is quieter than a saturated MOSFET ($8kT\gamma I/V$) whenever $2\gamma > 1$.
 

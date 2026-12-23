@@ -4,7 +4,7 @@
 
 ### 第 1 步 — 闭环传递函数
 
-环路中有鉴相器 $K_{PD}$、滤波器 $1/(1 + s/\omega_{LPF})$ 和 VCO $K_{VCO}/s$，因此
+在 VCO 调谐曲线的某一锁定工作点附近采用小信号线性化相位域模型，环路包含鉴相器 $K_{PD}$、一阶低通滤波器 $1/(1 + s/\omega_{LPF})$ 以及 VCO 相位积分器 $K_{VCO}/s$（其中 $K_{VCO}$ 为局部调谐斜率），因此
 
 $$H_{open}(s) = K_{PD}\cdot\frac{1}{1 + s/\omega_{LPF}}\cdot\frac{K_{VCO}}{s} = \frac{K_{PD}K_{VCO}}{s\,(1 + s/\omega_{LPF})},$$
 
@@ -61,31 +61,32 @@ $$\frac{K_{VCO,max}}{K_{VCO,min}} = \frac{\omega_{LPF}/(4K_{PD})}{\omega_{LPF}/(
 | $K_{VCO}/K_{min}$ | $\zeta$ | $\omega_n/\omega_{n,min}$ |
 |---|---|---|
 | 1.00 | 1.50 | 1.00 |
-| 1.50 | $1.5/\sqrt{1.5} = 1.22$ | 1.22 |
-| 2.00 | $1.5/\sqrt{2} = 1.06$ | 1.41 |
+| 1.50 | $1.5/\sqrt{1.5} \approx 1.22$ | 1.22 |
+| 2.00 | $1.5/\sqrt{2} \approx 1.06$ | 1.41 |
 | 2.25 | $1.5/1.5 = 1.00$ | 1.50 |
 
 **用百分比表示**（必须说明参考点）：
 
-- **相对于范围中心。** 中点为 $(K_{min} + 2.25K_{min})/2 = 1.625K_{min}$，半宽为 $(2.25K_{min} - K_{min})/2 = 0.625K_{min}$，因此容许的变化量为
-$$\pm\frac{0.625}{1.625} = \pm0.385 \approx \pm38\ \%.$$
-- **相对于 $\zeta = 1$ 时的值。** $K_{VCO}$ 可降至 $K_{VCO,max}$ 的 $4/9 = 0.444$，即下降约 56 %。
-- **相对于 $\zeta = 1.5$ 时的值。** $K_{VCO}$ 可升至 $K_{VCO,min}$ 的 $2.25$ 倍，即增大 125 %。
+- **相对于范围中点。** 中点为 $(K_{min} + 2.25K_{min})/2 = 1.625K_{min}$，半宽为 $(2.25K_{min} - K_{min})/2 = 0.625K_{min}$，因此容许的变化量为
+$$\pm\frac{0.625}{1.625} = \pm\frac{5}{13} \approx \pm0.3846 \approx \pm38.5\%$$
+（保留两位有效数字约为 $\pm 38\%$）。
+- **相对于 $\zeta = 1$ 时的值。** $K_{VCO}$ 可降至 $K_{VCO,max}$ 的 $4/9 \approx 0.444$，即下降 $5/9 \approx 55.6\%$（约 $56\%$）。
+- **相对于 $\zeta = 1.5$ 时的值。** $K_{VCO}$ 可升至 $K_{VCO,min}$ 的 $2.25$ 倍，即增大 $125\%$。
 
 在此范围内，$\omega_n \propto \sqrt{K_{VCO}}$ 变化 $\sqrt{2.25} = 1.5$ 倍，但题目只对 $\zeta$ 有约束。
 
 ### 结果
 
-$$\zeta = \frac12\sqrt{\frac{\omega_{LPF}}{K_{PD}K_{VCO}}} \propto \frac{1}{\sqrt{K_{VCO}}}$$
+$$\zeta = \frac{1}{2}\sqrt{\frac{\omega_{LPF}}{K_{PD}K_{VCO}}} \propto \frac{1}{\sqrt{K_{VCO}}}$$
 
 因此 $1 \le \zeta \le 1.5$ 要求
 
 $$\frac{\omega_{LPF}}{9K_{PD}} \le K_{VCO} \le \frac{\omega_{LPF}}{4K_{PD}}, \qquad \frac{K_{VCO,max}}{K_{VCO,min}} = 2.25 .$$
 
-$K_{VCO}$ 在整个调谐范围内可以变化 2.25 倍，即相对于中心值约 $\pm38\ \%$（相对于 $\zeta = 1$ 时的值下降 56 %，或相对于 $\zeta = 1.5$ 时的值上升 125 %）。
+$K_{VCO}$ 在整个调谐范围内可以变化 $2.25$ 倍，即相对于中点为 $\pm 5/13 \approx \pm 38.5\%$（约 $\pm 38\%$；相对于 $\zeta = 1$ 时的值下降 $55.6\%$ / 约 $56\%$，或相对于 $\zeta = 1.5$ 时的值上升 $125\%$）。
 
-**常见错误。** 认为 $\zeta$ 正比于 $K_{VCO}$（或正比于 $\sqrt{K_{VCO}}$）。前者给出的可容许比值只有 1.5，而且两者都把方向弄反了：由 $2\zeta\omega_n = \omega_{LPF}$ 和 $\omega_n \propto \sqrt{K_{VCO}}$ 可得 $\zeta \propto 1/\sqrt{K_{VCO}}$。
+**常见错误。** 认为 $\zeta$ 正比于 $K_{VCO}$、$\sqrt{K_{VCO}}$ 或 $1/K_{VCO}$。其中 $\zeta \propto K_{VCO}$ 与 $\zeta \propto 1/K_{VCO}$ 给出的可容许比值都只有 $1.5$，而 $\zeta \propto K_{VCO}$ 与 $\zeta \propto \sqrt{K_{VCO}}$ 都把变化方向弄反了：由 $2\zeta\omega_n = \omega_{LPF}$ 和 $\omega_n \propto \sqrt{K_{VCO}}$ 可得 $\zeta \propto 1/\sqrt{K_{VCO}}$。
 
 **常见错误。** 认为 $\zeta$ 与 $K_{VCO}$ 无关，理由是后者“只决定带宽”。在这个 I 型 PLL 中，$\zeta\omega_n$ 固定为 $\omega_{LPF}/2$，因此阻尼与带宽无法独立设定。
 
-**常见错误。** 把“125 %”和“56 %”都当作对称的 ± 容差来引用。实际比值为 2.25，相对于中点为 ±38 %。
+**常见错误。** 把“125%”和“56%”都当作对称的 $\pm$ 容差来引用（或不说明参考点）。实际比值为 $2.25$，相对于中点为 $\pm 5/13 \approx \pm 38.5\%$（约 $\pm 38\%$）。

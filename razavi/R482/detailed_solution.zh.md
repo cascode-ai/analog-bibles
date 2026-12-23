@@ -39,14 +39,14 @@ $$
 
 ### 第 3 步 — $C_A$ 出现在哪里：主极点
 
-方括号项为 $D(s) = 1 + \left[\tau_Y + C_A(R_F + 1/g_{m2})\right]s + \tau_YR_FC_A\,s^2 = (1 + s/\omega_{p1})(1 + s/\omega_{p3})$。对于实际的 $C_A$（几十 fF 及以上），$R_FC_A \gg \tau_Y$，两个根相距很远：
+方括号项为 $D(s) = 1 + \left[\tau_Y + C_A(R_F + 1/g_{m2})\right]s + \tau_YR_FC_A\,s^2 = (1 + s/\omega_{p1})(1 + s/\omega_{p3})$。比较系数可得 $1/\omega_{p1} + 1/\omega_{p3} = \tau_Y + (R_F + 1/g_{m2})C_A$ 与 $1/(\omega_{p1}\omega_{p3}) = \tau_YR_FC_A$。对于实际的 $C_A$（几十 fF 及以上），$R_FC_A \gg \tau_Y$，两个根相距很远；由于 $1/\omega_{p3} \approx \tau_YR_F/(R_F + 1/g_{m2}) \approx \tau_Y$ 在一阶上抵消了和式中的 $\tau_Y$ 项：
 
-$$\omega_{p1} \approx \frac{1}{(R_F + 1/g_{m2})\,C_A + C_Y/g_{m2}}, \qquad \omega_{p3} \approx \left(1 + \frac{1}{g_{m2}R_F}\right)\frac{g_{m2}}{C_Y} = 1.01\times10^{11}\ \mathrm{rad/s}.$$
+$$\omega_{p1} \approx \frac{1}{(R_F + 1/g_{m2})\,C_A}, \qquad \omega_{p3} \approx \left(1 + \frac{1}{g_{m2}R_F}\right)\frac{g_{m2}}{C_Y} = 1.01\times10^{11}\ \mathrm{rad/s}.$$
 
-- $\omega_{p1}$ 来自经 $R_F$（加上跟随器的 $1/g_{m2}$）对 $C_A$ 的充电，它是**主**极点，与 $C_A$ 成反比。
-- $\omega_X = 10^{10}$ rad/s 和 $\omega_{p3} \approx 1.01\times10^{11}$ rad/s 都**不**依赖于 $C_A$。
+- $\omega_{p1}$ 来自经 $R_F$ 与跟随器输出电阻 $1/g_{m2}$ 串联对 $C_A$ 的充电（低频时 $C_Y$ 近似开路），它是**主**极点，与 $C_A$ 成反比。
+- $\omega_X = 10^{10}$ rad/s 和 $\omega_{p3} \approx 1.01\times10^{11}$ rad/s 几乎**不**依赖于 $C_A$。
 
-**在给定值 $C_A = 100$ fF 下：** $\omega_{p1} = 0.99\times10^9$ rad/s，交点位于 $\omega_u = 7.74\times10^9$ rad/s，该处相位为 $-(82.7° + 37.7° + 4.4°) = -124.8°$，因此 PM = 55.2°。
+**作为参考点，取 $C_A = 100$ fF（与 $C_X$、$C_Y$ 相等）时：** $\omega_{p1} = 0.990\times10^9$ rad/s，交点位于 $\omega_u = 7.74\times10^9$ rad/s，该处相位为 $-(82.7° + 37.7° + 4.4°) = -124.8°$，因此 PM = 55.2°。
 
 ### 第 4 步 — 增大 $C_A$ 可改善相位裕度
 
@@ -69,40 +69,42 @@ $$\mathrm{PM} \to 180° - \tan^{-1}\sqrt{T_0^2 - 1} = 180° - \tan^{-1}\sqrt{99}
 
 减小 $C_A$ 会提高 $\omega_{p1}$，并使交点向 $\omega_X$ 上移，因此裕度减小。PM = 45° 要求在 $\omega_u$ 处总相位为 $-135°$，同时 $|T(j\omega_u)| = 1$。先猜一个 $\omega_u$，由相位条件求出 $\omega_{p1}$，再检验幅值：
 
-| 猜测的 $\omega_u$ (rad/s) | $\tan^{-1}\frac{\omega_u}{\omega_X}$ | $\tan^{-1}\frac{\omega_u}{\omega_{p3}}$ | 留给 $\omega_{p1}$ 的相位 | $\omega_{p1}$ (rad/s) | $\lvert T\rvert$ |
+| 猜测的 $\omega_u$ (rad/s) | $\tan^{-1}\frac{\omega_u}{\omega_X}$ | $\tan^{-1}\frac{\omega_u}{\omega_{p3}}$ | 留给 $\omega_{p1}$ 的相位（$\phi_1$） | $\omega_{p1}$ (rad/s) | $\lvert T\rvert$ |
 |---|---|---|---|---|---|
 | $1.05\times10^{10}$ | 46.40° | 5.94° | 82.67° | $1.35\times10^9$ | 0.88 |
 | $1.08\times10^{10}$ | 47.20° | 6.10° | 81.69° | $1.58\times10^9$ | 0.98 |
 | $1.0875\times10^{10}$ | 47.40° | 6.15° | 81.45° | $1.63\times10^9$ | 1.00 |
 
-其中 $\omega_{p1} = \omega_u/\tan(\text{share})$，$|T| = 10/\left[\sqrt{1 + (\omega_u/\omega_{p1})^2}\sqrt{1 + (\omega_u/\omega_X)^2}\sqrt{1 + (\omega_u/\omega_{p3})^2}\right]$；对最后一行，$10/(6.730\times1.4774\times1.0058) = 10/10.00 = 1.00$。✓
+其中 $\omega_{p1} = \omega_u/\tan\phi_1$，$|T| = 10/\left[\sqrt{1 + (\omega_u/\omega_{p1})^2}\sqrt{1 + (\omega_u/\omega_X)^2}\sqrt{1 + (\omega_u/\omega_{p3})^2}\right]$；对最后一行，$10/(6.730\times1.4774\times1.0058) = 10/10.00 = 1.00$。✓
 
 因此当 $\omega_{p1} = 1.634\times10^9$ rad/s 时 PM = 45°（交点 $\approx 1.09\times10^{10}$ rad/s）。
 
-**换算为 $C_A$。** 由 $\omega_{p1} \approx 1/[(R_F + 1/g_{m2})C_A + \tau_Y]$ 作简单估算：
+**换算为 $C_A$。** 由 $\omega_{p1} \approx 1/\!\left[(R_F + 1/g_{m2})C_A\right]$ 作简单估算：
 
-$$C_A \approx \frac{1/\omega_{p1} - \tau_Y}{R_F + 1/g_{m2}} = \frac{612\ \mathrm{ps} - 10\ \mathrm{ps}}{10.1\ \mathrm{k}\Omega} = 59.6\ \mathrm{fF}.$$
+$$C_A \approx \frac{1}{\omega_{p1}(R_F + 1/g_{m2})} = \frac{612\ \mathrm{ps}}{10.1\ \mathrm{k}\Omega} = 60.6\ \mathrm{fF}$$
+
+（若采用更粗糙的一阶系数和近似 $\omega_{p1} \approx 1/\!\left[(R_F + 1/g_{m2})C_A + \tau_Y\right]$，则得 $(612\ \mathrm{ps} - 10\ \mathrm{ps})/10.1\ \mathrm{k}\Omega = 59.6\ \mathrm{fF}$）。
 
 精确地说，$s = -\omega_{p1}$ 必须是 $D(s)$ 的根：$1 - \omega_{p1}\left[\tau_Y + C_A(R_F + 1/g_{m2})\right] + \omega_{p1}^2\tau_YR_FC_A = 0$，它是关于 $C_A$ 的线性方程：
 
 $$
 \begin{aligned}
 C_A &= \frac{1 - \omega_{p1}\tau_Y}{\omega_{p1}(R_F + 1/g_{m2}) - \omega_{p1}^2\tau_YR_F}\\
-&= \frac{1 - 0.0163}{1.650\times10^{13} - 0.027\times10^{13}}\ \mathrm{F} = \frac{0.9837}{1.624\times10^{13}}\ \mathrm{F} = 60.6\ \mathrm{fF}.
+&= \frac{1 - 0.01634}{1.6503\times10^{13} - 0.0267\times10^{13}}\ \mathrm{F} = \frac{0.9837}{1.6236\times10^{13}}\ \mathrm{F} = 60.6\ \mathrm{fF}.
 \end{aligned}
 $$
 
-因此 PM ≥ 45° 要求 $C_A \gtrsim 61$ fF（其他电容为 100 fF）。
+（直接求解完整的 $T(s)$ 得 $C_A = 60.58$ fF、$\omega_{p3} = 1.0102\times10^{11}$ rad/s，验证了固定 $\omega_{p3}$ 迭代的精度。）因此 PM ≥ 45° 要求 $C_A \gtrsim 61$ fF（其他电容为 100 fF）。
 
 ### 第 6 步 — 不现实的小 $C_A$ 分支
 
-严格来说，PM 并非在**所有** $C_A$ 范围内都是单调的。低于约 61 fF 后它继续下降（10 fF 时为 21.6°），在 5 fF 附近达到约 19° 的最小值。当 $C_A$ 只有几 fF 时，节点 A 的极点移到交点**之上**，只剩下位于 $10^{10}$ rad/s 和约 $10^{11}$ rad/s 的极点，此时 PM 为 59°（$C_A = 0$ 时）；在 $C_A \approx 0.36$ fF 处 PM 再次穿过 45°（交点 $\approx 7.6\times10^{10}$ rad/s）。
+严格来说，PM 并非在**所有** $C_A$ 范围内都是单调的。低于约 61 fF 后它继续下降（10 fF 时为 21.5°），在 4.5 fF 附近达到约 18.7° 的最小值（5 fF 时为 18.8°）。当 $C_A$ 只有几 fF 时，节点 A 的极点移到交点**之上**，只剩下位于 $10^{10}$ rad/s 和约 $10^{11}$ rad/s 的极点，此时 PM 为 59.3°（$\approx 59°$，$C_A = 0$ 时）；在 $C_A \approx 0.36$ fF 处 PM 再次穿过 45°（交点 $\approx 7.6\times10^{10}$ rad/s）。
 
 因此，当 $C_A \le 0.36$ fF **或** $C_A \ge 61$ fF 时 PM ≥ 45°。0.36 fF 这个值只是封闭了一个不现实的分支（它甚至远小于 $M_1$ 的栅极电容）；它并不是有用范围的最大值，因为所有 $C_A \ge 61$ fF 的值也都满足要求。
 
 ### 结果
 
-$C_A$ **不存在有限的最大值**。$C_A$ 决定环路的主极点（$\approx 1/R_FC_A$），因此增大它只会改善相位裕度：100 fF 时为 55°，200 fF 时约 70°，$C_A$ 很大时趋近约 96°。45° 的指标反而规定了一个**最小值**：
+$C_A$ **不存在有限的最大值**。$C_A$ 决定环路的主极点（$\approx 1/(R_FC_A)$），因此增大它只会改善相位裕度：100 fF 时为 55°，200 fF 时约 70°，$C_A$ 很大时趋近约 96°。45° 的指标反而规定了一个**最小值**：
 
 $$C_A \gtrsim 61\ \mathrm{fF}\quad(\text{PM} = 45°,\ \omega_u \approx 1.09\times10^{10}\ \mathrm{rad/s}).$$
 

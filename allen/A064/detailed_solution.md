@@ -8,14 +8,14 @@ All $n$ transistors share $v_{GS}$, $v_{DS}$ and (with a common bulk) $v_{BS}$. 
 
 ### Step 2 — Each current is proportional to its own width
 
-In the square-law model the current of device $i$ is
+In the square-law model (for $v_{DS}\ge 0$), the current of device $i$ is
 
 $$
 i_{Di}=\frac{K'W_i}{L}\,f(v_{GS},v_{DS}),\qquad
 f=\begin{cases}
 0,&v_{GS}\le V_T,\\
-(v_{GS}-V_T)v_{DS}-\tfrac12v_{DS}^2,&0<v_{DS}\le v_{GS}-V_T,\\
-\tfrac12(v_{GS}-V_T)^2(1+\lambda v_{DS}),&v_{DS}\ge v_{GS}-V_T,
+(v_{GS}-V_T)v_{DS}-\tfrac12v_{DS}^2,&v_{GS}>V_T,\;0\le v_{DS}<v_{GS}-V_T,\\
+\tfrac12(v_{GS}-V_T)^2(1+\lambda v_{DS}),&v_{GS}>V_T,\;v_{DS}\ge v_{GS}-V_T,
 \end{cases}
 $$
 

@@ -7,10 +7,10 @@
 $Q_1$ 和 $Q_2$ 的集电极与基极相连，二者以二极管连接方式并联，经 $R$ 吸收输入电流，工作在 $V_{CE1}=V_{CE2}=V_{BE}$。$Q_3$、$Q_4$ 和 $Q_5$ 的集电极在输出端相连，工作在 $V_{CE}=V_{OUT}$。在正向放大区，
 
 $$
-I_C=I_Se^{V_{BE}/V_T}\left(1+\frac{V_{CE}}{V_A}\right),\qquad I_B=\frac{I_C}{\beta_F}.
+I_C=I_Se^{V_{BE}/V_T}\left(1+\frac{V_{CE}}{V_A}\right),\qquad I_B=\frac{I_S}{\beta_F}e^{V_{BE}/V_T}.
 $$
 
-在 $V_{BE}$ 相同、并暂取 $V_{CE}$ 相等时，每个器件的 $I_C$ 都相同。两个器件设定电流、三个器件复制电流，因此理想镜像比（mirror ratio）为 $I_{OUT}/I_{IN}=3/2$。
+由于 $r_\mu\to\infty$，基极电流与 $V_{CE}$ 无关；在参考偏置 $V_{CE}=V_{BE}$ 处（且 $V_{BE}\ll V_A$），$I_B\approx I_C/\beta_F$，无论 $V_{OUT}$ 取何值，五个晶体管的基极电流都相同。在 $V_{BE}$ 相同、并暂取 $V_{CE}$ 相等时，每个器件的 $I_C$ 都相同。两个器件设定电流、三个器件复制电流，因此理想镜像比（mirror ratio）为 $I_{OUT}/I_{IN}=3/2$。
 
 ### 第 2 步 — 输入电流与 $V_{BE}$
 
@@ -20,7 +20,7 @@ $$
 I_{IN}=\frac{V_{CC}-V_{BE}}R,\qquad V_{BE}=V_T\ln\frac{I_C}{I_S}.
 $$
 
-$V_{BE}$ 只随电流对数变化，迭代几次即可收敛。从 0.7 V 出发得 $I_C\approx0.706$ mA。于是 $V_{BE}=(26\ \mathrm{mV})\ln(0.708\ \mathrm{mA}/5\times10^{-15}\ \mathrm A)=0.6676$ V，并且
+$V_{BE}$ 只随电流对数变化，迭代几次即可收敛。结合第 3 步基极节点的 KCL 关系 $I_C=I_{IN}/(2+5/\beta_F)$，从 $V_{BE}=0.7$ V 出发得 $I_{IN}=1.430$ mA、$I_C\approx0.706$ mA，由此 $V_{BE}=(26\ \mathrm{mV})\ln\bigl(0.706\ \mathrm{mA}/(5\times10^{-15}\ \mathrm A)\bigr)\approx0.6675$ V。再迭代一次将 $I_C$ 更新为 $0.7078$ mA 并收敛到 $V_{BE}=(26\ \mathrm{mV})\ln\bigl(0.7078\ \mathrm{mA}/(5\times10^{-15}\ \mathrm A)\bigr)=0.6676$ V，从而
 
 $$
 I_{IN}=\frac{15\ \mathrm V-0.6676\ \mathrm V}{10\ \mathrm{k\Omega}}=1.4332\ \mathrm{mA}.
@@ -64,7 +64,7 @@ $$
 
 ### 第 5 步 — 输出电阻
 
-在输出端，三个集电极并联。它们的基极和发射极电压由输入侧固定，因此从集电极看进去，每个晶体管的电阻为 $r_o=V_A/I_C$：
+在输出端，三个集电极并联。由于 $r_\mu\to\infty$（且 $r_b=0$），$V_{OUT}$ 的变化不会向公共基极节点反馈小信号电流，因此 $v_{be3}=v_{be4}=v_{be5}=0$，从集电极看进去每个晶体管的电阻就是 $r_o=V_A/I_C$：
 
 $$
 r_o=\frac{130\ \mathrm V}{0.7078\ \mathrm{mA}}=184\ \mathrm{k\Omega},\qquad

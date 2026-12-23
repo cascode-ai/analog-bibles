@@ -46,17 +46,17 @@ $$I_{D4} = I_1 + C_Y\frac{dV_Y}{dt} = 0.5\ \mathrm{mA} - (0.5\ \mathrm{pF})(0.5\
 
 因此它保持导通；在上升斜坡期间它流过 $0.5 + 0.25 = 0.75$ mA。
 
-$$SR = 0.5\ \mathrm{V/ns} = 500\ \mathrm{V/\mu s}\ \text{ in both directions, limited at node X}.$$
+$$SR = 0.5\ \mathrm{V/ns} = 500\ \mathrm{V/\mu s}\quad\text{（双向相同，受节点 X 限制）}.$$
 
 ### 第 4 步 — 情况 (ii)：$C_X = 0.5$ pF，$C_Y = 1.2$ pF
 
 输出端的下拉能力：
 
-$$\frac{I_1}{C_Y} = \frac{0.5\ \mathrm{mA}}{1.2\ \mathrm{pF}} = 0.417\times10^9\ \mathrm{V/s} = 0.42\ \mathrm{V/ns}.$$
+$$\frac{I_1}{C_Y} = \frac{0.5\ \mathrm{mA}}{1.2\ \mathrm{pF}} \approx 0.417\times10^9\ \mathrm{V/s} \approx 0.42\ \mathrm{V/ns}.$$
 
 **下降沿。** 此时 $0.42\ \mathrm{V/ns} < 0.5\ \mathrm{V/ns}$。要跟上 X，需要 $I_{D4} = 0.5\ \mathrm{mA} - (1.2\ \mathrm{pF})(0.5\ \mathrm{V/ns}) = 0.5 - 0.6 = -0.1$ mA，这是不可能的，因此 $M_4$ 截止，且
 
-$$SR^- = \frac{I_1}{C_Y} \approx 0.42\ \mathrm{V/ns} = 417\ \mathrm{V/\mu s}.$$
+$$SR^- = \frac{I_1}{C_Y} \approx 0.417\ \mathrm{V/ns} = 417\ \mathrm{V/\mu s} \approx 0.42\ \mathrm{V/ns}.$$
 
 **上升沿。** 仍受 X 限制：
 
@@ -71,7 +71,7 @@ $$SR^+ = \frac{I_{SS}/2}{C_X} = 0.5\ \mathrm{V/ns},$$
 | (i) $C_X = C_Y = 0.5$ pF | 0.5 V/ns | 0.5 V/ns | 节点 X：$(I_{SS}/2)/C_X$ |
 | (ii) $C_X = 0.5$ pF, $C_Y = 1.2$ pF | 0.5 V/ns | ≈ 0.42 V/ns | 上升：节点 X；下降：输出端，$I_1/C_Y$ |
 
-（0.5 V/ns = 500 V/µs；0.42 V/ns ≈ 417 V/µs。）
+（0.5 V/ns = 500 V/µs；$I_1/C_Y \approx 0.417$ V/ns = 417 V/µs $\approx 0.42$ V/ns。）
 
 **常见错误。** 把节点 X 的限制取为 $I_{SS}/C_X = 1$ V/ns。X 上升时，只有 $M_3$ 的 $I_{SS}/2$ 给 $C_X$ 充电；X 下降时，$M_2$ 吸收 $I_{SS}$，但 $M_3$ 仍提供 $I_{SS}/2$，因此净电流同样是 $I_{SS}/2$。
 

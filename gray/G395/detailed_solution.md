@@ -27,7 +27,7 @@ $$
 g_{m23}&=\frac{2(0.2\ \mathrm{mA})}{0.2\ \mathrm V}=2\ \mathrm{mA/V},\\
 W_{23}&=\frac{2(0.2\ \mathrm{mA})(0.8\ \mu\mathrm m)}{(127\ \mu\mathrm{A/V^2})(0.2\ \mathrm V)^2}=63.0\ \mu\mathrm m,\\
 C_{gs23}&=\tfrac23(63.0\ \mu\mathrm m)(0.8\ \mu\mathrm m)(2.30\ \mathrm{fF/\mu m^2})=77.3\ \mathrm{fF},\\
-|p|&=\frac{2\ \mathrm{mA/V}}{77.3\ \mathrm{fF}+90\ \mathrm{fF}}=1.20\times10^{10}\ \mathrm{rad/s}\quad(1.9\ \mathrm{GHz}).
+|p|&=\frac{2\ \mathrm{mA/V}}{77.3\ \mathrm{fF}+90\ \mathrm{fF}}=1.20\times10^{10}\ \mathrm{rad/s}\quad(1.90\ \mathrm{GHz}).
 \end{aligned}
 $$
 
@@ -37,10 +37,10 @@ The same formulas with $I_{D23}=0.05$ mA give:
 
 | $\lvert I_{D25}\rvert$ | $g_{m23}$ | $W_{23}$ | $C_{gs23}$ | $C$ | $\lvert p\rvert$ (rad/s) | $\lvert p\rvert/2\pi$ |
 |---|---|---|---|---|---|---|
-| 0.4 mA | 2 mA/V | 63.0 µm | 77.3 fF | 167 fF | $1.20\times10^{10}$ | 1.9 GHz |
-| 0.1 mA | 0.5 mA/V | 15.7 µm | 19.3 fF | 109 fF | $4.6\times10^{9}$ | 0.73 GHz |
+| 0.4 mA | 2 mA/V | 63.0 µm | 77.3 fF | 167.3 fF | $1.20\times10^{10}$ | 1.90 GHz |
+| 0.1 mA | 0.5 mA/V | 15.7 µm | 19.3 fF | 109.3 fF | $4.57\times10^{9}$ | 0.728 GHz |
 
-The pole falls by a factor of $1.20\times10^{10}/4.57\times10^{9}=2.6$ for a fourfold reduction in current.
+The pole falls by a factor of $(1.20\times10^{10})/(4.57\times10^{9})\approx 2.6$ for a fourfold reduction in current.
 
 ### Step 4 — Why the pole falls by less than 4 but does not stay put
 
@@ -48,7 +48,7 @@ At fixed $V_{ov23}$, both $g_{m23}=2I_{D23}/V_{ov23}$ and $W_{23}\propto I_{D23}
 
 $$
 \frac{|p|_{0.1}}{|p|_{0.4}}=\frac{g_{m,0.1}}{g_{m,0.4}}\cdot\frac{C_{0.4}}{C_{0.1}}
-=\frac14\cdot\frac{167.3\ \mathrm{fF}}{109.3\ \mathrm{fF}}=\frac{0.25}{0.654}=0.38.
+=\frac14\cdot\frac{167.3\ \mathrm{fF}}{109.3\ \mathrm{fF}}\approx\frac{0.25}{0.654}\approx 0.38.
 $$
 
-Thus the capacitance falls only to 0.65 of its value while $g_m$ falls to 0.25, and the pole drops by about 2.6×. Only if the fixed capacitance were negligible would the pole stay the same; it never drops by the full 4×, since $C_{gs23}$ does shrink. Lowering the CM-sense amplifier's power therefore moves this nondominant pole of the CMFB loop down and reduces the loop's phase margin.
+Thus the capacitance falls only to 0.654 of its value while $g_m$ falls to 0.25, and the pole drops by about 2.6×. Only if the fixed capacitance were negligible would the pole stay the same; it never drops by the full 4×, since $C_{gs23}$ does shrink. Lowering the CM-sense amplifier's power therefore moves this nondominant pole of the CMFB loop down and reduces the loop's phase margin.

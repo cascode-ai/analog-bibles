@@ -1,7 +1,16 @@
-采用 PMOS 输入器件（以 NMOS 电流镜为负载）。这是更好的设计选择；NMOS 对管并非绝对不可行，但属于较差的方案。
+采用 PMOS 输入器件（以 NMOS 电流镜为负载）。这是更好的设计选择；NMOS 输入对管并非绝对不可行，但属于裕量更小、性能较差的方案。
 
-- 放大器的输出 $V_E$ 驱动 $M_3$/$M_4$ 的栅极，因此平衡时它必须位于 $V_{GS3} = V_{TH,N} + V_{OD3}$，大约 1 V，接近地电位。
-- 在以有源电流镜为负载的差分对中，平衡（零失调）时的输出电压等于电流镜中二极管连接（diode-connected）器件的电压。采用 PMOS 对管和 NMOS 电流镜时，该电压是一个 NMOS 的 $V_{GS}$，正是 $M_3$/$M_4$ 所需的电平；若电流镜器件是 $M_3$/$M_4$ 按比例缩放的复制品，共模反馈环路稳定时误差放大器处于平衡状态，不存在系统失调（systematic offset），因此 $V_{out,CM} \approx V_{REF}$。该放大器的输出范围（≈ $V_{OD,N}$ 至 $V_{REF} + |V_{TH,P}|$）完全能覆盖 ≈ 1 V。
-- 若采用 NMOS 对管和 PMOS 电流镜，平衡时的输出将位于 $V_{DD} - |V_{GS,P}|$ 附近（≈ 1.7–2 V），远高于所需的 ≈ 1 V。这时放大器带着量级为 $\Delta V/A_v$ 的系统输入失调工作（对简单的单级电路为数十 mV），并且输出侧的输入器件需要 $V_E \ge V_{REF} - V_{TH,N}$（$V_{REF}$ ≈ 1.5 V 时 ≈ 0.8 V），在它进入线性区（triode region）、环路增益（loop gain）崩溃之前只剩下几百 mV 的裕量，甚至毫无裕量。这种方案可以工作，但裕量很小，且依赖于工艺。
-- 输入共模电平：PMOS 对管要求 $V_{REF} \le V_{DD} - |V_{GS,P}| - V_{OD,tail}$（此处 ≈ 1.7 V）；对于通常取在电源中点的 $V_{REF}$（≈ 1.5 V），这一条件成立。若 $V_{REF}$ 远高于 ≈ 1.7 V，从输入范围考虑会更倾向于 NMOS 对管，但对这种折叠式共源共栅（folded cascode）结构而言，如此高的输出共模电平（common-mode level）并不是常规选择。
-（用 Level-1 模型验证，$V_{REF} = 1.5$ V，$\lambda = 0.1$ V⁻¹：NMOS 输入级需要 ≈ 13 mV 的输入误差才能使输出位于 1.0 V，此时输出侧的输入器件距线性区仅 0.2 V；PMOS 输入级只需要 ≈ 2 mV。）
+- 放大器的输出 $V_E$ 驱动 NMOS 电流源 $M_3$ 和 $M_4$ 的栅极，因此平衡时它必须位于 $V_E = V_{GS3} = V_{TH,N} + V_{OD3}$，大约 $1\ \mathrm{V}$（在 $V_{DD} = 3\ \mathrm{V}$ 下接近地电位）。
+- 在以有源电流镜（active current mirror）为负载的差分对中，平衡（零失调）时的输出电压等于电流镜中二极管连接（diode-connected）器件的电压。采用 PMOS 输入对管和 NMOS 电流镜时，该电平是一个 NMOS 的 $V_{GS}$（$\approx 0.9\text{–}1.0\ \mathrm{V}$），正与 $M_3$/$M_4$ 所需的栅极电压匹配；若电流镜器件是 $M_3$/$M_4$ 按比例缩放的复制品，共模反馈环路稳定时误差放大器几乎处于平衡状态，系统失调（systematic offset）可忽略，因此 $V_{out,CM} \approx V_{REF}$。该级电路的输出范围（从 $V_{OD,N} \approx 0.2\text{–}0.3\ \mathrm{V}$ 到 $V_{REF} + |V_{TH,P}| \approx 2.3\ \mathrm{V}$）完全能够宽裕地覆盖 $\approx 1\ \mathrm{V}$。
+- 若采用 NMOS 输入对管和 PMOS 电流镜，平衡时的输出位于 $V_{DD} - |V_{GS,P}| \approx 1.9\text{–}2.0\ \mathrm{V}$ 附近（取 $|V_{TH,P}| \approx 0.8\ \mathrm{V}$、$|V_{OD,P}| \approx 0.2\text{–}0.3\ \mathrm{V}$），比所需的 $V_E \approx 1\ \mathrm{V}$ 高出约 $1\ \mathrm{V}$。将输出拉低会引入量级为 $V_{out,CM} - V_{REF} \approx (V_E - V_{\mathrm{diode}})/A_v$ 的系统输入失调（简单单级电路为数十 mV）。此外，输出侧的 NMOS 输入器件要求 $V_E \ge V_{REF} - V_{TH,N}$（$V_{REF} \approx 1.5\ \mathrm{V}$、$V_{TH,N} \approx 0.7\ \mathrm{V}$ 时 $\approx 0.8\ \mathrm{V}$），在它进入线性区（triode region）、环路增益（loop gain）崩溃之前只剩下约 $0.2\ \mathrm{V}$ 的裕量，甚至毫无裕量。这种方案可以工作（或加一级电平移位器），但裕量很小且对工艺敏感。
+- 输入共模范围（input common-mode range）：PMOS 对管要求 $V_{GS,C} - |V_{TH,P}| \le V_{REF} \le V_{DD} - |V_{GS,P}| - |V_{OD,T}|$（约 $0.2\ \mathrm{V}$ 至 $1.6\text{–}1.8\ \mathrm{V}$），可以轻松容纳通常取在电源中点的 $V_{REF} \approx 1.5\ \mathrm{V}$。NMOS 对管只有在通过电平移位器把输出与 $V_E$ 解耦时，才能利用更高的输入共模上限（$V_{DD} - |V_{GS,P}| + V_{TH,N} \approx 2.6\text{–}2.7\ \mathrm{V}$）；若直接驱动 $V_E \approx 1.0\ \mathrm{V}$，其自身的饱和条件 $V_{REF} \le V_E + V_{TH,N} \approx 1.7\ \mathrm{V}$ 同样会严格限制 $V_{REF}$，而且远高于 $\approx 1.7\ \mathrm{V}$ 的 $V_{REF}$ 对该折叠式共源共栅（folded cascode）结构而言也并非常规的输出共模电平（common-mode level）。
+
+*（Level-1 SPICE 验证，取 $V_{DD} = 3\ \mathrm{V}$、$V_{REF} = 1.5\ \mathrm{V}$、目标 $V_E = 1.0\ \mathrm{V}$、$V_{TH,N} = 0.7\ \mathrm{V}$、$|V_{TH,P}| = 0.8\ \mathrm{V}$、$\mu_n C_{ox} = 134\ \mu\mathrm{A/V}^2$、$\mu_p C_{ox} = 38.4\ \mu\mathrm{A/V}^2$、$\lambda = 0.1\ \mathrm{V}^{-1}$，放大器各管均按 $|V_{OD}| = 0.2\ \mathrm{V}$ 设计：NMOS 输入级的平衡输出 $V_{\mathrm{balanced}} \approx 2.00\ \mathrm{V}$，将 $V_E$ 拉至 $1.0\ \mathrm{V}$ 需 $V_{out,CM} - V_{REF} \approx -18\ \mathrm{mV}$ 的输入误差，且输出侧输入管距线性区仅 $0.2\ \mathrm{V}$；PMOS 输入级的 $V_{\mathrm{balanced}} \approx 0.90\ \mathrm{V}$，仅需 $+1.8\ \mathrm{mV}$ 的输入误差，若电流镜按 $M_3$/$M_4$ 等比例复制并取 $V_{OD,C} = 0.3\ \mathrm{V}$，该误差进一步降至 $\approx 0.1\ \mathrm{mV}$。）*
+
+## 评分说明
+
++2：选择 PMOS 输入对管（以 NMOS 电流镜为负载），并依据 $V_E$ 必须提供的直流电平（NMOS 电流源 $M_3$/$M_4$ 的 $V_E = V_{GS3} \approx 1\ \mathrm{V}$）给出充分论证——既可通过与二极管连接 NMOS 电流镜电压匹配（消除系统失调）来说明，也可通过正确的输出电压余度对比（NMOS 输入对管要求 $V_E \ge V_{REF} - V_{TH,N}$，裕量极小甚至无裕量；PMOS 输入对管的输出范围宽裕地覆盖 $\approx 1\ \mathrm{V}$）来说明。由于题目未给出 $V_{REF}$，在明确说明的前提下假设电源中点 $V_{REF}$ 完全合理，不算臆造已知条件。将 NMOS 方案评为较差、裕量紧张或系统失调显著最为准确；若断言单级 NMOS 方案会失效或使输出侧输入管进入线性区，至多属于轻微夸大——只要正确推导了电平或余度不等式仍可给 +2（若未评估裕量而武断断言则给 +1；不应因此低于 +1）。
++1：选择 PMOS 输入对管，但理由偏弱或不完整但方向正确（例如仅称“输出 $V_E$ 需要较低/靠近地”，未给出电流镜电平匹配或输出余度分析；或未经论证便断定 NMOS 对管完全无法工作）。
+0：仅给出 PMOS 输入对管而无任何推导理由；或同时分析了两种方案并考虑了 $V_E$ 的输出电平，但模棱两可、未做出明确选择。
+-1：仅根据输入共模范围分析而未考虑 $V_E$ 必须提供的直流电平，且未做出明确选择（或初步倾向于 NMOS）。
+-2（作为事实断言）：断言应选用 NMOS 输入对管，或论证建立在对电路/反馈环路的误读之上（例如误认为 $V_E$ 驱动顶部的 PMOS 电流源，或把共模反馈极性搞反）。

@@ -39,14 +39,14 @@ $$
 
 ### Step 3 — Where $C_A$ appears: the dominant pole
 
-The bracket is $D(s) = 1 + \left[\tau_Y + C_A(R_F + 1/g_{m2})\right]s + \tau_YR_FC_A\,s^2 = (1 + s/\omega_{p1})(1 + s/\omega_{p3})$. For realistic $C_A$ (tens of fF and up), $R_FC_A \gg \tau_Y$ and the roots are widely separated:
+The bracket is $D(s) = 1 + \left[\tau_Y + C_A(R_F + 1/g_{m2})\right]s + \tau_YR_FC_A\,s^2 = (1 + s/\omega_{p1})(1 + s/\omega_{p3})$. Equating coefficients gives $1/\omega_{p1} + 1/\omega_{p3} = \tau_Y + (R_F + 1/g_{m2})C_A$ and $1/(\omega_{p1}\omega_{p3}) = \tau_YR_FC_A$. For realistic $C_A$ (tens of fF and up), $R_FC_A \gg \tau_Y$ and the roots are widely separated; because $1/\omega_{p3} \approx \tau_YR_F/(R_F + 1/g_{m2}) \approx \tau_Y$ cancels the $\tau_Y$ term in the sum to first order:
 
-$$\omega_{p1} \approx \frac{1}{(R_F + 1/g_{m2})\,C_A + C_Y/g_{m2}}, \qquad \omega_{p3} \approx \left(1 + \frac{1}{g_{m2}R_F}\right)\frac{g_{m2}}{C_Y} = 1.01\times10^{11}\ \mathrm{rad/s}.$$
+$$\omega_{p1} \approx \frac{1}{(R_F + 1/g_{m2})\,C_A}, \qquad \omega_{p3} \approx \left(1 + \frac{1}{g_{m2}R_F}\right)\frac{g_{m2}}{C_Y} = 1.01\times10^{11}\ \mathrm{rad/s}.$$
 
-- $\omega_{p1}$, from $C_A$ charged through $R_F$ (plus the follower's $1/g_{m2}$), is the **dominant** pole and is inversely proportional to $C_A$.
-- $\omega_X = 10^{10}$ rad/s and $\omega_{p3} \approx 1.01\times10^{11}$ rad/s do **not** depend on $C_A$.
+- $\omega_{p1}$, from $C_A$ charged through $R_F$ in series with the follower's $1/g_{m2}$ (with $C_Y$ open at low frequency), is the **dominant** pole and is inversely proportional to $C_A$.
+- $\omega_X = 10^{10}$ rad/s and $\omega_{p3} \approx 1.01\times10^{11}$ rad/s are virtually independent of $C_A$.
 
-**At the given value $C_A = 100$ fF:** $\omega_{p1} = 0.99\times10^9$ rad/s, the crossover is at $\omega_u = 7.74\times10^9$ rad/s, and the phase there is $-(82.7° + 37.7° + 4.4°) = -124.8°$, so PM = 55.2°.
+**As a reference point, at $C_A = 100$ fF (equal to $C_X$ and $C_Y$):** $\omega_{p1} = 0.990\times10^9$ rad/s, the crossover is at $\omega_u = 7.74\times10^9$ rad/s, and the phase there is $-(82.7° + 37.7° + 4.4°) = -124.8°$, so PM = 55.2°.
 
 ### Step 4 — Increasing $C_A$ improves the phase margin
 
@@ -69,40 +69,42 @@ So **no finite maximum** exists: every $C_A$ above a certain value meets the 45�
 
 Decreasing $C_A$ raises $\omega_{p1}$ and moves the crossover up toward $\omega_X$, so the margin shrinks. PM = 45° requires a total phase of $-135°$ at $\omega_u$ together with $|T(j\omega_u)| = 1$. Guess $\omega_u$, let the phase condition give $\omega_{p1}$, and check the magnitude:
 
-| guess $\omega_u$ (rad/s) | $\tan^{-1}\frac{\omega_u}{\omega_X}$ | $\tan^{-1}\frac{\omega_u}{\omega_{p3}}$ | left for $\omega_{p1}$ | $\omega_{p1}$ (rad/s) | $\lvert T\rvert$ |
+| guess $\omega_u$ (rad/s) | $\tan^{-1}\frac{\omega_u}{\omega_X}$ | $\tan^{-1}\frac{\omega_u}{\omega_{p3}}$ | left for $\omega_{p1}$ ($\phi_1$) | $\omega_{p1}$ (rad/s) | $\lvert T\rvert$ |
 |---|---|---|---|---|---|
 | $1.05\times10^{10}$ | 46.40° | 5.94° | 82.67° | $1.35\times10^9$ | 0.88 |
 | $1.08\times10^{10}$ | 47.20° | 6.10° | 81.69° | $1.58\times10^9$ | 0.98 |
 | $1.0875\times10^{10}$ | 47.40° | 6.15° | 81.45° | $1.63\times10^9$ | 1.00 |
 
-Here $\omega_{p1} = \omega_u/\tan(\text{share})$ and $|T| = 10/\left[\sqrt{1 + (\omega_u/\omega_{p1})^2}\sqrt{1 + (\omega_u/\omega_X)^2}\sqrt{1 + (\omega_u/\omega_{p3})^2}\right]$; for the last row, $10/(6.730\times1.4774\times1.0058) = 10/10.00 = 1.00$. ✓
+Here $\omega_{p1} = \omega_u/\tan\phi_1$ and $|T| = 10/\left[\sqrt{1 + (\omega_u/\omega_{p1})^2}\sqrt{1 + (\omega_u/\omega_X)^2}\sqrt{1 + (\omega_u/\omega_{p3})^2}\right]$; for the last row, $10/(6.730\times1.4774\times1.0058) = 10/10.00 = 1.00$. ✓
 
 So PM = 45° when $\omega_{p1} = 1.634\times10^9$ rad/s (crossover $\approx 1.09\times10^{10}$ rad/s).
 
-**Convert to $C_A$.** Simple estimate from $\omega_{p1} \approx 1/[(R_F + 1/g_{m2})C_A + \tau_Y]$:
+**Convert to $C_A$.** Simple estimate from $\omega_{p1} \approx 1/\!\left[(R_F + 1/g_{m2})C_A\right]$:
 
-$$C_A \approx \frac{1/\omega_{p1} - \tau_Y}{R_F + 1/g_{m2}} = \frac{612\ \mathrm{ps} - 10\ \mathrm{ps}}{10.1\ \mathrm{k}\Omega} = 59.6\ \mathrm{fF}.$$
+$$C_A \approx \frac{1}{\omega_{p1}(R_F + 1/g_{m2})} = \frac{612\ \mathrm{ps}}{10.1\ \mathrm{k}\Omega} = 60.6\ \mathrm{fF}$$
+
+(the coarser first-order sum estimate $\omega_{p1} \approx 1/\!\left[(R_F + 1/g_{m2})C_A + \tau_Y\right]$ gives $(612\ \mathrm{ps} - 10\ \mathrm{ps})/10.1\ \mathrm{k}\Omega = 59.6\ \mathrm{fF}$).
 
 Exactly, $s = -\omega_{p1}$ must be a root of $D(s)$: $1 - \omega_{p1}\left[\tau_Y + C_A(R_F + 1/g_{m2})\right] + \omega_{p1}^2\tau_YR_FC_A = 0$, which is linear in $C_A$:
 
 $$
 \begin{aligned}
 C_A &= \frac{1 - \omega_{p1}\tau_Y}{\omega_{p1}(R_F + 1/g_{m2}) - \omega_{p1}^2\tau_YR_F}\\
-&= \frac{1 - 0.0163}{1.650\times10^{13} - 0.027\times10^{13}}\ \mathrm{F} = \frac{0.9837}{1.624\times10^{13}}\ \mathrm{F} = 60.6\ \mathrm{fF}.
+&= \frac{1 - 0.01634}{1.6503\times10^{13} - 0.0267\times10^{13}}\ \mathrm{F} = \frac{0.9837}{1.6236\times10^{13}}\ \mathrm{F} = 60.6\ \mathrm{fF}.
 \end{aligned}
 $$
 
-So PM ≥ 45° requires $C_A \gtrsim 61$ fF (with the other capacitances at 100 fF).
+(Solving the full $T(s)$ directly gives $C_A = 60.58$ fF and $\omega_{p3} = 1.0102\times10^{11}$ rad/s, confirming the fixed-$\omega_{p3}$ iteration.) So PM ≥ 45° requires $C_A \gtrsim 61$ fF (with the other capacitances at 100 fF).
 
 ### Step 6 — The unrealistic low-$C_A$ branch
 
-Strictly, the PM is not monotonic over *all* $C_A$. Below about 61 fF it keeps falling (21.6° at 10 fF) to a minimum of about 19° near 5 fF. For $C_A$ of only a few fF the A-node pole moves *above* the crossover, leaving the poles at $10^{10}$ rad/s and about $10^{11}$ rad/s, whose PM is 59° (at $C_A = 0$); PM passes 45° again at $C_A \approx 0.36$ fF (crossover $\approx 7.6\times10^{10}$ rad/s).
+Strictly, the PM is not monotonic over *all* $C_A$. Below about 61 fF it keeps falling (21.5° at 10 fF) to a minimum of about 18.7° near 4.5 fF (18.8° at 5 fF). For $C_A$ of only a few fF the A-node pole moves *above* the crossover, leaving the poles at $10^{10}$ rad/s and about $10^{11}$ rad/s, whose PM is 59.3° ($\approx 59°$, at $C_A = 0$); PM passes 45° again at $C_A \approx 0.36$ fF (crossover $\approx 7.6\times10^{10}$ rad/s).
 
 Thus PM ≥ 45° for $C_A \le 0.36$ fF **or** $C_A \ge 61$ fF. The 0.36-fF value only closes an unrealistic branch (far smaller than even the gate capacitance of $M_1$); it is not a maximum of the useful range, because every $C_A \ge 61$ fF also satisfies the requirement.
 
 ### Result
 
-There is **no finite maximum** for $C_A$. $C_A$ sets the dominant pole of the loop ($\approx 1/R_FC_A$), so increasing it only improves the phase margin: 55° at 100 fF, about 70° at 200 fF, approaching about 96° for very large $C_A$. The 45° specification instead imposes a **minimum**:
+There is **no finite maximum** for $C_A$. $C_A$ sets the dominant pole of the loop ($\approx 1/(R_FC_A)$), so increasing it only improves the phase margin: 55° at 100 fF, about 70° at 200 fF, approaching about 96° for very large $C_A$. The 45° specification instead imposes a **minimum**:
 
 $$C_A \gtrsim 61\ \mathrm{fF}\quad(\text{PM} = 45°,\ \omega_u \approx 1.09\times10^{10}\ \mathrm{rad/s}).$$
 

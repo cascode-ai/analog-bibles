@@ -16,9 +16,9 @@ Each transistor has a drain–source thermal-noise current $4kT\gamma g_m$ and a
 
 With the output shorted to ac ground, a noise current $I_n$ at the output is equivalent to an input noise voltage $I_n/G_m$, where $G_m$ is the short-circuit transconductance. The output resistance cancels from this ratio, so $\lambda = 0$ can be used inside the calculation.
 
-**$G_m$.** Apply $v_{in1} = v_d/2$, $v_{in2} = -v_d/2$. KCL at the tail node P (the ideal tail source carries no signal current):
+**$G_m$.** Apply $v_{in1} = v_d/2$, $v_{in2} = -v_d/2$. KCL at the tail node S (the ideal tail source carries no signal current):
 
-$$g_{m1}(v_{in1} - v_P) + g_{m2}(v_{in2} - v_P) = 0 \ \Longrightarrow\ v_P = \frac{v_{in1} + v_{in2}}{2} = 0 .$$
+$$g_{m1}(v_{in1} - v_S) + g_{m2}(v_{in2} - v_S) = 0 \ \Longrightarrow\ v_S = \frac{v_{in1} + v_{in2}}{2} = 0 .$$
 
 $M_1$ carries $+g_{m1}v_d/2$, which the mirror pushes into the output through $M_4$; $M_2$ draws $g_{m1}v_d/2$ *less* from the output. So
 
@@ -28,23 +28,23 @@ $$I_{out} = \frac{g_{m1}v_d}{2} + \frac{g_{m1}v_d}{2} = g_{m1}v_d \quad\Longrigh
 
 Inputs at ac ground, output shorted. Let A be the diode node (drain of $M_1$, gates of $M_3$, $M_4$).
 
-**$M_1$.** Its noise current $I_{n1}$ flows from A to P inside $M_1$. KCL at P:
+**$M_1$.** Its noise current $I_{n1}$ flows from A to S inside $M_1$. KCL at S:
 
 $$
 \begin{aligned}
-g_{m1}(0 - v_P) + I_{n1} + g_{m2}(0 - v_P) &= 0\\
-v_P &= \frac{I_{n1}}{2g_{m1}} .
+g_{m1}(0 - v_S) + I_{n1} + g_{m2}(0 - v_S) &= 0\\
+v_S &= \frac{I_{n1}}{2g_{m1}} .
 \end{aligned}
 $$
 
-- Current in $M_1$: $-g_{m1}v_P + I_{n1} = I_{n1}/2$, which $M_4$ pushes into the output.
-- Current in $M_2$: $-g_{m2}v_P = -I_{n1}/2$, so $M_2$ also *adds* $I_{n1}/2$ to the output.
+- Current in $M_1$: $-g_{m1}v_S + I_{n1} = I_{n1}/2$, which $M_4$ pushes into the output.
+- Current in $M_2$: $-g_{m2}v_S = -I_{n1}/2$, so $M_2$ also *adds* $I_{n1}/2$ to the output.
 
 So $I_{n1}$ reaches the output in full.
 
-**$M_2$.** By the same calculation (P moves by $I_{n2}/(2g_{m1})$, half the noise is mirrored, half flows directly), $I_{n2}$ reaches the output in full.
+**$M_2$.** By the same calculation (S moves by $I_{n2}/(2g_{m1})$, half the noise is mirrored, half flows directly), $I_{n2}$ reaches the output in full.
 
-**$M_3$.** With the inputs grounded, $v_P = 0$ and $M_1$ carries no signal current, so $I_{n3}$ must flow through the diode's own transconductance. KCL at A:
+**$M_3$.** With the inputs grounded, $v_S = 0$ and $M_1$ carries no signal current, so $I_{n3}$ must flow through the diode's own transconductance. KCL at A:
 
 $$
 \begin{aligned}
@@ -78,13 +78,13 @@ $$\overline{V_{n,in}^2}\Big|_{1/f} = \frac{2K_N}{C_{ox}(WL)_1f} + \frac{2K_P}{C_
 
 ### Step 5 — Closing the loop: the capacitors do not change the input-referred noise
 
-Lump all the op-amp noise into one source $V_n$ (with $\overline{V_n^2}$ from Steps 3–4) in series with the non-inverting input (with the polarity in the diagram, that input sits at $V_{in} - V_n$), and treat the op amp as noiseless with gain $A_0$.
+Lump all the op-amp noise into one source $V_n$ (with $\overline{V_n^2}$ from Steps 3–4) in series with the non-inverting input (labeled $P$ in the equivalent circuit below; with the polarity shown, $V_P = V_{in} - V_n$), and treat the op amp as noiseless with gain $A_0$.
 
 <!-- diagram: diagram-01.cir -->
 
 $$
 \begin{aligned}
-V_{out} &= A_0\,(V_{in} - V_n - V_X) = A_0\,(V_{in} - V_n - \beta V_{out})\\
+V_{out} &= A_0\,(V_P - V_X) = A_0\,(V_{in} - V_n - \beta V_{out})\\
 V_{out}\,(1 + \beta A_0) &= A_0\,(V_{in} - V_n)\\
 V_{out} &= \frac{A_0}{1 + \beta A_0}\,(V_{in} - V_n) .
 \end{aligned}

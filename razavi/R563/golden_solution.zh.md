@@ -1,4 +1,8 @@
-$R_3 = R_2/K$，并且为实现零 TC 需要 $\dfrac{R_2}{R_1}\ln(nK) \approx 17.2$。于是 $I_{C1} = KI_{C2}$，$I_{C2} = V_T\ln(nK)/R_1$，$|I_{D4}| = \dfrac{1}{R_2}\left[|V_{BE1}| + \dfrac{R_2}{R_1}V_T\ln(nK)\right]$，$V_{BG} = \dfrac{R_4}{R_2}\left[|V_{BE1}| + \dfrac{R_2}{R_1}V_T\ln(nK)\right]$。
+$R_3 = R_2/K$，并且为实现零 TC 需要 $\dfrac{R_2}{R_1}\ln(nK) \approx 17.2$（按 Razavi 教材取 $k/q \approx 0.087$ mV/K；若取精确值 $k/q = 86.17\ \mu$V/K 则 $\approx 17.4$）。于是 $I_{C1} = KI_{C2}$，$I_{C2} = V_T\ln(nK)/R_1$（需满足 $nK > 1$），$|I_{D4}| = \dfrac{1}{R_2}\left[|V_{BE1}| + \dfrac{R_2}{R_1}V_T\ln(nK)\right]$，$V_{BG} = \dfrac{R_4}{R_2}\left[|V_{BE1}| + \dfrac{R_2}{R_1}V_T\ln(nK)\right]$。
 - $V_X \approx V_Y \approx |V_{BE1}|$。在 $X$ 处：$K|I_{D4}| = I_{C1} + |V_{BE1}|/R_3$。在 $Y$ 处：$|I_{D4}| = I_{C2} + |V_{BE1}|/R_2$。
 - 要使 $|V_{BE1}| - |V_{BE2}|$ 与绝对温度成正比（PTAT），集电极电流之比必须与温度无关。$I_{C1} = KI_{C2}$ 要求 $K|V_{BE1}|/R_2 = |V_{BE1}|/R_3$，即 $R_3 = R_2/K$。否则 $I_{C1}/I_{C2}$ 中会含有与绝对温度互补（CTAT）的分量。
-- 于是电流密度之比为 $nK$：$|V_{BE1}| - |V_{BE2}| = V_T\ln(nK) = I_{C2}R_1$。要使 $|I_{D4}|$（从而 $V_{BG}$）的 TC 为零，需要 $(R_2/R_1)\ln(nK) \approx 17.2$。更大的密度比还能降低对运放失调电压（offset voltage）的敏感度。
+- 于是电流密度之比为 $nK$：$|V_{BE1}| - |V_{BE2}| = V_T\ln(nK) = I_{C2}R_1$。要使 $|I_{D4}|$（从而 $V_{BG}$，假设各电阻采用同种材料使其温度系数在比值中抵消）的 TC 为零，需要 $(R_2/R_1)\ln(nK) \approx 17.2$（按精确 $k/q$ 为 $\approx 17.4$）。更大的密度比还能降低对运放失调电压（offset voltage）的敏感度。
+
+## 评分说明
+
++2：给出 $R_3 = R_2/K$ 及原因（使两集电极电流保持固定比值 $K$，从而 $\Delta V_{BE} = V_T\ln(nK)$ 为 PTAT 电压），并给出零 TC 条件 $(R_2/R_1)\ln(nK) \approx 17.2$（对应 $k/q = 0.087$ 与 $0.08617$ mV/K，接受 $17.2$–$17.4$，或等价符号形式 $(R_2/R_1)(k/q)\ln(nK) = 1.5$ mV/K）。+1：给出 $R_3 = R_2/K$ 及正确原因，但遗漏零 TC 条件或把其中的 $\ln(nK)$ 误写为 $\ln n$；或两个条件均正确但未解释为何必须取 $R_3 = R_2/K$。0：仅给出零 TC 条件而缺少 $R_2$ 与 $R_3$ 的关系，或仅写出 $R_3 = R_2/K$ 而既无解释又缺少零 TC 条件。−2（作为事实断言）：关系写反为 $R_3 = KR_2$、沿用原电路要求 $R_2 = R_3$，或声称比例系数 $K$ 不需要改变电阻选取。

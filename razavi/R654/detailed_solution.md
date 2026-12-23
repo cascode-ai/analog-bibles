@@ -4,7 +4,7 @@
 
 ### Step 1 — Closed-loop transfer function
 
-With the phase detector $K_{PD}$, the filter $1/(1 + s/\omega_{LPF})$ and the VCO $K_{VCO}/s$ in the loop,
+Using the locked small-signal phase-domain model around a given operating point on the VCO tuning curve, the loop contains the phase detector $K_{PD}$, the first-order low-pass filter $1/(1 + s/\omega_{LPF})$, and the VCO phase integrator $K_{VCO}/s$ (where $K_{VCO}$ is the local tuning slope), giving
 
 $$H_{open}(s) = K_{PD}\cdot\frac{1}{1 + s/\omega_{LPF}}\cdot\frac{K_{VCO}}{s} = \frac{K_{PD}K_{VCO}}{s\,(1 + s/\omega_{LPF})},$$
 
@@ -61,31 +61,32 @@ Because $\zeta \propto K_{VCO}^{-1/2}$, a 1.5:1 range in $\zeta$ needs a $1.5^2:
 | $K_{VCO}/K_{min}$ | $\zeta$ | $\omega_n/\omega_{n,min}$ |
 |---|---|---|
 | 1.00 | 1.50 | 1.00 |
-| 1.50 | $1.5/\sqrt{1.5} = 1.22$ | 1.22 |
-| 2.00 | $1.5/\sqrt{2} = 1.06$ | 1.41 |
+| 1.50 | $1.5/\sqrt{1.5} \approx 1.22$ | 1.22 |
+| 2.00 | $1.5/\sqrt{2} \approx 1.06$ | 1.41 |
 | 2.25 | $1.5/1.5 = 1.00$ | 1.50 |
 
 **As percentages** (the reference point must be stated):
 
-- *About the centre of the range.* The midpoint is $(K_{min} + 2.25K_{min})/2 = 1.625K_{min}$ and the half-width is $(2.25K_{min} - K_{min})/2 = 0.625K_{min}$, so the allowed variation is
-$$\pm\frac{0.625}{1.625} = \pm0.385 \approx \pm38\ \%.$$
-- *Relative to the $\zeta = 1$ value.* $K_{VCO}$ may drop to $4/9 = 0.444$ of $K_{VCO,max}$, a decrease of about 56 %.
-- *Relative to the $\zeta = 1.5$ value.* $K_{VCO}$ may rise to $2.25$ times $K_{VCO,min}$, an increase of 125 %.
+- *About the midpoint of the range.* The midpoint is $(K_{min} + 2.25K_{min})/2 = 1.625K_{min}$ and the half-width is $(2.25K_{min} - K_{min})/2 = 0.625K_{min}$, so the allowed variation is
+$$\pm\frac{0.625}{1.625} = \pm\frac{5}{13} \approx \pm0.3846 \approx \pm38.5\%$$
+(or about $\pm 38\%$ to two significant figures).
+- *Relative to the $\zeta = 1$ value.* $K_{VCO}$ may drop to $4/9 \approx 0.444$ of $K_{VCO,max}$, a decrease of $5/9 \approx 55.6\%$ (about $56\%$).
+- *Relative to the $\zeta = 1.5$ value.* $K_{VCO}$ may rise to $2.25$ times $K_{VCO,min}$, an increase of $125\%$.
 
 $\omega_n \propto \sqrt{K_{VCO}}$ changes by a factor $\sqrt{2.25} = 1.5$ across this range, but the question constrains only $\zeta$.
 
 ### Result
 
-$$\zeta = \frac12\sqrt{\frac{\omega_{LPF}}{K_{PD}K_{VCO}}} \propto \frac{1}{\sqrt{K_{VCO}}}$$
+$$\zeta = \frac{1}{2}\sqrt{\frac{\omega_{LPF}}{K_{PD}K_{VCO}}} \propto \frac{1}{\sqrt{K_{VCO}}}$$
 
 so $1 \le \zeta \le 1.5$ requires
 
 $$\frac{\omega_{LPF}}{9K_{PD}} \le K_{VCO} \le \frac{\omega_{LPF}}{4K_{PD}}, \qquad \frac{K_{VCO,max}}{K_{VCO,min}} = 2.25 .$$
 
-$K_{VCO}$ can vary by a factor of 2.25 across the tuning range, i.e. about $\pm38\ \%$ around the centre value (a 56 % drop from the $\zeta = 1$ value, or a 125 % rise from the $\zeta = 1.5$ value).
+$K_{VCO}$ can vary by a factor of $2.25$ across the tuning range, i.e., $\pm 5/13 \approx \pm 38.5\%$ (about $\pm 38\%$) around the midpoint (a $55.6\%$ / $\approx 56\%$ drop from the $\zeta = 1$ value, or a $125\%$ rise from the $\zeta = 1.5$ value).
 
-**Common mistake.** Taking $\zeta$ proportional to $K_{VCO}$ (or to $\sqrt{K_{VCO}}$). The first gives a tolerable ratio of only 1.5, and both get the direction wrong: from $2\zeta\omega_n = \omega_{LPF}$ and $\omega_n \propto \sqrt{K_{VCO}}$, $\zeta \propto 1/\sqrt{K_{VCO}}$.
+**Common mistake.** Taking $\zeta$ proportional to $K_{VCO}$, $\sqrt{K_{VCO}}$, or $1/K_{VCO}$. Both $\zeta \propto K_{VCO}$ and $\zeta \propto 1/K_{VCO}$ give a tolerable ratio of only $1.5$, and both $\zeta \propto K_{VCO}$ and $\zeta \propto \sqrt{K_{VCO}}$ get the direction wrong: from $2\zeta\omega_n = \omega_{LPF}$ and $\omega_n \propto \sqrt{K_{VCO}}$, we have $\zeta \propto 1/\sqrt{K_{VCO}}$.
 
 **Common mistake.** Assuming $\zeta$ does not depend on $K_{VCO}$ because it "only sets the bandwidth". In this type I PLL $\zeta\omega_n$ is fixed at $\omega_{LPF}/2$, so damping and bandwidth cannot be set independently.
 
-**Common mistake.** Quoting "125 %" and "56 %" as if both were a symmetric ±tolerance. The ratio is 2.25, which is ±38 % about the midpoint.
+**Common mistake.** Quoting "125%" and "56%" as if both were a symmetric $\pm$ tolerance (or without stating the reference point). The ratio is $2.25$, which is $\pm 5/13 \approx \pm 38.5\%$ ($\approx \pm 38\%$) about the midpoint.

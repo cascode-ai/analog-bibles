@@ -1,6 +1,10 @@
-$\tau = \dfrac{R_{out}\,C_1C_2/(C_1+C_2)}{1 + A_vC_1/(C_1+C_2)} \approx 91$ ps；当环路增益（loop gain）很大时，≈ $C_2/g_{m1}$ = 97 ps。
+$\tau = \dfrac{R_{out}\,C_1C_2/(C_1+C_2)}{1 + A_vC_1/(C_1+C_2)} \approx 91\ \mathrm{ps}$（$91.3\ \mathrm{ps}$；当环路增益很大时，$\tau \approx C_2/g_{m1} = 96.6\ \mathrm{ps} \approx 97\ \mathrm{ps}$）。
 
-- 运放：$A_v = g_{m1}(r_{O2}\|r_{O4})$，$R_{out} = r_{O2}\|r_{O4}$。每侧 0.5 mA：$g_{m1} = \sqrt{2(134\ \mu)(200)(0.5\ \mathrm{m})} = 5.18$ mS；$r_{O2} = 20$ kΩ，$r_{O4} = 10$ kΩ → $R_{out} = 6.67$ kΩ，$A_v = 34.5$。
-- 输出端驱动串联组合 $C_1C_2/(C_1+C_2) = 0.25$ pF，反馈系数（feedback factor）为 $\beta = C_1/(C_1+C_2) = 0.5$。
-- $V_{out}/V_{in} = \dfrac{A_v}{1+\beta A_v}\cdot\dfrac{1}{1 + s\tau}$，其中 $\tau = R_{out}(0.25\ \mathrm{pF})/(1 + 0.5 \times 34.5) = 1.667\ \mathrm{ns}/18.3 = 91$ ps。
-- 阶跃响应：$V_{out}(t) = \dfrac{A_v}{1+\beta A_v}V_0(1 - e^{-t/\tau})$，最终建立到 ≈ 1.89 $V_0$。
+- 运放（$M_1$–$M_4$ 配理想尾电流源 $I_{SS} = 1\ \mathrm{mA}$，每侧 $I_D = 0.5\ \mathrm{mA}$，$W/L = 200$，按常规 $g_m r_O \gg 1$ 模型）：$A_v = g_{m1}(r_{O2}\parallel r_{O4})$，$R_{out} = r_{O2}\parallel r_{O4}$。这里 $g_{m1} = \sqrt{2\mu_nC_{ox}(W/L)I_{D1}} = \sqrt{2(134\ \mu\mathrm{A/V^2})(200)(0.5\ \mathrm{mA})} = 5.177\ \mathrm{mS} \approx 5.18\ \mathrm{mS}$；$r_{O2} = 1/(\lambda_n I_{D2}) = 20\ \mathrm{k}\Omega$，$r_{O4} = 1/(\lambda_p I_{D4}) = 10\ \mathrm{k}\Omega$ $\implies$ $R_{out} = 20/3\ \mathrm{k}\Omega \approx 6.67\ \mathrm{k}\Omega$，$A_v = g_{m1}R_{out} \approx 34.51 \approx 34.5$。
+- 输出负载与反馈：节点 X 为交流浮空（高阻偏置网络），输出端驱动串联电容 $C_s = C_1C_2/(C_1+C_2) = 0.25\ \mathrm{pF}$，反馈系数（feedback factor）为 $\beta = C_1/(C_1+C_2) = 0.5$。
+- 闭环传递函数：$V_{out}/V_{in} = \dfrac{A_v}{1+\beta A_v}\cdot\dfrac{1}{1 + s\tau}$，其中 $R_{out}C_s = 1.667\ \mathrm{ns}$，$1 + \beta A_v = 1 + 0.5\times 34.51 = 18.26$，故 $\tau = 1.667\ \mathrm{ns}/18.26 = 91.3\ \mathrm{ps} \approx 91\ \mathrm{ps}$。
+- 小信号阶跃响应：$V_{out}(t) = \dfrac{A_v}{1+\beta A_v}V_0\left(1 - e^{-t/\tau}\right)$，最终建立到 $\approx 1.89\,V_0$（理想值 $1/\beta = 2$）。
+
+## 评分说明
+
++2：$\tau \approx 91\ \mathrm{ps}$（容差 $85\text{–}100\ \mathrm{ps}$，因此大环路增益近似 $C_2/g_{m1} \approx 97\ \mathrm{ps}$ 以及计入电流镜有限输出电阻的四管精确节点分析值 $\approx 93.6\ \mathrm{ps}$ 均予认可），并给出正确的闭环单极点推导（串联负载 $C_s = C_1C_2/(C_1+C_2) = 0.25\ \mathrm{pF}$，反馈系数 $\beta = C_1/(C_1+C_2) = 0.5$）。图中未画出的节点 X 偏置网络按电容反馈放大器的常规处理视为交流开路（高阻抗偏置）；明确说明这一点或指出有限偏置阻抗会引入低频极点、同时得到 $\approx 91\ \mathrm{ps}$ 的解答仍得 +2。+1：闭环符号表达式与拓扑均正确，但存在轻微数值或算术失误（使 $\tau$ 落在 $85\text{–}100\ \mathrm{ps}$ 之外），或同时给出开环与闭环时间常数且正确指认闭环值但有轻微计算错误。0：正确求出运放参数并识别浮空串联电容分压器，但以开环时间常数 $R_{out}C_1C_2/(C_1+C_2) = 1.67\ \mathrm{ns}$ 作为最终答案（遗漏除以 $1 + \beta A_v$），或闭环方法正确但存在较明显数值失误。−2（作为事实断言）：误读拓扑将 $M_2$ 栅极（节点 X）视为交流地（这会短接 $C_2$、仅剩 $C_1$ 作负载并得出 $\tau = R_{out}C_1 \approx 3.33\ \mathrm{ns}$）；将负载电容取为 $C_1 + C_2$ 或单独的 $C_1$；将反馈系数 $\beta$ 取为 $1$ 或 $2$ 并得出错误的 $\tau$；或按开环 $R_{out}C$ 计算同时明确声称反馈不会减小闭环时间常数。

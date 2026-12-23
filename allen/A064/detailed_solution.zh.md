@@ -8,14 +8,14 @@ $n$ 个晶体管共用 $v_{GS}$、$v_{DS}$ 以及（衬底共用时的）$v_{BS}
 
 ### 第 2 步 — 每个电流与各自宽度成正比
 
-平方律模型中第 $i$ 个器件的电流为
+在平方律模型中（取 $v_{DS}\ge 0$），第 $i$ 个器件的电流为
 
 $$
 i_{Di}=\frac{K'W_i}{L}\,f(v_{GS},v_{DS}),\qquad
 f=\begin{cases}
 0,&v_{GS}\le V_T,\\
-(v_{GS}-V_T)v_{DS}-\tfrac12v_{DS}^2,&0<v_{DS}\le v_{GS}-V_T,\\
-\tfrac12(v_{GS}-V_T)^2(1+\lambda v_{DS}),&v_{DS}\ge v_{GS}-V_T,
+(v_{GS}-V_T)v_{DS}-\tfrac12v_{DS}^2,&v_{GS}>V_T,\;0\le v_{DS}<v_{GS}-V_T,\\
+\tfrac12(v_{GS}-V_T)^2(1+\lambda v_{DS}),&v_{GS}>V_T,\;v_{DS}\ge v_{GS}-V_T,
 \end{cases}
 $$
 
