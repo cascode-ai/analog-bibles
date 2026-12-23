@@ -311,7 +311,7 @@ R334,razavi,7.6(b),7,UNREVIEWED,razavi-14-R330-R354,submitted
 R335,razavi,7.6(c),7,UNREVIEWED,razavi-14-R330-R354,submitted
 R336,razavi,7.6(d),7,UNREVIEWED,razavi-14-R330-R354,submitted
 R337,razavi,7.6(e),7,UNREVIEWED,razavi-14-R330-R354,submitted
-R338,razavi,7.6(f),7,UNREVIEWED,razavi-14-R330-R354,submitted
+R338,razavi,7.6(f),7,UNREVIEWED,razavi-14-R330-R354,content_changed_since_audit
 R339,razavi,7.7(a),7,UNREVIEWED,razavi-14-R330-R354,submitted
 R340,razavi,7.7(b),7,UNREVIEWED,razavi-14-R330-R354,submitted
 R341,razavi,7.7(c),7,UNREVIEWED,razavi-14-R330-R354,submitted
@@ -333,7 +333,7 @@ R357,razavi,7.13(b),7,UNREVIEWED,razavi-15-R355-R376,submitted
 R358,razavi,7.14,7,UNREVIEWED,razavi-15-R355-R376,submitted
 R359,razavi,7.15,7,UNREVIEWED,razavi-15-R355-R376,submitted
 R360,razavi,7.16,7,UNREVIEWED,razavi-15-R355-R376,submitted
-R361,razavi,7.17,7,UNREVIEWED,razavi-15-R355-R376,submitted
+R361,razavi,7.17,7,UNREVIEWED,razavi-15-R355-R376,content_changed_since_audit
 R362,razavi,7.18(a),7,UNREVIEWED,razavi-15-R355-R376,submitted
 R363,razavi,7.18(b),7,UNREVIEWED,razavi-15-R355-R376,submitted
 R364,razavi,7.19,7,UNREVIEWED,razavi-15-R355-R376,content_changed_since_audit
@@ -370,7 +370,7 @@ R398,razavi,8.10(d),8,UNREVIEWED,razavi-16-R377-R400,submitted
 R399,razavi,8.11(a),8,UNREVIEWED,razavi-16-R377-R400,submitted
 R400,razavi,8.11(b),8,UNREVIEWED,razavi-16-R377-R400,submitted
 R401,razavi,8.11(c),8,UNREVIEWED,razavi-17-R401-R420,submitted
-R402,razavi,8.12,8,UNREVIEWED,razavi-17-R401-R420,submitted
+R402,razavi,8.12,8,UNREVIEWED,razavi-17-R401-R420,content_changed_since_audit
 R403,razavi,8.13,8,UNREVIEWED,razavi-17-R401-R420,content_changed_since_audit
 R404,razavi,8.14,8,UNREVIEWED,razavi-17-R401-R420,submitted
 R405,razavi,8.15(a),8,UNREVIEWED,razavi-17-R401-R420,content_changed_since_audit
@@ -438,7 +438,7 @@ R473,razavi,10.1,10,UNREVIEWED,razavi-20-R470-R492,already_approved_on_main
 R474,razavi,10.2(a),10,UNREVIEWED,razavi-20-R470-R492,submitted
 R475,razavi,10.2(b),10,UNREVIEWED,razavi-20-R470-R492,submitted
 R476,razavi,10.3(a),10,UNREVIEWED,razavi-20-R470-R492,submitted
-R477,razavi,10.3(b),10,UNREVIEWED,razavi-20-R470-R492,submitted
+R477,razavi,10.3(b),10,UNREVIEWED,razavi-20-R470-R492,content_changed_since_audit
 R478,razavi,10.4,10,UNREVIEWED,razavi-20-R470-R492,submitted
 R479,razavi,10.5,10,UNREVIEWED,razavi-20-R470-R492,submitted
 R480,razavi,10.6,10,UNREVIEWED,razavi-20-R470-R492,submitted
@@ -458,7 +458,7 @@ R493,razavi,10.12,10,UNREVIEWED,razavi-21-R493-R511,submitted
 R494,razavi,10.13,10,UNREVIEWED,razavi-21-R493-R511,already_approved_on_main
 R495,razavi,10.14(a),10,UNREVIEWED,razavi-21-R493-R511,submitted
 R496,razavi,10.14(b),10,UNREVIEWED,razavi-21-R493-R511,submitted
-R497,razavi,10.14(c),10,UNREVIEWED,razavi-21-R493-R511,submitted
+R497,razavi,10.14(c),10,UNREVIEWED,razavi-21-R493-R511,content_changed_since_audit
 R498,razavi,10.15(a),10,UNREVIEWED,razavi-21-R493-R511,submitted
 R499,razavi,10.15(b),10,UNREVIEWED,razavi-21-R493-R511,submitted
 R500,razavi,10.15(c),10,UNREVIEWED,razavi-21-R493-R511,submitted
@@ -564,7 +564,7 @@ R603,razavi,"14.3(a), common-source stage",14,UNREVIEWED,razavi-26-R603-R626,con
 R604,razavi,"14.3(a), differential pair",14,UNREVIEWED,razavi-26-R603-R626,content_changed_since_audit
 R605,razavi,"14.3(b), common-source stage",14,UNREVIEWED,razavi-26-R603-R626,content_changed_since_audit
 R606,razavi,"14.3(b), differential pair",14,UNREVIEWED,razavi-26-R603-R626,content_changed_since_audit
-R607,razavi,14.4,14,UNREVIEWED,razavi-26-R603-R626,submitted
+R607,razavi,14.4,14,UNREVIEWED,razavi-26-R603-R626,content_changed_since_audit
 R608,razavi,14.5,14,UNREVIEWED,razavi-26-R603-R626,submitted
 R609,razavi,14.6,14,UNREVIEWED,razavi-26-R603-R626,already_approved_on_main
 R610,razavi,14.7,14,UNREVIEWED,razavi-26-R603-R626,submitted
@@ -760,7 +760,7 @@ G093,gray,4.24(a),4,UNREVIEWED,gray-35-G089-G132,submitted
 G095,gray,4.25,4,UNREVIEWED,gray-35-G089-G132,submitted
 G096,gray,4.26,4,UNREVIEWED,gray-35-G089-G132,submitted
 G098,gray,4.28,4,UNREVIEWED,gray-35-G089-G132,submitted
-G099,gray,4.29,4,UNREVIEWED,gray-35-G089-G132,submitted
+G099,gray,4.29,4,UNREVIEWED,gray-35-G089-G132,content_changed_since_audit
 G100,gray,4.31,4,UNREVIEWED,gray-35-G089-G132,already_approved_on_main
 G101,gray,4.32(a),4,UNREVIEWED,gray-35-G089-G132,submitted
 G102,gray,4.32(b),4,UNREVIEWED,gray-35-G089-G132,submitted
@@ -770,7 +770,7 @@ G105,gray,4.35,4,UNREVIEWED,gray-35-G089-G132,submitted
 G106,gray,4.37,4,UNREVIEWED,gray-35-G089-G132,submitted
 G107,gray,4.38,4,UNREVIEWED,gray-35-G089-G132,submitted
 G108,gray,4.39,4,UNREVIEWED,gray-35-G089-G132,submitted
-G110,gray,5.2(a),5,UNREVIEWED,gray-35-G089-G132,submitted
+G110,gray,5.2(a),5,UNREVIEWED,gray-35-G089-G132,content_changed_since_audit
 G111,gray,5.2(b),5,UNREVIEWED,gray-35-G089-G132,content_changed_since_audit
 G112,gray,5.2(c),5,UNREVIEWED,gray-35-G089-G132,submitted
 G113,gray,5.2(d),5,UNREVIEWED,gray-35-G089-G132,content_changed_since_audit
@@ -782,7 +782,7 @@ G118,gray,5.5,5,UNREVIEWED,gray-35-G089-G132,content_changed_since_audit
 G119,gray,5.6(a),5,UNREVIEWED,gray-35-G089-G132,submitted
 G120,gray,5.6(b),5,UNREVIEWED,gray-35-G089-G132,submitted
 G121,gray,5.7(a),5,UNREVIEWED,gray-35-G089-G132,already_approved_on_main
-G122,gray,5.7(b),5,UNREVIEWED,gray-35-G089-G132,submitted
+G122,gray,5.7(b),5,UNREVIEWED,gray-35-G089-G132,content_changed_since_audit
 G123,gray,5.7(c),5,UNREVIEWED,gray-35-G089-G132,already_approved_on_main
 G124,gray,5.8(a),5,UNREVIEWED,gray-35-G089-G132,submitted
 G125,gray,5.8(b),5,UNREVIEWED,gray-35-G089-G132,submitted
@@ -886,14 +886,14 @@ G229,gray,"7.29(c), circuit (a)",7,UNREVIEWED,gray-38-G206-G248,submitted
 G230,gray,"7.29(c), circuit (b)",7,UNREVIEWED,gray-38-G206-G248,submitted
 G231,gray,"7.30(a), circuit (a)",7,UNREVIEWED,gray-38-G206-G248,submitted
 G232,gray,"7.30(a), circuit (b)",7,UNREVIEWED,gray-38-G206-G248,submitted
-G233,gray,7.30(b),7,UNREVIEWED,gray-38-G206-G248,submitted
+G233,gray,7.30(b),7,UNREVIEWED,gray-38-G206-G248,content_changed_since_audit
 G234,gray,"7.30(c), circuit (a)",7,UNREVIEWED,gray-38-G206-G248,submitted
 G235,gray,"7.30(c), circuit (b)",7,UNREVIEWED,gray-38-G206-G248,submitted
 G236,gray,7.32(a),7,UNREVIEWED,gray-38-G206-G248,submitted
 G238,gray,7.33,7,UNREVIEWED,gray-38-G206-G248,submitted
 G239,gray,7.34,7,UNREVIEWED,gray-38-G206-G248,content_changed_since_audit
 G241,gray,7.48,7,UNREVIEWED,gray-38-G206-G248,submitted
-G242,gray,7.49,7,UNREVIEWED,gray-38-G206-G248,submitted
+G242,gray,7.49,7,UNREVIEWED,gray-38-G206-G248,content_changed_since_audit
 G243,gray,8.1(a),8,UNREVIEWED,gray-38-G206-G248,submitted
 G244,gray,8.1(b),8,UNREVIEWED,gray-38-G206-G248,submitted
 G245,gray,8.2(a),8,UNREVIEWED,gray-38-G206-G248,submitted
@@ -968,7 +968,7 @@ G318,gray,9.31(b),9,UNREVIEWED,gray-40-G287-G322,submitted
 G319,gray,9.32,9,UNREVIEWED,gray-40-G287-G322,submitted
 G320,gray,9.33,9,UNREVIEWED,gray-40-G287-G322,submitted
 G321,gray,9.34,9,UNREVIEWED,gray-40-G287-G322,submitted
-G322,gray,9.35,9,UNREVIEWED,gray-40-G287-G322,submitted
+G322,gray,9.35,9,UNREVIEWED,gray-40-G287-G322,content_changed_since_audit
 G324,gray,9.37,9,UNREVIEWED,gray-41-G323-G362,submitted
 G325,gray,9.38(a),9,UNREVIEWED,gray-41-G323-G362,submitted
 G326,gray,9.38(b),9,UNREVIEWED,gray-41-G323-G362,content_changed_since_audit
@@ -1150,7 +1150,7 @@ A090,allen,4.4-2,4,UNREVIEWED,allen-46-A079-A115,submitted
 A091,allen,4.4-3,4,UNREVIEWED,allen-46-A079-A115,submitted
 A092,allen,4.4-4(a),4,UNREVIEWED,allen-46-A079-A115,submitted
 A093,allen,4.4-4(b),4,UNREVIEWED,allen-46-A079-A115,submitted
-A094,allen,4.4-5(a),4,UNREVIEWED,allen-46-A079-A115,submitted
+A094,allen,4.4-5(a),4,UNREVIEWED,allen-46-A079-A115,content_changed_since_audit
 A096,allen,4.4-5(c),4,UNREVIEWED,allen-46-A079-A115,submitted
 A097,allen,4.5-1,4,UNREVIEWED,allen-46-A079-A115,submitted
 A098,allen,4.5-2,4,UNREVIEWED,allen-46-A079-A115,submitted
@@ -1166,7 +1166,7 @@ A109,allen,4.6-6,4,UNREVIEWED,allen-46-A079-A115,submitted
 A110,allen,4.6-7,4,UNREVIEWED,allen-46-A079-A115,submitted
 A111,allen,4.6-8,4,UNREVIEWED,allen-46-A079-A115,submitted
 A112,allen,5.1-1,5,UNREVIEWED,allen-46-A079-A115,submitted
-A113,allen,5.1-2,5,UNREVIEWED,allen-46-A079-A115,submitted
+A113,allen,5.1-2,5,UNREVIEWED,allen-46-A079-A115,content_changed_since_audit
 A114,allen,5.1-3,5,UNREVIEWED,allen-46-A079-A115,submitted
 A115,allen,5.1-4,5,UNREVIEWED,allen-46-A079-A115,already_approved_on_main
 A116,allen,5.1-5,5,UNREVIEWED,allen-47-A116-A159,content_changed_since_audit
@@ -1204,7 +1204,7 @@ A151,allen,5.2-15 (circuit 3),5,UNREVIEWED,allen-47-A116-A159,submitted
 A152,allen,5.2-15 (circuit 4),5,UNREVIEWED,allen-47-A116-A159,content_changed_since_audit
 A153,allen,5.2-15 (circuit 5),5,UNREVIEWED,allen-47-A116-A159,submitted
 A154,allen,5.2-16,5,UNREVIEWED,allen-47-A116-A159,content_changed_since_audit
-A155,allen,5.2-17,5,UNREVIEWED,allen-47-A116-A159,submitted
+A155,allen,5.2-17,5,UNREVIEWED,allen-47-A116-A159,content_changed_since_audit
 A156,allen,5.2-18(a),5,UNREVIEWED,allen-47-A116-A159,submitted
 A157,allen,5.2-18(b),5,UNREVIEWED,allen-47-A116-A159,submitted
 A158,allen,5.2-18(c),5,UNREVIEWED,allen-47-A116-A159,submitted
@@ -1215,10 +1215,10 @@ A162,allen,5.2-21,5,UNREVIEWED,allen-48-A160-A192,submitted
 A163,allen,5.2-22,5,UNREVIEWED,allen-48-A160-A192,submitted
 A164,allen,5.2-23,5,UNREVIEWED,allen-48-A160-A192,submitted
 A165,allen,5.2-24,5,UNREVIEWED,allen-48-A160-A192,content_changed_since_audit
-A166,allen,5.3-1,5,UNREVIEWED,allen-48-A160-A192,submitted
+A166,allen,5.3-1,5,UNREVIEWED,allen-48-A160-A192,content_changed_since_audit
 A167,allen,5.3-2,5,UNREVIEWED,allen-48-A160-A192,submitted
 A168,allen,5.3-3,5,UNREVIEWED,allen-48-A160-A192,already_approved_on_main
-A169,allen,5.3-4,5,UNREVIEWED,allen-48-A160-A192,submitted
+A169,allen,5.3-4,5,UNREVIEWED,allen-48-A160-A192,content_changed_since_audit
 A170,allen,5.3-5,5,UNREVIEWED,allen-48-A160-A192,content_changed_since_audit
 A171,allen,5.3-6,5,UNREVIEWED,allen-48-A160-A192,submitted
 A172,allen,5.3-7(a),5,UNREVIEWED,allen-48-A160-A192,content_changed_since_audit
@@ -1228,11 +1228,11 @@ A175,allen,5.3-7(d),5,UNREVIEWED,allen-48-A160-A192,already_approved_on_main
 A176,allen,5.3-7(e),5,UNREVIEWED,allen-48-A160-A192,submitted
 A177,allen,5.3-7(f),5,UNREVIEWED,allen-48-A160-A192,submitted
 A178,allen,5.3-7(g),5,UNREVIEWED,allen-48-A160-A192,submitted
-A179,allen,5.3-7(h),5,UNREVIEWED,allen-48-A160-A192,submitted
+A179,allen,5.3-7(h),5,UNREVIEWED,allen-48-A160-A192,content_changed_since_audit
 A180,allen,5.3-7(i),5,UNREVIEWED,allen-48-A160-A192,submitted
 A181,allen,5.3-7(j),5,UNREVIEWED,allen-48-A160-A192,submitted
 A182,allen,5.3-8,5,UNREVIEWED,allen-48-A160-A192,submitted
-A183,allen,5.3-9,5,UNREVIEWED,allen-48-A160-A192,submitted
+A183,allen,5.3-9,5,UNREVIEWED,allen-48-A160-A192,content_changed_since_audit
 A184,allen,5.3-10,5,UNREVIEWED,allen-48-A160-A192,submitted
 A185,allen,5.3-11,5,UNREVIEWED,allen-48-A160-A192,submitted
 A187,allen,5.3-13(a),5,UNREVIEWED,allen-48-A160-A192,submitted
@@ -1284,7 +1284,7 @@ A235,allen,5.5-16 (Class A inverter),5,UNREVIEWED,allen-49-A193-A236,submitted
 A236,allen,5.5-16 (source follower),5,UNREVIEWED,allen-49-A193-A236,submitted
 A238,allen,5.5-18(a),5,UNREVIEWED,allen-50-A237-A278,submitted
 A239,allen,5.5-18(b),5,UNREVIEWED,allen-50-A237-A278,submitted
-A240,allen,5.5-19,5,UNREVIEWED,allen-50-A237-A278,submitted
+A240,allen,5.5-19,5,UNREVIEWED,allen-50-A237-A278,content_changed_since_audit
 A241,allen,6.1-1,6,UNREVIEWED,allen-50-A237-A278,submitted
 A242,allen,6.1-2,6,UNREVIEWED,allen-50-A237-A278,submitted
 A243,allen,6.1-3,6,UNREVIEWED,allen-50-A237-A278,submitted
@@ -1323,7 +1323,7 @@ A280,allen,6.3-15,6,UNREVIEWED,allen-51-A279-A308,already_approved_on_main
 A281,allen,6.3-16,6,UNREVIEWED,allen-51-A279-A308,submitted
 A282,allen,6.4-1,6,UNREVIEWED,allen-51-A279-A308,submitted
 A283,allen,6.4-2,6,UNREVIEWED,allen-51-A279-A308,submitted
-A284,allen,6.4-3,6,UNREVIEWED,allen-51-A279-A308,submitted
+A284,allen,6.4-3,6,UNREVIEWED,allen-51-A279-A308,content_changed_since_audit
 A286,allen,6.5-1,6,UNREVIEWED,allen-51-A279-A308,already_approved_on_main
 A287,allen,6.5-2,6,UNREVIEWED,allen-51-A279-A308,submitted
 A288,allen,6.5-3(a),6,UNREVIEWED,allen-51-A279-A308,submitted
@@ -1349,7 +1349,7 @@ A307,allen,6.6-2,6,UNREVIEWED,allen-51-A279-A308,submitted
 A308,allen,6.6-3,6,UNREVIEWED,allen-51-A279-A308,submitted
 A309,allen,6.6-4,6,UNREVIEWED,allen-52-A309-A343,submitted
 A310,allen,6.6-8,6,UNREVIEWED,allen-52-A309-A343,submitted
-A311,allen,7.1-1,7,UNREVIEWED,allen-52-A309-A343,submitted
+A311,allen,7.1-1,7,UNREVIEWED,allen-52-A309-A343,content_changed_since_audit
 A312,allen,7.1-2,7,UNREVIEWED,allen-52-A309-A343,submitted
 A313,allen,7.1-5,7,UNREVIEWED,allen-52-A309-A343,submitted
 A314,allen,7.1-6,7,UNREVIEWED,allen-52-A309-A343,submitted
@@ -1390,7 +1390,7 @@ A354,allen,7.4-5,7,UNREVIEWED,allen-53-A344-A378,submitted
 A355,allen,7.5-1,7,UNREVIEWED,allen-53-A344-A378,submitted
 A356,allen,7.5-2,7,UNREVIEWED,allen-53-A344-A378,submitted
 A357,allen,7.5-3,7,UNREVIEWED,allen-53-A344-A378,content_changed_since_audit
-A359,allen,7.5-5,7,UNREVIEWED,allen-53-A344-A378,submitted
+A359,allen,7.5-5,7,UNREVIEWED,allen-53-A344-A378,content_changed_since_audit
 A360,allen,7.6-1,7,UNREVIEWED,allen-53-A344-A378,submitted
 A361,allen,7.6-2,7,UNREVIEWED,allen-53-A344-A378,already_approved_on_main
 A362,allen,7.6-3,7,UNREVIEWED,allen-53-A344-A378,submitted
@@ -1423,7 +1423,7 @@ A391,allen,8.3-4,8,UNREVIEWED,allen-54-A379-A420,submitted
 A392,allen,8.4-1,8,UNREVIEWED,allen-54-A379-A420,submitted
 A393,allen,8.4-2,8,UNREVIEWED,allen-54-A379-A420,submitted
 A394,allen,8.4-3,8,UNREVIEWED,allen-54-A379-A420,submitted
-A395,allen,8.4-4,8,UNREVIEWED,allen-54-A379-A420,submitted
+A395,allen,8.4-4,8,UNREVIEWED,allen-54-A379-A420,content_changed_since_audit
 A396,allen,8.4-5,8,UNREVIEWED,allen-54-A379-A420,submitted
 A397,allen,8.5-1,8,UNREVIEWED,allen-54-A379-A420,submitted
 A398,allen,8.5-2,8,UNREVIEWED,allen-54-A379-A420,submitted
@@ -1435,7 +1435,7 @@ A403,allen,8.5-7,8,UNREVIEWED,allen-54-A379-A420,submitted
 A404,allen,8.5-8,8,UNREVIEWED,allen-54-A379-A420,submitted
 A405,allen,8.6-1,8,UNREVIEWED,allen-54-A379-A420,submitted
 A406,allen,8.6-2,8,UNREVIEWED,allen-54-A379-A420,already_approved_on_main
-A407,allen,8.6-3,8,UNREVIEWED,allen-54-A379-A420,submitted
+A407,allen,8.6-3,8,UNREVIEWED,allen-54-A379-A420,content_changed_since_audit
 A408,allen,8.6-4(a),8,UNREVIEWED,allen-54-A379-A420,submitted
 A409,allen,8.6-4(b),8,UNREVIEWED,allen-54-A379-A420,submitted
 A410,allen,8.6-4(c),8,UNREVIEWED,allen-54-A379-A420,submitted
@@ -1496,7 +1496,7 @@ A464,allen,9.3-5(a),9,UNREVIEWED,allen-55-A421-A474,submitted
 A465,allen,9.3-5(b),9,UNREVIEWED,allen-55-A421-A474,content_changed_since_audit
 A466,allen,9.3-5(c),9,UNREVIEWED,allen-55-A421-A474,already_approved_on_main
 A467,allen,9.3-6,9,UNREVIEWED,allen-55-A421-A474,submitted
-A468,allen,9.3-7,9,UNREVIEWED,allen-55-A421-A474,submitted
+A468,allen,9.3-7,9,UNREVIEWED,allen-55-A421-A474,content_changed_since_audit
 A469,allen,9.3-8(a),9,UNREVIEWED,allen-55-A421-A474,content_changed_since_audit
 A470,allen,9.3-8(b),9,UNREVIEWED,allen-55-A421-A474,submitted
 A471,allen,9.3-8(c),9,UNREVIEWED,allen-55-A421-A474,submitted
@@ -1509,7 +1509,7 @@ A477,allen,9.3-12,9,UNREVIEWED,allen-56-A475-A520,submitted
 A478,allen,9.3-13(a),9,UNREVIEWED,allen-56-A475-A520,submitted
 A479,allen,9.3-13(b),9,UNREVIEWED,allen-56-A475-A520,submitted
 A480,allen,9.3-14,9,UNREVIEWED,allen-56-A475-A520,submitted
-A481,allen,9.3-15,9,UNREVIEWED,allen-56-A475-A520,submitted
+A481,allen,9.3-15,9,UNREVIEWED,allen-56-A475-A520,content_changed_since_audit
 A482,allen,9.3-16,9,UNREVIEWED,allen-56-A475-A520,submitted
 A483,allen,9.4-1,9,UNREVIEWED,allen-56-A475-A520,already_approved_on_main
 A484,allen,9.4-2,9,UNREVIEWED,allen-56-A475-A520,submitted
@@ -1525,7 +1525,7 @@ A493,allen,9.4-11,9,UNREVIEWED,allen-56-A475-A520,submitted
 A494,allen,9.4-12,9,UNREVIEWED,allen-56-A475-A520,already_approved_on_main
 A495,allen,9.5-1,9,UNREVIEWED,allen-56-A475-A520,submitted
 A496,allen,9.5-2(a),9,UNREVIEWED,allen-56-A475-A520,submitted
-A497,allen,9.5-2(b),9,UNREVIEWED,allen-56-A475-A520,submitted
+A497,allen,9.5-2(b),9,UNREVIEWED,allen-56-A475-A520,content_changed_since_audit
 A498,allen,9.5-3(a),9,UNREVIEWED,allen-56-A475-A520,submitted
 A499,allen,9.5-3(b),9,UNREVIEWED,allen-56-A475-A520,content_changed_since_audit
 A500,allen,9.5-4,9,UNREVIEWED,allen-56-A475-A520,submitted
@@ -1536,7 +1536,7 @@ A504,allen,9.7-1,9,UNREVIEWED,allen-56-A475-A520,submitted
 A505,allen,9.7-2,9,UNREVIEWED,allen-56-A475-A520,submitted
 A506,allen,9.7-3,9,UNREVIEWED,allen-56-A475-A520,submitted
 A507,allen,9.7-4,9,UNREVIEWED,allen-56-A475-A520,submitted
-A508,allen,9.7-5,9,UNREVIEWED,allen-56-A475-A520,submitted
+A508,allen,9.7-5,9,UNREVIEWED,allen-56-A475-A520,content_changed_since_audit
 A509,allen,9.7-6,9,UNREVIEWED,allen-56-A475-A520,submitted
 A510,allen,9.7-7(a),9,UNREVIEWED,allen-56-A475-A520,submitted
 A511,allen,9.7-7(b),9,UNREVIEWED,allen-56-A475-A520,submitted
@@ -1597,7 +1597,7 @@ alsim-05-3-14,allen,5.3-14,5,UNREVIEWED,sim-58-alsim-03-6-01-alsim-06-6-11,conte
 alsim-06-3-07,allen,6.3-7,6,UNREVIEWED,sim-58-alsim-03-6-01-alsim-06-6-11,already_approved_on_main
 alsim-06-6-05,allen,6.6-5,6,UNREVIEWED,sim-58-alsim-03-6-01-alsim-06-6-11,submitted
 alsim-06-6-09,allen,6.6-9,6,UNREVIEWED,sim-58-alsim-03-6-01-alsim-06-6-11,submitted
-alsim-07-1-03,allen,7.1-3,7,UNREVIEWED,sim-59-alsim-07-1-03-grsim-05-01,submitted
+alsim-07-1-03,allen,7.1-3,7,UNREVIEWED,sim-59-alsim-07-1-03-grsim-05-01,content_changed_since_audit
 alsim-08-4-06,allen,8.4-6,8,UNREVIEWED,sim-59-alsim-07-1-03-grsim-05-01,content_changed_since_audit
 alsim-08-4-07,allen,8.4-7,8,UNREVIEWED,sim-59-alsim-07-1-03-grsim-05-01,content_changed_since_audit
 grsim-03-04,gray,3.4,3,APPROVED,sim-59-alsim-07-1-03-grsim-05-01,already_approved_on_main
@@ -1606,7 +1606,7 @@ grsim-03-12,gray,3.12,3,UNREVIEWED,sim-59-alsim-07-1-03-grsim-05-01,submitted
 grsim-03-15,gray,3.15,3,UNREVIEWED,sim-59-alsim-07-1-03-grsim-05-01,submitted
 grsim-03-18,gray,3.18,3,UNREVIEWED,sim-59-alsim-07-1-03-grsim-05-01,already_approved_on_main
 grsim-04-01,gray,4.1,4,UNREVIEWED,sim-59-alsim-07-1-03-grsim-05-01,submitted
-grsim-04-04,gray,4.4,4,UNREVIEWED,sim-59-alsim-07-1-03-grsim-05-01,submitted
+grsim-04-04,gray,4.4,4,UNREVIEWED,sim-59-alsim-07-1-03-grsim-05-01,content_changed_since_audit
 grsim-04-05,gray,4.5,4,UNREVIEWED,sim-59-alsim-07-1-03-grsim-05-01,submitted
 grsim-04-09,gray,4.9,4,UNREVIEWED,sim-59-alsim-07-1-03-grsim-05-01,content_changed_since_audit
 grsim-04-10,gray,4.10,4,UNREVIEWED,sim-59-alsim-07-1-03-grsim-05-01,submitted
