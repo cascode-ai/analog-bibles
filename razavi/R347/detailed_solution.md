@@ -4,10 +4,10 @@
 
 ### Step 1 — Small-signal model
 
-- **$M_1$:** a current $g_{m1}v_{in}$ from the output to ground, with its channel noise $I_{n1}$ ($\overline{I_{n1}^2} = 4kT\gamma g_{m1}$) in parallel.
-- **$R_D$:** from the output to ac ground, with its Norton noise $I_{nD}$ ($\overline{I_{nD}^2} = 4kT/R_D$) flowing from $V_{DD}$ into the output.
+- **$M_1$:** a current $g_{m1}v_{in}$ from the output to ground, with its channel noise $I_{n1}$ ($\overline{I_{n1}^2} = 4kT\gamma g_{m1}$) in parallel, also flowing from the output to ground.
+- **$R_D$:** from the output to ac ground, with its Norton noise $I_{nD}$ ($\overline{I_{nD}^2} = 4kT/R_D$) flowing from ac ground ($V_{DD}$) into the output.
 - **$R_G$:** from the input to ground, with its Norton noise $I_{nG}$ ($\overline{I_{nG}^2} = 4kT/R_G$) flowing from the input to ground.
-- **$M_2$** (source at ac ground, gate at the output, drain at the input, $\lambda = 0$): it delivers $g_{m2}v_{sg2} = g_{m2}(0 - v_{out}) = -g_{m2}v_{out}$ into the input node, and its noise $I_{n2}$ ($\overline{I_{n2}^2} = 4kT\gamma g_{m2}$) also flows into the input.
+- **$M_2$** (source at ac ground, gate at the output, drain at the input, $\lambda = 0$): it delivers $g_{m2}v_{sg2} = g_{m2}(0 - v_{out}) = -g_{m2}v_{out}$ into the input node (equivalently, it draws $g_{m2}v_{out}$ from the input node to ac ground, as shown in the small-signal diagram), and its noise $I_{n2}$ ($\overline{I_{n2}^2} = 4kT\gamma g_{m2}$) also flows into the input.
 
 <!-- diagram: diagram-01.cir -->
 
@@ -19,7 +19,7 @@ With the input held by an ideal source, the currents of $R_G$ and $M_2$ (signal 
 
 $$-\frac{v_{out}}{R_D} + I_{nD} = g_{m1}v_{in} + I_{n1}\quad\Longrightarrow\quad v_{out} = -g_{m1}R_D\,v_{in} - R_DI_{n1} + R_DI_{nD}.$$
 
-Dividing the noise terms by the gain $-g_{m1}R_D$:
+Setting the noise sources to zero gives the voltage gain $A_v = v_{out}/v_{in} = -g_{m1}R_D$. Shorting the input to ac ground ($v_{in} = 0$) leaves the output noise $v_{n,out}|_{\mathrm{short}} = -R_DI_{n1} + R_DI_{nD}$, whose PSD is $\overline{V_{n,out}^2}|_{\mathrm{short}} = R_D^2(4kT\gamma g_{m1} + 4kT/R_D)$ since $I_{n1}$ and $I_{nD}$ are uncorrelated. Dividing $\overline{V_{n,out}^2}|_{\mathrm{short}}$ by $A_v^2 = g_{m1}^2R_D^2$ (equivalently, dividing the noise voltage by $A_v$ to get $V_{n,eq} = (I_{n1} - I_{nD})/g_{m1}$ and taking its PSD):
 
 $$\overline{V_{n,in}^2} = \frac{R_D^2\left(4kT\gamma g_{m1} + 4kT/R_D\right)}{g_{m1}^2R_D^2} = 4kT\left(\frac{\gamma}{g_{m1}} + \frac{1}{g_{m1}^2R_D}\right).$$
 
@@ -44,7 +44,7 @@ where $1 - g_{m1}g_{m2}R_DR_G$ is one minus the (positive) loop gain.
 
 ### Step 4 — Transimpedance and input-referred noise current
 
-A signal current $i_{in}$ injected into the input node adds to $M_2$'s current there, exactly as $I_{n2}$ does, so from Step 3 with $I_{n2} \to i_{in}$:
+A signal current $i_{in}$ injected into the input node adds to $M_2$'s current there, exactly as $I_{n2}$ does; setting all noise sources to zero and replacing $I_{n2} \to i_{in}$ in Step 3 gives:
 
 $$v_{out}\left(1 - g_{m1}g_{m2}R_DR_G\right) = -g_{m1}R_DR_G\,i_{in}\quad\Longrightarrow\quad R_T = \frac{v_{out}}{i_{in}} = -\frac{g_{m1}R_DR_G}{1 - g_{m1}g_{m2}R_DR_G}.$$
 
@@ -61,9 +61,11 @@ $$
 \end{aligned}
 $$
 
-### Step 5 — Interpretation
+### Step 5 — Interpretation and sanity checks
 
-$R_G$ and $M_2$ inject their noise exactly where an input current enters, so they appear one-to-one in $\overline{I_{n,in}^2}$ and not at all in $\overline{V_{n,in}^2}$. $M_1$ and $R_D$, represented by $\overline{V_{n,in}^2}$, appear in the current as $\overline{V_{n,in}^2}/R_G^2$, the current that would create that voltage across $R_G$. The positive feedback multiplies signal and noise by the same $1/(1 - g_{m1}g_{m2}R_DR_G)$, so it changes the gain but not the input-referred noise.
+$R_G$ and $M_2$ inject their noise directly in shunt at the input node: when driven by an ideal voltage source they are shorted out and do not appear in $\overline{V_{n,in}^2}$, whereas for an open input they enter one-to-one in parallel with an input current and appear directly in $\overline{I_{n,in}^2}$. $M_1$ and $R_D$, represented by $\overline{V_{n,in}^2}$ at the gate of $M_1$, appear in $\overline{I_{n,in}^2}$ as $\overline{V_{n,in}^2}/R_G^2$: to null the output ($v_{out} = 0$, which turns off $M_2$'s feedback current $-g_{m2}v_{out}$), the equivalent input current flows solely through $R_G$ to produce that gate voltage. Because $M_1$ and $R_D$ contribute to both $V_{n,eq}$ and $I_{n,eq}$, the two input-referred noise sources are partially correlated.
+
+The positive feedback through $M_2$ boosts the open-input transimpedance $R_T$ and the open-input output noise by the same factor $1/(1 - g_{m1}g_{m2}R_DR_G)$, so the loop-gain factor cancels out of the input-referred noise (while $M_2$ still adds its own channel noise $4kT\gamma g_{m2}$ to $\overline{I_{n,in}^2}$). As a limiting check, setting $g_{m2} = 0$ removes $M_2$ and yields $\overline{I_{n,in}^2} = 4kT/R_G + \overline{V_{n,in}^2}/R_G^2$, the input-referred noise current of a plain common-source stage with an input shunt resistor $R_G$; further letting $R_G \to \infty$ (with $g_{m2} = 0$ so the stability condition $g_{m1}g_{m2}R_DR_G < 1$ holds) gives $\overline{I_{n,in}^2} \to 0$, as expected for an isolated MOSFET gate at low frequencies.
 
 ### Result
 

@@ -4,7 +4,7 @@
 
 ### Step 1 — Integrate $g_m$
 
-With $V_{ov} = V_{GS} - V_{TH}$ and $V_{TH}$ constant, $dV_{ov} = dV_{GS}$, so in saturation
+With $V_{ov} = V_{GS} - V_{TH}$, constant $V_{TH}$, and fixed $V_{DS}$ (neglecting channel-length modulation), $dV_{ov} = dV_{GS}$, so in saturation
 
 $$\frac{dI_D}{dV_{ov}} = \beta V_{ov}^2 ,$$
 
@@ -26,7 +26,7 @@ Differentiating back:
 
 $$\frac{dI_D}{dV_{GS}} = \frac{\beta}{3}\cdot3\,(V_{GS} - V_{TH})^2 = \beta\,(V_{GS} - V_{TH})^2 = g_m. \ \checkmark$$
 
-In general, if $g_m \propto V_{ov}^{n}$, then $I_D \propto V_{ov}^{n+1}/(n+1)$: the square law ($g_m = \mu_nC_{ox}\tfrac{W}{L}V_{ov}$) has $n = 1$ and the factor $\tfrac12$; this device has $n = 2$ and the factor $\tfrac13$. Also,
+In general, if $g_m = k\,V_{ov}^{n}$ (with $n > -1$ and $I_D = 0$ at $V_{ov} = 0$), then $I_D = k\,V_{ov}^{n+1}/(n+1)$: the square law ($g_m = \mu_nC_{ox}\tfrac{W}{L}V_{ov}$) has $n = 1$ and the factor $\tfrac12$; this device has $n = 2$ and the factor $\tfrac13$. Also,
 
 $$\frac{g_m}{I_D} = \frac{\beta V_{ov}^2}{\beta V_{ov}^3/3} = \frac{3}{V_{ov}},$$
 

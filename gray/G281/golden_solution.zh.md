@@ -1,7 +1,14 @@
-令 $Z_e = (R_o + r_\pi)/(\beta_0+1)$（$\beta_0 = 100$ 时为 150.5 Ω）：$\mathcal{R} = a_v\dfrac{(\beta_0+1)R_i}{(\beta_0+1)R_i + R_o + r_\pi} \approx 999.85$，$v_o/v_i \approx 0.9990$，$R_{in} = (R_i + Z_e)(1+\mathcal R) \approx 1.0$ GΩ，$R_{out} = (Z_e\|R_i)/(1+\mathcal R) \approx 0.150$ Ω。
+由 $g_m = I_C / V_T = 0.5\ \mathrm{mA}/26\ \mathrm{mV} = 19.23\ \mathrm{mS}$（$1/g_m = 52\ \Omega$），得 $r_\pi = \beta_0/g_m = (52\ \Omega)\beta_0$（$\beta_0 = 100$ 时为 $5.2\ \mathrm{k\Omega}$），发射极节点等效电阻 $Z_e = (R_o + r_\pi)/(\beta_0 + 1) = [10\ \mathrm{k\Omega} + (52\ \Omega)\beta_0]/(\beta_0 + 1)$（$\beta_0 = 100$ 时为 $150.5\ \Omega$）：
 
-- $\mathcal{R}$（$v_i = 0$，因此 $R_i$ 从输出端接地）：测试电压 $v_t$ 经 $R_o$ 加到基极；以 $R_i$ 为负载的射极跟随器（emitter follower）给出 $v_o = v_t(\beta_0+1)R_i/[(\beta_0+1)R_i + R_o + r_\pi]$；$v_x = -v_o$，所以 $\mathcal{R} = 999.85$。
-- $A_\infty = 1$；$d$（$a_v = 0$）：$v_i$ 经 $R_i$ 加到 $Z_e$ 上：$d = Z_e/(R_i + Z_e) = 1.5\times10^{-4}$。
-- $A = 999.85/1000.85 + 1.5\times10^{-4}/1000.85 = 0.99900$。
-- $R_{in}$：$R(a_v{=}0) = R_i + Z_e$；$\mathcal{R}$（短路）= 999.85，$\mathcal{R}$（开路）= 0 → 1001 MΩ。
-- $R_{out}$：$R(a_v{=}0) = Z_e\|R_i = 150.5$ Ω；$\mathcal{R}$（短路）= 0，$\mathcal{R}$（开路）= 999.85 → 0.150 Ω。
+- **环路传输（回归比 $\mathcal{R}$）：** 令 $v_i = 0$，则 $R_i$ 接在 $v_o$ 与地之间；用测试电压 $v_t$ 代替 $a_v v_x$。经 $R_o$ 驱动基极且负载为 $R_i$ 的射极跟随器（emitter follower）给出 $v_o = v_t\dfrac{(\beta_0+1)R_i}{(\beta_0+1)R_i + R_o + r_\pi} = v_t\dfrac{R_i}{R_i + Z_e}$ 且 $v_x = -v_o$，故
+  $$\mathcal{R} = -\frac{a_v v_x}{v_t} = a_v\frac{(\beta_0+1)R_i}{(\beta_0+1)R_i + R_o + r_\pi} = a_v\frac{R_i}{R_i + Z_e} \approx 999.85 \quad (\beta_0 = 100).$$
+- **闭环增益（$v_o/v_i$）：** $A_\infty = 1$（$a_v \to \infty$ 时 $v_x \to 0 \Rightarrow v_o = v_i$）。直接馈通（$a_v = 0$）为 $d = \dfrac{Z_e}{R_i + Z_e} = \dfrac{R_o + r_\pi}{(\beta_0+1)R_i + R_o + r_\pi} \approx 1.505\times 10^{-4}$（$\beta_0 = 100$）。因此
+  $$\frac{v_o}{v_i} = A_\infty\frac{\mathcal{R}}{1+\mathcal{R}} + \frac{d}{1+\mathcal{R}} = \frac{\mathcal{R} + d}{1+\mathcal{R}} = \frac{a_v(\beta_0+1)R_i + R_o + r_\pi}{(1+a_v)(\beta_0+1)R_i + R_o + r_\pi} \approx 0.99900 \quad (\beta_0 = 100).$$
+- **输入电阻（$R_{in}$）：** $R_{in}(a_v{=}0) = R_i + Z_e$，$\mathcal{R}_{sc} = \mathcal{R} \approx 999.85$，$\mathcal{R}_{oc} = 0$（输入端口开路时 $R_i$ 中无电流，故 $v_x = 0$），因此
+  $$R_{in} = (R_i + Z_e)(1+\mathcal{R}) = (1+a_v)R_i + Z_e = (1+a_v)R_i + \frac{R_o + r_\pi}{\beta_0+1} \approx 1001\ \mathrm{M\Omega} \approx 1.00\ \mathrm{G\Omega} \quad (\beta_0 = 100).$$
+- **输出电阻（$R_{out}$）：** $R_{out}(a_v{=}0) = Z_e\|R_i$（$\beta_0 = 100$ 时为 $150.5\ \Omega$），$\mathcal{R}_{sc} = 0$（$v_o = 0 \Rightarrow v_x = 0$），$\mathcal{R}_{oc} = \mathcal{R} \approx 999.85$，因此
+  $$R_{out} = \frac{Z_e\|R_i}{1+\mathcal{R}} = \frac{Z_e R_i}{(1+a_v)R_i + Z_e} = \frac{R_i(R_o + r_\pi)}{(1+a_v)(\beta_0+1)R_i + R_o + r_\pi} \approx 0.150\ \Omega \quad (\beta_0 = 100).$$
+
+## 评分说明
+
+共求四个量（$\mathcal{R}$、$v_o/v_i$、$R_{in}$、$R_{out}$）。+2：采用回归比分析与布莱克曼公式，完整给出四个量关于 $\beta_0$ 的表达式（含 $r_\pi = \beta_0/g_m = (52\ \Omega)\beta_0$）并在 $\beta_0 = 100$ 时正确求值：$\mathcal{R} \approx 999.85$（接受 $999.8$–$1000$，包括忽略微小的 $R_i$ 负载效应），$v_o/v_i \approx 0.9990$（接受 $0.999$，包括忽略可略项 $d/(1+\mathcal{R})$），$R_{in} \approx 1.00\ \mathrm{G\Omega}$（$1001\ \mathrm{M\Omega}$，接受 $1.0\ \mathrm{G\Omega}$），$R_{out} \approx 0.150\ \Omega$（接受 $0.15\ \Omega$）。+1：回归比与布莱克曼分析思路正确，仅有一个量出现轻微失误；或者 $\beta_0 = 100$ 时的四个数值全部正确但遗漏了关于 $\beta_0$ 的一般表达式。0：方法正确且不含 −2 分档所列原理性错误，四个量中答对两个。−1：四个量中仅答对一个，或在三个及以上量中出现计算/代数失误但不涉及 −2 分档所列原理性错误。−2（作为事实断言）：四个量均错误，或出现根本性原理错误，例如断言输入端口开路回归比非零（求 $R_{in}$ 时 $\mathcal{R}_{oc} \neq 0$）、求 $R_{out}$ 时漏掉 $1/(1+\mathcal{R})$ 的反馈降阻因子（例如取 $150.5\ \Omega$ 或 $1/g_m$）、布莱克曼比例倒置（将 $R_{in}$ 除以 $1+\mathcal{R}$ 或将 $R_{out}$ 乘以 $1+\mathcal{R}$），或渐近增益错误（$A_\infty \neq 1$）。

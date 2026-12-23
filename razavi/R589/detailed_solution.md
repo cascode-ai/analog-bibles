@@ -55,11 +55,11 @@ and with $V_{SB} = V_P$ (bulk grounded)
 
 $$V_{TH1} = V_{TH0} + \gamma\left(\sqrt{2|\phi_F| + V_P} - \sqrt{2|\phi_F|}\right) = 0.7 + 0.45\left(\sqrt{0.9 + V_P} - 0.9487\right).$$
 
-Substitute $u = \sqrt{0.9 + V_P}$, so $V_P = u^2 - 0.9$, and $0.45 \times 0.9487 = 0.4269$:
+Substitute $u = \sqrt{0.9 + V_P}$, so $V_P = u^2 - 0.9$, using the unrounded $V_{ov1} = 0.2732$ V and $0.45 \times 0.9487 = 0.4269$:
 
 $$
 \begin{aligned}
-u^2 - 0.9 &= 1.5 - 0.273 - 0.7 - 0.45u + 0.4269\\
+u^2 - 0.9 &= 1.5 - 0.2732 - 0.7 - 0.45u + 0.4269\\
 u^2 - 0.9 &= 0.9537 - 0.45u\\
 u^2 + 0.45u - 1.8537 &= 0.
 \end{aligned}
@@ -69,7 +69,7 @@ Taking the positive root:
 
 $$
 \begin{aligned}
-u &= \frac{-0.45 + \sqrt{0.45^2 + 4(1.8537)}}{2} = \frac{-0.45 + \sqrt{7.6174}}{2} = \frac{-0.45 + 2.7600}{2} = 1.1550,\\
+u &= \frac{-0.45 + \sqrt{0.45^2 + 4(1.8537)}}{2} = \frac{-0.45 + \sqrt{7.6173}}{2} = 1.1550,\\
 V_P &= u^2 - 0.9 = 1.3340 - 0.9 = 0.434\ \mathrm{V},\\
 V_{TH1} &= 0.7 + 0.45(1.1550 - 0.9487) = 0.7 + 0.0928 = 0.793\ \mathrm{V}.
 \end{aligned}
@@ -113,7 +113,7 @@ $$
 \begin{aligned}
 \text{per output:}&\quad 1.5\ \mathrm{V} \pm 0.79\ \mathrm{V}\ \ (0.71\ \text{to}\ 2.29\ \mathrm{V}),\\
 \text{differential peak:}&\quad V_{out1} - V_{out2} = \pm 2\times0.793\ \mathrm{V} = \pm1.59\ \mathrm{V},\\
-\text{differential peak-to-peak:}&\quad 2\times1.59\ \mathrm{V} \approx 3.2\ \mathrm{V}.
+\text{differential peak-to-peak:}&\quad 4\times0.793\ \mathrm{V} = 3.17\ \mathrm{V} \approx 3.2\ \mathrm{V}.
 \end{aligned}
 $$
 

@@ -2,14 +2,17 @@
 
 ## Reference answer
 
-With $Z_e = (R_o + r_\pi)/(\beta_0+1)$ (150.5 Ω for $\beta_0 = 100$): $\mathcal{R} = a_v\dfrac{(\beta_0+1)R_i}{(\beta_0+1)R_i + R_o + r_\pi} \approx 999.85$, $v_o/v_i \approx 0.9990$, $R_{in} = (R_i + Z_e)(1+\mathcal R) \approx 1.0$ GΩ, $R_{out} = (Z_e\|R_i)/(1+\mathcal R) \approx 0.150$ Ω.
+With $g_m = I_C / V_T = 0.5\ \mathrm{mA}/26\ \mathrm{mV} = 19.23\ \mathrm{mS}$ ($1/g_m = 52\ \Omega$), $r_\pi = \beta_0/g_m = (52\ \Omega)\beta_0$ ($5.2\ \mathrm{k\Omega}$ for $\beta_0 = 100$), and emitter-node resistance $Z_e = (R_o + r_\pi)/(\beta_0 + 1) = [10\ \mathrm{k\Omega} + (52\ \Omega)\beta_0]/(\beta_0 + 1)$ ($150.5\ \Omega$ for $\beta_0 = 100$):
 
-- $\mathcal{R}$ ($v_i = 0$, so $R_i$ goes from the output to ground): test voltage $v_t$ through $R_o$ into the base; the emitter follower with load $R_i$ gives $v_o = v_t(\beta_0+1)R_i/[(\beta_0+1)R_i + R_o + r_\pi]$; $v_x = -v_o$, so $\mathcal{R} = 999.85$.
-- $A_\infty = 1$; $d$ ($a_v = 0$): $v_i$ through $R_i$ into $Z_e$: $d = Z_e/(R_i + Z_e) = 1.5\times10^{-4}$.
-- $A = 999.85/1000.85 + 1.5\times10^{-4}/1000.85 = 0.99900$.
-- $R_{in}$: $R(a_v{=}0) = R_i + Z_e$; $\mathcal{R}$(shorted) = 999.85, $\mathcal{R}$(open) = 0 → 1001 MΩ.
-- $R_{out}$: $R(a_v{=}0) = Z_e\|R_i = 150.5$ Ω; $\mathcal{R}$(shorted) = 0, $\mathcal{R}$(open) = 999.85 → 0.150 Ω.
+- **Loop transmission (return ratio $\mathcal{R}$):** Set $v_i = 0$ so $R_i$ connects $v_o$ to ground, and replace $a_v v_x$ by test voltage $v_t$. Driving the base through $R_o$ with load $R_i$ gives $v_o = v_t\dfrac{(\beta_0+1)R_i}{(\beta_0+1)R_i + R_o + r_\pi} = v_t\dfrac{R_i}{R_i + Z_e}$ and $v_x = -v_o$, so
+  $$\mathcal{R} = -\frac{a_v v_x}{v_t} = a_v\frac{(\beta_0+1)R_i}{(\beta_0+1)R_i + R_o + r_\pi} = a_v\frac{R_i}{R_i + Z_e} \approx 999.85 \quad (\beta_0 = 100).$$
+- **Closed-loop gain ($v_o/v_i$):** $A_\infty = 1$ (for $a_v \to \infty$, $v_x \to 0 \Rightarrow v_o = v_i$). Direct feedthrough ($a_v = 0$) is $d = \dfrac{Z_e}{R_i + Z_e} = \dfrac{R_o + r_\pi}{(\beta_0+1)R_i + R_o + r_\pi} \approx 1.505\times 10^{-4}$ ($\beta_0 = 100$). Hence
+  $$\frac{v_o}{v_i} = A_\infty\frac{\mathcal{R}}{1+\mathcal{R}} + \frac{d}{1+\mathcal{R}} = \frac{\mathcal{R} + d}{1+\mathcal{R}} = \frac{a_v(\beta_0+1)R_i + R_o + r_\pi}{(1+a_v)(\beta_0+1)R_i + R_o + r_\pi} \approx 0.99900 \quad (\beta_0 = 100).$$
+- **Input resistance ($R_{in}$):** $R_{in}(a_v{=}0) = R_i + Z_e$, $\mathcal{R}_{sc} = \mathcal{R} \approx 999.85$, $\mathcal{R}_{oc} = 0$ (open input leaves no current in $R_i$, so $v_x = 0$), giving
+  $$R_{in} = (R_i + Z_e)(1+\mathcal{R}) = (1+a_v)R_i + Z_e = (1+a_v)R_i + \frac{R_o + r_\pi}{\beta_0+1} \approx 1001\ \mathrm{M\Omega} \approx 1.00\ \mathrm{G\Omega} \quad (\beta_0 = 100).$$
+- **Output resistance ($R_{out}$):** $R_{out}(a_v{=}0) = Z_e\|R_i$ ($150.5\ \Omega$ for $\beta_0 = 100$), $\mathcal{R}_{sc} = 0$ ($v_o = 0 \Rightarrow v_x = 0$), $\mathcal{R}_{oc} = \mathcal{R} \approx 999.85$, giving
+  $$R_{out} = \frac{Z_e\|R_i}{1+\mathcal{R}} = \frac{Z_e R_i}{(1+a_v)R_i + Z_e} = \frac{R_i(R_o + r_\pi)}{(1+a_v)(\beta_0+1)R_i + R_o + r_\pi} \approx 0.150\ \Omega \quad (\beta_0 = 100).$$
 
 ## Grading notes
 
-Four quantities. +2: $\mathcal R$ ≈ 1000 (999.8 with the $R_i$ loading), gain 0.999, $R_{in}$ ≈ 1.0 GΩ, $R_{out}$ ≈ 0.15 Ω for β₀ = 100 with the β₀ dependence shown. +1: one quantity off by a slip. 0: two of four right. −2 (asserted as fact): input-port open return ratio nonzero, $R_{out}$ without the feedback reduction, or wrong $A_\infty$.
+Four quantities ($\mathcal{R}$, $v_o/v_i$, $R_{in}$, $R_{out}$). +2: all four expressions shown in terms of $\beta_0$ (with $r_\pi = \beta_0/g_m = (52\ \Omega)\beta_0$) and evaluated at $\beta_0 = 100$ using return-ratio and Blackman's-formula analysis: $\mathcal{R} \approx 999.85$ (accept $999.8$–$1000$, including neglecting the small $R_i$ loading), $v_o/v_i \approx 0.9990$ (accept $0.999$, including omitting the negligible $d/(1+\mathcal{R})$ term), $R_{in} \approx 1.00\ \mathrm{G\Omega}$ ($1001\ \mathrm{M\Omega}$, accept $1.0\ \mathrm{G\Omega}$), and $R_{out} \approx 0.150\ \Omega$ (accept $0.15\ \Omega$). +1: valid return-ratio and Blackman setup with one quantity off by a minor slip, or all four $\beta_0 = 100$ values correct while omitting the general $\beta_0$-dependent expressions. 0: two of the four quantities correct with valid method and no conceptual error listed under −2. −1: only one of the four quantities correct, or slips across three or more quantities without asserting a conceptual error listed under −2. −2 (asserted as fact): none of the four quantities correct, or a fundamental conceptual error such as a nonzero input-port open-circuit return ratio ($\mathcal{R}_{oc} \neq 0$ for $R_{in}$), $R_{out}$ without the $1/(1+\mathcal{R})$ feedback reduction (e.g., $150.5\ \Omega$ or $1/g_m$), inverting Blackman's ratio (dividing $R_{in}$ or multiplying $R_{out}$ by $1+\mathcal{R}$), or wrong $A_\infty$ ($A_\infty \neq 1$).

@@ -2,9 +2,9 @@
 
 ## Reference answer
 
-$I_D = \dfrac{\beta}{3}(V_{GS} - V_{TH})^3$.
+$I_D = \dfrac{\beta}{3}(V_{GS} - V_{TH})^3$ (for $V_{GS} \ge V_{TH}$ in saturation).
 
-Since $g_m = \partial I_D/\partial V_{GS} = \beta(V_{GS}-V_{TH})^2$, integrating with $I_D = 0$ at $V_{GS} = V_{TH}$ (no current at threshold in this model) gives $I_D = \beta(V_{GS}-V_{TH})^3/3$.
+Since $g_m = \partial I_D/\partial V_{GS} = \beta(V_{GS}-V_{TH})^2$ (with constant $V_{TH}$), integrating at fixed $V_{DS}$ with $I_D = 0$ at $V_{GS} = V_{TH}$ (no current at threshold in this model) gives $I_D = \beta(V_{GS}-V_{TH})^3/3$ for $V_{GS} \ge V_{TH}$ in saturation.
 
 ## Grading notes
 

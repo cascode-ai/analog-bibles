@@ -1,5 +1,9 @@
-0.1 µA 时 $A_v \approx -171$ V/V，5 µA 时为 −70.3 V/V，100 µA 时为 −15.7 V/V。
+$0.1\ \mu\mathrm{A}$ 时 $A_v \approx -171\ \mathrm{V/V}$，$5\ \mu\mathrm{A}$ 时为 $-70.3\ \mathrm{V/V}$，$100\ \mu\mathrm{A}$ 时为 $-15.7\ \mathrm{V/V}$。
 
-- $A_v = -g_{m1}/(g_{ds1} + g_{ds2})$，在两种工作区中都有 $g_{ds1} + g_{ds2} = (\lambda_P + \lambda_N)I_D = 0.09\,I_D$（来自因子 $(1+\lambda v_{DS})$）。
-- 强反型，$g_{m1} = \sqrt{2K'_P(W_1/L_1)I_D}$（M1 为 p 沟道器件）：5 µA 时 $g_{m1} = 31.6\ \mu$S，$g_{ds} = 0.45\ \mu$S，$A_v = -70.3$。100 µA 时 $g_{m1} = 141.4\ \mu$S，$g_{ds} = 9\ \mu$S，$A_v = -15.7$。此时 $|A_v| \propto 1/\sqrt{I_D}$。
-- 弱反型：$g_{m1} = I_D/(n_p\,kT/q) = 0.1\ \mu/(2.5 \cdot 0.026) = 1.54\ \mu$S，$g_{ds} = 9$ nS，故 $A_v = -1/[n_p (kT/q)(\lambda_P + \lambda_N)] = -171$，与电流无关。若套用强反型公式，在 0.1 µA 时会错误地得到 ≈ −497。
+- 小信号增益：$A_v = -g_{m1}/(g_{ds1} + g_{ds2})$（p 沟道管 M1 为输入管且源极接 $V_{DD}$；n 沟道管 M2 栅极接直流电压，故 $v_{gs2} = 0$）。两种模型均含因子 $(1+\lambda v_{DS})$（对 M1 为 $v_{SD}$；题未给出直流漏源电压，取 $\lambda V_{DS} \ll 1$），因此在两种工作区中都有 $g_{ds1} + g_{ds2} \approx (\lambda_P + \lambda_N)I_D = (0.09\ \mathrm{V^{-1}})\,I_D$。
+- 强反型（$5\ \mu\mathrm{A}$ 与 $100\ \mu\mathrm{A}$）：$g_{m1} \approx \sqrt{2K'_P(W_1/L_1)I_D}$，其中 $K'_P(W_1/L_1) = 100\ \mu\mathrm{A/V^2}$。$5\ \mu\mathrm{A}$ 时 $g_{m1} = 31.62\ \mu\mathrm{S}$，$g_{ds1} + g_{ds2} = 0.45\ \mu\mathrm{S}$，$A_v = -70.3\ \mathrm{V/V}$；$100\ \mu\mathrm{A}$ 时 $g_{m1} = 141.4\ \mu\mathrm{S}$，$g_{ds1} + g_{ds2} = 9\ \mu\mathrm{S}$，$A_v = -15.7\ \mathrm{V/V}$。此时 $|A_v| \propto 1/\sqrt{I_D}$。
+- 弱反型（$0.1\ \mu\mathrm{A}$）：对指数模型求导得 $g_{m1} = I_D/[n_p(kT/q)] = (0.1\ \mu\mathrm{A})/[2.5(26\ \mathrm{mV})] = 1.54\ \mu\mathrm{S}$，$g_{ds1} + g_{ds2} \approx (0.09\ \mathrm{V^{-1}})(0.1\ \mu\mathrm{A}) = 9\ \mathrm{nS}$，故 $A_v = -1/[n_p(kT/q)(\lambda_P + \lambda_N)] = -171\ \mathrm{V/V}$，与电流无关。若在 $0.1\ \mu\mathrm{A}$ 时套用强反型平方律公式，会错误地得到 $\approx -497\ \mathrm{V/V}$。
+
+## 评分说明
+
++2：三个增益均在 ±3% 容差内（$0.1\ \mu\mathrm{A}$ 时 $-171\ \mathrm{V/V}$，$5\ \mu\mathrm{A}$ 时 $-70.3\ \mathrm{V/V}$，$100\ \mu\mathrm{A}$ 时 $-15.7\ \mathrm{V/V}$），对输入管 M1 正确使用 p 沟道参数（$K'_P$、$W_1/L_1 = 2$、$n_p = 2.5$），并计入两管输出电导之和 $g_{ds1} + g_{ds2} \approx (\lambda_P + \lambda_N)I_D$。取 $kT/q = 25.9\ \mathrm{mV}$（得 $-172\ \mathrm{V/V}$）可接受。+1：模型、参数与工作区判断均正确，但其中一项存在计算或舍入笔误（另两项在 ±3% 内）；或三项幅值均在 ±3% 内但漏写负号。0：在不涉及 −2 分档所列原理性错误的前提下，一个工作区正确而另一个工作区错误（例如强反型两项正确但在 $0.1\ \mu\mathrm{A}$ 时套用平方律得 $\approx -497\ \mathrm{V/V}$，或弱反型增益正确为 $-171\ \mathrm{V/V}$ 而强反型因漏乘 $W_1/L_1 = 2$ 或漏掉 $g_{m1}$ 中因子 2 导致错误），或模型正确但有两项因计算笔误出错。−2（作为事实断言，即使其余项正确）：对 M1 误用 n 沟道参数（如用 $K'_N$ 导致 $5\ \mu\mathrm{A}$ 时得 $\approx -104\ \mathrm{V/V}$，或用 $n_n = 1.5$ 导致 $0.1\ \mu\mathrm{A}$ 时得 $\approx -285\ \mathrm{V/V}$），将弱反型下的 $g_{ds}$ 取为零（声称增益无穷大），漏计电流沉负载电导 $g_{ds2}$（仅用 $\lambda_P I_D$ 导致结果约为 $-308$、$-126.5$、$-28.3\ \mathrm{V/V}$），或声称增益随电流增大而增大。

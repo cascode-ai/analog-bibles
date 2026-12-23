@@ -4,7 +4,7 @@
 
 ### 第 1 步 — 对 $g_m$ 积分
 
-令 $V_{ov} = V_{GS} - V_{TH}$，且 $V_{TH}$ 为常数，则 $dV_{ov} = dV_{GS}$，因此在饱和区中
+令 $V_{ov} = V_{GS} - V_{TH}$，在 $V_{TH}$ 为常数且固定 $V_{DS}$（忽略沟道长度调制效应）时，$dV_{ov} = dV_{GS}$，因此在饱和区中
 
 $$\frac{dI_D}{dV_{ov}} = \beta V_{ov}^2 ,$$
 
@@ -26,7 +26,7 @@ $$\boxed{I_D = \frac{\beta}{3}\,(V_{GS} - V_{TH})^3}$$
 
 $$\frac{dI_D}{dV_{GS}} = \frac{\beta}{3}\cdot3\,(V_{GS} - V_{TH})^2 = \beta\,(V_{GS} - V_{TH})^2 = g_m. \ \checkmark$$
 
-一般地，若 $g_m \propto V_{ov}^{n}$，则 $I_D \propto V_{ov}^{n+1}/(n+1)$：平方律（$g_m = \mu_nC_{ox}\tfrac{W}{L}V_{ov}$）对应 $n = 1$ 和因子 $\tfrac12$；这种器件对应 $n = 2$ 和因子 $\tfrac13$。此外，
+一般地，若 $g_m = k\,V_{ov}^{n}$（$n > -1$ 且 $V_{ov} = 0$ 时 $I_D = 0$），则 $I_D = k\,V_{ov}^{n+1}/(n+1)$：平方律（$g_m = \mu_nC_{ox}\tfrac{W}{L}V_{ov}$）对应 $n = 1$ 和因子 $\tfrac12$；这种器件对应 $n = 2$ 和因子 $\tfrac13$。此外，
 
 $$\frac{g_m}{I_D} = \frac{\beta V_{ov}^2}{\beta V_{ov}^3/3} = \frac{3}{V_{ov}},$$
 
@@ -44,7 +44,7 @@ $$
 
 ### 结果
 
-$$I_D = \frac{\beta}{3}\,(V_{GS} - V_{TH})^3 \qquad (V_{GS} \ge V_{TH},\ \text{saturation}),$$
+$$I_D = \frac{\beta}{3}\,(V_{GS} - V_{TH})^3 \qquad (V_{GS} \ge V_{TH},\ \text{饱和区}),$$
 
 它是在 $V_{GS} = V_{TH}$ 时 $I_D = 0$ 的条件下，对 $g_m = dI_D/dV_{GS} = \beta(V_{GS} - V_{TH})^2$ 积分得到的。
 

@@ -41,19 +41,19 @@ so
 
 $$r_O = \frac{(1 + \kappa V_{DS})\,[1 + (\kappa + \lambda)V_{DS}]}{\lambda I_D} \approx \frac{(1 + \kappa V_{DS})^2}{\lambda I_D}\quad(\lambda V_{DS} \ll 1 + \kappa V_{DS}).$$
 
-For $\kappa > 0$, $r_O$ **increases with $V_{DS}$**, roughly as $V_{DS}^2$ once $\kappa V_{DS} \gg 1$. Example with $\lambda = 0.1\ \mathrm{V^{-1}}$, $\kappa = 0.5\ \mathrm{V^{-1}}$, $I_{D0} = 1$ mA:
+For $\kappa > 0$, $r_O$ **increases with $V_{DS}$**, roughly as $V_{DS}^2$ once $\kappa V_{DS} \gg 1$. Example with $\lambda = 0.1\ \mathrm{V^{-1}}$, $\kappa = 0.5\ \mathrm{V^{-1}}$, $I_{D0} = 1$ mA (saturation requires $V_{DS} \ge V_{GS} - V_{TH}$, so the $V_{DS} \to 0$ entry is the extrapolated low-$V_{DS}$ reference $1/(\lambda I_{D0})$):
 
-| $V_{DS}$ (V) | 0 | 1 | 2 | 5 |
+| $V_{DS}$ (V) | $\to 0$ | 1 | 2 | 5 |
 |---|---|---|---|---|
 | $r_O = (1 + \kappa V_{DS})^2/(\lambda I_{D0})$ | 10 kΩ | 22.5 kΩ | 40 kΩ | 122.5 kΩ |
 
-(For instance at 1 V: $(1 + 0.5)^2/(0.1\ \mathrm{V^{-1}}\times1\ \mathrm{mA}) = 2.25/10^{-4}\ \mathrm{S} = 22.5\ \mathrm{k}\Omega$.)
+(For instance at 1 V: $(1 + 0.5)^2/(0.1\ \mathrm{V^{-1}}\times 1\ \mathrm{mA}) = 2.25/(10^{-4}\ \mathrm{S}) = 22.5\ \mathrm{k}\Omega$.)
 
-Plugging $\lambda/(1 + \kappa V_{DS})$ into $r_O = 1/(\lambda I_D)$ instead gives $(1 + \kappa V_{DS})/(\lambda I_D)$, only 14.1 kΩ at 1 V: it misses the derivative of $\lambda(V_{DS})$, which supplies the second factor of $(1 + \kappa V_{DS})$.
+Plugging $\lambda/(1 + \kappa V_{DS})$ directly into $r_O = 1/(\lambda I_D)$ instead gives $(1 + \kappa V_{DS})/(\lambda I_D)$, only $14.1\ \mathrm{k}\Omega$ at 1 V (where $I_D = I_{D0}[1 + 0.1/(1 + 0.5)] \approx 1.067\ \mathrm{mA}$; using $I_{D0}$ gives $15\ \mathrm{k}\Omega$): it misses the derivative of $\lambda/(1 + \kappa V_{DS})$, which supplies the second factor of $(1 + \kappa V_{DS})$.
 
 ### Step 4 — Why such a current source produces distortion
 
-The I–V characteristic is curved, because its slope $1/r_O$ depends on the voltage across the device. When a signal current flows through this source, for example as the load of a common-source stage or an op-amp output, where the gain is $g_m(r_{O1} \parallel r_{O2})$:
+The $I$–$V$ characteristic is curved, because its slope $1/r_O$ depends on the voltage across the device. When a signal current flows through this source, for example as the load of a common-source stage or an op-amp output, where the small-signal voltage gain magnitude is $|A_v| = g_m(r_{O1} \parallel r_{O2})$ (for $\kappa > 0$):
 
 - on the half-cycle that **raises** $V_{DS}$, the incremental resistance is larger, so a given current change produces a larger voltage change;
 - on the half-cycle that **lowers** $V_{DS}$, it is smaller, so the voltage change is smaller.
@@ -82,7 +82,7 @@ At the bias point $\lambda - \kappa x_0 = \lambda - \kappa\lambda V_{DS0}/(1 + \
 
 $$\frac{dV}{dx}\bigg|_0 = \frac{(1 + \kappa V_{DS0})^2}{\lambda}, \qquad \frac{d^2V}{dx^2}\bigg|_0 = \frac{2\kappa(1 + \kappa V_{DS0})^3}{\lambda^2}.$$
 
-A signal current $i$ changes $x$ by $i/I_{D0}$, so
+A small-signal current $i$ changes $x$ by $i/I_{D0}$, producing a voltage change $v = V_{DS} - V_{DS0}$:
 
 $$
 \begin{aligned}
@@ -97,20 +97,20 @@ with $r_O = (1 + \kappa V_{DS0})^2/(\lambda I_{D0})$. The $i^2$ term vanishes on
 
 $$v = r_OI_p\cos\omega t + \frac{\kappa r_O^2I_p^2}{2(1 + \kappa V_{DS0})}\,(1 + \cos2\omega t) + \dots$$
 
-With the fundamental amplitude $V_p = r_OI_p$,
+With the first-order fundamental amplitude $V_p = r_OI_p$ (for weak nonlinearity $\kappa V_p \ll 1 + \kappa V_{DS0}$ and $\kappa > 0$),
 
-$$HD_2 = \frac{\kappa r_O^2I_p^2/[2(1 + \kappa V_{DS0})]}{r_OI_p} = \frac{\kappa V_p}{2(1 + \kappa V_{DS0})}.$$
+$$HD_2 \approx \frac{\kappa r_O^2I_p^2/[2(1 + \kappa V_{DS0})]}{r_OI_p} = \frac{\kappa V_p}{2(1 + \kappa V_{DS0})}.$$
 
-The constant term is a dc shift, another sign of the asymmetry. With $\kappa = 0.5\ \mathrm{V^{-1}}$, $V_{DS0} = 1$ V and $V_p = 0.2$ V: $HD_2 = (0.5)(0.2)/(2\times1.5) = 3.3\ \%$, which a direct numerical evaluation of $V = x/(\lambda - \kappa x)$ confirms.
+The constant term is a dc shift, another sign of the asymmetry. With $\kappa = 0.5\ \mathrm{V^{-1}}$, $V_{DS0} = 1$ V and $V_p = 0.2$ V: $HD_2 \approx (0.5)(0.2)/(2\times1.5) \approx 3.33\ \%$, which direct numerical Fourier evaluation of $V = x/(\lambda - \kappa x)$ confirms ($3.34\ \%$).
 
 ### Result
 
 $$r_O = \left(\frac{\partial I_D}{\partial V_{DS}}\right)^{-1} = \frac{(1 + \kappa V_{DS})^2}{\lambda I_{D0}} = \frac{(1 + \kappa V_{DS})\,[1 + (\kappa + \lambda)V_{DS}]}{\lambda I_D} \approx \frac{(1 + \kappa V_{DS})^2}{\lambda I_D},$$
 
-with $I_{D0} = \frac12\mu C_{ox}(W/L)(V_{GS} - V_{TH})^2$. The output resistance grows with $V_{DS}$ (about as $V_{DS}^2$ for $\kappa V_{DS} \gg 1$).
+with $I_{D0} = \frac12\mu C_{ox}(W/L)(V_{GS} - V_{TH})^2$ (the last approximation holds for $\lambda V_{DS} \ll 1 + \kappa V_{DS}$). For $\kappa > 0$, the output resistance grows with $V_{DS}$ (about as $V_{DS}^2$ for $\kappa V_{DS} \gg 1$).
 
-Because the incremental resistance depends on the instantaneous voltage, a signal current through such a current source produces a voltage that swings more on the half-cycle that raises $V_{DS}$ than on the one that lowers it: an asymmetric waveform with harmonics, mainly second order, $HD_2 \approx \kappa V_p/[2(1 + \kappa V_{DS0})]$. Equivalently, the gain of a stage loaded by this source varies with the output level.
+Because the incremental resistance depends on the instantaneous voltage, a signal current through such a current source produces a voltage that swings more on the half-cycle that raises $V_{DS}$ than on the one that lowers it (for $\kappa > 0$): an asymmetric waveform with harmonics, mainly second order, $HD_2 \approx \kappa V_p/[2(1 + \kappa V_{DS0})]$. Equivalently, the gain of a stage loaded by this source varies with the output level.
 
-**Common mistake.** Substituting $\lambda/(1 + \kappa V_{DS})$ into $r_O = 1/(\lambda I_D)$, which gives $(1 + \kappa V_{DS})/(\lambda I_D)$. That formula assumes a constant $\lambda$; here the derivative of the complete expression is needed.
+**Common mistake.** Substituting $\lambda/(1 + \kappa V_{DS})$ into $r_O = 1/(\lambda I_D)$ or $1/(\lambda I_{D0})$, which gives $(1 + \kappa V_{DS})/(\lambda I_D)$ or $(1 + \kappa V_{DS})/(\lambda I_{D0})$. Those formulas assume a constant $\lambda$; here the derivative of the complete expression is needed.
 
 **Common mistake.** Claiming that a current source cannot cause distortion because it "carries a constant current". Its output resistance is finite and voltage-dependent, so any signal current through it sees a curved I–V characteristic and generates harmonics.
