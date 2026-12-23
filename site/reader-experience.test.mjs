@@ -429,7 +429,7 @@ test('Reviewed links and the directory share the effective review filter', { tim
   await b.waitFor('document.querySelector("#reviewedLink")?.textContent');
   assert.equal(await b.evaluate('document.querySelector("#reviewedLink").textContent'), '已审核 ' + counts[0].toLocaleString('en-US'));
   assert.equal(await b.evaluate(`(() => {
-    const study = getComputedStyle(document.querySelector('.features a'));
+    const study = getComputedStyle(document.querySelector('.features a:not(.start)'));
     return ['#total', '#metricsLink span', '#reviewedLink'].every(selector => {
       const el = document.querySelector(selector);
       const style = getComputedStyle(el);
@@ -560,7 +560,7 @@ test('Wafer zoom warms reader assets only on activation and remains cancellable'
   assert.deepEqual(b.errors, []);
 });
 
-test('Homepage language redirects retain campaigns and Study mode follows the chosen book', { timeout: 120000 }, async t => {
+test('Homepage language redirects retain campaigns and Start follows the chosen book', { timeout: 120000 }, async t => {
   const b = await startBrowser();
   t.after(() => b.close());
   await b.viewport(390, 844);
@@ -572,15 +572,16 @@ test('Homepage language redirects retain campaigns and Study mode follows the ch
   const campaign = () => b.evaluate('new URLSearchParams(location.search).get("utm_campaign")');
   assert.equal(await campaign(), 'launch day');
   await b.evaluate(`document.querySelector('[data-book="allen"]').click()`);
-  const study = () => b.evaluate('Object.fromEntries(new URL(document.querySelector("#studyLink").href).searchParams)');
-  assert.deepEqual(await study(), { scope: 'allen', lang: 'zh', study: '1' });
+  const start = () => b.evaluate('Object.fromEntries(new URL(document.querySelector("#startLink").href).searchParams)');
+  assert.deepEqual(await start(), { scope: 'allen', lang: 'zh' });
+  assert.equal(await b.evaluate('document.querySelector("#studyLink, #metricsNote, .foot-links a[href*=commits]")'), null);
   await b.evaluate('document.querySelector("#language").click()');
   await b.waitFor('location.pathname === "/" && document.querySelector("#reviewedLink")?.textContent');
   assert.equal(await campaign(), 'launch day');
-  assert.deepEqual(await study(), { scope: 'allen', lang: 'en', study: '1' });
-  await b.evaluate('document.querySelector("#studyLink").click()');
+  assert.deepEqual(await start(), { scope: 'allen', lang: 'en' });
+  await b.evaluate('document.querySelector("#startLink").click()');
   await b.waitFor('location.pathname === "/browse" && state.ready');
-  assert.equal(await b.evaluate('state.scope === "allen" && state.studyMode && state.cards[state.index].book === "allen"'), true);
+  assert.equal(await b.evaluate('state.scope === "allen" && !state.studyMode && state.cards[state.index].book === "allen"'), true);
   await b.cdp('Page.navigate', { url: origin + '/zh/?lang=en&utm_campaign=lab' });
   await b.waitFor('location.pathname === "/" && document.querySelector("#reviewedLink")?.textContent');
   assert.equal(await campaign(), 'lab');

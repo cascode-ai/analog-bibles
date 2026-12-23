@@ -136,7 +136,6 @@ h1,p{margin:0}
 .side{order:-1}
 .metrics{flex-basis:100%;justify-content:center}
 #metricsLink{gap:4px}
-#metricsNote{display:none}
 .metrics strong{font:inherit;letter-spacing:inherit;color:inherit}
 .features{justify-content:center}
 .filter{padding:6px 10px;font-size:12px}
@@ -152,8 +151,15 @@ h1,p{margin:0}
 *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 
-/* Entry points to reader features below the textbook filters. */
-.features{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px}
+/* The wafer's left edge moves with the window's width and height (measured from
+   820x700 to 1440x900). Slide it right by what it would cover of the text. */
+@media(min-width:801px){.canvas-box{translate:max(0px,290px - 68.3vw + 60vh)}}
+@media(min-width:1101px){.canvas-box{translate:max(0px,357px - 67.8vw + 71.4vh)}}
+
+/* The way in, below the textbook filters: start with the chosen book. */
+.features{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:20px}
+.features .start{padding:10px 20px;border:0;border-radius:8px;background:#e2c699;color:#0b151e;font-size:15px;font-weight:650;transition:background .15s ease-out,translate .15s ease-out,box-shadow .15s ease-out}
+.features .start:hover,.features .start:focus-visible{background:#efd7ae;color:#0b151e;translate:0 -2px;box-shadow:0 6px 18px -6px #e2c69966}
 .features a,.metrics{font-size:12px;color:var(--muted)}
 .features a,#reviewedLink{text-decoration:none;border-bottom:1px solid transparent;transition:color .15s,border-color .15s}
 .features a:hover,.features a:focus-visible,#reviewedLink:hover,#reviewedLink:focus-visible{color:#f7e4be;border-bottom-color:currentColor}

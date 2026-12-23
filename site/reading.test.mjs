@@ -231,25 +231,12 @@ test("reading layout and existing browser behavior", { timeout: 300000 }, async 
     await b.evaluate('document.getElementById("sidebar-toggle").click()');
   });
 
-  await t.test("The bottom bar shows visitor counts and fits under the reading view", async () => {
-    const { identifier } = await b.cdp("Page.addScriptToEvaluateOnNewDocument", { source:
-      `{const real=window.fetch;window.fetch=(u,o)=>String(u).startsWith('/api/stats')?Promise.resolve(new Response('{"pv":12345,"uv":678,"scope":"all"}')):real(u,o);}` });
+  await t.test("the reader has no bottom bar and the card uses its height", async () => {
     await b.viewport(1440, 900);
     await b.open("/browse?scope=razavi&id=R001&lang=zh");
-    await b.waitFor('!document.getElementById("visit-stats").hidden');
-    assert.equal(await b.evaluate('document.getElementById("visit-stats").textContent'), "678 位访客 · 12,345 次浏览");
-    assert.equal(await b.evaluate('document.getElementById("visit-stats").getAttribute("href")'), "/analytics");
-    assert.ok(await b.evaluate('Math.abs(document.getElementById("site-foot").getBoundingClientRect().bottom - innerHeight) <= 1'));
-    // The counts sit in the bottom-right corner, the links stay centred.
-    const corner = '(() => { const s = document.getElementById("visit-stats").getBoundingClientRect(), f = document.getElementById("site-foot").getBoundingClientRect(), l = document.querySelector(".foot-links").getBoundingClientRect(); return f.right - s.right <= 17 && Math.abs((l.left + l.right) / 2 - innerWidth / 2) < 2; })()';
-    assert.ok(await b.evaluate(corner));
-    await b.viewport(390, 844);
-    assert.ok(await b.evaluate('(() => { const s = document.getElementById("visit-stats").getBoundingClientRect(); return s.right <= innerWidth && document.documentElement.scrollWidth <= innerWidth; })()'));
-    await b.viewport(1440, 900);
+    assert.equal(await b.evaluate('document.querySelector(".site-foot, #visit-stats")'), null);
+    assert.ok(await b.evaluate('innerHeight - document.getElementById("item").getBoundingClientRect().bottom < 40'));
     assert.ok(await b.evaluate("document.documentElement.scrollHeight <= innerHeight + 1"));
-    await b.evaluate('document.getElementById("lang-switch").click()');
-    assert.equal(await b.evaluate('document.getElementById("visit-stats").textContent'), "678 visitors · 12,345 views");
-    await b.cdp("Page.removeScriptToEvaluateOnNewDocument", { identifier });
   });
 
   await t.test("By default → walks the books in order, not shuffled", async () => {
@@ -338,7 +325,7 @@ test("reading layout and existing browser behavior", { timeout: 300000 }, async 
       await b.waitFor(`!document.querySelector(${JSON.stringify(tab("grading"))}).hidden`);
       const contentRequests = () => b.requests.filter((r) => /^\/(b\/R050\.|q\/R050\/|api\/)/.test(r.path)).length;
       const count = contentRequests();
-      await b.evaluate(`window.savedAnswer = document.querySelector('${card} .q-answer'); document.querySelector('${card} .question-panel').scrollTop=100`);
+      await b.evaluate(`window.savedAnswer = document.querySelector('${card} .q-answer'); document.querySelector('${card} .question-panel').scrollTop=60`);
       const left = await b.evaluate(`document.querySelector('${card} .question-panel').scrollTop`);
       for (const key of ["detailed", "grading", "answer"]) {
         await b.evaluate(`document.querySelector('${card} .solution-panel').scrollTop=200`);
