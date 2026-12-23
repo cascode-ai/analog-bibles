@@ -39,11 +39,11 @@ $$D(s) = 1 + (1.02\times10^{-9})\,s + (10^{-20})\,s^2 ,$$
 
 $$\omega_p = \frac{1.02\times10^{-9} \mp \sqrt{1.0404\times10^{-18} - 4\times10^{-20}}}{2\times10^{-20}} = \frac{1.02\times10^{-9} \mp 1.0002\times10^{-9}}{2\times10^{-20}},$$
 
-$$\omega_{p1} = 0.99\times10^9\ \mathrm{rad/s}\ \ (\text{dominant}, \approx 1/R_FC_A), \qquad \omega_{p3} = 1.01\times10^{11}\ \mathrm{rad/s}\ \ (\approx g_{m2}/C_Y).$$
+$$\omega_{p1} = 0.99\times10^9\ \mathrm{rad/s}\ \ (\text{主极点}, \approx 1/R_FC_A), \qquad \omega_{p3} = 1.01\times10^{11}\ \mathrm{rad/s}\ \ (\approx g_{m2}/C_Y).$$
 
 **X 处的极点**是唯一依赖于 $C_X$ 的极点：
 
-$$\omega_X = \frac{1}{R_DC_X} = 10^{10}\ \mathrm{rad/s}\ \text{ for } C_X = 100\ \mathrm{fF}.$$
+$$\omega_X = \frac{1}{R_DC_X} = 10^{10}\ \mathrm{rad/s}\quad (C_X = 100\ \mathrm{fF}\text{ 时}).$$
 
 因此严格地有
 
@@ -66,7 +66,7 @@ $$\sqrt{1 + (\omega_u/\omega_{p1})^2}\,\sqrt{1 + (\omega_u/\omega_X)^2}\,\sqrt{1
 $$
 \begin{aligned}
 \tan^{-1}(6.0/0.99) + \tan^{-1}(6.0/101) &= 80.63° + 3.40° = 84.03°,\\
-\text{share left for } \omega_X &= 135° - 84.03° = 50.97°,\\
+\text{留给 }\omega_X\text{ 的相移} &= 135° - 84.03° = 50.97°,\\
 \omega_X &= \frac{6.0\times10^9}{\tan50.97°} = \frac{6.0\times10^9}{1.2336} = 4.86\times10^9\ \mathrm{rad/s},\\
 |T| &= \frac{10}{6.143\times1.588\times1.0018} = \frac{10}{9.77} = 1.02 .
 \end{aligned}
@@ -79,7 +79,7 @@ $|T|$ 仍大于 1，因此交点略高一些。
 $$
 \begin{aligned}
 \tan^{-1}(6.2/0.99) + \tan^{-1}(6.2/101) &= 80.93° + 3.51° = 84.44°,\\
-\text{share left for } \omega_X &= 135° - 84.44° = 50.56°,\\
+\text{留给 }\omega_X\text{ 的相移} &= 135° - 84.44° = 50.56°,\\
 \omega_X &= \frac{6.2\times10^9}{\tan50.56°} = \frac{6.2\times10^9}{1.2157} = 5.10\times10^9\ \mathrm{rad/s},\\
 |T| &= \frac{10}{6.342\times1.574\times1.0019} = \frac{10}{10.00} = 1.00 .\ \checkmark
 \end{aligned}
@@ -97,10 +97,10 @@ $$C_X = \frac{1}{R_D\,\omega_X} = \frac{1}{(1\ \mathrm{k}\Omega)(5.10\times10^9\
 
 由完整的 $T(s)$ 算出的相位裕度：
 
-| $C_X$ | 100 fF | 150 fF | 196 fF | 300 fF | 500 fF | 1 pF | 2 pF | 4.2 pF | 10 pF |
+| $C_X$ | 100 fF | 150 fF | 196 fF | 300 fF | 500 fF | 1 pF | 2 pF | 4.24 pF | 10 pF |
 |---|---|---|---|---|---|---|---|---|---|
-| $\omega_X$ (rad/s) | $10^{10}$ | $6.7\times10^9$ | $5.1\times10^9$ | $3.3\times10^9$ | $2\times10^9$ | $10^9$ | $5\times10^8$ | $2.4\times10^8$ | $10^8$ |
-| PM | 55.2° | 48.7° | 45.0° | 40.3° | 36.7° | 35.2° | 37.7° | 45° | 58.7° |
+| $\omega_X$ (rad/s) | $10^{10}$ | $6.7\times10^9$ | $5.1\times10^9$ | $3.3\times10^9$ | $2\times10^9$ | $10^9$ | $5\times10^8$ | $2.36\times10^8$ | $10^8$ |
+| PM | 55.2° | 48.7° | 45.0° | 40.3° | 36.7° | 35.2° | 37.7° | 45.0° | 58.7° |
 
 从 100 fF 开始，裕度单调下降，并在约 0.2 pF 处穿过 45°；这就是答案。它在 0.9–1 pF 附近达到约 35° 的最小值，此时 $\omega_X$ 与 $R_F$–$C_A$ 极点重合（重合极点是最坏的情况）。当 $C_X \gtrsim 4.2$ pF 时，节点 X 成为主极点，裕度回升到 45° 以上；但在约 0.2 pF 与 4.2 pF 之间裕度低于 45°，因此这一区域并不能扩展从 100 fF 起的允许范围。
 

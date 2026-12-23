@@ -35,7 +35,7 @@ $$
 A_0=\frac{g_mR_E+R_E/r_\pi}{1+g_mR_E+(R_S'+R_E)/r_\pi}=\frac{46.15+0.92}{1+46.15+1.03}=0.977\quad(-0.20\ \mathrm{dB}).
 $$
 
-零点出现在 $1+g_mZ_\pi=0$ 处，即基极-发射极阻抗向发射极输送的净电流为零：
+零点出现在 $1+g_mZ_\pi=0$ 处，即经 $Z_\pi$ 直通的电流 $i_b$ 与受控源电流 $g_mv_\pi$ 相互抵消，使送入 $R_E$ 的净发射极电流为零：
 
 $$
 \omega_z=\frac{g_m+1/r_\pi}{C_\pi}=2.56\times10^7\ \mathrm{rad/s}\quad(4.08\ \mathrm{MHz}\approx f_T).

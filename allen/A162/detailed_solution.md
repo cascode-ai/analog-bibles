@@ -4,13 +4,13 @@ The circuit is symmetric, so a purely differential input can be analyzed with on
 
 ### Step 1 — Half circuit and small-signal parameters
 
-M5 (X2) mirrors $2I_{BIAS}$ into the tail and M3, M4 (X1) mirror $I_{BIAS}$ each, so M1–M4 all carry $I_{BIAS}$. In saturation, from $i_D=\frac{K'W}{2L}(v_{GS}-V_T)^2(1+\lambda v_{DS})$:
+M5 (X2) mirrors $2I_{BIAS}$ into the tail and M3, M4 (X1) mirror $I_{BIAS}$ each, so M1–M4 all carry approximately $I_{BIAS}$. Differentiating the saturation model $i_D=\frac{K'W}{2L}(v_{GS}-V_T)^2(1+\lambda v_{DS})$ and applying the standard first-order approximation $\lambda V_{DS}\ll 1$ gives:
 
 $$
 g_{m1}=g_{m2}=\sqrt{2K'_N(W/L)_1I_{BIAS}},\qquad g_{ds1}=g_{ds2}=\lambda_1I_{BIAS},\qquad g_{ds3}=g_{ds4}=\lambda_3I_{BIAS}.
 $$
 
-With $v_1=v_{in}/2$ and $v_2=-v_{in}/2$, the tail current does not change and the source node is an ac ground. M3 and M4 have their gates on the fixed bias line from M7, so each acts only as its output resistance $r_{ds3}$. The half circuit for $v_3$ is therefore a common-source stage: M1 with gate signal $v_{in}/2$, its source grounded, its drain loaded by $r_{ds1}\parallel r_{ds3}$.
+With a purely differential input $v_1=v_{in}/2$ and $v_2=-v_{in}/2$, symmetry forces the common-source node voltage to remain at ac ground ($v_s=0$, regardless of M5's finite output resistance $r_{ds5}$ or M1/M2 body effect). M3 and M4 have their gates tied to the fixed bias line from diode-connected M7, so each acts only as its output resistance $r_{ds3}$. The half circuit for $v_3$ is therefore a common-source stage: M1 with gate signal $v_{in}/2$, its source grounded, and its drain loaded by $r_{ds3}$, giving a total output-node resistance $r_{ds1}\parallel r_{ds3}$.
 
 ### Step 2 — Differential voltage gain
 
@@ -33,8 +33,8 @@ The gain falls as $1/\sqrt{I_{BIAS}}$. Each single-ended output carries half of 
 
 ### Step 3 — Differential output resistance
 
-Looking into either output with the inputs at ac ground, one sees $r_{ds1}\parallel r_{ds3}=1/(g_{ds1}+g_{ds3})$ to ac ground; the M1–M2 source node is a virtual ground for a differential test current, which leaves through one output and returns through the other. Between the two terminals the two half-circuit resistances are in series:
+With the inputs at ac ground ($v_1=v_2=0$), apply a differential test current $i_t$ entering node 3 and leaving node 4. By symmetry, the M1–M2 common-source node is an ac virtual ground ($v_s=0$, independent of $r_{ds5}$), so each half circuit presents $r_{ds1}\parallel r_{ds3}=1/(g_{ds1}+g_{ds3})$ to ac ground ($v_3=+i_t/(g_{ds1}+g_{ds3})$ and $v_4=-i_t/(g_{ds1}+g_{ds3})$). Between the two output terminals, the two half-circuit resistances are in series:
 
 $$
-R_{out}=\frac2{g_{ds1}+g_{ds3}}=\frac2{I_{BIAS}(\lambda_1+\lambda_3)} .
+R_{out}=\frac{v_3-v_4}{i_t}=\frac{2}{g_{ds1}+g_{ds3}}=\frac{2}{I_{BIAS}(\lambda_1+\lambda_3)} .
 $$

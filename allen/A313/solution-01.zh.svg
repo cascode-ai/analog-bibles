@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 452" role="img" aria-labelledby="title desc" xml:lang="zh">
+<title id="title">A313：MOS 输出级低频小信号等效电路</title>
+<desc id="desc">Allen 7.1-5 MOS 输出级低频小信号等效电路（忽略体效应，所有晶体管处于饱和区，V_DD 与 V_SS 视为交流地）。输入 v_in 加在 M1 栅极 G1（v_gs1 = v_in）；节点 X（M1 漏极、M2 源极、M4 栅极）接有向下的受控源 g_m1 v_in、向上的 M2 受控源 g_m2(v_out − v_x) 以及电阻 r_ds1、r_ds2 到地，并驱动 M4 栅极 G4（v_gs4 = v_x）；输出节点 v_out 接有 M4 的 g_m4 v_x 与 r_ds4、二极管连接 PMOS M3 的 g_m3 v_out 与 r_ds3（等效电导 g_m3 + g_ds3）到地，同时反馈至 M2 栅极 G2 形成负反馈（v_gs2 = v_out − v_x）。</desc>
+<rect width="1120" height="452" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, 'PingFang SC', 'Microsoft YaHei', sans-serif" fill="#17263a">
+  <!-- Title and assumptions -->
+  <text x="28" y="34" font-size="19" font-weight="700">A313：MOS 输出级低频小信号等效电路</text>
+  <text x="28" y="57" font-size="13.5" fill="#475569">各管处于饱和区，忽略体效应（<tspan font-style="italic">g</tspan><tspan dy="3" font-size="10">mb</tspan><tspan dy="-3"> = 0），</tspan><tspan font-style="italic">V</tspan><tspan dy="3" font-size="10">DD</tspan><tspan dy="-3"> 与 </tspan><tspan font-style="italic">V</tspan><tspan dy="3" font-size="10">SS</tspan><tspan dy="-3"> 视为交流地；</tspan><tspan font-style="italic">g</tspan><tspan dy="3" font-size="10">dsi</tspan><tspan dy="-3"> = 1/</tspan><tspan font-style="italic">r</tspan><tspan dy="3" font-size="10">dsi</tspan></text>
+
+  <!-- Subtle transistor grouping boxes (between bus and ground rail) -->
+  <rect x="158" y="212" width="180" height="122" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <rect x="350" y="212" width="226" height="122" rx="8" fill="#eff6ff" fill-opacity="0.55" stroke="#93c5fd" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <rect x="652" y="212" width="174" height="122" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <rect x="838" y="212" width="176" height="122" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="5,4"/>
+
+  <!-- Feedback path from v_out to M2 gate G2 -->
+  <path d="M 1026 198 V 108 H 384" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1026" cy="198" r="3.6" fill="#1d4ed8"/>
+  <circle cx="384" cy="108" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="374" y="113" font-size="14" font-weight="700" text-anchor="end" fill="#1d4ed8"><tspan font-style="italic">G</tspan><tspan dy="3" font-size="10">2</tspan></text>
+  <text x="705.0" y="98" font-size="13" font-weight="600" text-anchor="middle" fill="#1d4ed8">负反馈路径：<tspan font-style="italic">v</tspan><tspan dy="3" font-size="9.5">g2</tspan><tspan dy="-3"> = </tspan><tspan font-style="italic">v</tspan><tspan dy="3" font-size="9.5">out</tspan><tspan dy="-3">（低频下栅极开路）</tspan></text>
+  <text x="384" y="130" font-size="14" font-weight="700" text-anchor="middle" fill="#1d4ed8">+</text>
+  <text x="396" y="157.0" font-size="14" font-weight="600" text-anchor="start" fill="#1d4ed8"><tspan font-style="italic">v</tspan><tspan dy="3" font-size="10">gs2</tspan><tspan dy="-3"> = </tspan><tspan font-style="italic">v</tspan><tspan dy="3" font-size="10">out</tspan><tspan dy="-3"> − </tspan><tspan font-style="italic">v</tspan><tspan dy="3" font-size="10">x</tspan></text>
+  <text x="384" y="187" font-size="15" font-weight="700" text-anchor="middle" fill="#1d4ed8">−</text>
+
+  <!-- Input rail v_in to G1 -->
+  <line x1="58.5" y1="198" x2="102" y2="198" stroke="#17263a" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="54" cy="198" r="4.5" fill="#ffffff" stroke="#17263a" stroke-width="2"/>
+  <circle cx="106" cy="198" r="3.5" fill="#ffffff" stroke="#17263a" stroke-width="2"/>
+  <text x="43" y="203" font-size="15" font-weight="700" text-anchor="end"><tspan font-style="italic">v</tspan><tspan dy="3.5" font-size="10.5">in</tspan></text>
+  <text x="106" y="185" font-size="14" font-weight="700" text-anchor="middle"><tspan font-style="italic">G</tspan><tspan dy="3" font-size="10">1</tspan></text>
+  <text x="106" y="220" font-size="14" font-weight="700" text-anchor="middle" fill="#475569">+</text>
+  <text x="106" y="277" font-size="14" text-anchor="middle" fill="#475569"><tspan font-style="italic">v</tspan><tspan dy="3" font-size="10">gs1</tspan><tspan dy="-3"> = </tspan><tspan font-style="italic">v</tspan><tspan dy="3" font-size="10">in</tspan></text>
+  <text x="106" y="335" font-size="15" font-weight="700" text-anchor="middle" fill="#475569">−</text>
+
+  <!-- Node X rail (D1 = S2 = G4) -->
+  <line x1="192" y1="198" x2="610" y2="198" stroke="#17263a" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="614" cy="198" r="3.5" fill="#ffffff" stroke="#17263a" stroke-width="2"/>
+  <text x="240" y="185" font-size="14.5" font-weight="700" text-anchor="middle">节点 <tspan font-style="italic">X</tspan>（<tspan font-style="italic">v</tspan><tspan dy="3" font-size="10.5">x</tspan><tspan dy="-3">）</tspan></text>
+  <text x="614" y="185" font-size="14" font-weight="700" text-anchor="middle"><tspan font-style="italic">G</tspan><tspan dy="3" font-size="10">4</tspan></text>
+  <text x="614" y="220" font-size="14" font-weight="700" text-anchor="middle" fill="#475569">+</text>
+  <text x="614" y="277" font-size="14" text-anchor="middle" fill="#475569"><tspan font-style="italic">v</tspan><tspan dy="3" font-size="10">gs4</tspan><tspan dy="-3"> = </tspan><tspan font-style="italic">v</tspan><tspan dy="3" font-size="10">x</tspan></text>
+  <text x="614" y="335" font-size="15" font-weight="700" text-anchor="middle" fill="#475569">−</text>
+
+  <!-- Output node rail (D4 = D3 = G3 = G2) -->
+  <line x1="686" y1="198" x2="1053.5" y2="198" stroke="#17263a" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="1058" cy="198" r="4.5" fill="#ffffff" stroke="#17263a" stroke-width="2"/>
+  <text x="822" y="185" font-size="14.5" font-weight="700" text-anchor="middle">输出节点（<tspan font-style="italic">v</tspan><tspan dy="3" font-size="10.5">out</tspan><tspan dy="-3">）</tspan></text>
+  <text x="1069" y="203" font-size="15" font-weight="700" text-anchor="start"><tspan font-style="italic">v</tspan><tspan dy="3.5" font-size="10.5">out</tspan></text>
+
+  <!-- Common AC ground bus -->
+  <line x1="90" y1="346" x2="996" y2="346" stroke="#17263a" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M 106 346 V 360 M 93 360 H 119 M 97.5 366 H 114.5 M 102 372 H 110" fill="none" stroke="#17263a" stroke-width="2" stroke-linecap="round"/>
+  <text x="106" y="389" font-size="12.5" font-weight="600" text-anchor="middle" fill="#475569">交流地（<tspan font-style="italic">V</tspan><tspan dy="2.5" font-size="9">DD</tspan><tspan dy="-2.5">, </tspan><tspan font-style="italic">V</tspan><tspan dy="2.5" font-size="9">SS</tspan><tspan dy="-2.5">）</tspan></text>
+
+  <!-- M1 elements -->
+  <path d="M 192 198 V 249 M 192 297 V 346" fill="none" stroke="#17263a" stroke-width="2"/>
+  <polygon points="192,249 212,273 192,297 172,273" fill="#ffffff" stroke="#17263a" stroke-width="2" stroke-linejoin="round"/>
+<line x1="192" y1="261" x2="192" y2="281" stroke="#17263a" stroke-width="2" stroke-linecap="round"/>
+<polygon points="192,286 187.5,278 196.5,278" fill="#17263a"/>
+  <text x="216" y="278" font-size="14.5" font-weight="600"><tspan font-style="italic">g</tspan><tspan dy="3" font-size="10">m1</tspan><tspan dy="-3" font-style="italic">v</tspan><tspan dy="3" font-size="10">in</tspan></text>
+  <path d="M 286 198 V 242.0 l 0 3 l 7 4.5 l -14 9 l 14 9 l -14 9 l 14 9 l -14 9 l 7 4.5 l 0 3 V 346" fill="none" stroke="#17263a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="298" y="271" font-size="14.5" font-weight="600"><tspan font-style="italic">r</tspan><tspan dy="3" font-size="10">ds1</tspan></text>
+  <text x="298" y="289" font-size="12" fill="#475569">(<tspan font-style="italic">g</tspan><tspan dy="2.5" font-size="9">ds1</tspan><tspan dy="-2.5">)</tspan></text>
+
+  <!-- M2 elements -->
+  <path d="M 384 198 V 249 M 384 297 V 346" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+  <polygon points="384,249 404,273 384,297 364,273" fill="#ffffff" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round"/>
+<line x1="384" y1="285" x2="384" y2="265" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"/>
+<polygon points="384,260 379.5,268 388.5,268" fill="#1d4ed8"/>
+  <text x="408" y="278" font-size="14" font-weight="600" fill="#1d4ed8"><tspan font-style="italic">g</tspan><tspan dy="3" font-size="10">m2</tspan><tspan dy="-3">(</tspan><tspan font-style="italic">v</tspan><tspan dy="3" font-size="10">out</tspan><tspan dy="-3"> − </tspan><tspan font-style="italic">v</tspan><tspan dy="3" font-size="10">x</tspan><tspan dy="-3">)</tspan></text>
+  <path d="M 520 198 V 242.0 l 0 3 l 7 4.5 l -14 9 l 14 9 l -14 9 l 14 9 l -14 9 l 7 4.5 l 0 3 V 346" fill="none" stroke="#17263a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="532" y="271" font-size="14.5" font-weight="600"><tspan font-style="italic">r</tspan><tspan dy="3" font-size="10">ds2</tspan></text>
+  <text x="532" y="289" font-size="12" fill="#475569">(<tspan font-style="italic">g</tspan><tspan dy="2.5" font-size="9">ds2</tspan><tspan dy="-2.5">)</tspan></text>
+
+  <!-- M4 elements -->
+  <path d="M 686 198 V 249 M 686 297 V 346" fill="none" stroke="#17263a" stroke-width="2"/>
+  <polygon points="686,249 706,273 686,297 666,273" fill="#ffffff" stroke="#17263a" stroke-width="2" stroke-linejoin="round"/>
+<line x1="686" y1="261" x2="686" y2="281" stroke="#17263a" stroke-width="2" stroke-linecap="round"/>
+<polygon points="686,286 681.5,278 690.5,278" fill="#17263a"/>
+  <text x="710" y="278" font-size="14.5" font-weight="600"><tspan font-style="italic">g</tspan><tspan dy="3" font-size="10">m4</tspan><tspan dy="-3" font-style="italic">v</tspan><tspan dy="3" font-size="10">x</tspan></text>
+  <path d="M 776 198 V 242.0 l 0 3 l 7 4.5 l -14 9 l 14 9 l -14 9 l 14 9 l -14 9 l 7 4.5 l 0 3 V 346" fill="none" stroke="#17263a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="788" y="271" font-size="14.5" font-weight="600"><tspan font-style="italic">r</tspan><tspan dy="3" font-size="10">ds4</tspan></text>
+  <text x="788" y="289" font-size="12" fill="#475569">(<tspan font-style="italic">g</tspan><tspan dy="2.5" font-size="9">ds4</tspan><tspan dy="-2.5">)</tspan></text>
+
+  <!-- M3 elements -->
+  <path d="M 866 198 V 249 M 866 297 V 346" fill="none" stroke="#17263a" stroke-width="2"/>
+  <polygon points="866,249 886,273 866,297 846,273" fill="#ffffff" stroke="#17263a" stroke-width="2" stroke-linejoin="round"/>
+<line x1="866" y1="261" x2="866" y2="281" stroke="#17263a" stroke-width="2" stroke-linecap="round"/>
+<polygon points="866,286 861.5,278 870.5,278" fill="#17263a"/>
+  <text x="890" y="278" font-size="14.5" font-weight="600"><tspan font-style="italic">g</tspan><tspan dy="3" font-size="10">m3</tspan><tspan dy="-3" font-style="italic">v</tspan><tspan dy="3" font-size="10">out</tspan></text>
+  <path d="M 964 198 V 242.0 l 0 3 l 7 4.5 l -14 9 l 14 9 l -14 9 l 14 9 l -14 9 l 7 4.5 l 0 3 V 346" fill="none" stroke="#17263a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="976" y="271" font-size="14.5" font-weight="600"><tspan font-style="italic">r</tspan><tspan dy="3" font-size="10">ds3</tspan></text>
+  <text x="976" y="289" font-size="12" fill="#475569">(<tspan font-style="italic">g</tspan><tspan dy="2.5" font-size="9">ds3</tspan><tspan dy="-2.5">)</tspan></text>
+
+  <!-- Junction dots -->
+  <circle cx="286" cy="198" r="3.5" fill="#17263a"/>
+  <circle cx="384" cy="198" r="3.5" fill="#17263a"/>
+  <circle cx="520" cy="198" r="3.5" fill="#17263a"/>
+  <circle cx="776" cy="198" r="3.5" fill="#17263a"/>
+  <circle cx="866" cy="198" r="3.5" fill="#17263a"/>
+  <circle cx="964" cy="198" r="3.5" fill="#17263a"/>
+  <circle cx="192" cy="346" r="3.5" fill="#17263a"/>
+  <circle cx="286" cy="346" r="3.5" fill="#17263a"/>
+  <circle cx="384" cy="346" r="3.5" fill="#17263a"/>
+  <circle cx="520" cy="346" r="3.5" fill="#17263a"/>
+  <circle cx="686" cy="346" r="3.5" fill="#17263a"/>
+  <circle cx="776" cy="346" r="3.5" fill="#17263a"/>
+  <circle cx="866" cy="346" r="3.5" fill="#17263a"/>
+  <circle cx="964" cy="346" r="3.5" fill="#17263a"/>
+
+  <!-- Transistor group labels below ground rail -->
+  <text x="248" y="372" font-size="13.5" font-weight="700" text-anchor="middle" fill="#17263a">M1（NMOS 共源输入）</text>
+  <text x="463" y="372" font-size="13.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">M2（NMOS 源极跟随器）</text>
+  <text x="739" y="372" font-size="13.5" font-weight="700" text-anchor="middle" fill="#17263a">M4（NMOS 共源输出）</text>
+  <text x="926" y="372" font-size="13.5" font-weight="700" text-anchor="middle" fill="#17263a">M3（PMOS 二极管连接）</text>
+  <text x="926" y="390" font-size="12.5" text-anchor="middle" fill="#475569">等效电导 <tspan font-style="italic">g</tspan><tspan dy="2.5" font-size="9.5">m3</tspan><tspan dy="-2.5"> + </tspan><tspan font-style="italic">g</tspan><tspan dy="2.5" font-size="9.5">ds3</tspan></text>
+
+  <!-- Bottom KCL summary bar -->
+  <rect x="28" y="407" width="1064" height="31" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="560" y="427" font-size="13" text-anchor="middle" fill="#334155">节点 X 的 KCL：<tspan font-style="italic">g</tspan><tspan dy="2.5" font-size="9.5">m2</tspan><tspan dy="-2.5">(</tspan><tspan font-style="italic">v</tspan><tspan dy="2.5" font-size="9.5">out</tspan><tspan dy="-2.5"> − </tspan><tspan font-style="italic">v</tspan><tspan dy="2.5" font-size="9.5">x</tspan><tspan dy="-2.5">) = </tspan><tspan font-style="italic">g</tspan><tspan dy="2.5" font-size="9.5">m1</tspan><tspan dy="-2.5" font-style="italic">v</tspan><tspan dy="2.5" font-size="9.5">in</tspan><tspan dy="-2.5"> + (</tspan><tspan font-style="italic">g</tspan><tspan dy="2.5" font-size="9.5">ds1</tspan><tspan dy="-2.5"> + </tspan><tspan font-style="italic">g</tspan><tspan dy="2.5" font-size="9.5">ds2</tspan><tspan dy="-2.5">)</tspan><tspan font-style="italic">v</tspan><tspan dy="2.5" font-size="9.5">x</tspan><tspan dy="-2.5">   |   输出节点 KCL：(</tspan><tspan font-style="italic">g</tspan><tspan dy="2.5" font-size="9.5">m3</tspan><tspan dy="-2.5"> + </tspan><tspan font-style="italic">g</tspan><tspan dy="2.5" font-size="9.5">ds3</tspan><tspan dy="-2.5"> + </tspan><tspan font-style="italic">g</tspan><tspan dy="2.5" font-size="9.5">ds4</tspan><tspan dy="-2.5">)</tspan><tspan font-style="italic">v</tspan><tspan dy="2.5" font-size="9.5">out</tspan><tspan dy="-2.5"> + </tspan><tspan font-style="italic">g</tspan><tspan dy="2.5" font-size="9.5">m4</tspan><tspan dy="-2.5" font-style="italic">v</tspan><tspan dy="2.5" font-size="9.5">x</tspan><tspan dy="-2.5"> = 0</tspan></text>
+</g>
+</svg>

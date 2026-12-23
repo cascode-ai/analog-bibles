@@ -4,7 +4,7 @@
 
 ### 第 1 步 — 一般支路阻抗 $Z$ 下的检测节点方程
 
-设每条支路的阻抗为 $Z$，检测节点电压为 $v_x$；理想的单位增益共模检测放大器给出 $v_{cms}=v_x$（相对于直流参考 $V_{CM}$，后者是交流地）。在检测节点列 KCL：
+设每条支路的阻抗为 $Z$，检测节点电压为 $v_x$。由于理想的单位增益共模检测放大器输入电流为零，且其“−”输入端接直流参考 $V_{CM}$（交流地），故 $v_{cms}=v_x$。在检测节点列 KCL：
 
 $$
 \frac{v_{o1}-v_x}{Z}+\frac{v_{o2}-v_x}{Z}=sC_1v_x
@@ -39,7 +39,7 @@ a_{cms}(s)=\frac{1+sR_{cs}C_{cs}}{1+sR_{cs}C_{cs}+sR_{cs}C_1/2}
 =\frac{1+sR_{cs}C_{cs}}{1+sR_{cs}\left(C_{cs}+C_1/2\right)}.
 $$
 
-在 $s=-1/(R_{cs}C_{cs})$ 处有一个左半平面零点（left-half-plane zero），在 $s=-1/[R_{cs}(C_{cs}+C_1/2)]$ 处有一个略低于零点的极点。当 $s\to\infty$ 时，增益趋于电容分压比
+在 $s=-1/(R_{cs}C_{cs})$ 处有一个左半平面零点（left-half-plane zero），在 $s=-1/[R_{cs}(C_{cs}+C_1/2)]$ 处有一个极点；该极点的频率始终低于零点（$|z|/|p|=1+C_1/(2C_{cs})>1$，当 $C_{cs}\gg C_1/2$ 时紧邻零点下方）。当 $s\to\infty$ 时，增益趋于电容分压比
 
 $$
 a_{cms}(\infty)=\frac{C_{cs}}{C_{cs}+C_1/2}=\frac{2C_{cs}}{2C_{cs}+C_1}
@@ -49,6 +49,12 @@ $$
 
 ### 第 4 步 — $C_{cs}$ 电容的作用
 
-左半平面零点的频率略高于极点；当 $C_{cs}\gg C_1/2$ 时，二者构成紧邻的零极点对（pole–zero doublet），几乎相互抵消。此时检测器在高频表现为电容分压器（capacitive divider），增益接近 1，相位滞后很小。这消除了检测网络给共模反馈（CMFB）环路带来的大部分相位滞后，从而改善其相位裕度。
+加入 $C_{cs}$ 后，检测器仍为一阶系统（单个极点频率下移，同时在其上方引入一个左半平面零点）。由
+
+$$
+\angle a_{cms}(j\omega)=\arctan(\omega R_{cs}C_{cs})-\arctan\!\left[\omega R_{cs}\left(C_{cs}+C_1/2\right)\right]=-\arctan\!\left(\frac{\omega R_{cs}C_1/2}{1+\omega^2 R_{cs}^2 C_{cs}(C_{cs}+C_1/2)}\right)
+$$
+
+可知，对任意 $\omega>0$，其相位滞后都严格小于纯电阻网络的 $\arctan(\omega R_{cs}C_1/2)$，最大相位滞后仅为 $\arcsin\!\left(\dfrac{C_1}{4C_{cs}+C_1}\right)$（而不再趋近 $90^\circ$），且在高频回到 $0^\circ$。当 $C_{cs}\gg C_1/2$ 时，二者构成紧邻的零极点对（pole–zero doublet），几乎相互抵消；此时检测器在高频表现为电容分压器（capacitive divider），增益接近 1，相位滞后很小。这消除了检测网络给共模反馈（CMFB）环路带来的大部分相位滞后，从而改善其相位裕度。
 
 代价是给运放输出增加了额外负载：对差模信号而言，检测器的中点是交流地，因此每个 $C_{cs}$ 都直接加到其所在输出端的差模负载电容上。

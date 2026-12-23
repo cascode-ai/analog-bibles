@@ -1,137 +1,91 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="620" viewBox="0 0 800 620" role="img" aria-labelledby="title desc" xml:lang="en">
-<title id="title">A428: 4-bit DAC with bit weights 8, 3, 2.5, 1 LSB</title><desc id="desc">Output magnitude |vout| in LSB = VREF/16 (vout is negative); blue: actual, grey dashed: ideal</desc>
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#253047"/></marker><marker id="back" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 10 0 L 0 5 L 10 10 z" fill="#253047"/></marker></defs>
-<rect width="800" height="620" fill="white"/><g font-family="Arial, Microsoft YaHei, sans-serif"><text x="35" y="32" fill="#172033" text-anchor="start" font-size="22">A428: 4-bit DAC with bit weights 8, 3, 2.5, 1 LSB</text>
-<text x="35" y="59" fill="#475569" text-anchor="start" font-size="15">Output magnitude |vout| in LSB = VREF/16 (vout is negative); blue: actual, grey dashed: ideal</text>
-<path d="M 90 450 L 660 450" fill="none" stroke="#cbd5e1" />
-<text x="78" y="455" fill="#475569" text-anchor="end" font-size="14">0</text>
-<path d="M 90 407.5 L 660 407.5" fill="none" stroke="#cbd5e1" />
-<text x="78" y="412.5" fill="#475569" text-anchor="end" font-size="14">2</text>
-<path d="M 90 365 L 660 365" fill="none" stroke="#cbd5e1" />
-<text x="78" y="370" fill="#475569" text-anchor="end" font-size="14">4</text>
-<path d="M 90 322.5 L 660 322.5" fill="none" stroke="#cbd5e1" />
-<text x="78" y="327.5" fill="#475569" text-anchor="end" font-size="14">6</text>
-<path d="M 90 280 L 660 280" fill="none" stroke="#cbd5e1" />
-<text x="78" y="285" fill="#475569" text-anchor="end" font-size="14">8</text>
-<path d="M 90 237.5 L 660 237.5" fill="none" stroke="#cbd5e1" />
-<text x="78" y="242.5" fill="#475569" text-anchor="end" font-size="14">10</text>
-<path d="M 90 195 L 660 195" fill="none" stroke="#cbd5e1" />
-<text x="78" y="200" fill="#475569" text-anchor="end" font-size="14">12</text>
-<path d="M 90 152.5 L 660 152.5" fill="none" stroke="#cbd5e1" />
-<text x="78" y="157.5" fill="#475569" text-anchor="end" font-size="14">14</text>
-<path d="M 90 110 L 660 110" fill="none" stroke="#cbd5e1" />
-<text x="78" y="115" fill="#475569" text-anchor="end" font-size="14">16</text>
-<path d="M 90 95 V 450 H 690" fill="none" stroke="#253047" stroke-width="2" marker-start="url(#back)" marker-end="url(#arrow)"/>
-<text x="690" y="502" fill="#253047" text-anchor="end" font-size="16">digital input code</text>
-<text x="92" y="88" fill="#253047" text-anchor="start" font-size="16">|vout| (LSB)</text>
-<path d="M 90 110 L 90 450" fill="none" stroke="#cbd5e1" />
-<text x="90" y="475" fill="#475569" text-anchor="middle" font-size="13">0000</text>
-<path d="M 232.5 110 L 232.5 450" fill="none" stroke="#cbd5e1" />
-<text x="232.5" y="475" fill="#475569" text-anchor="middle" font-size="13">0100</text>
-<path d="M 375 110 L 375 450" fill="none" stroke="#cbd5e1" />
-<text x="375" y="475" fill="#475569" text-anchor="middle" font-size="13">1000</text>
-<path d="M 517.5 110 L 517.5 450" fill="none" stroke="#cbd5e1" />
-<text x="517.5" y="475" fill="#475569" text-anchor="middle" font-size="13">1100</text>
-<path d="M 624.375 110 L 624.375 450" fill="none" stroke="#cbd5e1" />
-<text x="624.375" y="475" fill="#475569" text-anchor="middle" font-size="13">1111</text>
-<path d="M 90 450 L 125.625 450" fill="none" stroke="#94a3b8" stroke-dasharray="5 4"/>
-<path d="M 125.625 450 L 125.625 428.75" fill="none" stroke="#94a3b8" stroke-dasharray="5 4"/>
-<path d="M 125.625 428.75 L 161.25 428.75" fill="none" stroke="#94a3b8" stroke-dasharray="5 4"/>
-<path d="M 161.25 428.75 L 161.25 407.5" fill="none" stroke="#94a3b8" stroke-dasharray="5 4"/>
-<path d="M 161.25 407.5 L 196.875 407.5" fill="none" stroke="#94a3b8" stroke-dasharray="5 4"/>
-<path d="M 196.875 407.5 L 196.875 386.25" fill="none" stroke="#94a3b8" stroke-dasharray="5 4"/>
-<path d="M 196.875 386.25 L 232.5 386.25" fill="none" stroke="#94a3b8" stroke-dasharray="5 4"/>
-<path d="M 232.5 386.25 L 232.5 365" fill="none" stroke="#94a3b8" stroke-dasharray="5 4"/>
-<path d="M 232.5 365 L 268.125 365" fill="none" stroke="#94a3b8" stroke-dasharray="5 4"/>
-<path d="M 268.125 365 L 268.125 343.75" fill="none" stroke="#94a3b8" stroke-dasharray="5 4"/>
-<path d="M 268.125 343.75 L 303.75 343.75" fill="none" stroke="#94a3b8" stroke-dasharray="5 4"/>
-<path d="M 303.75 343.75 L 303.75 322.5" fill="none" stroke="#94a3b8" stroke-dasharray="5 4"/>
-<path d="M 303.75 322.5 L 339.375 322.5" fill="none" stroke="#94a3b8" stroke-dasharray="5 4"/>
-<path d="M 339.375 322.5 L 339.375 301.25" fill="none" stroke="#94a3b8" stroke-dasharray="5 4"/>
-<path d="M 339.375 301.25 L 375 301.25" fill="none" stroke="#94a3b8" stroke-dasharray="5 4"/>
-<path d="M 375 301.25 L 375 280" fill="none" stroke="#94a3b8" stroke-dasharray="5 4"/>
-<path d="M 375 280 L 410.625 280" fill="none" stroke="#94a3b8" stroke-dasharray="5 4"/>
-<path d="M 410.625 280 L 410.625 258.75" fill="none" stroke="#94a3b8" stroke-dasharray="5 4"/>
-<path d="M 410.625 258.75 L 446.25 258.75" fill="none" stroke="#94a3b8" stroke-dasharray="5 4"/>
-<path d="M 446.25 258.75 L 446.25 237.5" fill="none" stroke="#94a3b8" stroke-dasharray="5 4"/>
-<path d="M 446.25 237.5 L 481.875 237.5" fill="none" stroke="#94a3b8" stroke-dasharray="5 4"/>
-<path d="M 481.875 237.5 L 481.875 216.25" fill="none" stroke="#94a3b8" stroke-dasharray="5 4"/>
-<path d="M 481.875 216.25 L 517.5 216.25" fill="none" stroke="#94a3b8" stroke-dasharray="5 4"/>
-<path d="M 517.5 216.25 L 517.5 195" fill="none" stroke="#94a3b8" stroke-dasharray="5 4"/>
-<path d="M 517.5 195 L 553.125 195" fill="none" stroke="#94a3b8" stroke-dasharray="5 4"/>
-<path d="M 553.125 195 L 553.125 173.75" fill="none" stroke="#94a3b8" stroke-dasharray="5 4"/>
-<path d="M 553.125 173.75 L 588.75 173.75" fill="none" stroke="#94a3b8" stroke-dasharray="5 4"/>
-<path d="M 588.75 173.75 L 588.75 152.5" fill="none" stroke="#94a3b8" stroke-dasharray="5 4"/>
-<path d="M 588.75 152.5 L 624.375 152.5" fill="none" stroke="#94a3b8" stroke-dasharray="5 4"/>
-<path d="M 624.375 152.5 L 624.375 131.25" fill="none" stroke="#94a3b8" stroke-dasharray="5 4"/>
-<path d="M 624.375 131.25 L 660 131.25" fill="none" stroke="#94a3b8" stroke-dasharray="5 4"/>
-<path d="M 90 449 L 125.625 449" fill="none" stroke="#1565c0" />
-<path d="M 90 450 L 125.625 450" fill="none" stroke="#1565c0" />
-<path d="M 90 451 L 125.625 451" fill="none" stroke="#1565c0" />
-<path d="M 125.625 450 L 125.625 428.75" fill="none" stroke="#1565c0" />
-<path d="M 125.625 427.75 L 161.25 427.75" fill="none" stroke="#1565c0" />
-<path d="M 125.625 428.75 L 161.25 428.75" fill="none" stroke="#1565c0" />
-<path d="M 125.625 429.75 L 161.25 429.75" fill="none" stroke="#1565c0" />
-<path d="M 161.25 428.75 L 161.25 396.875" fill="none" stroke="#1565c0" />
-<path d="M 161.25 395.875 L 196.875 395.875" fill="none" stroke="#1565c0" />
-<path d="M 161.25 396.875 L 196.875 396.875" fill="none" stroke="#1565c0" />
-<path d="M 161.25 397.875 L 196.875 397.875" fill="none" stroke="#1565c0" />
-<path d="M 196.875 396.875 L 196.875 375.625" fill="none" stroke="#1565c0" />
-<path d="M 196.875 374.625 L 232.5 374.625" fill="none" stroke="#1565c0" />
-<path d="M 196.875 375.625 L 232.5 375.625" fill="none" stroke="#1565c0" />
-<path d="M 196.875 376.625 L 232.5 376.625" fill="none" stroke="#1565c0" />
-<path d="M 232.5 375.625 L 232.5 386.25" fill="none" stroke="#1565c0" />
-<path d="M 232.5 385.25 L 268.125 385.25" fill="none" stroke="#1565c0" />
-<path d="M 232.5 386.25 L 268.125 386.25" fill="none" stroke="#1565c0" />
-<path d="M 232.5 387.25 L 268.125 387.25" fill="none" stroke="#1565c0" />
-<path d="M 268.125 386.25 L 268.125 365" fill="none" stroke="#1565c0" />
-<path d="M 268.125 364 L 303.75 364" fill="none" stroke="#1565c0" />
-<path d="M 268.125 365 L 303.75 365" fill="none" stroke="#1565c0" />
-<path d="M 268.125 366 L 303.75 366" fill="none" stroke="#1565c0" />
-<path d="M 303.75 365 L 303.75 333.125" fill="none" stroke="#1565c0" />
-<path d="M 303.75 332.125 L 339.375 332.125" fill="none" stroke="#1565c0" />
-<path d="M 303.75 333.125 L 339.375 333.125" fill="none" stroke="#1565c0" />
-<path d="M 303.75 334.125 L 339.375 334.125" fill="none" stroke="#1565c0" />
-<path d="M 339.375 333.125 L 339.375 311.875" fill="none" stroke="#1565c0" />
-<path d="M 339.375 310.875 L 375 310.875" fill="none" stroke="#1565c0" />
-<path d="M 339.375 311.875 L 375 311.875" fill="none" stroke="#1565c0" />
-<path d="M 339.375 312.875 L 375 312.875" fill="none" stroke="#1565c0" />
-<path d="M 375 311.875 L 375 280" fill="none" stroke="#1565c0" />
-<path d="M 375 279 L 410.625 279" fill="none" stroke="#1565c0" />
-<path d="M 375 280 L 410.625 280" fill="none" stroke="#1565c0" />
-<path d="M 375 281 L 410.625 281" fill="none" stroke="#1565c0" />
-<path d="M 410.625 280 L 410.625 258.75" fill="none" stroke="#1565c0" />
-<path d="M 410.625 257.75 L 446.25 257.75" fill="none" stroke="#1565c0" />
-<path d="M 410.625 258.75 L 446.25 258.75" fill="none" stroke="#1565c0" />
-<path d="M 410.625 259.75 L 446.25 259.75" fill="none" stroke="#1565c0" />
-<path d="M 446.25 258.75 L 446.25 226.875" fill="none" stroke="#1565c0" />
-<path d="M 446.25 225.875 L 481.875 225.875" fill="none" stroke="#1565c0" />
-<path d="M 446.25 226.875 L 481.875 226.875" fill="none" stroke="#1565c0" />
-<path d="M 446.25 227.875 L 481.875 227.875" fill="none" stroke="#1565c0" />
-<path d="M 481.875 226.875 L 481.875 205.625" fill="none" stroke="#1565c0" />
-<path d="M 481.875 204.625 L 517.5 204.625" fill="none" stroke="#1565c0" />
-<path d="M 481.875 205.625 L 517.5 205.625" fill="none" stroke="#1565c0" />
-<path d="M 481.875 206.625 L 517.5 206.625" fill="none" stroke="#1565c0" />
-<path d="M 517.5 205.625 L 517.5 216.25" fill="none" stroke="#1565c0" />
-<path d="M 517.5 215.25 L 553.125 215.25" fill="none" stroke="#1565c0" />
-<path d="M 517.5 216.25 L 553.125 216.25" fill="none" stroke="#1565c0" />
-<path d="M 517.5 217.25 L 553.125 217.25" fill="none" stroke="#1565c0" />
-<path d="M 553.125 216.25 L 553.125 195" fill="none" stroke="#1565c0" />
-<path d="M 553.125 194 L 588.75 194" fill="none" stroke="#1565c0" />
-<path d="M 553.125 195 L 588.75 195" fill="none" stroke="#1565c0" />
-<path d="M 553.125 196 L 588.75 196" fill="none" stroke="#1565c0" />
-<path d="M 588.75 195 L 588.75 163.125" fill="none" stroke="#1565c0" />
-<path d="M 588.75 162.125 L 624.375 162.125" fill="none" stroke="#1565c0" />
-<path d="M 588.75 163.125 L 624.375 163.125" fill="none" stroke="#1565c0" />
-<path d="M 588.75 164.125 L 624.375 164.125" fill="none" stroke="#1565c0" />
-<path d="M 624.375 163.125 L 624.375 141.875" fill="none" stroke="#1565c0" />
-<path d="M 624.375 140.875 L 660 140.875" fill="none" stroke="#1565c0" />
-<path d="M 624.375 141.875 L 660 141.875" fill="none" stroke="#1565c0" />
-<path d="M 624.375 142.875 L 660 142.875" fill="none" stroke="#1565c0" />
-<circle cx="232.5" cy="386.25" r="4" fill="white" stroke="#ad3c00" stroke-width="2"/>
-<circle cx="517.5" cy="216.25" r="4" fill="white" stroke="#ad3c00" stroke-width="2"/>
-<text x="253.875" y="416" fill="#ad3c00" text-anchor="start" font-size="13">0011→0100: 3.5 → 3 (falls, DNL = −1.5)</text>
-<text x="489" y="309.75" fill="#ad3c00" text-anchor="start" font-size="13">1011→1100: 11.5 → 11</text>
-<text x="489" y="326.75" fill="#ad3c00" text-anchor="start" font-size="13">(falls, DNL = −1.5)</text>
-<text x="107.8125" y="141.875" fill="#1565c0" text-anchor="start" font-size="14">INL: +0.5 / −1.0 LSB</text>
-<text x="107.8125" y="165.25" fill="#1565c0" text-anchor="start" font-size="14">DNL: +0.5 / −1.5 LSB; non-monotonic</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="492" viewBox="0 0 740 492" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">A428: 4-bit DAC transfer characteristic (bit weights 8, 3, 2.5, 1 LSB)</title>
+  <desc id="desc">Actual 4-bit binary-weighted DAC output magnitude |v_out| in LSB = V_REF/16 (v_out ≤ 0 for V_REF &gt; 0) versus ideal 4-bit staircase, showing nonmonotonic drops at 0011 to 0100 and 1011 to 1100.</desc>
+  <defs>
+    <marker id="axis-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#253047"/>
+    </marker>
+    <marker id="callout-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b43403"/>
+    </marker>
+  </defs>
+  <rect width="740" height="492" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="28" y="31" fill="#0f172a" font-size="18.5" font-weight="600">4-bit DAC Transfer Characteristic (Weights: 8, 3, 2.5, 1 LSB)</text>
+    <text x="28" y="53" fill="#475569" font-size="13.5">Output magnitude |v<tspan dy="3" font-size="10">out</tspan><tspan dy="-3">| in LSB = V</tspan><tspan dy="3" font-size="10">REF</tspan><tspan dy="-3">/16 (v</tspan><tspan dy="3" font-size="10">out</tspan><tspan dy="-3"> ≤ 0 for V</tspan><tspan dy="3" font-size="10">REF</tspan><tspan dy="-3"> &gt; 0)</tspan></text>
+    <!-- Gridlines -->
+    <text x="66" y="432.5" fill="#475569" text-anchor="end" font-size="12.5">0</text>
+    <line x1="76" y1="386" x2="684" y2="386" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="66" y="390.5" fill="#475569" text-anchor="end" font-size="12.5">2</text>
+    <line x1="76" y1="344" x2="684" y2="344" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="66" y="348.5" fill="#475569" text-anchor="end" font-size="12.5">4</text>
+    <line x1="76" y1="302" x2="684" y2="302" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="66" y="306.5" fill="#475569" text-anchor="end" font-size="12.5">6</text>
+    <line x1="76" y1="260" x2="684" y2="260" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="66" y="264.5" fill="#475569" text-anchor="end" font-size="12.5">8</text>
+    <line x1="76" y1="218" x2="684" y2="218" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="66" y="222.5" fill="#475569" text-anchor="end" font-size="12.5">10</text>
+    <line x1="76" y1="176" x2="684" y2="176" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="66" y="180.5" fill="#475569" text-anchor="end" font-size="12.5">12</text>
+    <line x1="76" y1="134" x2="684" y2="134" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="66" y="138.5" fill="#475569" text-anchor="end" font-size="12.5">14</text>
+    <line x1="76" y1="92" x2="684" y2="92" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="66" y="96.5" fill="#475569" text-anchor="end" font-size="12.5">16</text>
+    <line x1="114" y1="428" x2="114" y2="431.5" stroke="#64748b" stroke-width="1"/>
+    <line x1="152" y1="428" x2="152" y2="431.5" stroke="#64748b" stroke-width="1"/>
+    <line x1="190" y1="428" x2="190" y2="431.5" stroke="#64748b" stroke-width="1"/>
+    <line x1="228" y1="92" x2="228" y2="428" stroke="#e2e8f0" stroke-width="1"/>
+    <line x1="228" y1="428" x2="228" y2="434" stroke="#64748b" stroke-width="1"/>
+    <line x1="266" y1="428" x2="266" y2="431.5" stroke="#64748b" stroke-width="1"/>
+    <line x1="304" y1="428" x2="304" y2="431.5" stroke="#64748b" stroke-width="1"/>
+    <line x1="342" y1="428" x2="342" y2="431.5" stroke="#64748b" stroke-width="1"/>
+    <line x1="380" y1="92" x2="380" y2="428" stroke="#e2e8f0" stroke-width="1"/>
+    <line x1="380" y1="428" x2="380" y2="434" stroke="#64748b" stroke-width="1"/>
+    <line x1="418" y1="428" x2="418" y2="431.5" stroke="#64748b" stroke-width="1"/>
+    <line x1="456" y1="428" x2="456" y2="431.5" stroke="#64748b" stroke-width="1"/>
+    <line x1="494" y1="428" x2="494" y2="431.5" stroke="#64748b" stroke-width="1"/>
+    <line x1="532" y1="92" x2="532" y2="428" stroke="#e2e8f0" stroke-width="1"/>
+    <line x1="532" y1="428" x2="532" y2="434" stroke="#64748b" stroke-width="1"/>
+    <line x1="570" y1="428" x2="570" y2="431.5" stroke="#64748b" stroke-width="1"/>
+    <line x1="608" y1="428" x2="608" y2="431.5" stroke="#64748b" stroke-width="1"/>
+    <line x1="646" y1="92" x2="646" y2="428" stroke="#e2e8f0" stroke-width="1"/>
+    <line x1="646" y1="428" x2="646" y2="434" stroke="#64748b" stroke-width="1"/>
+    <line x1="684" y1="428" x2="684" y2="431.5" stroke="#64748b" stroke-width="1"/>
+    <text x="76" y="449" fill="#475569" text-anchor="middle" font-size="12.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">0000</text>
+    <text x="228" y="449" fill="#475569" text-anchor="middle" font-size="12.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">0100</text>
+    <text x="380" y="449" fill="#475569" text-anchor="middle" font-size="12.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">1000</text>
+    <text x="532" y="449" fill="#475569" text-anchor="middle" font-size="12.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">1100</text>
+    <text x="646" y="449" fill="#475569" text-anchor="middle" font-size="12.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">1111</text>
+    <!-- Axes -->
+    <line x1="76" y1="428" x2="76" y2="76" stroke="#253047" stroke-width="1.8" marker-end="url(#axis-arrow)"/>
+    <line x1="76" y1="428" x2="710" y2="428" stroke="#253047" stroke-width="1.8" marker-end="url(#axis-arrow)"/>
+    <text x="86" y="80" fill="#1e293b" text-anchor="start" font-size="13.5" font-weight="600">|v<tspan dy="3" font-size="10">out</tspan><tspan dy="-3">| (LSB)</tspan></text>
+    <text x="710" y="474" fill="#1e293b" text-anchor="end" font-size="13.5" font-weight="600">Digital input code (b₀b₁b₂b₃)</text>
+    <!-- Ideal 4-bit staircase -->
+    <path d="M 76 428 H 114 V 407 H 152 V 386 H 190 V 365 H 228 V 344 H 266 V 323 H 304 V 302 H 342 V 281 H 380 V 260 H 418 V 239 H 456 V 218 H 494 V 197 H 532 V 176 H 570 V 155 H 608 V 134 H 646 V 113 H 684" fill="none" stroke="#94a3b8" stroke-width="1.7" stroke-dasharray="5 4"/>
+    <!-- Actual 4-bit staircase -->
+    <path d="M 114 428 V 407 M 152 407 V 375.5 M 190 375.5 V 354.5 M 266 365 V 344 M 304 344 V 312.5 M 342 312.5 V 291.5 M 380 291.5 V 260 M 418 260 V 239 M 456 239 V 207.5 M 494 207.5 V 186.5 M 570 197 V 176 M 608 176 V 144.5 M 646 144.5 V 123.5" fill="none" stroke="#1565c0" stroke-width="1.5"/>
+    <path d="M 76 428 H 114 M 114 407 H 152 M 152 375.5 H 190 M 190 354.5 H 228 M 228 365 H 266 M 266 344 H 304 M 304 312.5 H 342 M 342 291.5 H 380 M 380 260 H 418 M 418 239 H 456 M 456 207.5 H 494 M 494 186.5 H 532 M 532 197 H 570 M 570 176 H 608 M 608 144.5 H 646 M 646 123.5 H 684" fill="none" stroke="#1565c0" stroke-width="2.8" stroke-linecap="butt"/>
+    <path d="M 228 354.5 V 365 M 532 186.5 V 197" fill="none" stroke="#b43403" stroke-width="2.4"/>
+    <text x="690" y="117" fill="#64748b" font-size="11.5">15</text>
+    <text x="690" y="131.5" fill="#1565c0" font-size="11.5" font-weight="600">14.5</text>
+    <!-- Nonmonotonic drop markers & callouts -->
+    <circle cx="228" cy="365" r="4.2" fill="#ffffff" stroke="#b43403" stroke-width="2.2"/>
+    <circle cx="532" cy="197" r="4.2" fill="#ffffff" stroke="#b43403" stroke-width="2.2"/>
+    <path d="M 274 392 L 235 370" fill="none" stroke="#b43403" stroke-width="1.3" marker-end="url(#callout-arrow)"/>
+    <text x="278" y="396" fill="#b43403" font-size="12.5" font-weight="600">0011 → 0100: 3.5 → 3.0 LSB</text>
+    <text x="278" y="412" fill="#b43403" font-size="12">falls 0.5 LSB (DNL = −1.5 LSB)</text>
+    <path d="M 532 246 L 532 204" fill="none" stroke="#b43403" stroke-width="1.3" marker-end="url(#callout-arrow)"/>
+    <text x="502" y="262" fill="#b43403" font-size="12.5" font-weight="600">1011 → 1100: 11.5 → 11.0 LSB</text>
+    <text x="502" y="278" fill="#b43403" font-size="12">falls 0.5 LSB (DNL = −1.5 LSB)</text>
+    <!-- Legend and summary -->
+    <rect x="94" y="102" width="264" height="100" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <line x1="108" y1="123" x2="134" y2="123" stroke="#1565c0" stroke-width="2.8"/>
+    <text x="142" y="127" fill="#0f172a" font-size="12.5">Actual DAC (8, 3, 2.5, 1 LSB)</text>
+    <line x1="108" y1="143" x2="134" y2="143" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5 4"/>
+    <text x="142" y="147" fill="#475569" font-size="12.5">Ideal 4-bit (8, 4, 2, 1 LSB)</text>
+    <line x1="108" y1="159" x2="344" y2="159" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="108" y="176" fill="#1565c0" font-size="12.5" font-weight="600">INL: +0.5 / −1.0 LSB</text>
+    <text x="108" y="193" fill="#1565c0" font-size="12.5" font-weight="600">DNL: +0.5 / −1.5 LSB (nonmonotonic)</text>
+  </g>
+</svg>

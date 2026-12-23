@@ -35,7 +35,7 @@ $$
 A_0=\frac{g_mR_E+R_E/r_\pi}{1+g_mR_E+(R_S'+R_E)/r_\pi}=\frac{46.15+0.92}{1+46.15+1.03}=0.977\quad(-0.20\ \mathrm{dB}).
 $$
 
-The zero is where $1+g_mZ_\pi=0$, i.e. the base-emitter impedance carries no net current toward the emitter:
+The zero is where $1+g_mZ_\pi=0$, i.e. the feedthrough current $i_b$ through $Z_\pi$ cancels the controlled-source current $g_mv_\pi$ so that zero net emitter current is delivered to $R_E$:
 
 $$
 \omega_z=\frac{g_m+1/r_\pi}{C_\pi}=2.56\times10^7\ \mathrm{rad/s}\quad(4.08\ \mathrm{MHz}\approx f_T).

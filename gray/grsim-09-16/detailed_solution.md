@@ -19,7 +19,7 @@ $$
 The second stage has high gain, so the 10-pF capacitor from $X$ to the output is Miller-multiplied and $X$ becomes the dominant pole. Above that pole the current $G_{m1}v_{id}$ flows entirely through the capacitor, so $|v_o|=G_{m1}|v_{id}|/(\omega C)$, which reaches unity at
 
 $$
-\omega_u=\frac{g_{m1}}{C}=\frac{0.385\ \mathrm{mA/V}}{10\ \mathrm{pF}}=3.85\times10^{7}\ \mathrm{rad/s},\qquad f_u=6.1\ \mathrm{MHz}.
+\omega_u=\frac{g_{m1}}{C}=\frac{0.385\ \mathrm{mA/V}}{10\ \mathrm{pF}}=3.85\times10^{7}\ \mathrm{rad/s},\qquad f_u=\frac{\omega_u}{2\pi}\approx 6.1\ \mathrm{MHz}.
 $$
 
 ### Step 3 — (a) Slew rate
@@ -30,7 +30,7 @@ $$
 SR=\frac{I_{EE}}{C}=\frac{20\ \mu\mathrm{A}}{10\ \mathrm{pF}}=2\ \mathrm{V/\mu s},
 $$
 
-the same in both directions because the mirror and the pair are symmetric.
+the same in both directions because the mirror and the pair are symmetric, and the 300-µA second stage easily supplies the $\pm 20\ \mu\mathrm{A}$ capacitor current ($I_{C6}$ only varies between $280\ \mu\mathrm{A}$ and $320\ \mu\mathrm{A}$).
 
 ### Step 4 — (b) Step response of the follower
 
@@ -40,7 +40,7 @@ $$
 \frac{SR}{\omega_u}=\frac{2\ \mathrm{V/\mu s}}{3.85\times10^{7}\ \mathrm{rad/s}}=52\ \mathrm{mV}
 $$
 
-This happens at $t\approx(10\ \mathrm{V}-0.052\ \mathrm{V})/(2\ \mathrm{V/\mu s})=4.97\ \mu$s. After that, the closed-loop follower is linear with a single pole at $\omega_u$, so the remaining error decays as $e^{-t/\tau}$ with $\tau=1/\omega_u=26$ ns. The output reaches +5 V a little after 5 µs and stays there until 20 µs.
+This happens at $t_1\approx(10\ \mathrm{V}-0.052\ \mathrm{V})/(2\ \mathrm{V/\mu s})=4.97\ \mu$s. After that, the closed-loop follower is linear with a single pole at $\omega_u$, so the remaining error decays as $e^{-(t-t_1)/\tau}$ with $\tau=1/\omega_u=26$ ns. Thus the output enters within 10 mV of +5 V at $t\approx t_1+\tau\ln(52/10)=5.02\ \mu$s and stays at +5 V until 20 µs.
 
 ![Follower output versus time from 0 to 20 µs: a linear ramp from −5 V to +5 V lasting about 5 µs, then flat at +5 V; simulated and hand curves overlap](/q/grsim-09-16/solution-step.svg)
 
@@ -72,16 +72,16 @@ Vin b2 0 pulse(-5 5 0 1n 1n 100u 200u)
 .end
 ```
 
-For the open-loop response, the output is returned to $Q_1$'s base through a 1-GH inductor (which fixes the dc point), and the ac drive is applied to $Q_1$'s base through a 1-F capacitor. A separate run with a falling step checks the negative slew rate.
+For the open-loop response, the output is returned to $Q_1$'s base through a 1-GH inductor (which fixes the dc point), and the ac drive is applied to $Q_1$'s base through a 1-F capacitor; measuring $-v(o)/v(b_1)$ (or sweeping from $0.1\ \mathrm{Hz}$ upward, well above the $\sim 7\ \mathrm{mHz}$ $LC$ loop resonance) yields the true open-loop gain. A separate run with a falling step checks the negative slew rate.
 
 | Quantity | Hand | ngspice |
 |---|---|---|
 | $\lvert I_{C1}\rvert$, $\lvert I_{C2}\rvert$ | 10 µA | 9.92 µA, 9.91 µA |
 | $g_{m1}$ | 0.385 mA/V | 0.381 mA/V |
-| Open-loop dc gain | order $10^6$ | $1.78\times10^{6}$ (125 dB) |
+| Open-loop dc gain | $\approx 1.3\times10^{6}$ (122 dB) | $1.78\times10^{6}$ (125 dB) |
 | Dominant pole | $f_u/a_0$ | 3.38 Hz |
-| Unity-gain frequency | 6.1 MHz | 6.02 MHz, phase −92° |
+| Unity-gain frequency | 6.1 MHz | 6.02 MHz, phase −92.2° |
 | Slew rate, rising / falling | 2 V/µs | 1.97 / 1.97 V/µs |
-| Output within 10 mV of +5 V | ≈ 5.1 µs | 5.11 µs |
+| Output within 10 mV of +5 V | 5.02 µs | 5.11 µs |
 
-The response rolls off at −20 dB/decade from 3.4 Hz to beyond 6 MHz, with a phase near −90° at the unity-gain frequency. The extra 2° comes from the right-half-plane zero $g_{m6}/C\approx184$ MHz created by the feedforward path through the capacitor. The step response is the predicted ramp of about 2 V/µs, 10–90 % in 4.07 µs, followed by settling within about 0.1 µs. The slightly lower simulated slew rate and $f_u$ come from base currents, which take a little of the 20-µA tail current.
+The response rolls off at −20 dB/decade from 3.4 Hz to beyond 6 MHz, with a phase near −90° at the unity-gain frequency. The extra 2.2° of phase lag comes from the right-half-plane zero $f_z = A_{v5}g_{m6}/(2\pi C) \approx 153$ MHz created by the feedforward path through $C_C$, where $A_{v5} \approx 0.836$ is the voltage gain of the $Q_5$ emitter follower loaded by $R_5 \parallel r_{\pi 6}$ (giving $-\arctan(6.02/153.5) = -2.25^\circ$, matching the simulated $-92.25^\circ$). The higher simulated dc gain ($125\ \mathrm{dB}$ vs. hand $122\ \mathrm{dB}$) reflects Early-voltage modulation of $\beta_{\mathrm{ac}}$ and $r_o$ at $V_{CE5}\approx 29\ \mathrm{V}$ and $V_{CE6}\approx 15\ \mathrm{V}$. The step response is the predicted ramp of about 2 V/µs (10–90% in 4.07 µs), followed by settling within about 0.1 µs. The slightly lower simulated slew rate (1.97 V/µs) and $f_u$ (6.02 MHz) come from finite-$\beta$ base currents ($Q_1$–$Q_2$ base currents, $Q_3$–$Q_4$ mirror error, and $Q_5$'s base current), which extend the 10-V ramp by $\approx 0.09\ \mu$s and account for the 5.11-µs settling time versus the 5.02-µs hand estimate.

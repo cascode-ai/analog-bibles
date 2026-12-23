@@ -1,6 +1,10 @@
 $A_v \approx -3.5\times10^2$ V/V（精确节点分析为 −351 V/V；常用估算 $-g_{m1}R_{out}$ 给出 ≈ −400 V/V）。
 
-- 电流：M6（4/1）流过 20 µA 的参考电流；M5（4/1）和 M3（4/1）镜像出 20 µA，M4（40/1）镜像出 200 µA。M5 的 20 µA 为二极管连接的 M7 提供偏置，其栅源电压决定共源共栅（cascode）管 M2 的栅压。M2 流过 M3 的 20 µA，M1 流过 $I_{D1} = I_{D2}+I_{D4}$ = 220 µA（由 M4 折叠注入 M1–M2 节点的电流）。
-- $g_{m1} = \sqrt{2\cdot110\cdot4\cdot220}$ µS = 440 µS；$r_{ds1}$ = 1/(0.04·220 µA) = 114 kΩ；$r_{ds4}$ = 1/(0.05·200 µA) = 100 kΩ；$g_{m2} = \sqrt{2\cdot110\cdot4\cdot20}$ µS = 133 µS，$r_{ds2}$ = 1.25 MΩ；$r_{ds3}$ = 1 MΩ。
-- M1 与 M2 之间的节点：$R_A = r_{ds1}\|r_{ds4}$ = 53.2 kΩ。共源共栅支路：$r_{ds2} + R_A(1+g_{m2}r_{ds2})$ ≈ 10.1 MΩ。$R_{out} = r_{ds3}\|10.1\ \mathrm{M\Omega}$ ≈ 0.91 MΩ。
-- 输出短路时，从 M2 源极看进去的电阻 ≈ $1/g_{m2}$ ≈ 7.5 kΩ，与 $R_A$ 相当，因此 $g_{m1}v_{in}$ 只有 ≈ 88% 到达输出端：$G_m \approx 0.876g_{m1}$，$A_v = -G_mR_{out}$ ≈ −351 V/V。若忽略这一电流分流，$A_v \approx -g_{m1}R_{out}$ ≈ −400 V/V；若再忽略共源共栅支路，则为 $-g_{m1}r_{ds3}$ = −440 V/V。
+- 电流：M6（4/1）流过 20 µA 的参考电流；M5（4/1）和 M3（4/1）镜像出 20 µA，M4（40/1）镜像出 200 µA。M5 的 20 µA 为二极管连接的 M7 提供偏置，其栅源电压决定共源共栅（cascode）管 M2 的栅压。M2 流过 M3 的 20 µA，M1 流过 $I_{D1} = I_{D2}+I_{D4} = 220\ \mu\mathrm A$（由 M4 向 M1–M2 节点额外注入 200 µA 直流电流）。
+- $g_{m1} = \sqrt{2\cdot110\cdot4\cdot220}\ \mu\mathrm S = 440\ \mu\mathrm S$；$r_{ds1} = 1/(0.04\cdot220\ \mu\mathrm A) = 113.6\ \mathrm{k\Omega} \approx 114\ \mathrm{k\Omega}$；$r_{ds4} = 1/(0.05\cdot200\ \mu\mathrm A) = 100\ \mathrm{k\Omega}$；$g_{m2} = \sqrt{2\cdot110\cdot4\cdot20}\ \mu\mathrm S \approx 133\ \mu\mathrm S$，$r_{ds2} = 1.25\ \mathrm{M\Omega}$；$r_{ds3} = 1\ \mathrm{M\Omega}$。
+- M1 与 M2 之间的节点（M2、M3、M4 栅极均为交流地，忽略体效应）：$R_A = r_{ds1}\parallel r_{ds4} = 53.2\ \mathrm{k\Omega}$。共源共栅支路：$R_{dn} = r_{ds2} + R_A(1+g_{m2}r_{ds2}) \approx 10.1\ \mathrm{M\Omega}$。输出电阻：$R_{out} = r_{ds3}\parallel R_{dn} \approx 0.910\ \mathrm{M\Omega}$。
+- 输出短路时，从 M2 源极看进去的电阻为 $1/(g_{m2}+g_{ds2}) \approx 7.5\ \mathrm{k\Omega}$，与 $R_A$ 相当，因此 $g_{m1}v_{in}$ 只有 ≈ 88% 到达输出端：$G_m = g_{m1}\dfrac{g_{m2}+g_{ds2}}{g_{m2}+g_{ds2}+1/R_A} \approx 0.877\,g_{m1} \approx 386\ \mu\mathrm S$，$A_v = -G_m R_{out} \approx -351$ V/V。若忽略这一电流分流，$A_v \approx -g_{m1}R_{out} \approx -400$ V/V；若再忽略共源共栅支路，则为 $-g_{m1}r_{ds3} = -440$ V/V。
+
+## 评分说明
+
++2：正确求出各支路电流（M1 为 220 µA，M2/M3 为 20 µA，M4 为 200 µA）、$g_{m1} \approx 440\ \mu\mathrm S$、$R_{out} \approx 0.91\ \mathrm{M\Omega}$，并得到 −340 至 −420 V/V 之间的增益（精确值 −351 V/V 与 $-g_{m1}R_{out} \approx -400$ V/V 的估算均予认可）。+1：各电流正确但按 $-g_{m1}r_{ds3}$ 得到增益 ≈ −440 V/V；或共源共栅分析方法及 $I_{D1} = I_{D2}+I_{D4}$ 关系正确，但误读某一电流镜比例或存在轻微算术笔误。0：共源共栅小信号方法正确，但漏计 M4 注入 M1 的直流电流而将 $I_{D1}$ 取作 20 µA（视是否保留 $r_{ds4}$，增益 ≈ −116 至 −133 V/V）且其余推导自洽。−2（作为事实断言）：将 M4 的 200 µA 电流叠加到输出支路（M2/M3）、将电路当作 $R_{out} = r_{ds1}\parallel r_{ds3}$ 的简单共源级、给出 $(g_mr_{ds})^2$ 量级的增益（忽略简单 PMOS 负载 M3），或在未声明取幅值的情况下将 $v_{out}/v_{in}$ 写成正值。若作答指出按题给尺寸 M1 实际上并未饱和（220 µA 下 $V_{DS1} = V_{GS7} - V_{GS2} \approx 1.30 - 1.00 = 0.30\ \mathrm V < V_{DS1}(\mathrm{sat}) = 1.0\ \mathrm V$），并随后按题设饱和假设给出正确增益，不扣分；若仅指出该偏置问题而未按题设假设求出增益，最高记 0 分。

@@ -1,10 +1,10 @@
 # Detailed solution - A069
 
-With no current through the switch, both channel terminals sit at $V_S$, so the device operates at $V_{DS}=0$ in nonsaturation. The small-signal ON resistance is the inverse of $\partial i_D/\partial v_{DS}$ there, which depends on $V_S$ through the gate drive and through the body effect.
+With no current through the switch, whenever the transistor is on ($V_{GS}>V_T$), both channel terminals sit at $V_S$, so the device operates at $V_{DS}=0$ in nonsaturation. The small-signal ON resistance is the inverse of $\partial i_D/\partial v_{DS}$ there, which depends on $V_S$ through the gate drive and through the body effect; when $V_{GS}\le V_T$, the transistor is in cutoff and the switch is open.
 
 ### Step 1 — Bias conditions
 
-$I=0$ means no voltage drop across the channel, so both terminals are at $V_S$:
+With $I=0$, there is no voltage drop across a conducting channel (and the switch resistance is evaluated around $V_{DS}=0$ with both terminals at $V_S$):
 
 $$
 V_{DS}=0,\qquad V_{GS}=5\ \mathrm V-V_S,\qquad V_{SB}=V_S-0=V_S .
@@ -19,7 +19,7 @@ Differentiating the nonsaturation current,
 $$
 \frac{\partial i_D}{\partial v_{DS}}=K'\frac WL\big(v_{GS}-V_T-v_{DS}\big)
 \quad\Rightarrow\quad
-r_{ON}=\frac{1}{K'(W/L)(V_{GS}-V_T)},
+r_{ON}=\left(\left.\frac{\partial i_D}{\partial v_{DS}}\right|_{v_{DS}=0}\right)^{-1}=\frac{1}{K'(W/L)(V_{GS}-V_T)},
 $$
 
 valid when $V_{GS}>V_T$; otherwise the transistor is off. Here $K'W/L=(110\ \mu\mathrm{A/V^2})(2)=220\ \mu\mathrm{A/V^2}$.
@@ -37,6 +37,6 @@ $$
 |---|---|---|---|---|
 | 1.0 | 4.0 | 0.887 | 3.113 | 1.46 kΩ |
 | 3.0 | 2.0 | 1.135 | 0.865 | 5.25 kΩ |
-| 5.0 | 0 | 1.320 | < 0 | ∞ (off) |
+| 5.0 | 0 | 1.320 | $-1.320$ (< 0) | ∞ (off) |
 
-At $V_S=5$ V the gate–source voltage is zero, below threshold, so the switch is open and only leakage flows. The resistance rises steeply as $V_S$ approaches $5\ \mathrm V-V_T$, both because the gate drive shrinks and because the body effect raises $V_T$; without the body effect the 3 V value would be only 3.50 kΩ.
+At $V_S=5$ V the gate–source voltage is zero, below threshold, so the switch is open and only leakage flows. The resistance rises steeply as $V_S$ approaches $5\ \mathrm V-V_T$ (here $V_S\approx 3.79\ \mathrm V$), both because the gate drive shrinks and because the body effect raises $V_T$; without the body effect the 3 V value would be only 3.50 kΩ.

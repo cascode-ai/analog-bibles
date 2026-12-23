@@ -32,7 +32,7 @@ Take an ideal voltage amplifier of gain $-A_0$ (infinite input impedance, zero o
 
 <!-- diagram: diagram-01.cir -->
 
-**Correct analysis.** The stiff node Y absorbs the part of $I_{nF}$ entering it. KCL at X with $V_Y = -A_0V_X$:
+**Correct analysis.** The full noise current $I_{nF}$ leaves X and enters the stiff node Y, which absorbs it without changing $V_Y$. KCL at X with $V_Y = -A_0V_X$:
 
 $$
 \begin{aligned}
@@ -43,15 +43,15 @@ $$
 
 With $V_Y = -A_0V_X$,
 
-$$\overline{V_{Y}^2}\Big|_{correct} = A_0^2\,\frac{R_s^2R_F^2}{\left[R_F + (1 + A_0)R_s\right]^2}\cdot\frac{4kT}{R_F},$$
+$$\overline{V_{Y}^2}\Big|_{\mathrm{correct}} = A_0^2\,\frac{R_s^2R_F^2}{\left[R_F + (1 + A_0)R_s\right]^2}\cdot\frac{4kT}{R_F},$$
 
-which tends to $4kTR_F$ for $A_0 \to \infty$, the well-known unity-weight output noise of the feedback resistor.
+which tends to $4kTR_F$ as $A_0 \to \infty$ (for finite $R_s > 0$), the well-known unity-weight output noise of the feedback resistor.
 
 **Miller analysis (incorrect).** With $A = -A_0$, $Z_1 = R_F/(1 + A_0)$ from X to ground, which is correct for the *signal*. Giving it "its" noise current $4kT(1 + A_0)/R_F$ (the noise of $Z_2$, at the stiff node Y, does nothing), flowing into $R_s\parallel Z_1 = R_sR_F/[R_F + (1 + A_0)R_s]$:
 
-$$\overline{V_{Y}^2}\Big|_{Miller} = A_0^2\,\frac{R_s^2R_F^2}{\left[R_F + (1 + A_0)R_s\right]^2}\cdot\frac{4kT(1 + A_0)}{R_F} = (1 + A_0)\,\overline{V_{Y}^2}\Big|_{correct}.$$
+$$\overline{V_{Y}^2}\Big|_{\mathrm{Miller}} = A_0^2\,\frac{R_s^2R_F^2}{\left[R_F + (1 + A_0)R_s\right]^2}\cdot\frac{4kT(1 + A_0)}{R_F} = (1 + A_0)\,\overline{V_{Y}^2}\Big|_{\mathrm{correct}}.$$
 
-The shortcut **overestimates the noise power by $1 + A_0$**, for example 101 times for $A_0 = 100$, and predicts infinite noise instead of $4kTR_F$ as $A_0 \to \infty$. The Miller resistor correctly carries the signal current, since the voltage across $R_F$ is $(1 + A_0)V_X$, but the physical resistor's noise current is still only $4kT/R_F$.
+The shortcut **overestimates the noise power by $1 + A_0$**, for example 101 times for $A_0 = 100$, and predicts infinite noise instead of $4kTR_F$ as $A_0 \to \infty$. The Miller resistor correctly carries the signal current, since the voltage across $R_F$ is $(1 + A_0)V_X$, but the physical resistor's noise current is still only $4kT/R_F$. Note that even in this idealized zero-output-impedance stage (where $V_Y/V_X = -A_0$ happens to remain unchanged under $I_{nF}$, isolating mechanism (c)), assigning thermal noise to $Z_1$ already fails by $1 + A_0$; in any practical amplifier with finite output impedance, $I_{nF}$ entering Y also disturbs $V_Y$, so mechanisms (a) and (b) fail simultaneously.
 
 ### Step 5 — The correct procedure
 
@@ -63,7 +63,7 @@ Miller's theorem cannot be applied to the noise of a floating resistor because:
 
 - it is valid only for the excitation that establishes the ratio $A = V_Y/V_X$. The resistor's own noise is a different excitation, located inside the element and driving both nodes, so the ratio does not apply;
 - the noise is one current that leaves one node and enters the other (fully correlated, opposite signs). Two grounded Miller resistors with independent noise generators lose this correlation;
-- the Miller impedances $Z/(1 - A)$ and $Z/(1 - 1/A)$ are mathematical equivalents, not physical resistors at temperature $T$. They can be tiny, huge or negative, so $4kT/Z_{Miller}$ is meaningless. In the inverting-amplifier example the error is a factor $1 + A_0$ in noise power.
+- the Miller impedances $Z/(1 - A)$ and $Z/(1 - 1/A)$ are mathematical equivalents, not physical resistors at temperature $T$. They can be tiny, huge, or negative, so assigning them thermal noise $4kT\,\mathrm{Re}\{1/Z_{\mathrm{Miller}}\}$ (or $4kT/R_{\mathrm{Miller}}$ for real $A$) is meaningless. In the inverting-amplifier example the error is a factor $1 + A_0$ in noise power.
 
 The noise must be modelled as a current (or voltage) source in the floating resistor itself and analysed directly.
 

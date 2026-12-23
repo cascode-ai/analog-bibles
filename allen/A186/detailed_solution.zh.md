@@ -22,8 +22,8 @@ $$
 
 | 器件 | $I_D$ | $g_m$ | $r_{ds}$ |
 |---|---|---|---|
-| M1（n，4/1） | 220 µA | 440 µS | 114 kΩ |
-| M2（n，4/1） | 20 µA | 133 µS | 1.25 MΩ |
+| M1（n，4/1） | 220 µA | 440 µS | 113.6 kΩ |
+| M2（n，4/1） | 20 µA | 132.7 µS | 1.25 MΩ |
 | M3（p，4/1） | 20 µA | — | 1 MΩ |
 | M4（p，40/1） | 200 µA | — | 100 kΩ |
 
@@ -31,36 +31,44 @@ $$
 
 ### 第 3 步 — 输出电阻
 
-M1–M2 之间的节点对交流地看到 $r_{ds1}$ 和 $r_{ds4}$：
+由于 M6 由理想直流电流源偏置，且没有交流信号耦合到 PMOS 电流镜栅极总线或 M5–M7 偏置支路，M2、M3 和 M4 的栅极均为交流地（且忽略体效应）。因此 M1–M2 之间的节点对交流地看到 $r_{ds1}$ 和 $r_{ds4}$：
 
 $$
-R_A=r_{ds1}\parallel r_{ds4}=114\ \mathrm{k\Omega}\parallel100\ \mathrm{k\Omega}=53.2\ \mathrm{k\Omega}.
+R_A=r_{ds1}\parallel r_{ds4}=113.6\ \mathrm{k\Omega}\parallel100\ \mathrm{k\Omega}=53.2\ \mathrm{k\Omega}.
 $$
 
 向下看进 M2 的漏极，M2 以 $R_A$ 作源极负反馈：
 
 $$
-R_{dn}=r_{ds2}+R_A(1+g_{m2}r_{ds2})=1.25\ \mathrm{M\Omega}+(53.2\ \mathrm{k\Omega})(1+166)=10.1\ \mathrm{M\Omega},
+R_{dn}=r_{ds2}+R_A(1+g_{m2}r_{ds2})=1.25\ \mathrm{M\Omega}+(53.2\ \mathrm{k\Omega})(1+165.8)=10.1\ \mathrm{M\Omega},
 $$
 
 再与简单负载并联：
 
 $$
-R_{out}=r_{ds3}\parallel R_{dn}=1\ \mathrm{M\Omega}\parallel10.1\ \mathrm{M\Omega}=0.91\ \mathrm{M\Omega}.
+R_{out}=r_{ds3}\parallel R_{dn}=1\ \mathrm{M\Omega}\parallel10.12\ \mathrm{M\Omega}=0.910\ \mathrm{M\Omega}.
 $$
 
 ### 第 4 步 — 等效跨导与增益
 
-输出端短路时，M1 的电流 $g_{m1}v_{in}$ 在 M1–M2 之间的节点分流到 $R_A$ 和 M2 的源极；由于 M2 只工作在 20 µA，其源极电阻 $\approx1/(g_{m2}+g_{ds2})=7.5$ kΩ 与 $R_A$ 相比不可忽略：
+输出端短路（$v_{out}=0$）时，M1 的电流 $g_{m1}v_{in}$ 在 M1–M2 之间的节点分流到 $R_A$ 和 M2 的源极；由于 M2 只工作在 20 µA，其源极输入电阻为 $1/(g_{m2}+g_{ds2})\approx 7.5$ kΩ，与 $R_A$ 相比不可忽略：
 
 $$
-G_m=g_{m1}\frac{g_{m2}+g_{ds2}}{g_{m2}+g_{ds2}+1/R_A}=0.877\,g_{m1}=386\ \mu\mathrm S .
+G_m=g_{m1}\frac{g_{m2}+g_{ds2}}{g_{m2}+g_{ds2}+1/R_A}=0.877\,g_{m1}=385.7\ \mu\mathrm S\approx 386\ \mu\mathrm S .
 $$
 
+由输出节点诺顿等效（保留未舍入中间值），
+
 $$
-A_v=\frac{v_{out}}{v_{in}}=-G_mR_{out}=-(386\ \mu\mathrm S)(0.91\ \mathrm{M\Omega})=-351\ \mathrm{V/V},
+A_v=\frac{v_{out}}{v_{in}}=-G_mR_{out}=-(385.7\ \mu\mathrm S)(0.910\ \mathrm{M\Omega})=-351\ \mathrm{V/V},
 $$
 
-完整的两节点分析证实了这一结果。忽略分流得到常用估计 $-g_{m1}R_{out}=-400$ V/V，再忽略共源共栅支路则得 $-g_{m1}r_{ds3}=-440$ V/V。因此增益约为 $-3.5\times10^2$ V/V。
+这与精确两节点 KCL 解析解完全一致（$g_A=1/R_A=g_{ds1}+g_{ds4}$）：
+
+$$
+A_v=\frac{-g_{m1}(g_{m2}+g_{ds2})}{g_{ds3}(g_{m2}+g_{ds2}+g_A)+g_A g_{ds2}}=-351\ \mathrm{V/V}.
+$$
+
+忽略分流得到常用估计 $-g_{m1}R_{out}=-400$ V/V，再忽略共源共栅支路则得 $-g_{m1}r_{ds3}=-440$ V/V。因此增益约为 $-3.5\times10^2$ V/V。
 
 增益的提高来自 M4 的大电流：它使 $g_{m1}$ 比 20 µA 的器件大 $\sqrt{11}$ 倍，而决定 $R_{out}$ 的 M3 仍工作在 20 µA。按题给尺寸，偏置实际上很勉强：$V_{GS7}=0.7+\sqrt{2(20)/(110\cdot1)}=1.30$ V，$V_{GS2}=1.00$ V，只留下 $V_{DS1}\approx0.30$ V，低于 M1 在 220 µA 下的 $V_{DS1}(\mathrm{sat})=1.0$ V，因此 M1 实际上会处于线性区；上面的结果是在题设 M1 饱和的假设下得到的增益。
