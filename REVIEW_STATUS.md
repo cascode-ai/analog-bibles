@@ -28,7 +28,7 @@ Each approval covers a specific version of the whole problem, including its stat
 `reviews/*.jsonl` 中每行为一条独立 JSON 审核记录（缺省 `status` 为 `APPROVED`）：
 
 ```jsonl
-{"id":"R001","sha":"9f86d081884c7d65","by":"Zhishuai Zhang","ai":"Gemini Neon [Extra High]","at":"2026-12-23T00:15:00Z"}
+{"id":"R001","sha":"9f86d081884c7d65","by":"Zhishuai Zhang","ai":"Gemini Neon [Antigravity]","at":"2026-12-23T00:15:00Z"}
 ```
 
 - `sha` 是整个题目目录（按相对路径排序后的全部文件名与原始字节）计算出的单个 16 位小写十六进制 SHA-256 摘要，与旧版逐文件列哈希具备同等严格校验能力：目录内任一文件增删、改名或改动任意字节，`sha` 即刻失配并使批准失效。
@@ -45,7 +45,7 @@ Each approval covers a specific version of the whole problem, including its stat
 
 ## 人工批准流程
 
-1. 人工检查上述完整范围，明确批准当前版本，记录真实人工身份（`humanApproval.reviewer`）、协同核验的 AI/Agent 名称（`humanApproval.agent`，含推理档位格式如 `"Gemini Neon [Extra High]"` 或 `"Claude Opus 5.6 [extra]"`，自 `2026-12-22T23:00:00Z` 起为必填非空字段；若纯人工未借助 AI 可填 `"none"`）以及 UTC 时间。自动化程序不生成批准决定。
+1. 人工检查上述完整范围，明确批准当前版本，记录真实人工身份（`humanApproval.reviewer`）、协同核验的 AI/Agent 名称（`humanApproval.agent`，统一采用 `模型 [工具]` 格式，如 `"Gemini Neon [Antigravity]"`、`"Claude Opus 5.6 [Claude Code]"` 或 `"MiniMax-Internal-Model [MiniMax Code]"`，不标注思考强度；自 `2026-12-22T23:00:00Z` 起为必填非空字段，纯人工未借助 AI 填 `"none"`）以及 UTC 时间。自动化程序不生成批准决定。
 2. 使用共享只读哈希函数取得当前目录快照，例如在仓库根目录执行：
 
    ```sh
@@ -55,7 +55,7 @@ Each approval covers a specific version of the whole problem, including its stat
    推荐使用下面的命令将人工已经作出的批准以精简单行格式追加到对应的 `reviews/<通道>.jsonl` 文件中（按 `--reviewer` 与 `--agent` 家族自动分片，可用 `--file <name>.jsonl` 指定文件名），永不修改已有记录：
 
    ```sh
-   node tools/record-approval.mjs --reviewer "Zhishuai Zhang" --agent "Claude Opus 5.6 [extra]" razavi/R001 allen/A117
+   node tools/record-approval.mjs --reviewer "Zhishuai Zhang" --agent "Claude Opus 5.6 [Claude Code]" razavi/R001 allen/A117
    ```
 
    如需阶段性整理 `reviews/` 下的分片文件，可运行 `node tools/record-approval.mjs --compact` 无损折叠为 `reviews/0000-compacted.jsonl`。
@@ -84,7 +84,7 @@ Each approval covers a specific version of the whole problem, including its stat
    - 提交代码时只暂存明确改动过的题目目录和对应的 `reviews/<通道>.jsonl`（避免 `git add -A` 带入无关改动）。
 4. **门禁校验与双身份批准**：
    - 修复完成后，由维护者确认并通过 `npm run review:check`、`node site/check-math.mjs` 以及 `npm test`。
-   - 运行 `node tools/record-approval.mjs --reviewer "<人名>" --agent "<模型 [档位]>" <book/ID>...` 追加 1-hash 精简记录到各自的 `reviews/<通道>.jsonl`，确保人名与协同 AI 名称同时留痕且多人并行 0 冲突。
+   - 运行 `node tools/record-approval.mjs --reviewer "<人名>" --agent "<模型 [工具]>" <book/ID>...` 追加 1-hash 精简记录到各自的 `reviews/<通道>.jsonl`，确保人名与协同 AI 名称同时留痕且多人并行 0 冲突。
 
 清单保存人工批准声明。构建校验可核对内容版本与记录格式，审核过程与身份需要通过人工记录和代码审阅确认。线上审阅表单的投票、评论和评分不直接写入清单。维护者发布批准记录后，网站才会使用清单中的有效状态。
 

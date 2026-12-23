@@ -154,13 +154,13 @@ test("approved questions list the last reviewers, the assisting AI and the time"
   const shown = iso => { const d = new Date(iso), two = n => String(n).padStart(2, "0"); return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())} ${two(d.getHours())}:${two(d.getMinutes())}`; };
   const [now, before] = [shown(at), shown(first)];
   for (const [url, width, both, nameless] of [
-    ["/browse?id=R001&lang=zh", 320, [`[${now}] 审核人: Zhishuai Zhang, Claude Opus 5.6 [extra]`, `[${before}] 审核人: Mengmeng Luo`], `[${now}] 已审核`],
-    ["/browse?id=R001&lang=en", 1440, [`[${now}] Reviewer: Zhishuai Zhang with Claude Opus 5.6 [extra]`, `[${before}] Reviewer: Mengmeng Luo`], `[${now}] Reviewed`],
+    ["/browse?id=R001&lang=zh", 320, [`[${now}] 审核人: Zhishuai Zhang, Claude Opus 5.6 [Claude Code]`, `[${before}] 审核人: Mengmeng Luo`], `[${now}] 已审核`],
+    ["/browse?id=R001&lang=en", 1440, [`[${now}] Reviewer: Zhishuai Zhang with Claude Opus 5.6 [Claude Code]`, `[${before}] Reviewer: Mengmeng Luo`], `[${now}] Reviewed`],
   ]) {
     await b.viewport(width, 844);
     await b.open(url);
     const cards = await b.evaluate(`(() => {
-      const one = {by:"Zhishuai Zhang", ai:"Claude Opus 5.6 [extra]", at:"${at}"}, two = {by:"Mengmeng Luo", at:"${first}"};
+      const one = {by:"Zhishuai Zhang", ai:"Claude Opus 5.6 [Claude Code]", at:"${at}"}, two = {by:"Mengmeng Luo", at:"${first}"};
       return [[one], [one, two], [{at:"${at}"}], [{by:"<b>x</b>", at:"${at}"}]].map(reviews => {
         const q = {...state.all[0], reviewStatus:"APPROVED", reviews};
         const el = document.createElement("div"); el.innerHTML = cardHead(q) + cardBody(q);
@@ -171,7 +171,7 @@ test("approved questions list the last reviewers, the assisting AI and the time"
     assert.deepEqual(cards.slice(0, 3).map(card => card.rows), [[both[0]], both, [nameless]]);
     assert.equal(cards[3].markup, false);
     assert.equal(await b.evaluate('(() => { const q = {...state.all[0], reviewStatus:"UNREVIEWED"}; return cardBody(q).includes("card-foot"); })()'), false);
-    await b.evaluate(`(async () => { Object.assign(state.cards[state.index], {reviewStatus:"APPROVED", reviews:[{by:"Zhishuai Zhang", ai:"Claude Opus 5.6 [extra]", at:"${at}"}, {by:"Mengmeng Luo", at:"${first}"}]}); await renderItem(); })()`);
+    await b.evaluate(`(async () => { Object.assign(state.cards[state.index], {reviewStatus:"APPROVED", reviews:[{by:"Zhishuai Zhang", ai:"Claude Opus 5.6 [Claude Code]", at:"${at}"}, {by:"Mengmeng Luo", at:"${first}"}]}); await renderItem(); })()`);
     assert.equal(await b.evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
   }
   const approved = await b.evaluate('state.all.filter(q => q.reviewStatus === "APPROVED").map(q => q.id === "R001" ? [{by:"checked above", at:"-"}] : q.reviews)');

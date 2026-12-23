@@ -60,13 +60,13 @@ test("the published log names the last three reviewers once each and never inclu
   const { root, write, hashes, approved } = fixture(t);
   const at = "2026-11-19T00:00Z";
   const log = (names, history) => reviewLog({ ...approved, humanApproval: { ...approved.humanApproval, ...names }, ...(history && { history }) });
-  assert.deepEqual(log({ reviewer: "Zhishuai Zhang", agent: "Claude Opus 5.6 [extra]" }), [{ by: "Zhishuai Zhang", ai: "Claude Opus 5.6 [extra]", at }]);
+  assert.deepEqual(log({ reviewer: "Zhishuai Zhang", agent: "Claude Opus 5.6 [Claude Code]" }), [{ by: "Zhishuai Zhang", ai: "Claude Opus 5.6 [Claude Code]", at }]);
   assert.deepEqual(log({ reviewer: "Zhishuai Zhang", agent: "none" }), [{ by: "Zhishuai Zhang", at }]);
   assert.deepEqual(log({ reviewer: "someone@example.com" }), [{ at }]);
   assert.deepEqual(log({ reviewer: "Zhishuai Zhang" }, [
     { reviewer: "local-audit-human-reviewer", approvedAt: "2026-11-01T08:30:15.123Z" },
-    { reviewer: "local-admin@example.invalid (local-developer)", agent: "Model [max]", approvedAt: "2026-11-10T09:00:00Z" },
-  ]), [{ by: "Zhishuai Zhang", at }, { by: "Mengmeng Luo", ai: "Model [max]", at: "2026-11-10T09:00Z" }]);
+    { reviewer: "local-admin@example.invalid (local-developer)", agent: "Model [Tool]", approvedAt: "2026-11-10T09:00:00Z" },
+  ]), [{ by: "Zhishuai Zhang", at }, { by: "Mengmeng Luo", ai: "Model [Tool]", at: "2026-11-10T09:00Z" }]);
   const past = (reviewer, day) => ({ reviewer, approvedAt: `2026-11-${day}T00:00:00Z` });
   assert.deepEqual(log({ reviewer: "A" }, [past("D", "01"), past("C", "02"), past("A", "03"), past("B", "04"), past("C", "05")]).map(({ by, at }) => [by, at]),
     [["A", at], ["C", "2026-11-05T00:00Z"], ["B", "2026-11-04T00:00Z"]]);
@@ -82,9 +82,9 @@ test("the published log names the last three reviewers once each and never inclu
 });
 
 test("a new approval keeps the earlier ones in order and without duplicates", () => {
-  const a = { reviewer: "A", approvedAt: "2026-11-01T00:00:00Z" }, b = { kind: "human", decision: "APPROVED", reviewer: "B", agent: "Model [max]", approvedAt: "2026-11-02T00:00:00Z" };
+  const a = { reviewer: "A", approvedAt: "2026-11-01T00:00:00Z" }, b = { kind: "human", decision: "APPROVED", reviewer: "B", agent: "Model [Tool]", approvedAt: "2026-11-02T00:00:00Z" };
   const now = { reviewer: "C", approvedAt: "2026-11-03T00:00:00Z" };
-  assert.deepEqual(mergeHistory(now, [b, a], [now, a]), [a, { reviewer: "B", agent: "Model [max]", approvedAt: b.approvedAt }]);
+  assert.deepEqual(mergeHistory(now, [b, a], [now, a]), [a, { reviewer: "B", agent: "Model [Tool]", approvedAt: b.approvedAt }]);
 });
 
 test("scanner rejects nonexistent questions, counts effective statuses by book/chapter", (t) => {
@@ -129,13 +129,13 @@ test("approvals on/after AGENT_REQUIRED_AFTER require both human reviewer and ag
 
   const modernValid = {
     ...modernMissingAgent,
-    humanApproval: { ...modernMissingAgent.humanApproval, agent: "Gemini Neon [Extra High]" },
+    humanApproval: { ...modernMissingAgent.humanApproval, agent: "Gemini Neon [Antigravity]" },
   };
   assert.deepEqual(evaluateReview(modernValid, hashes), { status: "APPROVED", errors: [] });
 
   // Legacy approvals with an explicit valid agent field are also accepted; blank agent is rejected.
   assert.deepEqual(
-    evaluateReview({ ...approved, humanApproval: { ...approved.humanApproval, agent: "Claude Opus 5.6 [extra]" } }, hashes),
+    evaluateReview({ ...approved, humanApproval: { ...approved.humanApproval, agent: "Claude Opus 5.6 [Claude Code]" } }, hashes),
     { status: "APPROVED", errors: [] }
   );
   assert.equal(
@@ -146,20 +146,20 @@ test("approvals on/after AGENT_REQUIRED_AFTER require both human reviewer and ag
 
 test("compact 1-hash reviews/*.jsonl supports concurrent appends, co-signing, stale-branch safety, invalidation, and compaction", (t) => {
   const { root, dir, hashes } = fixture(t);
-  assert.equal(channelFilename("Zhishuai Zhang", "Gemini Neon [Extra High]"), "zhishuai-zhang-gemini.jsonl");
-  assert.equal(channelFilename("Zhishuai Zhang", "Claude Opus 5.6 [extra]"), "zhishuai-zhang-claude.jsonl");
+  assert.equal(channelFilename("Zhishuai Zhang", "Gemini Neon [Antigravity]"), "zhishuai-zhang-gemini.jsonl");
+  assert.equal(channelFilename("Zhishuai Zhang", "Claude Opus 5.6 [Claude Code]"), "zhishuai-zhang-claude.jsonl");
   assert.equal(channelFilename("Mengmeng Luo", "none"), "mengmeng-luo.jsonl");
 
   // Reviewer A and Reviewer B concurrently append to separate files for the same question (0 conflict).
   const resA = appendApprovals(root, {
     reviewer: "Zhishuai Zhang",
-    agent: "Gemini Neon [Extra High]",
+    agent: "Gemini Neon [Antigravity]",
     questions: ["razavi/R001"],
     approvedAt: "2026-12-23T00:10:00Z",
   });
   const resB = appendApprovals(root, {
     reviewer: "Mengmeng Luo",
-    agent: "Claude Opus 5.6 [extra]",
+    agent: "Claude Opus 5.6 [Claude Code]",
     questions: ["razavi/R001"],
     approvedAt: "2026-12-23T00:15:00Z",
   });
@@ -176,8 +176,8 @@ test("compact 1-hash reviews/*.jsonl supports concurrent appends, co-signing, st
   assert.equal(report.total.APPROVED, 1);
   assert.deepEqual(report.errors, []);
   assert.deepEqual(report.questions.get("R001").log, [
-    { by: "Mengmeng Luo", ai: "Claude Opus 5.6 [extra]", at: "2026-12-23T00:15Z" },
-    { by: "Zhishuai Zhang", ai: "Gemini Neon [Extra High]", at: "2026-12-23T00:10Z" },
+    { by: "Mengmeng Luo", ai: "Claude Opus 5.6 [Claude Code]", at: "2026-12-23T00:15Z" },
+    { by: "Zhishuai Zhang", ai: "Gemini Neon [Antigravity]", at: "2026-12-23T00:10Z" },
   ]);
 
   // A later-arriving approval against a stale snapshot (old sha) must not break a current approval.
@@ -187,7 +187,7 @@ test("compact 1-hash reviews/*.jsonl supports concurrent appends, co-signing, st
       id: "R001",
       sha: "0000000000000000",
       by: "Colleague C",
-      ai: "Model [high]",
+      ai: "Model [Tool]",
       at: "2026-12-23T00:20:00Z",
     }) + "\n",
     "utf8",
@@ -229,7 +229,7 @@ test("append-only reviews/*.jsonl layers cleanly on top of frozen baseline revie
 
   appendApprovals(root, {
     reviewer: "Zhishuai Zhang",
-    agent: "Gemini Neon [Extra High]",
+    agent: "Gemini Neon [Antigravity]",
     questions: ["razavi/R001"],
     approvedAt: "2026-12-23T01:00:00Z",
   });
@@ -240,7 +240,7 @@ test("append-only reviews/*.jsonl layers cleanly on top of frozen baseline revie
   assert.equal(report.total.APPROVED, 1);
   assert.deepEqual(report.errors, []);
   assert.deepEqual(report.questions.get("R001").log, [
-    { by: "Zhishuai Zhang", ai: "Gemini Neon [Extra High]", at: "2026-12-23T01:00Z" },
+    { by: "Zhishuai Zhang", ai: "Gemini Neon [Antigravity]", at: "2026-12-23T01:00Z" },
     { by: "test-human", at: "2026-11-19T00:00Z" },
   ]);
 });

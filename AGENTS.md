@@ -26,12 +26,13 @@ Before editing or approving any problem (`<book>/<ID>/`):
 Never edit the frozen baseline `review-status.json` in normal PRs. Once the maintainer approves the reviewed/fixed versions, append compact 1-hash records (`id`, `sha`, `by`, `ai`, `at`) to a per-reviewer/channel file under `reviews/`:
 
 ```sh
-node tools/record-approval.mjs --reviewer "Zhishuai Zhang" --agent "Gemini Neon [Extra High]" razavi/R001 allen/A117
-node tools/record-approval.mjs --reviewer "Zhishuai Zhang" --agent "Claude Opus 5.6 [extra]" gray/G010
+node tools/record-approval.mjs --reviewer "Zhishuai Zhang" --agent "Gemini Neon [Antigravity]" razavi/R001 allen/A117
+node tools/record-approval.mjs --reviewer "Zhishuai Zhang" --agent "Claude Opus 5.6 [Claude Code]" gray/G010
+node tools/record-approval.mjs --reviewer "Zhishuai Zhang" --agent "MiniMax-Internal-Model [MiniMax Code]" allen/A010
 node tools/record-approval.mjs --reviewer "Mengmeng Luo" --agent "none" allen/A020
 ```
 
-- Both human reviewer (`--reviewer`) and assisting AI with effort tier (`--agent`, or `"none"` for human-only) are mandatory for all approvals on/after `2026-12-22T23:00:00Z`.
+- Both human reviewer (`--reviewer`) and assisting AI in `<Model> [<Tool>]` format (`--agent`, e.g. `"Gemini Neon [Antigravity]"`, `"Claude Opus 5.6 [Claude Code]"`, `"MiniMax-Internal-Model [MiniMax Code]"`, without thinking-effort labels; or `"none"` for human-only) are mandatory for all approvals on/after `2026-12-22T23:00:00Z`.
 - Use `--file <name>.jsonl` only if running multiple parallel branches on the same channel; run `node tools/record-approval.mjs --compact` when you want to fold shards into `reviews/0000-compacted.jsonl`.
 
 ## 4. Concurrency, git safety & validation gates

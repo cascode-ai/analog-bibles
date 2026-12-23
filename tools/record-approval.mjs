@@ -2,12 +2,12 @@
 /**
  * Append compact 1-line approvals to a reviewer/channel JSONL log under `reviews/`.
  *
- *   node tools/record-approval.mjs --reviewer "Zhishuai Zhang" --agent "Gemini Neon [Extra High]" razavi/R001 allen/A117
- *   node tools/record-approval.mjs --reviewer "Zhishuai Zhang" --agent "Claude Opus 5.6 [extra]" --file zhishuai-claude.jsonl razavi/R001
+ *   node tools/record-approval.mjs --reviewer "Zhishuai Zhang" --agent "Gemini Neon [Antigravity]" razavi/R001 allen/A117
+ *   node tools/record-approval.mjs --reviewer "Zhishuai Zhang" --agent "Claude Opus 5.6 [Claude Code]" --file zhishuai-claude.jsonl razavi/R001
  *   node tools/record-approval.mjs --compact
  *
  * Each line records a single 16-hex directory digest (`sha`) instead of listing every file hash:
- *   {"id":"R001","sha":"9f86d081884c7d65","by":"Zhishuai Zhang","ai":"Gemini Neon [Extra High]","at":"2026-12-23T00:15:00Z"}
+ *   {"id":"R001","sha":"9f86d081884c7d65","by":"Zhishuai Zhang","ai":"Gemini Neon [Antigravity]","at":"2026-12-23T00:15:00Z"}
  *
  * Each reviewer/channel appends only to its own `.jsonl` file in `reviews/`, leaving the root
  * `review-status.json` frozen as a read-only baseline. Multiple colleagues or agents can approve
@@ -38,8 +38,8 @@ function slugify(value) {
 /**
  * Derive a stable shard filename from reviewer + optional AI family.
  * Examples:
- *   ("Zhishuai Zhang", "Gemini Neon [Extra High]") -> "zhishuai-zhang-gemini.jsonl"
- *   ("Zhishuai Zhang", "Claude Opus 5.6 [extra]")  -> "zhishuai-zhang-claude.jsonl"
+ *   ("Zhishuai Zhang", "Gemini Neon [Antigravity]")      -> "zhishuai-zhang-gemini.jsonl"
+ *   ("Zhishuai Zhang", "Claude Opus 5.6 [Claude Code]")  -> "zhishuai-zhang-claude.jsonl"
  *   ("Mengmeng Luo", "none")                        -> "mengmeng-luo.jsonl"
  */
 export function channelFilename(reviewer, agent) {
