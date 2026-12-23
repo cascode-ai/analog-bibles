@@ -2846,8 +2846,11 @@ document.addEventListener("click", async (event) => {
     jumpChapter(target.id === "prev-ch" ? -1 : 1);
   } else if (target.id === "prev") {
     go(state.index - 1);
+    if (event.detail) target.blur();
   } else if (target.id === "next") {
     go(state.index + 1);
+    // After a mouse click, a later arrow key must not draw a focus ring here.
+    if (event.detail) target.blur();
   } else if (target.id === "mobile-random") {
     jumpRandom();
     closeNavigation();

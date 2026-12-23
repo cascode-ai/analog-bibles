@@ -1596,11 +1596,11 @@ html[data-turn="previous"]::view-transition-new(question-card) { z-index: 1; ani
 .fold-under { background: linear-gradient(rgb(28 35 41 / .24), rgb(28 35 41 / .04) 60%); }
 @media print { .fold { display: none; } }
 
-/* The navigation bar: 80 px at rest, 64 px once the page has moved 80 px. A margin
-   makes up the difference, so nothing below it moves. Phones keep a low bar. */
-:root { --nav-full: 80px; --top-h: 80px; }
-:root[data-scrolled] { --top-h: 64px; }
-@media (max-width: 600px) { :root, :root[data-scrolled] { --nav-full: 56px; --top-h: 56px; } }
+/* The navigation bar: 56 px at rest, 48 px once the page has moved 80 px. A margin
+   makes up the difference, so nothing below it moves. Phones keep the low bar. */
+:root { --nav-full: 56px; --top-h: 56px; }
+:root[data-scrolled] { --top-h: 48px; }
+@media (max-width: 600px) { :root, :root[data-scrolled] { --nav-full: 48px; --top-h: 48px; } }
 .top {
   height: var(--top-h); margin-bottom: calc(var(--nav-full) - var(--top-h)); padding-top: 0;
   border-bottom: 1px solid var(--border);
@@ -1652,3 +1652,20 @@ html[data-turn="previous"]::view-transition-new(question-card) { z-index: 1; ani
 .question-sheet .pic-label-row { justify-content: center; margin-block-start: 2px; }
 .question-sheet .image-download { margin-inline-start: 0; min-height: 24px; padding-block: 0; }
 @media print { .question-sheet { display: block; } .question-sheet .pics img { width: auto; max-width: 100%; max-height: 520px; } }
+
+/* One row instead of two: with enough width the reading controls sit in the
+   navigation bar, between the name and the site buttons. English needs more room. */
+@media (min-width: 740px) {
+  :root:lang(zh) .top .sub { display: none; }
+  :root:lang(zh) body .main > .toolbar {
+    position: fixed; inset: 0 128px auto 168px; z-index: 11; height: var(--top-h); margin: 0; padding: 0;
+    border: 0; background: none; transition: height .2s ease-out;
+  }
+}
+@media (min-width: 900px) {
+  :root:lang(en) .top .sub { display: none; }
+  :root:lang(en) body .main > .toolbar {
+    position: fixed; inset: 0 128px auto 168px; z-index: 11; height: var(--top-h); margin: 0; padding: 0;
+    border: 0; background: none; transition: height .2s ease-out;
+  }
+}
