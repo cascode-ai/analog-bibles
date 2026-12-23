@@ -7,15 +7,18 @@
 开关断开前，$C_L$ 已充电到 $V_S=1.5$ V，因此开关的 $V_{SB}=1.5$ V：
 
 $$
-V_T=0.7\ \mathrm V+0.4\ \mathrm{V^{1/2}}\big(\sqrt{2.2\ \mathrm V}-\sqrt{0.7\ \mathrm V}\big)=0.959\ \mathrm V,\qquad
-V_{HT}=5-1.5-0.959=2.541\ \mathrm V .
+V_T=V_{T0}+\gamma\big(\sqrt{2|\phi_F|+V_{SB}}-\sqrt{2|\phi_F|}\big)=0.7\ \mathrm V+0.4\ \mathrm{V^{1/2}}\big(\sqrt{2.2\ \mathrm V}-\sqrt{0.7\ \mathrm V}\big)=0.959\ \mathrm V,
+$$
+
+$$
+V_{HT}=V_H-V_S-V_T=5-1.5-0.959=2.541\ \mathrm V .
 $$
 
 $\beta=K'W/L=(110\ \mu\mathrm{A/V^2})(2)=220\ \mu\mathrm{A/V^2}$：
 
 $$
 W\cdot\mathrm{CGDO}=(1.6\ \mu\mathrm m)(220\ \mathrm{pF/m})=0.352\ \mathrm{fF},\qquad
-C_{channel}=(1.6\ \mu\mathrm m)(0.8\ \mu\mathrm m)(24.7\times10^{-4}\ \mathrm{F/m^2})=3.16\ \mathrm{fF},
+C_{channel}=(1.6\ \mu\mathrm m)(0.8\ \mu\mathrm m)(24.7\times10^{-4}\ \mathrm{F/m^2})=3.162\ \mathrm{fF},
 $$
 
 $$

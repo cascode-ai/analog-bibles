@@ -10,7 +10,7 @@ Below threshold the gate sets the surface potential through the divider of $C_{o
 
 - **Aspect ratio:** $W/L \to (W/\alpha)/(L/\alpha) = W/L$, unchanged.
 - **Mobility:** ideally unchanged (in practice it falls somewhat, from more impurity scattering at the higher doping and more surface scattering at the higher vertical field).
-- **Thermal voltage:** $V_T = kT/q \to V_T \approx 25.9$ mV at 300 K, unchanged, since temperature does not scale.
+- **Thermal voltage:** $V_T = kT/q \to V_T \approx 25.85$ mV ($\approx 25.9$ mV) at 300 K, unchanged, since temperature does not scale.
 - **Voltages:** $V_{GS}$, $V_{TH}$, $V_{GS} - V_{TH}$ and $V_{DS}$ are all divided by $\alpha$.
 - **Oxide capacitance:** $C_{ox} = \epsilon_{ox}/t_{ox} \to \alpha C_{ox}$.
 
@@ -34,7 +34,7 @@ so $\zeta$ decreases somewhat toward 1 (with ideal depletion scaling, $C_d/C_{ox
 
 **Drain factor.** $1 - \exp(-V_{DS}/V_T)$, with $V_{DS} \to V_{DS}/\alpha$ and $V_T$ fixed, exceeds 0.98 as long as $V_{DS}$ stays above roughly $4V_T \approx 100$ mV; once the scaled supply approaches a few $V_T$, it starts to depend on $V_{DS}$.
 
-**Prefactor.** $\mu C_d(W/L)V_T^2 \to 1\cdot\sqrt\alpha\cdot1\cdot1 = \sqrt\alpha$ times larger.
+**Prefactor.** $\mu C_d(W/L)V_T^2 \to 1\cdot(\approx\sqrt\alpha)\cdot1\cdot1 \approx \sqrt\alpha$ times larger (or $\alpha$ times larger with ideal depletion scaling).
 
 ### Step 3 — Summary table
 
@@ -47,7 +47,7 @@ so $\zeta$ decreases somewhat toward 1 (with ideal depletion scaling, $C_d/C_{ox
 | $C_{ox}$ | $\alpha$ |
 | $\phi_B$ | $+V_T\ln\alpha$ (≈ 1) |
 | $C_d$ | ≈ $\sqrt\alpha$ (or $\alpha$ with ideal depletion scaling) |
-| $\zeta$ | slightly smaller, toward 1 (or 1) |
+| $\zeta$ | slightly smaller, toward 1 (or 1, unchanged) |
 | prefactor $\mu C_d(W/L)V_T^2$ | ≈ $\sqrt\alpha$ |
 | exponent $(V_{GS} - V_{TH})/(\zeta V_T)$ | ≈ $1/\alpha$ |
 
@@ -61,15 +61,15 @@ so the gate-voltage change per decade of current is
 
 $$S = \frac{dV_{GS}}{d\log_{10}I_D} = \zeta V_T\ln10 = 2.3\,\zeta\,\frac{kT}{q}.$$
 
-At 300 K, $2.3\,kT/q = 2.3026 \times 25.9\ \mathrm{mV} = 59.5$ mV/dec, so $S \approx 60\zeta$ mV/dec, with a lower bound of about 60 mV/dec ($\zeta \ge 1$).
+At 300 K, $(\ln 10)\,kT/q = 2.3026 \times 25.85\ \mathrm{mV} = 59.5$ mV/dec, so $S \approx 60\zeta$ mV/dec, with a lower bound of about 60 mV/dec ($\zeta \ge 1$).
 
 Under scaling, $kT/q$ is unchanged and $\zeta$ is unchanged or slightly smaller, so **$S$ does not scale**: it stays roughly constant (typically 60–100 mV/dec), at best improving slightly as $\zeta$ moves toward 1, while every other voltage shrinks by $\alpha$.
 
 ### Step 5 — Numerical illustration ($\alpha = 2$)
 
-Take $N_{sub} = 10^{17}\ \mathrm{cm^{-3}}$ and an oxide chosen so that $\zeta = 1.5$ before scaling.
+Take $N_{sub} = 10^{17}\ \mathrm{cm^{-3}}$ at $T = 300$ K ($V_T = 25.85$ mV, $n_i = 1.45\times10^{10}\ \mathrm{cm^{-3}}$, $\epsilon_{si} = 11.7\epsilon_0$, $\epsilon_{ox} = 3.9\epsilon_0$) and an oxide chosen so that $\zeta = 1.5$ before scaling.
 
-- Before: $\phi_B = 0.0259\ln(10^{17}/1.45\times10^{10}) = 0.407$ V, $C_d = 101\ \mathrm{nF/cm^2}$, $C_{ox} = 2C_d = 202\ \mathrm{nF/cm^2}$ ($t_{ox} \approx 17$ nm), $S = 1.5\times59.5 = 89$ mV/dec.
+- Before: $\phi_B = 0.02585\ln(10^{17}/1.45\times10^{10}) = 0.407$ V, $C_d = 101\ \mathrm{nF/cm^2}$, $C_{ox} = 2C_d = 202\ \mathrm{nF/cm^2}$ ($t_{ox} \approx 17$ nm), $S = 1.5\times59.5 = 89$ mV/dec.
 - After: $N_{sub} = 2\times10^{17}\ \mathrm{cm^{-3}}$, $\phi_B = 0.425$ V, $C_d = 140\ \mathrm{nF/cm^2}$ (×1.38, slightly less than $\sqrt2 = 1.41$), $C_{ox} = 404\ \mathrm{nF/cm^2}$, $\zeta = 1 + 140/404 = 1.35$, $S = 1.35\times59.5 = 80$ mV/dec.
 
 The slope improved by only 10 %, while the supply and threshold were halved.
@@ -78,7 +78,7 @@ The slope improved by only 10 %, while the supply and threshold were halved.
 
 At $V_{GS} = 0$, $I_D \propto \exp[-V_{TH}/(\zeta V_T)]$. Dividing $V_{TH}$ by $\alpha$ while $\zeta V_T$ stays about the same raises the off current **exponentially**. For $V_{TH}$: 0.7 V → 0.35 V with $\zeta \approx 1.5$:
 
-$$\frac{I_{off}'}{I_{off}} \approx \exp\!\left(\frac{0.35\ \mathrm{V}}{1.5\times0.0259\ \mathrm{V}}\right) = e^{9.0} \approx 8\times10^3 \approx 10^4 .$$
+$$\frac{I_{off}'}{I_{off}} \approx \exp\!\left(\frac{0.35\ \mathrm{V}}{1.5\times0.02585\ \mathrm{V}}\right) \approx e^{9.0} \approx 8\times10^3 \approx 10^4 .$$
 
 Equivalently, the number of decades between on and off current within $V_{TH}$, $V_{TH}/S$, falls by $\alpha$. This non-scalability of $S$ is what prevents $V_{TH}$, and with it the supply voltage, from being scaled freely.
 

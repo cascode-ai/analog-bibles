@@ -4,7 +4,7 @@
 
 Circuits 5 and 6, equally: $R_{out} = 1/(g_{ds1} + g_{ds2}) = 1/(2\lambda I)$.
 
-The loads in circuits 5 and 6 are current sources (gate at a dc bias), so the output sees only the two drain resistances in parallel. Equal λ and equal current make the two equal. In circuits 1–4 the load transistor acts as a diode or source follower, giving $R_{out} \approx 1/g_m$ (or $1/(g_m + g_{mbs})$), orders of magnitude lower.
+In circuits 5 and 6, the load is a current source (gate at a dc bias, source at a supply rail, and drain at the output), so $v_{gs} = 0$ and $v_{bs} = 0$ and the output sees only the two drain conductances in parallel: $G_{out} = g_{ds1} + g_{ds2} = 2\lambda I$. Equal $\lambda$ and equal dc bias current make the two equal. In circuits 1–4, the load transistor is diode-connected ($v_{gd} = 0$) with either its gate and drain (circuits 3 and 4) or its source (circuits 1 and 2, looking into the source as in a source follower) at the output, so its $v_{gs}$ varies with $v_{out}$, giving $R_{out} \approx 1/g_m$ (circuits 3–4) or $R_{out} \approx 1/(g_m + g_{mbs})$ (circuits 1–2), much lower than circuits 5 and 6 (typically by one to two orders of magnitude).
 
 ## Grading notes
 

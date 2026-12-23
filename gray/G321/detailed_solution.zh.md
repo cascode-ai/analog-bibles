@@ -52,13 +52,13 @@ $$
 | 10 | $-2.5\times10^3$ | $-2.47\times10^8$ |
 | 100 | $-2.5\times10^2$ | $-2.49\times10^8$ |
 
-$C$ 较大时，相距很远的两个极点可很好地近似为
+当两个实极点相距很远（$|p_1|\ll|p_2|$）时，$1+b_1s+b_2s^2=(1-s/p_1)(1-s/p_2)$ 给出主极点近似 $p_1\approx -1/b_1$、$p_2\approx -b_1/b_2$。当 $C\gg A/B\approx 0.02\ \mathrm{pF}$ 时，密勒项 $g_mR_1R_2C$ 在 $b_1$ 中占主导（因 $g_mR_1R_2=40\ \mathrm{M\Omega}\gg R_1+R_2=0.3\ \mathrm{M\Omega}$），从而得到
 $$
 p_1\approx-\frac1{g_mR_1R_2C},\qquad
 p_2\approx-\frac{g_mC}{C_1C_2+C(C_1+C_2)}\ \to\ -\frac{g_m}{C_1+C_2}.
 $$
 慢极点按 $1/C$ 下降，快极点则趋于约 $2.5\times10^8$ rad/s。
 
-![对数坐标下极点随 C 变化的轨迹：慢极点从 1.25×10⁶ rad/s 出发，按 1/C 移向原点；快极点从 5×10⁷ rad/s 出发，增大到 2.49×10⁸ rad/s；两者始终在负实轴上](/q/G321/solution-root-locus.zh.svg)
+![C 从 0 到 ∞ 时的极点轨迹：(a) 负实轴上的 s 平面根轨迹示意图；(b) 双对数坐标下极点模值 |p| 随 C 变化的精确曲线，慢极点从 1.25×10⁶ rad/s 出发按 1/C 移向原点，快极点从 5.0×10⁷ rad/s 出发增大到 2.49×10⁸ rad/s](/q/G321/solution-root-locus.zh.svg)
 
 $s=+g_m/C$ 处的右半平面零点是零点而不是极点，不出现在该轨迹中。

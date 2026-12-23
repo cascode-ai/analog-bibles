@@ -10,7 +10,7 @@ With $C_i = 2^{N-1-i}C$ and $D = \sum_{i=0}^{N-1} b_i C_i/(2^N C) = \sum_{i=0}^{
 
 Operation: in φ1 the op amp is a follower (inverting input tied to the output) and the right plate of the $2^NC$ feedback capacitor is grounded; the bottom plates of the capacitors whose bits are 1 sit on the common line, which is at ground if $b_0 = 1$ and at $V_{REF}$ if $b_0 = 0$ (bits that are 0 stay grounded). In φ2 the common line switches to $V_{REF}$ ($b_0 = 1$) or to ground ($b_0 = 0$), and the charge $\pm V_{REF}\sum b_iC_i$ is transferred to $2^NC$.
 
-Offset $V_{OS}$: the expression does not change. In φ1 the follower holds the summing node at $V_{OS}$, and in φ2 the virtual ground is again at $V_{OS}$; charge conservation on that node, $\sum C_i(V_{OS} - V_{b,i}^{\phi1}) + 2^NC\,V_{OS} = \sum C_i(V_{OS} - V_{b,i}^{\phi2}) + 2^NC(V_{OS} - v_{OUT})$, gives $v_{OUT} = -\sum C_i(V_{b,i}^{\phi2} - V_{b,i}^{\phi1})/2^NC$ with $V_{OS}$ cancelled. The circuit auto-zeroes the offset, so to first order it causes neither an offset nor a gain error (only second-order residues from finite gain and switch charge injection remain).
+Offset $V_{OS}$: the expression does not change. In φ1 the follower holds the summing node at $V_{OS}$, and in φ2 the virtual ground is again at $V_{OS}$; charge conservation on that node, $\sum C_i(V_{OS} - V_{b,i}^{\phi1}) + 2^NC\,V_{OS} = \sum C_i(V_{OS} - V_{b,i}^{\phi2}) + 2^NC(V_{OS} - v_{OUT})$, gives $v_{OUT} = -\sum C_i(V_{b,i}^{\phi2} - V_{b,i}^{\phi1})/(2^N C)$ with $V_{OS}$ cancelled. The circuit auto-zeroes the offset, so to first order it causes neither an offset nor a gain error (only second-order residues from finite gain and switch charge injection remain).
 
 ## Grading notes
 

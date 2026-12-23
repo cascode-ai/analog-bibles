@@ -2,12 +2,12 @@
 
 ## Reference answer
 
-$(W/L)_{MB5} = 0.25$, $(W/L)_{MB1} = (W/L)_{MB2} = 0.5$, MB3 = MB4 of any equal size that keeps them (and MB1, MB2) saturated (e.g. W/L = 1); $I_5 = 110\ \mu$A.
+$(W/L)_{MB5} = 0.25$, $(W/L)_{MB1} = (W/L)_{MB2} = 0.5$, MB3 = MB4 of any equal size that keeps MB1, MB2, and MB4 saturated (e.g. $W/L = 1$); $I_5 = 110\ \mu\mathrm{A}$.
 
-- Required bias: $V_{DS}(\mathrm{sat}) = \sqrt{2(50\,\mu)/(110\,\mu\cdot10)} = 0.302$ V, so $V_{Bias} = V_{DS1} + V_{GS,C1} = V_T + 2V_{DS}(\mathrm{sat}) = 1.303$ V, i.e. MB5 needs an overdrive of 0.603 V at 5 µA: $(W/L)_{MB5} = 2(5\,\mu)/(110\,\mu\cdot0.603^2) = 0.25$.
-- MB3 = MB4 → $I_{MB3} = I_{MB4} = 5\ \mu$A $= I_{MB1}+I_{MB2}$ → 2.5 µA each. MB1, MB2 have the same $V_{GS}$ as M1, M2, so $(W/L)_{MB1} = 10\cdot2.5/50 = 0.5$ (same for MB2).
-- The W/L of MB3 = MB4 is not fixed by these conditions (only their equality matters); it sets the drain voltage of MB1/MB2 and must leave MB1, MB2 and MB4 in saturation.
-- Current in M5: $I_{M1}+I_{M2}+I_{MB1}+I_{MB2}+I_{MB5} = 50+50+2.5+2.5+5 = 110\ \mu$A (the MB5 current also returns to the common-source node).
+- Required bias: $V_{DS}(\mathrm{sat}) = \sqrt{2(50\,\mu)/(110\,\mu\cdot 10)} \approx 0.3015\ \mathrm{V}$ ($0.302\ \mathrm{V}$), so $V_{Bias} = V_{DS1} + V_{GS,C1} = V_{TN} + 2V_{DS}(\mathrm{sat}) \approx 1.303\ \mathrm{V}$ (using the unrounded $V_{DS}(\mathrm{sat})$). Thus MB5 needs an overdrive of $2V_{DS}(\mathrm{sat}) \approx 0.6030\ \mathrm{V}$ at $5\ \mu\mathrm{A}$: $(W/L)_{MB5} = 2(5\,\mu)/(110\,\mu\cdot 0.6030^2) = 0.25$ (algebraically exact: $(I_{MB5}/(4I_{M1}))(W/L)_{M1} = 0.25$).
+- MB3 = MB4 → $I_{MB3} = I_{MB4} = 5\ \mu\mathrm{A} = I_{MB1} + I_{MB2}$ → $2.5\ \mu\mathrm{A}$ each. MB1 and MB2 have the same $V_{GS}$ as M1 and M2, so $(W/L)_{MB1} = (W/L)_{MB2} = 10\cdot 2.5/50 = 0.5$.
+- The $W/L$ of MB3 = MB4 is not fixed by these conditions (only their equality matters); via $V_{SG,MB3} = V_{SG,MB4}$ it sets the drain voltage of MB1/MB2 and $V_{SD,MB4}(\mathrm{sat})$, and must be large enough to keep MB1, MB2, and MB4 in saturation (diode-connected MB3 is automatically saturated).
+- Current in M5: $I_{M1} + I_{M2} + I_{MB1} + I_{MB2} + I_{MB5} = 50 + 50 + 2.5 + 2.5 + 5 = 110\ \mu\mathrm{A}$ (the MB5 current also returns to the common-source node).
 
 ## Grading notes
 

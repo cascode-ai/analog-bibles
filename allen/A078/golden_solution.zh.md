@@ -1,9 +1,13 @@
-情况 1（快速区）：$V_{error} \approx 37.5$ mV，$v_{CL} \approx 1.462$ V。情况 2（慢速区）：$V_{error} \approx 16.3$ mV，$v_{CL} \approx 1.484$ V。
+情况 1（快速区）：$V_{error} \approx 37.5$ mV，$v_{CL} \approx 1.463$ V（$1.4625$ V）。情况 2（慢速区）：$V_{error} \approx 16.3$ mV，$v_{CL} \approx 1.484$ V（$1.4837$ V）。
 
 - $V_T(V_{SB} = 1.5\ \mathrm{V}) = 0.7 + 0.4(\sqrt{2.2} - \sqrt{0.7}) = 0.959$ V；$V_{HT} = 5 - 1.5 - 0.959 = 2.541$ V；$\beta = 220\ \mu\mathrm{A/V^2}$。
-- $W\cdot CGDO = 1.6\ \mu\mathrm{m}\times220\ \mathrm{pF/m} = 0.352$ fF；$C_{channel} = 1.6\times0.8\ \mu\mathrm{m^2}\times24.7\times10^{-4} = 3.16$ fF；$(0.352 + 1.581)/150 = 0.0129$。
-- 交叠项（两种情况相同）：$(0.352/150)(1.5 + 0.959 - 0) = 5.8$ mV。
+- $W\cdot CGDO = 1.6\ \mu\mathrm{m}\times220\ \mathrm{pF/m} = 0.352$ fF；$C_{channel} = 1.6\times0.8\ \mu\mathrm{m^2}\times24.7\times10^{-4}\ \mathrm{F/m^2} = 3.162$ fF；$(W\cdot CGDO + C_{channel}/2)/C_L = (0.352 + 1.581)/150 = 0.01289$。
+- 交叠项（两种情况相同）：$(0.352/150)(1.5 + 0.959 - 0)\ \mathrm{V} = 5.77$ mV（$\approx 5.8$ mV）。
 - 工作区判别：$\beta V_{HT}^2/(2C_L) = 4.74\times10^9$ V/s。
-- 情况 1：$U = 5\ \mathrm{V}/0.1\ \mathrm{ns} = 5\times10^{10}$ V/s，大十倍：快速区。$\beta V_{HT}^3/(6UC_L) = 0.080$ V，因此 $V_{error} = 0.0129\times(2.541 - 0.080) + 0.0058 = 31.7 + 5.8 = 37.5$ mV；$v_{CL} = 1.5 - 0.0375 = 1.4625$ V。
-- 情况 2：$U = 5\ \mathrm{V}/8\ \mathrm{ns} = 6.25\times10^8$ V/s，小 7.6 倍：慢速区。$\sqrt{\pi U C_L/(2\beta)} = 0.818$，因此 $V_{error} = 0.0129\times0.818 + 0.0058 = 10.5 + 5.8 = 16.3$ mV；$v_{CL} = 1.4837$ V。
+- 情况 1：$U = 5\ \mathrm{V}/0.1\ \mathrm{ns} = 5\times10^{10}$ V/s，约大 10.6 倍：快速区。$\beta V_{HT}^3/(6UC_L) = 0.080$ V，因此 $V_{error} = 0.01289\times(2.541 - 0.080)\ \mathrm{V} + 5.77\ \mathrm{mV} = 31.7 + 5.8 = 37.5$ mV；$v_{CL} = 1.5 - 0.0375 = 1.4625$ V（$\approx 1.463$ V）。
+- 情况 2：$U = 5\ \mathrm{V}/8\ \mathrm{ns} = 6.25\times10^8$ V/s，小 7.6 倍：慢速区。$\sqrt{\pi U C_L/(2\beta)} = 0.818$ V，因此 $V_{error} = 0.01289\times0.818\ \mathrm{V} + 5.77\ \mathrm{mV} = 10.5 + 5.8 = 16.3$ mV；$v_{CL} = 1.5 - 0.0163 = 1.4837$ V（$\approx 1.484$ V）。
 - 较慢的边沿使误差不到前者的一半，因为大部分沟道电荷在开关仍导通时就流回了电压源。
+
+## 评分说明
+
+两部分等权。+2：情况 1 判为快速区且误差在 35–40 mV（$v_{CL}$ ≈ 1.46 V），情况 2 判为慢速区且误差在 15–17.5 mV（$v_{CL}$ ≈ 1.484 V），且计入体效应。+1：两种工作区均判断正确但有一处轻微数值失误，或误差电压正确但未给出最终电压。0：两种情况对一错一，或交叠项中用 5 V 代替 $V_S$ 计算（分别约 46 mV 和约 25 mV）。−2（作为确定结论给出）：快慢区互换、最终电压高于 1.5 V、最终电压接近 1.97 V 和 1.98 V（误以 2 V 而非 1.5 V 输入为基准），或将交叠电容取为 220 fF。

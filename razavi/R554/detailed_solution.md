@@ -18,7 +18,7 @@ $$v_X = -g_{mP}\,\delta\,Z_X, \qquad v_Y = -g_{mP}\,\delta\,Z_Y ,$$
 
 $$
 \begin{aligned}
-v_{out} &= A_1(v_Y - v_X)\\
+v_{\mathrm{out}} &= A_1(v_Y - v_X)\\
 &= A_1\left(-g_{mP}\delta Z_Y + g_{mP}\delta Z_X\right)\\
 &= -A_1g_{mP}\left(Z_Y - Z_X\right)\delta ,
 \end{aligned}
@@ -26,11 +26,15 @@ $$
 
 so the loop transmission is
 
-$$\frac{v_{out}}{\delta} = -A_1g_{mP}\left(Z_Y - Z_X\right):$$
+$$\frac{v_{\mathrm{out}}}{\delta} = -A_1g_{mP}\left(Z_Y - Z_X\right):$$
 
 $-A_1g_{mP}Z_Y$ is the negative-feedback loop through Y and $+A_1g_{mP}Z_X$ the positive-feedback loop through X. The loop is negative if $Z_Y - Z_X > 0$:
 
 $$\boxed{R_2 \parallel \left(R_1 + \frac{1}{g_{m2}}\right) > R_3 \parallel \frac{1}{g_{m1}}}$$
+
+Taking reciprocals gives the equivalent conductance form
+
+$$\frac{1}{R_2} - \frac{1}{R_3} < g_{m1} - \frac{g_{m2}}{1 + g_{m2}R_1}.$$
 
 Including the equal $r_{O3}$, $r_{O4}$ puts the same $r_O$ in parallel with both $Z_X$ and $Z_Y$; since $Z \parallel r_O$ increases with $Z$, the inequality is unchanged.
 
@@ -73,13 +77,13 @@ $$g_mR_1 = \frac{I_C}{V_T}R_1 = \ln n .$$
 
 $$g_mR_2 = \frac{R_2}{R_1}\,g_mR_1 = \frac{R_2}{R_1}\ln n \approx 17.2 .$$
 
-**Ratio for $n = 8$** ($\ln 8 = 2.08$):
+**Ratio for $n = 8$** ($\ln 8 = 2.0794 \approx 2.08$):
 
-$$\frac{Z_Y}{Z_X} = \frac{(1 + 2.08)(1 + 17.2)}{1 + 2.08 + 17.2} = \frac{3.08\times18.2}{20.28} = 2.76 \approx 2.8 .$$
+$$\frac{Z_Y}{Z_X} = \frac{(1 + \ln 8)(1 + 17.2)}{1 + \ln 8 + 17.2} \approx \frac{3.0794\times18.2}{20.2794} = 2.76 \approx 2.8 .$$
 
-**Ratio for $n = 2$** ($\ln 2 = 0.69$):
+**Ratio for $n = 2$** ($\ln 2 = 0.6931 \approx 0.69$):
 
-$$\frac{Z_Y}{Z_X} = \frac{(1.69)(18.2)}{18.89} = 1.63 \approx 1.6 .$$
+$$\frac{Z_Y}{Z_X} = \frac{(1 + \ln 2)(1 + 17.2)}{1 + \ln 2 + 17.2} \approx \frac{1.6931\times18.2}{18.8931} = 1.63 \approx 1.6 .$$
 
 | $n$ | $\ln n = g_mR_1$ | $Z_Y/Z_X$ |
 |---|---|---|
@@ -88,11 +92,11 @@ $$\frac{Z_Y}{Z_X} = \frac{(1.69)(18.2)}{18.89} = 1.63 \approx 1.6 .$$
 | 4 | 1.39 | 2.22 |
 | 8 | 2.08 | 2.76 |
 
-A margin of about 2 therefore requires $\ln n \gtrsim 1.1$, i.e. $n \gtrsim 3$. The design rules:
+A margin of about 2 therefore requires $\ln n \gtrsim 1.1$ (specifically $\ln n \ge 1.12$, i.e. $n \gtrsim 3.1$). The design rules:
 
-1. Use $R_2 = R_3$ (or at least do not make $R_3$ larger than $R_2$); a larger $R_3$ raises $Z_X$ and strengthens the positive loop.
+1. Use matched **$R_2 = R_3$** so that $I_{C1} = I_{C2}$, $g_{m1} = g_{m2} = g_m$, and $\Delta|V_{EB}| = V_T\ln n$. Note the subtlety if $R_2 \neq R_3$: at *fixed* $g_{m1}, g_{m2}$ (or before $Q_1, Q_2$ turn on during startup, when $Z_X \approx R_3$ and $Z_Y \approx R_2$), making $R_3 > R_2$ raises $Z_X$ relative to $Z_Y$ and favors positive feedback; at the *active* DC operating point, however, $I_{C1} - I_{C2} = V_X(1/R_2 - 1/R_3)$ couples the resistors to the transconductances, so lowering $R_3$ below $R_2$ starves $Q_1$, raises $1/g_{m1}$ (and thus $Z_X$), and shrinks or even eliminates the active operating point, whereas raising $R_3$ above $R_2$ breaks equal collector currents and zero TC. Matching $R_2 = R_3$ avoids both pitfalls.
 2. Make $R_1$ large compared with $1/g_m$, i.e. choose $n$ large enough ($\ln n \gtrsim 1$, typically $n = 8$). $R_1$ is what distinguishes $Z_Y$ from $Z_X$.
-3. Keep $R_2 = R_3 \gg R_1 + 1/g_m$, which the zero-TC condition already gives ($g_mR_2 \approx 17$).
+3. Keep $R_2 = R_3 \gg R_1 + 1/g_m$, which the zero-TC condition already gives ($g_mR_2 \approx 17.2$).
 
 ### Result
 
@@ -100,13 +104,13 @@ The impedance seen at Y must exceed the impedance seen at X:
 
 $$R_2 \parallel \left(R_1 + \frac{1}{g_{m2}}\right) > R_3 \parallel \frac{1}{g_{m1}},$$
 
-preferably by about a factor of two. A gate change $\delta$ changes both PMOS currents by $g_{mP}\delta$. X moves by $g_{mP}\delta Z_X$, which reaches the inverting input (positive feedback), and Y moves by $g_{mP}\delta Z_Y$, which reaches the noninverting input (negative feedback). The net loop gain is $-A_1g_{mP}(Z_Y - Z_X)$.
+preferably by about a factor of two. A gate-voltage rise $\delta$ lowers $V_{SG}$ of both PMOS devices and changes both injected drain currents by $-g_{mP}\delta$. X moves by $v_X = -g_{mP}\delta Z_X$, which reaches the inverting input (positive feedback, $+A_1g_{mP}Z_X\delta$), and Y moves by $v_Y = -g_{mP}\delta Z_Y$, which reaches the noninverting input (negative feedback, $-A_1g_{mP}Z_Y\delta$). The net loop transmission is $v_{\mathrm{out}}/\delta = -A_1g_{mP}(Z_Y - Z_X)$ (negative-feedback loop gain $A_1g_{mP}(Z_Y - Z_X) > 0$).
 
 With the usual $R_2 = R_3$ (equal collector currents, $g_{m1} = g_{m2} = g_m$), the condition holds for any $R_1 > 0$, with margin
 
 $$\frac{Z_Y}{Z_X} = \frac{(1 + g_mR_1)(1 + g_mR_2)}{1 + g_mR_1 + g_mR_2} \approx 1 + g_mR_1 = 1 + \ln n .$$
 
-This is about 2.8 for $n = 8$ and only about 1.6 for $n = 2$. So choose $n$ (i.e. $R_1$ relative to $1/g_m$) large enough, keep $R_2 = R_3 \gg R_1 + 1/g_m$, and do not make $R_3$ larger than $R_2$.
+This is $2.76$ ($\approx 2.8$) for $n = 8$ and only $1.63$ ($\approx 1.6$) for $n = 2$. So choose $n$ (i.e. $R_1$ relative to $1/g_m$) large enough ($\ln n \gtrsim 1$) and keep matched $R_2 = R_3 \gg R_1 + 1/g_m$.
 
 **Common mistake.** Swapping the roles of the two nodes, i.e. requiring $Z_X > Z_Y$. X drives the *inverting* input, so it is the positive-feedback path; Y must have the larger impedance.
 

@@ -1,6 +1,6 @@
 # Detailed solution - G389
 
-A common-mode change at the outputs requires the tail current to differ from the total current supplied by the two PMOS loads; the imbalance divides equally between the two output capacitors. Find the largest imbalance the circuit can produce when $V_{cmc}$ is driven far from its nominal value, and divide by the capacitance of each output.
+A common-mode change at the outputs requires the tail current to differ from the total current supplied by the two PMOS loads; this total current imbalance divides equally between the two output capacitors. Find the largest total imbalance the circuit can produce when $V_{cmc}$ is driven far from its nominal value, and divide by the combined capacitance $2C$ of both outputs (equivalently, divide the per-output imbalance by each output's capacitance $C$).
 
 ### Step 1 — KCL at the outputs
 

@@ -11,7 +11,7 @@ a=R_I(C_I+C_c)+R_{II}(C_{II}+C_c)+g_{mII}R_IR_{II}C_c,\qquad
 b=R_IR_{II}(C_IC_{II}+C_cC_I+C_cC_{II}).
 $$
 
-用其根 $p_1$、$p_2$ 表示，
+用其根 $p_1$、$p_2$ 表示（对任意正参数，均有 $a^2 - 4b > [R_I(C_I+C_c) - R_{II}(C_{II}+C_c)]^2 + 4R_IR_{II}C_c^2 > 0$，故两极点必为负实数），
 
 $$
 D(s)=\Big(1-\frac{s}{p_1}\Big)\Big(1-\frac{s}{p_2}\Big)=1-s\Big(\frac1{p_1}+\frac1{p_2}\Big)+\frac{s^2}{p_1p_2},
@@ -31,7 +31,13 @@ $$
 a\approx-\frac1{p_1}\quad\Rightarrow\quad p_1\approx-\frac1a .
 $$
 
-密勒项比 $R_I(C_I+C_c)$ 约大 $g_{mII}R_{II}$ 倍（若 $C_c$ 相对 $C_I$ 不太小），比 $R_{II}(C_{II}+C_c)$ 约大 $g_{mII}R_IC_c/(C_{II}+C_c)$ 倍。由于 $R_I$、$R_{II}$ 都是高阻节点，这两个因子都很大，故
+从 $a$ 中提出密勒项 $g_{mII}R_IR_{II}C_c$，得
+
+$$
+a = g_{mII}R_IR_{II}C_c\left[1 + \frac{C_I+C_c}{g_{mII}R_{II}C_c} + \frac{C_{II}+C_c}{g_{mII}R_IC_c}\right].
+$$
+
+可见密勒项比 $R_I(C_I+C_c)$ 大 $g_{mII}R_{II}C_c/(C_I+C_c)$ 倍，比 $R_{II}(C_{II}+C_c)$ 大 $g_{mII}R_IC_c/(C_{II}+C_c)$ 倍。当 $g_{mII}R_{II} \gg 1 + C_I/C_c$ 且 $g_{mII}R_I \gg 1 + C_{II}/C_c$（$R_I$、$R_{II}$ 为典型高阻节点且 $C_c$ 不太小时成立）时，这两个因子都远大于 $1$，故
 
 $$
 a\approx g_{mII}R_IR_{II}C_c\quad\Rightarrow\quad p_1\cong\frac{-1}{g_{mII}R_IR_{II}C_c}.
@@ -39,11 +45,11 @@ $$
 
 ### 第 3 步 — 输出极点
 
-由 $b=1/(p_1p_2)$ 和 $p_1\approx-1/a$，
+由 $b=1/(p_1p_2)$ 和 $p_1\approx-1/a$，代入 $a\approx g_{mII}R_IR_{II}C_c$ 得
 
 $$
-p_2=\frac{1}{bp_1}\approx-\frac ab
-=-\frac{g_{mII}R_IR_{II}C_c}{R_IR_{II}(C_IC_{II}+C_cC_I+C_cC_{II})}
+p_2=\frac{1}{bp_1}\approx-\frac{a}{b}
+\approx-\frac{g_{mII}R_IR_{II}C_c}{R_IR_{II}(C_IC_{II}+C_cC_I+C_cC_{II})}
 =\frac{-g_{mII}C_c}{C_IC_{II}+C_{II}C_c+C_IC_c}.
 $$
 
@@ -54,7 +60,8 @@ $$
 两极点之比为
 
 $$
-\frac{p_2}{p_1}\approx\frac{a^2}{b}\approx\frac{(g_{mII}R_IR_{II}C_c)^2}{R_IR_{II}(C_IC_{II}+C_cC_I+C_cC_{II})},
+\frac{p_2}{p_1}\approx\frac{a^2}{b}\approx\frac{(g_{mII}R_IR_{II}C_c)^2}{R_IR_{II}(C_IC_{II}+C_cC_I+C_cC_{II})}
+=\frac{(g_{mII}R_I)(g_{mII}R_{II})C_c^2}{C_IC_{II}+C_{II}C_c+C_IC_c},
 $$
 
-由于 $a$ 含有很大的密勒乘积，该比值在典型数值下非常大，所以两极点相距很远的假设成立：这就是极点分裂（pole splitting）。若进一步有 $C_{II}\gg C_c\gg C_I$，输出极点简化为 $p_2\approx-g_{mII}/C_{II}$。
+由于该比值正比于 $(g_{mII}R_I)(g_{mII}R_{II})$，在典型高增益级下非常大，所以两极点相距很远的假设成立：这就是极点分裂（pole splitting）。此外，将输出极点改写为 $p_2 \cong -g_{mII}/[C_{II}(1 + C_I/C_c + C_I/C_{II})]$ 可见，只要满足 $C_{II}, C_c \gg C_I$（例如 $C_{II} \gg C_c \gg C_I$），它就进一步简化为 $p_2 \approx -g_{mII}/C_{II}$。

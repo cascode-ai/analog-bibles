@@ -13,13 +13,13 @@
 
 ### Step 2 — Input-referred noise voltage (input shorted)
 
-With the input at ac ground, $R_G$ is shorted out and $M_2$'s current flows into the input source, but $M_2$ still draws $g_{m2}v_{out} + I_{n2}$ from the output: there it is a resistance $1/g_{m2}$ to ac ground plus a noise current. KCL at the output:
+With the input driven by an ideal voltage source $v_{in}$ (zero source impedance, i.e., ac ground when computing the noise with $v_{in} = 0$), $R_G$ is shorted out and $M_2$'s drain current flows into the input source, but $M_2$ still draws $g_{m2}v_{out} + I_{n2}$ from the output: there it appears as a resistance $1/g_{m2}$ to ac ground in parallel with a noise current. KCL at the output:
 
 $$-\frac{v_{out}}{R_D} + I_{nD} = g_{m1}v_{in} + I_{n1} + g_{m2}v_{out} + I_{n2},$$
 
 $$v_{out}\left(\frac{1}{R_D} + g_{m2}\right) = -g_{m1}v_{in} - I_{n1} - I_{n2} + I_{nD}.$$
 
-The gain is $A_v = -g_{m1}/(1/R_D + g_{m2}) = -g_{m1}\left(R_D\parallel\frac{1}{g_{m2}}\right)$, and the noise currents share its factor, so dividing by $g_{m1}$ refers them to the input:
+The voltage gain (noise off) is $A_v = -g_{m1}/(1/R_D + g_{m2}) = -g_{m1}\left(R_D\parallel\frac{1}{g_{m2}}\right)$. Setting $v_{in} = 0$ and dividing the resulting output noise by $A_v$ cancels the factor $(1/R_D + g_{m2})^{-1}$ and divides the numerator by $-g_{m1}$, referring the noise to the input:
 
 $$v_{n,in} = \frac{I_{n1} + I_{n2} - I_{nD}}{g_{m1}},$$
 

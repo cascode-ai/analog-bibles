@@ -1,2 +1,6 @@
-300 K 时 $\dfrac{1}{R_D}\dfrac{dR_D}{dT} = +\dfrac{3}{4T} \approx +2.5\times10^{-3}\ \mathrm{K^{-1}}$（+2500 ppm/K，+0.25 %/K），即局部地有 $R_D \propto T^{3/4}$。
-- 在 $I_{SS}$ 恒定时，$g_m = \sqrt{\mu C_{ox}(W/L)I_{SS}} \propto \mu^{1/2} \propto T^{-3/4}$，所以 $(1/g_m)(dg_m/dT) = -3/(4T) = -0.25$ %/K。$R_D$ 必须以相同的相对速率增大。
+在 $T = 300\ \mathrm{K}$ 时，$\dfrac{1}{R_D}\dfrac{dR_D}{dT} = +\dfrac{3}{4T} = +2.5\times10^{-3}\ \mathrm{K^{-1}}$（$+2500\ \mathrm{ppm/K}$，$+0.25\ \%/\mathrm{K}$），即局部地有 $R_D \propto T^{3/4}$。
+- 在 $I_{SS}$ 恒定时（平衡平方律差分对工作在饱和区，忽略沟道长度调制），$g_m = \sqrt{2\mu C_{ox}(W/L)(I_{SS}/2)} = \sqrt{\mu C_{ox}(W/L)I_{SS}} \propto \mu^{1/2} \propto T^{-3/4}$，所以在 $300\ \mathrm{K}$ 时 $(1/g_m)(dg_m/dT) = -3/(4T) = -0.25\ \%/\mathrm{K}$。$R_D$ 必须以相同的相对速率增大。
+
+## 评分说明
+
++2：给出正的相对温度系数 $\alpha_R = +3/(4T) = +2.5\times10^{-3}\ \mathrm{K^{-1}}$（$T = 300\ \mathrm{K}$ 时为 $+2500\ \mathrm{ppm/K}$ 或 $+0.25\ \%/\mathrm{K}$，容差 $\pm 10\%$，例如采用 293–300 K），并基于 $g_m \propto \mu^{1/2}$ 给出合理依据。+1：正确得出符号表达式 $+3/(4T)$，但未代入 $300\ \mathrm{K}$ 给出数值，或存在轻微算术或单位换算失误（例如在 $\mathrm{K^{-1}}$、$\%/\mathrm{K}$ 与 $\mathrm{ppm/K}$ 之间差 10 的幂次）。0：正确建立 $g_mR_D$ 的零温度系数条件且用到 $g_m \propto \mu^{1/2}$，但代入摄氏温度（27）而非开尔文温度（$300\ \mathrm{K}$），或未完成 $+3/(4T)$ 及数值求解。-2（作为事实断言）：给出负温度系数、得出 $+3/(2T) = +1.5/T$（$+5000\ \mathrm{ppm/K}$，误用 $g_m \propto \mu$），或声称温度系数与迁移率指数无关。

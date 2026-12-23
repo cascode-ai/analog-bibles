@@ -4,7 +4,7 @@
 
 ### Step 1 — Small-signal parameters
 
-Bias: $I_{D1} = |I_{D2}| = 1$ mA, $I_{D3} = 10\ \mu$A; all devices saturated.
+Bias: $I_{D1} = |I_{D2}| = 1$ mA, $I_{D3} = 10\ \mu$A. Using the standard square-law model ($V_{OV} = \sqrt{2I_D/[\mu C_{ox}(W/L)]}$), the DC node voltages are $V_Y = V_{GS3} \approx 0.82$ V ($V_{OV3} \approx 0.12$ V), $V_A = V_{GS1} \approx 1.09$ V ($V_{OV1} \approx 0.39$ V), and $V_B = V_{DD} - V_{SG2} \approx 1.48$ V ($|V_{OV2}| \approx 0.72$ V), so $V_{DS1} = 1.48\ \mathrm{V} > V_{OV1}$, $V_{SD2} = 2.18\ \mathrm{V} > |V_{OV2}|$, and $V_{DS3} = 1.09\ \mathrm{V} > V_{OV3}$: all devices are saturated. With $g_m = \sqrt{2\mu C_{ox}(W/L)I_D}$ and $r_O = 1/(\lambda I_D)$:
 
 $$
 \begin{aligned}
@@ -16,13 +16,13 @@ $$
 
 Device capacitances ($C_{GS} = \tfrac23WLC_{ox} + WC_{ov}$, $C_{GD} = WC_{ov}$): $C_{GS1} = 84$, $C_{GD1} = 20$, $C_{GS2} = 79$, $C_{GD2} = 15$, $C_{GS3} = 8.4$, $C_{GD3} = 2$ fF.
 
-Opened loop (test source at the gate of $M_3$, replica of its gate capacitance at Y): node A (gate of $M_1$; $r_{O3}$, 86 fF), node B (drain of $M_1$; $r_{O1}$, $C_{GS2}$), node Y ($r_{O2}$, $C_L + C_{GS3} + C_{GD3} = 510.4$ fF); $C_{GD1}$ and the branch $R_z$–$C_C$ ($C_C = 9$ pF) bridge A and B, and $C_{GD2}$ bridges B and Y.
+Opened loop (test source at the gate of $M_3$, replica of its gate capacitance at Y): node A (gate of $M_1$; $r_{O3}$, $C_{A0} = C_{GS1} + C_{GD3} = 86$ fF), node B (drain of $M_1$; $r_{O1}$, $C_{GS2}$), node Y ($r_{O2}$, $C_Y = C_L + C_{GS3} + C_{GD3} = 510.4$ fF); $C_{GD1}$ and the branch $R_z$–$C_C$ ($C_C = 9$ pF) bridge A and B, and $C_{GD2}$ bridges B and Y.
 
 <!-- diagram: diagram-01.cir -->
 
 ### Step 2 — The zero with a series resistor
 
-At the zero $V_B = 0$ while $V_A \ne 0$, so nothing flows from B into $r_{O1}$, $C_{GS2}$ or $C_{GD2}$, and KCL at B balances the current arriving from A against $M_1$'s current:
+At the zero of the $M_1$ stage, $V_B = 0$ (which also forces $V_Y = 0$) while $V_A \ne 0$, so nothing flows from B into $r_{O1}$, $C_{GS2}$ or $C_{GD2}$, and KCL at B balances the current arriving from A against $M_1$'s current:
 
 $$\frac{V_A}{R_z + 1/(sC_C)} + sC_{GD1}V_A = g_{m1}V_A .$$
 
@@ -39,11 +39,11 @@ For $R_z = 0$ this is the right-half-plane (RHP) zero $g_{m1}/C_C$; at $R_z = 1/
 
 ### Step 3 — The first non-dominant pole
 
-With 9 pF across $M_1$, the dominant pole is at A, $\omega_{p1} \approx 1/[r_{O3}(1 + g_{m1}r_{O1})(C_C + C_{GD1})] = 1/[(1\ \mathrm{M}\Omega)(52.8)(9.02\ \mathrm{pF})] = 2.1\times10^3$ rad/s, and by pole splitting $M_1$ is essentially diode-connected through $C_C$ at high frequency, making B a fast node (≈ $3\times10^{10}$ rad/s). The first non-dominant pole is therefore the **output node Y**, whose capacitance is dominated by the load:
+Let $C_1 = C_C + C_{GD1} = 9.02$ pF. With 9 pF across $M_1$ (prior to adding $R_z$), the dominant pole is at A, $\omega_{p1} \approx 1/[r_{O3}(1 + g_{m1}r_{O1})C_1] = 1/[(1\ \mathrm{M}\Omega)(52.8)(9.02\ \mathrm{pF})] = 2.1\times10^3$ rad/s, and by pole splitting $M_1$ is essentially diode-connected through $C_1$ at high frequency, making B a fast node (≈ $3\times10^{10}$ rad/s). The first non-dominant pole is therefore the **output node Y**, whose capacitance is dominated by the load:
 
 $$\omega_{p2} \approx \frac{1}{r_{O2}\left(C_L + C_{GD2} + C_{GS3} + C_{GD3}\right)} = \frac{1}{(5\ \mathrm{k}\Omega)(0.525\ \mathrm{pF})} = \frac{1}{2.63\ \mathrm{ns}} = 3.8\times10^8\ \mathrm{rad/s}.$$
 
-A more complete calculation (node B reduced to $R_B' = 1/[1/r_{O1} + g_{m1}C_1/(C_1 + C_{A0})] = 191\ \Omega$ and $C_B' = 164$ fF, then the two-node B–Y quadratic) gives $\omega_{p2} = 3.75\times10^8$ rad/s, slightly lower because of the Miller loading of $C_{GD2}$.
+A more complete calculation (reducing node B to $R_B' = 1/[1/r_{O1} + g_{m1}C_1/(C_1 + C_{A0})] = 191\ \Omega$ and $C_B' = C_{GS2} + C_1C_{A0}/(C_1 + C_{A0}) = 79 + 85 = 164$ fF, then solving the two-node B–Y quadratic with $C_Y = 510.4$ fF and coupling $C_{GD2} = 15$ fF) gives $\omega_{p2} = 3.75\times10^8$ rad/s, slightly lower because of the Miller loading of $C_{GD2}$.
 
 ### Step 4 — Place the LHP zero on $\omega_{p2}$
 
@@ -69,7 +69,7 @@ $$
 
 ### Step 5 — Check
 
-With $R_z = 489\ \Omega$ the full nodal analysis places the LHP zero at $-3.75\times10^8$ rad/s, on top of the output pole at $3.75\times10^8$ rad/s, which $R_z$ hardly moves (it is set mainly by $r_{O2}$ and $C_L$). With the output pole cancelled and the remaining high-frequency poles near $2\times10^{10}$ rad/s, the loop behaves like a one-pole system well beyond the crossover (≈ $2.5\times10^8$ rad/s): the phase margin becomes about 89°, compared with about 37° for the plain 9-pF capacitor.
+With $R_z = 489\ \Omega$ the full nodal analysis places the LHP zero at $-3.75\times10^8$ rad/s, on top of the output pole at $-3.75\times10^8$ rad/s, which $R_z$ hardly moves (it is set mainly by $r_{O2}$ and $C_L$, and at $\omega_{p2}$ the branch impedance $|R_z + 1/(j\omega_{p2}C_C)| \approx 572\ \Omega$ is still much smaller than $1/(\omega_{p2}C_{A0}) \approx 31\ \mathrm{k}\Omega$, so $M_1$ remains nearly diode-connected). With the output pole cancelled and the remaining high-frequency poles forming a complex pair at $(-2.1 \pm j\,2.2)\times10^{10}$ rad/s (magnitude $\approx 3.1\times10^{10}$ rad/s), the loop behaves like a one-pole system well beyond the crossover (≈ $2.5\times10^8$ rad/s): the phase margin becomes about 89°, compared with about 37° for the plain 9-pF capacitor.
 
 ### Result
 

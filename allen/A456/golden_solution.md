@@ -2,10 +2,10 @@
 
 ## Reference answer
 
-$T \approx 1.99$ µs.
+$T \approx 1.99\ \mu\mathrm{s}$ (unrounded $1.986\ \mu\mathrm{s}$).
 
-- β = 1/2, so the closed-loop −3 dB frequency is $\omega_H = \beta\cdot GB = 0.5 \times 2\pi \times 10^6 = 3.14\times10^6$ rad/s and $v_{out}(t) = V_{REF}(1 - e^{-\omega_H t})$.
-- Settling within 0.5 LSB: $e^{-\omega_H T} \le 2^{-9}$ → $T = 9\ln2/\omega_H = 6.238/3.14\times10^6 = 1.986$ µs.
+- Feedback factor $\beta = C/(C+C) = 1/2$, so with $A_{vd}(0)$ much larger than required for static accuracy ($\omega_a \ll \beta\,GB$), the closed-loop $-3\ \mathrm{dB}$ angular frequency is $\omega_H \approx \beta\,GB = 0.5 \times 2\pi \times 10^6\ \mathrm{rad/s} = \pi \times 10^6\ \mathrm{rad/s} \approx 3.142 \times 10^6\ \mathrm{rad/s}$, giving $v_{out}(t) = V_{REF}\left(1 - e^{-\omega_H t}\right)$ for $t \ge 0$.
+- Settling within $0.5\ \mathrm{LSB} = V_{REF}/2^9$: $e^{-\omega_H T} \le 2^{-9} \Rightarrow T_{\min} = \dfrac{9\ln 2}{\omega_H} = \dfrac{9\ln 2}{\pi \times 10^6\ \mathrm{s^{-1}}} \approx 1.986\ \mu\mathrm{s} \approx 1.99\ \mu\mathrm{s}$.
 
 ## Grading notes
 

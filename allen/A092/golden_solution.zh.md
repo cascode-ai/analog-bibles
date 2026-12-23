@@ -1,8 +1,12 @@
-$I_{out} \approx 101.7\ \mu$A（约偏高 1.7%），因为 M1 的源极电流要流过比 M2 更多的 n⁺ 扩散区才能到达 GRD 接触孔。
+$I_{out} \approx 101.7\ \mu\mathrm{A}$（约偏高 $1.7\%$），因为 M1 的源极电流要流过比 M2 更多的 n⁺ 扩散区才能到达 GRD 接触孔。
 
-- 只有源极电阻起作用。栅极不取电流（多晶硅和栅接触电阻上没有压降）；对于 $V_{DS}$ 相等的饱和器件，漏极电阻没有影响；四个 GRD 接触孔（每个 4 Ω，并联为 1 Ω）共同流过两路电流，因此使两个源极的电位等量偏移。
-- M1 的源极通路（宽 10 µm）：从沟道边缘向下 5 µm（0.5 方），一个 10 × 10 µm 的拐角（0.5 方），沿底部条带 10 µm（1 方），再到接触孔列约 2 µm（0.2 方）：≈ 2.2 方 × 35 Ω ≈ 77 Ω。
-- M2 的源极通路：从其沟道边缘向下约 7 µm 直达接触孔，宽 10 µm：≈ 0.7 方 ≈ 24.5 Ω。
-- 差值 ΔR ≈ 52 Ω，因此在 100 µA 时 M1 的源极比 M2 的源极高 ≈ 5.2 mV。
-- $\beta = K'W/L = 550\ \mu\mathrm{A/V^2}$，$V_{ON} = \sqrt{2\times100/550} = 0.603$ V。从公共源极接触节点量起，M1 确定 $V_G - V_T = 0.603 + 100\ \mu\times77 = 0.6107$ V（$(I_{in}+I_{out})$ 在共用的 1 Ω 接触电阻上产生的 ≈ 0.2 mV 压降对两个器件相同，相互抵消）。M2：$I_{out} = 275\ \mu\times(0.6107 - I_{out}\times24.5)^2$ → $I_{out} = 101.7\ \mu$A。等价地，$\Delta I/I \approx g_m\Delta R = (2I/V_{ON})\Delta R = 0.0174$。
-- 对同一几何结构做二维电阻薄层计算，得到 ≈ 84 Ω 和 ≈ 29 Ω，从而 ≈ 101.8 µA，与方块数估算一致。
+- 只有源极电阻起作用。栅极不取直流电流（多晶硅和栅接触电阻上没有压降）；对于 $V_{DS}$ 相等的饱和器件，漏极电阻没有影响（M1 的漏极扩散区电阻仅使其内部漏极电位比 $V_G$ 低约 $2\ \mathrm{mV}$，器件仍深处饱和区）；四个 GRD 接触孔（每个 $4\ \Omega$，并联为 $1\ \Omega$）共同流过两路电流，因此使两个源极的电位等量偏移。
+- M1 的源极通路（宽 $10\ \mu\mathrm{m}$）：从沟道边缘向下 $5\ \mu\mathrm{m}$（$0.5$ 方），一个 $10\ \mu\mathrm{m} \times 10\ \mu\mathrm{m}$ 的拐角（$0.5$ 方），沿底部条带 $10\ \mu\mathrm{m}$（$1.0$ 方），再到接触孔列 $2\ \mu\mathrm{m}$（$0.2$ 方）：$\approx 2.2\ \mathrm{sq} \times 35\ \Omega/\mathrm{sq} = 77\ \Omega$。
+- M2 的源极通路：从其沟道边缘向下 $7\ \mu\mathrm{m}$ 直达上方接触孔，宽 $10\ \mu\mathrm{m}$：$\approx 0.7\ \mathrm{sq} \times 35\ \Omega/\mathrm{sq} = 24.5\ \Omega$。
+- 差值 $\Delta R = R_{S1} - R_{S2} = 77\ \Omega - 24.5\ \Omega = 52.5\ \Omega$（多出 $1.5$ 方：拐角加底部 $10\ \mu\mathrm{m}$ 条带），因此在 $100\ \mu\mathrm{A}$ 时 M1 的源极比 M2 的源极高 $(100\ \mu\mathrm{A})(52.5\ \Omega) = 5.25\ \mathrm{mV}$。
+- $\beta = K'W/L = (110\ \mu\mathrm{A/V^2})(10/2) = 550\ \mu\mathrm{A/V^2}$，$V_{ON} = \sqrt{2I_{in}/\beta} = \sqrt{2(100\ \mu\mathrm{A})/(550\ \mu\mathrm{A/V^2})} = 0.6030\ \mathrm{V}$。从公共源极接触节点量起，M1 确定 $V_G - V_T = 0.6030\ \mathrm{V} + (100\ \mu\mathrm{A})(77\ \Omega) = 0.6107\ \mathrm{V}$（$(I_{in}+I_{out})$ 在共用的 $1\ \Omega$ 接触电阻上产生的约 $0.2\ \mathrm{mV}$ 压降对两个器件相同，相互抵消）。M2：$I_{out} = (275\ \mu\mathrm{A/V^2})(0.6107\ \mathrm{V} - I_{out}\cdot 24.5\ \Omega)^2 \Rightarrow I_{out} = 101.73\ \mu\mathrm{A} \approx 101.7\ \mu\mathrm{A}$。等价地，一阶近似下 $\Delta I/I_{in} \approx g_m\Delta R/(1 + g_m R_{S2}) = 0.0173$（因 $g_m R_{S2} \approx 0.008 \ll 1$，亦可写作 $g_m\Delta R = (2I_{in}/V_{ON})\Delta R = 0.0174$）。
+- 对同一几何结构做二维电阻薄层计算，得到自电阻约 $83\ \Omega$ 和 $28\ \Omega$（$\Delta R \approx 55\ \Omega$），从而 $I_{out} \approx 101.8\ \mu\mathrm{A}$，与方块数估算一致。
+
+## 评分说明
+
++2：由源极扩散电阻之差（按方块数计算，$\Delta R \approx 40\text{–}65\ \Omega$）结合 $g_m\Delta R$（或精确平方律）修正得到 $I_{out} = 101\text{–}103\ \mu\mathrm{A}$，且 $I_{out} > I_{in}$。+1：机理与方向正确，但方块数估算超出上述范围（结果在 $100.5\text{–}104\ \mu\mathrm{A}$）。0：机理与方向正确，但结果在 $104\text{–}108\ \mu\mathrm{A}$（方块数偏差约 2–4 倍）；或仅正确说明机理而未给出数值结果；或部分依据无关的漏极/多晶硅电阻得到正确数值。−2（作为事实断言）：得出 $I_{out} < I_{in}$；将误差主要归因于多晶硅栅电阻或漏极接触电阻；声称 $I_{out} = 100\ \mu\mathrm{A}$（无版图误差）；或源极电阻差高达数百欧姆以致 $I_{out}$ 超过约 $108\ \mu\mathrm{A}$，典型错误是将 $1\ \mu\mathrm{m}$ 网格单元直接当成电阻方块计数（把 $10\ \mu\mathrm{m}$ 宽的扩散区当成 $1\ \mu\mathrm{m}$ 宽，例如数出 15–30 方并算出 $I_{out} \approx 118\text{–}125\ \mu\mathrm{A}$）：方块数应为电流通路的长度与宽度之比，此类误算会把版图误差夸大约一个数量级。

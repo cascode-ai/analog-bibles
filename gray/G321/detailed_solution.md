@@ -52,13 +52,13 @@ Roots of $1+b_1s+b_2s^2=0$ for several values of $C$:
 | 10 | $-2.5\times10^3$ | $-2.47\times10^8$ |
 | 100 | $-2.5\times10^2$ | $-2.49\times10^8$ |
 
-For large $C$, the widely split poles are well approximated by
+For widely separated real poles ($|p_1|\ll|p_2|$), $1+b_1s+b_2s^2=(1-s/p_1)(1-s/p_2)$ yields the dominant-pole estimates $p_1\approx -1/b_1$ and $p_2\approx -b_1/b_2$. Once $C\gg A/B\approx 0.02\ \mathrm{pF}$, the Miller term $g_mR_1R_2C$ dominates $b_1$ (since $g_mR_1R_2=40\ \mathrm{M\Omega}\gg R_1+R_2=0.3\ \mathrm{M\Omega}$), giving
 $$
 p_1\approx-\frac1{g_mR_1R_2C},\qquad
 p_2\approx-\frac{g_mC}{C_1C_2+C(C_1+C_2)}\ \to\ -\frac{g_m}{C_1+C_2}.
 $$
 The slow pole falls as $1/C$, while the fast pole saturates near $2.5\times10^8$ rad/s.
 
-![Pole locus versus C on log axes: the slow pole starts at 1.25×10⁶ rad/s and falls as 1/C toward the origin; the fast pole starts at 5×10⁷ rad/s and rises to 2.49×10⁸ rad/s; both stay on the negative real axis](/q/G321/solution-root-locus.svg)
+![Pole locus as C varies from 0 to ∞: (a) s-plane root locus on the negative real axis; (b) pole magnitudes |p| versus C on log–log scales, where the slow pole starts at 1.25×10⁶ rad/s and falls as 1/C toward the origin while the fast pole starts at 5.0×10⁷ rad/s and rises to 2.49×10⁸ rad/s](/q/G321/solution-root-locus.svg)
 
 The right-half-plane zero at $s=+g_m/C$ is a zero, not a pole, and does not appear in this locus.

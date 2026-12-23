@@ -49,7 +49,7 @@ $$
 |---|---|---|
 | Static power | $I_{control}=200\ \mu$A flows continuously while on | no static current (only gate charging) |
 | ON resistance | set by $I_{control}$ (≈ $1/g_m$ per diode), nearly independent of $v_{in}$ | $r_{ON}=1/[K'(W/L)(V_\phi-v_{in}-V_T)]$, varies strongly with $v_{in}$ and body effect; much lower for a device of similar size (≈ 40 Ω for 100/1 at 2.5 V overdrive) |
-| Large signals | output current limited to about $I_{control}$, so charging $C$ is slew-limited; $v_{in}$ needs headroom of $V_{GS}+\lvert V_{GS}\rvert\approx1.7$ V to the supplies | passes rail-limited signals while $v_{in}<V_\phi-V_T$; charges $C$ with an RC time constant |
+| Large signals | output current limited to about $I_{control}$, so charging $C$ is slew-limited; $v_{in}$ needs total headroom of $V_{GS,n}+V_{SG,p}\approx1.7$ V across the supplies | passes rail-limited signals while $v_{in}<V_\phi-V_T$; charges $C$ with an RC time constant |
 | Accuracy | mismatch between the two paths and diodes gives a dc offset | no offset, but charge injection and clock feedthrough from the gate |
 | OFF state | large devices (100/1, 200/1) leave sizable capacitance from $v_{in}$ to $v_{out}$, so signal feeds through; control-current transitions also inject charge | a small switch isolates well (only overlap and junction capacitance) |
 

@@ -1,6 +1,6 @@
 # Detailed solution - A446
 
-The inverting input of the op amp (the summing node) connects only to capacitor plates and to the op amp input, so its charge is conserved from φ1 to φ2. Write that charge in both phases with the summing node at the op amp's virtual-ground voltage, first for an ideal op amp and then with an offset $V_{OS}$.
+During φ1 the top φ1 switch ties the op amp's inverting input (the summing node) to the output to establish the initial capacitor voltages; once the φ1 switches open before φ2 closes (nonoverlapping clocks), the summing node connects only to capacitor plates and to the high-impedance op amp input, so its total charge is conserved from the end of φ1 to φ2. Write that charge in both phases with the summing node held at the noninverting-input potential (0 V for an ideal op amp, then $V_{OS}$ with offset).
 
 ### Step 1 — Switch states in the two phases
 

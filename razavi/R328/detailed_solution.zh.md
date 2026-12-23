@@ -67,15 +67,15 @@ $$4kT = 4\times(1.38\times10^{-23}\ \mathrm{J/K})\times(300\ \mathrm{K}) = 1.656
 
 $$
 \begin{aligned}
-\frac{\gamma}{g_m} &= \frac{2/3}{5.177\times10^{-3}\ \mathrm{S}} = 128.8\ \Omega,\\
-\frac{1}{g_m^2R_D} &= \frac{1}{(2.68\times10^{-5}\ \mathrm{S^2})\times(2000\ \Omega)} = \frac{1}{0.0536\ \mathrm{S}} = 18.66\ \Omega,\\
-\text{sum} &= 128.8 + 18.66 = 147.4\ \Omega .
+\frac{\gamma}{g_m} &= \frac{2/3}{5.177\times10^{-3}\ \mathrm{S}} \approx 128.78\ \Omega,\\
+\frac{1}{g_m^2R_D} &= \frac{1}{(2.68\times10^{-5}\ \mathrm{S^2})\times(2000\ \Omega)} = \frac{1}{0.0536\ \mathrm{S}} \approx 18.66\ \Omega,\\
+R_{n,eq} &= \frac{\gamma}{g_m} + \frac{1}{g_m^2R_D} \approx 147.43\ \Omega \approx 147.4\ \Omega .
 \end{aligned}
 $$
 
-$$\overline{V_{n,in}^2} = (1.656\times10^{-20}\ \mathrm{J})\times(147.4\ \Omega) = 2.44\times10^{-18}\ \mathrm{V^2/Hz}.$$
+$$\overline{V_{n,in}^2} = (1.656\times10^{-20}\ \mathrm{J})\times(147.43\ \Omega) \approx 2.44\times10^{-18}\ \mathrm{V^2/Hz}.$$
 
-该级的噪声与输入端一个 147 Ω 电阻的噪声相当。晶体管贡献了 $128.8/147.4 = 87\%$ 的噪声功率，负载贡献了 $18.66/147.4 = 13\%$。均方根噪声密度为
+该级的噪声与输入端一个 147 Ω 电阻的噪声相当。晶体管贡献了 $128.78/147.43 \approx 87\%$ 的噪声功率，负载贡献了 $18.66/147.43 \approx 13\%$。均方根噪声密度为
 
 $$\sqrt{\overline{V_{n,in}^2}} = \sqrt{2.44\times10^{-18}\ \mathrm{V^2/Hz}} = 1.56\times10^{-9}\ \mathrm{V/\sqrt{Hz}} = 1.56\ \mathrm{nV/\sqrt{Hz}}.$$
 
@@ -103,10 +103,10 @@ $$\overline{V_{n,in}^2} = 4kT\left(\frac{\gamma}{g_m} + \frac{1}{g_m^2R_D}\right
 
 $$V_{n,in,rms} = \sqrt{2.44\times10^{-18}\times10^{8}}\ \mathrm{V} \approx \mathbf{15.6\ \mu V\ rms}.$$
 
-$M_1$ 约贡献 87 % 的噪声功率，$R_D$ 约贡献 13 %。结果与 $r_O$ 无关。（若取 $\gamma = 1$ 而不是题目给定的 $2/3$，结果约为 18.7 μV rms。）
+$M_1$ 约贡献 87% 的噪声功率，$R_D$ 约贡献 13%。结果与 $r_O$ 无关。（若取 $\gamma = 1$ 而不是题目给定的 $2/3$，结果约为 18.7 μV rms。）
 
 **常见错误。** 把电阻噪声 $4kTR_D$ 直接加到输入参考噪声上。该噪声出现在输出端，必须除以 $A_v^2 = (g_mR_D)^2$，得到 $4kT/(g_m^2R_D)$；若不除，仅负载项就有 $3.3\times10^{-17}\ \mathrm{V^2/Hz}$，是正确总值的 13 倍以上，最终结果会接近 59 μV。
 
-**常见错误。** 只保留晶体管项 $4kT\gamma/g_m$，得到 $\sqrt{1.656\times10^{-20}\times128.8\times10^8} \approx 14.6\ \mu$V，偏低约 7 %。
+**常见错误。** 只保留晶体管项 $4kT\gamma/g_m$，得到 $\sqrt{1.656\times10^{-20}\times128.8\times10^8} \approx 14.6\ \mu$V，偏低约 7%。
 
 **常见错误。** 把均方值 $2.44\times10^{-10}\ \mathrm{V^2}$ 当作电压给出，或者把带宽乘以 $2\pi$。功率谱密度是“每赫兹”的量，因此应乘以以赫兹为单位的带宽 $10^8$ Hz。

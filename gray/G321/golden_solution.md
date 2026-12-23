@@ -6,10 +6,12 @@ Both poles stay on the negative real axis for all $C$ (pole splitting): one move
 
 - Write the denominator as $G(s) + C\,H(s)$:
 $G(s) = (1 + sR_1C_1)(1 + sR_2C_2)$, roots $-1/(R_1C_1) = -5.0 \times 10^7$ rad/s and $-1/(R_2C_2) = -1.25 \times 10^6$ rad/s (start points, $C = 0$);
-$H(s) = s\left[(R_1 + R_2 + g_mR_1R_2) + sR_1R_2(C_1 + C_2)\right]$, roots $0$ and $-\dfrac{R_1 + R_2 + g_mR_1R_2}{R_1R_2(C_1 + C_2)} = -\dfrac{4.03 \times 10^7}{0.162} = -2.49 \times 10^8$ rad/s (end points, $C \to ∞$).
-- Root-locus rule on the real axis (odd number of start/end points to the right): the locus occupies $[-1.25 \times 10^6, 0]$ and $[-2.49 \times 10^8, -5 \times 10^7]$. So the lower pole moves to the origin and the upper pole moves left to $-2.49 \times 10^8$ ≈ $-g_m/(C_1 + C_2)$; no break-away (the discriminant stays positive).
+$H(s) = s\left[(R_1 + R_2 + g_mR_1R_2) + sR_1R_2(C_1 + C_2)\right]$, roots $0$ and $-\dfrac{R_1 + R_2 + g_mR_1R_2}{R_1R_2(C_1 + C_2)} = -\dfrac{4.03 \times 10^7\ \Omega}{0.162\ \Omega\cdot\mathrm{s}} = -2.49 \times 10^8$ rad/s (end points, $C \to \infty$).
+- Root-locus rule on the real axis (odd number of start/end points to the right): the locus occupies $[-1.25 \times 10^6, 0]$ and $[-2.49 \times 10^8, -5 \times 10^7]$. So the lower pole moves to the origin and the upper pole moves left to $-2.49 \times 10^8 \approx -g_m/(C_1 + C_2) = -2.47 \times 10^8$ rad/s; no break-away (the discriminant stays positive).
 - Calibration (rad/s): $C$ = 0.01 pF: $-8.3 \times 10^5$, $-6.9 \times 10^7$; 0.1 pF: $-2.1 \times 10^5$, $-1.50 \times 10^8$; 1 pF: $-2.4 \times 10^4$, $-2.31 \times 10^8$; 10 pF: $-2.5 \times 10^3$, $-2.47 \times 10^8$; 100 pF: $-2.5 \times 10^2$, $-2.49 \times 10^8$.
-- For large $C$: $p_1 ≈ -1/(g_mR_1R_2C)$ and $p_2 ≈ -g_mC/[C_1C_2 + C(C_1 + C_2)] \to -g_m/(C_1 + C_2)$.
+- For large $C$: $p_1 \approx -1/(g_mR_1R_2C)$ and $p_2 \approx -g_mC/[C_1C_2 + C(C_1 + C_2)] \to -g_m/(C_1 + C_2)$.
+
+![Pole locus as C varies from 0 to ∞: s-plane root locus on the negative real axis and calibrated log-log |p| vs. C curves showing pole splitting](/q/G321/solution-root-locus.svg)
 
 ## Grading notes
 
