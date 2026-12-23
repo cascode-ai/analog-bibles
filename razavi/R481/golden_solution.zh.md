@@ -1,4 +1,8 @@
 $C_{Y,max} \approx 0.37$ pF（$C_Y$ = 100 fF 时 PM = 55°）。
-- 在 X 处断开环路，环路增益（loop gain）为 $T(s) = \dfrac{10}{(1 + sR_DC_X)\left[(1 + sC_Y/g_{m2})(1 + sR_FC_A) + sC_A/g_{m2}\right]}$，其极点约位于 $1/R_FC_A$ ≈ 10⁹、$1/R_DC_X$ = 10¹⁰ 和 $g_{m2}/C_Y$ rad/s。
-- 增大 $C_Y$ 会使输出极点 $g_{m2}/C_Y$ 下移，向增益交点（gain crossover）靠近，交点 ≈ 7.5×10⁹ rad/s。当 $C_Y \approx 369$ fF 时 PM 达到 45°（$g_{m2}/C_Y \approx 2.7\times10^{10}$ rad/s，$\omega_u \approx 7.55\times10^9$ rad/s）。按独立极点近似计算得 ≈ 357 fF。
+- 在 X 处断开环路，环路增益（loop gain）为 $T(s) = \dfrac{10}{(1 + sR_DC_X)\left[(1 + sC_Y/g_{m2})(1 + sR_FC_A) + sC_A/g_{m2}\right]}$，其极点约位于 $1/(R_FC_A) = 10^9$ rad/s（更精确为 $0.99\times10^9$ rad/s）、$1/(R_DC_X) = 10^{10}$ rad/s 和 $g_{m2}/C_Y$。
+- 增大 $C_Y$ 会使输出极点 $g_{m2}/C_Y$ 下移，向增益交点（gain crossover，$\approx 7.55\times10^9$ rad/s）靠近。当 $C_Y \approx 369$ fF 时 PM 达到 45°（$g_{m2}/C_Y \approx 2.7\times10^{10}$ rad/s，$\omega_u \approx 7.55\times10^9$ rad/s）。按独立极点近似计算得 ≈ 357 fF。
 - PM 还会继续下降，在 5 pF 附近达到约 19° 的最小值；只有当 $C_Y$ 大到不切实际的 ≈ 61 pF，使输出极点成为主极点（dominant pole）时，PM 才会回升到 45°。这一范围与本题无关。
+
+## 评分说明
+
++2：环路增益模型正确，且 $C_{Y,max}$ 在 0.33–0.40 pF 之间。+1：方法正确，因采用较粗糙的近似而得到 0.30–0.45 pF 范围内的数值。0：建模与列式正确，但因计算失误导致结果落在该范围之外。−2（作为事实断言）：声称相位裕度随 $C_Y$ 增大而上升（不存在最大值）、因极点表达式错误得到低于 0.2 pF 或高于 0.6 pF 的 $C_{Y,max}$，或将输出极点误取为 $1/(R_FC_Y)$。即使环路增益模型正确，将大电容一侧的 45° 交点（$C_Y \approx 61$ pF）当作最大值同样给 −2：在 0.37 pF < $C_Y$ < 61 pF 区间内相位裕度低于 45°（5 pF 附近约 19°），而在约 61 pF 以上相位裕度只增不减，因此约 61 pF 是第二个不切实际范围的下界，而非最大值。

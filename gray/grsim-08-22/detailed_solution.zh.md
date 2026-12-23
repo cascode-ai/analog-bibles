@@ -4,13 +4,15 @@
 
 ### 第 1 步 — 偏置点
 
-- **基准支路。** 10 kΩ 电阻向二极管连接的 $Q_2$ 和 $M_2$ 供电：
+取热电压 $V_T = 26\ \mathrm{mV}$。
+
+- **基准支路。** 在基准支路中忽略 $Q_1$ 较小的基极电流（$I_{B1} \approx 3.1\ \mu\mathrm{A}$）并取 $\alpha \approx 1$，10 kΩ 电阻向二极管连接的 $Q_2$ 和 $M_2$ 供电：
 $$
 I_2=\frac{5-V_{BE2}-V_{GS2}}{10\ \mathrm{k\Omega}},\qquad V_{BE2}=V_T\ln\frac{I_2}{I_S},\qquad V_{GS2}=0.6+\sqrt{\frac{2I_2}{(200\ \mu\mathrm{A/V^2})(20)}} .
 $$
-求解得 $I_2=0.325$ mA，$V_{BE2}=0.749$ V，$V_{GS2}=1.003$ V，$Q_1$ 的基极位于 $V_{B1}=1.752$ V。
+求解得 $I_2=0.325$ mA，$V_{BE2}=0.749$ V，$V_{GS2}=1.003$ V，$Q_1$ 的基极位于 $V_{B1}=1.752$ V（计入 $I_{B1}$ 仅使 $V_{B1}$ 降低 $2\ \mathrm{mV}$ 至 $1.750\ \mathrm{V}$，此时 $I_{E2}=0.322\ \mathrm{mA}$）。
 - **$M_1$ 的漏极节点。** $Q_1$ 的发射极位于 $V_{B1}-V_{BE1}=1.004$ V，所以 $R_{L1}$ 中的电流为 $(5-1.004)/1\ \mathrm{k\Omega}=4.00$ mA。$Q_1$ 的发射极电流也流入同一节点，所以 $M_1$ 吸收两者之和：$I_{D1}=I_{R_{L1}}+I_{E1}$。
-- **经 $Q_1$ 和 $Q_3$ 的环路。** $Q_1$ 的集电极电流流过 $R_{L2}$，其下端是 $Q_3$ 的基极：$I_{C1}=(5-V_o-V_{BE3})/10\ \mathrm{k\Omega}-I_{B3}$，且 $I_{C3}\approx V_o/1\ \mathrm{k\Omega}$。$M_1$ 的栅极位于 $V_o$，所以 $V_o=0.6+\sqrt{2I_{D1}/[(200\ \mu\mathrm{A/V^2})(300)]}$。
+- **经 $Q_1$ 和 $Q_3$ 的环路。** $Q_1$ 的集电极电流流过 $R_{L2}$，其下端是 $Q_3$ 的基极：$I_{C1}=(5-V_o-V_{BE3})/10\ \mathrm{k\Omega}-I_{B3}$，且 $I_{C3}=\alpha V_o/1\ \mathrm{k\Omega}\approx V_o/1\ \mathrm{k\Omega}$。$M_1$ 的栅极位于 $V_o$，所以 $V_o=0.6+\sqrt{2I_{D1}/[(200\ \mu\mathrm{A/V^2})(300)]}$。
 
 联立求解：
 
@@ -18,7 +20,7 @@ $$
 |---|---|---|---|---|
 | 0.315 mA | 4.31 mA | 0.979 V | 0.970 mA | 1.757 V |
 
-$Q_1$ 的集电极（1.757 V）略高于其基极（1.752 V），所以 $Q_1$ 处于放大区，但接近饱和。
+工作区校核：$M_1$ 处于饱和区（$V_{DS1}=1.00\ \mathrm{V} > V_{GS1}-V_t=0.379\ \mathrm{V}$）；$Q_1$ 的集电极（$1.757\ \mathrm{V}$）略高于其基极（$1.752\ \mathrm{V}$，精确值 $1.750\ \mathrm{V}$），故 $Q_1$ 处于正向放大区但接近饱和；$Q_3$ 处于正向放大区（$V_{CE3}=4.02\ \mathrm{V}$）；二极管连接的 $Q_2$ 和 $M_2$ 分别处于正向放大区和饱和区。
 
 ### 第 2 步 — 小信号参数
 
@@ -94,10 +96,12 @@ Ii 0 g dc 0 ac 1
 | $R_{\text{in}}$ | 163 Ω | 163 Ω |
 | $R_{\text{out}}$ | 0.60 Ω | 0.60 Ω |
 
+二端口手算环路增益（$183.2$）与 ngspice 精确返回比（$183.95$）之间约 $0.4\%$ 的差异，源于二端口分析把 $R_F$ 并联到 $R_{L3}$ 上作为输出负载（$968\ \Omega$），而在实际开栅返回比测试中 $R_F$ 不流过电流，$Q_3$ 仅看到 $R_{L3}=1\ \mathrm{k}\Omega$。若采用 SPICE 默认温度 $27\,^\circ\mathrm{C}$（$V_T=25.86\ \mathrm{mV}$），所有结果仍在 $0.1\%$ 以内一致（$V_o=0.979\ \mathrm{V}$，$v_o/i_i=-29.84\ \mathrm{k}\Omega$，$T=184.1$，$R_{\text{in}}=162.7\ \Omega$，$R_{\text{out}}=0.602\ \Omega$）。
+
 ### 第 6 步 — 大信号传输特性
 
-![输出电压随输入电流（−200 µA 至 100 µA）变化的曲线：−95 µA 以下恒为 3.80 V，过零输入时 0.979 V 的斜率为 −29.8 kΩ 的直线，在 33 µA 处降到约 0 V，之后按 (1 kΩ)·ii 缓慢上升](/q/grsim-08-22/solution-transfer.zh.svg)
+![输出电压随输入电流（−200 µA 至 100 µA）变化的曲线：−95 µA 以下近乎恒定在 3.80 V，过零输入时 0.979 V 的斜率为 −29.8 kΩ 的直线，在 33 µA 处 Q3 截止时降到 0.033 V，之后按 (1 kΩ)·ii 缓慢上升](/q/grsim-08-22/solution-transfer.zh.svg)
 
-- **线性区**，$-95\ \mu\mathrm{A}\lesssim i_i\lesssim33\ \mu$A：$v_o\approx0.979\ \mathrm{V}-(29.8\ \mathrm{k\Omega})\,i_i$。环路把栅极保持在 $V_{GS1}$ 附近，输入电流流过 30 kΩ 电阻。
-- **正向极限。** $i_i$ 增大时 $v_o$ 下降，直到 $v_o$ 约为 0 V 时 $Q_3$ 截止，此时 $i_i\approx0.98\ \mathrm{V}/30\ \mathrm{k\Omega}=33\ \mu$A。此后输入电流只是经 30 kΩ 电阻和 $R_{L3}$ 流到地，$v_o\approx(1\ \mathrm{k\Omega})\,i_i$，只有几十毫伏。
-- **负向极限。** $i_i$ 变为负值时 $v_o$ 上升，这要求 $Q_1$ 的电流减小。$Q_1$ 截止后，$M_1$ 只吸收 $R_{L1}$ 的电流，$Q_3$ 仅经 10 kΩ 电阻驱动。发射极负载约为 1 kΩ，$v_o\approx(5-V_{BE3})(\beta+1)R_{L3}/[R_{L2}+(\beta+1)R_{L3}]\approx3.8$ V（仿真为 3.80 V）。该值在 $i_i\approx-95\ \mu$A 处达到，输入更负时输出保持不变。
+- **线性区**（$-95\ \mu\mathrm{A} \lesssim i_i \lesssim +33\ \mu\mathrm{A}$）：$v_o \approx 0.979\ \mathrm{V} - (29.8\ \mathrm{k}\Omega)\,i_i$。环路把栅极保持在 $V_{GS1}$ 附近，输入电流流过 30 kΩ 电阻。
+- **正向极限。** $i_i$ 增大到约 $+20\ \mu\mathrm{A}$ 以上时，$Q_1$ 先进入饱和，但负反馈仍使斜率维持在 $-29.8\ \mathrm{k}\Omega$ 附近，直到 $i_i \approx 0.98\ \mathrm{V}/30\ \mathrm{k}\Omega \approx +33\ \mu\mathrm{A}$ 时 $Q_3$ 截止（ngspice 中 $v_o \approx 0.033\ \mathrm{V}$）。截止后，理想输入电流经 30 kΩ 电阻和 $R_{L3}$ 直接流到地，故 $v_o \approx (1\ \mathrm{k}\Omega)\,i_i$，以 $+1\ \mathrm{k}\Omega$ 斜率线性缓升（例如 $i_i = 100\ \mu\mathrm{A}$ 时 $v_o = 0.10\ \mathrm{V}$）。
+- **负向极限。** $i_i$ 变为负值时 $v_o$ 上升，这要求 $Q_1$ 的电流减小。在 $i_i \approx -95\ \mu\mathrm{A}$ 附近 $Q_1$ 截止后，$Q_3$ 仅经 $R_{L2} = 10\ \mathrm{k}\Omega$ 驱动（$i_i < -107\ \mu\mathrm{A}$ 时 $v_g < V_t$，$M_1$ 亦截止）。在 $I_{C3} \approx 3.8\ \mathrm{mA}$ 下 $V_{BE3} \approx 0.81\ \mathrm{V}$，结合 $R_{L3} = 1\ \mathrm{k}\Omega$ 得 $v_o \approx (5 - V_{BE3})(\beta+1)R_{L3}/[R_{L2}+(\beta+1)R_{L3}] \approx (5 - 0.81)/1.10 \approx 3.81\ \mathrm{V}$（ngspice 在 $-95\ \mu\mathrm{A}$ 处为 $3.80\ \mathrm{V}$）。输入更负时，经 $R_F$ 从输出端抽走的附加电流 $|i_i|$ 略微增大 $Q_3$ 发射极负载，使输出仅以约 $0.09\ \mathrm{mV}/\mu\mathrm{A}$ 微弱下降（$-200\ \mu\mathrm{A}$ 时为 $3.79\ \mathrm{V}$）。

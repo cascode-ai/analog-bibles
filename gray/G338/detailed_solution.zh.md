@@ -4,7 +4,7 @@
 
 ### 第 1 步 — 虚地节点方程
 
-理想运放处于负反馈环路中时，差分输入电压为零，输入端不吸取电流。同相输入端接地，因此反相节点为 0 V 的虚地（virtual ground）。两个相等的电阻 $R$ 分别把该节点接到 $V_{\text{in}}$ 和乘法器输出 $Z$；对该节点列 KCL：
+理想运放处于负反馈环路中时，差分输入电压为零，输入端不吸取电流。同相输入端接地，因此反相节点为 $0\ \mathrm{V}$ 的虚地（virtual ground）。两个相等的电阻 $R$ 分别把该节点接到 $V_{\text{in}}$ 和乘法器输出 $Z$；对反相节点列 KCL：
 
 $$
 \frac{V_{\text{in}}-0}{R}+\frac{Z-0}{R}=0\quad\Longrightarrow\quad Z=-V_{\text{in}} .
@@ -20,21 +20,23 @@ $$
 Z=0.1\,XY=0.1\,V_{\text{out}}V_{\text{ref}} .
 $$
 
-与第 1 步的结果相等：
+与第 1 步的结果联立：
 
 $$
 0.1\,V_{\text{out}}V_{\text{ref}}=-V_{\text{in}}\quad\Longrightarrow\quad
-V_{\text{out}}=-\frac{10\,V_{\text{in}}}{V_{\text{ref}}}\qquad(\text{all in volts}).
+V_{\text{out}}=-\frac{10\,V_{\text{in}}}{V_{\text{ref}}},
 $$
 
-该电路是模拟除法器：以 $-10$ V 的比例因子计算 $V_{\text{in}}/V_{\text{ref}}$。$V_{\text{ref}}$ 固定时，直流传输特性 $V_{\text{out}}$–$V_{\text{in}}$ 是一条过原点、斜率为 $-10/V_{\text{ref}}$ 的直线；例如 $V_{\text{ref}}=10$ V 时斜率为 $-1$，$V_{\text{ref}}=1$ V 时斜率为 $-10$。
+其中所有电压均以 $\mathrm{V}$ 为单位（由于乘法器比例常数为 $0.1\ \mathrm{V}^{-1}$，系数 $-10$ 带有 $\mathrm{V}$ 的量纲）。
 
-### 第 3 步 — 负反馈条件
+该电路是模拟除法器：以 $-10\ \mathrm{V}$ 的比例因子计算 $V_{\text{in}}/V_{\text{ref}}$。当 $V_{\text{ref}} > 0$ 固定时，直流传输特性 $V_{\text{out}}$–$V_{\text{in}}$ 是一条过原点、斜率为 $-10/V_{\text{ref}}$ 的直线；例如 $V_{\text{ref}}=10\ \mathrm{V}$ 时斜率为 $-1$，$V_{\text{ref}}=1\ \mathrm{V}$ 时斜率为 $-10$。
 
-第 1 步假设了负反馈，因此需检查环路符号。设 $V_{\text{out}}$ 升高一个小量 $\delta$。乘法器输出升高 $0.1V_{\text{ref}}\,\delta$，经 $R$–$R$ 分压后反相节点升高其一半，即 $0.05V_{\text{ref}}\,\delta$。该节点接运放反相输入端，只有当 $0.05V_{\text{ref}}\,\delta$ 与 $\delta$ 同号时，运放才会使输出下降，从而抵消原来的变化：
+### 第 3 步 — 负反馈条件与工作范围
+
+第 1 步假设了负反馈，因此必须检验环路极性。保持 $V_{\text{in}}$ 不变，设 $V_{\text{out}}$ 升高一个小增量 $\delta$。乘法器输出升高 $0.1\,V_{\text{ref}}\,\delta$，经两个等值电阻 $R$–$R$ 分压后，反相节点升高其一半，即 $0.05\,V_{\text{ref}}\,\delta$。因此返回到反相输入端的反馈系数为 $f = \partial v_-/\partial V_{\text{out}} = 0.05\,V_{\text{ref}}$；若运放具有有限开环增益 $A_0$，则环路增益为 $T = A_0 f = 0.05\,A_0 V_{\text{ref}}$（闭环增益为 $V_{\text{out}}/V_{\text{in}} = -(A_0/2)/(1 + 0.05\,A_0 V_{\text{ref}})$，仅当 $T > 0$ 时在 $A_0 \to \infty$ 极限下收敛到 $-10/V_{\text{ref}}$）。由于该节点接运放反相输入端，只有当 $0.05\,V_{\text{ref}}\,\delta$ 与 $\delta$ 同号时，运放才会压低输出以抵消原扰动：
 
 $$
 V_{\text{ref}}>0 .
 $$
 
-当 $V_{\text{ref}}<0$ 时，乘法器使反馈信号反相，反馈变为正反馈，输出锁定在电源极限，上式不再适用。当 $V_{\text{ref}}\to0^+$ 时，经乘法器的环路增益趋于零，所需输出 $-10V_{\text{in}}/V_{\text{ref}}$ 无限增大，输出饱和。在典型的 $\pm10$ V 信号范围内，$|V_{\text{out}}|\le10$ V 要求 $|V_{\text{in}}|\le V_{\text{ref}}$。
+当 $V_{\text{ref}}<0$ 时，乘法器使反馈信号反相，导致 $T < 0$（正反馈），平衡点不稳定，输出锁定在电源极限，上述除法公式不再适用。当 $V_{\text{ref}}=0$ 时，$Z \equiv 0$，反馈通路断开，运放处于开环状态，任意 $V_{\text{in}}\ne 0$ 均会使输出饱和。当 $V_{\text{ref}}\to0^+$ 时，反馈系数 $0.05\,V_{\text{ref}}$（以及任意有限 $A_0$ 下的环路增益 $T = 0.05\,A_0 V_{\text{ref}}$）趋于零，同时所需输出 $-10\,V_{\text{in}}/V_{\text{ref}}$ 无限增大，输出饱和。在各端口均为典型 $\pm10\ \mathrm{V}$ 信号范围下，保持 $|V_{\text{out}}|\le10\ \mathrm{V}$ 要求 $|V_{\text{in}}|\le V_{\text{ref}}$（且 $0 < V_{\text{ref}} \le 10\ \mathrm{V}$，此时同时满足 $|Z| = |V_{\text{in}}| \le 10\ \mathrm{V}$）。

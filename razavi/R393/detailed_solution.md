@@ -62,7 +62,7 @@ $$\frac{V_{out}}{V_{in}} = \frac{A_0}{\left(1 + \dfrac{g_{22}}{Z_{in}}\right)(1 
 
 **Checks.** For $G_{12} = 0$: $A_0/[(1 + g_{22}/Z_{in})(1 + g_{11}Z_{out}) + A_0g_{21}]$, the usual result with loading. If also $Z_{in} \to \infty$, $Z_{out} \to 0$: $A_0/(1 + A_0g_{21})$, the ideal formula with $\beta = g_{21}$.
 
-The current $I_2$ delivered to the feedback network leaks back as $G_{12}I_2$, flows through $g_{22}$, and changes the loop voltage by $-G_{12}g_{11}g_{22}V_{out}$: effectively the feedback factor becomes $g_{21} - G_{12}g_{11}g_{22}$.
+The output-port current $I_2 = -g_{11}V_{out}$ (equal and opposite to the current $g_{11}V_{out}$ delivered to the feedback network) leaks back to the input as $G_{12}I_2 = -G_{12}g_{11}V_{out}$, flows through $g_{22}$, and changes the loop voltage by $-G_{12}g_{11}g_{22}V_{out}$: effectively the feedback factor becomes $g_{21} - G_{12}g_{11}g_{22}$.
 
 ### Step 6 — When can $G_{12}I_2$ be neglected?
 
@@ -70,29 +70,31 @@ The current $I_2$ delivered to the feedback network leaks back as $G_{12}I_2$, f
 
 $$A_0|G_{12}|\,g_{11}g_{22} \ll \left(1 + \frac{g_{22}}{Z_{in}}\right)(1 + g_{11}Z_{out}) + A_0g_{21}.$$
 
-**A bound valid for any feedback network.** For passive (positive) $g_{11}$, $g_{22}$, $g_{21}$ and positive $Z_{in}$, $Z_{out}$, the product is at least its last term:
+**A bound valid for any feedback network.** For passive (non-negative) $g_{11}$, $g_{22}$, $g_{21}$ and positive $A_0$, $Z_{in}$, $Z_{out}$, we have $A_0g_{21} \ge 0$ and the product is at least its last term:
 
 $$\left(1 + \frac{g_{22}}{Z_{in}}\right)(1 + g_{11}Z_{out}) = 1 + \frac{g_{22}}{Z_{in}} + g_{11}Z_{out} + \frac{g_{11}g_{22}Z_{out}}{Z_{in}} \ge \frac{g_{11}g_{22}Z_{out}}{Z_{in}} .$$
 
-So it suffices that
+If $g_{11} = 0$ or $g_{22} = 0$, the reverse term $A_0G_{12}g_{11}g_{22}$ vanishes identically; otherwise $g_{11}g_{22} > 0$, so it suffices that
 
 $$A_0|G_{12}|\,g_{11}g_{22} \ll \frac{g_{11}g_{22}Z_{out}}{Z_{in}} \quad\Longleftrightarrow\quad |G_{12}| \ll \frac{Z_{out}}{A_0Z_{in}},$$
 
-i.e. $A_0|G_{12}|Z_{in}/Z_{out} \ll 1$; $g_{11}$ and $g_{22}$ cancel, so this holds for **any** feedback network. Physically, $I_2$ is at most of order $A_0V_e/Z_{out}$, so the reverse current $|G_{12}|A_0V_e/Z_{out}$ must be small compared with the normal input current $V_e/Z_{in}$.
+i.e., $A_0|G_{12}|Z_{in}/Z_{out} \ll 1$; $g_{11}$ and $g_{22}$ cancel, so this holds for **any** passive feedback network. Physically, from Step 2, $|I_2| = g_{11}|V_{out}| = A_0|V_e|/(Z_{out} + 1/g_{11}) \le A_0|V_e|/Z_{out}$, so the reverse current $|G_{12}I_2| \le |G_{12}|A_0|V_e|/Z_{out}$ is guaranteed small compared with the normal input current $|V_e|/Z_{in}$.
 
 **Network-dependent alternative.** When the loop gain is large, $A_0g_{21}$ dominates and $|G_{12}| \ll g_{21}/(g_{11}g_{22})$ suffices. For a resistive divider with $R_1$ from the output to the tap and $R_2$ from the tap to ground, $g_{11} = 1/(R_1 + R_2)$, $g_{21} = R_2/(R_1 + R_2)$ and $g_{22} = R_1\parallel R_2$, so
 
-$$\frac{g_{21}}{g_{11}g_{22}} = \frac{R_2/(R_1 + R_2)}{\dfrac{1}{R_1 + R_2}\cdot\dfrac{R_1R_2}{R_1 + R_2}} = \frac{R_1 + R_2}{R_1} = 1 + \frac{R_2}{R_1}.$$
+$$\frac{g_{21}}{g_{11}g_{22}} = \frac{R_2/(R_1 + R_2)}{\dfrac{1}{R_1 + R_2}\cdot\dfrac{R_1R_2}{R_1 + R_2}} = \frac{R_1 + R_2}{R_1} = 1 + \frac{R_2}{R_1},$$
+
+giving $|G_{12}| \ll 1 + R_2/R_1$.
 
 ### Result
 
 $$\frac{V_{out}}{V_{in}} = \frac{A_0}{\left(1 + \dfrac{g_{22}}{Z_{in}}\right)(1 + g_{11}Z_{out}) + A_0g_{21} - A_0G_{12}g_{11}g_{22}}$$
 
-(with $I_2$ defined into the amplifier, $I_2 = -g_{11}V_{out}$). The reverse term is negligible when $A_0|G_{12}|g_{11}g_{22} \ll (1 + g_{22}/Z_{in})(1 + g_{11}Z_{out}) + A_0g_{21}$. Since $(1 + g_{22}/Z_{in})(1 + g_{11}Z_{out}) \ge g_{11}g_{22}Z_{out}/Z_{in}$, a sufficient condition valid for any feedback network is
+(with $I_2$ defined into the amplifier, $I_2 = -g_{11}V_{out}$). The reverse term is negligible when $A_0|G_{12}|g_{11}g_{22} \ll (1 + g_{22}/Z_{in})(1 + g_{11}Z_{out}) + A_0g_{21}$. For passive $g_{11}, g_{21}, g_{22} \ge 0$ and positive $A_0, Z_{in}, Z_{out}$, since $(1 + g_{22}/Z_{in})(1 + g_{11}Z_{out}) + A_0g_{21} \ge g_{11}g_{22}Z_{out}/Z_{in}$, a sufficient condition valid for any feedback network is
 
-$$|G_{12}| \ll \frac{Z_{out}}{A_0Z_{in}} \qquad\left(\text{i.e. } \frac{A_0G_{12}Z_{in}}{Z_{out}} \ll 1\right).$$
+$$|G_{12}| \ll \frac{Z_{out}}{A_0Z_{in}} \qquad\left(\text{i.e., } \frac{A_0|G_{12}|Z_{in}}{Z_{out}} \ll 1\right).$$
 
-**Common mistake.** Inverting the condition to $G_{12} \ll A_0Z_{in}/Z_{out}$. That bound is not sufficient: with $Z_{in} = 1\ \mathrm{M}\Omega$, $Z_{out} = 1\ \mathrm{k}\Omega$, $A_0 = 100$, a 10 k/10 k divider and $G_{12} = 1$, it is satisfied, yet the gain changes by about a factor of two.
+**Common mistake.** Inverting the condition to $|G_{12}| \ll A_0Z_{in}/Z_{out}$. That bound is not sufficient: with $Z_{in} = 1\ \mathrm{M}\Omega$, $Z_{out} = 1\ \mathrm{k}\Omega$, $A_0 = 100$, a $10\ \mathrm{k}\Omega / 10\ \mathrm{k}\Omega$ divider and $G_{12} = 1$, it is satisfied ($1 \ll 10^5$), yet the gain nearly doubles (from $1.96$ to $3.84$).
 
 **Common mistake.** Treating the input-port source as $G_{12}V_{out}$ because of its label in the figure. By definition it is $G_{12}I_2$, with $I_2 = -g_{11}V_{out}$.
 

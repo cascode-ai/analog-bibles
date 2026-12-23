@@ -1,6 +1,6 @@
 # Detailed solution - R661
 
-**Approach.** Write the closed-loop characteristic equation $1 + H_{open}(s) = 0$, solve it for the poles as a function of the gain $K = I_PK_{VCO}/2\pi$, and eliminate $K$ between the real and imaginary parts of the complex poles to obtain the equation of a circle. Then follow the real poles at large gain and check the break-in point and the end points against the figure.
+**Approach.** Write the closed-loop characteristic equation $1 + H_{open}(s) = 0$, solve it for the poles as a function of the gain $K = I_PK_{VCO}/(2\pi)$, and eliminate $K$ between the real and imaginary parts of the complex poles to obtain the equation of a circle. Then follow the real poles at large gain and check the break-in point and the end points against the figure.
 
 ### Step 1 — Characteristic equation
 
@@ -111,7 +111,7 @@ Geometrically, the segment from the origin to $-2/(R_PC_P)$ is a diameter, so by
 
 ### Result
 
-With $K = I_PK_{VCO}/2\pi$, the closed-loop poles satisfy
+With $K = I_PK_{VCO}/(2\pi)$, the closed-loop poles satisfy
 
 $$s^2 + KR_Ps + \frac{K}{C_P} = 0, \qquad \omega_n^2 = \frac{K}{C_P},\quad \zeta = \frac{R_P}{2}\sqrt{KC_P}.$$
 

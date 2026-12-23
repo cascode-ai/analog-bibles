@@ -12,4 +12,4 @@ $$\overline{V_{n,in}^2} = \frac{4kT\gamma}{g_{m1}} + \frac{4kTR_S(g_{m1}-g_{m2})
 
 ## Grading notes
 
-+2: expression equivalent to the reference, including the partial cancellation $(g_{m1} - g_{m2})$ in the $R_S$ term and the gain $g_{m1}R_D(1+g_{m2}R_S)/(1+g_{m1}R_S)$. +1: one coefficient slightly off (e.g., the $R_S$ term given as $4kTR_S$) with the rest right. 0: correct method with two wrong terms. -2 (asserted as fact): $M_2$'s gate read as tied to the output (diode load) or to a fixed bias, $R_D$ and $M_2$ treated as noiseless, or the gain taken as $g_{m1}R_D/(1+g_{m1}R_S)$ with $M_2$ ignored.
++2: expression equivalent to the reference, including the partial cancellation $(g_{m1} - g_{m2})$ in the $R_S$ term and the gain magnitude $g_{m1}R_D(1+g_{m2}R_S)/(1+g_{m1}R_S)$. +1: one coefficient slightly off (e.g., the $R_S$ term given as $4kTR_S$) with the rest right. 0: correct method with two wrong terms. -2 (asserted as fact): $M_2$'s gate read as tied to the output (diode load) or to a fixed bias, $R_D$ and $M_2$ treated as noiseless, or the gain magnitude taken as $g_{m1}R_D/(1+g_{m1}R_S)$ with $M_2$ ignored.

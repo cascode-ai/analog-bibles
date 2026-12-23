@@ -50,10 +50,10 @@ With $\tau_Y = C_Y/g_{m2}$, $\tau_F = R_FC_A = 1$ ns and $\tau_A = C_A/g_{m2} = 
 
 $$D(s) = 1 + (\tau_Y + \tau_F + \tau_A)\,s + \tau_Y\tau_F\,s^2 = \left(1 + \frac{s}{\omega_{p1}}\right)\left(1 + \frac{s}{\omega_{p3}}\right).$$
 
-For $\tau_Y \ll \tau_F$ the roots are widely separated:
+For $\tau_Y \ll \tau_F$ the roots are widely separated. Equating coefficients gives $1/\omega_{p1} + 1/\omega_{p3} = \tau_F + \tau_A + \tau_Y$ and $1/(\omega_{p1}\omega_{p3}) = \tau_Y\tau_F$. Because $1/\omega_{p3} \approx \tau_Y\tau_F/(\tau_F + \tau_A) \approx \tau_Y$ absorbs the $\tau_Y$ term to first order:
 
-- $\omega_{p1} \approx 1/(\tau_F + \tau_A + \tau_Y) \approx 0.99\times10^9$ rad/s, the **dominant pole** (almost independent of $C_Y$);
-- $\omega_{p3} \approx g_{m2}/C_Y$, the **output pole**: $C_Y$ driven by the follower's output resistance $1/g_{m2}$.
+- $\omega_{p1} \approx 1/(\tau_F + \tau_A) = 1/\!\left[(R_F + 1/g_{m2})C_A\right] \approx 0.990\times10^9$ rad/s, the **dominant pole** (physically, at low frequency $C_Y$ acts as an open circuit so $C_A$ sees $R_F + 1/g_{m2}$; the exact root shifts only from $0.9900\times10^9$ to $0.9897\times10^9$ rad/s as $C_Y$ rises from 100 fF to 369 fF);
+- $\omega_{p3} \approx (\tau_F + \tau_A)/(\tau_Y\tau_F) = \left(1 + \frac{1}{g_{m2}R_F}\right)\frac{g_{m2}}{C_Y} = 1.01\,\frac{g_{m2}}{C_Y} \approx \frac{g_{m2}}{C_Y}$, the **output pole**: $C_Y$ driven by the follower's output resistance $1/g_{m2}$.
 
 For $C_Y = 100$ fF, $\omega_{p3} = 1.01\times10^{11}$ rad/s, the crossover is at $7.74\times10^9$ rad/s and PM = 55°. Raising $C_Y$ moves $\omega_{p3}$ down toward the crossover and the margin falls; the largest acceptable $C_Y$ makes PM exactly 45°.
 
@@ -88,7 +88,7 @@ $$
 \begin{aligned}
 \tan^{-1}(7.55/0.99) + \tan^{-1}(0.755) &= 82.53° + 37.05° = 119.58°,\\
 \text{share left for } \omega_{p3} &= 135° - 119.58° = 15.42°,\\
-\omega_{p3} &= \frac{7.55\times10^9}{\tan15.42°} = \frac{7.55\times10^9}{0.2758} = 2.74\times10^{10}\ \mathrm{rad/s},\\
+\omega_{p3} &= \frac{7.55\times10^9}{\tan15.42°} = \frac{7.55\times10^9}{0.2758} \approx 2.738\times10^{10}\ \mathrm{rad/s}\ (\approx 2.74\times10^{10}\ \mathrm{rad/s}),\\
 |T| &= \frac{10}{7.692\times1.2530\times1.0373} = \frac{10}{9.997} = 1.00 .\ \checkmark
 \end{aligned}
 $$
@@ -116,6 +116,8 @@ $$
 $$
 
 $$C_Y = g_{m2}\,\tau_Y = (10\ \mathrm{mS})(36.9\ \mathrm{ps}) = 369\ \mathrm{fF} \approx 0.37\ \mathrm{pF}.$$
+
+(Dropping the coupling term $sC_A/g_{m2}$ altogether gives the independent-pole model with $\omega_{p1} = 1/(R_FC_A) = 10^9$ rad/s, $\omega_X = 10^{10}$ rad/s, and $\omega_{p3} = g_{m2}/C_Y$, which yields $C_Y \approx 357$ fF.)
 
 ### Step 6 — Check the trend (is this really a maximum?)
 

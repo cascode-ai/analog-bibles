@@ -4,7 +4,7 @@
 
 ### 第 1 步 — 为什么压摆期间 X 和 Y（几乎）保持不变
 
-栅漏之间接有 $C_C$ 的 $M_5$ 构成一个密勒积分器（Miller integrator）：$C_C$ 在反相的第二级周围形成局部负反馈环路，$V_X$ 只需变化很小的量来调整 $M_5$ 的电流，而该电流的变化也不大（见第 4 步）。因此与输出端每纳秒数伏的变化相比，$dV_X/dt$ 可以忽略。X 没有其他电容，所以 X 处任何电流失衡都必须流过 $C_C$；Y 处也是如此。于是从输出端经 $C_C$ 流向 X 的电流为
+栅漏之间接有 $C_C$ 的 $M_5$ 构成一个密勒积分器（Miller integrator）：$C_C$ 在反相的第二级周围形成局部负反馈环路，$V_X$ 只需轻微移动以设定 $M_5$ 的稳态压摆电流（相对 1 mA 偏置变化不大，见第 4 步），在线性斜坡期间几乎保持恒定。因此 $|dV_X/dt| \ll |dV_{out1}/dt|$。忽略 X 处的晶体管寄生电容，X 处任何电流失衡都必须流过 $C_C$；Y 处也是如此。于是从输出端经 $C_C$ 流向 X 的电流为
 
 $$i_{C1} = C_C\frac{d(V_{out1} - V_X)}{dt} \approx C_C\frac{dV_{out1}}{dt}.$$
 
@@ -37,32 +37,32 @@ $$C_C\frac{d(V_Y - V_{out2})}{dt} = \frac{I_{SS}}{2} \quad\Longrightarrow\quad \
 
 每个输出：
 
-$$SR = \frac{I_{SS}/2}{C_C} = \frac{0.125\ \mathrm{mA}}{0.9\ \mathrm{pF}} = 0.139\times10^9\ \mathrm{V/s} = 0.139\ \mathrm{V/ns} \approx 139\ \mathrm{V/\mu s}.$$
+$$SR = \frac{I_{SS}/2}{C_C} = \frac{0.125\ \mathrm{mA}}{0.9\ \mathrm{pF}} \approx 0.139\times10^9\ \mathrm{V/s} = 0.139\ \mathrm{V/ns} = 139\ \mathrm{V/\mu s}.$$
 
-两个输出反向变化，因此差分输出的压摆速度是其两倍：
+两个输出反向变化，因此差分输出 $V_{out1} - V_{out2}$ 的压摆速度是其两倍：
 
-$$SR_{diff} = 2\times0.139\ \mathrm{V/ns} = 0.278\ \mathrm{V/ns} \approx 278\ \mathrm{V/\mu s} \;\left(= \frac{I_{SS}}{C_C}\right).$$
+$$SR_{diff} = 2\cdot SR = \frac{I_{SS}}{C_C} = \frac{0.25\ \mathrm{mA}}{0.9\ \mathrm{pF}} \approx 0.278\ \mathrm{V/ns} = 278\ \mathrm{V/\mu s}.$$
 
 ### 第 4 步 — 输出级够快吗？
 
-当输出以 $SR = 0.139$ V/ns 的斜率变化时，第二级必须为 $C_L$ 和 $C_C$ 提供电流：
+当输出以 $SR \approx 0.139$ V/ns（未舍入为 $0.1389$ V/ns）的斜率变化时，第二级必须为 $C_L$ 和 $C_C$ 提供电流：
 
 $$
 \begin{aligned}
-C_L\cdot SR &= (1\ \mathrm{pF})(0.139\ \mathrm{V/ns}) = 0.139\ \mathrm{mA},\\
-C_C\cdot SR &= (0.9\ \mathrm{pF})(0.139\ \mathrm{V/ns}) = 0.125\ \mathrm{mA}\ (= I_{SS}/2),\\
-\text{total} &= 0.264\ \mathrm{mA}.
+C_L\cdot SR &= (1\ \mathrm{pF})(0.1389\ \mathrm{V/ns}) \approx 0.139\ \mathrm{mA},\\
+C_C\cdot SR &= \frac{I_{SS}}{2} = 0.125\ \mathrm{mA},\\
+\text{总计} &\approx 0.264\ \mathrm{mA}.
 \end{aligned}
 $$
 
-- **上升的输出**（$V_{out1}$）：$M_5$ 流过 $1 + 0.264 = 1.26$ mA，而 $M_7$ 吸收 1 mA；其栅极（X）略微下降以提供这一电流。
-- **下降的输出**（$V_{out2}$）：$M_6$ 的电流减小到 $1 - 0.264 = 0.74$ mA，而 $M_8$ 仍吸收 1 mA，因此 $M_6$ 保持导通。（输出级单独下拉输出的速率最高可达 $1\ \mathrm{mA}/(C_L + C_C) = 0.53$ V/ns。）
+- **上升的输出**（$V_{out1}$）：$M_5$ 流过 $1 + 0.264 = 1.264\ \mathrm{mA} \approx 1.26$ mA，而 $M_7$ 吸收 1 mA；其栅极（X）略微下降以提供这一电流。
+- **下降的输出**（$V_{out2}$）：$M_6$ 的电流减小到 $1 - 0.264 = 0.736\ \mathrm{mA} \approx 0.74$ mA，而 $M_8$ 仍吸收 1 mA，因此 $M_6$ 保持导通。（输出级单独下拉输出的速率最高可达 $1\ \mathrm{mA}/(C_L + C_C) \approx 0.53$ V/ns。）
 
 因此压摆率由第一级和 $C_C$ 决定。
 
 ### 结果
 
-$$SR = \frac{I_{SS}/2}{C_C} = \frac{0.125\ \mathrm{mA}}{0.9\ \mathrm{pF}} \approx 0.14\ \mathrm{V/ns}\ (139\ \mathrm{V/\mu s})\ \text{at each output},$$
+$$SR = \frac{I_{SS}/2}{C_C} = \frac{0.125\ \mathrm{mA}}{0.9\ \mathrm{pF}} \approx 0.14\ \mathrm{V/ns}\ (139\ \mathrm{V/\mu s})\quad\text{（每个输出端）},$$
 
 即差分输出 $V_{out1} - V_{out2}$ 的压摆率 ≈ 0.28 V/ns（278 V/µs）。偏置电流为 1 mA 的输出级不构成限制。
 

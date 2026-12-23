@@ -73,7 +73,7 @@ $$a = R_XC_C + R_L(C_L + C_C) + g_{m5}R_XR_LC_C = R_X(1 + g_{m5}R_L)C_C + R_L(C_
 $$
 \begin{aligned}
 \omega_{p1} &\approx \frac{1}{R_X(1 + g_{m5}R_L)C_C + R_L(C_C + C_L)} \approx \frac{1}{g_{m5}R_L\,R_XC_C},\\
-\omega_{p2} &\approx \frac{R_X(1 + g_{m5}R_L)C_C + R_L(C_C + C_L)}{R_XR_LC_CC_L} \approx \frac{g_{m5}}{C_L}\quad(\text{for } g_{m5}R_L \gg 1).
+\omega_{p2} &\approx \frac{R_X(1 + g_{m5}R_L)C_C + R_L(C_C + C_L)}{R_XR_LC_CC_L} \approx \frac{g_{m5}}{C_L}\quad\text{（当 } g_{m5}R_L \gg 1\text{ 时）}.
 \end{aligned}
 $$
 
@@ -117,7 +117,7 @@ $$\omega_{p1} \approx \frac1a = \frac{1}{273.2\ \mathrm{ns}} = 3.66\times10^6\ \
 
 **次极点：**
 
-$$\omega_{p2} \approx \frac ab = \frac{273.2\times10^{-9}}{8.0\times10^{-17}}\ \mathrm{rad/s} = 3.41\times10^9\ \mathrm{rad/s}\quad(\approx 0.54\ \mathrm{GHz}),$$
+$$\omega_{p2} \approx \frac ab = \frac{273.2\times10^{-9}}{8.0\times10^{-17}}\ \mathrm{rad/s} = 3.415\times10^9\ \mathrm{rad/s}\quad\text{（精确根为 } 3.41\times10^9\ \mathrm{rad/s} \approx 0.54\ \mathrm{GHz}\text{）},$$
 
 比估计值 $g_{m5}/C_L = 3.04\times10^9$ rad/s 高约 12 %，因为 $g_{m5}R_L \approx 10$ 并不远大于 1。
 
@@ -135,13 +135,13 @@ RHP 零点在使幅值上升的同时带来相位**滞后** $-\tan^{-1}(\omega/\
 
 $$\frac{\omega_u}{\omega_z} \approx \frac{g_{m1}/C_C}{g_{m5}/C_C} = \frac{g_{m1}}{g_{m5}} \approx 0.6,$$
 
-它与 $C_C$ 无关，因此无论 $C_C$ 取何值，零点都要消耗大约 $\tan^{-1}(0.6) \approx 30°$（$C_C = 0.9$ pF 时为 28°，此时 $\omega_u/\omega_z = 0.54$）。由第 2 步含零点的完整传递函数可得：
+它与 $C_C$ 无关，因此无论 $C_C$ 取何值，零点都要消耗大约 $\tan^{-1}(0.6) \approx 31°$（$C_C = 0.9$ pF 时为 28°，此时 $\omega_u/\omega_z = 0.54$）。由第 2 步含零点的完整传递函数可得：
 
 | $C_C$（单个电容） | 0.5 pF | 0.9 pF | 2 pF | 5 pF | 24 pF | 100 pF |
 |---|---|---|---|---|---|---|
 | PM | 27° | 34° | 43° | 51° | 56° | 57° |
 
-$C_C = 0.9$ pF 时实际裕度只有约 34°（交点为 $1.81\times10^9$ rad/s）；$C_C$ 很大时，交点趋近零点，裕度在 57° 附近饱和：**在这里仅用单个电容无法达到 60°。**
+$C_C = 0.9$ pF 时实际裕度只有约 34°（交点为 $1.81\times10^9$ rad/s）；当 $C_C \to \infty$ 时，$\omega_u$ 与 $\omega_z$ 均按 $1/C_C$ 下降，二者之比趋于 $\omega_u/\omega_z \to 0.65$（仅零点就消耗 $\tan^{-1}(0.646) \approx 33°$），裕度在 57° 附近饱和：**在这里仅用单个电容无法达到 60°。**
 
 **解决办法：调零电阻。** 将 $R_z$ 与 $C_C$ 串联后，前馈导纳变为 $sC_C/(1 + sR_zC_C)$，零点移到
 

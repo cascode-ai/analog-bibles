@@ -4,7 +4,7 @@
 
 ### 第 1 步 — 两个漏极电流之比
 
-两个器件完全相同（$I_0$ 相同），并共用源极节点 P，因此
+两个器件完全相同（$I_0$ 相同），并共用一个源极节点（记为 $P$），因此
 
 $$\frac{I_{D1}}{I_{D2}} = \frac{I_0\exp[V_{GS1}/(\zeta V_T)]}{I_0\exp[V_{GS2}/(\zeta V_T)]} = \exp\!\left(\frac{V_{GS1} - V_{GS2}}{\zeta V_T}\right) = \exp\!\left(\frac{V_{G1} - V_{G2}}{\zeta V_T}\right) = e^{V_{in}/(\zeta V_T)},$$
 
@@ -12,7 +12,7 @@ $$\frac{I_{D1}}{I_{D2}} = \frac{I_0\exp[V_{GS1}/(\zeta V_T)]}{I_0\exp[V_{GS2}/(\
 
 ### 第 2 步 — 利用尾电流约束求各管电流
 
-在 P 点应用基尔霍夫电流定律（KCL）得 $I_{D1} + I_{D2} = I_{SS}$，且 $I_{D1} = rI_{D2}$：
+在节点 $P$ 应用基尔霍夫电流定律（KCL）得 $I_{D1} + I_{D2} = I_{SS}$，且 $I_{D1} = rI_{D2}$：
 
 $$
 \begin{aligned}
@@ -54,13 +54,13 @@ $$\Delta I \approx I_{SS}\left[\left(\frac u2 - \frac{u^3}{32}\right)\cos\omega 
 
 $$
 \begin{aligned}
-\text{fundamental:}&\quad I_{SS}\left(\frac{V_m}{2\zeta V_T} - \frac{V_m^3}{32\zeta^3V_T^3}\right) \approx \frac{I_{SS}V_m}{2\zeta V_T},\\
-\text{3rd harmonic:}&\quad \frac{I_{SS}V_m^3}{96\,\zeta^3V_T^3}\quad(\text{opposite in sign to the fundamental: compression}),\\
+\text{基波：}&\quad I_{SS}\left(\frac{V_m}{2\zeta V_T} - \frac{V_m^3}{32\,\zeta^3V_T^3}\right) \approx \frac{I_{SS}V_m}{2\zeta V_T},\\
+\text{三次谐波：}&\quad \frac{I_{SS}V_m^3}{96\,\zeta^3V_T^3}\quad(\text{与基波反号：增益压缩}),\\
 \mathrm{HD3}&= \frac{u^3/96}{u/2} = \frac{u^2}{48} = \frac{V_m^2}{48\,\zeta^2V_T^2}.
 \end{aligned}
 $$
 
-五次谐波来自 $2z^5/15$，利用 $\cos^5\theta = (10\cos\theta + 5\cos3\theta + \cos5\theta)/16$，可得其为 $I_{SS}u^5/3840$，在 $u \ll 1$ 时可以忽略。
+五次谐波来自 $2z^5/15$，利用 $\cos^5\theta = (10\cos\theta + 5\cos3\theta + \cos5\theta)/16$，可得其幅度为 $I_{SS}u^5/3840 = I_{SS}V_m^5/(3840\,\zeta^5V_T^5)$，在 $u \ll 1$ 时可以忽略。
 
 ### 第 6 步 — 验证与比较
 
@@ -70,13 +70,14 @@ $$
 
 ### 结果
 
-$$I_{D1} - I_{D2} = I_{SS}\tanh\frac{V_{in}}{2\zeta V_T},$$
+$$I_{D1} - I_{D2} = I_{SS}\tanh\frac{V_{in}}{2\zeta V_T} = 2I\tanh\frac{V_{in}}{2\zeta V_T},$$
 
-这由 $I_{D1}/I_{D2} = e^{V_{in}/(\zeta V_T)}$ 和 $I_{D1} + I_{D2} = I_{SS}$ 得出。对于 $V_{in} = V_m\cos\omega t$，且 $u = V_m/(\zeta V_T) \ll 1$，只出现奇次谐波：
+这由 $I_{D1}/I_{D2} = e^{V_{in}/(\zeta V_T)}$ 和 $I_{D1} + I_{D2} = I_{SS} = 2I$ 得出。对于 $V_{in} = V_m\cos\omega t$，且 $u = V_m/(\zeta V_T) \ll 1$，只出现奇次谐波：
 
-- 基波：$\dfrac{I_{SS}V_m}{2\zeta V_T}$（再减去一个小的压缩量 $\dfrac{I_{SS}V_m^3}{32\zeta^3V_T^3}$）；
-- 三次谐波：$\dfrac{I_{SS}V_m^3}{96\,\zeta^3V_T^3}$；
-- $\mathrm{HD3} = \dfrac{V_m^2}{48\,\zeta^2V_T^2}$；没有二次谐波（second harmonic）。
+- 基波：$\dfrac{I_{SS}V_m}{2\zeta V_T} - \dfrac{I_{SS}V_m^3}{32\,\zeta^3V_T^3} \approx \dfrac{I_{SS}V_m}{2\zeta V_T} = \dfrac{IV_m}{\zeta V_T}$（三次压缩项为 $\dfrac{I_{SS}V_m^3}{32\,\zeta^3V_T^3} = \dfrac{IV_m^3}{16\,\zeta^3V_T^3}$）；
+- 三次谐波：$\dfrac{I_{SS}V_m^3}{96\,\zeta^3V_T^3} = \dfrac{IV_m^3}{48\,\zeta^3V_T^3}$（与基波反号）；
+- 五次谐波：$\dfrac{I_{SS}V_m^5}{3840\,\zeta^5V_T^5} = \dfrac{IV_m^5}{1920\,\zeta^5V_T^5}$（$u \ll 1$ 时可忽略）；
+- $\mathrm{HD3} = \dfrac{V_m^2}{48\,\zeta^2V_T^2}$；没有偶次谐波（even harmonics）。
 
 **常见错误。** 把 $V_{in}/(\zeta V_T)$ 当作 $\tanh$ 的自变量（忘记了对称拆分指数时产生的因子 2），这会使 HD3 大四倍，成为 $V_m^2/(12\zeta^2V_T^2)$。
 

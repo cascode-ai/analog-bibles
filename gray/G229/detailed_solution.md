@@ -1,41 +1,69 @@
 # Detailed solution - G229
 
-For a small step the stage is linear, so the output follows its step response. Use the zero-value time constants to find the dominant pole, approximate the stage as single-pole, and read the 10–90% rise time and the waveform from that exponential.
+For a small step input the stage operates linearly, so the output follows its small-signal step response. Use the method of zero-value time constants (ZVTC) to find the dominant time constant, verify single-pole dominance against the exact transfer function, and then compute the 10–90% rise time and the 0–300 ns output waveform.
 
-### Step 1 — Gain and dominant time constant
+### Step 1 — Small-signal parameters, gain, and dominant time constant
 
-From the square law, $g_m=\sqrt{2k_n'(W/L)I_D}=\sqrt{2(60\ \mu\mathrm{A/V^2})(62.5)(0.5\ \mathrm{mA})}=1.936$ mA/V, so the low-frequency gain is $A_0=-g_mR_L=-38.7$. The capacitances are $C_{gs}=\tfrac23(100)(1.6)(0.7\ \mathrm{fF})=74.7$ fF and $C_{gd}=14$ fF.
-
-The resistance seen by $C_{gs}$ is $R_S$; the resistance seen by $C_{gd}$ includes the Miller term, $R_S+R_L+g_mR_LR_S=417\ \mathrm{k\Omega}$. Therefore
+Under the square-law model in saturation with $W/L_{\text{eff}} = (100\ \mu\mathrm{m})/(1.6\ \mu\mathrm{m}) = 62.5$, the transconductance and overdrive voltage are
 
 $$
-T_0=(10\ \mathrm{k\Omega})(74.7\ \mathrm{fF})+(417\ \mathrm{k\Omega})(14\ \mathrm{fF})=0.75\ \mathrm{ns}+5.84\ \mathrm{ns}=6.59\ \mathrm{ns}.
+g_m = \sqrt{2 k_n' \frac{W}{L_{\text{eff}}} I_D} = \sqrt{2(60\ \mu\mathrm{A/V^2})(62.5)(0.5\ \mathrm{mA})} = 1.936\ \mathrm{mA/V}, \qquad V_{OV} = \frac{2 I_D}{g_m} = 0.516\ \mathrm{V}.
 $$
 
-The exact transfer function is $A_0(1-sC_{gd}/g_m)/(1+b_1s+b_2s^2)$ with $b_1=T_0$ and $b_2=R_SR_LC_{gs}C_{gd}=2.09\times10^{-19}\ \mathrm{s^2}$. Its poles are at $-1.53\times10^{8}$ and $-3.14\times10^{10}$ rad/s, a factor of 200 apart, and the right-half-plane zero is at $g_m/C_{gd}=1.38\times10^{11}$ rad/s. A single pole with $\tau=T_0$ therefore describes the response well.
+Since $\lambda = 0$, the transistor output resistance is $r_o \to \infty$, so the drain load is simply $R_L = 20\ \mathrm{k\Omega}$ and the low-frequency voltage gain is
+
+$$
+A_0 = -g_m R_L = -(1.9365\ \mathrm{mA/V})(20\ \mathrm{k\Omega}) = -38.73 \approx -38.7.
+$$
+
+Because $C_{sb} = C_{db} = 0$, only $C_{gs}$ and $C_{gd}$ appear in the high-frequency small-signal model:
+
+$$
+C_{gs} = \tfrac{2}{3} W L_{\text{eff}} C_{ox} = \tfrac{2}{3}(100\ \mu\mathrm{m})(1.6\ \mu\mathrm{m})(0.7\ \mathrm{fF/\mu m^2}) = 74.67\ \mathrm{fF} \approx 74.7\ \mathrm{fF}, \qquad C_{gd} = 14\ \mathrm{fF}.
+$$
+
+With the input source zeroed ($v_i = 0$), the zero-value resistance seen by $C_{gs}$ (with $C_{gd} = 0$) is $R_{gs0} = R_S = 10\ \mathrm{k\Omega}$. The zero-value resistance seen by $C_{gd}$ (with $C_{gs} = 0$) includes the Miller amplification term:
+
+$$
+R_{gd0} = R_S + R_L + g_m R_L R_S = 10\ \mathrm{k\Omega} + 20\ \mathrm{k\Omega} + (1.9365\ \mathrm{mA/V})(20\ \mathrm{k\Omega})(10\ \mathrm{k\Omega}) = 417.3\ \mathrm{k\Omega} \approx 417\ \mathrm{k\Omega}.
+$$
+
+Summing the zero-value time constants using unrounded intermediate values yields
+
+$$
+T_0 = R_{gs0} C_{gs} + R_{gd0} C_{gd} = (10\ \mathrm{k\Omega})(74.67\ \mathrm{fF}) + (417.3\ \mathrm{k\Omega})(14\ \mathrm{fF}) = 0.747\ \mathrm{ns} + 5.842\ \mathrm{ns} = 6.59\ \mathrm{ns}.
+$$
+
+Writing KCL at the gate and drain nodes gives the exact transfer function
+
+$$
+H(s) = \frac{V_o(s)}{V_i(s)} = \frac{A_0\,(1 - s C_{gd}/g_m)}{1 + b_1 s + b_2 s^2},
+$$
+
+with $b_1 = T_0 = 6.589\ \mathrm{ns}$ and $b_2 = R_S R_L C_{gs} C_{gd} = 2.09\times 10^{-19}\ \mathrm{s^2}$. Its poles lie at $p_1 = -1.525\times 10^8\ \mathrm{rad/s}$ ($\approx -1.53\times 10^8\ \mathrm{rad/s}$) and $p_2 = -3.136\times 10^{10}\ \mathrm{rad/s}$ ($\approx -3.14\times 10^{10}\ \mathrm{rad/s}$), separated by a factor of $206$ ($> 200$), while the right-half-plane zero is at $z = g_m/C_{gd} = +1.38\times 10^{11}\ \mathrm{rad/s}$. A single dominant pole with $\tau = T_0 = 6.59\ \mathrm{ns}$ therefore describes the step response accurately.
 
 ### Step 2 — 10–90% rise time
 
-For a single pole the step response is $v_o(t)=A_0V_{\text{step}}(1-e^{-t/\tau})$. It reaches 10% of the final value at $t_{10}=\tau\ln(1/0.9)=0.105\tau$ and 90% at $t_{90}=\tau\ln10=2.303\tau$, so
+For a single dominant pole, the step response to an input step $V_{\text{step}}$ is $v_o(t) = A_0 V_{\text{step}}(1 - e^{-t/\tau})$. It reaches $10\%$ of its final value at $t_{10} = \tau\ln(1/0.9) = 0.1054\,\tau = 0.694\ \mathrm{ns}$ ($\approx 0.69\ \mathrm{ns}$) and $90\%$ at $t_{90} = \tau\ln 10 = 2.303\,\tau = 15.17\ \mathrm{ns}$ ($\approx 15.2\ \mathrm{ns}$), so
 
 $$
-t_r=t_{90}-t_{10}=\tau\ln9=2.2\tau=2.2(6.59\ \mathrm{ns})=14.5\ \mathrm{ns}.
+t_r = t_{90} - t_{10} = \tau\ln 9 \approx 2.197\,(6.589\ \mathrm{ns}) = 14.48\ \mathrm{ns} \approx 14.5\ \mathrm{ns}
 $$
 
-Equivalently, $t_r=0.35/f_{-3\mathrm{dB}}$ with $f_{-3\mathrm{dB}}=1/(2\pi T_0)=24.2$ MHz. The exact two-pole response gives 14.4 ns.
+(commonly approximated as $2.2\,\tau \approx 14.5\ \mathrm{ns}$). Equivalently, $t_r \approx 0.35/f_{-3\mathrm{dB}}$ with $f_{-3\mathrm{dB}} = 1/(2\pi T_0) = 24.2\ \mathrm{MHz}$ (the exact $-3\text{-dB}$ bandwidth is $24.3\ \mathrm{MHz}$). Solving the exact two-pole, one-zero step response gives $t_{10} = 0.730\ \mathrm{ns}$, $t_{90} = 15.14\ \mathrm{ns}$, and $t_r = 14.4\ \mathrm{ns}$, within $0.5\%$ of the single-pole estimate.
 
 ### Step 3 — Output waveform for a 1-mV step
 
-The stage inverts, so the output falls toward $-38.7$ mV:
+Because $V_{\text{step}} = 1\ \mathrm{mV} \ll V_{OV} = 516\ \mathrm{mV}$, the small-signal linear approximation holds to within $0.1\%$. The stage inverts, so $v_o(t)$ falls exponentially from $0$ toward $-38.7\ \mathrm{mV}$:
 
 $$
-v_o(t)\approx-38.7\ \mathrm{mV}\left(1-e^{-t/6.59\ \mathrm{ns}}\right).
+v_o(t) \approx -38.7\ \mathrm{mV}\left(1 - e^{-t/6.59\ \mathrm{ns}}\right).
 $$
 
-| $t$ (ns) | 5 | 10 | 15.2 | 20 | 30 | 300 |
-|---|---|---|---|---|---|---|
-| $v_o$ (mV) | −20.6 | −30.2 | −34.9 | −36.9 | −38.3 | −38.7 |
+| $t$ (ns) | 0.694 | 5 | 10 | 15.2 | 20 | 30 | 300 |
+|---|---|---|---|---|---|---|---|
+| $v_o$ (mV) | −3.87 | −20.6 | −30.2 | −34.9 | −36.9 | −38.3 | −38.7 |
 
-![Output voltage falling exponentially from 0 to −38.7 mV with 10% and 90% points marked](/q/G229/solution-waveform.svg)
+![Output voltage falling exponentially from 0 to −38.7 mV over 0–300 ns for a 1-mV step input, with a 0–35 ns inset showing the 10% (0.69 ns) and 90% (15.2 ns) points, tr ≈ 14.5 ns, and 1% settling at 30.3 ns](/q/G229/solution-waveform.svg)
 
-The output is within 1% of its final value after about 30 ns and stays flat at −38.7 mV for the rest of the 300-ns window. The right-half-plane zero lets $C_{gd}$ feed the step forward to the output; in the exact response this produces a positive overshoot at $t=0^+$ of only about 3 µV, invisible on this scale.
+The output settles within $1\%$ of its final value after $t = T_0\ln 100 = 30.3\ \mathrm{ns}$ ($\approx 30\ \mathrm{ns}$) and remains flat at $-38.7\ \mathrm{mV}$ for the rest of the $300\text{-ns}$ window. Because $H(s)$ is strictly proper ($R_S > 0$ limits the initial current into $C_{gs}$ and $C_{gd}$), $v_o(0^+) = 0$ with no instantaneous jump; instead, the right-half-plane zero produces a positive initial slope $\left.dv_o/dt\right|_{0^+} = V_{\text{step}}/(R_S C_{gs}) = +1.34\times 10^6\ \mathrm{V/s}$ that yields a tiny positive excursion peaking at only $+4.2\ \mu\mathrm{V}$ around $t \approx 6.5\ \mathrm{ps}$ (crossing back through zero at $t \approx 13\ \mathrm{ps}$), invisible on this scale.

@@ -42,7 +42,7 @@ If the source of $M_6$ sits at $V_t+V_{ov}$ instead of ground, the stack nodes a
 
 The input branch, carrying $I_{IN}$ from the top, is the stack $M_8$, $M_7$, $M_6$ placed on a replica of the output branch: $M_C$, $M_B$, $M_A$ (top to bottom, all $W/L$). The source of $M_6$ connects to the drain of $M_C$, and that node drives the gates of $M_A$ and $M_1$. The drain of $M_6$ drives the gates of $M_B$ and $M_2$. The drain of $M_7$ drives the gates of $M_C$ and $M_3$. The output is the drain of $M_3$.
 
-<!-- diagram: diagram-01.cir -->
+![Double-cascode current mirror biased by the M6–M8 stack](/q/G083/solution-01.svg)
 
 The replica branch acts as one diode: its top node feeds back to the gate of $M_A$, which sets $V_{GS}=V_t+V_{ov}$ for $I_{IN}$. Its internal nodes settle at $V_{ov}$ and $2V_{ov}$, as in the output branch. A level-1 simulation with $V_t=0.6$ V and $V_{ov}=0.2$ V gives the node voltages 0.2, 0.4, 0.8, 1.0, 1.2 and 2.0 V exactly as predicted. $M_C$ has its drain at $V_t+V_{ov}$ and its source at $2V_{ov}$, so $V_{DS,C}=V_t-V_{ov}$. It stays saturated only if $V_t\ge2V_{ov}$.
 

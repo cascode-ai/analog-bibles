@@ -6,17 +6,17 @@
 
 令 $1\,\mathrm{LSB}=V_{REF}/16$，码字为 $k=4m+n$（$m=2b_0+b_1$，$n=2b_2+b_3$，取值均为 0–3）：
 
-- 参考电压为 $0.75V_{REF}$ 的 MSB 子 DAC：$(m/4)(0.75V_{REF})=0.75(4m)=3m$ LSB。
-- 参考电压为 $1.25V_{REF}$、再除以 4 的 LSB 子 DAC：$(n/4)(1.25V_{REF})/4=1.25n$ LSB。
+- 参考电压为 $0.75V_{REF}$ 的 MSB 子 DAC：$\frac{m}{4}(0.75V_{REF})=0.75(4m)\frac{V_{REF}}{16}=3m\,\mathrm{LSB}$。
+- 参考电压为 $1.25V_{REF}$、再除以 4 的 LSB 子 DAC：$\frac{1}{4}\cdot\frac{n}{4}(1.25V_{REF})=1.25n\cdot\frac{V_{REF}}{16}=1.25n\,\mathrm{LSB}$。
 
 $$
-v_{OUT}=3m+1.25n\ \mathrm{LSB},\qquad v_{OUT,ideal}=4m+n\ \mathrm{LSB}.
+v_{OUT}=(3m+1.25n)\,\mathrm{LSB},\qquad v_{OUT,ideal}=(4m+n)\,\mathrm{LSB}.
 $$
 
 ### 第 2 步 — INL
 
 $$
-\mathrm{INL}=v_{OUT}-v_{OUT,ideal}=-m+0.25\,n\ \mathrm{LSB}.
+\mathrm{INL}=v_{OUT}-v_{OUT,ideal}=(-m+0.25\,n)\,\mathrm{LSB}.
 $$
 
 它在 $m=0$、$n=3$（码字 0011）时最大，为 $+0.75$ LSB；在 $m=3$、$n=0$（码字 1100）时最小，为 $-3$ LSB。因此 $+\mathrm{INL}=+0.75$ LSB，$-\mathrm{INL}=-3$ LSB。
@@ -25,8 +25,8 @@ $$
 
 $$
 \begin{aligned}
-\text{inside a group }(n\to n+1):&\quad 1.25\ \mathrm{LSB},\quad \mathrm{DNL}=+0.25\ \mathrm{LSB},\\
-\text{group transition }(n=3\to0,\ m\to m+1):&\quad 3-3(1.25)=-0.75\ \mathrm{LSB},\quad \mathrm{DNL}=-1.75\ \mathrm{LSB}.
+\text{组内 }(n\to n+1):&\quad \Delta v=1.25\,\mathrm{LSB},\quad \mathrm{DNL}=+0.25\,\mathrm{LSB},\\
+\text{组间跳变 }(n=3\to 0,\ m\to m+1):&\quad \Delta v=3(m+1)-[3m+3(1.25)]=-0.75\,\mathrm{LSB},\quad \mathrm{DNL}=-1.75\,\mathrm{LSB}.
 \end{aligned}
 $$
 

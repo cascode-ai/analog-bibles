@@ -6,7 +6,7 @@
 
 - **$M_1$:** a current $g_{m1}(v_{in} - v_S)$ from the output to S, with its channel noise $I_{n1}$ ($\overline{I_{n1}^2} = 4kT\gamma g_{m1}$) in parallel.
 - **$R_S$:** from S to ground, with its Norton noise $I_{nS}$ ($\overline{I_{nS}^2} = 4kT/R_S$) flowing from S to ground.
-- **$M_2$** (source at ac ground, gate at S, $\lambda = 0$): it delivers $g_{m2}v_{sg2} = g_{m2}(0 - v_S) = -g_{m2}v_S$ into the output, and its noise $I_{n2}$ ($\overline{I_{n2}^2} = 4kT\gamma g_{m2}$) also flows into the output. Its gate draws no current from S.
+- **$M_2$** (source at ac ground, gate at S, $\lambda = 0$): it delivers $g_{m2}v_{sg2} = g_{m2}(0 - v_S) = -g_{m2}v_S$ into the output (equivalently, it draws $g_{m2}v_S$ from the output to ac ground, as shown in the small-signal diagram), and its noise $I_{n2}$ ($\overline{I_{n2}^2} = 4kT\gamma g_{m2}$) also flows into the output. Its gate draws no current from S.
 - **$R_D$:** from the output to ac ground, with its Norton noise $I_{nD}$ ($\overline{I_{nD}^2} = 4kT/R_D$) flowing from $V_{DD}$ into the output.
 
 <!-- diagram: diagram-01.cir -->
@@ -59,7 +59,7 @@ $$
 
 $$A_v = \frac{v_{out}}{v_{in}} = -\rho\,g_{m1}R_D = -g_{m1}R_D\,\frac{1 + g_{m2}R_S}{1 + g_{m1}R_S}.$$
 
-For $g_{m2} = 0$ this is the degenerated gain $g_{m1}R_D/(1 + g_{m1}R_S)$; $M_2$ multiplies it by $1 + g_{m2}R_S$, and for $g_{m2} = g_{m1}$ the degeneration is cancelled completely, $A_v = -g_{m1}R_D$.
+For $g_{m2} = 0$ this reduces to the degenerated gain $-g_{m1}R_D/(1 + g_{m1}R_S)$; $M_2$ multiplies it by $1 + g_{m2}R_S$, and for $g_{m2} = g_{m1}$ the degeneration is cancelled completely, $A_v = -g_{m1}R_D$.
 
 ### Step 5 — Referring each noise source to the input
 
@@ -98,4 +98,4 @@ with gain $A_v = -g_{m1}R_D\,\dfrac{1 + g_{m2}R_S}{1 + g_{m1}R_S}$; $M_2$ boosts
 
 **Common mistake.** Writing the $R_S$ term as $4kTR_S$, as in a plain degenerated stage. Here the source-voltage noise drives *both* $M_1$ and $M_2$, and their current changes partly cancel at the output.
 
-**Common mistake.** Referring the $M_2$ and $R_D$ noise with the gain $g_{m1}R_D/(1 + g_{m1}R_S)$, ignoring $M_2$. Both inject noise straight into the output and must be divided by the actual gain, including the factor $1 + g_{m2}R_S$.
+**Common mistake.** Referring the $M_2$ and $R_D$ noise with the gain magnitude $g_{m1}R_D/(1 + g_{m1}R_S)$, ignoring $M_2$. Both inject noise straight into the output and must be divided by the actual gain magnitude, including the factor $1 + g_{m2}R_S$.
