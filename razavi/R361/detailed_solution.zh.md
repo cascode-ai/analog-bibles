@@ -44,7 +44,7 @@ $$
 \begin{aligned}
 \frac{1}{g_{m1}} &= \frac{1}{3.661\times10^{-3}\ \mathrm{S}} = 273.2\ \Omega,\\
 \frac{g_{m2}}{g_{m1}^2} &= \frac{1.960\times10^{-3}\ \mathrm{S}}{1.34\times10^{-5}\ \mathrm{S^2}} = 146.2\ \Omega,\\
-\text{sum} &= 273.2 + 146.2 = 419.4\ \Omega ,
+\text{总和} &= 273.2 + 146.2 = 419.4\ \Omega ,
 \end{aligned}
 $$
 

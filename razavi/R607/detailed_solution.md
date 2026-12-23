@@ -25,7 +25,7 @@ so
 
 $$\mathrm{HD2} = \frac{V_m}{4V_{ov}}.$$
 
-**Differential pair.** The even harmonics cancel, and the cubic term of $\Delta I = kV_{ov}V_{in}\sqrt{1 - V_{in}^2/(4V_{ov}^2)} \approx kV_{ov}V_{in} - kV_{in}^3/(8V_{ov})$ (with $k = \mu_nC_{ox}W/L$) gives
+**Differential pair.** With a differential input $V_{in} = V_m\cos\omega t$ ($V_m \ll V_{ov}$), the even harmonics cancel, and the cubic term of $\Delta I = kV_{ov}V_{in}\sqrt{1 - V_{in}^2/(4V_{ov}^2)} \approx kV_{ov}V_{in} - kV_{in}^3/(8V_{ov})$ (with $k = \mu_nC_{ox}W/L$) gives
 
 $$\mathrm{HD3} = \frac{V_m^2}{32V_{ov}^2},$$
 
@@ -33,7 +33,7 @@ while the linear input range, $\sqrt2V_{ov}$ (where one transistor turns off), s
 
 **Trade-off in one line.** With $V_{ov} = 2IR_D/|A_v|$:
 
-$$\mathrm{HD2}_{CS} = \frac{|A_v|\,V_m}{8\,IR_D}, \qquad \mathrm{HD3}_{pair} = \frac{|A_v|^2V_m^2}{128\,(IR_D)^2}.$$
+$$\mathrm{HD2}_{\mathrm{CS}} = \frac{|A_v|\,V_m}{8\,IR_D}, \qquad \mathrm{HD3}_{\mathrm{pair}} = \frac{|A_v|^2V_m^2}{128\,(IR_D)^2}.$$
 
 For a given $IR_D$ and input amplitude, the distortion grows in proportion to the gain (CS) or to its square (pair). Example: with $IR_D = 1$ V and $V_m = 20$ mV, a CS stage with $V_{ov} = 0.4$ V has $|A_v| = 5$ and HD2 = 1.25 %; lowering the overdrive to 0.2 V doubles the gain to 10 but also doubles HD2 to 2.5 %. At a small overdrive the slope $g_m$ changes rapidly across the swing.
 
@@ -55,11 +55,11 @@ $$V_{DD} - IR_D - \frac{|A_v|V_m}{2} \;\ge\; V_{in,CM} + \frac{V_m}{2} - V_{TH}.
 
 Raising $IR_D$ eats into the left side twice: the DC drop grows, and so does the output excursion. Once the inequality fails, the transistor enters the **triode region** at the output peaks, the incremental gain collapses, and the output waveform is flattened: severe distortion.
 
-Combining $|A_v| = 2IR_D/V_{ov}$ with $IR_D \le V_{DD} - V_{ov} - (\text{swing})$:
+Denoting the peak output swing by $V_{\mathrm{out},p} = |A_v|V_m$ (differential peak swing in the pair) and combining $|A_v| = 2IR_D/V_{ov}$ with the CS-stage headroom bound $IR_D \le V_{DD} - V_{ov} - (V_{\mathrm{out},p} + V_m)$:
 
-$$|A_v| \le \frac{2\,(V_{DD} - V_{ov} - \text{swing})}{V_{ov}},$$
+$$|A_v| \le \frac{2\,(V_{DD} - V_{ov} - V_{\mathrm{out},p} - V_m)}{V_{ov}},$$
 
-so within a given supply, a higher gain leaves less room for a linear output swing, and raising $R_D$ alone eventually drives the device into triode.
+and analogously for the differential pair with $V_{in,CM} - V_{TH}$ in place of $V_{ov}$ in the numerator and $(V_{\mathrm{out},p} + V_m)/2$ in place of $V_{\mathrm{out},p} + V_m$. Thus, within a given supply, a higher gain leaves less room for a linear output swing, and raising $R_D$ alone eventually drives the device into triode.
 
 ### Step 4 — Summary of the two mechanisms
 

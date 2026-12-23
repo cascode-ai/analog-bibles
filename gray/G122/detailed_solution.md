@@ -30,7 +30,7 @@ $$
 x^2+0.5x-2.6873=0\ \Rightarrow\ x=\frac{-0.5+\sqrt{0.25+4(2.6873)}}{2}=1.4083\ \mathrm V^{1/2},\qquad V_o=x^2-3.1=-1.117\ \mathrm V.
 $$
 
-So $V_{SB}=1.383$ V, $2\phi_f+V_{SB}=1.983$ V, and $V_t=0.7+0.5(1.4083-0.7746)=1.017$ V; the check $V_i-V_o=1.117\ \mathrm V=V_t+V_{ov1}$ holds.
+So $V_{SB}=1.383$ V, $2\phi_f+V_{SB}=1.983$ V, and $V_t=0.7+0.5(1.4083-0.7746)=1.017$ V; the check $V_i-V_o=1.117\ \mathrm V=V_t+V_{ov1}$ holds, and $V_{DS1}=V_{DD}-V_o=3.617\ \mathrm V > V_{ov1}=0.1\ \mathrm V$ confirms that $M_1$ is in saturation.
 
 ### Step 3 — Incremental slope at the quiescent point
 
@@ -43,7 +43,7 @@ $$
 At the quiescent point,
 
 $$
-\chi=\frac{0.5\ \mathrm V^{1/2}}{2\sqrt{1.983\ \mathrm V}}=0.1775,\qquad A_{vQ}=\frac1{1.1775}=0.849.
+\chi=\frac{0.5\ \mathrm V^{1/2}}{2\sqrt{1.983\ \mathrm V}}\approx 0.1775,\qquad A_{vQ}=\frac1{1.1775}\approx 0.849.
 $$
 
-The quiescent slope is $A_{vQ}\approx0.849$, with $V_o\approx-1.117$ V. Evaluating $\chi$ at $V_o=0$ instead (0.875) would ignore the actual source-body bias of 1.38 V.
+The quiescent slope is $A_{vQ}\approx0.849$, with $V_o\approx-1.117$ V. Evaluating $\chi$ at $V_o=0$ instead (giving $\chi\approx0.142$ and $A_{vQ}\approx0.876$) would use $V_{SB}=2.5$ V rather than the actual source-body bias of $1.383$ V.

@@ -32,7 +32,7 @@ $$
 R_1\ |\ \text{M2A}\ |\ R_2\ |\ \text{M1}\ |\ R_3\ |\ \text{M2B}\ |\ R_4 .
 $$
 
-With the center finger as M1, as labeled, M1 needs one of $R_2$, $R_3$ at IN and the other at GRD. But $R_2$ is also a terminal of M2A and $R_3$ a terminal of M2B, whose terminals may only be OUT and GRD. Since neither region can be OUT (that would short M1's terminal to OUT) and neither may be IN, both $R_2$ and $R_3$ would have to be GRD, leaving M1 with no drain. Any attempt to put IN on $R_2$ or $R_3$ makes one M2 half a terminal of IN; for example, $R_3=\text{IN}$ turns M2B into a second diode-connected device in parallel with M1, which gives a 2:1 mirror instead of 1:2. Hence layout 3 cannot be wired as a 1:2 mirror with the center finger as M1.
+With the center finger as M1, as labeled, M1 needs one of $R_2$, $R_3$ at IN and the other at GRD. But $R_2$ is also a terminal of M2A and $R_3$ a terminal of M2B, whose terminals may only be OUT and GRD. Since neither region can be OUT (that would short M1's terminal to OUT) and neither may be IN, both $R_2$ and $R_3$ would have to be GRD, leaving M1 with no drain. Any attempt to put IN on $R_2$ or $R_3$ makes one M2 half take IN as a terminal; for example, setting $R_1=\text{OUT}$, $R_2=\text{GRD}$, $R_3=\text{IN}$, and $R_4=\text{GRD}$ turns M2B into a second diode-connected device in parallel with M1, which gives a 2:1 mirror instead of 1:2 (while $R_4=\text{OUT}$ connects IN directly to OUT through M2B, and $R_4=\text{IN}$ shorts M2B out to leave a 1:1 mirror). Hence layout 3 cannot be wired as a 1:2 mirror with the center finger as M1.
 
 The same geometry does give an electrically correct 1:2 mirror if an end finger is used as the input:
 
@@ -40,7 +40,13 @@ $$
 R_1=\text{IN},\quad R_2=\text{GRD},\quad R_3=\text{OUT},\quad R_4=\text{GRD},\quad\text{all gates}\to\text{IN},
 $$
 
-so the left 5/1 finger is the diode-connected input and the center and right fingers, both between OUT and GRD, form the 10/1 output. This swaps the labeled roles of M1 and M2A and gives up the symmetric placement of M1 between the M2 halves. Keeping M1 in the center requires splitting the diffusion or rearranging the fingers (for example OUT | GRD | IN | GRD | OUT with M1 split into two halves).
+(or its mirror image $R_1=\text{GRD}$, $R_2=\text{OUT}$, $R_3=\text{GRD}$, $R_4=\text{IN}$), so one outer 5/1 finger is the diode-connected input and the center and other outer fingers, both between OUT and GRD, form the 10/1 output. This swaps the labeled roles of M1 and M2A (or M2B) and gives up the symmetric placement of M1 between the M2 halves. Keeping M1 symmetrically centered in a single uniform-width continuous diffusion requires splitting both M1 and M2 into equal 2.5/1 unit fingers—two fingers for M1 ($2\times 2.5/1 = 5/1$) and four for M2 ($4\times 2.5/1 = 10/1$), giving 6 fingers across 7 regions:
+
+$$
+\text{GRD}\ |\ \text{M2}\ |\ \text{OUT}\ |\ \text{M2}\ |\ \text{GRD}\ |\ \text{M1}\ |\ \text{IN}\ |\ \text{M1}\ |\ \text{GRD}\ |\ \text{M2}\ |\ \text{OUT}\ |\ \text{M2}\ |\ \text{GRD}
+$$
+
+(otherwise, the diffusion must be split into separate active regions as in Layout 4).
 
 ### Step 4 — Summary
 

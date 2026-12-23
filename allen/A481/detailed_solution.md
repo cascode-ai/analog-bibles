@@ -1,6 +1,6 @@
 # Detailed solution - A481
 
-The node $v_X$ is connected only to capacitor plates and the op-amp input, so once the φ1 feedback switch opens its charge is conserved. Write the plate voltages of the four capacitors in φ1 and φ2, equate the charge on $v_X$, and evaluate the result for the given code.
+The node $v_X$ is connected only to capacitor plates and the ideal op-amp inverting input, so once the $\phi_1$ feedback switch opens its charge is conserved. Write the plate voltages of the four capacitors in $\phi_1$ and $\phi_2$, equate the charge on $v_X$, and evaluate the result for the given code.
 
 ### Step 1 — Resistor-string taps and decoding
 
@@ -10,13 +10,13 @@ $$
 V_1=\frac{2A+B+1}{4}V_{REF},\qquad V_2=\frac{2C+D+1}{4}V_{REF}.
 $$
 
-The φ1 switch of the upper $C/4$ capacitor connects to the $\tfrac14V_{REF}$ tap.
+The $\phi_1$ switch of the upper $C/4$ capacitor connects to the $\tfrac14V_{REF}$ tap.
 
 ### Step 2 — Plate voltages in the two phases
 
-In φ1 the op amp is in unity feedback, so $v_X=0$. The left-plate voltages are:
+In $\phi_1$ the op amp is in unity feedback with its noninverting input grounded, so $v_X=0$. The left-plate voltages are:
 
-| Capacitor | φ1 | φ2 |
+| Capacitor | $\phi_1$ | $\phi_2$ |
 |---|---|---|
 | $C$ ($V_{Analog}$ branch) | 0 | $V_{Analog}$ |
 | $C$ ($V_1$ branch) | $V_1$ | 0 |
@@ -25,7 +25,7 @@ In φ1 the op amp is in unity feedback, so $v_X=0$. The left-plate voltages are:
 
 ### Step 3 — Charge conservation at $v_X$
 
-The charge on the plates at $v_X$ is $\sum_kC_k(v_X-V_k)$. Equating its φ1 value ($v_X=0$) with its φ2 value (total capacitance $C+C+C/4+C/4=2.5C$):
+The charge on the plates at $v_X$ is $\sum_kC_k(v_X-V_k)$. Equating its $\phi_1$ value ($v_X=0$) with its $\phi_2$ value (total capacitance $C+C+C/4+C/4=2.5C$):
 
 $$
 -C\,V_1-\frac C4\cdot\frac{V_{REF}}4=2.5C\,v_X-C\,V_{Analog}-\frac C4V_2
@@ -44,4 +44,4 @@ $$
 v_X=\left(0.32-0.30+0.10-0.025\right)V_{REF}=+0.095\,V_{REF}>0 .
 $$
 
-Since $v_X$ drives the inverting input and the noninverting input is grounded, the open-loop comparator output is **low**. Equivalently, the DAC value $V_1-V_2/4+V_{REF}/16=0.5625V_{REF}$ is below the input.
+Since $v_X > 0$ (for the standard positive reference $V_{REF} > 0$) drives the inverting input and the noninverting input is grounded, the open-loop comparator output is **low**. Equivalently, the DAC value $V_1-V_2/4+V_{REF}/16=0.5625V_{REF}$ is below the input.

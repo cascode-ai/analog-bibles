@@ -4,7 +4,7 @@
 
 ### Step 1 — Small-signal parameters
 
-Bias: $I_{D1} = |I_{D2}| = 1$ mA, $I_{D3} = 10\ \mu$A, all devices saturated (no body effect; sources on the rails).
+Bias: $I_{D1} = |I_{D2}| = 1$ mA, $I_{D3} = 10\ \mu$A, giving $V_{ov1} = 0.39$ V ($V_A = V_{GS1} = 1.09$ V), $|V_{ov2}| = 0.72$ V ($V_B = V_{DD} - |V_{GS2}| = 1.48$ V), and $V_{ov3} = 0.12$ V ($V_Y = V_{GS3} = 0.82$ V). All three devices are in saturation ($V_{DS1} = 1.48\ \mathrm{V} > V_{ov1}$, $V_{SD2} = 2.18\ \mathrm{V} > |V_{ov2}|$, $V_{DS3} = 1.09\ \mathrm{V} > V_{ov3}$), with no body effect since all sources are on the rails.
 
 $$
 \begin{aligned}
@@ -59,9 +59,9 @@ b &= R_B'r_{O2}\left(C_B'C_{GD2} + C_B'C_{Y0} + C_{GD2}C_{Y0}\right) = 4.39\time
 \end{aligned}
 $$
 
-$$\omega = \frac{a \mp \sqrt{a^2 - 4b}}{2b} \quad\Longrightarrow\quad \omega_{p2} = 5.4\times10^9\ \mathrm{rad/s},\qquad \omega_{p3} = 4.2\times10^{10}\ \mathrm{rad/s}.$$
+$$\omega = \frac{a \mp \sqrt{a^2 - 4b}}{2b} \quad\Longrightarrow\quad \omega_{p2} = 5.42\times10^9\ \mathrm{rad/s},\qquad \omega_{p3} = 4.20\times10^{10}\ \mathrm{rad/s}.$$
 
-The lower one, $\omega_{p2}$, is the **first non-dominant pole**, mainly at the output node Y; B, made low-impedance by pole splitting, is at $\omega_{p3}$. (The per-node estimate of the Y pole, $1/[r_{O2}(C_{GD2} + C_{GS3} + C_{GD3})] = 1/(5\ \mathrm{k}\Omega\times25.4\ \mathrm{fF}) = 7.9\times10^9$ rad/s, is rougher because it ignores the Miller loading of $C_{GD2}$.)
+The lower one, $\omega_{p2}$, is the **first non-dominant pole**, mainly at the output node Y; B, made low-impedance by pole splitting, is at $\omega_{p3}$. (The per-node estimate of the Y pole, $1/[r_{O2}(C_{GD2} + C_{GS3} + C_{GD3})] = 1/(5\ \mathrm{k}\Omega\times25.4\ \mathrm{fF}) = 7.87\times10^9$ rad/s, is rougher because it ignores the Miller loading of $C_{GD2}$.)
 
 ### Step 4 — Place the LHP zero on $\omega_{p2}$
 
@@ -76,12 +76,12 @@ $$
 
 $$
 \begin{aligned}
-\frac{1}{\omega_{p2}C_C} &= \frac{1}{(5.4\times10^9\ \mathrm{rad/s})(0.6\ \mathrm{pF})} = \frac{1}{3.25\times10^{-3}\ \mathrm{S}} = 307\ \Omega,\\
+\frac{1}{\omega_{p2}C_C} &= \frac{1}{(5.42\times10^9\ \mathrm{rad/s})(0.6\ \mathrm{pF})} = \frac{1}{3.25\times10^{-3}\ \mathrm{S}} = 307\ \Omega,\\
 R_z &= 193\ \Omega + 307\ \Omega = 500\ \Omega .
 \end{aligned}
 $$
 
-With the per-node estimate $\omega_{p2} = 7.9\times10^9$ rad/s instead, $R_z = 193 + 212 = 404\ \Omega$.
+With the per-node estimate $\omega_{p2} = 7.87\times10^9$ rad/s instead, $R_z = 193 + 212 = 405\ \Omega$.
 
 **Effect of $C_{GD1}$.** Keeping the $sC_{GD1}$ term in Step 2 replaces $1/g_{m1}$ by $1/(g_{m1} + \omega_{p2}C_{GD1}) = 1/(5.29\ \mathrm{mS}) = 189\ \Omega$, a change of only 4 Ω.
 
@@ -91,9 +91,9 @@ Adding $R_z$ slightly modifies the pole-splitting network: with $R_z = 500\ \Ome
 
 ### Result
 
-$$R_z = \frac{1}{g_{m1}} + \frac{1}{\omega_{p2}C_C} = 193\ \Omega + \frac{1}{(5.4\times10^9\ \mathrm{rad/s})(0.6\ \mathrm{pF})} \approx 193 + 307 \approx 0.5\ \mathrm{k}\Omega,$$
+$$R_z = \frac{1}{g_{m1}} + \frac{1}{\omega_{p2}C_C} = 193\ \Omega + \frac{1}{(5.42\times10^9\ \mathrm{rad/s})(0.6\ \mathrm{pF})} \approx 193 + 307 \approx 0.5\ \mathrm{k}\Omega,$$
 
-where $\omega_{p2} \approx 5.4\times10^9$ rad/s is the first non-dominant pole (output node Y) of the loop compensated with 0.6 pF. (The per-node estimate $\omega_{p2} \approx 7.9\times10^9$ rad/s gives ≈ 0.4 kΩ.) With this resistor the phase margin is about 77°.
+where $\omega_{p2} \approx 5.42\times10^9$ rad/s is the first non-dominant pole (output node Y) of the loop compensated with 0.6 pF. (The per-node estimate $\omega_{p2} \approx 7.87\times10^9$ rad/s gives ≈ 0.4 kΩ, i.e., 405 Ω.) With this resistor the phase margin is about 77°.
 
 **Common mistake.** Choosing $R_z = 1/g_{m1} \approx 193\ \Omega$. That moves the zero to infinity but cancels no pole; the extra $1/(\omega_{p2}C_C)$ is needed to bring the zero back into the LHP, on top of $\omega_{p2}$.
 

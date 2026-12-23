@@ -30,7 +30,7 @@ $$
 x^2+0.5x-2.6873=0\ \Rightarrow\ x=\frac{-0.5+\sqrt{0.25+4(2.6873)}}{2}=1.4083\ \mathrm V^{1/2},\qquad V_o=x^2-3.1=-1.117\ \mathrm V.
 $$
 
-因此 $V_{SB}=1.383$ V，$2\phi_f+V_{SB}=1.983$ V，$V_t=0.7+0.5(1.4083-0.7746)=1.017$ V；验算 $V_i-V_o=1.117\ \mathrm V=V_t+V_{ov1}$ 成立。
+因此 $V_{SB}=1.383$ V，$2\phi_f+V_{SB}=1.983$ V，$V_t=0.7+0.5(1.4083-0.7746)=1.017$ V；验算 $V_i-V_o=1.117\ \mathrm V=V_t+V_{ov1}$ 成立，且 $V_{DS1}=V_{DD}-V_o=3.617\ \mathrm V > V_{ov1}=0.1\ \mathrm V$，确认 $M_1$ 处于饱和区。
 
 ### 第 3 步 — 静态工作点处的增量斜率
 
@@ -43,7 +43,7 @@ $$
 在静态工作点，
 
 $$
-\chi=\frac{0.5\ \mathrm V^{1/2}}{2\sqrt{1.983\ \mathrm V}}=0.1775,\qquad A_{vQ}=\frac1{1.1775}=0.849.
+\chi=\frac{0.5\ \mathrm V^{1/2}}{2\sqrt{1.983\ \mathrm V}}\approx 0.1775,\qquad A_{vQ}=\frac1{1.1775}\approx 0.849.
 $$
 
-静态斜率 $A_{vQ}\approx0.849$，对应 $V_o\approx-1.117$ V。若改在 $V_o=0$ 处计算 $\chi$（得 0.875），就忽略了实际 1.38 V 的源-衬底偏压。
+静态斜率 $A_{vQ}\approx0.849$，对应 $V_o\approx-1.117$ V。若改在 $V_o=0$ 处计算 $\chi$（得 $\chi\approx0.142$、$A_{vQ}\approx0.876$），就会误用 $V_{SB}=2.5$ V 而非实际的源-衬底偏压 $1.383$ V。

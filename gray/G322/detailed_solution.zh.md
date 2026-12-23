@@ -51,26 +51,27 @@ $$
 
 $$
 \frac{5C_{m1}}{3+6.5C_{m1}}=\frac{12}{C_{m1}}\quad\Rightarrow\quad 5C_{m1}^2-78C_{m1}-36=0
-\quad\Rightarrow\quad C_{m1}=\frac{78+\sqrt{78^2+720}}{10}=16.0\ \mathrm{pF}.
+\quad\Rightarrow\quad C_{m1}=\frac{78+\sqrt{78^2+720}}{10}\approx 16.05\ \mathrm{pF}\ (\approx 16.0\ \mathrm{pF}).
 $$
-此时 $|p_2|=0.075\,g_{m1}/\mathrm{pF}$，$|p_3|=0.75\,g_{m1}/\mathrm{pF}$；例如 $g_{m1}=1$ mA/V 时分别为 75 和 750 Mrad/s。
+此时 $|p_2|\approx 0.0748\,g_{m1}/\mathrm{pF}$（$\approx 0.075\,g_{m1}/\mathrm{pF}$），$|p_3|\approx 0.748\,g_{m1}/\mathrm{pF}$（$\approx 0.75\,g_{m1}/\mathrm{pF}$）；例如取 $g_{m1}=10$ mA/V（此时 $g_{m1}R_1=50\gg1$）时分别约为 0.75 和 7.5 Grad/s。
 
 ### 第 5 步 — 按 45° 选 $C_{m2}$
 
 $p_3$ 很远时，$|p_1|$ 以上的相位约为 $-90^\circ-\tan^{-1}(\omega/|p_2|)$。常用的 45° 准则把 $|p_2|$ 置于 $\omega_u$：
 $$
-\frac{g_{m0}}{C_{m2}}=\frac{1.2\,g_{m1}}{C_{m1}}\quad\Rightarrow\quad C_{m2}=\frac{C_{m1}}{1.2}=13.4\ \mathrm{pF}\qquad(g_{m0}=g_{m1}).
+\frac{g_{m0}}{C_{m2}}=\frac{1.2\,g_{m1}}{C_{m1}}\quad\Rightarrow\quad C_{m2}=\frac{C_{m1}}{1.2}\approx 13.37\ \mathrm{pF}\approx 13.4\ \mathrm{pF}\qquad(g_{m0}=g_{m1}),
 $$
+其中使用了未舍入的 $C_{m1}\approx 16.05$ pF（若代入舍入后的 $16.0$ pF 则得 $13.3$ pF）。
 
 ### 第 6 步 — 用完整环路增益校核
 
-取 $C_{m1}=16.0$ pF、$C_{m2}=13.4$ pF，计算 $T(j\omega)=g_{m0}/(j\omega C_{m2}\,D'(j\omega))$：
+取未舍入的设计值 $C_{m1}=16.05$ pF、$C_{m2}=13.37$ pF，计算 $T(j\omega)=g_{m0}/(j\omega C_{m2}\,D'(j\omega))$：
 
 | 模型 | 穿越频率（$g_{m1}/\mathrm{pF}$） | 实际 $\lvert p_3\rvert/\lvert p_2\rvert$ | 相位裕度 |
 |---|---|---|---|
 | 忽略 $C_0$ | 0.060 | 7.9 | 49° |
 | 计入 $C_0$ | 0.060 | 7.7 | 48° |
 
-真实穿越频率低于 $|p_2|$，这足以抵消 $p_3$ 造成的约 5° 相位损失，因此裕度不低于 45°。设计结果为 $C_{m1}\approx16$ pF、$C_{m2}\approx13.4$ pF。
+（若代入舍入值 $C_{m1}=16.0$ pF、$C_{m2}=13.4$ pF，实际极点比分别为 $7.8$ 与 $7.6$，相位裕度仍为 $49^\circ$ 与 $48^\circ$。）真实穿越频率低于 $|p_2|$，这足以抵消 $p_3$ 造成的约 5° 相位损失，因此裕度不低于 45°。设计结果为 $C_{m1}\approx16$ pF、$C_{m2}\approx13.4$ pF。
 
-若改为严格满足指标，即 $D'$ 两根的实际比值等于 10、并在真实穿越频率处恰好 45° 裕度，则在计入 $C_0$ 的同一模型中得 $C_{m1}=19.8$ pF、$C_{m2}=14.1$ pF。这组值同样与 $g_{m1}$ 无关。
+若改为严格满足指标，即 $D'$ 两根的实际比值等于 10、并在真实穿越频率处恰好 45° 裕度，则在计入 $C_0$ 的同一模型中得 $C_{m1}=19.8$ pF、$C_{m2}=14.1$ pF（忽略 $C_0$ 时为 $C_{m1}=19.3$ pF、$C_{m2}=13.2$ pF）。这组值同样与 $g_{m1}$ 无关。
