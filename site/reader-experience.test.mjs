@@ -266,8 +266,10 @@ test('responsive reading context, navigation and bookmarks', { timeout: 120000 }
   await t.test('mobile question peek retains the actual image, reading position and focus', async () => {
     await b.viewport(390, 844);
     await b.waitFor('[...document.querySelectorAll(".question-panel img")].every(i=>i.complete&&i.naturalWidth)');
-    await b.evaluate('window.originalQuestion=document.querySelector(".question-panel");document.querySelector(".solution-panel").scrollIntoView();window.scrollBy(0,250);window.answerPosition=scrollY');
+    await b.evaluate('window.originalQuestion=document.querySelector(".question-panel");document.querySelector(".solution-panel").scrollIntoView();window.scrollBy(0,250)');
     await b.waitFor('!document.querySelector(".reader-context").hidden');
+    // The bar shrinks on the first scroll: note the place once the page holds still.
+    await b.evaluate('(async()=>{let last="",same=0;while(same<10){await new Promise(requestAnimationFrame);const now=scrollY+":"+document.documentElement.scrollHeight;same=now===last?same+1:0;last=now}window.answerPosition=scrollY})()');
     await click('.reader-context button');
     assert.equal(await b.evaluate('document.querySelector(".question-peek .question-panel")===originalQuestion'), true);
     assert.equal(await b.evaluate('document.querySelectorAll(".question-panel").length'), 1);
