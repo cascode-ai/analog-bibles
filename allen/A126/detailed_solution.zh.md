@@ -33,7 +33,7 @@ $$
 f_{mirror}\approx\frac{g_{m3}}{2\pi(2C_{gsp})}=\frac{316\ \mu\mathrm S}{2\pi(20\ \mathrm{fF})}\approx2.5\ \mathrm{GHz}.
 $$
 
-此外，电流镜节点不在信号通路上：参考电流恒定，该节点只经 $C_{gdp}$ 从输出端微弱地耦合到信号。它不限制响应；输出极点比它低三个数量级，是主极点。
+此外，电流镜节点不在信号通路上：参考电流恒定，该节点只经 $C_{gdp}$ 从输出端微弱地耦合到信号。即使把 M3 的 $C_{bdp}$ 和 M2 的 $C_{gdp}$ 也计入电流镜节点（合计 $35\ \mathrm{fF}$），该极点仍在 $\approx 1.5$ GHz，比输出主极点高三个数量级。
 
 ### 第 4 步 — −3 dB 频率
 
@@ -47,4 +47,4 @@ $$
 f_{-3\,\mathrm{dB}}=\frac{g_{ds1}+g_{ds2}}{2\pi C_{out}}=\frac{9\ \mu\mathrm S}{2\pi(1.03\ \mathrm{pF})}=1.39\ \mathrm{MHz}.
 $$
 
-由于输入由理想源驱动，$C_{gdn}$ 不被密勒倍增。右半平面零点 $g_{m1}/(2\pi C_{gdn})=469\ \mu\mathrm S/(2\pi\cdot5\ \mathrm{fF})\approx15$ GHz 可以忽略。
+由于输入由理想源驱动，$C_{gdn}$ 不被密勒倍增。右半平面零点 $g_{m1}/(2\pi C_{gdn})=469\ \mu\mathrm S/(2\pi\cdot5\ \mathrm{fF})\approx15$ GHz 可以忽略。（在精确两节点小信号分析中，经 $C_{gdp}$ 流入二极管连接管 M3 的微弱电流 $sC_{gdp}v_{out}$ 会被 M2 镜像回输出端，相当于额外增加 $\approx C_{gdp} = 5$ fF，使 $C_{out,\mathrm{eff}} \approx 1036$ fF、$f_{-3\,\mathrm{dB}} = 1.38$ MHz，与单节点结果仅差 0.5%。）

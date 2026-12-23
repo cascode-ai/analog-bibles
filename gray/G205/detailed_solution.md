@@ -25,7 +25,7 @@ $i_{b2}=(\beta+1)i_{b1}$, so $i_{c2}=\beta(\beta+1)i_{b1}=10\,100\,i_{b1}$, and 
 
 $$
 \frac{v_o}{v_i}=-\frac{\beta(\beta+1)R_L}{R_S+r_{\pi1}+(\beta+1)r_{\pi2}}
-=-\frac{(10\,100)(3\ \mathrm{k\Omega})}{622.6\ \mathrm{k\Omega}}=-48.7 .
+=-\frac{(10\,100)(3\ \mathrm{k\Omega})}{622.6\ \mathrm{k\Omega}}\approx -48.7 .
 $$
 
-The result is slightly below the Darlington's −49.1, because $Q_1$'s collector current ($\beta i_{b1}$, about 1 % of the total) is now returned to ac ground instead of adding to the output.
+The gain magnitude is slightly smaller than the Darlington's 49.1 (−48.7 vs. −49.1), because $Q_1$'s collector current ($\beta i_{b1}$, about 1 % of the total) is now returned to ac ground instead of adding to the output.

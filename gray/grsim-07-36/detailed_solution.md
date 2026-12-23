@@ -85,10 +85,10 @@ RL o vee 10k
 | Quantity | Hand | ngspice |
 |---|---|---|
 | $I_{C2}$, $\lvert I_{C3}\rvert$, $V_O$ | 98 µA, 0.621 mA, 0.2 V | 101 µA, 0.584 mA, −0.16 V |
-| Gain | −169 (44.5 dB) | 44.8 dB (−174) |
+| Gain | −169 (44.5 dB) | −174 (44.8 dB) |
 | −3-dB frequency | 0.30 MHz (zero-value) | 0.344 MHz |
 | First pole | — | $2.27\times10^6$ rad/s (0.361 MHz) |
 | Second pole | — | $9.90\times10^6$ rad/s (1.58 MHz) |
-| Next poles | — | 23 MHz, 57 MHz, 72 MHz, 84 MHz |
+| Next poles (`.pz` real poles) | — | 23 MHz, 57 MHz, 72 MHz, 84 MHz |
 
-The small bias differences come from the exponential $V_{BE}$ values in SPICE (about 0.62–0.64 V rather than 0.6 V). The zero-value method estimates only the dominant pole: 0.30 MHz against 0.36 MHz, slightly pessimistic as usual. The second pole is only about 4.4 times higher, so the zero-value bandwidth (and the simulated −3-dB point, 0.34 MHz) is somewhat below the first pole. Because only $Q_2$'s side drives the second stage, the DM half circuit is itself an approximation. Simulating the half circuit alone puts the second pole near 4.6 MHz instead of 1.6 MHz, while leaving the first pole almost unchanged.
+The small bias and gain differences come from the current-dependent exponential $V_{BE}$ values in SPICE (about 0.56–0.61 V rather than a fixed 0.6 V; in particular $V_{BE4} \approx 0.58\ \mathrm{V} < V_{BE5} \approx 0.60\ \mathrm{V}$ raises $I_{C4}$ and $I_{C2}$), finite base currents (notably $|I_{B3}| \approx 5.8\ \mu$A reducing the current through $R_{C2}$, which lowers $|I_{C3}|$), and SPICE's default $V_T = 25.86$ mV at 27 °C. Note also that exact small-signal linearization of the full 5-transistor circuit at this operating point includes a tail-node complex-conjugate pole pair near $|f| \approx 38$ MHz (omitted when ngspice `.pz` reaches its iteration limit) as well as high-frequency bias-network poles above 280 MHz; by contrast, a 3-transistor linear model of $Q_1$–$Q_3$ using the exact hand parameters and an ideal tail source gives gain −169 (44.5 dB), −3 dB ≈ 0.35 MHz, and poles near 0.36, 1.6, 19, and 56 MHz. The zero-value method estimates only the dominant pole: 0.30 MHz against 0.36 MHz, slightly pessimistic as usual. The second pole is only about 4.4 times higher, so the zero-value bandwidth (and the simulated −3-dB point, 0.34 MHz) is somewhat below the first pole. Because only $Q_2$'s side drives the second stage, the DM half circuit is itself an approximation. Simulating the half circuit alone puts the second pole near 4.6 MHz instead of 1.6 MHz, while leaving the first pole almost unchanged.

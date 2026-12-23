@@ -18,13 +18,13 @@ $$
 
 ### Step 2 — The switching threshold
 
-If the off transistor switched on at the same $V_{BE}$ as the on transistor, then $V_A=V_D$, which is the usual first estimate $f=I_1/(4CV_D)$. In fact regeneration starts much earlier. The positive-feedback loop from $Q_2$'s collector through $Q_4$ to the base of $Q_1$, with $C$ acting as a short during the fast transition, has a loop gain of about $g_{m2}R$. The loop gain reaches 1, and the switch occurs, when $Q_2$ carries only $I_{\text{th}}\approx V_T/R$. Its $V_{BE}$ at that moment is smaller than $V_{BE1}(2I_1)$ by $V_T\ln(2I_1/I_{\text{th}})$, so
+If the off transistor switched on at the same $V_{BE}$ as the on transistor, then $V_A=V_D$, which is the usual first estimate $f=I_1/(4CV_D)$. In fact regeneration starts much earlier. The positive-feedback loop from $Q_2$'s collector through $Q_4$ to the base of $Q_1$ (and via $Q_1$ and $C$, acting as a short during the fast transition, back to $Q_2$'s emitter) has a loop gain of about $g_{m2}R$. The loop gain reaches 1, and the switch occurs, when $Q_2$ carries only $I_{\text{th}}\approx V_T/R$. Its $V_{BE}$ at that moment is smaller than $V_{BE1}(2I_1)$ by $V_T\ln(2I_1/I_{\text{th}})$, so
 
 $$
 V_A\approx V_D-V_T\ln\frac{2I_1R}{V_T}.
 $$
 
-With $R=10$ kΩ and $I_1\approx250\ \mu$A, the correction is $(26\ \mathrm{mV})\ln(192)=0.14$ V. So $V_A\approx0.62$ V rather than $V_D\approx0.76$ V, which raises the frequency by about 23 % over the first estimate.
+(This neglects the small voltage drop $(I_{\text{th}}+I_{B4})R$ on the off-side collector resistor at switching, which is accounted for when comparing with SPICE in Step 5.) With $R=10$ kΩ and $I_1\approx250\ \mu$A, the logarithmic correction is $(26\ \mathrm{mV})\ln(192)=0.14$ V. So $V_A\approx0.62$ V rather than $V_D\approx0.76$ V, which raises the frequency by about 23% over the first estimate.
 
 ### Step 3 — Collector resistors and follower bias
 
@@ -47,12 +47,12 @@ R_E=\frac{200\ \mathrm{mV}-18.2\ \mathrm{mV}}{(1.01)(330.8-164.5)\ \mu\mathrm{A}
 $$
 
 $$
-V_{\text{in}}(\text{dc})=V_T\ln\frac{247.7\ \mu\mathrm{A}}{10^{-16}\ \mathrm{A}}+(1.01)(247.7\ \mu\mathrm{A})(1.08\ \mathrm{k\Omega})=0.743+0.270=1.013\ \mathrm{V}.
+V_{\text{in}}(\text{dc})=V_T\ln\frac{247.7\ \mu\mathrm{A}}{10^{-16}\ \mathrm{A}}+(1.01)(247.7\ \mu\mathrm{A})(1.08\ \mathrm{k\Omega})=0.742+0.270=1.012\ \mathrm{V}.
 $$
 
 The frequency is nearly proportional to $I_1$ because $V_A$ hardly changes, so the 2:1 current range gives the 2:1 frequency range.
 
-**Headroom.** The conducting side's emitter sits at $V_{CC}-V_{BE4}-V_{BE1}\approx3.5$ V, and the other emitter falls to about $V_A$ below it, so $E_1$ and $E_2$ stay roughly between 2.8 V and 3.5 V (the simulation shows a minimum of 2.76 V). This is well above the current-source bases (about 1 V). The current-source transistors are therefore never saturated.
+**Headroom.** The conducting side's emitter sits at $V_{CC}-V_{BE4}-V_{BE1}\approx3.51$ V. Because the capacitor voltage reverses from $-V_A$ to $+V_A$ each half-period, the off emitter jumps up to $V_{E,\text{on}}+V_A\approx V_{CC}-2V_{BE}+V_A\approx4.1$ V immediately after switching and ramps down by $2V_A$ to $V_{E,\text{on}}-V_A\approx2.9$ V just before the next switch (dipping transiently to $V_{CC}-V_D-2V_{BE}\approx2.75$–$2.77$ V during transitions; in simulation $E_1$ and $E_2$ span $2.77$–$4.09$ V at $0.995$ V and $2.75$–$4.10$ V over the 200-mV sweep). Even the lowest value stays well above the current-source bases (about 1 V), and the conducting collector ($V_{CC}-V_D\approx4.24$ V) stays within $\approx25$–$32$ mV of its base ($V_{CC}-V_{BE4}\approx4.27$ V), so all transistors remain in the forward-active region.
 
 ### Step 5 — SPICE check and trim
 
@@ -84,11 +84,11 @@ Vin vin 0 0.995
 .end
 ```
 
-| $V_{\text{in}}$ | 0.895 V | 0.913 V | 0.995 V | 1.013 V | 1.095 V | 1.113 V |
+| $V_{\text{in}}$ | 0.895 V | 0.912 V | 0.995 V | 1.012 V | 1.095 V | 1.112 V |
 |---|---|---|---|---|---|---|
-| $f$ (ngspice) | 6.53 kHz | 7.14 kHz | 9.99 kHz | 10.63 kHz | 13.57 kHz | 14.22 kHz |
+| $f$ (ngspice) | 6.53 kHz | 7.11 kHz | 9.99 kHz | 10.59 kHz | 13.57 kHz | 14.18 kHz |
 
-At the calculated $V_{\text{in}}=1.013$ V the simulated frequency is 10.63 kHz, 6 % high, and the 200-mV range 0.913–1.113 V gives 7.14–14.22 kHz, a ratio of 1.99. The remaining 6 % comes from small differences between the follower $V_{BE}$'s, which Step 1 assumed to cancel. Trimming the dc input to 0.995 V puts the centre at 9.99 kHz; the range 0.895–1.095 V then gives 6.53–13.57 kHz, a ratio of 2.08.
+At the calculated $V_{\text{in}}=1.012$ V the simulated frequency is 10.59 kHz, 6% high, and the 200-mV range 0.912–1.112 V gives 7.11–14.18 kHz, a ratio of 2.00. The remaining 6% comes primarily from the voltage drop across the off-side collector resistor $R$ at the switching point, which Steps 1–2 neglected: just before regeneration snaps, $R$ carries both the threshold collector current $I_{\text{th}}\approx V_T/R$ (dropping $I_{\text{th}}R=V_T=26$ mV) and the follower base current $I_{B4}\approx1.0\ \mu$A (dropping $\approx10$ mV), while the follower mismatch $V_{BE4}-V_{BE3}\approx V_T\ln(1.05)\approx1.2$ mV is much smaller. Together these lower the simulated peak capacitor voltage from $0.619$ V to $0.584$ V ($\approx6\%$ smaller $V_A$, hence $\approx6\%$ higher $f$). Trimming the dc input to 0.995 V puts the centre at 9.99 kHz; the range 0.895–1.095 V then gives 6.53–13.57 kHz, a ratio of 2.08.
 
 Using the first estimate $V_A=V_D$ instead would give $R_E\approx850\ \Omega$ and $V_{\text{in}}\approx1.01$ V. That design simulates at 13.1 kHz at 1.01 V (8.65–17.6 kHz over 0.91–1.11 V), about 30 % high, which shows why the switching threshold must be included.
 

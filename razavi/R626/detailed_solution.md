@@ -54,7 +54,7 @@ and the input devices only if $V_D \ge V_{in,CM} - V_{TH,N}$, where $V_{in,CM}$ 
 
 $$V_{in,CM} - V_{TH,N} \;\le\; V_D \;\le\; V_{DD} - |V_{ov,P}| .$$
 
-Every millivolt added to $|V_{ov,P}|$ to lower the offset removes a millivolt from the top of this range at each output, i.e. twice that from the peak-to-peak differential swing. With the load current fixed at $I_{SS}/2$, $g_{mP} = 2I_D/|V_{ov,P}|$ cannot be lowered by reducing the current instead.
+Every millivolt added to $|V_{ov,P}|$ to lower the offset removes a millivolt from the top of this range at each output, i.e., twice that from the peak-to-peak differential swing $V_{out} = V_{D1} - V_{D2}$. Because the tail current fixes $I_D = I_{SS}/2$ in every transistor, one cannot instead lower the current to escape the trade-off (at fixed input-pair size $(W/L)_N$, reducing $I_{SS}$ would lower $g_{mP} = 2I_D/|V_{ov,P}| \propto I_D$ faster than $g_{mN} = \sqrt{2\mu_n C_{ox}(W/L)_N I_D} \propto \sqrt{I_D}$, equivalently reducing $V_{ov,N}$ at fixed $|V_{ov,P}|$, or shrink $|V_{ov,P}|$ directly at fixed $(W/L)_P$).
 
 **Numerical illustration.** Let $V_{ov,N} = 0.2$ V and $\Delta V_{TH,N} = \Delta V_{TH,P} = 3$ mV, with the PMOS gate area kept constant.
 
@@ -75,7 +75,7 @@ The input-referred offset is
 
 $$V_{OS}^2 = \Delta V_{TH,N}^2 + \left(\frac{V_{ov,N}}{2}\right)^2\left[\frac{\Delta(W/L)}{W/L}\right]_N^2 + \left(\frac{g_{mP}}{g_{mN}}\right)^2\left\{\Delta V_{TH,P}^2 + \left(\frac{|V_{ov,P}|}{2}\right)^2\left[\frac{\Delta(W/L)}{W/L}\right]_P^2\right\},$$
 
-so the load mismatch reaches the input multiplied by $g_{mP}/g_{mN} = V_{ov,N}/|V_{ov,P}|$. At a given tail current, suppressing the PMOS threshold mismatch requires a small $g_{mP}$, i.e. a large PMOS overdrive $|V_{GS} - V_{TH}|_P$. But the loads stay saturated only for $V_{out} \le V_{DD} - |V_{GS} - V_{TH}|_P$, so this overdrive comes directly out of the output swing. **Lower offset means less output swing**, and because the current is fixed, the trade-off cannot be escaped by changing the current instead.
+so the load mismatch reaches the input multiplied by $g_{mP}/g_{mN} = V_{ov,N}/|V_{ov,P}|$. At a given tail current, suppressing the PMOS threshold mismatch requires a small $g_{mP}$, i.e., a large PMOS overdrive $|V_{ov,P}| = |V_{GS} - V_{TH}|_P$. But the loads stay saturated only while each single-ended output node satisfies $V_D \le V_{DD} - |V_{ov,P}|$, so this overdrive comes directly out of each output's upper swing limit (and twice that out of the peak-to-peak differential swing $V_{out} = V_{D1} - V_{D2}$). **Lower offset means less output swing**, and because the tail current is fixed, the trade-off cannot be escaped by lowering the current instead.
 
 **Common mistake.** Assuming the PMOS loads do not affect the offset because "only the input pair sees the input". The loads set the currents the pair must match, so a load-current mismatch must be cancelled by an input voltage $\Delta I_P/g_{mN}$.
 

@@ -12,15 +12,15 @@ v_{OUT}=4m+\frac{4n}{d}\ \mathrm{LSB},\qquad
 $$
 
 $$
-\text{step inside a group}=\frac4d\ \mathrm{LSB},\qquad
-\text{step at a group transition }(n=3\to0)=4-\frac{12}{d}\ \mathrm{LSB}.
+\text{组内台阶}=\frac4d\ \mathrm{LSB},\qquad
+\text{组间跳变台阶 }(n=3\to0)=4-\frac{12}{d}\ \mathrm{LSB}.
 $$
 
 ### 第 2 步 — 除数 $d=3$
 
 $$
 \mathrm{INL}=+\frac n3=0,\ \tfrac13,\ \tfrac23,\ 1\ \mathrm{LSB};\qquad
-\text{steps: }\tfrac43\ \mathrm{LSB}\ \left(\mathrm{DNL}=+\tfrac13\right),\quad 4-4=0\ \mathrm{LSB}\ (\mathrm{DNL}=-1).
+\text{台阶：}\tfrac43\ \mathrm{LSB}\ \left(\mathrm{DNL}=+\tfrac13\right),\quad 4-4=0\ \mathrm{LSB}\ (\mathrm{DNL}=-1).
 $$
 
 输出电平为 0, 4/3, 8/3, 4 │ 4, 16/3, 20/3, 8 │ 8, … │ 12, …, 16 LSB。因此 $+\mathrm{INL}=+1$ LSB，$-\mathrm{INL}=0$ LSB，$+\mathrm{DNL}=+1/3$ LSB $\approx0.33$ LSB，$-\mathrm{DNL}=-1$ LSB。
@@ -31,7 +31,7 @@ $$
 
 $$
 \mathrm{INL}=-0.2\,n=0,\ -0.2,\ -0.4,\ -0.6\ \mathrm{LSB};\qquad
-\text{steps: }0.8\ \mathrm{LSB}\ (\mathrm{DNL}=-0.2),\quad 4-2.4=1.6\ \mathrm{LSB}\ (\mathrm{DNL}=+0.6).
+\text{台阶：}0.8\ \mathrm{LSB}\ (\mathrm{DNL}=-0.2),\quad 4-2.4=1.6\ \mathrm{LSB}\ (\mathrm{DNL}=+0.6).
 $$
 
 因此 $+\mathrm{INL}=0$ LSB，$-\mathrm{INL}=-0.6$ LSB，$+\mathrm{DNL}=+0.6$ LSB，$-\mathrm{DNL}=-0.2$ LSB。所有台阶均为正，所以该 DAC **单调**。

@@ -21,13 +21,13 @@ $R_{out}$ cancels, so this holds whatever $\lambda$ is. $M_2$'s noise current en
 
 ### Step 2 — Translating the specification into a $g_m$ ratio
 
-The specification concerns noise **voltage**, i.e. the rms values, which are the square roots of the PSD terms:
+The specification concerns noise **voltage**, i.e. the rms voltage spectral densities (the square roots of the PSD terms; any common bandwidth factor $\sqrt{\Delta f}$ cancels in the ratio):
 
 $$V_{n,in}\big|_{M_1} = \sqrt{\frac{4kT\gamma}{g_{m1}}}, \qquad V_{n,in}\big|_{M_2} = \sqrt{\frac{4kT\gamma\,g_{m2}}{g_{m1}^2}}.$$
 
 Their ratio, set equal to $1/5$ and squared:
 
-$$\frac{V_{n,in}|_{M_2}}{V_{n,in}|_{M_1}} = \sqrt{\frac{4kT\gamma\,g_{m2}/g_{m1}^2}{4kT\gamma/g_{m1}}} = \sqrt{\frac{g_{m2}}{g_{m1}}} = \frac15 \quad\Longrightarrow\quad \frac{g_{m2}}{g_{m1}} = \frac{1}{25}.$$
+$$\frac{V_{n,in}|_{M_2}}{V_{n,in}|_{M_1}} = \sqrt{\frac{4kT\gamma\,g_{m2}/g_{m1}^2}{4kT\gamma/g_{m1}}} = \sqrt{\frac{g_{m2}}{g_{m1}}} = \frac{1}{5} \quad\Longrightarrow\quad \frac{g_{m2}}{g_{m1}} = \frac{1}{25}.$$
 
 A factor of 5 in voltage is a factor of 25 in power.
 
@@ -39,7 +39,7 @@ $$
 \begin{aligned}
 g_{m1} &= \sqrt{2\mu_nC_{ox}\Big(\frac{W}{L}\Big)_1I_{D1}} = \sqrt{2\times(134\ \mu\mathrm{A/V^2})\times100\times(0.1\ \mathrm{mA})}\\
 &= \sqrt{2.68\times10^{-6}\ \mathrm{A^2/V^2}} = 1.637\ \mathrm{mS},\\[4pt]
-V_{ov1} &= \frac{2I_{D1}}{g_{m1}} = \frac{2\times0.1\ \mathrm{mA}}{1.637\ \mathrm{mS}} = 0.122\ \mathrm{V}.
+V_{ov1} &= \frac{2I_{D1}}{g_{m1}} = \frac{2\times0.1\ \mathrm{mA}}{1.637\ \mathrm{mS}} = 0.1222\ \mathrm{V} \approx 0.122\ \mathrm{V}.
 \end{aligned}
 $$
 
@@ -49,26 +49,26 @@ $$
 
 From Step 2:
 
-$$g_{m2} = \frac{g_{m1}}{25} = \frac{1.637\ \mathrm{mS}}{25} = 65.5\ \mu\mathrm{S}.$$
+$$g_{m2} = \frac{g_{m1}}{25} = \frac{1.637\ \mathrm{mS}}{25} = 65.48\ \mu\mathrm{S} \approx 65.5\ \mu\mathrm{S}.$$
 
 Since $|I_{D2}| = I_{D1}$ and $g_m = 2I_D/|V_{ov}|$, the $g_m$ ratio is the inverse of the overdrive ratio:
 
-$$\frac{g_{m2}}{g_{m1}} = \frac{2I_D/|V_{ov2}|}{2I_D/V_{ov1}} = \frac{V_{ov1}}{|V_{ov2}|} = \frac{1}{25} \quad\Longrightarrow\quad |V_{ov2}| = 25\,V_{ov1} = 25\times0.122\ \mathrm{V} = 3.05\ \mathrm{V}.$$
+$$\frac{g_{m2}}{g_{m1}} = \frac{2I_D/|V_{ov2}|}{2I_D/V_{ov1}} = \frac{V_{ov1}}{|V_{ov2}|} = \frac{1}{25} \quad\Longrightarrow\quad |V_{ov2}| = 25\,V_{ov1} = 3.054\ \mathrm{V} \approx 3.05\ \mathrm{V}.$$
 
-(Directly: $|V_{ov2}| = 2|I_{D2}|/g_{m2} = 0.2\ \mathrm{mA}/65.5\ \mu\mathrm{S} = 3.05$ V.) The corresponding aspect ratio is
+(Directly, using unrounded values: $|V_{ov2}| = 2|I_{D2}|/g_{m2} = 0.2\ \mathrm{mA}/65.48\ \mu\mathrm{S} = 3.054\ \mathrm{V} \approx 3.05$ V.) The corresponding aspect ratio is
 
-$$\Big(\frac{W}{L}\Big)_2 = \frac{g_{m2}^2}{2\mu_pC_{ox}|I_{D2}|} = \frac{(65.5\ \mu\mathrm{S})^2}{2\times(38.4\ \mu\mathrm{A/V^2})\times(0.1\ \mathrm{mA})} = \frac{4.29\times10^{-9}}{7.68\times10^{-9}} \approx 0.56,$$
+$$\Big(\frac{W}{L}\Big)_2 = \frac{g_{m2}^2}{2\mu_pC_{ox}|I_{D2}|} = \frac{(65.48\ \mu\mathrm{S})^2}{2\times(38.4\ \mu\mathrm{A/V^2})\times(0.1\ \mathrm{mA})} = \frac{4.29\times10^{-9}}{7.68\times10^{-9}} \approx 0.56,$$
 
 a long, narrow device. A quiet load needs a small $g_{m2}$ at a fixed current, i.e. a weak transistor with a huge overdrive, and overdrive is exactly what eats voltage headroom.
 
 ### Step 5 — Output swing with both devices saturated
 
 - **$M_1$ saturated:** $V_{out} \ge V_{ov1} = 0.122$ V.
-- **$M_2$ saturated:** $V_{DD} - V_{out} \ge |V_{ov2}|$, so $V_{out} \le V_{DD} - |V_{ov2}| = 3 - 3.05 = -0.05$ V.
+- **$M_2$ saturated:** $V_{DD} - V_{out} \ge |V_{ov2}|$, so $V_{out} \le V_{DD} - |V_{ov2}| = 3 - 3.054 = -0.054\ \mathrm{V} \approx -0.05$ V.
 
 The allowed range,
 
-$$0.122\ \mathrm{V} \le V_{out} \le -0.05\ \mathrm{V},$$
+$$0.122\ \mathrm{V} \le V_{out} \le -0.054\ \mathrm{V},$$
 
 is empty: the upper limit lies *below* the lower one. Formally,
 
@@ -76,21 +76,23 @@ $$
 \begin{aligned}
 V_{swing} &= (V_{DD} - |V_{ov2}|) - V_{ov1}\\
 &= 3\ \mathrm{V} - 3.054\ \mathrm{V} - 0.122\ \mathrm{V}\\
-&= -0.18\ \mathrm{V} < 0 .
+&= -0.176\ \mathrm{V} \approx -0.18\ \mathrm{V} < 0 .
 \end{aligned}
 $$
 
 ### Step 6 — The specification cannot be met
 
-A negative swing means that **no output voltage keeps both transistors saturated**, so the circuit cannot even be biased. Equivalently, for $M_2$ to carry 0.1 mA with $|V_{ov2}| = 3.05$ V, its gate would need
+A negative swing means that **no output voltage keeps both transistors saturated**, so the circuit cannot even be biased. Drain-source saturation headroom alone requires at least
 
-$$V_b = V_{DD} - |V_{TH2}| - |V_{ov2}| = 3 - 0.8 - 3.05 = -0.85\ \mathrm{V},$$
+$$V_{DD} \ge V_{ov1} + |V_{ov2}| = 0.122 + 3.054 = 3.176\ \mathrm{V} \approx 3.18\ \mathrm{V}$$
 
-below ground. Merely reaching zero swing would require
+merely to reach zero swing (and more for any usable swing). Moreover, for $M_2$ to carry 0.1 mA with $|V_{ov2}| = 3.054$ V at $V_{DD} = 3$ V, its gate bias would need to be
 
-$$V_{DD} \ge V_{ov1} + |V_{ov2}| = 0.122 + 3.054 = 3.18\ \mathrm{V} \approx 3.2\ \mathrm{V},$$
+$$V_b = V_{DD} - |V_{TH2}| - |V_{ov2}| = 3 - 0.8 - 3.054 = -0.854\ \mathrm{V} \approx -0.85\ \mathrm{V},$$
 
-and any useful swing needs more.
+below ground. Keeping $V_b \ge 0$ within a single supply imposes an even stricter requirement:
+
+$$V_{DD} \ge |V_{TH2}| + |V_{ov2}| = 0.8 + 3.054 = 3.854\ \mathrm{V} \approx 3.85\ \mathrm{V}.$$
 
 **For comparison only:** applying the factor 1/5 to the noise *power* would give $g_{m2} = g_{m1}/5$, $|V_{ov2}| = 5V_{ov1} = 0.61$ V and a swing of $3 - 0.61 - 0.12 \approx 2.27$ V, but the problem specifies the voltage, not the voltage squared.
 
@@ -100,7 +102,7 @@ The rms-noise requirement gives $\sqrt{g_{m2}/g_{m1}} = 1/5$, i.e. $g_{m2} = g_{
 
 $$|V_{GS2} - V_{TH2}| = 25\,V_{ov1} \approx 3.05\ \mathrm{V}.$$
 
-The maximum swing would be $V_{DD} - V_{ov1} - |V_{ov2}| = 3 - 0.122 - 3.05 \approx -0.18$ V: **negative, so the specification cannot be met with $V_{DD} = 3$ V**. There is no usable output swing, and the circuit cannot even be biased with both devices in saturation (it would need $V_b \approx -0.85$ V, or a supply above about 3.2 V just for zero swing).
+The maximum swing would be $V_{DD} - V_{ov1} - |V_{ov2}| = 3 - 0.122 - 3.054 \approx -0.18$ V: **negative, so the specification cannot be met with $V_{DD} = 3$ V**. There is no usable output swing, and the circuit cannot even be biased with both devices in saturation (drain-source headroom alone needs $V_{DD} \ge 3.18$ V for zero swing, while biasing $M_2$ at $V_{DD} = 3$ V would require $V_b \approx -0.85$ V, and keeping $V_b \ge 0$ requires $V_{DD} \ge 3.85$ V).
 
 **Common mistake.** Applying the factor 1/5 to the noise power, i.e. $g_{m2} = g_{m1}/5$, which yields an attractive swing of about 2.27 V. The problem specifies the noise *voltage*, and a 1/5 voltage ratio is a 1/25 power ratio.
 

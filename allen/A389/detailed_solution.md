@@ -23,22 +23,28 @@ Even the most pessimistic reading, in which only the 25 µA of the starved branc
 
 ### Step 3 — Linear or slewing for a 10-mV step
 
-The linear single-pole response $v_{out}=A_v(0)V_{in}(1-e^{-t/\tau})$, $\tau=37.2\ \mu$s, has its largest slope at $t=0$:
+Starting from one output rail (say $V_{OL}=0.5\ \mathrm V$), the linear single-pole output change for a $10\ \mathrm{mV}$ input step is $\Delta v_{out}(t)=A_v(0)V_{in}(1-e^{-t/\tau})$ with $\tau=37.2\ \mu$s, which has its largest slope at $t=0$:
 
 $$
-\left.\frac{dv_{out}}{dt}\right|_{\max}=A_v(0)V_{in}|p_1|=(3678)(10\ \mathrm{mV})(2.69\times10^4\ \mathrm{s^{-1}})=0.99\ \mathrm{V/\mu s}.
+\left.\frac{dv_{out}}{dt}\right|_{\max}=A_v(0)V_{in}|p_1|=\frac{A_v(0)V_{in}}{\tau}=\frac{(3678)(10\ \mathrm{mV})}{37.2\ \mu\mathrm s}=0.989\ \mathrm{V/\mu s}\approx0.99\ \mathrm{V/\mu s}.
 $$
 
-Supplying this slope into 5 pF takes only $C_L(0.99\ \mathrm{V/\mu s})=4.9\ \mu$A, far below the 100 µA available (and below even 25 µA), so the response is linear.
+Supplying this slope into $C_L=5\ \mathrm{pF}$ takes only
+
+$$
+I_{\mathrm{req}}=C_L\left.\frac{dv_{out}}{dt}\right|_{\max}=\frac{A_v(0)V_{in}}{R_{out}}=\frac{(3678)(10\ \mathrm{mV})}{7.44\ \mathrm{M\Omega}}=4.94\ \mu\mathrm A,
+$$
+
+far below the $100\ \mu\mathrm A$ available (and below even $25\ \mu\mathrm A$), so the response is linear (no slewing).
 
 ### Step 4 — Propagation delay
 
-The resolution is $V_{in}(\min)=1.5\ \mathrm V/3678=0.408$ mV, so the input is $k=10\ \mathrm{mV}/0.408\ \mathrm{mV}=24.5$ times the resolution. The output must move half its swing, 0.75 V, which is a fraction $1/(2k)$ of the unclipped final change $A_v(0)V_{in}=36.8$ V:
+The resolution is $V_{in}(\min)=1.5\ \mathrm V/3678=0.408$ mV, so the input step is $k=V_{in}/V_{in}(\min)=24.52$ times the resolution. To reach the midpoint ($1.25\ \mathrm V$), the output must move half its swing, $0.75\ \mathrm V$, which is a fraction $1/(2k)$ of the unclipped final change $A_v(0)V_{in}=36.78\ \mathrm V$:
 
 $$
-1-e^{-t_p/\tau}=\frac1{2k}
+1-e^{-t_p/\tau}=\frac{1}{2k}
 \quad\Rightarrow\quad
-t_p=\tau\ln\frac{2k}{2k-1}=(37.2\ \mu\mathrm s)\ln\frac{49.0}{48.0}=(37.2\ \mu\mathrm s)(0.0206)=0.77\ \mu\mathrm s .
+t_p=\tau\ln\frac{2k}{2k-1}=(37.2\ \mu\mathrm s)\ln\frac{49.04}{48.04}=(37.2\ \mu\mathrm s)(0.02060)=0.766\ \mu\mathrm s\approx0.77\ \mu\mathrm s .
 $$
 
-Because only the first 2 % of the exponential is used, the slope barely changes, and $t_p\approx0.75\ \mathrm V/(0.99\ \mathrm{V/\mu s})=0.76\ \mu$s confirms the result.
+Because only the first 2.04% of the exponential is used, the slope barely changes, and $t_p\approx0.75\ \mathrm V/(0.989\ \mathrm{V/\mu s})=0.76\ \mu$s confirms the result.

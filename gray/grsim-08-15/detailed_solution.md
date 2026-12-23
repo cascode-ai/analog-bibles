@@ -48,11 +48,11 @@ so the ideal gain is $1/f=11$.
 Its loading is $h_{11f}=50\ \Omega\parallel500\ \Omega=45.5\ \Omega$ in $Q_1$'s emitter (output shorted) and 550 Ω at the output (input side open).
 
 - **Input resistance of the basic amplifier.** $z_{ia}=r_b+r_{\pi1}+(\beta+1)h_{11f}=50+380+(101)(45.5)=5.02\ \mathrm{k\Omega}$.
-- **First stage.** $i_{c1}=\beta\,v_{i,\text{half}}/z_{ia}$ flows into $500\ \Omega\parallel(r_b+r_{\pi3})=346\ \Omega$; the fraction $r_{\pi3}/(r_b+r_{\pi3})=0.939$ appears across $r_{\pi3}$.
+- **First stage.** $i_{c1}=\beta\,v_{i,\text{half}}/z_{ia}$ flows into $500\ \Omega\parallel(r_b+r_{\pi3})=311\ \Omega$; the fraction $r_{\pi3}/(r_b+r_{\pi3})=0.939$ appears across $r_{\pi3}$.
 - **Second stage.** $Q_3$'s collector current $g_{m3}v_{\pi3}$ flows into $200\ \Omega\parallel550\ \Omega=146.7\ \Omega$; two inversions make the overall sign positive.
 
 $$
-a=\frac{\beta}{z_{ia}}(346\ \Omega)(0.939)\,g_{m3}(146.7\ \Omega)=110.3,\qquad T=af=10.03,\qquad A=\frac{a}{1+T}=10.00.
+a=\frac{\beta}{z_{ia}}(311\ \Omega)(0.939)\,g_{m3}(146.7\ \Omega)=110.3,\qquad T=af=10.03,\qquad A=\frac{a}{1+T}=10.00.
 $$
 
 The differential gain equals the half-circuit gain, $v_o/v_i=10.0$. The differential input and output resistances are twice the half-circuit values:

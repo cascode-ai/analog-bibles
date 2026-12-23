@@ -21,13 +21,13 @@ $R_{out}$ 被约去，因此无论 $\lambda$ 取何值该式都成立。$M_2$ �
 
 ### 第 2 步 — 把指标转化为 $g_m$ 之比
 
-指标针对的是噪声**电压**，即均方根值，也就是功率谱密度（PSD）各项的平方根：
+指标针对的是噪声**电压**，即均方根电压谱密度（功率谱密度 PSD 各项的平方根；公共带宽因子 $\sqrt{\Delta f}$ 在比值中消去）：
 
 $$V_{n,in}\big|_{M_1} = \sqrt{\frac{4kT\gamma}{g_{m1}}}, \qquad V_{n,in}\big|_{M_2} = \sqrt{\frac{4kT\gamma\,g_{m2}}{g_{m1}^2}}.$$
 
 令两者之比等于 $1/5$，再两边平方：
 
-$$\frac{V_{n,in}|_{M_2}}{V_{n,in}|_{M_1}} = \sqrt{\frac{4kT\gamma\,g_{m2}/g_{m1}^2}{4kT\gamma/g_{m1}}} = \sqrt{\frac{g_{m2}}{g_{m1}}} = \frac15 \quad\Longrightarrow\quad \frac{g_{m2}}{g_{m1}} = \frac{1}{25}.$$
+$$\frac{V_{n,in}|_{M_2}}{V_{n,in}|_{M_1}} = \sqrt{\frac{4kT\gamma\,g_{m2}/g_{m1}^2}{4kT\gamma/g_{m1}}} = \sqrt{\frac{g_{m2}}{g_{m1}}} = \frac{1}{5} \quad\Longrightarrow\quad \frac{g_{m2}}{g_{m1}} = \frac{1}{25}.$$
 
 电压相差 5 倍，功率就相差 25 倍。
 
@@ -39,7 +39,7 @@ $$
 \begin{aligned}
 g_{m1} &= \sqrt{2\mu_nC_{ox}\Big(\frac{W}{L}\Big)_1I_{D1}} = \sqrt{2\times(134\ \mu\mathrm{A/V^2})\times100\times(0.1\ \mathrm{mA})}\\
 &= \sqrt{2.68\times10^{-6}\ \mathrm{A^2/V^2}} = 1.637\ \mathrm{mS},\\[4pt]
-V_{ov1} &= \frac{2I_{D1}}{g_{m1}} = \frac{2\times0.1\ \mathrm{mA}}{1.637\ \mathrm{mS}} = 0.122\ \mathrm{V}.
+V_{ov1} &= \frac{2I_{D1}}{g_{m1}} = \frac{2\times0.1\ \mathrm{mA}}{1.637\ \mathrm{mS}} = 0.1222\ \mathrm{V} \approx 0.122\ \mathrm{V}.
 \end{aligned}
 $$
 
@@ -49,26 +49,26 @@ $$
 
 由第 2 步得：
 
-$$g_{m2} = \frac{g_{m1}}{25} = \frac{1.637\ \mathrm{mS}}{25} = 65.5\ \mu\mathrm{S}.$$
+$$g_{m2} = \frac{g_{m1}}{25} = \frac{1.637\ \mathrm{mS}}{25} = 65.48\ \mu\mathrm{S} \approx 65.5\ \mu\mathrm{S}.$$
 
 由于 $|I_{D2}| = I_{D1}$ 且 $g_m = 2I_D/|V_{ov}|$，$g_m$ 之比等于过驱动电压之比的倒数：
 
-$$\frac{g_{m2}}{g_{m1}} = \frac{2I_D/|V_{ov2}|}{2I_D/V_{ov1}} = \frac{V_{ov1}}{|V_{ov2}|} = \frac{1}{25} \quad\Longrightarrow\quad |V_{ov2}| = 25\,V_{ov1} = 25\times0.122\ \mathrm{V} = 3.05\ \mathrm{V}.$$
+$$\frac{g_{m2}}{g_{m1}} = \frac{2I_D/|V_{ov2}|}{2I_D/V_{ov1}} = \frac{V_{ov1}}{|V_{ov2}|} = \frac{1}{25} \quad\Longrightarrow\quad |V_{ov2}| = 25\,V_{ov1} = 3.054\ \mathrm{V} \approx 3.05\ \mathrm{V}.$$
 
-（直接计算：$|V_{ov2}| = 2|I_{D2}|/g_{m2} = 0.2\ \mathrm{mA}/65.5\ \mu\mathrm{S} = 3.05$ V。）对应的宽长比（aspect ratio）为
+（直接按未舍入中间值计算：$|V_{ov2}| = 2|I_{D2}|/g_{m2} = 0.2\ \mathrm{mA}/65.48\ \mu\mathrm{S} = 3.054\ \mathrm{V} \approx 3.05$ V。）对应的宽长比（aspect ratio）为
 
-$$\Big(\frac{W}{L}\Big)_2 = \frac{g_{m2}^2}{2\mu_pC_{ox}|I_{D2}|} = \frac{(65.5\ \mu\mathrm{S})^2}{2\times(38.4\ \mu\mathrm{A/V^2})\times(0.1\ \mathrm{mA})} = \frac{4.29\times10^{-9}}{7.68\times10^{-9}} \approx 0.56,$$
+$$\Big(\frac{W}{L}\Big)_2 = \frac{g_{m2}^2}{2\mu_pC_{ox}|I_{D2}|} = \frac{(65.48\ \mu\mathrm{S})^2}{2\times(38.4\ \mu\mathrm{A/V^2})\times(0.1\ \mathrm{mA})} = \frac{4.29\times10^{-9}}{7.68\times10^{-9}} \approx 0.56,$$
 
 这是一个又窄又长的器件。在电流固定时，低噪声的负载需要小的 $g_{m2}$，也就是一个过驱动电压很大的“弱”晶体管，而过驱动电压恰恰会占用电压余度（headroom）。
 
 ### 第 5 步 — 两个器件都饱和时的输出摆幅
 
 - **$M_1$ 饱和：** $V_{out} \ge V_{ov1} = 0.122$ V。
-- **$M_2$ 饱和：** $V_{DD} - V_{out} \ge |V_{ov2}|$，因此 $V_{out} \le V_{DD} - |V_{ov2}| = 3 - 3.05 = -0.05$ V。
+- **$M_2$ 饱和：** $V_{DD} - V_{out} \ge |V_{ov2}|$，因此 $V_{out} \le V_{DD} - |V_{ov2}| = 3 - 3.054 = -0.054\ \mathrm{V} \approx -0.05$ V。
 
 允许的范围
 
-$$0.122\ \mathrm{V} \le V_{out} \le -0.05\ \mathrm{V},$$
+$$0.122\ \mathrm{V} \le V_{out} \le -0.054\ \mathrm{V},$$
 
 是空集：上限反而**低于**下限。形式上，
 
@@ -76,21 +76,23 @@ $$
 \begin{aligned}
 V_{swing} &= (V_{DD} - |V_{ov2}|) - V_{ov1}\\
 &= 3\ \mathrm{V} - 3.054\ \mathrm{V} - 0.122\ \mathrm{V}\\
-&= -0.18\ \mathrm{V} < 0 .
+&= -0.176\ \mathrm{V} \approx -0.18\ \mathrm{V} < 0 .
 \end{aligned}
 $$
 
 ### 第 6 步 — 该指标无法实现
 
-摆幅为负意味着**不存在能使两个晶体管同时饱和的输出电压**，因此电路甚至无法正常偏置。等价地，要让 $M_2$ 在 $|V_{ov2}| = 3.05$ V 下流过 0.1 mA，其栅极电压需要为
+摆幅为负意味着**不存在能使两个晶体管同时饱和的输出电压**，因此电路甚至无法正常偏置。仅从漏源饱和余度看，仅仅达到零摆幅就至少需要
 
-$$V_b = V_{DD} - |V_{TH2}| - |V_{ov2}| = 3 - 0.8 - 3.05 = -0.85\ \mathrm{V},$$
+$$V_{DD} \ge V_{ov1} + |V_{ov2}| = 0.122 + 3.054 = 3.176\ \mathrm{V} \approx 3.18\ \mathrm{V},$$
 
-低于地电位。仅仅达到零摆幅就需要
+要获得任何可用的摆幅，电源电压还要更高。此外，在 $V_{DD} = 3$ V 下要让 $M_2$ 在 $|V_{ov2}| = 3.054$ V 时流过 0.1 mA，其栅极偏置电压需要为
 
-$$V_{DD} \ge V_{ov1} + |V_{ov2}| = 0.122 + 3.054 = 3.18\ \mathrm{V} \approx 3.2\ \mathrm{V},$$
+$$V_b = V_{DD} - |V_{TH2}| - |V_{ov2}| = 3 - 0.8 - 3.054 = -0.854\ \mathrm{V} \approx -0.85\ \mathrm{V},$$
 
-要获得任何有用的摆幅，电源电压还要更高。
+低于地电位。若要求在单电源内保持 $V_b \ge 0$，则对电源电压的要求更为严格：
+
+$$V_{DD} \ge |V_{TH2}| + |V_{ov2}| = 0.8 + 3.054 = 3.854\ \mathrm{V} \approx 3.85\ \mathrm{V}.$$
 
 **仅作比较：** 若把系数 1/5 用于噪声**功率**，会得到 $g_{m2} = g_{m1}/5$，$|V_{ov2}| = 5V_{ov1} = 0.61$ V，摆幅为 $3 - 0.61 - 0.12 \approx 2.27$ V；但题目规定的是电压，而不是电压的平方。
 
@@ -100,7 +102,7 @@ $$V_{DD} \ge V_{ov1} + |V_{ov2}| = 0.122 + 3.054 = 3.18\ \mathrm{V} \approx 3.2\
 
 $$|V_{GS2} - V_{TH2}| = 25\,V_{ov1} \approx 3.05\ \mathrm{V}.$$
 
-最大摆幅将为 $V_{DD} - V_{ov1} - |V_{ov2}| = 3 - 0.122 - 3.05 \approx -0.18$ V：**结果为负，因此在 $V_{DD} = 3$ V 下该指标无法实现**。不存在可用的输出摆幅，电路甚至无法在两个器件都饱和的条件下完成偏置（这需要 $V_b \approx -0.85$ V，或者仅为达到零摆幅就需要高于约 3.2 V 的电源电压）。
+最大摆幅将为 $V_{DD} - V_{ov1} - |V_{ov2}| = 3 - 0.122 - 3.054 \approx -0.18$ V：**结果为负，因此在 $V_{DD} = 3$ V 下该指标无法实现**。不存在可用的输出摆幅，电路甚至无法在两个器件都饱和的条件下完成偏置（仅满足漏源余度以达到零摆幅就需要 $V_{DD} \ge 3.18$ V，而在 $V_{DD} = 3$ V 下为 $M_2$ 提供偏置需要 $V_b \approx -0.85$ V，若要求 $V_b \ge 0$ 则需 $V_{DD} \ge 3.85$ V）。
 
 **常见错误。** 把系数 1/5 用于噪声功率，即取 $g_{m2} = g_{m1}/5$，从而得到约 2.27 V 这样诱人的摆幅。题目规定的是噪声**电压**，而 1/5 的电压比对应 1/25 的功率比。
 

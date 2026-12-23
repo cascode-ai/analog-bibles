@@ -52,18 +52,18 @@ $I_{c1}$ is in phase with the output and $V_{ce1}$ is in antiphase. For 2 kΩ, $
 **2 kΩ:**
 
 $$
-P_{c1}=2.86(1+s)(15-5.72s)\ \mathrm{mW}=42.9+26.5s-16.4s^2\ \mathrm{mW}.
+P_{c1}=2.86(1+s)(15-5.72s)\ \mathrm{mW}=42.9+26.54s-16.36s^2\ \mathrm{mW}.
 $$
 
-It is 42.9 mW at the zero crossings and 0 at the negative peak ($Q_1$ off). Setting $dP_{c1}/ds=0$ gives $s=0.81$, where the maximum is 53.7 mW. At the positive peak it dips slightly to 53.1 mW. The average, using $\overline{s}=0$ and $\overline{s^2}=1/2$, is $42.9-16.4/2=34.7$ mW.
+It is 42.9 mW at the zero crossings and 0 at the negative peak ($Q_1$ off). Setting $dP_{c1}/ds=0$ gives $s\approx 0.81$ (twice per cycle, on either side of the positive peak), where the maximum is 53.7 mW. At the positive peak it dips slightly to 53.1 mW. The average, using $\overline{s}=0$ and $\overline{s^2}=1/2$ with unrounded coefficients, is $42.9-16.359/2=34.72\ \mathrm{mW}\approx 34.7$ mW (matching $V_{CC}I_Q - P_L$).
 
 **10 kΩ:**
 
 $$
-P_{c1}=(2.86+1.48s)(15-14.8s)\ \mathrm{mW}=42.9-20.1s-21.9s^2\ \mathrm{mW}.
+P_{c1}=(2.86+1.48s)(15-14.8s)\ \mathrm{mW}=42.9-20.13s-21.90s^2\ \mathrm{mW}.
 $$
 
-It is only 0.87 mW at the positive peak ($Q_1$ near saturation, large current but tiny $V_{ce1}$) and 41.1 mW at the negative peak. The maximum, 47.5 mW, occurs at $s=-0.46$, twice per cycle on either side of the negative peak. The average is $42.9-21.9/2=31.9$ mW.
+It is only 0.87 mW at the positive peak ($Q_1$ near saturation, large current but tiny $V_{ce1}$) and 41.1 mW at the negative peak. The maximum, 47.5 mW, occurs at $s\approx -0.46$, twice per cycle on either side of the negative peak. With unrounded coefficients, the average is $42.9-21.904/2=31.95\ \mathrm{mW}\approx 31.9$ mW (exact $31.948$ mW, matching $V_{CC}I_Q - P_L$).
 
 ![Instantaneous power dissipation of Q1 versus ωt for RL = 2 kΩ and 10 kΩ, with peaks of 53.7 mW and 47.5 mW and averages of 34.7 mW and 31.9 mW](/q/G111/solution-pc.svg)
 

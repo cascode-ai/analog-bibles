@@ -33,7 +33,7 @@ $$
 f_{mirror}\approx\frac{g_{m3}}{2\pi(2C_{gsp})}=\frac{316\ \mu\mathrm S}{2\pi(20\ \mathrm{fF})}\approx2.5\ \mathrm{GHz}.
 $$
 
-Moreover, the mirror node is not in the signal path: the reference current is constant, and the node picks up signal only weakly through $C_{gdp}$. It does not limit the response; the output pole is dominant by three orders of magnitude.
+Moreover, the mirror node is not in the signal path: the reference current is constant, and the node picks up signal only weakly through $C_{gdp}$. Even if M3's $C_{bdp}$ and M2's $C_{gdp}$ are added to the mirror node ($35\ \mathrm{fF}$ total), the mirror pole remains at $\approx 1.5$ GHz, three orders of magnitude above the output pole.
 
 ### Step 4 — −3 dB frequency
 
@@ -47,4 +47,4 @@ $$
 f_{-3\,\mathrm{dB}}=\frac{g_{ds1}+g_{ds2}}{2\pi C_{out}}=\frac{9\ \mu\mathrm S}{2\pi(1.03\ \mathrm{pF})}=1.39\ \mathrm{MHz}.
 $$
 
-$C_{gdn}$ is not Miller-multiplied because the input is ideally driven. The right-half-plane zero $g_{m1}/(2\pi C_{gdn})=469\ \mu\mathrm S/(2\pi\cdot5\ \mathrm{fF})\approx15$ GHz is negligible.
+$C_{gdn}$ is not Miller-multiplied because the input is ideally driven. The right-half-plane zero $g_{m1}/(2\pi C_{gdn})=469\ \mu\mathrm S/(2\pi\cdot5\ \mathrm{fF})\approx15$ GHz is negligible. (In an exact two-node small-signal analysis, the small current $sC_{gdp}v_{out}$ entering diode-connected M3 is mirrored back to the output by M2, adding $\approx C_{gdp} = 5$ fF so $C_{out,\mathrm{eff}} \approx 1036$ fF and $f_{-3\,\mathrm{dB}} = 1.38$ MHz—within 0.5% of the single-node value.)

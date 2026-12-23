@@ -95,7 +95,11 @@ Inserting $\epsilon$ from Step 2:
 
 $$\Delta V_{out} \approx -\left(1 + \frac{1}{g_mR_1}\right)\left(1 + \frac{R_2}{R_3} + \frac{1}{g_mR_3}\right)\frac{V_{out} + 2\left(V_T\ln n/R_3\right)R_{out}}{A_1}.$$
 
-With $1/g_m = R_3/\ln n$, the corrections are $1/(g_mR_1) = R_3/(R_1\ln n)$ and $1/(g_mR_3) = 1/\ln n$, usually small compared with $R_2/R_3$, so
+With $1/g_m = R_3/\ln n$, the corrections are $1/(g_mR_1) = R_3/(R_1\ln n)$ and $1/(g_mR_3) = 1/\ln n$, giving explicitly in terms of the specified circuit parameters:
+
+$$\Delta V_{out} \approx -\left(1 + \frac{R_3}{R_1\ln n}\right)\left(1 + \frac{R_2}{R_3} + \frac{1}{\ln n}\right)\frac{V_{out} + 2\left(V_T\ln n/R_3\right)R_{out}}{A_1}.$$
+
+Since both corrections are usually small compared with $1$ and $R_2/R_3$, this simplifies to
 
 $$\Delta V_{out} \approx -\left(1 + \frac{R_2}{R_3}\right)\frac{V_{out} + 2R_{out}V_T\ln n/R_3}{A_1}.$$
 
@@ -110,7 +114,7 @@ The output is *lower* than ideal ($\Delta V_{out} < 0$).
 
 $$A_{1,eff} = A_1\frac{R_L}{R_L + R_{out}}.$$
 
-$R_{out}$ and the load form a divider that reduces the effective gain; a large $R_{out}$ hurts only when it is comparable to or larger than $R_L$.
+$R_{out}$ and the large-signal DC load form a divider that reduces the effective DC gain; a large $R_{out}$ hurts only when it is comparable to or larger than $R_L$. Note that because the BJTs are nonlinear, $R_L = V_{out}/(I_1 + I_2)$ differs from the smaller small-signal load resistance $r_L = (R_1 + 1/g_m)\parallel(R_2 + R_3 + 1/g_m)$ that sets the small-signal loop gain $T = A_1\beta\,r_L/(r_L + R_{out})$, where $\beta = -\epsilon/\Delta V_{out} = [(1 + 1/(g_mR_1))(1 + R_2/R_3 + 1/(g_mR_3))]^{-1}$ is the feedback factor (if instead $-(I_1 + I_2)R_{out}$ is treated as a series disturbance inside the loop, the $r_L/(r_L + R_{out})$ factor cancels between the forward path and $T$ for $T \gg 1$, giving the same result).
 
 ### Step 7 — Numerical check
 
@@ -128,9 +132,9 @@ I_0 &= \frac{53.76\ \mathrm{mV}}{2\ \mathrm{k}\Omega} = 26.88\ \mu\mathrm{A},\\
 \end{aligned}
 $$
 
-The simple factor $1 + R_2/R_3 = 8.25$ gives $-8.25\times0.376 = -3.10$ mV. Solving the full nonlinear circuit equations numerically gives −3.48 mV, of which −2.48 mV is due to $R_{out}$ (with $R_{out} = 0$ the error is −1.00 mV). The complete first-order formula is accurate to about 1 %; the simple form is about 11 % low, mainly because $1/\ln n = 0.48$ is not negligible next to 8.25.
+The simple factor $1 + R_2/R_3 = 8.25$ gives $-8.25\times0.376 = -3.10$ mV. Solving the full nonlinear circuit equations numerically gives −3.48 mV, of which −2.48 mV is due to $R_{out}$ (with $R_{out} = 0$ the error is −1.00 mV). The complete first-order formula is accurate to about 0.6 % (the residual gap comes mainly from the finite small-signal loop gain $T \approx 151$, which multiplies the first-order estimate by $T/(1 + T) = 0.9934$); the simple form is about 11 % low because the two $1/g_m$ corrections are comparable and non-negligible: $1/(g_mR_1) = 0.066$ (+6.6 %) and $1/(g_mR_3) = 1/\ln n = 0.48$ relative to $8.25$ (+5.8 %).
 
-The $R_{out}$ term dominates here because $R_{out} = 50$ kΩ exceeds $R_L = 1.07\ \mathrm{V}/53.76\ \mu\mathrm{A} = 19.9$ kΩ.
+The $R_{out}$ term dominates here because $R_{out} = 50$ kΩ exceeds $R_L = 1.07\ \mathrm{V}/53.76\ \mu\mathrm{A} = 19.9$ kΩ (while the small-signal load resistance is even smaller, $r_L = 8.20$ kΩ).
 
 ### Result
 
@@ -140,9 +144,9 @@ $$V_X - V_Y = \epsilon = \frac{V_{out} + (I_1 + I_2)R_{out}}{A_1}, \qquad I_1 \a
 
 This behaves like an op-amp offset and gives
 
-$$\Delta V_{out} \approx -\left(1 + \frac{1}{g_mR_1}\right)\left(1 + \frac{R_2}{R_3} + \frac{1}{g_mR_3}\right)\frac{V_{out} + 2(V_T\ln n/R_3)R_{out}}{A_1} \approx -\left(1 + \frac{R_2}{R_3}\right)\frac{V_{out} + 2(V_T\ln n/R_3)R_{out}}{A_1},$$
+$$\Delta V_{out} \approx -\left(1 + \frac{R_3}{R_1\ln n}\right)\left(1 + \frac{R_2}{R_3} + \frac{1}{\ln n}\right)\frac{V_{out} + 2(V_T\ln n/R_3)R_{out}}{A_1} \approx -\left(1 + \frac{R_2}{R_3}\right)\frac{V_{out} + 2(V_T\ln n/R_3)R_{out}}{A_1},$$
 
-with $1/g_m = R_3/\ln n$. The part due to $R_{out}$ is $\approx -(1 + R_2/R_3)\,2V_T\ln n\,R_{out}/(R_3A_1)$. Equivalently, $R_{out}$ reduces the effective amplifier gain by $R_L/(R_L + R_{out})$.
+where the first form is equivalently $-\left(1 + 1/(g_mR_1)\right)\left(1 + R_2/R_3 + 1/(g_mR_3)\right)\epsilon$ with $1/g_m = R_3/\ln n$. The part due to $R_{out}$ is $\approx -(1 + R_2/R_3)\,2V_T\ln n\,R_{out}/(R_3A_1)$. Equivalently, $R_{out}$ reduces the effective DC amplifier gain by $R_L/(R_L + R_{out})$, where $R_L = V_{out}/(I_1 + I_2)$ is the large-signal DC load resistance.
 
 **Common mistake.** Treating $R_{out}$ as a series drop outside the loop, i.e. $\Delta V_{out} = -(I_1 + I_2)R_{out}$, possibly times $1 + R_2/R_3$: −2.7 V in the example, which is absurd. The loop corrects the drop, leaving only the residual $(I_1 + I_2)R_{out}/A_1$.
 
