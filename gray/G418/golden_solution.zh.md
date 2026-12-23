@@ -1,7 +1,13 @@
-$a'_{cm} \approx +0.017$。
+$a'_{cm} \approx +0.017$（更精确为 $+0.0171$）。
 
-器件参数：$r_{o2} = 20.5/100\ \mu\text{A} = 205$ kΩ，$r_{o4} = 41/100\ \mu\text{A} = 410$ kΩ，$r_{o5h} = 2(20.5/200\ \mu\text{A}) = 205$ kΩ，$g_{m5h} = g_{m5}/2 = (2 \times 200\ \mu\text{A}/0.5\ \text{V})/2 = 0.4$ mA/V，$r_{o6}\|r_{o7} = 102.5\|51.3 = 34.2$ kΩ，第二级增益 $g_{m6}(r_{o6}\|r_{o7}) = 53$。
-- 开环共模增益（CMFB 断开），共模半边电路（half circuit）：$M_2$ 带有 $r_{o5h}$ 的源极负反馈（source degeneration），$G_m = g_{m2}/(1 + g_{m2}r_{o5h}) \approx 4.85\ \mu$A/V；第一级负载 $r_{o4}\|(g_{m2}r_{o2}r_{o5h}) \approx 410\ \text{k}\|42\ \text{M} \approx 406$ kΩ。增益 ≈ 1.97，再乘以 53（两次反相）：$a_{cm} \approx +104$。
-- CMC 增益：$a_{cmc0} = g_{m5h}(406\ \text{k})(53) \approx +8600$。
-- 环路增益（loop gain）$T = a_{cms0}(-a_{cmc0}) = (-0.71)(-8600) \approx 6100$。
-- $a'_{cm} = a_{cm}/(1 + T) \approx 104/6108 \approx 0.017$。简洁形式：$a'_{cm} \approx 1/(g_{m5h}r_{o5h}|a_{cms0}|) = 1/(82 \times 0.71) \approx 0.017$。因此 CMFB 环路使共模增益降低了 $1 + T \approx 6100$ 倍。
+- **小信号参数**（所有器件工作在饱和区，低频时补偿电容 $C$ 视为开路，忽略体效应；共模半边电路使用一半尾电流 $100\ \mu\mathrm{A}$）：$r_{o2} = (20.5\ \mathrm{V})/(100\ \mu\mathrm{A}) = 205\ \mathrm{k\Omega}$，$r_{o4} = (41\ \mathrm{V})/(100\ \mu\mathrm{A}) = 410\ \mathrm{k\Omega}$，$r_{o5h} = 2r_{o5} = 2(20.5\ \mathrm{V}/200\ \mu\mathrm{A}) = 205\ \mathrm{k\Omega}$，$g_{m5h} = g_{m5}/2 = [2(200\ \mu\mathrm{A})/(0.5\ \mathrm{V})]/2 = 0.40\ \mathrm{mA/V}$，$r_{o6} = 102.5\ \mathrm{k\Omega}$，$r_{o7} = 51.25\ \mathrm{k\Omega}$，$R_2 = r_{o6} \parallel r_{o7} = 34.17\ \mathrm{k\Omega}$，第二级增益 $A_2 = -g_{m6}R_2 = -(1.55\ \mathrm{mA/V})(34.17\ \mathrm{k\Omega}) = -52.96 \approx -53.0$。
+- **开环共模增益（CMFB 断开）**：在共模半边电路（$M_2, M_4, M_{5h}, M_6, M_7$）中，从 $M_2$ 漏极向上看进去的电阻为 $R_{o(\mathrm{up})} = r_{o2}(1 + g_{m2}r_{o5h}) + r_{o5h} = 42.44\ \mathrm{M\Omega}$，故第一级负载电阻 $R_1 = r_{o4} \parallel R_{o(\mathrm{up})} = 406.1\ \mathrm{k\Omega}$。按教材常规近似（$g_{m2}r_{o2} \gg 1$），$G_m \approx g_{m2}/(1 + g_{m2}r_{o5h}) = (1.0\ \mathrm{mA/V})/206 = 4.854\ \mu\mathrm{A/V}$，第一级增益为 $-G_mR_1 \approx -1.971$，经两级反相得 $a_{cm} = +G_mR_1|A_2| \approx +104.4$（计入有限 $r_{o2}$ 的精确半边电路 KCL 给出 $G_{m,\mathrm{exact}} = (1.0\ \mathrm{mA/V})/207 = 4.831\ \mu\mathrm{A/V}$、$a_{cm} = +103.9$）。
+- **CMC 增益**：$v_{cmc}$ 升高使 PMOS 尾电流管半电路 $M_{5h}$ 的电流减小 $g_{m5h}v_{cmc}$，共栅管 $M_2$ 几乎将其全部传至节点 $v_1$，使 $v_1$ 降低、$v_{oc}$ 升高：$a_{cmc} \approx +g_{m5h}R_1|A_2| = (0.40\ \mathrm{mA/V})(406.1\ \mathrm{k\Omega})(52.96) = +8602$（精确 KCL 计入共栅电流传输因子 $206/207$ 后得 $a_{cmc} = +8560$）。
+- **环路增益与闭环共模增益**：题给负检测增益 $a_{cms0} = -0.71$（未舍入值 $-g_{m21}/g_{m25} = -5/7 \approx -0.714$），故环路为负反馈，环路增益 $T = -a_{cms0}a_{cmc} = -(-0.71)(8602) \approx 6107$（精确 KCL 得 $T \approx 6078$）。于是
+  $$a'_{cm} = \frac{a_{cm}}{1 + T} = \frac{104.4}{1 + 6107} = +0.0171 \approx +0.017$$
+  （精确 KCL 给出 $103.9/(1 + 6078) = +0.0171 \approx +0.017$；若用未舍入的 $a_{cms0} = -5/7$ 则为 $+0.0170$）。
+- **简洁形式**（因 $T \gg 1$ 且 $g_{m2}r_{o5h} \gg 1$）：$a'_{cm} \approx a_{cm}/T \approx 1/(g_{m5h}r_{o5h}|a_{cms0}|) = 1/(g_{m5}r_{o5}|a_{cms0}|) = 1/(82 \times 0.71) = +0.0172 \approx +0.017$。因此 CMFB 环路使低频共模增益降低了 $1 + T \approx 6100$ 倍（从约 $+104$ 降至 $+0.017$）。
+
+## 评分说明
+
++2：$a'_{cm}$ 在 $+0.015$ 至 $+0.019$ 之间（正号），按 $a_{cm}/(1 - a_{cms0}a_{cmc}) = a_{cm}/(1 + |a_{cms0}a_{cmc}|)$ 求得，其中 $a_{cm}$ 在 $100$ 至 $107$ 之间、$a_{cmc}$ 在 $8500$ 至 $8700$ 之间（涵盖精确小信号 KCL、常规诺顿/半边电路近似以及 $R_1 \approx r_{o4}$ 近似），或采用等价的简洁形式 $a'_{cm} \approx 1/(g_{m5h}r_{o5h}|a_{cms0}|) = 1/(g_{m5}r_{o5}|a_{cms0}|)$ 并正确说明负反馈极性。+1：幅值正确但符号错误或未讨论，或 $a_{cm}$、$a_{cmc}$ 存在轻微算术/参数失误使 $|a'_{cm}|$ 偏差在 $\pm 25\%$ 以内。0：闭环共模反馈方法正确，但 $a_{cm}$ 或 $a_{cmc}$ 偏差较大（例如将 $r_{o5}$ 误当 $r_{o5h} = 2r_{o5}$ 使用，与 $g_{m5h} = g_{m5}/2$ 不一致）。−2（作为事实断言）：把开环 $a_{cm}$（约 $104$）直接当作 $a'_{cm}$、将 CMFB 误作正反馈使增益增大，或断言 $|a'_{cm}| > 1$。

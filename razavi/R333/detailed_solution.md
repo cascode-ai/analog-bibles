@@ -93,6 +93,6 @@ $$\overline{V_{n,in}^2} = 4kT\left[\frac{\gamma}{g_m} + R_S + \frac{(1+g_mR_S)^2
 
 **Common mistake.** Dividing the $R_S$ noise by the gain, or multiplying it by $g_m^2$. Its noise voltage changes $V_{GS}$ exactly as an input voltage would, so it is referred one-to-one as $4kTR_S$.
 
-**Common mistake.** Referring the $R_D$ noise with the undegenerated gain $g_mR_D$, which gives $4kT/(g_m^2R_D)$. The gain is $g_mR_D/(1 + g_mR_S)$, so the $R_D$ term carries the factor $(1 + g_mR_S)^2$.
+**Common mistake.** Referring the $R_D$ noise with the undegenerated gain magnitude $g_mR_D$, which gives $4kT/(g_m^2R_D)$. The actual voltage gain is $A_v = -g_mR_D/(1 + g_mR_S)$, so the $R_D$ term carries the factor $(1 + g_mR_S)^2$.
 
 **Common mistake.** Writing the transistor term as $4kT\gamma g_m$ (the drain *current* PSD), or attaching a degeneration factor to it. Channel noise and signal currents are reduced by the same factor $1 + g_mR_S$, so the input-referred transistor noise stays $4kT\gamma/g_m$.

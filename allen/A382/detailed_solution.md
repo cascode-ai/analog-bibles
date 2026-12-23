@@ -4,25 +4,27 @@ The delay specification fixes the product of the two poles. Splitting it equally
 
 ### Step 1 — Pole requirement from the propagation delay
 
-With poles $p_I=g_I/C_I$ and $p_{II}=g_{II}/C_{II}$ at the two stage outputs, the response to an input step $V_{in}$ is
+Denote the positive pole magnitudes at the two stage outputs by $p_I = |p_I| = g_I/C_I$ and $p_{II} = |p_{II}| = g_{II}/C_{II}$ (LHP poles at $-p_I, -p_{II}$). The linear step response to an input step $V_{in}$ is
 
 $$
-v_{out}(t)=A_v(0)V_{in}\left[1-\frac{p_{II}e^{-p_It}-p_Ie^{-p_{II}t}}{p_{II}-p_I}\right]
-\approx A_v(0)V_{in}\,\frac{p_Ip_{II}t^2}{2}\quad(t\ll1/p_I,\,1/p_{II}).
+\Delta v_{out}(t)=A_v(0)V_{in}\left[1-\frac{p_{II}e^{-p_It}-p_Ie^{-p_{II}t}}{p_{II}-p_I}\right]
+\approx A_v(0)V_{in}\,\frac{p_Ip_{II}t^2}{2}\quad(t\ll1/p_I,\,1/p_{II}),
 $$
 
-The output has crossed the midpoint when it has moved half the swing, $(V_{OH}-V_{OL})/2=A_v(0)V_{in}(\min)/2$, where $A_v(0)=(V_{OH}-V_{OL})/V_{in}(\min)$ is the gain that just resolves $V_{in}(\min)$. With $V_{in}=kV_{in}(\min)$ and the parabolic approximation,
+with equal-pole limit ($p_I = p_{II} = p$) $\Delta v_{out}(t) = A_v(0)V_{in}[1 - (1 + pt)e^{-pt}]$. The output has crossed the midpoint when it has moved half the swing, $(V_{OH}-V_{OL})/2=A_v(0)V_{in}(\min)/2$, where $A_v(0)=(V_{OH}-V_{OL})/V_{in}(\min)$ is the gain that just resolves $V_{in}(\min)$. With $V_{in}=kV_{in}(\min)$ and the parabolic approximation,
 
 $$
 kV_{in}(\min)\frac{p_Ip_{II}t_p^2}{2}=\frac{V_{in}(\min)}{2}
-\quad\Rightarrow\quad t_p=\frac1{\sqrt{k\,p_Ip_{II}}} .
+\quad\Rightarrow\quad t_p\approx\frac1{\sqrt{k\,p_Ip_{II}}} .
 $$
 
-For $t_p=25$ ns, $k=10$ and equal poles:
+For $t_p=25$ ns, $k=10$ and equal poles, the parabolic approximation requires
 
 $$
-p_I=p_{II}=\frac1{t_p\sqrt k}=\frac1{(25\ \mathrm{ns})\sqrt{10}}=1.265\times10^7\ \mathrm{rad/s}.
+p_I=p_{II}=\frac1{t_p\sqrt k}=\frac1{(25\ \mathrm{ns})\sqrt{10}}=1.265\times10^7\ \mathrm{rad/s}\qquad(p_Ip_{II}=1.60\times10^{14}\ \mathrm{s^{-2}}).
 $$
+
+Because the parabola slightly overestimates the early step response, solving the exact equal-pole condition $1 - (1 + pt_p)e^{-pt_p} = 1/(2k) = 0.05$ gives $pt_p = 0.3554$, i.e., $p_I = p_{II} = 1.421\times10^7\ \mathrm{rad/s}$ ($p_Ip_{II} = 2.02\times10^{14}\ \mathrm{s^{-2}}$). We therefore round the bias currents up below to leave margin for the exact two-pole response as well.
 
 ### Step 2 — Output stage: $I_7$, M6 and M7
 
@@ -64,6 +66,8 @@ $$
 \left(\frac WL\right)_3=\left(\frac WL\right)_4=\frac{2(I_5/2)}{K'_P(V_{SG3}-|V_{TP}|)^2}=\frac{100\ \mu\mathrm A}{(50\ \mu\mathrm{A/V^2})(0.5\ \mathrm V)^2}=8 .
 $$
 
+Check DC balance (systematic offset): with $(W/L)_3=(W/L)_4=8$ at $50\ \mu$A and $(W/L)_6=120$ at $750\ \mu$A, we have $V_{SG3}=V_{SG4}=V_{SG6}=1.2$ V and $(W/L)_6/(W/L)_4 = 120/8 = 15 = I_6/I_4$, so the two stages are properly mirrored with zero systematic input offset.
+
 ### Step 5 — M1–M2 from the gain requirement
 
 The comparator must amplify $V_{in}(\min)=1$ mV to the full swing, so $A_v(0)=(2-(-2))\ \mathrm V/1\ \mathrm{mV}=4000$. The two-stage gain is
@@ -92,7 +96,7 @@ $$
 \left(\frac WL\right)_5=\frac{2I_5}{K'_NV_{DS5}(\mathrm{sat})^2}=\frac{2(100\ \mu\mathrm A)}{(110\ \mu\mathrm{A/V^2})(0.304\ \mathrm V)^2}=19.7\rightarrow20 .
 $$
 
-M5 and M7 need different gate voltages ($V_{ov5}=0.30$ V, $V_{ov7}=0.5$ V), so each is biased from its own diode-connected reference.
+M5 and M7 need different gate voltages ($V_{ov5}=0.30$ V, $V_{ov7}=0.50$ V), so each is biased from its own diode-connected reference. (If a single shared bias mirror M8 as drawn in [Fig. 1] is preferred, scaling $(W/L)_7 = (I_7/I_5)(W/L)_5 = 150$ gives $V_{DS7}(\mathrm{sat}) = 0.302\ \mathrm{V} < 0.5\ \mathrm{V}$ and still easily meets $V_{OL} = -2$ V.)
 
 ### Step 7 — Check $C_I$ and the delay
 
@@ -117,7 +121,11 @@ $$
 t_p=\frac1{\sqrt{10(1.51\times10^7)(1.35\times10^7)}}=22.2\ \mathrm{ns}.
 $$
 
-The parabola overestimates the early response slightly; solving the exact two-pole expression of Step 1 for $1-(\ldots)=1/(2k)=0.05$ gives $t_p=24.9$ ns, still within 25 ns.
+The parabola overestimates the early response slightly; solving the exact two-pole expression of Step 1 for $1-(\ldots)=1/(2k)=0.05$ gives $t_p=24.9$ ns ($p_Ip_{II} = 2.04\times10^{14}\ \mathrm{s^{-2}} > 2.02\times10^{14}\ \mathrm{s^{-2}}$), still within 25 ns.
+
+We also check the linear (non-slewing) requirement for $V_{in} = 10$ mV:
+- **First stage**: $V_{ov1} = V_{GS1} - V_{TN} = 0.246$ V, so the linear input range is $\sqrt{2}V_{ov1} = 348\ \mathrm{mV} \gg 10$ mV; the initial slope at $v_{o1}$ is $g_{m1}V_{in}/C_I = 13.6\ \mathrm{V/\mu s} \ll SR_I = I_5/C_I = 335\ \mathrm{V/\mu s}$, so Stage 1 stays strictly linear.
+- **Second stage**: the Class-A falling slew rate limited by M7 is $SR_{II}^- = I_7/C_{II} = 150\ \mathrm{V/\mu s}$. Up to the midpoint crossing $t_p = 24.9$ ns ($\Delta v_{out} = 2$ V), the first-stage output changes by $\Delta v_{o1}(t_p) = A_{v1}V_{in}(1 - e^{-p_It_p}) = 0.283\ \mathrm{V} < V_{ov6} = 0.50$ V (so M6 stays conducting with $I_{D6} \approx 142\ \mu\mathrm{A} > 0$), and the linear output slope reaches $142\ \mathrm{V/\mu s} < 150\ \mathrm{V/\mu s}$, confirming non-slewing operation up to $t_p$.
 
 | Device | M1, M2 | M3, M4 | M5 | M6 | M7 |
 |---|---|---|---|---|---|

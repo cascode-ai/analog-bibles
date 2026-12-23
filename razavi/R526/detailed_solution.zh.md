@@ -4,7 +4,7 @@
 
 ### 第 1 步 — 半边电路及 $M_6$ 周围的电阻
 
-在右半边电路（节点 B、Y、D）中，P 和所有偏置线都是交流地。
+在右半边电路（节点 B、Y、D）中，$M_2$ 栅极输入端、P 和所有偏置线都是交流地。
 
 - **节点 D：** $M_8$ 的栅极接 $V_{b3}$，源极接 $V_{DD}$，因此它从 D 到交流地只呈现 $r_{O8}$。
 - **$M_6$ 的体效应：** 其衬底接源极，因此 $v_{bs6} = 0$，$g_{mb6}$ 不起作用。
@@ -47,7 +47,7 @@ $$R_{up} = (1 + g_{m6}r_{O6})\,r_{O8} + r_{O6} = r_{O8} + r_{O6} + g_{m6}r_{O6}r
 
 以及 Y 点的总电阻 $R_{out} = R_{up}\parallel R_D = R_DR_{up}/(R_D + R_{up})$，增益变为
 
-$$|A_6| = \frac{g_{m6}r_{O6}}{R_{up}}\,R_{out} \approx \frac{R_{out}}{r_{O8}}\qquad(g_{m6}r_{O6} \gg 1,\ \text{so } R_{up} \approx g_{m6}r_{O6}r_{O8}).$$
+$$|A_6| = \frac{g_{m6}r_{O6}}{R_{up}}\,R_{out} \approx \frac{R_{out}}{r_{O8}}\qquad(g_{m6}r_{O6},\, g_{m6}r_{O8} \gg 1,\ \text{故 } R_{up} \approx g_{m6}r_{O6}r_{O8}).$$
 
 带源极负反馈的 $M_6$ 的等效跨导只有 $\approx 1/r_{O8}$：由于 $M_8$ 是电流源，其栅极电压只能通过 $r_{O8}$ 驱动电流。
 
@@ -61,9 +61,9 @@ $$|A_6| = \frac{g_{m6}r_{O6}}{R_{up}}\,R_{out} \approx \frac{R_{out}}{r_{O8}}\qq
 
 $$i_{sc} = g_{m8}V_{n8}\,\frac{r_{O8}}{r_{O8} + \dfrac{r_{O6}}{1 + g_{m6}r_{O6}}} = g_{m8}V_{n8}\,\frac{r_{O8}(1 + g_{m6}r_{O6})}{r_{O8}(1 + g_{m6}r_{O6}) + r_{O6}} = g_{m8}V_{n8}\,\frac{r_{O8}(1 + g_{m6}r_{O6})}{R_{up}} \approx g_{m8}V_{n8}.$$
 
-$M_8$ 的电流几乎全部流过共源共栅管，因为与 $r_{O8}$ 相比，后者的源极是一个低阻抗点。Y 点的输出电阻同样是 $R_{out}$，因此
+$M_8$ 的电流几乎全部流过共源共栅管，因为与 $r_{O8}$ 相比，后者的源极是一个低阻抗点。由于 $i_{sc}$ 从 Y 点抽出且 Y 点的输出电阻同样是 $R_{out}$，因此
 
-$$|A_8| = \frac{g_{m8}r_{O8}(1 + g_{m6}r_{O6})}{R_{up}}\,R_{out} = \frac{g_{m8}r_{O8}(1 + g_{m6}r_{O6})\,R_D}{R_D + r_{O8} + r_{O6} + g_{m6}r_{O6}r_{O8}} \approx g_{m8}R_{out}.$$
+$$A_8 = \frac{v_Y}{V_{n8}} = -\frac{g_{m8}r_{O8}(1 + g_{m6}r_{O6})}{R_{up}}\,R_{out} = -\frac{g_{m8}r_{O8}(1 + g_{m6}r_{O6})\,R_D}{R_D + r_{O8} + r_{O6} + g_{m6}r_{O6}r_{O8}}, \qquad |A_8| \approx g_{m8}R_{out}.$$
 
 （直接求解两个节点方程也会得到同样的表达式。）
 
@@ -73,9 +73,9 @@ $$|A_8| = \frac{g_{m8}r_{O8}(1 + g_{m6}r_{O6})}{R_{up}}\,R_{out} = \frac{g_{m8}r
 
 $$\frac{|A_6|}{|A_8|} = \frac{g_{m6}r_{O6}}{g_{m8}r_{O8}(1 + g_{m6}r_{O6})} \approx \frac{1}{g_{m8}r_{O8}} .$$
 
-**噪声功率。** 每个栅极串联 $\overline{V_n^2} = 4kT\gamma/g_m$，则 Y 点输出噪声谱密度（noise spectral density）之比为
+**噪声功率。** 每个栅极串联 $\overline{V_n^2} = 4kT\gamma/g_m$（尺寸相同的 PMOS 对 $M_6$–$M_8$ 取相同 $\gamma$），则 Y 点输出噪声谱密度（noise spectral density）之比为
 
-$$\frac{S_6}{S_8} = \frac{\overline{V_{n6}^2}\,A_6^2}{\overline{V_{n8}^2}\,A_8^2} = \frac{g_{m8}}{g_{m6}}\left(\frac{A_6}{A_8}\right)^2 \approx \frac{g_{m8}}{g_{m6}}\cdot\frac{1}{(g_{m8}r_{O8})^2} = \frac{1}{g_{m6}\,g_{m8}\,r_{O8}^2}.$$
+$$\frac{S_6}{S_8} = \frac{\overline{V_{n6}^2}\,A_6^2}{\overline{V_{n8}^2}\,A_8^2} = \frac{g_{m8}}{g_{m6}}\left(\frac{A_6}{A_8}\right)^2 = \frac{g_{m6}r_{O6}^2}{g_{m8}r_{O8}^2(1 + g_{m6}r_{O6})^2} \approx \frac{g_{m8}}{g_{m6}}\cdot\frac{1}{(g_{m8}r_{O8})^2} = \frac{1}{g_{m6}\,g_{m8}\,r_{O8}^2}.$$
 
 $M_6$ 和 $M_8$ 的尺寸（320 µm/80 nm）和电流（各 ≈ 0.95 mA）都相同，因此 $g_{m6} \approx g_{m8}$，且
 
@@ -83,21 +83,21 @@ $$\frac{S_6}{S_8} \approx \frac{1}{(g_{m8}r_{O8})^2}.$$
 
 对于长沟道器件（$g_mr_O \sim 50$–$100$），该比值低于 0.05 %，这是教科书中的通常结论。而这里的 PMOS 器件在只有约 100 mV 的 $|V_{DS}|$ 下流过约 0.95 mA（1-V 电源要由整个堆叠结构分担），因此 $r_O$ 只有几百欧姆，$g_{m8}r_{O8}$ 只有约 5–10：
 
-$$\frac{S_6}{S_8} \approx \frac{1}{5^2}\ \text{to}\ \frac{1}{10^2} = 4\,\%\ \text{to}\ 1\,\%,$$
+$$\frac{S_6}{S_8} \approx \frac{1}{5^2}\ \text{至}\ \frac{1}{10^2} = 4\,\%\ \text{至}\ 1\,\%,$$
 
 虽小，但已不再可以忽略。
 
 ### 结果
 
-$M_6$ 的栅极噪声所面对的是一个带源极负反馈的共源级：$R_S = r_{O8}$，无体效应，负载为 $R_D = [1 + (g_{m4} + g_{mb4})r_{O4}]r_{O2} + r_{O4}$：
+$M_6$ 的栅极噪声所面对的是一个带源极负反馈的共源级：$R_S = r_{O8}$，无体效应，负载为 $R_D = [1 + (g_{m4} + g_{mb4})r_{O4}]r_{O2} + r_{O4}$（取 $v_{g6} = +V_{n6}$，极性不影响噪声功率）：
 
-$$A_6 = \frac{g_{m6}r_{O6}R_D}{R_D + r_{O8} + r_{O6} + g_{m6}r_{O6}r_{O8}} \approx \frac{R_{out}}{r_{O8}},$$
+$$A_6 = -\frac{g_{m6}r_{O6}R_D}{R_D + r_{O8} + r_{O6} + g_{m6}r_{O6}r_{O8}}, \qquad |A_6| \approx \frac{R_{out}}{r_{O8}},$$
 
 其中 $R_{out} = R_{up}\parallel R_D$，$R_{up} = r_{O8} + r_{O6} + g_{m6}r_{O6}r_{O8}$。$M_8$ 的栅极噪声经历的增益为
 
-$$A_8 = \frac{g_{m8}r_{O8}(1 + g_{m6}r_{O6})R_D}{R_D + r_{O8} + r_{O6} + g_{m6}r_{O6}r_{O8}} \approx g_{m8}R_{out}.$$
+$$A_8 = -\frac{g_{m8}r_{O8}(1 + g_{m6}r_{O6})R_D}{R_D + r_{O8} + r_{O6} + g_{m6}r_{O6}r_{O8}}, \qquad |A_8| \approx g_{m8}R_{out}.$$
 
-因此 $A_6/A_8 = g_{m6}r_{O6}/[g_{m8}r_{O8}(1 + g_{m6}r_{O6})] \approx 1/(g_{m8}r_{O8})$，$M_6$ 相对于 $M_8$ 的输出噪声功率为 $\approx (g_{m8}/g_{m6})/(g_{m8}r_{O8})^2 \approx 1/(g_{m8}r_{O8})^2$。共源共栅管的噪声被电流源的本征增益所抑制。这对长沟道器件非常有效，但在这个 40-nm 设计中 $g_mr_O \approx 5$–10，$M_6$ 贡献的噪声功率仍约为 $M_8$ 的 1–4 %。
+因此 $A_6/A_8 = |A_6|/|A_8| = g_{m6}r_{O6}/[g_{m8}r_{O8}(1 + g_{m6}r_{O6})] \approx 1/(g_{m8}r_{O8})$，$M_6$ 相对于 $M_8$ 的输出噪声功率为 $\approx (g_{m8}/g_{m6})/(g_{m8}r_{O8})^2 \approx 1/(g_{m8}r_{O8})^2$。共源共栅管的噪声被电流源的本征增益所抑制。这对长沟道器件非常有效，但在这个 40-nm 设计中 $g_mr_O \approx 5$–10，$M_6$ 贡献的噪声功率仍约为 $M_8$ 的 1–4 %。
 
 **常见错误。** 把 $M_6$ 的源极当作交流地，得到增益 $g_{m6}R_{out}$，与 $M_8$ 的一样大。节点 D 的负载只有 $r_{O8}$，因此 $M_6$ 受到很强的源极负反馈。
 

@@ -1,5 +1,10 @@
-GB ≈ 28 MHz；$p_1 \approx -1.76\times10^4$ rad/s（≈ 2.8 kHz）；$C_L \approx 5.7$ pF。
+$GB \approx 28.1\ \mathrm{MHz}$（$\approx 28\ \mathrm{MHz}$，即 $1.76\times 10^8\ \mathrm{rad/s}$）；$p_1 \approx -1.76\times 10^4\ \mathrm{rad/s}$（$|p_1|/(2\pi) \approx 2.81\ \mathrm{kHz}$）；$C_L \approx 5.67\ \mathrm{pF}$（$\approx 5.7\ \mathrm{pF}$）。
 
-- 相位裕度：$60° = 180° - 90° - 3\arctan(GB/10^9)$ → $\arctan(GB/10^9) = 10°$ → GB $= 10^9\tan10° = 1.763\times10^8$ rad/s = 28.1 MHz。
-- $A_v(0) = 10^4$：$|p_1| = GB/A_v(0) = 1.763\times10^4$ rad/s（2.81 kHz），$p_1 = -1.76\times10^4$ rad/s。
-- $|p_1| = 1/(R_{out}C_L)$ → $C_L = \dfrac{1}{10^7 \times 1.763\times10^4} = 5.67$ pF。
+- 相位裕度（标准主极点近似，在单位反馈、高直流增益下取 $\arctan(GB/|p_1|) \approx 90^\circ$ 并在 $\omega \approx GB = A_v(0)|p_1|$ 处计算相位）：$60^\circ = 180^\circ - 90^\circ - 3\arctan(GB/10^9) \Rightarrow \arctan(GB/10^9) = 10^\circ \Rightarrow GB = 10^9\tan 10^\circ = 1.763\times 10^8\ \mathrm{rad/s}$，即 $f_{GB} = GB/(2\pi) = 28.1\ \mathrm{MHz}$。
+- $A_v(0) = 10^{80/20} = 10^4$：$|p_1| = GB/A_v(0) = 1.763\times 10^4\ \mathrm{rad/s}$（$|p_1|/(2\pi) = 2.81\ \mathrm{kHz}$），故 $p_1 = -1.76\times 10^4\ \mathrm{rad/s}$。
+- $|p_1| = 1/(R_{out}C_L) \Rightarrow C_L = \dfrac{1}{(10^7\ \Omega)(1.7633\times 10^4\ \mathrm{rad/s})} = 5.67\ \mathrm{pF}$。
+- （精确四极点校核：由于三个高阶极点在 $\omega = GB$ 处引入 $\cos^3 10^\circ \approx 0.955$（$-0.40\ \mathrm{dB}$）的幅值衰减，$C_L = 5.67\ \mathrm{pF}$ 对应的实际单位增益交越频率为 $f_u = 26.9\ \mathrm{MHz}$，实际相位裕度为 $\Phi_M = 61.2^\circ$。若联立求解 $|A_v(j\omega_u)| = 1$ 与精确的 $\Phi_M(\omega_u) = 60^\circ$，则得 $f_u = 28.1\ \mathrm{MHz}$、外推 $GB = A_v(0)|p_1| = 1.85\times 10^8\ \mathrm{rad/s}$（$29.4\ \mathrm{MHz}$）、$p_1 = -1.85\times 10^4\ \mathrm{rad/s}$（$|p_1|/(2\pi) = 2.94\ \mathrm{kHz}$）以及 $C_L = 5.42\ \mathrm{pF}$。）
+
+## 评分说明
+
+三问等权重。+2：$GB \approx 28.1\ \mathrm{MHz}$（$28\ \mathrm{MHz}$，$1.76\times 10^8\ \mathrm{rad/s}$）、$p_1 \approx -1.76\times 10^4\ \mathrm{rad/s}$（$|p_1|/(2\pi) \approx 2.81\ \mathrm{kHz}$）及 $C_L \approx 5.67\ \mathrm{pF}$（$5.7\ \mathrm{pF}$），三项均在 $\pm 3\%$ 以内；或保留高阶极点幅值滚降、在真实单位增益交越频率处自洽求解所得的精确四极点结果（$f_u \approx 28.1\ \mathrm{MHz}$、$GB = A_v(0)|p_1| \approx 29.4\ \mathrm{MHz}$ 或 $1.85\times 10^8\ \mathrm{rad/s}$、$p_1 \approx -1.85\times 10^4\ \mathrm{rad/s}$ 或 $2.94\ \mathrm{kHz}$、$C_L \approx 5.42\ \mathrm{pF}$，均在 $\pm 3\%$ 以内）。+1：其中一问因小失误偏离。0：仅一问正确，其余两问因失误出错。单位失误按失误计，不判 −2：在 $GB$ 与 $p_1$ 正确的前提下，计算 $C_L$ 时误将 Hz 单位的 $|p_1|$（或 $GB$）当作 rad/s 代入（得 $\approx 35.6\ \mathrm{pF} \approx 36\ \mathrm{pF}$）计 +1；在 $GB$ 正确的前提下，将 $80\ \mathrm{dB}$ 误作 $8000$（导致 $|p_1|$ 偏高 $+25\%$ 至 $2.20\times 10^4\ \mathrm{rad/s}$、$C_L$ 偏低 $-20\%$ 至 $4.54\ \mathrm{pF}$）计 0。若写 $|p_1| = 1/(R_{out}C_L)$ 时漏写绝对值符号而写作 $p_1 = 1/(R_{out}C_L)$，但计算使用幅值且带符号的 $p_1$ 给出正确，属轻微笔误，仍计 +2。−2（作为事实断言）：将三个高阶极点合并算作单个极点（$\arctan(GB/10^9) = 30^\circ$，$GB = 10^9\tan 30^\circ \approx 5.77\times 10^8\ \mathrm{rad/s} \approx 91.9\ \mathrm{MHz}$）并沿用到 $p_1$ 与 $C_L$。

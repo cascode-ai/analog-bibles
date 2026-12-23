@@ -2,20 +2,27 @@
 
 ## Reference answer
 
-Circuits 1, 2, 3 and 4 (each draws $I$ from the supply; Circuits 5 and 6 draw $2I$ because of the extra folding current source).
+**Circuits 1, 2, 3, and 4** have the lowest static power dissipation ($P = V_{DD}I$ each). Circuits 5 and 6 each dissipate $2V_{DD}I$ because of the auxiliary current-bleeding (shunting) bias branch connected to the input-drain / cascode-source node.
 
-Basis (per circuit; $g_{mP}$ = p-channel $g_m$ at $I$, so an n-channel device at $I$ has $g_{mN} = \sqrt2\,g_{mP}$ and a device at $2I$ has $\sqrt2$ times its value at $I$; $r_{dsN} = 1/(\lambda_NI)$, $r_{dsP} = r_{dsN}/2$; saturation voltages $V_{dsat,P} = \sqrt2\,V_{dsat,N}$, ×√2 at $2I$):
-- C1: n-input + n-cascode, simple p-source load. $R_{out} \approx r_{dsP}$ = 0.5 $r_{dsN}$; $|A_v| \approx g_{mN}r_{dsP}$ = 0.71 $g_{mP}r_{dsN}$.
-- C2: p-input + p-cascode, simple n-sink load. $R_{out} \approx r_{dsN}$; $|A_v| \approx g_{mP}r_{dsN}$ = 1.0 $g_{mP}r_{dsN}$.
-- C3: n-input + n-cascode, p-cascode load. $R_{out} = (g_{mP}r_{dsP}^2)\|(g_{mN}r_{dsN}^2) \approx 0.21\,g_{mP}r_{dsN}^2$; $|A_v| \approx 0.30\,(g_{mP}r_{dsN})^2$.
-- C4: p-input + p-cascode, n-cascode load. Same $R_{out}$ as C3; $|A_v| \approx 0.21\,(g_{mP}r_{dsN})^2$.
-- C5: n-cascode on an n-input carrying $2I$ (extra p-source into the cascode source), simple p-source load. $R_{out} \approx r_{dsP}$; $|A_v| \approx g_{m,in}r_{dsP} = 2g_{mP}\cdot r_{dsN}/2$ = 1.0 $g_{mP}r_{dsN}$.
-- C6: p-cascode on a p-input carrying $2I$ (extra n-sink at the cascode source), simple n-sink load. $R_{out} \approx r_{dsN}$; $|A_v| \approx \sqrt2 g_{mP}r_{dsN}$ = 1.41 $g_{mP}r_{dsN}$.
-- Supply current: $I$ in C1–C4, $2I$ in C5 and C6.
-- Highest output with all devices saturated, $V_{DD} - \sum|V_{DS(sat)}|$ of the devices above the output: C1 and C5 $V_{DD} - V_{dsat,P}$; C2, C3, C4 $V_{DD} - 2V_{dsat,P}$; C6 $V_{DD} - (1+\sqrt2)V_{dsat,P}$.
-- Lowest output with all devices saturated: C2 and C6 $V_{dsat,N}$; C1, C3, C4 $2V_{dsat,N}$; C5 $(1+\sqrt2)V_{dsat,N}$ (above ground).
-- With $g_{mP}r_{dsN} = 2/(\lambda_NV_{ov,P}) \gg 1$ the fully cascoded C3 and C4 have gains ~ $(g_mr_{ds})^2$, far above the others.
+### Basis
+
+All six circuits share the same supply voltage $V_{DD}$ and ground rail. At dc, MOSFET gates draw zero current (bias lines $V_{BP1}$, $V_{BP2}$, $V_{BN2}$, $V_{BN1}$, and input $v_{\text{IN}}$ carry no dc current) and $v_{\text{OUT}}$ is open-circuited, so the static power dissipation of each circuit is $P = V_{DD}I_{DD}$, where $I_{DD}$ is the total dc current drawn from $V_{DD}$. Every current-source and cascode transistor carries $I$:
+
+| Circuit | DC current path(s) from $V_{DD}$ to ground | Supply current $I_{DD}$ | Static power $P = V_{DD}I_{DD}$ |
+| :---: | :--- | :---: | :---: |
+| **1** | Single branch: p-source ($V_{BP1}$) → n-cascode ($V_{BN2}$) → n-input ($v_{\text{IN}}$) | $I$ | $V_{DD}I$ |
+| **2** | Single branch: p-input ($v_{\text{IN}}$) → p-cascode ($V_{BP2}$) → n-sink ($V_{BN1}$) | $I$ | $V_{DD}I$ |
+| **3** | Single branch: p-source ($V_{BP1}$) → p-cascode ($V_{BP2}$) → n-cascode ($V_{BN2}$) → n-input ($v_{\text{IN}}$) | $I$ | $V_{DD}I$ |
+| **4** | Single branch: p-input ($v_{\text{IN}}$) → p-cascode ($V_{BP2}$) → n-cascode ($V_{BN2}$) → n-sink ($V_{BN1}$) | $I$ | $V_{DD}I$ |
+| **5** | Two upper branches from $V_{DD}$ (load p-source + auxiliary p-source, both at $V_{BP1}$, each carrying $I$) merging into the n-input ($2I$) | $2I$ | $2V_{DD}I$ |
+| **6** | p-input ($2I$ from $V_{DD}$) splitting into the p-cascode / load n-sink branch ($I$) and the auxiliary n-sink ($I$, both at $V_{BN1}$) | $2I$ | $2V_{DD}I$ |
+
+- Stacking three versus four transistors in series across the same $V_{DD}$ at the same branch current $I$ yields the same static power ($\sum_k I|V_{DS,k}| = V_{DD}I$ by KVL), independent of $K'_N/K'_P$, $\lambda_P/\lambda_N$, or device polarity.
+- Circuits 5 and 6 are current-bleeding (shunted) straight cascodes—not folded cascodes, since the input and cascode devices have the same channel type—where the extra bias branch doubles the input transistor's current to $2I$ (boosting $g_m$) at the cost of doubling total supply current and static power to $2V_{DD}I$.
 
 ## Grading notes
 
-+2: Circuits 1–4, with the reason that 5 and 6 carry an additional bias current ($2I$ total). +1: subset of 1–4 named with the right reasoning. 0: incomplete. −2 (asserted as fact): Circuit 5 or 6 named as lowest, or all six claimed equal.
+- **+2:** Identifies Circuits 1, 2, 3, and 4 as having the lowest power dissipation, with clear reasoning using $P = V_{DD}I_{DD}$ (common $V_{DD}$) that Circuits 1–4 draw $I_{DD} = I$ ($P = V_{DD}I$) while Circuits 5 and 6 draw $I_{DD} = 2I$ ($P = 2V_{DD}I$) due to the additional bias current branch.
+- **+1:** Names Circuits 1–4 with minimal or missing justification, or names a subset of Circuits 1–4 while giving the correct $I$ vs. $2I$ supply-current reasoning.
+- **0:** Correctly sets up $P = V_{DD}I_{DD}$ or determines supply currents for only part of the six circuits, leaving the comparison incomplete or omitting the final selection (without asserting an incorrect circuit as lowest).
+- **−2:** Asserts that Circuit 5 or Circuit 6 has the lowest power dissipation, asserts that all six circuits dissipate equal power, claims that 3-transistor stacks (Circuits 1 and 2) dissipate less power than 4-transistor stacks (Circuits 3 and 4) at the same $V_{DD}$ and $I$, or inverts the supply currents ($I$ vs. $2I$).

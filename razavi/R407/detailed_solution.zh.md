@@ -54,7 +54,7 @@ $v_o = -A_2(v_d + V_{n2})$ 和 $v_d = 2R_0I_{in} + A_1v_o - A_1V_{n1}$ 这两个
 
 端口短路时，$v_d = 0$，$G_{m1}$ 产生的任何电流都经短路线环流。由第一个方程得
 
-$$v_{o,n}\big|_{short} = -A_2V_{n2} .$$
+$$v_{o,n}\big|_{\mathrm{short}} = -A_2V_{n2} .$$
 
 由理想信号源提供的信号 $v_d$（不计噪声）产生 $v_o = -A_2v_d$，同样与 $G_{m1}$ 无关。两者相除：
 
@@ -82,7 +82,7 @@ $$
 \begin{aligned}
 v_o &= -A_2\,(v_d + V_{n2}) = -A_2\,(A_1v_o - A_1V_{n1} + V_{n2})\\
 v_o\,(1 + L) &= -A_2\,(V_{n2} - A_1V_{n1})\\
-v_{o,n}\big|_{open} &= -\frac{A_2\,(V_{n2} - A_1V_{n1})}{1 + L} .
+v_{o,n}\big|_{\mathrm{open}} &= -\frac{A_2\,(V_{n2} - A_1V_{n1})}{1 + L} .
 \end{aligned}
 $$
 
@@ -92,7 +92,7 @@ $I_{n,in}$ 是这样一个端口电流：它在无噪声电路中产生与端口
 
 $$
 \begin{aligned}
-I_{n,in} &= \frac{v_{o,n}|_{open}}{Z_t} = \frac{-A_2(V_{n2} - A_1V_{n1})/(1 + L)}{-2R_0A_2/(1 + L)}\\
+I_{n,in} &= \frac{v_{o,n}|_{\mathrm{open}}}{Z_t} = \frac{-A_2(V_{n2} - A_1V_{n1})/(1 + L)}{-2R_0A_2/(1 + L)}\\
 &= \frac{V_{n2} - A_1V_{n1}}{2R_0}\\
 &= \frac{V_{n2}}{2R_0} - \frac{G_{m1}V_{n1}}{2} .
 \end{aligned}
@@ -107,16 +107,16 @@ $$\overline{I_{n,in}^2} = \frac{G_{m1}^2\,\overline{V_{n1}^2}}{4} + \frac{\overl
 ### 第 7 步 — 物理解释
 
 - **从诺顿等效看 $G_{m1}$ 的噪声。** $V_{n1}$ 使 $G_{m1}$ 向一个输入节点推入 $G_{m1}V_{n1}/2$，并从另一个输入节点抽出同样的电流：这实际上就是输入端口上的噪声电流。与并联反馈（shunt feedback）中的一般情形一样，反馈跨导器（transconductor）的噪声表现为输入噪声**电流**。
-- **$V_{n2}/(2R_0)$ 项。** 端口开路时，输入端看到的是其开环电阻 $2R_0$，因此当信号源阻抗很大时，$G_{m2}$ 的噪声需要一个电流分量 $V_{n2}/(2R_0)$ 来表示。它与 $V_{n,in}$ **完全相关**。
-- **$G_m$ 的定义。** 这里 $G_m$ 是每个输入晶体管的跨导。若用差分输出电流来定义 $G_m$，电流项将变为 $G_{m1}V_{n1}$；只有因子 2 改变。
+- **$V_{n2}/(2R_0)$ 项。** 端口开路时，输入端看到的是其开环电阻 $2R_0$，因此当信号源阻抗很大时，$G_{m2}$ 的噪声需要一个电流分量 $V_{n2}/(2R_0)$ 来表示。它与 $V_{n,in}$ **完全相关**。在 A–B 间接入无噪声差分源电阻 $R_S$ 验算可得 $V_{n,\mathrm{tot}} = V_{n,in} + R_SI_{n,in} = (1 + R_S/(2R_0))V_{n2} - (G_{m1}R_S/2)V_{n1}$，故 $\overline{V_{n,\mathrm{tot}}^2} = (1 + R_S/(2R_0))^2\overline{V_{n2}^2} + (G_{m1}R_S/2)^2\overline{V_{n1}^2}$，既验证了 $+V_{n2}/(2R_0)$ 与 $V_{n,in} = V_{n2}$ 之间固定的正相关关系，也验证了 $C_1$ 和 $L$ 的完全约去。
+- **电流约定与 $G_m$ 的定义。** 这里 $G_m$ 是每个输入晶体管的跨导（单级差分增益 $G_mR_0$），$I_{in}$ 是从 A 流入、从 B 流出的浮置端口电流（开环端口电阻 $2R_0$）。若改将差分电流定义为两支路电流之差 $I_d = I_+ - I_- = 2I_{in}$（与单级增益仍为 $G_mR_0$ 时的 $I_{out,d} = I_{out+} - I_{out-} = G_mV_{in,d}$ 一致），则输入参考噪声电流的两项均加倍：$I_{n,in,d} = V_{n2}/R_0 - G_{m1}V_{n1}$，$\overline{I_{n,in,d}^2} = G_{m1}^2\overline{V_{n1}^2} + \overline{V_{n2}^2}/R_0^2$。
 
 ### 结果
 
 $$\overline{V_{n,in}^2} = \overline{V_{n2}^2},$$
 
-$$I_{n,in} = \frac{G_{m1}V_{n1}}{2} + \frac{V_{n2}}{2R_0}\ \ (\text{signs by convention}),\qquad \overline{I_{n,in}^2} = \frac{G_{m1}^2\overline{V_{n1}^2}}{4} + \frac{\overline{V_{n2}^2}}{4R_0^2} \approx \frac{G_{m1}^2\overline{V_{n1}^2}}{4},$$
+$$I_{n,in} = \frac{V_{n2}}{2R_0} - \frac{G_{m1}V_{n1}}{2},\qquad \overline{I_{n,in}^2} = \frac{G_{m1}^2\overline{V_{n1}^2}}{4} + \frac{\overline{V_{n2}^2}}{4R_0^2} \approx \frac{G_{m1}^2\overline{V_{n1}^2}}{4},$$
 
-其中近似式在 $G_{m1}^2R_0^2\overline{V_{n1}^2} \gg \overline{V_{n2}^2}$ 时成立。电流中的 $V_{n2}$ 部分与 $V_{n,in}$ 相关。$C_1$ 和环路增益都不出现在输入参考量中。
+其中 $V_{n1}$ 项的符号仅取决于极性约定（在 $V_{n,\mathrm{tot}} = V_{n,in} + R_SI_{n,in}$ 约定下，$+V_{n2}/(2R_0)$ 项与 $V_{n,in} = V_{n2}$ 完全正相关），而近似式在 $G_{m1}^2R_0^2\overline{V_{n1}^2} \gg \overline{V_{n2}^2}$ 时成立。$C_1$ 和环路增益都不出现在输入参考量中。
 
 **常见错误。** 把 $V_{n1}$ 计入输入参考噪声**电压**（例如写成 $V_{n1} + V_{n2}$ 或 $V_{n1}G_{m1}/G_{m2}$）。端口短路时，$G_{m1}$ 的噪声电流流入短路线，根本到达不了 $G_{m2}$。
 

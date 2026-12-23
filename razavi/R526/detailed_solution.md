@@ -4,7 +4,7 @@
 
 ### Step 1 — The half circuit and the resistances around $M_6$
 
-In the right half circuit (nodes B, Y, D), P and all bias lines are AC grounds.
+In the right half circuit (nodes B, Y, D), the input at $M_2$'s gate, P, and all bias lines are AC grounds.
 
 - **Node D:** $M_8$ has its gate at $V_{b3}$ and its source at $V_{DD}$, so it presents just $r_{O8}$ from D to AC ground.
 - **Body effect of $M_6$:** its bulk is tied to its source, so $v_{bs6} = 0$ and $g_{mb6}$ plays no role.
@@ -47,7 +47,7 @@ $$R_{up} = (1 + g_{m6}r_{O6})\,r_{O8} + r_{O6} = r_{O8} + r_{O6} + g_{m6}r_{O6}r
 
 and the total resistance at Y, $R_{out} = R_{up}\parallel R_D = R_DR_{up}/(R_D + R_{up})$, the gain becomes
 
-$$|A_6| = \frac{g_{m6}r_{O6}}{R_{up}}\,R_{out} \approx \frac{R_{out}}{r_{O8}}\qquad(g_{m6}r_{O6} \gg 1,\ \text{so } R_{up} \approx g_{m6}r_{O6}r_{O8}).$$
+$$|A_6| = \frac{g_{m6}r_{O6}}{R_{up}}\,R_{out} \approx \frac{R_{out}}{r_{O8}}\qquad(g_{m6}r_{O6},\, g_{m6}r_{O8} \gg 1,\ \text{so } R_{up} \approx g_{m6}r_{O6}r_{O8}).$$
 
 The degenerated $M_6$ has an effective transconductance of only $\approx 1/r_{O8}$: its gate voltage can drive current only through $r_{O8}$, because $M_8$ is a current source.
 
@@ -61,9 +61,9 @@ Now put $V_{n8}$ in series with the gate of $M_8$ and set $V_{n6} = 0$. $M_8$ (s
 
 $$i_{sc} = g_{m8}V_{n8}\,\frac{r_{O8}}{r_{O8} + \dfrac{r_{O6}}{1 + g_{m6}r_{O6}}} = g_{m8}V_{n8}\,\frac{r_{O8}(1 + g_{m6}r_{O6})}{r_{O8}(1 + g_{m6}r_{O6}) + r_{O6}} = g_{m8}V_{n8}\,\frac{r_{O8}(1 + g_{m6}r_{O6})}{R_{up}} \approx g_{m8}V_{n8}.$$
 
-Almost all of $M_8$'s current passes through the cascode, whose source is a low-impedance point compared with $r_{O8}$. The output resistance at Y is the same $R_{out}$, so
+Almost all of $M_8$'s current passes through the cascode, whose source is a low-impedance point compared with $r_{O8}$. Since $i_{sc}$ is drawn out of Y and the output resistance at Y is the same $R_{out}$,
 
-$$|A_8| = \frac{g_{m8}r_{O8}(1 + g_{m6}r_{O6})}{R_{up}}\,R_{out} = \frac{g_{m8}r_{O8}(1 + g_{m6}r_{O6})\,R_D}{R_D + r_{O8} + r_{O6} + g_{m6}r_{O6}r_{O8}} \approx g_{m8}R_{out}.$$
+$$A_8 = \frac{v_Y}{V_{n8}} = -\frac{g_{m8}r_{O8}(1 + g_{m6}r_{O6})}{R_{up}}\,R_{out} = -\frac{g_{m8}r_{O8}(1 + g_{m6}r_{O6})\,R_D}{R_D + r_{O8} + r_{O6} + g_{m6}r_{O6}r_{O8}}, \qquad |A_8| \approx g_{m8}R_{out}.$$
 
 (Solving the two node equations directly gives the same expression.)
 
@@ -73,9 +73,9 @@ $$|A_8| = \frac{g_{m8}r_{O8}(1 + g_{m6}r_{O6})}{R_{up}}\,R_{out} = \frac{g_{m8}r
 
 $$\frac{|A_6|}{|A_8|} = \frac{g_{m6}r_{O6}}{g_{m8}r_{O8}(1 + g_{m6}r_{O6})} \approx \frac{1}{g_{m8}r_{O8}} .$$
 
-**Noise powers.** With $\overline{V_n^2} = 4kT\gamma/g_m$ in series with each gate, the ratio of the output noise spectral densities at Y is
+**Noise powers.** With $\overline{V_n^2} = 4kT\gamma/g_m$ in series with each gate (same $\gamma$ for the identically sized PMOS pair $M_6$–$M_8$), the ratio of the output noise spectral densities at Y is
 
-$$\frac{S_6}{S_8} = \frac{\overline{V_{n6}^2}\,A_6^2}{\overline{V_{n8}^2}\,A_8^2} = \frac{g_{m8}}{g_{m6}}\left(\frac{A_6}{A_8}\right)^2 \approx \frac{g_{m8}}{g_{m6}}\cdot\frac{1}{(g_{m8}r_{O8})^2} = \frac{1}{g_{m6}\,g_{m8}\,r_{O8}^2}.$$
+$$\frac{S_6}{S_8} = \frac{\overline{V_{n6}^2}\,A_6^2}{\overline{V_{n8}^2}\,A_8^2} = \frac{g_{m8}}{g_{m6}}\left(\frac{A_6}{A_8}\right)^2 = \frac{g_{m6}r_{O6}^2}{g_{m8}r_{O8}^2(1 + g_{m6}r_{O6})^2} \approx \frac{g_{m8}}{g_{m6}}\cdot\frac{1}{(g_{m8}r_{O8})^2} = \frac{1}{g_{m6}\,g_{m8}\,r_{O8}^2}.$$
 
 $M_6$ and $M_8$ have the same size (320 µm/80 nm) and current (≈ 0.95 mA each), so $g_{m6} \approx g_{m8}$ and
 
@@ -89,15 +89,15 @@ small but no longer negligible.
 
 ### Result
 
-$M_6$'s gate noise sees a degenerated common-source stage with $R_S = r_{O8}$, no body effect, and load $R_D = [1 + (g_{m4} + g_{mb4})r_{O4}]r_{O2} + r_{O4}$:
+$M_6$'s gate noise sees a degenerated common-source stage with $R_S = r_{O8}$, no body effect, and load $R_D = [1 + (g_{m4} + g_{mb4})r_{O4}]r_{O2} + r_{O4}$ (with $v_{g6} = +V_{n6}$; the sign is immaterial for noise power):
 
-$$A_6 = \frac{g_{m6}r_{O6}R_D}{R_D + r_{O8} + r_{O6} + g_{m6}r_{O6}r_{O8}} \approx \frac{R_{out}}{r_{O8}},$$
+$$A_6 = -\frac{g_{m6}r_{O6}R_D}{R_D + r_{O8} + r_{O6} + g_{m6}r_{O6}r_{O8}}, \qquad |A_6| \approx \frac{R_{out}}{r_{O8}},$$
 
 with $R_{out} = R_{up}\parallel R_D$ and $R_{up} = r_{O8} + r_{O6} + g_{m6}r_{O6}r_{O8}$. $M_8$'s gate noise sees
 
-$$A_8 = \frac{g_{m8}r_{O8}(1 + g_{m6}r_{O6})R_D}{R_D + r_{O8} + r_{O6} + g_{m6}r_{O6}r_{O8}} \approx g_{m8}R_{out}.$$
+$$A_8 = -\frac{g_{m8}r_{O8}(1 + g_{m6}r_{O6})R_D}{R_D + r_{O8} + r_{O6} + g_{m6}r_{O6}r_{O8}}, \qquad |A_8| \approx g_{m8}R_{out}.$$
 
-Hence $A_6/A_8 = g_{m6}r_{O6}/[g_{m8}r_{O8}(1 + g_{m6}r_{O6})] \approx 1/(g_{m8}r_{O8})$, and the output noise power of $M_6$ relative to $M_8$ is $\approx (g_{m8}/g_{m6})/(g_{m8}r_{O8})^2 \approx 1/(g_{m8}r_{O8})^2$. The cascode's noise is suppressed by the intrinsic gain of the current source. That is very effective for long-channel devices, but with $g_mr_O \approx 5$–10 in this 40-nm design $M_6$ still contributes roughly 1–4 % of $M_8$'s noise power.
+Hence $A_6/A_8 = |A_6|/|A_8| = g_{m6}r_{O6}/[g_{m8}r_{O8}(1 + g_{m6}r_{O6})] \approx 1/(g_{m8}r_{O8})$, and the output noise power of $M_6$ relative to $M_8$ is $\approx (g_{m8}/g_{m6})/(g_{m8}r_{O8})^2 \approx 1/(g_{m8}r_{O8})^2$. The cascode's noise is suppressed by the intrinsic gain of the current source. That is very effective for long-channel devices, but with $g_mr_O \approx 5$–10 in this 40-nm design $M_6$ still contributes roughly 1–4 % of $M_8$'s noise power.
 
 **Common mistake.** Treating the source of $M_6$ as an AC ground, which gives a gain of $g_{m6}R_{out}$, as large as $M_8$'s. Node D is loaded only by $r_{O8}$, so $M_6$ is heavily degenerated.
 

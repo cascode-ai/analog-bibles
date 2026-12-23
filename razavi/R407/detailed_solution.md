@@ -54,7 +54,7 @@ These two equations, $v_o = -A_2(v_d + V_{n2})$ and $v_d = 2R_0I_{in} + A_1v_o -
 
 With the port shorted, $v_d = 0$ and whatever current $G_{m1}$ produces circulates through the short. The first equation gives
 
-$$v_{o,n}\big|_{short} = -A_2V_{n2} .$$
+$$v_{o,n}\big|_{\mathrm{short}} = -A_2V_{n2} .$$
 
 A signal $v_d$ from an ideal source (noise off) gives $v_o = -A_2v_d$, again independent of $G_{m1}$. Dividing:
 
@@ -82,7 +82,7 @@ $$
 \begin{aligned}
 v_o &= -A_2\,(v_d + V_{n2}) = -A_2\,(A_1v_o - A_1V_{n1} + V_{n2})\\
 v_o\,(1 + L) &= -A_2\,(V_{n2} - A_1V_{n1})\\
-v_{o,n}\big|_{open} &= -\frac{A_2\,(V_{n2} - A_1V_{n1})}{1 + L} .
+v_{o,n}\big|_{\mathrm{open}} &= -\frac{A_2\,(V_{n2} - A_1V_{n1})}{1 + L} .
 \end{aligned}
 $$
 
@@ -92,7 +92,7 @@ $I_{n,in}$ is the port current that produces the same open-port output noise in 
 
 $$
 \begin{aligned}
-I_{n,in} &= \frac{v_{o,n}|_{open}}{Z_t} = \frac{-A_2(V_{n2} - A_1V_{n1})/(1 + L)}{-2R_0A_2/(1 + L)}\\
+I_{n,in} &= \frac{v_{o,n}|_{\mathrm{open}}}{Z_t} = \frac{-A_2(V_{n2} - A_1V_{n1})/(1 + L)}{-2R_0A_2/(1 + L)}\\
 &= \frac{V_{n2} - A_1V_{n1}}{2R_0}\\
 &= \frac{V_{n2}}{2R_0} - \frac{G_{m1}V_{n1}}{2} .
 \end{aligned}
@@ -107,16 +107,16 @@ The amplitude ratio of the two terms is $V_{n2}/(G_{m1}R_0V_{n1})$: for comparab
 ### Step 7 — Interpretation
 
 - **Norton view of $G_{m1}$'s noise.** $V_{n1}$ makes $G_{m1}$ push $G_{m1}V_{n1}/2$ into one input node and pull it from the other: literally a noise current at the input port. As usual in shunt feedback, the feedback transconductor's noise appears as an input noise *current*.
-- **The $V_{n2}/(2R_0)$ term.** With the port open, the input sees its open-loop resistance $2R_0$, so $G_{m2}$'s noise needs a current component $V_{n2}/(2R_0)$ when the source impedance is large. It is **fully correlated** with $V_{n,in}$.
-- **Definition of $G_m$.** Here $G_m$ is the transconductance of each input transistor. If $G_m$ were defined by the differential output current, the current term would read $G_{m1}V_{n1}$; only the factor 2 changes.
+- **The $V_{n2}/(2R_0)$ term.** With the port open, the input sees its open-loop resistance $2R_0$, so $G_{m2}$'s noise needs a current component $V_{n2}/(2R_0)$ when the source impedance is large. It is **fully correlated** with $V_{n,in}$. Checking with a noiseless differential source resistance $R_S$ across A–B gives $V_{n,\mathrm{tot}} = V_{n,in} + R_SI_{n,in} = (1 + R_S/(2R_0))V_{n2} - (G_{m1}R_S/2)V_{n1}$, hence $\overline{V_{n,\mathrm{tot}}^2} = (1 + R_S/(2R_0))^2\overline{V_{n2}^2} + (G_{m1}R_S/2)^2\overline{V_{n1}^2}$ — confirming both the fixed positive correlation of $+V_{n2}/(2R_0)$ with $V_{n,in} = V_{n2}$ and the complete cancellation of $C_1$ and $L$.
+- **Current convention and definition of $G_m$.** Here $G_m$ is the transconductance of each input transistor (differential gain $G_mR_0$), and $I_{in}$ is the floating port current entering A and leaving B (open-loop port resistance $2R_0$). If differential current is instead defined as the branch-current difference $I_d = I_+ - I_- = 2I_{in}$ (matching $I_{out,d} = I_{out+} - I_{out-} = G_mV_{in,d}$ with the same stage gain $G_mR_0$), both terms in the input-referred noise current double: $I_{n,in,d} = V_{n2}/R_0 - G_{m1}V_{n1}$ and $\overline{I_{n,in,d}^2} = G_{m1}^2\overline{V_{n1}^2} + \overline{V_{n2}^2}/R_0^2$.
 
 ### Result
 
 $$\overline{V_{n,in}^2} = \overline{V_{n2}^2},$$
 
-$$I_{n,in} = \frac{G_{m1}V_{n1}}{2} + \frac{V_{n2}}{2R_0}\ \ (\text{signs by convention}),\qquad \overline{I_{n,in}^2} = \frac{G_{m1}^2\overline{V_{n1}^2}}{4} + \frac{\overline{V_{n2}^2}}{4R_0^2} \approx \frac{G_{m1}^2\overline{V_{n1}^2}}{4},$$
+$$I_{n,in} = \frac{V_{n2}}{2R_0} - \frac{G_{m1}V_{n1}}{2},\qquad \overline{I_{n,in}^2} = \frac{G_{m1}^2\overline{V_{n1}^2}}{4} + \frac{\overline{V_{n2}^2}}{4R_0^2} \approx \frac{G_{m1}^2\overline{V_{n1}^2}}{4},$$
 
-where the approximation holds when $G_{m1}^2R_0^2\overline{V_{n1}^2} \gg \overline{V_{n2}^2}$. The $V_{n2}$ part of the current is correlated with $V_{n,in}$. $C_1$ and the loop gain do not appear in the input-referred quantities.
+where the sign of the $V_{n1}$ term depends only on polarity convention (the $+V_{n2}/(2R_0)$ term is positively correlated with $V_{n,in} = V_{n2}$ under $V_{n,\mathrm{tot}} = V_{n,in} + R_SI_{n,in}$), and the approximation holds when $G_{m1}^2R_0^2\overline{V_{n1}^2} \gg \overline{V_{n2}^2}$. $C_1$ and the loop gain do not appear in the input-referred quantities.
 
 **Common mistake.** Including $V_{n1}$ in the input-referred noise *voltage* (for example $V_{n1} + V_{n2}$, or $V_{n1}G_{m1}/G_{m2}$). With the port shorted, $G_{m1}$'s noise current flows into the short and never reaches $G_{m2}$.
 

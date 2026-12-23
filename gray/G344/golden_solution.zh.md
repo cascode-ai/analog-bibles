@@ -1,6 +1,12 @@
-$S_o(f) = (r_d\parallel R)^2\left[2qI_D\left(1+\dfrac{f_c}{f}\right) + \dfrac{4kT}{R}\right] \approx 4.65\times10^{-19}\left(1+\dfrac{938\text{ Hz}}{f}\right)$ V²/Hz。
+$S_o(f) = (r_d\parallel R)^2\left[2qI_D\left(1+\dfrac{f_c}{f}\right) + \dfrac{4kT}{R}\right] = 4.652\times10^{-19}\left(1+\dfrac{932.3\ \mathrm{Hz}}{f}\right)\ \mathrm{V^2/Hz} \approx 4.65\times10^{-19}\left(1+\dfrac{938\ \mathrm{Hz}}{f}\right)\ \mathrm{V^2/Hz}$。
 
-- 偏置：$I_D = 0.465$ mA，$r_d = 55.9\ \Omega$，$r_d\parallel 20\text{ k} = 55.8\ \Omega$。
-- 闪烁噪声与散粒噪声（shot noise）的转折点：$K_1I_D/f = 2qI_D$，得 $f_c = K_1/2q = 937.5$ Hz（由于 $a = 1$，与 $I_D$ 无关）。
-- 数值：1 Hz：$4.3\times10^{-16}$；10 Hz：$4.4\times10^{-17}$；100 Hz：$4.8\times10^{-18}$；1 kHz：$9.0\times10^{-19}$；10 kHz：$5.1\times10^{-19}$；100 kHz–10 MHz：≈ $4.65\times10^{-19}$ V²/Hz。
-- 曲线（双对数坐标）：从 1 Hz 处的 $4.3\times10^{-16}$ V²/Hz 开始，以斜率 −1（功率每十倍频程下降 10 dB）的直线下降到约 940 Hz 附近的转折点（该处谱密度为白噪声电平的 2 倍），然后在 $4.65\times10^{-19}$ V²/Hz 保持平坦直到 10 MHz（没有电容，因此没有高频滚降）。
+- 偏置与节点阻抗：$I_D = (10\ \mathrm{V} - 0.7\ \mathrm{V})/20\ \mathrm{k\Omega} = 0.465\ \mathrm{mA}$，$r_d = (kT/q)/I_D = 55.91\ \Omega$（$\approx 55.9\ \Omega$），$r_d\parallel 20\ \mathrm{k\Omega} = 55.76\ \Omega$（$\approx 55.8\ \Omega$）。
+- 闪烁噪声转折频率：二极管闪烁噪声与散粒噪声（shot noise）的转折点满足 $K_1I_D/f = 2qI_D \Rightarrow f_c = K_1/(2q) = 937.5\ \mathrm{Hz}$（$\approx 938\ \mathrm{Hz}$，因 $a = 1$ 而与 $I_D$ 无关）。计入占总白噪声电流 $0.55\%$ 的电阻热噪声（$4kT/R = 8.30\times10^{-25}\ \mathrm{A^2/Hz}$，对比 $2qI_D = 1.488\times10^{-22}\ \mathrm{A^2/Hz}$）后，总闪烁/白噪声转折频率略降至 $f_{c,\mathrm{tot}} = K_1I_D/(2qI_D + 4kT/R) = 932.3\ \mathrm{Hz}$（$\approx 932\ \mathrm{Hz}$）。
+- 精确数值（采用未舍入中间值计算）：1 Hz：$4.34\times10^{-16}$（$\approx 4.3\times10^{-16}$）；10 Hz：$4.38\times10^{-17}$（$\approx 4.4\times10^{-17}$）；100 Hz：$4.80\times10^{-18}$（$\approx 4.8\times10^{-18}$）；932 Hz / 938 Hz：$9.30\times10^{-19}$ / $9.28\times10^{-19}$（$\approx 9.3\times10^{-19}$，为白噪声电平的 2 倍）；1 kHz：$8.99\times10^{-19}$（$\approx 9.0\times10^{-19}$）；10 kHz：$5.09\times10^{-19}$（$\approx 5.1\times10^{-19}$）；100 kHz：$4.70\times10^{-19}$（$\approx 4.7\times10^{-19}$）；1–10 MHz：$\approx 4.65\times10^{-19}\ \mathrm{V^2/Hz}$。
+- 曲线（双对数坐标，1 Hz 至 10 MHz）：从 1 Hz 处的 $4.34\times10^{-16}\ \mathrm{V^2/Hz}$ 开始，以斜率 $-1$（功率每十倍频程下降 $10\ \mathrm{dB}$）的直线下降到约 $932$–$938\ \mathrm{Hz}$ 附近的转折点（该处 $S_o$ 为白噪声平台的 2 倍，即比渐近线交点高 $+3\ \mathrm{dB}$），然后在 $4.65\times10^{-19}\ \mathrm{V^2/Hz}$ 保持平坦直到 10 MHz（忽略电容，因此没有高频滚降）。
+
+![双对数坐标下 1 Hz 至 10 MHz 的输出噪声电压谱密度：从 1 Hz 处 4.34e-16 V²/Hz 开始的 1/f 直线降到 932 Hz 总转折点（二极管 938 Hz），之后平坦于 4.65e-19 V²/Hz](/q/G344/solution-curves.zh.svg)
+
+## 评分说明
+
++2：白噪声电平在 $4.65\times10^{-19}\ \mathrm{V^2/Hz}$ 的 $\pm10\%$ 范围内（$4.19$–$5.12\times10^{-19}\ \mathrm{V^2/Hz}$），转折频率在 $932$–$938\ \mathrm{Hz}$ 的 $\pm10\%$ 范围内（$\approx 840$–$1030\ \mathrm{Hz}$），转折频率以下呈 $1/f$ 斜率（双对数坐标斜率为 $-1$，功率每十倍频程下降 $10\ \mathrm{dB}$）且在 1 Hz 处处于 $4.34\times10^{-16}\ \mathrm{V^2/Hz}$ 的 $\pm10\%$ 范围内，高频端在双对数图（或等效的完整渐近线/关键点描述）中平坦延伸至 10 MHz。忽略 20 kΩ 电阻的热噪声和/或其对 $r_d$ 的分流（单项使电平变化 $<0.6\%$；同时忽略使白噪声平台变化 $<0.01\%$、1 Hz 电平变化 $+0.56\%$），采用 $f_c = 937.5\ \mathrm{Hz}$ 或 $f_{c,\mathrm{tot}} = 932.3\ \mathrm{Hz}$，或取 $0.6$–$0.8\ \mathrm{V}$ 内合理的二极管正向压降，均可给 +2。+1：物理噪声模型、曲线形状与转折频率正确，但因轻微算术或舍入失误导致某一电平超出 $\pm10\%$（仍在约 2 倍以内），或计算与关键渐近线正确但漏画双对数曲线/草图。0：白噪声电平与节点阻抗正确，但闪烁噪声项处理有误（例如因算术或单位失误使转折频率偏离超过 2 倍），其余方法合理。−2（将错误结论当作确定结果）：给出 $1/f^2$ 闪烁噪声斜率、在题设忽略电容时凭空加入高频滚降、在 $a = 1$ 时按 $I_D^2$ 计算闪烁噪声、把 $r_d$ 当作产生热噪声 $4kTr_d$（或 $4kT/r_d$）的实际电阻，或漏掉 $r_d$ 的分流使 20 kΩ 电阻噪声未经衰减直接出现在 $v_o$。

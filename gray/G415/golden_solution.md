@@ -2,12 +2,12 @@
 
 ## Reference answer
 
-$a_{cmc} \approx +66$ (≈ $+g_{m5h}(r_{o6}\|r_{o7}) = +66.7$).
+$a_{cmc} = +65.7$ (exact small-signal, $\approx +66$), or $+66.7$ in the first-order ideal-mirror approximation ($+g_{m5h}(r_{o8}\parallel r_{o9}) = +g_{m5h}(r_{o6}\parallel r_{o7})$).
 
-- Half of $M_5$: $g_{m5h} = g_{m5}/2 = (2 \times 200\ \mu\text{A}/0.2\ \text{V})/2 = 1$ mA/V, $r_{o5h} = 100$ kΩ.
-- In the CM half-circuit, $g_{m5h}v_{cmc}$ flows (almost entirely, fraction $r_{o5h}/(r_{o5h} + 1/g_{m1}) \approx 0.99$) through common-gate $M_1$ into diode $M_3$ and is copied 1:1 by $M_8$ into the output node, whose resistance is $r_{o8}\|r_{o9} = 66.7$ kΩ.
-- Raising $v_{cmc}$ increases the mirrored PMOS current and raises the output: $a_{cmc} \approx +(1\ \text{mA/V})(66.7\ \text{k}\Omega) \approx +66$.
+- **CM half-circuit parameters** (assuming all transistors in saturation, each half carrying $100\ \mu\mathrm{A}$ at $|V_{ov}| = 0.2\ \mathrm{V}$): half of $M_5$ has $g_{m5h} = g_{m5}/2 = [2(200\ \mu\mathrm{A})/(0.2\ \mathrm{V})]/2 = 1\ \mathrm{mA/V}$ and $r_{o5h} = 2r_{o5} = 2(10\ \mathrm{V}/200\ \mu\mathrm{A}) = 100\ \mathrm{k\Omega}$. All other devices have $g_m = 1\ \mathrm{mA/V}$, with $r_{o1} = r_{o2} = r_{o7} = r_{o9} = 100\ \mathrm{k\Omega}$ and $r_{o3} = r_{o4} = r_{o6} = r_{o8} = 200\ \mathrm{k\Omega}$.
+- **Current path and output resistance**: With $v_{ic} = 0$, $M_1$ acts as a common-gate stage whose source input resistance is $R_{\mathrm{in}1} \approx 1/g_{m1} = 1\ \mathrm{k\Omega}$ (exact: $1.000\ \mathrm{k\Omega}$). Thus a fraction $r_{o5h}/(r_{o5h} + R_{\mathrm{in}1}) \approx 100/101 = 0.990$ of the incremental tail current $g_{m5h}v_{cmc}$ is drawn through $M_1$ from diode-connected $M_3$, and mirrored by $M_8$ with current-transfer factor $g_{m8}/(g_{m3} + 1/r_{o3}) = 0.995$ (ideally $1$) into output node $V_{o2}$ (and identically via $M_2, M_4, M_6$ into $V_{o1}$). Each output node has resistance $R = r_{o8}\parallel r_{o9} = r_{o6}\parallel r_{o7} = 200\ \mathrm{k\Omega}\parallel 100\ \mathrm{k\Omega} = 66.7\ \mathrm{k\Omega}$.
+- **Sign and value**: Raising $v_{cmc}$ increases the tail current and therefore the mirrored PMOS current sourced into $V_{o1}$ and $V_{o2}$, raising $v_{oc}$ ($a_{cmc} > 0$). First-order: $a_{cmc} \approx +g_{m5h}R = +(1\ \mathrm{mA/V})(66.7\ \mathrm{k\Omega}) = +66.7$; exact small-signal: $a_{cmc} = +(1\ \mathrm{mA/V})(0.990)(0.995)(66.7\ \mathrm{k\Omega}) = +65.7$ ($\approx +66$).
 
 ## Grading notes
 
-+2: ≈ +66 (±5%) with positive sign and the path through $M_1$ and the mirror. +1: magnitude right, sign wrong or not stated. 0: right method with a factor-of-2 slip (full $g_{m5}$, ≈ 133). −2 (asserted as fact): output resistance taken as the cascode-like $R_{o(\text{down})}$ (gain in the hundreds), or the gain claimed to be ≈ −1 or near zero.
++2: $+65.7$ to $+66.7$ (i.e., $\approx +66 \pm 5\%$, covering both the exact small-signal value $+65.7$ and the ideal-mirror approximation $+66.7$) with positive sign and the signal path through $M_1$ (or $M_2$) and the PMOS mirror. +1: magnitude right, sign wrong or not stated. 0: right method with a factor-of-2 slip (using full $g_{m5}$ instead of $g_{m5h}$, giving $\approx +133$). −2 (asserted as fact): output resistance taken as a degenerated/cascode resistance from a single-stage diff pair (e.g., $r_{o3}\parallel [r_{o1}(1 + g_{m1}r_{o5h})] \approx 196\ \mathrm{k\Omega}$ giving gain $\approx 200$, or $r_{o1}(1 + g_{m1}r_{o5h})$ alone giving gain $\sim 10^4$), or the gain claimed to be $\approx -1$ or near zero.

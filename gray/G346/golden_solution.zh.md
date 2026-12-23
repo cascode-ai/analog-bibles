@@ -1,6 +1,10 @@
-取 $R = 100$ kΩ：$\overline{v_i^2}/\Delta f \approx 4kT\left(R + r_b + \frac{1}{2g_m}\right) + 2qI_B(R+r_b)^2 \approx 1.66\times10^{-15} + 1.60\times10^{-14} \approx 1.8\times10^{-14}$ V²/Hz（≈ 0.13 µV/√Hz）；$\overline{i_i^2}/\Delta f = 2q(I_B + I_C/\beta^2) \approx 1.6\times10^{-24}$ A²/Hz（≈ 1.3 pA/√Hz）。
+取 $R = 100$ kΩ：$\overline{v_i^2}/\Delta f \approx 4kT\left(R + r_b + \frac{1}{2g_m}\right) + 2qI_B(R+r_b)^2 \approx 1.66\times10^{-15} + 1.60\times10^{-14} \approx 1.77\times10^{-14}$ V²/Hz（$\approx 1.8\times10^{-14}$ V²/Hz，或 $0.13$ µV/√Hz）；计入完整集电极散粒噪声项与 10-kΩ 负载噪声后，输入短路精确值为 $\overline{v_i^2}/\Delta f = 1.79\times10^{-14}$ V²/Hz（$0.134$ µV/√Hz）。噪声电流源为 $\overline{i_i^2}/\Delta f = 2q\left(I_B + \frac{I_C}{\beta^2}\right) + \frac{4kT}{\beta^2 R_L} \approx 2q\left(I_B + \frac{I_C}{\beta^2}\right) = 1.62\times10^{-24}$ A²/Hz（$\approx 1.6\times10^{-24}$ A²/Hz，或 $1.3$ pA/√Hz）。
 
-- $g_m = 19.2$ mS（$1/2g_m = 26\ \Omega$），$r_\pi = 5.2$ kΩ，$I_B = 5\ \mu$A。
-- 晶体管在其基极处的噪声源为 $4kT(r_b + 1/2g_m)$ 和 $2qI_B$。把它们移过串联的 100 kΩ 电阻后：电压源增加了 100-kΩ 电阻的热噪声（thermal noise）$4kTR$ 以及电流源乘以 $R$ 的项（两者含有相同的基极电流噪声，因此强相关）；电流源不变。
-- 流过 100 kΩ 的基极电流散粒噪声（shot noise）占主导（约占 $\overline{v_i^2}$ 的 90%），其次是 100-kΩ 电阻的热噪声（约 9%）。
-- 较小的附加项：经大基极电阻折算的集电极散粒噪声 $2qI_C(1/g_m + R/\beta)^2$，≈ $4kT\cdot10.7$ kΩ；以及经增益 $|A_v| = g_mR_L r_\pi/(r_\pi+R+r_b) \approx 9.5$ 折算的 10-kΩ 负载噪声，≈ $4kT\cdot110\ \Omega$；精确计算得 $\overline{v_i^2} \approx 1.79\times10^{-14}$ V²/Hz。
+- $g_m = 19.23$ mS（$1/2g_m = 26\ \Omega$），$r_\pi = 5.2$ kΩ，$I_B = 5\ \mu$A；输入电阻 $R_{\mathrm{in}} = R + r_b + r_\pi = 105.3$ kΩ（$> 100$ kΩ）。
+- 裸晶体管在其外部基极处的噪声源为 $\overline{v_{i,T}^2}/\Delta f \approx 4kT(r_b + 1/2g_m)$ 和 $\overline{i_{i,T}^2}/\Delta f = 2q(I_B + I_C/\beta^2) \approx 2qI_B$。把它们移过串联的 100-kΩ 电阻后，电压源增加了电阻热噪声（thermal noise）$4kTR$ 以及电流源流经 $R$ 产生的电压 $i_{i,T}R$（精确瞬时关系为 $v_i = v_R + v_{i,T} + i_{i,T}R$，两者含有相同的基极电流噪声，因此强相关，$\rho \approx 0.95$）；输入开路时的电流源不变（$i_i = i_{i,T}$）。
+- 流过 $R + r_b$ 的基极电流散粒噪声（shot noise）占主导（约占 $\overline{v_i^2}/\Delta f$ 的 90%），其次是 100-kΩ 电阻的热噪声（约 9%）。
+- 精确小信号修正项：经大基极电阻折算的集电极散粒噪声将 $4kT/(2g_m)$ 替换为 $2qI_C\left(\frac{1}{g_m} + \frac{R+r_b}{\beta}\right)^2 = 1.77\times10^{-16}$ V²/Hz（$\approx 4kT\cdot10.7$ kΩ，约占总值的 1.0%）；10-kΩ 负载噪声经增益 $|A_v| = \beta R_L/(R+r_b+r_\pi) = 9.50$ 折算，增加 $4kTR_L/A_v^2 = 1.84\times10^{-18}$ V²/Hz（$\approx 4kT\cdot111\ \Omega$，约 0.01%）；在 $\overline{i_i^2}/\Delta f$ 中，负载仅增加 $4kT/(\beta^2 R_L) = 1.66\times10^{-28}$ A²/Hz（可忽略）。
+
+## 评分说明
+
++2：表达式包含 100-kΩ 电阻热噪声、晶体管噪声项（$r_b$ 与 $1/2g_m$，或精确集电极散粒噪声项 $2qI_C[1/g_m+(R+r_b)/\beta]^2$）以及占主导的 $2qI_BR^2$（或 $2qI_B(R+r_b)^2$）项，数值 $\overline{v_i^2}/\Delta f$ 在 $1.7$–$1.9\times10^{-14}$ V²/Hz 之间且 $\overline{i_i^2}/\Delta f \approx 1.6\times10^{-24}$ A²/Hz（$1.60$–$1.62\times10^{-24}$ A²/Hz）。在 $(R+r_b)^2$ 中计入或省略 $r_b$，以及计入或省略 $I_C/\beta^2$ 项、集电极噪声的 $(R+r_b)/\beta$ 项和 10-kΩ 负载电阻项均可接受。+1：包含占主导的 $2qI_BR^2$ 项及正确的 $\overline{i_i^2}/\Delta f$，但漏掉 100-kΩ 电阻热噪声（$\approx 1.6\times10^{-14}$ V²/Hz）或存在轻微代数/算术失误。0：仅包含 100-kΩ 电阻热噪声和裸晶体管的 $v_{i,T}$（$\approx 1.7\times10^{-15}$ V²/Hz，漏掉占主导的 $i_iR$ 项），其余分析合理诚实。−2（将错误结论当作确定结果）：把噪声电流源乘以 $\beta$ 或折算方式错误、声称 100-kΩ 电阻无噪声，或取 $\overline{i_i^2}/\Delta f = 2qI_C$。

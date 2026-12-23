@@ -4,25 +4,27 @@
 
 ### 第 1 步 — 由传播延迟得到的极点要求
 
-两级输出端的极点分别为 $p_I=g_I/C_I$、$p_{II}=g_{II}/C_{II}$，对输入阶跃 $V_{in}$ 的响应为
+记两级输出端的正极点幅值分别为 $p_I = |p_I| = g_I/C_I$ 与 $p_{II} = |p_{II}| = g_{II}/C_{II}$（左半平面极点位于 $-p_I, -p_{II}$）。对输入阶跃 $V_{in}$ 的线性阶跃响应为
 
 $$
-v_{out}(t)=A_v(0)V_{in}\left[1-\frac{p_{II}e^{-p_It}-p_Ie^{-p_{II}t}}{p_{II}-p_I}\right]
-\approx A_v(0)V_{in}\,\frac{p_Ip_{II}t^2}{2}\quad(t\ll1/p_I,\,1/p_{II}).
+\Delta v_{out}(t)=A_v(0)V_{in}\left[1-\frac{p_{II}e^{-p_It}-p_Ie^{-p_{II}t}}{p_{II}-p_I}\right]
+\approx A_v(0)V_{in}\,\frac{p_Ip_{II}t^2}{2}\quad(t\ll1/p_I,\,1/p_{II}),
 $$
 
-输出移动了半个摆幅 $(V_{OH}-V_{OL})/2=A_v(0)V_{in}(\min)/2$ 时即越过中点，其中 $A_v(0)=(V_{OH}-V_{OL})/V_{in}(\min)$ 是恰好能分辨 $V_{in}(\min)$ 的增益。取 $V_{in}=kV_{in}(\min)$ 并用抛物线近似：
+在两极点相等（$p_I = p_{II} = p$）时的极限为 $\Delta v_{out}(t) = A_v(0)V_{in}[1 - (1 + pt)e^{-pt}]$。输出移动了半个摆幅 $(V_{OH}-V_{OL})/2=A_v(0)V_{in}(\min)/2$ 时即越过中点，其中 $A_v(0)=(V_{OH}-V_{OL})/V_{in}(\min)$ 是恰好能分辨 $V_{in}(\min)$ 的增益。取 $V_{in}=kV_{in}(\min)$ 并用抛物线近似：
 
 $$
 kV_{in}(\min)\frac{p_Ip_{II}t_p^2}{2}=\frac{V_{in}(\min)}{2}
-\quad\Rightarrow\quad t_p=\frac1{\sqrt{k\,p_Ip_{II}}} .
+\quad\Rightarrow\quad t_p\approx\frac1{\sqrt{k\,p_Ip_{II}}} .
 $$
 
-对 $t_p=25$ ns、$k=10$ 且两极点相等：
+对 $t_p=25$ ns、$k=10$ 且两极点相等，抛物线近似要求
 
 $$
-p_I=p_{II}=\frac1{t_p\sqrt k}=\frac1{(25\ \mathrm{ns})\sqrt{10}}=1.265\times10^7\ \mathrm{rad/s}.
+p_I=p_{II}=\frac1{t_p\sqrt k}=\frac1{(25\ \mathrm{ns})\sqrt{10}}=1.265\times10^7\ \mathrm{rad/s}\qquad(p_Ip_{II}=1.60\times10^{14}\ \mathrm{s^{-2}}).
 $$
+
+由于抛物线近似略微高估早期阶跃响应，求解精确等极点条件 $1 - (1 + pt_p)e^{-pt_p} = 1/(2k) = 0.05$ 得 $pt_p = 0.3554$，即 $p_I = p_{II} = 1.421\times10^7\ \mathrm{rad/s}$（$p_Ip_{II} = 2.02\times10^{14}\ \mathrm{s^{-2}}$）。因此下文将偏置电流适当向上取整，使精确两极点响应同样满足延迟指标。
 
 ### 第 2 步 — 输出级：$I_7$、M6 与 M7
 
@@ -64,6 +66,8 @@ $$
 \left(\frac WL\right)_3=\left(\frac WL\right)_4=\frac{2(I_5/2)}{K'_P(V_{SG3}-|V_{TP}|)^2}=\frac{100\ \mu\mathrm A}{(50\ \mu\mathrm{A/V^2})(0.5\ \mathrm V)^2}=8 .
 $$
 
+核验直流平衡（系统失调）：$(W/L)_3=(W/L)_4=8$（电流 $50\ \mu$A）与 $(W/L)_6=120$（电流 $750\ \mu$A）满足 $V_{SG3}=V_{SG4}=V_{SG6}=1.2$ V 且 $(W/L)_6/(W/L)_4 = 120/8 = 15 = I_6/I_4$，两级正确镜像，无系统输入失调。
+
 ### 第 5 步 — 由增益要求确定 M1–M2
 
 比较器须把 $V_{in}(\min)=1$ mV 放大到满摆幅，故 $A_v(0)=(2-(-2))\ \mathrm V/1\ \mathrm{mV}=4000$。两级增益为
@@ -92,7 +96,7 @@ $$
 \left(\frac WL\right)_5=\frac{2I_5}{K'_NV_{DS5}(\mathrm{sat})^2}=\frac{2(100\ \mu\mathrm A)}{(110\ \mu\mathrm{A/V^2})(0.304\ \mathrm V)^2}=19.7\rightarrow20 .
 $$
 
-M5 与 M7 所需栅压不同（$V_{ov5}=0.30$ V，$V_{ov7}=0.5$ V），因此各自由独立的二极管连接（diode-connected）基准管偏置。
+M5 与 M7 所需栅压不同（$V_{ov5}=0.30$ V，$V_{ov7}=0.50$ V），因此各自由独立的二极管连接（diode-connected）基准管偏置。（若希望按 [图 1] 与 M5 共用同一偏置电流镜 M8，也可将 $(W/L)_7$ 放大至 $(I_7/I_5)(W/L)_5 = 150$，此时 $V_{DS7}(\mathrm{sat}) = 0.302\ \mathrm{V} < 0.5\ \mathrm{V}$，仍可轻松满足 $V_{OL} = -2$ V。）
 
 ### 第 7 步 — 核验 $C_I$ 与延迟
 
@@ -117,7 +121,11 @@ $$
 t_p=\frac1{\sqrt{10(1.51\times10^7)(1.35\times10^7)}}=22.2\ \mathrm{ns}.
 $$
 
-抛物线略微高估了早期响应；用第 1 步的精确两极点表达式求解 $1-(\ldots)=1/(2k)=0.05$，得 $t_p=24.9$ ns，仍在 25 ns 以内。
+抛物线略微高估了早期响应；用第 1 步的精确两极点表达式求解 $1-(\ldots)=1/(2k)=0.05$，得 $t_p=24.9$ ns（$p_Ip_{II} = 2.04\times10^{14}\ \mathrm{s^{-2}} > 2.02\times10^{14}\ \mathrm{s^{-2}}$），仍在 25 ns 以内。
+
+再核验 $V_{in} = 10$ mV 时的线性（非压摆）条件：
+- **第一级**：$V_{ov1} = V_{GS1} - V_{TN} = 0.246$ V，线性输入范围为 $\sqrt{2}V_{ov1} = 348\ \mathrm{mV} \gg 10$ mV；节点 $v_{o1}$ 初始斜率为 $g_{m1}V_{in}/C_I = 13.6\ \mathrm{V/\mu s} \ll SR_I = I_5/C_I = 335\ \mathrm{V/\mu s}$，第一级严格处于线性区。
+- **第二级**：受 M7 限制的甲类下降压摆率为 $SR_{II}^- = I_7/C_{II} = 150\ \mathrm{V/\mu s}$。在输出越过中点（$\Delta v_{out} = 2$ V）的时刻 $t_p = 24.9$ ns，第一级输出变化量 $\Delta v_{o1}(t_p) = A_{v1}V_{in}(1 - e^{-p_It_p}) = 0.283\ \mathrm{V} < V_{ov6} = 0.50$ V（M6 保持导通，$I_{D6} \approx 142\ \mu\mathrm{A} > 0$），且线性输出斜率为 $142\ \mathrm{V/\mu s} < 150\ \mathrm{V/\mu s}$，确认在 $t_p$ 之前未发生压摆。
 
 | 器件 | M1、M2 | M3、M4 | M5 | M6 | M7 |
 |---|---|---|---|---|---|

@@ -4,10 +4,10 @@
 
 ### 第 1 步 — 小信号参数
 
-两管电流均为 $I_D=100\ \mu\mathrm A$，$W/L=10$，且都处于饱和区（M2 为二极管连接，M1 的漏极接 $V_{DD}$）：
+两管电流均为 $I_D=100\ \mu\mathrm A$，$W/L=10$，且均工作在饱和区（M2 为二极管连接，满足 $V_{DS2}=V_{GS2}>V_{GS2}-V_{T0}$；M1 漏极接 $V_{DD}$ 且假定偏置在饱和区）：
 
 $$
-g_{m1}=g_{m2}=\sqrt{2K'_N\frac WL I_D}=\sqrt{2(110\ \mu\mathrm{A/V^2})(10)(100\ \mu\mathrm A)}=469.0\ \mu\mathrm S,
+g_{m1}=g_{m2}=\sqrt{2K'_N\frac{W}{L} I_D}=\sqrt{2(110\ \mu\mathrm{A/V^2})(10)(100\ \mu\mathrm A)}=469.0\ \mu\mathrm S,
 $$
 
 $$
@@ -22,7 +22,7 @@ M2 的源极接 $V_{SS}$，也就是其衬底，因此无体效应。二极管�
 
 ### 第 2 步 — 电容
 
-$C_{gs1}$ 跨接在输入与输出之间，其余电容都接在输出与交流地之间：
+$C_{gs1}$ 跨接在输入与输出之间；$C_{gd1}$ 跨接在理想输入源 $v_{in}$ 两端（栅极与交流地 $V_{DD}$ 之间），因此不影响 $v_{out}/v_{in}$；M2 的 $C_{gd2}$ 被二极管连接短路，其余电容（含 M2 的栅电容 $C_{gs2}=5\ \mathrm{fF}$）均接在输出与交流地之间：
 
 $$
 C_1=C_{gs1}=5\ \mathrm{fF},\qquad
@@ -53,7 +53,7 @@ $$
 z=-\frac{g_{m1}}{C_1}=-\frac{469.0\ \mu\mathrm S}{5\ \mathrm{fF}}=-9.38\times10^{10}\ \mathrm{rad/s}\quad(-14.9\ \mathrm{GHz}).
 $$
 
-分母给出唯一的极点，总电导为 $469.0+39.3+469.0+4+4=985.4\ \mu\mathrm S$：
+分母给出唯一的极点，总电导（按未舍入值 $469.04+39.29+469.04+4+4$ 计算）为 $985.4\ \mu\mathrm S$：
 
 $$
 p=-\frac{g_{m1}+g_{mbs1}+g_{m2}+g_{ds1}+g_{ds2}}{C_1+C_2}=-\frac{985.4\ \mu\mathrm S}{1.07\ \mathrm{pF}}=-9.21\times10^{8}\ \mathrm{rad/s}\quad(-146.6\ \mathrm{MHz}).
@@ -61,4 +61,4 @@ $$
 
 与电流沉负载相比，二极管负载的 $g_{m2}$ 使输出电导、从而使极点频率大约加倍，代价是直流增益只有约 $g_{m1}/985.4\ \mu\mathrm S\approx0.48$。
 
-这里按题给值取 $V_{SB1}=5$ V。在所画电路中，M1 的源极位于 $V_{SS}+V_{GS2}$，其中 $V_{GS2}=V_T+\sqrt{2I_D/\beta}=1.13$ V；若取 $V_{SB1}=1.13$ V，则 $g_{mbs1}=69.4\ \mu\mathrm S$，$p\approx-9.49\times10^{8}$ rad/s（$-151$ MHz）。零点不变。
+这里按题给值取 $V_{SB1}=5$ V。在所画电路中，M1 的源极位于 $V_{SS}+V_{GS2}$，其中 $V_{GS2}=V_{T0}+\sqrt{2I_D/[K'_N(W_2/L_2)]}=1.126\ \mathrm V\approx1.13$ V；若取 $V_{SB1}=1.126$ V，则 $g_{mbs1}=69.4\ \mu\mathrm S$，总电导为 $1015.5\ \mu\mathrm S$，$p\approx-9.49\times10^{8}$ rad/s（$-151.0$ MHz）。零点不变。
