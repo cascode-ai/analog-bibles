@@ -18,42 +18,24 @@ Each approval covers a specific version of the whole problem, including its stat
 
 ## 审核清单
 
-`review-status.json` 是独立的审核清单，不修改题目 Markdown，不读取独立审核工作区，不包含 Gemini 报告、聊天记录或 PDF 批次。
+审核清单由两部分共同组成，不修改题目 Markdown，不读取独立审核工作区，不包含 Gemini 报告、聊天记录或 PDF 批次：
+
+- **`reviews/*.jsonl`（所有新增审核写入这里）**：按审阅人或「审阅人 + 协同 AI 通道」分片的追加式精简 JSONL 日志（例如 `reviews/zhishuai-zhang-gemini.jsonl`、`reviews/zhishuai-zhang-claude.jsonl`、`reviews/mengmeng-luo.jsonl`）。每条仅需 1 行 5 个字段、1 个 16 位目录指纹 `sha`；不同同事或通道只往各自文件末尾追加，多人并行提 PR 或同时复审同一道题均为 0 冲突。
+- **`review-status.json`（只读历史基线）**：保留早期全量记录与既有仿真校验兼容，日常审核 PR 不再修改该文件。
 
 ## 数据结构
 
-顶层为 `schemaVersion: 1` 与以题目 ID 为键的 `records`。每条记录的 `status` 可为：
+`reviews/*.jsonl` 中每行为一条独立 JSON 审核记录（缺省 `status` 为 `APPROVED`）：
 
-- `UNREVIEWED`：未审核，也是缺省状态。
-- `IN_REVIEW`：审核中。
-- `NEEDS_REVISION`：待修订。
-- `APPROVED`：记录人工批准决定，且批准范围、身份字段、时间及所有哈希通过格式或内容校验。
-
-示意记录（占位哈希无效，不能直接作为批准记录使用）：
-
-```json
-{
-  "schemaVersion": 1,
-  "records": {
-    "R001": {
-      "status": "APPROVED",
-      "scope": "question-directory-v1",
-      "humanApproval": {
-        "kind": "human",
-        "decision": "APPROVED",
-        "reviewer": "Zhishuai Zhang",
-        "agent": "Gemini Neon [Extra High]",
-        "approvedAt": "2026-12-22T23:00:00Z"
-      },
-      "hashes": {
-        "instruction.md": "此处须填写64位小写SHA-256",
-        "golden_solution.md": "此处须填写64位小写SHA-256",
-        "detailed_solution.md": "此处须填写64位小写SHA-256"
-      }
-    }
-  }
-}
+```jsonl
+{"id":"R001","sha":"9f86d081884c7d65","by":"Zhishuai Zhang","ai":"Gemini Neon [Extra High]","at":"2026-12-23T00:15:00Z"}
 ```
+
+- `sha` 是整个题目目录（按相对路径排序后的全部文件名与原始字节）计算出的单个 16 位小写十六进制 SHA-256 摘要，与旧版逐文件列哈希具备同等严格校验能力：目录内任一文件增删、改名或改动任意字节，`sha` 即刻失配并使批准失效。
+- `by` 为人工审阅人，`ai` 为协同核验的 AI/Agent（自 `2026-12-22T23:00:00Z` 起必填；纯人工填 `"none"`），`at` 为 UTC 时间；若需显式撤回或标记非批准状态，可追加带 `"status": "NEEDS_REVISION"` / `"IN_REVIEW"` / `"UNREVIEWED"` 的行。
+- 构建与校验时，`site/review-status.mjs` 统一读取 `review-status.json` 基线与所有 `reviews/*.jsonl` 并按时间聚合，自动保留历次所有审阅人记录；并发合入的旧快照批准不会覆盖已匹配当前目录指纹的有效 `APPROVED`。
+
+旧版 `review-status.json` 中的记录沿用原有 `schemaVersion: 1` 结构（支持 `UNREVIEWED`、`IN_REVIEW`、`NEEDS_REVISION`、`APPROVED` 及可选 `history`），向后完全兼容。
 
 `question-directory-v1` 表示人工批准整个题目目录：原题、参考答案（含评分说明）、详细步骤、所有译文、配图和其他支持文件。`hashes` 必须列出目录内**全部**文件，以相对目录的 `/` 路径为键，值为原始文件字节的完整 SHA-256。缺少三个核心 Markdown 中的任一个，均不能批准。任一文件增删或字节变化会使整题批准失效；跨平台换行变化也会失效。此版本不支持局部或单语言批准，避免一个语言的批准错误地隐藏另一个语言的标签。
 
@@ -70,15 +52,39 @@ Each approval covers a specific version of the whole problem, including its stat
    node --input-type=module -e "import {hashQuestion} from './site/review-status.mjs'; console.log(JSON.stringify(hashQuestion('razavi/R001'), null, 2))"
    ```
 
-   也可以用下面的命令写入人工已经作出的批准。它会计算哈希，并把原来的批准移入 `history`：
+   推荐使用下面的命令将人工已经作出的批准以精简单行格式追加到对应的 `reviews/<通道>.jsonl` 文件中（按 `--reviewer` 与 `--agent` 家族自动分片，可用 `--file <name>.jsonl` 指定文件名），永不修改已有记录：
 
    ```sh
    node tools/record-approval.mjs --reviewer "Zhishuai Zhang" --agent "Claude Opus 5.6 [extra]" razavi/R001 allen/A117
    ```
 
-   如果其他工具整条覆盖了记录、丢了 `history`，运行 `node tools/record-approval.mjs --rebuild-history` 可从 git 历史补回。
+   如需阶段性整理 `reviews/` 下的分片文件，可运行 `node tools/record-approval.mjs --compact` 无损折叠为 `reviews/0000-compacted.jsonl`。
 
 3. 将快照和批准记录写入清单，执行 `npm run review:check` 及 `npm test`，按正常代码审阅流程验收。不得将未审内容的哈希直接刷新以消除失效状态。
+
+## 审校与核验方法
+
+不管是批量抽查未审核题库，还是处理 GitHub Issue 反馈，统一遵循「有则改之，无则加勉」的独立核验闭环：
+
+1. **按题获取结构化题包**：使用 `tools/qa-interface.mjs` 抽样或拉取单题（自动拆分参考答案、评分说明、详答、中英文文件、配图路径与目录哈希）：
+
+   ```sh
+   node tools/qa-interface.mjs sample --count 40 --status UNREVIEWED --seed 20261223
+   node tools/qa-interface.mjs get --id R001
+   ```
+
+2. **五维独立核验**：
+   - **逐图目检**：查看该题目录下全部 `figure-*.png` 与自绘 `solution-*.svg`，核对电路拓扑、管型、节点标号、版图尺寸与坐标刻度。原书扫描图 `figure-*.png` 受版权保护，不得随意涂改；若确有原书印刷勘误，应在题干与解答中补充清晰说明。
+   - **独立复算与仿真**：涉及解析与数值计算时用 Python / SymPy 重新推导与复算（保留未舍入中间值检查）；涉及电路仿真题（`grsim-*` / `alsim-*` 等）用 `ngspice` 实际跑网表复现，不轻信原解文本。
+   - **双语与结构对齐**：核对中英文题干、参考答案、详细解答、配图以及 `## Grading notes` / `## 评分说明` 数值与表述一致；保持参考答案与评分说明分节清晰，符合 `SOLUTION_STYLE.md` 与 KaTeX 语法要求。
+   - **核查评分标尺（`[-2, +2]` 对称尺度）**：全库统一采用对称有符号 `[-2, +2]` 评分尺度（`+2` = 100% 满分，`+1` ≈ 75% 轻微失误，`0` = 50% 中点，即两问等权只答对一问记 `0` 分，`-2` = 根本物理错误）。审校与处理 Issue 时不要把 `0` 分中点误判为矛盾，只修正真正存在的档位重叠、锚点数值错误或双语不一致。
+   - **配图完整性**：若题干明确要求作图（sketch / plot / draw），确保存在准确、无文字遮挡的中英文 `solution-*.svg` 并已在解答中正确嵌入。
+3. **就地修复与并发协作**：
+   - 批量抽查或清 Issue 时采用 **1 Agent 管 1 题（审 + 修闭环）**，配合 15–20 路空位补位并发池；每个任务只允许修改自己负责的单个 `<book>/<ID>/` 目录，严禁在并发过程中触碰公共清单或其他题目目录。
+   - 提交代码时只暂存明确改动过的题目目录和对应的 `reviews/<通道>.jsonl`（避免 `git add -A` 带入无关改动）。
+4. **门禁校验与双身份批准**：
+   - 修复完成后，由维护者确认并通过 `npm run review:check`、`node site/check-math.mjs` 以及 `npm test`。
+   - 运行 `node tools/record-approval.mjs --reviewer "<人名>" --agent "<模型 [档位]>" <book/ID>...` 追加 1-hash 精简记录到各自的 `reviews/<通道>.jsonl`，确保人名与协同 AI 名称同时留痕且多人并行 0 冲突。
 
 清单保存人工批准声明。构建校验可核对内容版本与记录格式，审核过程与身份需要通过人工记录和代码审阅确认。线上审阅表单的投票、评论和评分不直接写入清单。维护者发布批准记录后，网站才会使用清单中的有效状态。
 

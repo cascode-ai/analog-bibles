@@ -1,79 +1,144 @@
 #!/usr/bin/env node
 /**
- * Write a maintainer's approval into review-status.json and keep the earlier ones.
+ * Append compact 1-line approvals to a reviewer/channel JSONL log under `reviews/`.
  *
- *   node tools/record-approval.mjs --reviewer "Zhishuai Zhang" --agent "Claude Opus 5.6 [extra]" razavi/R001 allen/A117
- *   node tools/record-approval.mjs --rebuild-history
+ *   node tools/record-approval.mjs --reviewer "Zhishuai Zhang" --agent "Gemini Neon [Extra High]" razavi/R001 allen/A117
+ *   node tools/record-approval.mjs --reviewer "Zhishuai Zhang" --agent "Claude Opus 5.6 [extra]" --file zhishuai-claude.jsonl razavi/R001
+ *   node tools/record-approval.mjs --compact
  *
- * The first form is for decisions a person has already made (see REVIEW_STATUS.md);
- * this script never decides anything. The previous approval moves to `history`.
- * The second form restores missing `history` entries from the git log, for records
- * that another tool replaced as a whole. It never touches the current approval.
+ * Each line records a single 16-hex directory digest (`sha`) instead of listing every file hash:
+ *   {"id":"R001","sha":"9f86d081884c7d65","by":"Zhishuai Zhang","ai":"Gemini Neon [Extra High]","at":"2026-12-23T00:15:00Z"}
+ *
+ * Each reviewer/channel appends only to its own `.jsonl` file in `reviews/`, leaving the root
+ * `review-status.json` frozen as a read-only baseline. Multiple colleagues or agents can approve
+ * problems concurrently (including co-signing the same question) with zero git merge conflicts.
  */
 import fs from "node:fs";
 import path from "node:path";
-import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { hashQuestion, REVIEW_SCOPE } from "../site/review-status.mjs";
+import {
+  hashQuestion,
+  mergeHistory,
+  questionDigest,
+  REVIEWS_DIR,
+} from "../site/review-status.mjs";
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const file = path.join(root, "review-status.json");
-const entry = ({ reviewer, agent, approvedAt }) => ({ reviewer, ...(agent && { agent }), approvedAt });
-const key = (approval) => `${approval.approvedAt} ${approval.reviewer}`;
+export { mergeHistory };
 
-// Oldest first, without duplicates and without the current approval.
-export function mergeHistory(current, ...lists) {
-  const all = new Map();
-  for (const approval of lists.flat()) {
-    if (approval?.reviewer && approval.approvedAt && key(approval) !== key(current)) all.set(key(approval), entry(approval));
+const defaultRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const COMPACTED_FILE = "0000-compacted.jsonl";
+
+function slugify(value) {
+  return String(value ?? "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+/**
+ * Derive a stable shard filename from reviewer + optional AI family.
+ * Examples:
+ *   ("Zhishuai Zhang", "Gemini Neon [Extra High]") -> "zhishuai-zhang-gemini.jsonl"
+ *   ("Zhishuai Zhang", "Claude Opus 5.6 [extra]")  -> "zhishuai-zhang-claude.jsonl"
+ *   ("Mengmeng Luo", "none")                        -> "mengmeng-luo.jsonl"
+ */
+export function channelFilename(reviewer, agent) {
+  const revSlug = slugify(reviewer) || "reviewer";
+  const trimmedAgent = String(agent ?? "").trim();
+  if (!trimmedAgent || trimmedAgent.toLowerCase() === "none") return `${revSlug}.jsonl`;
+  const family = slugify(trimmedAgent.split(/[\s[\]/-]+/)[0]);
+  return family ? `${revSlug}-${family}.jsonl` : `${revSlug}.jsonl`;
+}
+
+function resolveShardPath(root, fileOption, reviewer, agent) {
+  const dir = path.join(root, REVIEWS_DIR);
+  fs.mkdirSync(dir, { recursive: true });
+  if (!fileOption) return path.join(dir, channelFilename(reviewer, agent));
+  const clean = path.basename(fileOption.trim());
+  if (!clean || !clean.endsWith(".jsonl")) {
+    throw new Error(`--file must be a .jsonl filename inside ${REVIEWS_DIR}/ (got "${fileOption}")`);
   }
-  return [...all.values()].sort((a, b) => Date.parse(a.approvedAt) - Date.parse(b.approvedAt));
+  return path.join(dir, clean);
 }
 
-function withHistory(record, history) {
-  const { history: _, ...rest } = record;
-  return history.length ? { ...rest, history } : rest;
+export function appendApprovals(root, { reviewer, agent, questions, fileOption = "", approvedAt = new Date().toISOString().replace(/\.\d{3}Z$/, "Z") }) {
+  if (!reviewer || !agent || !questions.length) {
+    throw new Error('Usage: --reviewer "<name>" --agent "<model [effort]>" (or "none") [--file <shard.jsonl>] <book/ID>…');
+  }
+  const target = resolveShardPath(root, fileOption, reviewer, agent);
+  const lines = questions.map((question) => {
+    const id = path.basename(question);
+    const sha = questionDigest(hashQuestion(path.join(root, question)));
+    return JSON.stringify({ id, sha, by: reviewer, ai: agent, at: approvedAt });
+  });
+  const needsLeadingNewline = fs.existsSync(target) && fs.statSync(target).size > 0 &&
+    !fs.readFileSync(target, "utf8").endsWith("\n");
+  fs.appendFileSync(target, (needsLeadingNewline ? "\n" : "") + lines.join("\n") + "\n", "utf8");
+  return { count: lines.length, file: path.relative(root, target), approvedAt };
 }
 
-function rebuild(records) {
-  const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8", maxBuffer: 1 << 28 });
-  const past = {};
-  for (const commit of git("log", "--format=%H", "--", "review-status.json").split("\n").filter(Boolean)) {
-    let old;
-    try { old = JSON.parse(git("show", `${commit}:review-status.json`)).records; } catch { continue; }
-    for (const [id, record] of Object.entries(old ?? {})) {
-      if (record.status === "APPROVED" && record.humanApproval) (past[id] ??= []).push(...(record.history ?? []), record.humanApproval);
+/**
+ * Compact all `reviews/*.jsonl` shard files into a single deduplicated, sorted
+ * `reviews/0000-compacted.jsonl`, keeping every distinct review event intact.
+ */
+export function compactReviews(root) {
+  const reviewsDir = path.join(root, REVIEWS_DIR);
+  if (!fs.existsSync(reviewsDir)) {
+    return { events: 0, removedShards: 0, file: path.join(REVIEWS_DIR, COMPACTED_FILE) };
+  }
+  const shardFiles = fs.readdirSync(reviewsDir, { withFileTypes: true })
+    .filter((entry) => entry.isFile() && entry.name.endsWith(".jsonl"))
+    .map((entry) => entry.name)
+    .sort((a, b) => a.localeCompare(b));
+  if (!shardFiles.length) {
+    return { events: 0, removedShards: 0, file: path.join(REVIEWS_DIR, COMPACTED_FILE) };
+  }
+
+  const dedup = new Map();
+  for (const name of shardFiles) {
+    for (const raw of fs.readFileSync(path.join(reviewsDir, name), "utf8").split(/\r?\n/)) {
+      const line = raw.trim();
+      if (!line) continue;
+      const ev = JSON.parse(line);
+      const dedupKey = `${ev.id}|${ev.status ?? "APPROVED"}|${ev.by ?? ev.humanApproval?.reviewer ?? ""}|${ev.at ?? ev.humanApproval?.approvedAt ?? ev.updatedAt ?? ""}`;
+      dedup.set(dedupKey, ev);
     }
   }
-  let changed = 0;
-  for (const [id, record] of Object.entries(records)) {
-    if (record.status !== "APPROVED") continue;
-    // The newest commit comes first; reverse so its spelling of an entry wins.
-    const next = withHistory(record, mergeHistory(record.humanApproval, (past[id] ?? []).reverse(), record.history ?? []));
-    if (JSON.stringify(next) !== JSON.stringify(record)) { records[id] = next; changed++; }
-  }
-  return changed;
+
+  const sorted = [...dedup.values()].sort((a, b) => {
+    const idCmp = String(a.id).localeCompare(String(b.id));
+    if (idCmp !== 0) return idCmp;
+    const tsA = Date.parse(a.at ?? a.humanApproval?.approvedAt ?? a.updatedAt ?? 0) || 0;
+    const tsB = Date.parse(b.at ?? b.humanApproval?.approvedAt ?? b.updatedAt ?? 0) || 0;
+    return tsA - tsB;
+  });
+
+  const compactedPath = path.join(reviewsDir, COMPACTED_FILE);
+  const toRemove = shardFiles.filter((name) => name !== COMPACTED_FILE);
+  fs.writeFileSync(compactedPath, sorted.map((ev) => JSON.stringify(ev)).join("\n") + (sorted.length ? "\n" : ""), "utf8");
+  for (const shard of toRemove) fs.unlinkSync(path.join(reviewsDir, shard));
+  return { events: sorted.length, removedShards: toRemove.length, file: path.join(REVIEWS_DIR, COMPACTED_FILE) };
 }
 
-function main(args) {
-  const manifest = JSON.parse(fs.readFileSync(file, "utf8"));
-  if (args[0] === "--rebuild-history") {
-    console.log(`History restored for ${rebuild(manifest.records)} records.`);
-  } else {
-    const option = (name) => { const at = args.indexOf(name); return at < 0 ? "" : args.splice(at, 2)[1] ?? ""; };
-    const reviewer = option("--reviewer").trim(), agent = option("--agent").trim();
-    if (!reviewer || !agent || !args.length) throw new Error('Usage: --reviewer "<name>" --agent "<model [effort]>" (or "none") <book/ID>…');
-    const approvedAt = new Date().toISOString();
-    for (const question of args) {
-      const id = path.basename(question), old = manifest.records[id];
-      const humanApproval = { kind: "human", decision: "APPROVED", reviewer, agent, approvedAt };
-      const record = { status: "APPROVED", scope: REVIEW_SCOPE, humanApproval, hashes: hashQuestion(path.join(root, question)) };
-      manifest.records[id] = withHistory(record, mergeHistory(humanApproval, old?.history ?? [], old?.humanApproval ?? []));
-    }
-    console.log(`Recorded ${args.length} approvals by ${reviewer} at ${approvedAt}.`);
+function main(rawArgs) {
+  const args = [...rawArgs];
+  if (args[0] === "--compact") {
+    const res = compactReviews(defaultRoot);
+    console.log(`Compacted ${res.events} review events into ${res.file} (folded ${res.removedShards} shard files).`);
+    return;
   }
-  manifest.records = Object.fromEntries(Object.keys(manifest.records).sort().map((id) => [id, manifest.records[id]]));
-  fs.writeFileSync(file, JSON.stringify(manifest, null, 2) + "\n");
+
+  const option = (name) => {
+    const at = args.indexOf(name);
+    return at < 0 ? "" : args.splice(at, 2)[1] ?? "";
+  };
+  const reviewer = option("--reviewer").trim();
+  const agent = option("--agent").trim();
+  const fileOption = option("--file").trim();
+  const res = appendApprovals(defaultRoot, { reviewer, agent, fileOption, questions: args });
+  console.log(`Appended ${res.count} approvals by ${reviewer} to ${res.file} at ${res.approvedAt}.`);
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main(process.argv.slice(2));
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main(process.argv.slice(2));
+}
