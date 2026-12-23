@@ -464,6 +464,7 @@ $("side-resizer").addEventListener("keydown", (event) => {
 
 // Reuse the one real sidebar in the narrow-screen left drawer. Moving it keeps
 // input listeners, filters and search text intact without duplicate controls.
+let barFollower = 0;
 const compactNavigation = window.matchMedia?.("(max-width: 1199px)");
 const navigationDialog = $("navigation-dialog");
 const shortcutsDialog = $("shortcuts-dialog");
@@ -1298,7 +1299,10 @@ function warmNeighbors(reader, direction) {
   if (document.hidden || connection?.saveData || /^(slow-)?2g$/.test(connection?.effectiveType)) return;
   const ahead = state.cards[state.index + direction];
   const behind = state.cards[state.index - direction];
-  if (behind?.v) bundle(behind, "low");
+  // Quick paging outruns one question at a time; each is only a few kilobytes.
+  for (const near of [behind, state.cards[state.index + 2 * direction], state.cards[state.index + 3 * direction]]) {
+    if (near?.v) bundle(near, "low");
+  }
   if (!ahead?.v) return;
   bundle(ahead, "low").then(files => {
     if (!files || reader !== activeReader || !window.requestIdleCallback) return;
@@ -1544,9 +1548,12 @@ function ensureSolution(card, key) {
   prepareImageViews(content);
 }
 
-function selectSolutionTab(tab) {
+function selectSolutionTab(tab, fold = false) {
   if (tab.hidden) return;
   const panel = tab.closest(".solution-panel");
+  const tabs = [...panel.querySelectorAll('[role="tab"]')];
+  const move = tabs.indexOf(tab) - tabs.findIndex((button) => button.getAttribute("aria-selected") === "true");
+  if (fold && move) return foldPanel(panel, move > 0, () => selectSolutionTab(tab));
   for (const button of panel.querySelectorAll('[role="tab"]')) {
     const selected = button === tab;
     button.setAttribute("aria-selected", String(selected));
@@ -1559,6 +1566,16 @@ function selectSolutionTab(tab) {
   panel.scrollTop = 0;
   scheduleSolutionNavigation();
 }
+
+// Typeset the detailed solution while the pointer is on its way to the tab.
+document.addEventListener("pointerover", (event) => {
+  const tab = event.target.closest?.('[data-solution-tab="detailed"][aria-selected="false"]');
+  const source = tab?.closest("[data-qid]")?.exportContent;
+  if (source?.detailed && !tab.dataset.warm) {
+    tab.dataset.warm = "";
+    cardMarkup(withDiagrams(source.q, source.detailed));
+  }
+});
 
 // "<!-- diagram: diagram-01.cir -->" marks where a drawing of the solution
 // belongs: it becomes the drawn figure and its caption, once one exists.
@@ -1678,7 +1695,8 @@ function updateSolutionPosition(panel, navigation) {
   const bounded = ["auto", "scroll"].includes(getComputedStyle(panel).overflowY);
   const top = bounded ? tabs.getBoundingClientRect().height : readerContentTop(panel);
   panel.style.setProperty("--solution-nav-top", `${top}px`);
-  const line = (bounded ? rect.top : 0) + top + tools.getBoundingClientRect().height + 8;
+  // The top bar can shrink by 16 px just after a jump has lined the step up below it.
+  const line = (bounded ? rect.top : 0) + top + tools.getBoundingClientRect().height + (bounded ? 8 : 24);
   let current = sections[0];
   for (const section of sections) {
     if (section.getBoundingClientRect().top > line) break;
@@ -2539,14 +2557,26 @@ function printQuestion(card) {
   setTimeout(restore, 1000);
 }
 
-function go(index) {
+// `swipe` is the finger's offset and how to release the card it was holding.
+function go(index, swipe) {
   if (!state.cards.length) return;
   if (!state.focus) return scrollToCard(index);
-  const direction = Math.sign(index - state.index);
+  const from = state.index, direction = Math.sign(index - from);
   state.index = Math.max(0, Math.min(state.cards.length - 1, index));
-  renderItem({ direction });
-  window.scrollTo({ top: 0 });
+  // The next few questions load ahead, so a neighbour is normally ready.
+  turnCard(state.index === from ? 0 : direction, () => {
+    swipe?.release();
+    const loaded = renderItem({ direction });
+    window.scrollTo({ top: 0 });
+    return loaded;
+  }, swipe?.dx);
 }
+
+enableCardSwipe($("item"), {
+  canTurn: (direction) => state.ready && state.focus && state.cards.length > 1 &&
+    state.index + direction >= 0 && state.index + direction < state.cards.length,
+  turn: (direction, dx, release) => go(state.index + direction, { dx, release }),
+});
 
 function jumpRandom() {
   if (!state.cards.length) return;
@@ -2720,7 +2750,7 @@ document.addEventListener("click", async (event) => {
     for (const step of content.querySelectorAll("[data-step-number]")) step.open = target.dataset.stepsOpen === "true";
     scheduleSolutionNavigation();
   } else if (target.dataset.solutionTab) {
-    selectSolutionTab(target);
+    selectSolutionTab(target, true);
   } else if (target.dataset.export === "print") {
     target.closest(".export-menu")?.removeAttribute("open");
     printQuestion(target.closest("[data-qid]"));
@@ -2828,7 +2858,7 @@ document.addEventListener("keydown", (event) => {
     const at = tabs.indexOf(tab);
     const next = event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : (at + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
     tabs[next].focus({ preventScroll: true });
-    selectSolutionTab(tabs[next]);
+    selectSolutionTab(tabs[next], true);
     return;
   }
   // Let native Enter/Space activate tabs.
@@ -3366,3 +3396,14 @@ let indexReleaseCommit;
   // After the questions are up, so counting never delays the first paint.
   trackVisit();
 })();
+
+// The top bar changes height over 200 ms; what sticks below it follows each frame.
+document.documentElement?.addEventListener?.("barchange", () => {
+  cancelAnimationFrame(barFollower);
+  const until = performance.now() + 300;
+  (function follow() {
+    refreshReaderExperience();
+    scheduleSolutionNavigation();
+    if (performance.now() < until) barFollower = requestAnimationFrame(follow);
+  })();
+});

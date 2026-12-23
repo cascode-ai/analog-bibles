@@ -32,6 +32,7 @@ function app(fetchResponse = () => new Promise(() => {})) {
     },
     window: { AB: { ...boot, indexP: new Promise(() => {}) }, addEventListener() {} },
     ResizeObserver: class {},
+    enableCardSwipe() {}, turnCard: (direction, update) => update(), foldPanel: (panel, forward, update) => update(),
     fetch: (url) => { requests.push(url); return fetchResponse(url); },
   });
   vm.runInContext(source + `\nglobalThis.filtering = {

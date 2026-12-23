@@ -72,12 +72,13 @@ export function evaluateReview(record, hashes) {
   return result(record.status);
 }
 
-// Early approvals carry the local account of the machine that uploaded them. Every
-// commit that added the first two came from the GitHub account lmm2024; the third is
-// another spelling of the same maintainer. The records keep their original text.
+// Early approvals carry an account instead of a name. The maintainer confirmed whose
+// they are: the first three are Mengmeng Luo (GitHub lmm2024, which uploaded every
+// one of them). The records keep their original text.
 const REVIEWER_NAMES = {
-  "local-admin@example.invalid (local-developer)": "lmm2024",
-  "local-audit-human-reviewer": "lmm2024",
+  "local-admin@example.invalid (local-developer)": "Mengmeng Luo",
+  "local-audit-human-reviewer": "Mengmeng Luo",
+  "lmm2024": "Mengmeng Luo",
   "Token Zhang (tokenzhang)": "Zhishuai Zhang",
 };
 

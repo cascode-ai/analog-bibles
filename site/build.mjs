@@ -147,9 +147,9 @@ fs.writeFileSync(path.join(dist, files.searchZh.slice(1)), searchZh);
 // that path to the Worker for per-problem metadata, even without JavaScript.
 let html = fs.readFileSync(path.join(dist, "index.html"), "utf8");
 const hashedAssets = {};
-for (const name of ["app.js", "style.css", "formulas.js"]) {
+for (const name of ["app.js", "motion.js", "style.css", "formulas.js", "vendor/marked-12.0.2.min.js"]) {
   const data = fs.readFileSync(path.join(dist, name));
-  const [base, ext] = name.split(".");
+  const ext = path.extname(name).slice(1), base = path.basename(name).split(".")[0];
   const hashed = `/assets/${base}.${hash(data)}.${ext}`;
   fs.writeFileSync(path.join(dist, hashed.slice(1)), data);
   hashedAssets[name] = hashed;
@@ -198,7 +198,7 @@ const releaseCommit = process.env.GITHUB_REPOSITORY === "cascode-ai/analog-bible
 const boot = `<script>window.AB=${JSON.stringify(files)};AB.chapterTitles=${chapterTitlesJson};` +
   (releaseCommit ? `AB.releaseCommit=${JSON.stringify(releaseCommit)};` : "") +
   `AB.indexP=fetch(AB.index).then((r)=>{if(!r.ok)throw new Error(r.status);return r.json()});AB.indexP.catch(()=>{});</script>`;
-html = html.replace("<meta charset=\"utf-8\">", `<meta charset="utf-8">\n${boot}\n<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>`);
+html = html.replace("<meta charset=\"utf-8\">", `<meta charset="utf-8">\n${boot}`);
 fs.writeFileSync(path.join(dist, "reader-shell.html"), html);
 
 // Wafer Floorplan homepages (/ -> dist/index.html, /zh/ -> dist/zh/index.html),

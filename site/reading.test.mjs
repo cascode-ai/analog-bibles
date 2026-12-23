@@ -817,6 +817,8 @@ test("reading layout and existing browser behavior", { timeout: 300000 }, async 
           if (bounded) panel.scrollTop+=delta; else window.scrollBy(0,delta);
         })()`);
         await b.waitFor(`document.querySelector('${card} .solution-tools').dataset.currentStep === '3'`);
+        // Scrolling can shrink the top bar; what sticks below it follows within a few frames.
+        await b.evaluate('(async () => { for (let i = 0; i < 8; i++) await new Promise(done => requestAnimationFrame(done)); })()');
         const position = await b.evaluate(`(() => {
           const p=document.querySelector('${card} .solution-panel'),tools=p.querySelector('.solution-tools');
           const top=getComputedStyle(p).overflowY === 'auto' ? p.getBoundingClientRect().top+p.querySelector('.solution-tabs').getBoundingClientRect().height : headerBottom() + (p.closest(".reader") ? p.querySelector(".solution-tabs").getBoundingClientRect().height : 0);
