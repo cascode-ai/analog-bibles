@@ -43,6 +43,6 @@ The $k=4$ actual value is $1+0.7(-1.21)=1-0.847=0.153$, and the $k=5$ value is $
 
 ### Step 3 — Locate the error
 
-The deviation first exceeds half an LSB at the **4th bit conversion**: $|0.153-0.375|=0.222\,V_{REF}>0.125\,V_{REF}$. The error then persists, and the final 5-bit output $1.107\,V_{REF}$ differs from the ideal $\tfrac{19}{16}V_{REF}=1.1875\,V_{REF}$ by more than $\tfrac12$ LSB.
+The deviation first exceeds half an LSB at the **4th bit conversion**: $|0.153-0.375|=0.222\,V_{REF}>0.125\,V_{REF}$. The error then persists, and the final 5-bit output $1.1071\,V_{REF}$ differs from the ideal $\tfrac{19}{16}V_{REF}=1.1875\,V_{REF}$ by $|1.1071-1.1875|=0.0804\,V_{REF}>0.0625\,V_{REF}$ (more than $\tfrac{1}{2}$ LSB).
 
-The gain error grows in importance because the deviation at step $k$ is $0.7\,\varepsilon_{k-1}+0.2\,v_{k-1}^{ideal}$: the extra $0.2$ of the previous ideal output enters every step, while the tolerance halves each step. At $k=4$ the large previous output $-1.25\,V_{REF}$ contributes about $-0.25\,V_{REF}$, which exceeds the 0.125 limit.
+The gain error grows in importance because the deviation $\varepsilon_k=v_k^{actual}-v_k^{ideal}$ obeys $\varepsilon_k=0.7\,\varepsilon_{k-1}+0.2\,v_{k-1}^{ideal}$: an extra $0.2$ of the previous ideal output enters every step, while the tolerance halves each step. At $k=4$ the large previous ideal output $-1.25\,V_{REF}$ contributes $0.2(-1.25\,V_{REF})=-0.25\,V_{REF}$ (partially offset by $0.7\,\varepsilon_3=+0.028\,V_{REF}$ to give $\varepsilon_4=-0.222\,V_{REF}$), whose magnitude exceeds the $0.125\,V_{REF}$ limit.

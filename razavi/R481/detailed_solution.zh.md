@@ -50,10 +50,10 @@ $$
 
 $$D(s) = 1 + (\tau_Y + \tau_F + \tau_A)\,s + \tau_Y\tau_F\,s^2 = \left(1 + \frac{s}{\omega_{p1}}\right)\left(1 + \frac{s}{\omega_{p3}}\right).$$
 
-当 $\tau_Y \ll \tau_F$ 时，两个根相距很远：
+当 $\tau_Y \ll \tau_F$ 时，两个根相距很远。比较系数可得 $1/\omega_{p1} + 1/\omega_{p3} = \tau_F + \tau_A + \tau_Y$ 与 $1/(\omega_{p1}\omega_{p3}) = \tau_Y\tau_F$。由于 $1/\omega_{p3} \approx \tau_Y\tau_F/(\tau_F + \tau_A) \approx \tau_Y$ 在一阶上抵消了 $\tau_Y$ 项：
 
-- $\omega_{p1} \approx 1/(\tau_F + \tau_A + \tau_Y) \approx 0.99\times10^9$ rad/s，是**主极点**（几乎与 $C_Y$ 无关）；
-- $\omega_{p3} \approx g_{m2}/C_Y$，是**输出极点**：由跟随器的输出电阻（output resistance）$1/g_{m2}$ 驱动 $C_Y$ 形成。
+- $\omega_{p1} \approx 1/(\tau_F + \tau_A) = 1/\!\left[(R_F + 1/g_{m2})C_A\right] \approx 0.990\times10^9$ rad/s，是**主极点**（从物理上看，低频时 $C_Y$ 近似开路，因此 $C_A$ 看到的电阻为 $R_F + 1/g_{m2}$；当 $C_Y$ 从 100 fF 增至 369 fF 时，精确根仅由 $0.9900\times10^9$ 略移至 $0.9897\times10^9$ rad/s）；
+- $\omega_{p3} \approx (\tau_F + \tau_A)/(\tau_Y\tau_F) = \left(1 + \frac{1}{g_{m2}R_F}\right)\frac{g_{m2}}{C_Y} = 1.01\,\frac{g_{m2}}{C_Y} \approx \frac{g_{m2}}{C_Y}$，是**输出极点**：由跟随器的输出电阻（output resistance）$1/g_{m2}$ 驱动 $C_Y$ 形成。
 
 当 $C_Y = 100$ fF 时，$\omega_{p3} = 1.01\times10^{11}$ rad/s，交点位于 $7.74\times10^9$ rad/s，PM = 55°。增大 $C_Y$ 会使 $\omega_{p3}$ 向交点下移，裕度随之减小；可接受的最大 $C_Y$ 恰好使 PM 等于 45°。
 
@@ -74,7 +74,7 @@ $$\sqrt{1 + (\omega_u/\omega_{p1})^2}\,\sqrt{1 + (\omega_u/\omega_X)^2}\,\sqrt{1
 $$
 \begin{aligned}
 \tan^{-1}(7.74/0.99) + \tan^{-1}(0.774) &= 82.71° + 37.74° = 120.45°,\\
-\text{share left for } \omega_{p3} &= 135° - 120.45° = 14.55°,\\
+\text{留给 }\omega_{p3}\text{ 的相移} &= 135° - 120.45° = 14.55°,\\
 \omega_{p3} &= \frac{7.74\times10^9}{\tan14.55°} = \frac{7.74\times10^9}{0.2595} = 2.98\times10^{10}\ \mathrm{rad/s},\\
 |T| &= \frac{10}{7.882\times1.2645\times1.0331} = \frac{10}{10.30} = 0.97 .
 \end{aligned}
@@ -87,8 +87,8 @@ $|T| < 1$，因此真实的交点略低一些。
 $$
 \begin{aligned}
 \tan^{-1}(7.55/0.99) + \tan^{-1}(0.755) &= 82.53° + 37.05° = 119.58°,\\
-\text{share left for } \omega_{p3} &= 135° - 119.58° = 15.42°,\\
-\omega_{p3} &= \frac{7.55\times10^9}{\tan15.42°} = \frac{7.55\times10^9}{0.2758} = 2.74\times10^{10}\ \mathrm{rad/s},\\
+\text{留给 }\omega_{p3}\text{ 的相移} &= 135° - 119.58° = 15.42°,\\
+\omega_{p3} &= \frac{7.55\times10^9}{\tan15.42°} = \frac{7.55\times10^9}{0.2758} \approx 2.738\times10^{10}\ \mathrm{rad/s}\ (\approx 2.74\times10^{10}\ \mathrm{rad/s}),\\
 |T| &= \frac{10}{7.692\times1.2530\times1.0373} = \frac{10}{9.997} = 1.00 .\ \checkmark
 \end{aligned}
 $$
@@ -116,6 +116,8 @@ $$
 $$
 
 $$C_Y = g_{m2}\,\tau_Y = (10\ \mathrm{mS})(36.9\ \mathrm{ps}) = 369\ \mathrm{fF} \approx 0.37\ \mathrm{pF}.$$
+
+（若完全忽略耦合项 $sC_A/g_{m2}$，采用独立极点模型 $\omega_{p1} = 1/(R_FC_A) = 10^9$ rad/s、$\omega_X = 10^{10}$ rad/s 与 $\omega_{p3} = g_{m2}/C_Y$，则求得 $C_Y \approx 357$ fF。）
 
 ### 第 6 步 — 检查变化趋势（这真的是最大值吗？）
 

@@ -19,7 +19,7 @@ $$
 C_x=\frac87C\approx1.143C .
 $$
 
-单独的 LSB 阵列会使其节点电压为 $V_L=(B/8)V_{REF}$，源电容为 $8C$；经等效耦合电容 $C$，它对 MSB 节点贡献 $V_L\cdot C/8C=(B/64)V_{REF}$，正是所需的 $1/8$ 缩放。
+单独的 LSB 阵列会使其节点电压为 $V_L=(B/8)V_{REF}$，源电容为 $8C$；经等效耦合电容 $C$，它对 MSB 节点贡献 $V_L\cdot C/(8C)=(B/64)V_{REF}$，正是所需的 $1/8$ 缩放。
 
 ### 第 3 步 — 用电荷平衡验证
 
@@ -27,8 +27,8 @@ $$
 
 $$
 \begin{aligned}
-\text{MSB node:}&\quad 7C\,v_{OUT}+C_x\left(v_{OUT}-v_L\right)=C\,V_{REF}A,\\
-\text{LSB node:}&\quad 8C\,v_L+C_x\left(v_L-v_{OUT}\right)=C\,V_{REF}B .
+\text{MSB 节点：}&\quad 7C\,v_{OUT}+C_x\left(v_{OUT}-v_L\right)=C\,V_{REF}A,\\
+\text{LSB 节点：}&\quad 8C\,v_L+C_x\left(v_L-v_{OUT}\right)=C\,V_{REF}B .
 \end{aligned}
 $$
 

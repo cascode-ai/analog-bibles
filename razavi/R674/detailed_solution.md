@@ -1,6 +1,6 @@
 # Detailed solution - R674
 
-**Approach.** In steady state the same drain current flows through every cross-section of the channel, and it equals charge per unit length times carrier velocity. Since the velocity saturates at $v_{sat}$, the charge can never be zero. Then show that the square-law "zero charge at pinch-off" is an artefact of the gradual-channel approximation, and describe what happens between the pinch-off point and the drain.
+**Approach.** In steady state the same drain current flows through every cross-section of the channel, and it equals charge per unit length times carrier velocity. Since the velocity saturates at $v_{sat}$, the charge can never be zero while current flows. Then show that the square-law "zero charge at pinch-off" is an artifact of the gradual-channel approximation, and describe what happens between the pinch-off point and the drain.
 
 ### Step 1 — Current continuity along the channel
 
@@ -20,11 +20,11 @@ $$Q_d(x) = \frac{I_D}{W\,v(x)} \;\ge\; \frac{I_D}{W\,v_{sat}} > 0 .$$
 
 Zero charge at some point would need an *infinite* velocity there to carry the finite current. The mobile charge can become small, but never zero, while current flows.
 
-**Numerical illustration.** $I_D = 100\ \mu$A, $W = 10\ \mu\mathrm{m} = 10^{-3}$ cm:
+**Numerical illustration.** With $I_D = 100\ \mu\mathrm{A}$ and $W = 10\ \mu\mathrm{m} = 10^{-3}\ \mathrm{cm}$,
 
-$$Q_{d,min} = \frac{10^{-4}\ \mathrm{A}}{(10^{-3}\ \mathrm{cm})(10^7\ \mathrm{cm/s})} = 10^{-8}\ \mathrm{C/cm^2} \;\approx\; \frac{10^{-8}}{1.6\times10^{-19}} = 6\times10^{10}\ \text{electrons/cm}^2 .$$
+$$Q_{d,min} = \frac{10^{-4}\ \mathrm{A}}{(10^{-3}\ \mathrm{cm})(10^7\ \mathrm{cm/s})} = 10^{-8}\ \mathrm{C/cm^2}, \qquad n_{s,min} = \frac{Q_{d,min}}{q} \approx \frac{10^{-8}\ \mathrm{C/cm^2}}{1.602\times10^{-19}\ \mathrm{C}} \approx 6.24\times10^{10}\ \mathrm{cm^{-2}}.$$
 
-At the source end, with $t_{ox} = 5$ nm ($C_{ox} = 6.9\times10^{-7}\ \mathrm{F/cm^2}$) and an overdrive of 0.3 V, $Q_d = C_{ox}V_{ov} = 2.1\times10^{-7}\ \mathrm{C/cm^2}$. So at the "pinch-off" point the charge falls to roughly 5 % of its source-end value, not to zero.
+At the source end, with $t_{ox} = 5\ \mathrm{nm}$ ($\varepsilon_{ox} = 3.9\varepsilon_0$, $C_{ox} \approx 6.91\times10^{-7}\ \mathrm{F/cm^2}$) and an overdrive of $V_{ov} = 0.3\ \mathrm{V}$, $Q_d(0) = C_{ox}V_{ov} \approx 2.07\times10^{-7}\ \mathrm{C/cm^2}$. So at the "pinch-off" point the mobile charge density falls to about 4.8% (roughly 5%) of its source-end value, not to zero.
 
 ### Step 3 — Why the square law predicts zero charge
 
@@ -32,11 +32,11 @@ The **gradual-channel approximation** assumes the vertical field dominates, so t
 
 $$Q_d(x) = C_{ox}\,[V_{GS} - V(x) - V_{TH}],$$
 
-and the current is pure drift, $I_D = W\,Q_d(x)\,\mu\,dV/dx$. In saturation this charge reaches zero where $V(x) = V_{GS} - V_{TH}$. But there the lateral field
+and the current is pure drift, $I_D = W\,Q_d(x)\,\mu\,dV/dx$. In saturation this charge reaches zero where $V(x) = V_{GS} - V_{TH}$. But there the lateral field magnitude
 
-$$E(x) = \frac{dV}{dx} = \frac{I_D}{W\,\mu\,Q_d(x)} \;\to\; \infty\quad\text{as } Q_d \to 0 .$$
+$$|E(x)| = \frac{dV}{dx} = \frac{I_D}{W\,\mu\,Q_d(x)} \;\to\; \infty\quad\text{as } Q_d \to 0 .$$
 
-(At the edge of saturation, $V(x) = V_{ov}(1 - \sqrt{1 - x/L})$ and $E = V_{ov}/(2L\sqrt{1 - x/L})$, which diverges at $x = L$.) An infinite lateral field contradicts the assumption that the lateral field is small, so the zero-charge point is an artefact. The approximation also neglects the two-dimensional electrostatics near the drain, the diffusion current, and velocity saturation, which sets the minimum charge of Step 2. With these included, the charge near the drain end of the inverted channel becomes small but stays finite.
+(At the edge of saturation, $V(x) = V_{ov}(1 - \sqrt{1 - x/L})$ and $|E(x)| = V_{ov}/(2L\sqrt{1 - x/L})$, which diverges at $x = L$.) An infinite lateral field contradicts the assumption that the lateral field is small compared with the vertical field, so the zero-charge point is an artifact. The approximation also neglects the two-dimensional electrostatics near the drain, the diffusion current, and velocity saturation, which sets the minimum charge of Step 2. With these included, the charge near the drain end of the inverted channel becomes small but stays finite.
 
 ### Step 4 — What happens beyond the pinch-off point
 
@@ -64,11 +64,11 @@ and with $\Delta L/L \approx \lambda V_{DS}$,
 
 $$I_D \approx \frac12\,\mu C_{ox}\,\frac{W}{L}\,(V_{GS} - V_{TH})^2\,(1 + \lambda V_{DS}),$$
 
-which gives the saturated device its finite output resistance $r_O = 1/(\lambda I_D)$.
+which gives the saturated device its finite output resistance $r_O = (\partial I_D/\partial V_{DS})^{-1} = (1 + \lambda V_{DS})/(\lambda I_D) \approx 1/(\lambda I_D)$ (for $\lambda V_{DS} \ll 1$).
 
 ### Result
 
-- The mobile charge cannot drop to exactly zero because the current $I_D = WQ_d(x)v(x)$ must be the same at every point of the channel, and the carrier velocity is finite ($v \le v_{sat} \approx 10^7$ cm/s). Hence $Q_d \ge I_D/(Wv_{sat}) > 0$. The zero-charge "pinch-off" of the square law is an artefact of the gradual-channel approximation, which breaks down there (it would require an infinite lateral field and velocity).
+- The mobile charge cannot drop to exactly zero because the current $I_D = WQ_d(x)v(x)$ must be the same at every point of the channel, and the carrier velocity is finite ($v \le v_{sat} \approx 10^7\ \mathrm{cm/s}$). Hence $Q_d(x) \ge I_D/(Wv_{sat}) > 0$. The zero-charge "pinch-off" of the square law is an artifact of the gradual-channel approximation, which breaks down there (it would require an infinite lateral field and velocity).
 - Beyond the pinch-off point there is a short, depleted, high-field region of length $\Delta L$ in which the gate holds no inversion layer. The few carriers arriving there travel at (near) saturated velocity, spread away from the surface and are swept into the drain, much as in a reverse-biased junction. The current is set by the inverted part of the channel, so it saturates; and since $\Delta L$ grows with $V_{DS}$, the effective length shortens and $I_D$ rises slightly: channel-length modulation and finite $r_O$.
 
 **Common mistake.** Concluding that no carriers reach the drain once the channel "pinches off", so the current stops. The high-field region beyond pinch-off carries every arriving carrier to the drain, which is why the current saturates instead of vanishing.

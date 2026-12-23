@@ -1,6 +1,6 @@
 # 详细步骤 - R586
 
-**思路。** 在运放输入节点 X 列出电荷平衡方程，与 $V_{out} = -A_{v1}V_X$ 联立，求出闭环增益（closed-loop gain），其形式为“标称增益 $C_1/C_2$ 除以 $1 + 1/(\text{loop gain})$”。令相对误差等于 1 %，即可得到允许的最小 $C_2$，从而得到最大的标称增益。
+**思路。** 在运放输入节点 X 列出电荷平衡方程，与 $V_{out} = -A_{v1}V_X$ 联立，求出闭环增益（closed-loop gain），其形式为“标称增益 $C_1/C_2$ 除以 $1 + 1/(\text{环路增益})$”。令相对误差等于 1 %，即可得到允许的最小 $C_2$，从而得到最大的标称增益。
 
 ### 第 1 步 — X 点的电荷平衡
 
@@ -90,7 +90,7 @@ $$|G| = \frac{8.27}{1 + 0.010101} = \frac{8.27}{1.0101} = 8.19, \qquad \varepsil
 
 ### 结果
 
-$$\left|\frac{V_{out}}{V_{in}}\right| = \frac{C_1}{C_2 + (C_1 + C_2 + C_{in})/A_{v1}}, \qquad \text{gain error} \approx \frac{C_1 + C_2 + C_{in}}{A_{v1}C_2}.$$
+$$\left|\frac{V_{out}}{V_{in}}\right| = \frac{C_1}{C_2 + (C_1 + C_2 + C_{in})/A_{v1}}, \qquad \text{增益误差} \approx \frac{C_1 + C_2 + C_{in}}{A_{v1}C_2}.$$
 
 若误差至多为 1 %：$C_2 \ge (C_1 + C_{in})/9 \approx 0.244$ pF，因此**最大标称增益为 $C_1/C_2 \approx 8.2$**（采用精确误差表达式时为 8.27，$C_2 = 0.242$ pF）。
 

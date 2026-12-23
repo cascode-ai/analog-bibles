@@ -41,19 +41,19 @@ $$I_D = I_{D0}\,\frac{1 + \kappa V_{DS} + \lambda V_{DS}}{1 + \kappa V_{DS}} = I
 
 $$r_O = \frac{(1 + \kappa V_{DS})\,[1 + (\kappa + \lambda)V_{DS}]}{\lambda I_D} \approx \frac{(1 + \kappa V_{DS})^2}{\lambda I_D}\quad(\lambda V_{DS} \ll 1 + \kappa V_{DS}).$$
 
-当 $\kappa > 0$ 时，$r_O$ **随 $V_{DS}$ 增大**，当 $\kappa V_{DS} \gg 1$ 时大致按 $V_{DS}^2$ 增长。以 $\lambda = 0.1\ \mathrm{V^{-1}}$、$\kappa = 0.5\ \mathrm{V^{-1}}$、$I_{D0} = 1$ mA 为例：
+当 $\kappa > 0$ 时，$r_O$ **随 $V_{DS}$ 增大**，当 $\kappa V_{DS} \gg 1$ 时大致按 $V_{DS}^2$ 增长。以 $\lambda = 0.1\ \mathrm{V^{-1}}$、$\kappa = 0.5\ \mathrm{V^{-1}}$、$I_{D0} = 1$ mA 为例（饱和区要求 $V_{DS} \ge V_{GS} - V_{TH}$，因此表中 $V_{DS} \to 0$ 一列表示外推至低 $V_{DS}$ 极限的参考值 $1/(\lambda I_{D0})$）：
 
-| $V_{DS}$ (V) | 0 | 1 | 2 | 5 |
+| $V_{DS}$ (V) | $\to 0$ | 1 | 2 | 5 |
 |---|---|---|---|---|
 | $r_O = (1 + \kappa V_{DS})^2/(\lambda I_{D0})$ | 10 kΩ | 22.5 kΩ | 40 kΩ | 122.5 kΩ |
 
-（例如在 1 V 时：$(1 + 0.5)^2/(0.1\ \mathrm{V^{-1}}\times1\ \mathrm{mA}) = 2.25/10^{-4}\ \mathrm{S} = 22.5\ \mathrm{k}\Omega$。）
+（例如在 1 V 时：$(1 + 0.5)^2/(0.1\ \mathrm{V^{-1}}\times 1\ \mathrm{mA}) = 2.25/(10^{-4}\ \mathrm{S}) = 22.5\ \mathrm{k}\Omega$。）
 
-若改为把 $\lambda/(1 + \kappa V_{DS})$ 代入 $r_O = 1/(\lambda I_D)$，则得到 $(1 + \kappa V_{DS})/(\lambda I_D)$，在 1 V 时只有 14.1 kΩ：它漏掉了 $\lambda(V_{DS})$ 的导数，而正是这一导数提供了第二个因子 $(1 + \kappa V_{DS})$。
+若改为把 $\lambda/(1 + \kappa V_{DS})$ 直接代入 $r_O = 1/(\lambda I_D)$，则得到 $(1 + \kappa V_{DS})/(\lambda I_D)$，在 1 V 时只有 $14.1\ \mathrm{k}\Omega$（此时 $I_D = I_{D0}[1 + 0.1/(1 + 0.5)] \approx 1.067\ \mathrm{mA}$；若代入 $I_{D0}$ 则为 $15\ \mathrm{k}\Omega$）：它漏掉了 $\lambda/(1 + \kappa V_{DS})$ 的导数，而正是这一导数提供了第二个因子 $(1 + \kappa V_{DS})$。
 
 ### 第 4 步 — 这种电流源为何会产生失真
 
-其 I–V 特性是弯曲的，因为斜率 $1/r_O$ 取决于器件两端的电压。当有信号电流流过该电流源时，例如它作为共源级或运放输出级的负载，增益为 $g_m(r_{O1} \parallel r_{O2})$：
+其 $I$–$V$ 特性是弯曲的，因为斜率 $1/r_O$ 取决于器件两端的电压。当有信号电流流过该电流源时，例如它作为共源级或运放输出级的负载，小信号电压增益幅值为 $|A_v| = g_m(r_{O1} \parallel r_{O2})$（取 $\kappa > 0$）：
 
 - 在使 $V_{DS}$ **升高**的半周期中，增量电阻较大，因此一定的电流变化会产生较大的电压变化；
 - 在使 $V_{DS}$ **降低**的半周期中，增量电阻较小，因此电压变化也较小。
@@ -82,7 +82,7 @@ $$\frac{dV}{dx} = \frac{\lambda}{(\lambda - \kappa x)^2}, \qquad \frac{d^2V}{dx^
 
 $$\frac{dV}{dx}\bigg|_0 = \frac{(1 + \kappa V_{DS0})^2}{\lambda}, \qquad \frac{d^2V}{dx^2}\bigg|_0 = \frac{2\kappa(1 + \kappa V_{DS0})^3}{\lambda^2}.$$
 
-信号电流 $i$ 使 $x$ 改变 $i/I_{D0}$，因此
+小信号电流 $i$ 使 $x$ 改变 $i/I_{D0}$，从而产生电压变化 $v = V_{DS} - V_{DS0}$：
 
 $$
 \begin{aligned}
@@ -97,20 +97,20 @@ $$
 
 $$v = r_OI_p\cos\omega t + \frac{\kappa r_O^2I_p^2}{2(1 + \kappa V_{DS0})}\,(1 + \cos2\omega t) + \dots$$
 
-基波幅度为 $V_p = r_OI_p$，因此
+取一阶基波幅度为 $V_p = r_OI_p$（在弱非线性条件 $\kappa V_p \ll 1 + \kappa V_{DS0}$ 且 $\kappa > 0$ 下），
 
-$$HD_2 = \frac{\kappa r_O^2I_p^2/[2(1 + \kappa V_{DS0})]}{r_OI_p} = \frac{\kappa V_p}{2(1 + \kappa V_{DS0})}.$$
+$$HD_2 \approx \frac{\kappa r_O^2I_p^2/[2(1 + \kappa V_{DS0})]}{r_OI_p} = \frac{\kappa V_p}{2(1 + \kappa V_{DS0})}.$$
 
-常数项是一个直流偏移，这也是不对称的一种表现。取 $\kappa = 0.5\ \mathrm{V^{-1}}$、$V_{DS0} = 1$ V、$V_p = 0.2$ V：$HD_2 = (0.5)(0.2)/(2\times1.5) = 3.3\ \%$，直接对 $V = x/(\lambda - \kappa x)$ 进行数值计算也证实了这一结果。
+常数项是一个直流偏移，这也是不对称的一种表现。取 $\kappa = 0.5\ \mathrm{V^{-1}}$、$V_{DS0} = 1$ V、$V_p = 0.2$ V：$HD_2 \approx (0.5)(0.2)/(2\times1.5) \approx 3.33\ \%$，直接对 $V = x/(\lambda - \kappa x)$ 进行数值傅里叶分析得到 $3.34\ \%$，证实了这一结果。
 
 ### 结果
 
 $$r_O = \left(\frac{\partial I_D}{\partial V_{DS}}\right)^{-1} = \frac{(1 + \kappa V_{DS})^2}{\lambda I_{D0}} = \frac{(1 + \kappa V_{DS})\,[1 + (\kappa + \lambda)V_{DS}]}{\lambda I_D} \approx \frac{(1 + \kappa V_{DS})^2}{\lambda I_D},$$
 
-其中 $I_{D0} = \frac12\mu C_{ox}(W/L)(V_{GS} - V_{TH})^2$。输出电阻随 $V_{DS}$ 增大（当 $\kappa V_{DS} \gg 1$ 时约按 $V_{DS}^2$ 增长）。
+其中 $I_{D0} = \frac12\mu C_{ox}(W/L)(V_{GS} - V_{TH})^2$（最后一步近似适用于 $\lambda V_{DS} \ll 1 + \kappa V_{DS}$）。当 $\kappa > 0$ 时，输出电阻随 $V_{DS}$ 增大（在 $\kappa V_{DS} \gg 1$ 时约按 $V_{DS}^2$ 增长）。
 
-由于增量电阻取决于瞬时电压，流过这种电流源的信号电流所产生的电压，在使 $V_{DS}$ 升高的半周期中摆动得比在使其降低的半周期中更大：波形不对称并含有谐波，主要是二次谐波，$HD_2 \approx \kappa V_p/[2(1 + \kappa V_{DS0})]$。等价地，以这种电流源为负载的放大级，其增益随输出电平而变化。
+由于增量电阻取决于瞬时电压，流过这种电流源的信号电流所产生的电压，在使 $V_{DS}$ 升高的半周期中摆动得比在使其降低的半周期中更大（当 $\kappa > 0$ 时）：波形不对称并含有谐波，主要是二次谐波，$HD_2 \approx \kappa V_p/[2(1 + \kappa V_{DS0})]$。等价地，以这种电流源为负载的放大级，其增益随输出电平而变化。
 
-**常见错误。** 把 $\lambda/(1 + \kappa V_{DS})$ 代入 $r_O = 1/(\lambda I_D)$，得到 $(1 + \kappa V_{DS})/(\lambda I_D)$。该公式假设 $\lambda$ 为常数；而这里需要对完整的表达式求导。
+**常见错误。** 把 $\lambda/(1 + \kappa V_{DS})$ 代入 $r_O = 1/(\lambda I_D)$ 或 $1/(\lambda I_{D0})$，得到 $(1 + \kappa V_{DS})/(\lambda I_D)$ 或 $(1 + \kappa V_{DS})/(\lambda I_{D0})$。这些公式假设 $\lambda$ 为常数；而这里需要对完整的表达式求导。
 
 **常见错误。** 以电流源“流过的是恒定电流”为由，断言它不会引起失真。它的输出电阻是有限的，并且依赖于电压，因此任何流过它的信号电流都会遇到弯曲的 I–V 特性，从而产生谐波。

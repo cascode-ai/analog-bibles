@@ -1,7 +1,13 @@
-$v_o/v_i \approx -211$；$T_0 \approx 66$ ns → $f_{-3\text{dB}} \approx 2.4$ MHz。
+# 参考答案 - G225
 
-- $I_{D1} = I_{D2} = 0.5$ mA；$g_{m1} = \sqrt{2(60\ \mu)(166.7)(0.5\ \mathrm{m})} = 3.16$ mA/V（$V_{ov} = 0.32$ V）；$r_{o1} = 100/0.5\ \mathrm{m} = 200\ \mathrm{k\Omega}$，$r_{o3} = 50/0.5\ \mathrm{m} = 100\ \mathrm{k\Omega}$；$R_L = 66.7\ \mathrm{k\Omega}$。
-- 增益：没有栅极电流，因此 $v_o/v_i = -g_{m1}R_L = -210.8$。
-- 电容：$C_{gs1} = 28 + 14 = 42$ fF；$C_{gd1} = 14$ fF；$C_{db1}$（$V_{DB} = 15$ V）= 240/√26 = 47.1 fF；对于 $M_3$（$W = 50\ \mu$m，栅极接交流地）：$C_{gd3} = 7$ fF，$C_{db3}$（$V_{BD} = 5$ V，$C_{db0} = 60$ fF）= 19.6 fF，二者都接在输出与交流地之间。
-- 时间常数：$C_{gs1}$：$R_S = 20\ \mathrm{k\Omega}$ → 0.84 ns；$C_{gd1}$：$20\ \mathrm{k} + 66.7\ \mathrm{k} + g_{m1}(66.7\ \mathrm{k})(20\ \mathrm{k}) = 4.30$ MΩ → 60.2 ns；输出端（$47.1 + 7 + 19.6 = 73.7$ fF）：$R_L$ → 4.9 ns。
-- $T_0 = 66.0$ ns → 2.41 MHz（精确值：2.42 MHz）。
+$v_o/v_i \approx -211$；$T_0 \approx 66.0\ \mathrm{ns}$ → $f_{-3\mathrm{dB}} \approx 2.41\ \mathrm{MHz}$（$\approx 2.4\ \mathrm{MHz}$）。
+
+- **偏置与小信号参数：** $I_{D1} = I_{D2} = I_{D3} = I_{D4} = 0.5\ \mathrm{mA}$；由 $L_{\text{eff}} = 0.6\ \mu\mathrm{m}$ 得 $(W/L)_1 = 100/0.6 = 166.7$，$g_{m1} = \sqrt{2(60\ \mu\mathrm{A/V^2})(166.7)(0.5\ \mathrm{mA})} = 3.162\ \mathrm{mA/V}$（$V_{ov1} = 0.316\ \mathrm{V}$，$V_{DS1} = 6.32\ \mathrm{V} \gg V_{ov1}$），且对 $M_3$ 有 $|V_{ov3}| = 0.775\ \mathrm{V}$、$V_{SD3} = 5.0\ \mathrm{V} \gg |V_{ov3}|$。输出电阻：$r_{o1} = 100\ \mathrm{V}/0.5\ \mathrm{mA} = 200\ \mathrm{k\Omega}$，$r_{o3} = 50\ \mathrm{V}/0.5\ \mathrm{mA} = 100\ \mathrm{k\Omega}$，$R_L = r_{o1}\parallel r_{o3} = 66.7\ \mathrm{k\Omega}$（$200/3\ \mathrm{k\Omega}$）。
+- **低频增益：** 两半完全匹配，共模分量在 $v_o = v_{d1} - v_{d2}$ 中完全抵消。栅极经 $R_S = 20\ \mathrm{k\Omega}$ 不取电流，因此 $v_o/v_i = -g_{m1}R_L = -210.8 \approx -211$。
+- **半边电路电容：** $M_1$ 的源极以及 $M_3$ 的栅极和源极均接交流地（故 $C_{sb1}$、$C_{gs3}$、$C_{sb3}$ 被短接）。剩余电容：$C_{gs1} = 28 + 14 = 42\ \mathrm{fF}$；$C_{gd1} = 14\ \mathrm{fF}$；$C_{db1}$（$V_{DB1} = 15\ \mathrm{V}$，$C_{db0,1} = 240\ \mathrm{fF}$）$= 240/\sqrt{26} = 47.1\ \mathrm{fF}$；对于 $M_3$（$W = 50\ \mu\mathrm{m}$）：$C_{gd3} = 7\ \mathrm{fF}$，$C_{db3}$（$V_{BD3} = 5\ \mathrm{V}$，$C_{db0,3} = 60\ \mathrm{fF}$）$= 60/\sqrt{1 + 5/0.6} = 19.6\ \mathrm{fF}$，输出对交流地总电容 $C_{out} = C_{db1} + C_{gd3} + C_{db3} = 73.7\ \mathrm{fF}$。
+- **零值时间常数：** $C_{gs1}$ 看到 $R_S = 20\ \mathrm{k\Omega}$ → $0.84\ \mathrm{ns}$；$C_{gd1}$ 看到 $R_{gd0} = R_S + R_L + g_{m1}R_LR_S = 20\ \mathrm{k\Omega} + 66.67\ \mathrm{k\Omega} + g_{m1}(66.67\ \mathrm{k\Omega})(20\ \mathrm{k\Omega}) = 4.30\ \mathrm{M\Omega}$ → $60.2\ \mathrm{ns}$；$C_{out} = 73.7\ \mathrm{fF}$ 看到 $R_L = 66.67\ \mathrm{k\Omega}$ → $4.91\ \mathrm{ns}$。
+- **带宽：** $T_0 = 66.0\ \mathrm{ns}$（未舍入为 $66.00\ \mathrm{ns}$）→ $f_{-3\mathrm{dB}} \approx 1/(2\pi T_0) = 2.41\ \mathrm{MHz}$（两节点及全电路精确解为 $2.42\ \mathrm{MHz}$）。
+
+## 评分说明
+
++2：增益 $v_o/v_i \approx -211$（$\pm 5\%$，反相符号正确），且零值时间常数法求得 $f_{-3\mathrm{dB}} \approx 2.2\text{–}2.7\ \mathrm{MHz}$，其中 $C_{gd1}$ 的密勒项占主导，且计入了栅电容与漏结电容。+1：增益幅值正确（$\pm 5\%$），但存在轻微遗漏或小失误，例如漏写 $v_o/v_i$ 的负号、部分遗漏非密勒电容（如 $C_{gs1}$ 的交叠分量、$C_{gd3}$ 或漏结电容 $C_{db1}, C_{db3}$）而 $f_{-3\mathrm{dB}}$ 仍在 $2.41\ \mathrm{MHz}$ 的 $\pm 20\%$ 以内（$1.9\text{–}2.9\ \mathrm{MHz}$），或某个次要项有小算术偏差。0：增益正确（$\pm 5\%$）但带宽偏差超过 $\pm 20\%$（包括偏差 $>2\times$，例如在半边电路中误用 $2R_S = 40\ \mathrm{k\Omega}$ 得 $\approx 1.26\ \mathrm{MHz}$），或带宽正确（$\pm 20\%$）而增益存在非概念性计算错误。−2（作为事实断言）：将负载电阻仅取为 $r_{o1}$（增益 $\approx -632$）或无穷大，在 MOS 栅极引入有限的双极输入电阻，漏掉 $C_{gd1}$ 的密勒倍增（得 $f_{-3\mathrm{dB}} > 20\ \mathrm{MHz}$），或用题给 $L_{\text{eff}} = 0.6\ \mu\mathrm{m}$ 以外的任何沟道长度计算 $W/L$（例如用 $L_{\text{drwn}} = 2\ \mu\mathrm{m}$ 得 $g_{m1} \approx 1.73\ \mathrm{mA/V}$、增益 $\approx -115$，或用 $L_{\text{drwn}} - 2L_d = 1.6\ \mu\mathrm{m}$ 得增益 $\approx -129$）。

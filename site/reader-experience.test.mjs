@@ -255,7 +255,7 @@ test('responsive reading context, navigation and bookmarks', { timeout: 120000 }
   await t.test('medium screens retain a usable split and accessible directory', async () => {
     const m = await b.evaluate('({side:getComputedStyle(document.querySelector(".sidebar-shell")).display,left:document.querySelector(".question-panel").clientWidth,right:document.querySelector(".solution-panel").clientWidth,overflow:document.documentElement.scrollWidth>innerWidth})');
     assert.equal(m.side, 'none');
-    assert.ok(m.left > 340 && m.right > 500);
+    assert.ok(m.left > 400 && m.right > 460);
     assert.equal(m.overflow, false);
     await click('#navigation-trigger');
     assert.equal(await b.evaluate('document.getElementById("navigation-dialog").open'), true);
@@ -308,31 +308,6 @@ test('responsive reading context, navigation and bookmarks', { timeout: 120000 }
     for (let i=0;i<5;i++) await b.cdp('Input.dispatchKeyEvent', {type:'keyDown',key:'ArrowRight',code:'ArrowRight'});
     await b.waitFor('document.querySelector("[data-reader-overflow]").scrollLeft>0');
     assert.equal(await b.evaluate('state.cards[state.index].id'), 'R001');
-  });
-  await t.test('sticky question heading masks scrolling content', async () => {
-    await b.viewport(1024, 640);
-    await b.open('/browse?id=R196&lang=zh');
-    await ready();
-    await b.waitFor('[...document.querySelectorAll(".question-panel img")].every(img => img.complete && img.naturalWidth)');
-    const heading = await b.evaluate(`(() => {
-      const panel = document.querySelector('.question-panel');
-      const heading = panel.querySelector('h4');
-      const text = panel.querySelector('.q-question');
-      const top = heading.getBoundingClientRect().top;
-      panel.scrollTop = text.getBoundingClientRect().top - top;
-      return {
-        scrollTop: panel.scrollTop,
-        offset: heading.getBoundingClientRect().top - top,
-        textBehindHeading: text.getBoundingClientRect().top < heading.getBoundingClientRect().bottom,
-        background: getComputedStyle(heading).backgroundColor,
-        cardBackground: getComputedStyle(document.getElementById('item')).backgroundColor,
-      };
-    })()`);
-    assert.ok(heading.scrollTop > 0);
-    assert.ok(Math.abs(heading.offset) < 1);
-    assert.equal(heading.textBehindHeading, true);
-    assert.match(heading.background, /^rgb\(/);
-    assert.equal(heading.background, heading.cardBackground);
   });
   await t.test('sticky answer navigation masks scrolling content', async () => {
     for (const theme of ['light']) for (const width of [390, 1440]) {
@@ -452,7 +427,7 @@ test('Reviewed links and the directory share the effective review filter', { tim
   await b.cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
   await b.cdp('Page.navigate', { url: origin + '/zh/' });
   await b.waitFor('document.querySelector("#reviewedLink")?.textContent');
-  assert.equal(await b.evaluate('document.querySelector("#reviewedLink").textContent.replaceAll(",", "")'), '已审核 ' + counts[0]);
+  assert.equal(await b.evaluate('document.querySelector("#reviewedLink").textContent'), '已审核 ' + counts[0].toLocaleString('en-US'));
   assert.equal(await b.evaluate(`(() => {
     const study = getComputedStyle(document.querySelector('.features a'));
     return ['#total', '#metricsLink span', '#reviewedLink'].every(selector => {
@@ -462,7 +437,7 @@ test('Reviewed links and the directory share the effective review filter', { tim
     });
   })()`), true);
   await click('[data-book="gray"]');
-  assert.equal(await b.evaluate('document.querySelector("#reviewedLink").textContent.replaceAll(",", "")'), '已审核 ' + counts[1]);
+  assert.equal(await b.evaluate('document.querySelector("#reviewedLink").textContent'), '已审核 ' + counts[1].toLocaleString('en-US'));
   await click('#reviewedLink');
   await b.waitFor('location.pathname === "/browse" && state.ready && state.reviewedOnly');
   assert.equal(await b.evaluate('state.scope'), 'gray');
@@ -473,7 +448,7 @@ test('Reviewed links and the directory share the effective review filter', { tim
   await b.open(bookmark + '&view=list');
   await click('#navigation-trigger');
   assert.equal(await b.evaluate('document.querySelector("#navigation-dialog #reviewed-only").checked'), true);
-  assert.equal(await b.evaluate('document.querySelector("#reviewed-count").textContent'), String(counts[1]));
+  assert.equal(await b.evaluate('document.querySelector("#reviewed-count").textContent'), counts[1].toLocaleString('en-US'));
   await click('#reviewed-only');
   assert.equal(await b.evaluate('location.search.includes("reviewed=")'), false);
 

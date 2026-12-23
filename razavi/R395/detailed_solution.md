@@ -17,7 +17,7 @@ Call the node to the right of $R_S$ (gate of $M_1$, source of $M_2$) N. Then:
 
 $M_2$'s gate senses the output *voltage* and its source returns a *current* to N: **shunt–shunt feedback**. It is negative: a rise of $v_N$ makes $M_1$ pull $v_{out}$ down, and the follower pulls N back down.
 
-Break the loop at the gate of $M_2$ (exact, since a gate draws no current) with $V_{in} = 0$. The follower produces a nonzero $v_N$, and $M_1$ turns it into $g_{m1}v_N$, which must flow into the output node. That node sees only the ideal current source, the drain of $M_1$ ($\lambda = 0$) and the gate of $M_2$, so $R_{out,open}$ is infinite and
+Break the loop at the gate of $M_2$ (exact, since a gate draws no current) with $V_{in} = 0$. A test voltage at $M_2$'s gate causes the follower to produce a nonzero $v_N$, and $M_1$ draws a current $g_{m1}v_N$ from the output node to ground. That node sees only the ideal current source, the drain of $M_1$ ($\lambda = 0$) and the gate of $M_2$, so $R_{out,open}$ is infinite and
 
 $$T \to \infty .$$
 

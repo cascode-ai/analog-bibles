@@ -1,9 +1,13 @@
-$Z_{id}$ 是一个约 0.77 pF 的电容，$Z_{ic}$ 是一个约 65 fF 的电容（若在共模半边电路中忽略 $r_{o1}$，则 ≈ 61 fF）。
-- T 形网络：每个串联元件 $Z_{id}/2$ 是 1.53-pF 电容；并联元件 $Z_{ic}/2 - Z_{id}/4$ 是约 137 fF 的电容（采用近似的 $C_{ich}$ 时 ≈ 128 fF）。
-- π 形网络：每个并联元件 $Z_{ic}$ 约为 65 fF；跨接元件 $Z_{id}\|(-2Z_{ic})$ 是约 0.73–0.74 pF 的电容。
+$Z_{id}$ 对应一个 $0.767\ \mathrm{pF}$（$\approx 0.77\ \mathrm{pF}$）的电容，$Z_{ic}$ 对应一个 $65.4\ \mathrm{fF}$（$\approx 65\ \mathrm{fF}$；若在共模半边电路中忽略 $r_{o1}$，则 $\approx 61.4\ \mathrm{fF}$）的电容。
+- T 形网络：每个串联元件 $Z_{id}/2$ 是 $1.53\ \mathrm{pF}$（$1533\ \mathrm{fF}$）的电容；并联元件 $Z_{ic}/2 - Z_{id}/4$ 是 $137\ \mathrm{fF}$ 的电容（共模半边电路忽略 $r_{o1}$ 时 $\approx 128\ \mathrm{fF}$）。
+- π 形网络：每个并联元件 $Z_{ic}$ 是 $65.4\ \mathrm{fF}$ 的电容（共模半边电路忽略 $r_{o1}$ 时 $\approx 61.4\ \mathrm{fF}$）；跨接元件 $Z_{id}\parallel(-2Z_{ic})$ 是 $734\ \mathrm{fF}$（$0.734\ \mathrm{pF}$）的电容（忽略 $r_{o1}$ 时 $\approx 736\ \mathrm{fF}$）。
 
-推导（$g_{m1} = 1$ mA/V，$r_{o1} = 100$ kΩ，$r_{o3} = 200$ kΩ，$r_{o5h} = 100$ kΩ，由半边电路得差模增益 $a_{dm} = -66.7$，共模增益 $a_{cm} = -25/13 = -1.92$）：
-- 差模半边电路：源极为交流地，栅极到漏极的增益为 −66.7。$C_{idh} = C_{gs} + C_{gd}(1 - a_{dm}) = 180 + 20(67.7) = 1533$ fF。半边电路看到的是 $Z_{id}/2 = 1/(sC_{idh})$，因此 $Z_{id}$ 对应 $C_{idh}/2 = 0.767$ pF。
-- 共模半边电路（栅极接 $v_{ic}$，源极经 $r_{o5h}$ 接地，漏极负载为 $r_{o3}$，保留 $r_{o1}$）：漏极电流与源极电流相等，因此 $v_s = -v_{oc}\,r_{o5h}/r_{o3} = -v_{oc}/2$，对源极列 KCL 得 $v_s/v_{ic} = 25/26 = 0.962$，$v_{oc}/v_{ic} = -25/13 = -1.92$。于是 $C_{ich} = C_{gs}(1 - 25/26) + C_{gd}(1 + 25/13) = 6.9 + 58.5 = 65.4$ fF，$Z_{ic} = 1/(sC_{ich})$。（若忽略 $r_{o1}$：$v_s/v_{ic} = g_{m1}r_{o5h}/(1 + g_{m1}r_{o5h}) \approx 0.99$，增益 ≈ −1.98，$C_{ich} \approx 1.8 + 59.6 \approx 61$ fF。）
-- T 形网络并联元件：$1/C = 1/(2C_{ich}) - 1/(2C_{idh})$ → $C = 1/(1/130.8\ \text{fF} - 1/3067\ \text{fF}) \approx 137$ fF（$C_{ich} = 61$ fF 时 ≈ 128 fF）。
-- π 形网络跨接元件：$C = C_{idh}/2 - C_{ich}/2 = 767 - 33 \approx 734$ fF（$C_{ich} = 61$ fF 时 ≈ 736 fF）。
+推导（$g_{m1} = 2I_{D1}/|V_{ov}| = 1\ \mathrm{mA/V}$，$r_{o1} = V_{An}/I_{D1} = 100\ \mathrm{k\Omega}$，$r_{o3} = |V_{Ap}|/|I_{D3}| = 200\ \mathrm{k\Omega}$，$r_{o5} = V_{An}/I_{D5} = 50\ \mathrm{k\Omega}$，$r_{o5h} = 2r_{o5} = 100\ \mathrm{k\Omega}$；由半边电路得差模增益 $a_{dm} = -200/3 \approx -66.7$，共模增益 $a_{cm} = -25/13 \approx -1.92$）：
+- 差模半边电路：源极为交流地，栅极到漏极的增益 $a_{dm} = -g_{m1}(r_{o1}\parallel r_{o3}) = -200/3 \approx -66.7$。于是 $C_{idh} = C_{gs} + C_{gd}(1 - a_{dm}) = 180 + 20(203/3) = 4600/3 \approx 1533\ \mathrm{fF}$（$1.53\ \mathrm{pF}$）。半边电路看到的是 $Z_{id}/2 = 1/(sC_{idh})$，因此 $Z_{id} = 2/(sC_{idh})$ 对应 $C_{idh}/2 = 767\ \mathrm{fF}$（$0.767\ \mathrm{pF}$）。
+- 共模半边电路（栅极接 $v_{ic}$，源极经 $r_{o5h}$ 接地，漏极负载为 $r_{o3}$，保留 $r_{o1}$）：漏极电流与源极电流相等，故 $v_s/r_{o5h} = -v_{oc}/r_{o3}$，即 $v_s = -v_{oc}/2$；对源极列 KCL 得 $v_s/v_{ic} = 25/26 \approx 0.962$，$v_{oc}/v_{ic} = -25/13 \approx -1.92$。于是 $C_{ich} = C_{gs}(1 - 25/26) + C_{gd}(1 + 25/13) = 6.92 + 58.46 = 65.4\ \mathrm{fF}$，$Z_{ic} = 1/(sC_{ich})$。（若忽略 $r_{o1}$：$v_s/v_{ic} = g_{m1}r_{o5h}/(1 + g_{m1}r_{o5h}) = 100/101 \approx 0.990$，$a_{cm} = -200/101 \approx -1.98$，$C_{ich} = 1.78 + 59.60 = 61.4\ \mathrm{fF}$。）
+- T 形网络并联元件：$1/C = 1/(2C_{ich}) - 1/(2C_{idh}) \Rightarrow C = \bigl(1/(130.8\ \mathrm{fF}) - 1/(3067\ \mathrm{fF})\bigr)^{-1} \approx 137\ \mathrm{fF}$（$C_{ich} = 61.4\ \mathrm{fF}$ 时 $\approx 128\ \mathrm{fF}$）。
+- π 形网络跨接元件：$C = C_{idh}/2 - C_{ich}/2 = 766.7 - 32.7 \approx 734\ \mathrm{fF}$（$C_{ich} = 61.4\ \mathrm{fF}$ 时 $\approx 736\ \mathrm{fF}$）。
+
+## 评分说明
+
++2：$C_{idh} \approx 1.53\ \mathrm{pF}$（$Z_{id} \leftrightarrow 0.77\ \mathrm{pF}$），$C_{ich} \approx 55$–$66\ \mathrm{fF}$（精确值 $65.4\ \mathrm{fF}$，忽略 $r_{o1}$ 时 $\approx 61.4\ \mathrm{fF}$，包含或略去较小的自举 $C_{gs}$ 项均可），且四个网络元件与上述结果一致（容差 $\pm 10\%$）：T 形串联 $1.53\ \mathrm{pF}$、T 形并联 $\approx 115$–$140\ \mathrm{fF}$（精确值 $137\ \mathrm{fF}$，忽略 $r_{o1}$ 时 $128\ \mathrm{fF}$）、π 形并联 $\approx 55$–$66\ \mathrm{fF}$（等于 $C_{ich}$）、π 形跨接 $\approx 0.73$–$0.74\ \mathrm{pF}$。+1：$C_{idh}$ 与 $C_{ich}$ 正确，且在网络换算中正确使用了 $Z = 1/(sC)$，仅在单个网络元件的换算中出现孤立的 2 倍因子或算术笔误，其余元件换算正确。0：差模部分正确、共模部分错误（例如在 $C_{ich}$ 中计入全部 $C_{gs}$，得到 $\approx 240\ \mathrm{fF}$）；或求出 $C_{idh}$ 和 $C_{ich}$ 但未给出 T 形/π 形网络元件值。−2（作为事实断言）：忽略密勒效应（$C_{idh} = 200\ \mathrm{fF}$）；差模输入采用 $(1 + |a_{cm}|)$ 或共模输入采用 $(1 + |a_{dm}|)$ 的密勒因子；或在网络换算中系统性地将电容当作与阻抗成正比（按 $C \propto Z$ 而非 $C \propto 1/Z$ 计算，例如把 $C$ 直接代入各 $Z$ 表达式，导致 T 形串联元件算成 $\approx 0.38\ \mathrm{pF}$ 且其余网络公式也颠倒阻抗与电容关系）。

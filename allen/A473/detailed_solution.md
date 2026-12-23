@@ -19,7 +19,7 @@ $$
 C_x=\frac87C\approx1.143C .
 $$
 
-The LSB array alone would set its node to $V_L=(B/8)V_{REF}$ behind $8C$; through the effective coupling $C$ it then adds $V_L\cdot C/8C=(B/64)V_{REF}$ to the MSB node, which is the required $1/8$ scaling.
+The LSB array alone would set its node to $V_L=(B/8)V_{REF}$ behind $8C$; through the effective coupling $C$ it then adds $V_L\cdot C/(8C)=(B/64)V_{REF}$ to the MSB node, which is the required $1/8$ scaling.
 
 ### Step 3 — Check by charge balance
 

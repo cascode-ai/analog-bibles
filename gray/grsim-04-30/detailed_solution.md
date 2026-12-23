@@ -62,7 +62,7 @@ $$
 V_{OUT,\mathrm{target}}=1.26005\ \mathrm V\approx1.26\ \mathrm V .
 $$
 
-This agrees with the hand estimate. The 1.4 mV left between them comes from the finite amplifier gain: the inputs differ by $V_{OUT}/A=0.126$ mV, which is subtracted from the PTAT voltage across $R_3$ and amplified by about $R_2/R_3$. Rerunning with $A=10^9$ gives 1.26147 V, the hand value.
+This agrees with the hand estimate. The $1.47\ \mathrm{mV}$ ($\approx 1.5\ \mathrm{mV}$) left between them comes from the finite amplifier gain: $V_b = V_{EB1} - V_{OUT}/A$ gives $V_{OUT} = V_{EB1} + (R_2/R_3)\Delta V_{EB} - (1 + R_2/R_3)(V_{OUT}/A)$, so the input difference $V_{OUT}/A = 0.126\ \mathrm{mV}$ is multiplied by $1 + R_2/R_3 = 10.63$ ($-1.34\ \mathrm{mV}$), with a further $-0.13\ \mathrm{mV}$ shift because the subtracted offset slightly perturbs the currents from exact PTAT behavior. Rerunning with $A=10^7\text{–}10^9$ (near-ideal gain) gives $1.26152\ \mathrm{V}$, matching $V_{G0} + (\gamma - 1)V_T$ with ngspice's $V_T(25\ ^\circ\mathrm{C}) = 25.693\ \mathrm{mV}$.
 
 ### Step 5 — Doubled $I_S$: retrimmed and not retrimmed
 
@@ -82,4 +82,4 @@ Since the added term is exactly PTAT, the whole curve returns to the nominal one
 
 ![Simulated output voltage versus temperature for the nominal, untrimmed and retrimmed cases](/q/grsim-04-30/solution-curves.svg)
 
-Trimming $V_{OUT}$ back to the target voltage at 25 °C therefore restores $dV_{OUT}/dT\approx0$; the untrimmed circuit keeps the full $-(k/q)\ln2\approx-60\ \mu\mathrm V/°\mathrm C$ error. Over −25 to 100 °C the trimmed curves vary by about 1.7 mV, the residual curvature of $V_{EB}$.
+Trimming $V_{OUT}$ back to the target voltage at $25\ ^\circ\mathrm{C}$ therefore restores $dV_{OUT}/dT\approx0$; the tiny $+0.14\ \mu\mathrm{V}/^\circ\mathrm{C}$ residual arises only from the finite $A = 10^4$ gain (raising $R_2/R_3$ by $+1/3$ increases the finite-gain drop by $\approx \tfrac{1}{3}V_{OUT}/A \approx 42\ \mu\mathrm{V}$, leaving $+42\ \mu\mathrm{V}/298.15\ \mathrm{K} \approx +0.14\ \mu\mathrm{V}/^\circ\mathrm{C}$ when trimmed to the nominal target, and vanishing as $A\to\infty$). By contrast, the untrimmed circuit keeps the full $-(k/q)\ln2\approx-60\ \mu\mathrm{V}/^\circ\mathrm{C}$ error. Over $-25$ to $100\ ^\circ\mathrm{C}$ the trimmed curves vary by about $1.7\ \mathrm{mV}$ ($1.65\ \mathrm{mV}$), the residual curvature of $V_{EB}$.

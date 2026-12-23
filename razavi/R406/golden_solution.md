@@ -2,12 +2,12 @@
 
 ## Reference answer
 
-$|Z_{in}|$ is small at low frequencies (≈ $2/(G_{m1}G_{m2}R_0)$), rises with frequency above $1/(R_0C_1)$ like an inductor, and levels off at $2R_0$ above ≈ $G_{m1}G_{m2}R_0/C_1$; $Z_{in} = 2R_0(1 + sR_0C_1)/(1 + G_{m1}G_{m2}R_0^2 + sR_0C_1)$.
+$|Z_{in}|$ is small at low frequencies ($\approx 2/(G_{m1}G_{m2}R_0)$), rises with frequency above $1/(R_0C_1)$ like an inductor, and levels off at $2R_0$ above $\approx G_{m1}G_{m2}R_0/C_1$; $Z_{in} = 2R_0(1 + sR_0C_1)/(1 + G_{m1}G_{m2}R_0^2 + sR_0C_1)$.
 
 Intuition:
 - Shunt feedback at the input: at low frequencies the loop gain $G_{m1}G_{m2}R_0^2$ is large, and the current returned by $G_{m1}$ almost cancels any input current, so the input node barely moves: low $Z_{in} = 2R_0/(1 + T)$.
-- As frequency rises above $1/(R_0C_1)$, $C_1$ shunts the outputs of $G_{m2}$, the loop gain falls ∝ 1/ω, the feedback weakens, and $Z_{in}$ climbs toward its open-loop value $2R_0$.
-- Equivalently, the two transconductors in a loop form a gyrator, $Z_{in} \approx 1/(G_{m1}G_{m2}Z_{load})$, which turns the load capacitance into an inductance $L = C_1/(G_{m1}G_{m2})$ per side (in series with $1/(G_{m1}G_{m2}R_0)$, all in parallel with $R_0$): an active inductor.
+- As frequency rises above $1/(R_0C_1)$, $C_1$ shunts the outputs of $G_{m2}$, the loop gain falls $\propto 1/\omega$, the feedback weakens, and $Z_{in}$ climbs toward its open-loop value $2R_0$.
+- Equivalently, the two transconductors in a loop form a gyrator: per side, the reflected impedance is $1/(G_{m1}G_{m2}Z_{\mathrm{load}})$ with $Z_{\mathrm{load}} = R_0\parallel(1/sC_1)$, which turns the load capacitance $C_1$ into an inductance $L = C_1/(G_{m1}G_{m2})$ per side in series with $1/(G_{m1}G_{m2}R_0)$, all in parallel with $R_0$ (differentially, $Z_{in} = 2R_0\parallel[2/(G_{m1}G_{m2}R_0) + s\,2C_1/(G_{m1}G_{m2})]$): an active inductor.
 
 ## Grading notes
 

@@ -6,17 +6,17 @@ Scale each subDAC's output by its actual reference, express all levels in LSBs o
 
 With $1\,\mathrm{LSB}=V_{REF}/16$ and the code $k=4m+n$ ($m=2b_0+b_1$, $n=2b_2+b_3$, each 0–3):
 
-- MSB subDAC with reference $0.75V_{REF}$: $(m/4)(0.75V_{REF})=0.75(4m)=3m$ LSB.
-- LSB subDAC with reference $1.25V_{REF}$, divided by 4: $(n/4)(1.25V_{REF})/4=1.25n$ LSB.
+- MSB subDAC with reference $0.75V_{REF}$: $\frac{m}{4}(0.75V_{REF})=0.75(4m)\frac{V_{REF}}{16}=3m\,\mathrm{LSB}$.
+- LSB subDAC with reference $1.25V_{REF}$, divided by 4: $\frac{1}{4}\cdot\frac{n}{4}(1.25V_{REF})=1.25n\cdot\frac{V_{REF}}{16}=1.25n\,\mathrm{LSB}$.
 
 $$
-v_{OUT}=3m+1.25n\ \mathrm{LSB},\qquad v_{OUT,ideal}=4m+n\ \mathrm{LSB}.
+v_{OUT}=(3m+1.25n)\,\mathrm{LSB},\qquad v_{OUT,ideal}=(4m+n)\,\mathrm{LSB}.
 $$
 
 ### Step 2 — INL
 
 $$
-\mathrm{INL}=v_{OUT}-v_{OUT,ideal}=-m+0.25\,n\ \mathrm{LSB}.
+\mathrm{INL}=v_{OUT}-v_{OUT,ideal}=(-m+0.25\,n)\,\mathrm{LSB}.
 $$
 
 It is largest for $m=0$, $n=3$ (code 0011): $+0.75$ LSB, and smallest for $m=3$, $n=0$ (code 1100): $-3$ LSB. So $+\mathrm{INL}=+0.75$ LSB and $-\mathrm{INL}=-3$ LSB.
@@ -25,8 +25,8 @@ It is largest for $m=0$, $n=3$ (code 0011): $+0.75$ LSB, and smallest for $m=3$,
 
 $$
 \begin{aligned}
-\text{inside a group }(n\to n+1):&\quad 1.25\ \mathrm{LSB},\quad \mathrm{DNL}=+0.25\ \mathrm{LSB},\\
-\text{group transition }(n=3\to0,\ m\to m+1):&\quad 3-3(1.25)=-0.75\ \mathrm{LSB},\quad \mathrm{DNL}=-1.75\ \mathrm{LSB}.
+\text{inside a group }(n\to n+1):&\quad \Delta v=1.25\,\mathrm{LSB},\quad \mathrm{DNL}=+0.25\,\mathrm{LSB},\\
+\text{group transition }(n=3\to 0,\ m\to m+1):&\quad \Delta v=3(m+1)-[3m+3(1.25)]=-0.75\,\mathrm{LSB},\quad \mathrm{DNL}=-1.75\,\mathrm{LSB}.
 \end{aligned}
 $$
 

@@ -47,14 +47,14 @@ and it subtracts for opposite currents:
 
 $$L_{loop} = L_{VV} + L_{GG} - 2M_{VG} = 1.75 + 1.75 - 2(0.125) = 3.25\ \mathrm{nH}.$$
 
-(If the single supply–ground adjacency is ignored, $L_{loop} = 3.5$ nH.) Shared equally between the two connections, this is about 1.6 nH each.
+(If the single supply–ground adjacency is ignored, $L_{loop} = 3.5$ nH.) Shared equally between the two connections, each has an effective inductance of $L_{V,eff} = L_{G,eff} = L_{VV} - M_{VG} = 1.625$ nH (equivalently, including wire 5's return current $-I/4$ reduces wire 4's drop to $(L + M - M)\frac{1}{4}\frac{dI}{dt} = 1\ \mathrm{nH}\cdot\frac{dI}{dt}$, giving $\frac{1}{4}(1.5 + 2 + 2 + 1) = 1.625$ nH).
 
 **Check by matrix.** With all eight currents $\pm I/4$, the two diagonal blocks contribute $28 + 28 = 56$ and the wire 4–wire 5 pair $2\times M\times(+1)(-1) = -4$; total $52/16 = 3.25$ nH. ✓
 
 ### Step 5 — Remarks
 
 - **Why grouping is bad.** Same-direction currents reinforce each other's field, so this is the worst use of multiple pads; alternating supply and ground wires makes neighbouring currents opposite, and the mutual inductance then *reduces* the loop inductance.
-- **Equal current division is an assumption.** With $k = 0.5$, the currents would actually redistribute so that all parallel wires have equal drops; solving the full network that way gives smaller values (about 1.67 nH for one group alone and 2.0 nH for the loop) with a very uneven current distribution. The problem specifies equal division.
+- **Equal current division is an assumption.** With $k = 0.5$, the currents would actually redistribute so that all parallel wires have equal drops; solving the network that way gives smaller values ($5/3 \approx 1.67$ nH for an isolated group alone, and 2.0 nH for the 8-wire loop, i.e., 1.0 nH effective per connection) with a very uneven current distribution. The problem specifies equal division.
 
 ### Result
 
@@ -62,7 +62,7 @@ With four same-direction wires side by side and equal current division, each con
 
 $$L_{VV} = L_{GG} = \frac{4L + 6M}{16} = \frac{28}{16} = 1.75\ \mathrm{nH}$$
 
-(versus 1 nH without coupling). The supply-plus-ground loop, including the one adjacent supply–ground pair with opposite currents, has $L_{loop} = 1.75 + 1.75 - 2(0.125) = 3.25$ nH (3.5 nH if that pair's coupling is ignored).
+(versus 1 nH without coupling). The supply-plus-ground loop, including the one adjacent supply–ground pair with opposite currents, has $L_{loop} = 1.75 + 1.75 - 2(0.125) = 3.25$ nH, or $1.625$ nH effective per connection (3.5 nH loop if that pair's coupling is ignored).
 
 **Common mistake.** Ignoring the mutual inductance and answering $4\ \mathrm{nH}/4 = 1$ nH. Adjacent same-direction currents add flux, raising the effective inductance by 75 % here.
 

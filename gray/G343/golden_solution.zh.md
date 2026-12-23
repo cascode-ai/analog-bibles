@@ -1,6 +1,10 @@
-$\overline{v_o^2}/\Delta f \approx 4.65\times10^{-19}$ V²/Hz（≈ 0.68 nV/√Hz）；100 kHz 内的总噪声 ≈ $4.65\times10^{-14}$ V²，即 ≈ 0.22 µV rms。
+$\overline{v_o^2}/\Delta f \approx 4.65\times10^{-19}\ \mathrm{V^2/Hz}$（$\approx 0.682\ \mathrm{nV/\sqrt{Hz}} \approx 0.68\ \mathrm{nV/\sqrt{Hz}}$）；$100\ \mathrm{kHz}$ 内的总噪声为 $\overline{v_o^2} \approx 4.65\times10^{-14}\ \mathrm{V^2}$，即 $v_{o,\mathrm{rms}} \approx 0.216\ \mu\mathrm{V}$（$\approx 0.22\ \mu\mathrm{V\ rms}$）。
 
-- 偏置：$I_D = (10-0.7)/20\text{ k} = 0.465$ mA，$r_d = kT/qI_D = 55.9\ \Omega$；该节点的阻抗为 $r_d \parallel 20\text{ k} = 55.8\ \Omega$。
-- 注入该节点的噪声电流：二极管散粒噪声（shot noise）$2qI_D = 1.49\times10^{-22}$ A²/Hz，电阻热噪声（thermal noise）$4kT/20\text{ k} = 8.3\times10^{-25}$ A²/Hz（仅占总量的 0.6%）。
-- $\overline{v_o^2}/\Delta f = (2qI_D + 4kT/R)(r_d\parallel R)^2 = 1.496\times10^{-22}\times(55.8)^2 = 4.65\times10^{-19}$ V²/Hz。（注意 $2qI_D r_d^2 = 2kT\,r_d$：二极管的噪声相当于电阻 $r_d$ 热噪声的一半。）
-- 该噪声谱是白噪声，因此在 100 kHz 内：$4.65\times10^{-19}\times10^5 = 4.65\times10^{-14}$ V²，$v_o \approx 0.216\ \mu$V rms。
+- 偏置：$I_D = (10\ \mathrm{V} - 0.7\ \mathrm{V})/20\ \mathrm{k\Omega} = 0.465\ \mathrm{mA}$，$r_d = (kT/q)/I_D = 26\ \mathrm{mV}/0.465\ \mathrm{mA} = 55.91\ \Omega$（$\approx 55.9\ \Omega$）；输出节点阻抗为 $r_d \parallel R = 55.914\ \Omega \parallel 20\ \mathrm{k\Omega} = 55.76\ \Omega$（$\approx 55.8\ \Omega$）。
+- 注入该节点的互不相关噪声电流：二极管散粒噪声（shot noise）$\overline{i_d^2}/\Delta f = 2qI_D = 1.488\times10^{-22}\ \mathrm{A^2/Hz}$（$\approx 1.49\times10^{-22}\ \mathrm{A^2/Hz}$），电阻热噪声（thermal noise）$\overline{i_R^2}/\Delta f = 4kT/R = 8.30\times10^{-25}\ \mathrm{A^2/Hz}$（仅占总噪声电流的 $0.55\%$）。
+- 输出噪声电压谱密度（采用未舍入中间值计算）：$\overline{v_o^2}/\Delta f = (2qI_D + 4kT/R)(r_d \parallel R)^2 = (1.4963\times10^{-22}\ \mathrm{A^2/Hz})(55.758\ \Omega)^2 \approx 4.65\times10^{-19}\ \mathrm{V^2/Hz}$（精确值 $4.652\times10^{-19}\ \mathrm{V^2/Hz}$）。注意 $2qI_D r_d^2 = 2kT\,r_d$：二极管的噪声相当于阻值为 $r_d$ 的实际电阻热噪声的一半，且完全忽略 $R$ 时结果变化不到 $0.01\%$。
+- 该噪声谱为白噪声，因此在 $\Delta f = 100\ \mathrm{kHz}$ 内：$\overline{v_o^2} = (4.652\times10^{-19}\ \mathrm{V^2/Hz})(10^5\ \mathrm{Hz}) \approx 4.65\times10^{-14}\ \mathrm{V^2}$，$v_{o,\mathrm{rms}} \approx 0.216\ \mu\mathrm{V\ rms}$。
+
+## 评分说明
+
++2：噪声电压谱密度在 $4.65\times10^{-19}\ \mathrm{V^2/Hz}$ 的 ±10% 范围内（$4.19$–$5.12\times10^{-19}\ \mathrm{V^2/Hz}$，或 $\approx 0.65$–$0.72\ \mathrm{nV/\sqrt{Hz}}$），且 100 kHz 带宽内的总噪声在对应范围内（$\overline{v_o^2} \approx 4.2$–$5.1\times10^{-14}\ \mathrm{V^2}$ 或 $v_{o,\mathrm{rms}} \approx 0.20$–$0.23\ \mu\mathrm{V\ rms}$）。忽略 20 kΩ 电阻的热噪声和/或其对 $r_d$ 的分流（单项影响 $<0.6\%$，同时忽略影响 $<0.01\%$），或取 $0.6$–$0.8\ \mathrm{V}$ 内合理的二极管正向压降，均可给 +2。+1：物理噪声模型正确（二极管散粒噪声 $2qI_D$ 流入 $r_d$ 或 $r_d \parallel R$，未将 $r_d$ 视作产生热噪声的实际电阻）且给出了两个所求量，但因轻微算术或舍入失误导致最终数值超出 ±10%（仍在正确值的约 2 倍以内）。0：物理噪声模型正确，但仅完成两个所求量之一（例如只求谱密度而未求 100 kHz 总噪声），或保持谱密度模型正确但在带宽积分/换算中出现概念或代数失误（例如将 $\overline{v_o^2}/\Delta f$ 误乘以 $\sqrt{\Delta f}$ 而非 $\Delta f$，或报告有效值时漏开平方根）。−2（将错误结论当作确定结果）：把 $r_d$ 当作产生 $4kTr_d$（或 $4kT/r_d$）热噪声的实际电阻（导致谱密度偏大至约 2 倍）、将 20 kΩ 电阻的热噪声电压 $4kT\cdot20\ \mathrm{k\Omega}$ 未经衰减直接当作输出噪声，或因电路/噪声公式错误导致结果偏离多个数量级。

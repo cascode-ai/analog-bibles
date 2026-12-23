@@ -62,7 +62,7 @@ $$
 V_{OUT,\mathrm{target}}=1.26005\ \mathrm V\approx1.26\ \mathrm V .
 $$
 
-这与手工估算一致。两者之间剩余的 1.4 mV 来自放大器的有限增益：两个输入端相差 $V_{OUT}/A=0.126$ mV，这一差值从 $R_3$ 上的 PTAT 电压中扣除，并被放大约 $R_2/R_3$ 倍。取 $A=10^9$ 重新仿真得 1.26147 V，即手工估算值。
+这与手工估算一致。两者之间剩余的 $1.47\ \mathrm{mV}$（约 $1.5\ \mathrm{mV}$）来自放大器的有限增益：由 $V_b = V_{EB1} - V_{OUT}/A$ 得 $V_{OUT} = V_{EB1} + (R_2/R_3)\Delta V_{EB} - (1 + R_2/R_3)(V_{OUT}/A)$，因而输入端差值 $V_{OUT}/A = 0.126\ \mathrm{mV}$ 被放大 $1 + R_2/R_3 = 10.63$ 倍（产生 $-1.34\ \mathrm{mV}$ 偏移），外加该偏置对电流严格 PTAT 特性的微小扰动（约 $-0.13\ \mathrm{mV}$）。取 $A=10^7\text{–}10^9$（近理想增益）重新仿真得 $1.26152\ \mathrm{V}$，与按 ngspice 的 $V_T(25\ ^\circ\mathrm{C}) = 25.693\ \mathrm{mV}$ 计算的手工值 $V_{G0} + (\gamma - 1)V_T$ 完全吻合。
 
 ### 第 5 步 — $I_S$ 加倍：重新微调与不重新微调
 
@@ -82,4 +82,4 @@ $$
 
 ![标称、未重新微调与重新微调三种情况下仿真输出电压随温度的变化](/q/grsim-04-30/solution-curves.zh.svg)
 
-因此，在 25 °C 把 $V_{OUT}$ 微调回目标电压即可恢复 $dV_{OUT}/dT\approx0$；未重新微调的电路则保留完整的 $-(k/q)\ln2\approx-60\ \mu\mathrm V/°\mathrm C$ 误差。在 −25 至 100 °C 范围内，微调后的曲线变化约 1.7 mV，这是 $V_{EB}$ 的剩余曲率（curvature）。
+因此，在 $25\ ^\circ\mathrm{C}$ 把 $V_{OUT}$ 微调回目标电压即可恢复 $dV_{OUT}/dT\approx0$；表中微小的 $+0.14\ \mu\mathrm{V}/^\circ\mathrm{C}$ 残余斜率仅来自有限增益 $A = 10^4$（将 $R_2/R_3$ 增大 $+1/3$ 使有限增益压降增加约 $\tfrac{1}{3}V_{OUT}/A \approx 42\ \mu\mathrm{V}$，微调回标称目标值时留下 $+42\ \mu\mathrm{V}/298.15\ \mathrm{K} \approx +0.14\ \mu\mathrm{V}/^\circ\mathrm{C}$，在 $A\to\infty$ 时归零）。相比之下，未重新微调的电路保留完整的 $-(k/q)\ln2\approx-60\ \mu\mathrm{V}/^\circ\mathrm{C}$ 误差。在 $-25$ 至 $100\ ^\circ\mathrm{C}$ 范围内，微调后的曲线变化约 $1.7\ \mathrm{mV}$（$1.65\ \mathrm{mV}$），这是 $V_{EB}$ 的剩余曲率（curvature）。

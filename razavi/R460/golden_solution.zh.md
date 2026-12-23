@@ -1,6 +1,10 @@
-约为 0.25 V ≤ $V_{in}$ ≤ 1.36 V；若忽略 $M_1$/$M_2$ 的体效应（body effect），上限 ≈ 1.44 V。
+约为 $0.25\ \mathrm{V} \le V_{in} \le 1.36\ \mathrm{V}$；若忽略 $M_1$/$M_2$ 的体效应（body effect），上限 $\approx 1.44\ \mathrm{V}$。
 
 - 在单位增益反馈下，$V_{out} \approx V_{in}$，运放的两个输入端都位于 $V_{in}$。
-- 上限由 $M_7$ 决定：$V_P = V_{in} + |V_{GS1}| \le V_{DD} - 0.4 = 2.6$ V。在 $V_P = 2.6$ V 时，$|V_{SB1}| = 0.4$ V → $|V_{TH1}| = 0.8 + 0.4(\sqrt{1.2} - \sqrt{0.8}) = 0.880$ V，$|V_{GS1}| = 1.236$ V → $V_{in} \le 1.364$ V。
-- 下限由输出级决定：$M_5$ 饱和要求 $V_{out} \ge V_{OD5} = 0.25$ V → $V_{in} \ge 0.25$ V。
-- 其他条件不起限制作用：$M_1$/$M_2$ 要求 $V_{X,Y} = 0.95\ \mathrm{V} \le V_{in} + |V_{TH1}|$（在低端附近 |V_TH1| ≈ 1.03–1.08 V），即使低于 0 V 也成立；$M_6$ 允许 $V_{out}$ 高达 $V_{DD} - |V_{OD6}| \ge 2.6$ V。
+- 上限由 $M_7$ 决定：$V_P = V_{in} + |V_{GS1}| \le V_{DD} - |V_{ov7}| = 3\ \mathrm{V} - 0.4\ \mathrm{V} = 2.6\ \mathrm{V}$。在 $V_P = 2.6\ \mathrm{V}$ 时，$|V_{SB1}| = 0.4\ \mathrm{V} \implies |V_{TH1}| = 0.8 + 0.4(\sqrt{1.2} - \sqrt{0.8}) = 0.880\ \mathrm{V}$，$|V_{GS1}| = 0.880 + 0.356 = 1.236\ \mathrm{V} \implies V_{in} \le 1.364\ \mathrm{V}$（若忽略体效应，$|V_{GS1}| = 1.156\ \mathrm{V} \implies V_{in} \le 1.444\ \mathrm{V}$）。
+- 下限由输出级决定：$M_5$ 饱和要求 $V_{out} \ge V_{ov5} = 0.25\ \mathrm{V} \implies V_{in} \ge 0.25\ \mathrm{V}$。
+- 其他条件不起限制作用：$M_1$/$M_2$ 要求 $V_{X,Y} = 0.95\ \mathrm{V} \le V_{in} + |V_{TH1}|$（在 $V_{in} = 0.25\ \mathrm{V}$ 处 $|V_{TH1}| \approx 1.03\ \mathrm{V}$，尚有 $0.33\ \mathrm{V}$ 裕量；在 $M_1$/$M_2$ 饱和边界 $V_P = V_{X,Y} + |V_{ov1}| = 1.306\ \mathrm{V}$ 处，$|V_{TH1}| = 1.074\ \mathrm{V} \implies V_{in} \ge -0.124\ \mathrm{V}$，即便忽略体效应也有 $V_{in} \ge 0.15\ \mathrm{V} < 0.25\ \mathrm{V}$）；$M_3$ 为二极管连接且 $M_4$ 的 $V_{DS4} = V_Y = V_{GS4} = 0.95\ \mathrm{V}$（均饱和）；$M_6$ 与 $M_7$ 共用栅极 $V_b$、源极（$V_{DD}$）及 n 阱（$V_{DD}$），故 $|V_{ov6}| = |V_{ov7}| = 0.4\ \mathrm{V}$，$M_6$ 允许 $V_{out} \le V_{DD} - |V_{ov6}| = 2.6\ \mathrm{V}$。
+
+## 评分说明
+
++2：范围约为 $0.25\ \mathrm{V}$ 至 $1.36\ \mathrm{V}$（计入体效应时上限在 $1.33\text{--}1.40\ \mathrm{V}$ 内），明确下限由 $M_5$（$V_{out} = V_{in} \ge V_{ov5} = 0.25\ \mathrm{V}$）决定、上限由 $M_7$ 经 $V_{in} + |V_{GS1}| \le V_{DD} - |V_{ov7}| = 2.6\ \mathrm{V}$ 决定，并确认 $M_1$/$M_2$ 与 $M_6$ 不起限制作用。+1：忽略 $M_1$/$M_2$ 的体效应（上限 $\approx 1.44\ \mathrm{V}$）而其余正确，或正确识别了两个起限制作用的器件（$M_5$、$M_7$）但存在轻微算术疏漏或未核验非限制器件。0：上下限中一端正确、另一端错误（例如 $M_7$ 给出的上限正确，但按开环情形取 $M_1$/$M_2$ 的下限 $V_X - |V_{TH1}| \approx -0.12\ \mathrm{V}$ 或 $+0.15\ \mathrm{V}$ 而遗漏了 $M_5$ 的 $V_{out} = V_{in} \ge 0.25\ \mathrm{V}$ 约束；或 $M_5$ 给出的下限 $0.25\ \mathrm{V}$ 正确但上限存在非原理性计算错误）。−2（作为事实断言）：导致结论失效的器件或电路原理性错误——例如用 $|V_{GS7}|$ 而非 $|V_{ov7}|$ 写 $M_7$ 的饱和条件，声称输入范围可延伸至 $V_{DD}$ 或因忽略第一级而延伸至 $V_{DD} - |V_{ov6}| = 2.6\ \mathrm{V}$，或同时遗漏单位增益约束 $V_{out} = V_{in}$ 与 $M_7$ 上限致使上下限均无效。

@@ -11,34 +11,34 @@ The shaded circuit is a small differential amplifier (MC1–MC5) that compares t
 
 ### Step 2 — Polarity
 
-Let the output common mode rise by $v_c$. MC2's current rises by $g_{mC2}v_c/2$ and MC1's falls by the same amount (MC5 fixes their sum). The current in the diode MC3 falls, so its $V_{SG}$ falls by
+Let the output common mode rise by $v_c$. For a matched CMFB pair ($g_{mC1} = g_{mC2}$), MC2's current rises by $g_{mC2}v_c/2$ and MC1's falls by the same amount (MC5 fixes their sum). The current in the diode MC3 falls, so its $V_{SG}$ falls by
 
 $$
-\Delta V_{SG3}=\frac{g_{mC2}}{2g_{mC3}}v_c ,
+\Delta V_{SG,C3}=\frac{g_{mC2}}{2g_{mC3}}v_c ,
 $$
 
-i.e. the gates of M4 and M5 rise by this amount. Their currents fall by $g_{m4}\Delta V_{SG3}$; since the input pair's currents do not change for a common-mode output change, less current is folded into the cascodes M6/M7, and the outputs fall. The loop opposes the change: negative feedback.
+i.e. the gates of M4 and M5 rise by this amount. Their currents fall by $g_{m4}\Delta V_{SG,C3}$; since the input pair's currents do not change for a common-mode output change, less current is folded into the cascodes M6/M7, and the outputs fall. The loop opposes the change: negative feedback.
 
 ### Step 3 — Common-mode output resistance
 
-For common-mode changes at the two folding nodes, the input pair cannot change its total current (fixed by M3), so each folding node sees only $r_{ds4}$ ($r_{ds5}$), not $r_{ds4}\parallel r_{ds1}$ as in the differential case. With the cascode formula $R\approx g_mr_{ds}R_S$:
+For common-mode changes at the two folding nodes, the input pair cannot change its total current (fixed by M3; looking into M1's drain gives $R_{d1,cm}\approx 2g_{m1}r_{ds1}r_{ds3}\gg r_{ds4}$), so each folding node sees essentially only $r_{ds4}$ ($r_{ds5}$), not $r_{ds4}\parallel r_{ds1}$ as in the differential case. With the cascode formula $R\approx g_mr_{ds}R_S$:
 
 $$
 R_{up}\approx g_{m6}r_{ds6}r_{ds4},\qquad R_{dn}\approx g_{m8}r_{ds8}r_{ds10},
 $$
 $$
-R_{out,cm}=R_{up}\parallel R_{dn}\approx\Bigl[\frac{g_{ds4}g_{ds6}}{g_{m6}}+\frac{g_{ds8}g_{ds10}}{g_{m8}}\Bigr]^{-1} .
+R_{out,cm}=R_{up}\parallel R_{dn}\approx (g_{m6}r_{ds6}r_{ds4})\parallel(g_{m8}r_{ds8}r_{ds10})=\Bigl[\frac{g_{ds4}g_{ds6}}{g_{m6}}+\frac{g_{ds8}g_{ds10}}{g_{m8}}\Bigr]^{-1} .
 $$
 
 ### Step 4 — Loop gain
 
-The current change $g_{m4}\Delta V_{SG3}$ develops a voltage across $R_{out,cm}$, so
+Because the short-circuit resistance looking into M6's source is $1/g_{m6}\ll r_{ds4}$, virtually all of M4's current change $g_{m4}\Delta V_{SG,C3}$ passes through M6 and develops a voltage across $R_{out,cm}$, so
 
 $$
 |LG|\approx\frac{g_{mC2}}{2g_{mC3}}\,g_{m4}\,R_{out,cm}.
 $$
 
-For equal $g_m$ and $r_{ds}$ and $g_{mC2}=g_{mC3}$, $R_{out,cm}=g_mr_{ds}^2/2$ and
+For equal $g_m$ and $r_{ds}$ and $g_{mC1}=g_{mC2}=g_{mC3}$, $R_{out,cm}=g_mr_{ds}^2/2$ and
 
 $$
 |LG|\approx\frac12\,g_m\,\frac{g_mr_{ds}^2}2=\frac{(g_mr_{ds})^2}4 .

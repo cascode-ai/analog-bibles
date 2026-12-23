@@ -72,7 +72,7 @@ $$Z_{in} = 2R_0\ \Big\|\ \left[\frac{2}{G_{m1}G_{m2}R_0} + s\,L_d\right], \qquad
 
 (per side: $R_0\parallel[1/(G_{m1}G_{m2}R_0) + sC_1/(G_{m1}G_{m2})]$, an inductance $C_1/(G_{m1}G_{m2})$).
 
-Two transconductors connected back to back with opposite signs form a **gyrator**: the impedance at one port is $1/(G_{m1}G_{m2}Z_{load})$, the *inverse* of the load at the other. The load $R_0\parallel C_1$ has admittance $1/R_0 + sC_1$, growing with frequency, so $C_1$ appears at the input as an inductor, $R_0$ as the series resistor $1/(G_{m1}G_{m2}R_0)$, and the input nodes' own $2R_0$ sits in parallel. This is the principle of the active inductor.
+Two transconductors connected back to back with opposite signs form a **gyrator**: on each half-circuit, the reflected impedance at one port is $1/(G_{m1}G_{m2}Z_{\mathrm{load}})$, the *inverse* of the load at the other. The per-side load $Z_{\mathrm{load}} = R_0\parallel(1/sC_1)$ has admittance $1/R_0 + sC_1$, growing with frequency, so $C_1$ appears at each input node as an inductance $C_1/(G_{m1}G_{m2})$, $R_0$ as the series resistor $1/(G_{m1}G_{m2}R_0)$, and the input node's own $R_0$ sits in parallel (differentially, all three elements double: $L_d = 2C_1/(G_{m1}G_{m2})$ in series with $2/(G_{m1}G_{m2}R_0)$, in parallel with $2R_0$). This is the principle of the active inductor.
 
 ### Result
 
@@ -80,7 +80,7 @@ $$Z_{in} = \frac{2R_0\,(1 + sR_0C_1)}{1 + G_{m1}G_{m2}R_0^2 + sR_0C_1} = 2R_0\ \
 
 $|Z_{in}|$ is small at low frequencies ($\approx 2/(G_{m1}G_{m2}R_0)$), begins to rise at $1/(R_0C_1)$ at +20 dB/dec like an inductor, and levels off at the open-loop value $2R_0$ above $\approx G_{m1}G_{m2}R_0/C_1$.
 
-Intuitively, the shunt feedback through $G_{m1}$ almost cancels any input current at low frequencies, which holds the input voltage down. As $C_1$ shunts the outputs of $G_{m2}$, the loop gain falls as $1/\omega$, the feedback weakens, and $Z_{in}$ climbs toward $2R_0$. Equivalently, the two transconductors form a gyrator that converts the load capacitance $C_1$ into an input inductance $C_1/(G_{m1}G_{m2})$ per side.
+Intuitively, the shunt feedback through $G_{m1}$ almost cancels any input current at low frequencies, which holds the input voltage down. As $C_1$ shunts the outputs of $G_{m2}$, the loop gain falls as $1/\omega$, the feedback weakens, and $Z_{in}$ climbs toward $2R_0$. Equivalently, the two transconductors form a gyrator that converts the load capacitance $C_1$ into an input inductance $C_1/(G_{m1}G_{m2})$ per side ($2C_1/(G_{m1}G_{m2})$ differentially).
 
 **Common mistake.** Concluding that the input is capacitive because the only capacitor is $C_1$. $C_1$ is at the *output* of $G_{m2}$; the gyrator inverts its impedance, so it appears at the input as an inductance.
 

@@ -1,13 +1,14 @@
 电路 3 和电路 4（二者相等）。
 
-依据（逐个电路；$g_{mP}$ 为电流 $I$ 下 p 沟道管的 $g_m$，因此电流 $I$ 下的 n 沟道管有 $g_{mN} = \sqrt2\,g_{mP}$，而电流为 $2I$ 的器件其值为电流 $I$ 时的 $\sqrt2$ 倍；$r_{dsN} = 1/(\lambda_NI)$，$r_{dsP} = r_{dsN}/2$；饱和电压 $V_{dsat,P} = \sqrt2\,V_{dsat,N}$，电流为 $2I$ 时 ×√2）：
-- C1：n 输入管 + n 共源共栅管，简单 p 电流源负载。$R_{out} \approx r_{dsP}$ = 0.5 $r_{dsN}$；$|A_v| \approx g_{mN}r_{dsP}$ = 0.71 $g_{mP}r_{dsN}$。
-- C2：p 输入管 + p 共源共栅管，简单 n 电流沉负载。$R_{out} \approx r_{dsN}$；$|A_v| \approx g_{mP}r_{dsN}$ = 1.0 $g_{mP}r_{dsN}$。
-- C3：n 输入管 + n 共源共栅管，p 共源共栅负载。$R_{out} = (g_{mP}r_{dsP}^2)\|(g_{mN}r_{dsN}^2) \approx 0.21\,g_{mP}r_{dsN}^2$；$|A_v| \approx 0.30\,(g_{mP}r_{dsN})^2$。
-- C4：p 输入管 + p 共源共栅管，n 共源共栅负载。$R_{out}$ 与 C3 相同；$|A_v| \approx 0.21\,(g_{mP}r_{dsN})^2$。
-- C5：n 共源共栅管接在流过 $2I$ 的 n 输入管上（额外的 p 电流源注入共源共栅管源极），简单 p 电流源负载。$R_{out} \approx r_{dsP}$；$|A_v| \approx g_{m,in}r_{dsP} = 2g_{mP}\cdot r_{dsN}/2$ = 1.0 $g_{mP}r_{dsN}$。
-- C6：p 共源共栅管接在流过 $2I$ 的 p 输入管上（共源共栅管源极处有额外的 n 电流沉），简单 n 电流沉负载。$R_{out} \approx r_{dsN}$；$|A_v| \approx \sqrt2 g_{mP}r_{dsN}$ = 1.41 $g_{mP}r_{dsN}$。
-- 电源电流：C1–C4 为 $I$，C5 和 C6 为 $2I$。
-- 所有器件饱和时的最高输出为 $V_{DD} - \sum|V_{DS(sat)}|$（对输出端以上的器件求和）：C1 和 C5 为 $V_{DD} - V_{dsat,P}$；C2、C3、C4 为 $V_{DD} - 2V_{dsat,P}$；C6 为 $V_{DD} - (1+\sqrt2)V_{dsat,P}$。
-- 所有器件饱和时的最低输出：C2 和 C6 为 $V_{dsat,N}$；C1、C3、C4 为 $2V_{dsat,N}$；C5 为 $(1+\sqrt2)V_{dsat,N}$（相对地）。
-- 由于 $g_{mP}r_{dsN} = 2/(\lambda_NV_{ov,P}) \gg 1$，全共源共栅的 C3 和 C4 的增益为 $(g_mr_{ds})^2$ 量级，远高于其他电路。
+依据（以电流 $I$ 下的 p 沟道跨导 $g_{mP}$ 和 n 沟道输出电阻 $r_{dsN} = 1/(\lambda_N I)$ 为基准：由 $W/L$ 相等、$K'_N = 2K'_P$ 及 $\lambda_P = 2\lambda_N$，得 $g_{mN} = \sqrt{2}\,g_{mP}$、$r_{dsP} = r_{dsN}/2$，且电流为 $2I$ 时有 $r_{dsN}(2I) = r_{dsN}/2$、$r_{dsP}(2I) = r_{dsP}/2 = r_{dsN}/4$；源极接电阻 $R_S$ 的共源共栅支路输出电阻为 $R_{\text{cas}} = r_{ds,\text{cas}} + (1 + g_{m,\text{cas}}r_{ds,\text{cas}})R_S \approx g_{m,\text{cas}}r_{ds,\text{cas}}R_S$，$g_mr_{ds} \gg 1$）：
+- C1：n 输入管 + n 共源共栅管（$R_{dn} \approx g_{mN}r_{dsN}^2 = \sqrt{2}\,g_{mP}r_{dsN}^2$），简单 p 电流源负载（$R_{up} = r_{dsP} = 0.5\,r_{dsN}$）。$R_{out} \approx r_{dsP} = 0.5\,r_{dsN}$。
+- C2：p 输入管 + p 共源共栅管（$R_{up} \approx g_{mP}r_{dsP}^2 = 0.25\,g_{mP}r_{dsN}^2$），简单 n 电流沉负载（$R_{dn} = r_{dsN}$）。$R_{out} \approx r_{dsN}$。
+- C3：n 输入管 + n 共源共栅管（$R_{dn} \approx g_{mN}r_{dsN}^2 = \sqrt{2}\,g_{mP}r_{dsN}^2$），p 共源共栅负载（$R_{up} \approx g_{mP}r_{dsP}^2 = 0.25\,g_{mP}r_{dsN}^2$）。两侧均为共源共栅：$R_{out} \approx (g_{mP}r_{dsP}^2)\parallel(g_{mN}r_{dsN}^2) = \dfrac{8-\sqrt{2}}{31}\,g_{mP}r_{dsN}^2 \approx 0.212\,g_{mP}r_{dsN}^2$。
+- C4：p 输入管 + p 共源共栅管，n 共源共栅负载。置 $v_{\text{in}} = 0$ 后，输出端两侧的小信号网络与 C3 完全相同，故 $R_{out,4} = R_{out,3} \approx 0.212\,g_{mP}r_{dsN}^2$。
+- C5：流过 $2I$ 的 n 输入管与流过 $I$ 的额外 p 电流源共同接在 n 共源共栅管源极（$R_{S,5} = r_{dsN}(2I)\parallel r_{dsP} = r_{dsN}/4$，$R_{dn} \approx \frac{\sqrt{2}}{4}\,g_{mP}r_{dsN}^2 \approx 0.354\,g_{mP}r_{dsN}^2$），简单 p 电流源负载（$R_{up} = r_{dsP}$）。$R_{out} \approx r_{dsP} = 0.5\,r_{dsN}$。
+- C6：流过 $2I$ 的 p 输入管与流过 $I$ 的额外 n 电流沉共同接在 p 共源共栅管源极（$R_{S,6} = r_{dsP}(2I)\parallel r_{dsN} = r_{dsN}/5$，$R_{up} \approx \frac{1}{10}\,g_{mP}r_{dsN}^2 = 0.100\,g_{mP}r_{dsN}^2$），简单 n 电流沉负载（$R_{dn} = r_{dsN}$）。$R_{out} \approx r_{dsN}$。
+- 由于 $g_{mP}r_{dsN} = 2/(\lambda_N V_{ov,P}) \gg 1$，双侧共源共栅的 C3 和 C4 具有 $g_mr_{ds}^2$ 量级的输出电阻，比单侧简单电流源负载的 C1、C2、C5、C6（单个 $r_{ds}$ 量级）高约 $g_mr_{ds} \gg 1$ 倍，且严格满足 $R_{out,3} = R_{out,4}$。
+
+## 评分说明
+
++2：指出电路 3 和电路 4 并列最高（二者相等），说明二者两侧均为共源共栅结构，给出 $R_{out} \approx (g_{mP}r_{dsP}^2)\parallel(g_{mN}r_{dsN}^2) = \frac{8-\sqrt{2}}{31}\,g_{mP}r_{dsN}^2 \approx 0.212\,g_{mP}r_{dsN}^2$（只要正确说明二者相等且量级为 $g_mr_{ds}^2 \gg r_{ds}$，未化简数值系数亦可给满分）。+1：选出电路 3 和电路 4 但论证不完整，或已认识到两侧均需共源共栅但仅写出二者之一（例如忽略输入端与电流源负载互换不改变 $R_{out}$）。0：正确写出各电路的输出电阻表达式，但未给出明确选择。−2（作为事实断言）：将任意一侧采用简单电流源/电流沉负载的电路（电路 1、2、5 或 6）判定为输出电阻最高。

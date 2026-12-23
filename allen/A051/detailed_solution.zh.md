@@ -23,7 +23,7 @@ $$
 沟道长度调制因子只需描述夹断以后漏极电压引起的额外电流。将其改为从 $v_{DS}(\text{sat})$ 而不是从零起算：
 
 $$
-i_D=\frac{K'W}{2L}(v_{GS}-V_T)^2\Big[1+\lambda\big(v_{DS}-v_{DS}(\text{sat})\big)\Big],\qquad v_{DS}\ge v_{DS}(\text{sat})=v_{GS}-V_T .
+i_D=\frac{K'W}{2L}(v_{GS}-V_T)^2\Big[1+\lambda\big(v_{DS}-v_{DS}(\text{sat})\big)\Big],\qquad 0 < v_{GS}-V_T = v_{DS}(\text{sat}) \le v_{DS} .
 $$
 
 ### 第 3 步 — 转折点处及其以上的校验
@@ -40,12 +40,12 @@ $$
 \frac{\partial i_D}{\partial v_{DS}}=\lambda\frac{K'W}{2L}(v_{GS}-V_T)^2 ,
 $$
 
-因此保留了原饱和区方程的沟道长度调制特性。这里只使电流连续：斜率仍不连续，在非饱和区方程末端为零，在饱和区方程起点为 $\lambda\,K'W V_{ov}^2/(2L)$。
+因此保留了原饱和区方程的沟道长度调制特性。这里仅使电流连续：对非饱和区方程求导得 $\frac{\partial i_D}{\partial v_{DS}}\big|_{\text{nonsat}} = K'\frac{W}{L}(V_{ov}-v_{DS})$，在 $v_{DS}=V_{ov}$ 处降为 $0$，而饱和区方程起点的斜率为 $\lambda\,K'W V_{ov}^2/(2L)$，故斜率仍不连续。
 
-一种等价的改法是用原因子在转折点处的值进行归一化：
+另一种可行的改法是用原因子在转折点处的值进行归一化：
 
 $$
-i_D=\frac{K'W}{2L}(v_{GS}-V_T)^2\,\frac{1+\lambda v_{DS}}{1+\lambda v_{DS}(\text{sat})},
+i_D=\frac{K'W}{2L}(v_{GS}-V_T)^2\,\frac{1+\lambda v_{DS}}{1+\lambda v_{DS}(\text{sat})},\qquad 0 < v_{GS}-V_T = v_{DS}(\text{sat}) \le v_{DS} ,
 $$
 
-它在 $v_{DS}=v_{DS}(\text{sat})$ 处同样等于 $K'WV_{ov}^2/(2L)$；转折点以上的斜率减小为原来的 $1/(1+\lambda V_{ov})$。
+它在 $v_{DS}=v_{DS}(\text{sat})$ 处同样等于 $K'WV_{ov}^2/(2L)$（且保持外推零电流截距在 $v_{DS}=-1/\lambda$）；转折点以上的斜率较原饱和区方程减小为原来的 $1/(1+\lambda V_{ov})$。

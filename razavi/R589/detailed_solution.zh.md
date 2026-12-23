@@ -43,7 +43,7 @@ $$
 
 按照通常的假设，即采样得到的输入共模电平等于 $V_{CM}$，第二项为零：
 
-$$V_{G1} = V_{G2} = 1.5\ \mathrm{V}\quad\text{throughout amplification}.$$
+$$V_{G1} = V_{G2} = 1.5\ \mathrm{V}\quad\text{（整个放大阶段）}.$$
 
 ### 第 3 步 — 尾节点电压与计入体效应的 $V_{TH}$
 
@@ -55,11 +55,11 @@ $$V_P = V_G - V_{GS1} = 1.5 - V_{TH1} - V_{ov1} = 1.5 - V_{TH1} - 0.273,$$
 
 $$V_{TH1} = V_{TH0} + \gamma\left(\sqrt{2|\phi_F| + V_P} - \sqrt{2|\phi_F|}\right) = 0.7 + 0.45\left(\sqrt{0.9 + V_P} - 0.9487\right).$$
 
-令 $u = \sqrt{0.9 + V_P}$，则 $V_P = u^2 - 0.9$，且 $0.45 \times 0.9487 = 0.4269$：
+令 $u = \sqrt{0.9 + V_P}$，则 $V_P = u^2 - 0.9$，采用未舍入的 $V_{ov1} = 0.2732$ V 与 $0.45 \times 0.9487 = 0.4269$：
 
 $$
 \begin{aligned}
-u^2 - 0.9 &= 1.5 - 0.273 - 0.7 - 0.45u + 0.4269\\
+u^2 - 0.9 &= 1.5 - 0.2732 - 0.7 - 0.45u + 0.4269\\
 u^2 - 0.9 &= 0.9537 - 0.45u\\
 u^2 + 0.45u - 1.8537 &= 0.
 \end{aligned}
@@ -69,7 +69,7 @@ $$
 
 $$
 \begin{aligned}
-u &= \frac{-0.45 + \sqrt{0.45^2 + 4(1.8537)}}{2} = \frac{-0.45 + \sqrt{7.6174}}{2} = \frac{-0.45 + 2.7600}{2} = 1.1550,\\
+u &= \frac{-0.45 + \sqrt{0.45^2 + 4(1.8537)}}{2} = \frac{-0.45 + \sqrt{7.6173}}{2} = 1.1550,\\
 V_P &= u^2 - 0.9 = 1.3340 - 0.9 = 0.434\ \mathrm{V},\\
 V_{TH1} &= 0.7 + 0.45(1.1550 - 0.9487) = 0.7 + 0.0928 = 0.793\ \mathrm{V}.
 \end{aligned}
@@ -102,8 +102,8 @@ $$
 
 $$
 \begin{aligned}
-\text{room downward} &= 1.5 - 0.707 = 0.793\ \mathrm{V},\\
-\text{room upward} &= 2.49 - 1.5 = 0.99\ \mathrm{V}.
+\text{向下余量} &= 1.5 - 0.707 = 0.793\ \mathrm{V},\\
+\text{向上余量} &= 2.49 - 1.5 = 0.99\ \mathrm{V}.
 \end{aligned}
 $$
 
@@ -111,9 +111,9 @@ $$
 
 $$
 \begin{aligned}
-\text{per output:}&\quad 1.5\ \mathrm{V} \pm 0.79\ \mathrm{V}\ \ (0.71\ \text{to}\ 2.29\ \mathrm{V}),\\
-\text{differential peak:}&\quad V_{out1} - V_{out2} = \pm 2\times0.793\ \mathrm{V} = \pm1.59\ \mathrm{V},\\
-\text{differential peak-to-peak:}&\quad 2\times1.59\ \mathrm{V} \approx 3.2\ \mathrm{V}.
+\text{单端输出：}&\quad 1.5\ \mathrm{V} \pm 0.79\ \mathrm{V}\ \ (0.71\ \text{至}\ 2.29\ \mathrm{V}),\\
+\text{差分峰值：}&\quad V_{out1} - V_{out2} = \pm 2\times0.793\ \mathrm{V} = \pm1.59\ \mathrm{V},\\
+\text{差分峰峰值：}&\quad 4\times0.793\ \mathrm{V} = 3.17\ \mathrm{V} \approx 3.2\ \mathrm{V}.
 \end{aligned}
 $$
 
@@ -123,7 +123,7 @@ $$
 
 每个输出必须保持在 $V_G - V_{TH1} \approx 0.71$ V（计入体效应，$V_P = 0.43$ V 时 $V_{TH1} = 0.79$ V）与 $V_{DD} - |V_{ov3}| \approx 2.49$ V 之间。共模电平为 1.5 V 时，下限起决定作用：
 
-$$\text{maximum swing} \approx \pm0.79\ \mathrm{V}\ \text{per output} \;\Longleftrightarrow\; \approx \pm1.59\ \mathrm{V}\ \text{differential peak}\ (\approx 3.2\ \mathrm{V}\ \text{peak-to-peak differential}).$$
+$$\text{最大摆幅} \approx \pm0.79\ \mathrm{V}\ \text{（单端）} \;\Longleftrightarrow\; \approx \pm1.59\ \mathrm{V}\ \text{（差分峰值，即约}\ 3.2\ \mathrm{V}\ \text{差分峰峰值）}.$$
 
 **常见错误。** 把 $M_1$、$M_2$ 的栅极电压假设为 1.5 V 以外的值（例如 $V_{CM}$，或认为稳态时栅极经 $C_3$/$C_1$ 分压器跟随输出变化）。复位把栅极设置在 1.5 V 的输出共模电平，电荷守恒使其共模电平保持不变，而两支路电流相等使栅极成为差分虚地。
 

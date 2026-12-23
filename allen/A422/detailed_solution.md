@@ -1,57 +1,75 @@
 # Detailed solution - A422
 
-Model the quantization error as a random variable spread evenly over one quantization step, and compute its mean-square value from the probability density. A time-domain calculation for a ramp input gives the same result and makes the assumption concrete.
+Model the quantization error as a random variable distributed uniformly over one quantization step, and compute its mean-square value from its probability density function (PDF). A time-domain calculation for a linear ramp input gives the same result and makes the uniformity assumption concrete.
 
-### Step 1 — The quantization error and its range
+### Step 1 — Quantization error and its range
 
-A rounding quantizer maps the input $x$ to the nearest level $Q(x)$, which are spaced $\Delta$ apart. The error
+An ideal rounding quantizer maps each input value $x$ to the nearest quantization level $Q(x)$, with adjacent levels spaced $\Delta$ apart. As long as $x$ remains within the ADC's non-overload (full-scale) range so that no clipping occurs, the quantization error
 
 $$
-e=x-Q(x)
+e = x - Q(x)
 $$
 
-therefore always lies in $[-\Delta/2,\,+\Delta/2]$.
+always lies in the interval $[-\Delta/2, \, +\Delta/2]$.
 
 ### Step 2 — Statistical model
 
-If the input is busy, i.e. it spans many levels and is uncorrelated with the step pattern, every value of $e$ in that interval is equally likely. The error is then uniformly distributed with probability density
+If the input signal is busy (its amplitude spans many quantization levels and its instantaneous value is uncorrelated with the quantization thresholds), every value of $e$ within $[-\Delta/2, \, +\Delta/2]$ is equally likely. Under this uniform-error model, the probability density function is
 
 $$
-p(e)=\frac1\Delta\quad\text{for }|e|\le\frac\Delta2,\qquad p(e)=0\ \text{otherwise},
+p(e) =
+\begin{cases}
+\dfrac{1}{\Delta}, & |e| \le \dfrac{\Delta}{2}, \\[6pt]
+0, & |e| > \dfrac{\Delta}{2}.
+\end{cases}
 $$
 
-which integrates to 1 and gives zero mean by symmetry.
-
-### Step 3 — Mean-square value
+Checking normalization and mean gives
 
 $$
-e_{rms}^2=\int_{-\Delta/2}^{\Delta/2}e^2\,p(e)\,de
-=\frac1\Delta\left[\frac{e^3}3\right]_{-\Delta/2}^{\Delta/2}
-=\frac1\Delta\cdot\frac23\Bigl(\frac\Delta2\Bigr)^3
-=\frac{\Delta^2}{12},
+\int_{-\Delta/2}^{\Delta/2} p(e)\,de = \int_{-\Delta/2}^{\Delta/2} \frac{1}{\Delta}\,de = 1,
+\qquad
+\mathrm{E}[e] = \int_{-\Delta/2}^{\Delta/2} e\,p(e)\,de = 0,
 $$
 
-$$
-e_{rms}=\frac\Delta{\sqrt{12}}\approx0.289\,\Delta .
-$$
+where the mean vanishes by symmetry of the odd integrand $e$ over $[-\Delta/2, \, +\Delta/2]$.
 
-Because the mean is zero, this rms value is also the standard deviation, i.e. the noise power.
+### Step 3 — Mean-square and rms quantization noise
 
-### Step 4 — Time-domain check with a ramp
-
-For a slowly rising ramp input that crosses one level every period $T$, the error is a sawtooth that repeats every $T$:
+The mean-square quantization error is the second moment of $e$:
 
 $$
-e(t)=\Delta\Bigl(\frac tT-\frac12\Bigr),\qquad 0\le t<T .
+e_{\mathrm{rms}}^2 = \mathrm{E}[e^2] = \int_{-\Delta/2}^{\Delta/2} e^2\,p(e)\,de
+= \frac{1}{\Delta}\left[\frac{e^3}{3}\right]_{-\Delta/2}^{\Delta/2}
+= \frac{1}{\Delta}\cdot\frac{2}{3}\left(\frac{\Delta}{2}\right)^3
+= \frac{\Delta^2}{12}.
 $$
 
-Its time-averaged square is
+Taking the square root gives the rms quantization noise:
 
 $$
-\frac1T\int_0^T\Delta^2\Bigl(\frac tT-\frac12\Bigr)^2dt
-=\Delta^2\int_{-1/2}^{1/2}u^2\,du=\frac{\Delta^2}{12},
+e_{\mathrm{rms}} = \frac{\Delta}{\sqrt{12}} \approx 0.289\,\Delta.
 $$
 
-the same result, since a sawtooth visits every error value in $[-\Delta/2,\Delta/2]$ for an equal time.
+Because the mean is zero ($\mathrm{E}[e] = 0$), the mean-square value $e_{\mathrm{rms}}^2 = \Delta^2/12$ equals the variance $\sigma_e^2$ (the normalized $1\ \Omega$ quantization noise power), and the rms value $e_{\mathrm{rms}} = \Delta/\sqrt{12}$ equals the standard deviation $\sigma_e$.
 
-For a truncating quantizer the error is uniform on $[0,\Delta]$ instead; it has a dc offset of $\Delta/2$, and its ac part again has rms value $\Delta/\sqrt{12}$.
+### Step 4 — Time-domain check with a ramp and truncating quantizer note
+
+Consider a slowly rising linear ramp input that increases by one quantization step $\Delta$ every period $T$ without overloading the ADC. Choosing $t = 0$ at a decision threshold (halfway between two adjacent quantization levels, where $e = -\Delta/2$), the quantization error is a periodic sawtooth repeating every $T$:
+
+$$
+e(t) = \Delta\left(\frac{t}{T} - \frac{1}{2}\right), \qquad 0 \le t < T.
+$$
+
+Its time average is zero by symmetry. Substituting $u = t/T - 1/2$ ($du = dt/T$), its time-averaged square is
+
+$$
+e_{\mathrm{rms}}^2 = \frac{1}{T}\int_0^T \Delta^2\left(\frac{t}{T} - \frac{1}{2}\right)^2 dt
+= \Delta^2\int_{-1/2}^{1/2} u^2\,du
+= \Delta^2\left[\frac{u^3}{3}\right]_{-1/2}^{1/2}
+= \frac{\Delta^2}{12},
+$$
+
+which again yields $e_{\mathrm{rms}} = \Delta/\sqrt{12}$. This agrees with the statistical derivation because the linear sawtooth spends equal time at every error value in $[-\Delta/2, \, +\Delta/2]$.
+
+Note on truncating quantizers: if the quantizer truncates (rounds down so $Q(x) \le x$) rather than rounds, then $e = x - Q(x)$ is uniformly distributed on $[0, \, \Delta]$. Its dc mean is $\mathrm{E}[e] = \Delta/2$ and its total mean-square error is $\mathrm{E}[e^2] = \frac{1}{\Delta}\int_0^\Delta e^2\,de = \Delta^2/3$ (total rms $\Delta/\sqrt{3}$). Subtracting the dc offset leaves a zero-mean ac quantization noise with variance $\sigma_e^2 = \mathrm{E}[e^2] - (\mathrm{E}[e])^2 = \Delta^2/3 - \Delta^2/4 = \Delta^2/12$, so its ac rms value is still $\Delta/\sqrt{12}$.

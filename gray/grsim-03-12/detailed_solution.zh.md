@@ -40,7 +40,7 @@ g_{m1}&=\sqrt{2\mu_nC_{ox}(W/L)I_{D1}}=1.73\ \mathrm{mA/V},&
 \chi&=\frac{\gamma}{2\sqrt{2\phi_f+V_{SB}}}=0.108,&
 g_{mb1}&=\chi g_{m1}=0.186\ \mathrm{mA/V},\\
 g_{m2}&=\frac{I_{C2}}{V_T}=9.80\ \mathrm{mA/V},&
-r_{\pi2}&=\frac{\beta_0}{g_{m2}}=10.2\ \mathrm{k\Omega},&
+r_{\pi2}&=\frac{\beta_F}{g_{m2}}=10.2\ \mathrm{k\Omega},&
 R_s&=R_B\parallel r_{\pi2}=911\ \Omega .
 \end{aligned}
 $$
@@ -50,18 +50,18 @@ $$
 $\lambda=0$ 时，$M_1$ 是负载为 $R_s$ 的源极跟随器，其衬底接地，使源极电导中增加 $g_{mb1}$：
 
 $$
-\frac{v_{b2}}{v_i}=\frac{g_{m1}R_s}{1+(g_{m1}+g_{mb1})R_s}=\frac{(1.73)(0.911)}{1+(1.91)(0.911)}=0.574 .
+\frac{v_{b2}}{v_i}=\frac{g_{m1}R_s}{1+(g_{m1}+g_{mb1})R_s}=\frac{(1.727)(0.9108)}{1+(1.913)(0.9108)}=0.5735\approx0.573 .
 $$
 
 离开输出节点的两个电流都会变化：$M_1$ 的漏极电流等于其源极电流 $v_{b2}/R_s$，$Q_2$ 的集电极电流为 $g_{m2}v_{b2}$。二者都流过 $R_L$：
 
 $$
-\frac{v_o}{v_i}=-R_L\left(\frac1{R_s}+g_{m2}\right)\frac{v_{b2}}{v_i}=-(1\ \mathrm{k\Omega})(1.098+9.80)\ \mathrm{mA/V}\times0.574=-6.25 .
+\frac{v_o}{v_i}=-R_L\left(\frac1{R_s}+g_{m2}\right)\frac{v_{b2}}{v_i}=-(1\ \mathrm{k\Omega})(1.098+9.797)\ \mathrm{mA/V}\times0.5735=-6.25 .
 $$
 
 ### 第 5 步 — $\lambda=0.05\ \mathrm{V^{-1}}$、$r_b=100\ \Omega$、$V_A=20$ V 时的增益
 
-$V_O$ 保持为 2 V 时电流不变（$r_b$ 上的直流压降只有约 0.3 mV）；只有 $V_B$ 降低，变为 $0.743+0.696+\sqrt{2(0.745\ \mathrm{mA})/[(2\ \mathrm{mA/V^2})(1+\lambda V_{DS1})]}=2.28$ V，因为 $(1+\lambda V_{DS1})=1.063$ 使 $M_1$ 在给定过驱动电压下的电流增大。因此各 $g_m$ 值不变，另有
+$V_O$ 保持为 2 V 时电流几乎不变：$r_b$ 上的直流压降仅 $I_{B2}r_b\approx0.26$ mV，厄利效应也只使 $V_{BE2}$ 下降约 1.5–2.5 mV（$I_{C2}$ 与 $I_{D1}$ 变化小于 1%）。手算中忽略这一微小电流变化，$(1+\lambda V_{DS1})=1.063$ 使 $M_1$ 所需的过驱动电压降至 $0.837$ V，故 $V_B$ 降为 $0.743+0.696+\sqrt{2(0.745\ \mathrm{mA})/[(2\ \mathrm{mA/V^2})(1+\lambda V_{DS1})]}=2.28$ V（若计入 $V_{BE2}$ 的微小厄利偏移则为 $2.27$ V，与 ngspice 的 $2.268$ V 一致）。按标准一阶手算近似，沿用原有的 $g_m$ 与 $r_{\pi2}$ 数值，并加入
 
 $$
 r_{o1}=\frac1{\lambda I_{D1}}=26.8\ \mathrm{k\Omega},\qquad r_{o2}=\frac{V_A}{I_{C2}}=78.5\ \mathrm{k\Omega},\qquad r_b=100\ \Omega .
@@ -124,7 +124,7 @@ wrdata tr.txt v(vo)
 | $I_{D1}$ | 0.745 mA | 0.742 mA | 0.745 mA | 0.740 mA |
 | $v_o/v_i$ | −6.25 | −6.35 | −5.35 | −5.56 |
 
-微小差异来自 SPICE 在 27 °C 时的 $V_T=25.9$ mV（使 $g_{m2}$ 略大），以及第二种情况下其 level-1 定义 $r_{o1}=(1+\lambda V_{DS})/(\lambda I_D)=28.7$ kΩ、$r_{o2}=(V_A+V_{CE})/I_C=84.8$ kΩ 和包含 $(1+\lambda V_{DS})$ 的 $g_{m1}$。把这些 SPICE 数值代入第 5 步的节点方程，可以精确重现 −6.35 和 −5.56。
+微小差异来自 SPICE 在 27 °C 时的 $V_T=25.9$ mV（使 $g_{m2}$ 略大），以及第二种情况下精确的器件模型定义：MOSFET level-1 给出 $r_{o1}=(1+\lambda V_{DS1})/(\lambda I_{D1})=28.7$ kΩ 及包含 $(1+\lambda V_{DS1})$ 的 $g_{m1}=1.77$ mA/V，而双极晶体管 Gummel–Poon 模型以 $V_{CB}=V_{CE}-V_{BE,\mathrm{int}}$ 调制 $I_C$，给出 $r_{o2}=(V_A+V_{CB})/I_{C2}=81.9$ kΩ 与 $r_{\pi2}=10.6$ kΩ。把这些 SPICE 小信号数值代入第 5 步的节点方程，可以精确重现 −6.35 和 −5.56。
 
 ### 第 7 步 — 直流传输特性
 

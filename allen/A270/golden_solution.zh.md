@@ -1,6 +1,10 @@
-$I_8 \approx 22.8$ µA，$I_5 = 2I_8 \approx 45.7$ µA，$I_7 = 10I_8 \approx 228$ µA。
+$I_8 \approx 22.8\ \mu\mathrm{A}$，$I_5 = 2I_8 \approx 45.7\ \mu\mathrm{A}$，$I_7 = 10I_8 \approx 228\ \mu\mathrm{A}$。
 
-- 两个二极管分担 3 V 电源电压：$V_{SG9} + V_{GS8} = 3$ V，且 $I_8 = \frac{50\ \mu}{2}(V_{SG9} - 0.7)^2 = \frac{110\ \mu}{2}(V_{GS8} - 0.7)^2$。
-- 过驱动电压：$V_{ov9} = \sqrt{110/50}\,V_{ov8} = 1.483V_{ov8}$，且 $V_{ov9} + V_{ov8} = 3 - 1.4 = 1.6$ V → $V_{ov8} = 0.644$ V（$V_{GS8} = 1.344$ V），$V_{ov9} = 0.956$ V。
-- $I_8 = 55\ \mu \times 0.644^2 = 22.8$ µA；$I_5 = (S_5/S_8)I_8 = 2I_8 = 45.7$ µA；$I_7 = (S_7/S_8)I_8 = 10I_8 = 228$ µA。
-- 一致性：$S_6/S_4 = 10 = 2S_7/S_5$，因此 M6 在 $V_{SG6} = V_{SG4}$ 下流过 $I_7$。
+- 记宽长比 $S = W/L$（$S_8 = S_9 = 1$，$S_5 = 2$，$S_7 = 10$），两只串联的二极管连接晶体管共同分担 $3\ \mathrm{V}$ 电源电压（$V_{DD} - V_{SS} = 1.5\ \mathrm{V} - (-1.5\ \mathrm{V}) = 3\ \mathrm{V}$）：$V_{SG9} + V_{GS8} = 3\ \mathrm{V}$，两管电流相等给出 $I_8 = \frac{50\ \mu\mathrm{A/V^2}}{2}(V_{SG9} - 0.7\ \mathrm{V})^2 = \frac{110\ \mu\mathrm{A/V^2}}{2}(V_{GS8} - 0.7\ \mathrm{V})^2$。
+- 过驱动电压：$V_{ov9} = \sqrt{110/50}\,V_{ov8} \approx 1.4832\,V_{ov8}$，且 $V_{ov9} + V_{ov8} = 3 - 0.7 - 0.7 = 1.6\ \mathrm{V}$ $\Rightarrow$ $V_{ov8} \approx 0.6443\ \mathrm{V}$（$V_{GS8} \approx 1.344\ \mathrm{V}$），$V_{ov9} \approx 0.9557\ \mathrm{V}$（$V_{SG9} \approx 1.656\ \mathrm{V}$）。
+- 使用未舍入中间值计算：$I_8 = (55\ \mu\mathrm{A/V^2})(0.6443\ \mathrm{V})^2 \approx 22.83\ \mu\mathrm{A} \approx 22.8\ \mu\mathrm{A}$；$I_5 = (S_5/S_8)I_8 = 2I_8 \approx 45.67\ \mu\mathrm{A} \approx 45.7\ \mu\mathrm{A}$；$I_7 = (S_7/S_8)I_8 = 10I_8 \approx 228.3\ \mu\mathrm{A} \approx 228\ \mu\mathrm{A}$。
+- 一致性：$S_6/S_4 = 100/10 = 10 = 2S_7/S_5$，因此在第一级平衡偏置（$I_4 = I_5/2$）下，M6 在 $V_{SG6} = V_{SG4}$ 时流过 $I_7$。
+
+## 评分说明
+
++2：$I_8 \approx 22.8\ \mu\mathrm{A}$（忽略 $\lambda$ 时在 $\pm 3\%$ 内，即 $22.1\text{–}23.5\ \mu\mathrm{A}$；若在偏置支路中一致计入 $\lambda$，则 $I_8 \approx 24.5\ \mu\mathrm{A}$，在 $24.0\text{–}25.0\ \mu\mathrm{A}$ 内），且 $I_5 = 2I_8$（接受因中间值舍入得到的 $45.6\text{–}45.7\ \mu\mathrm{A}$）与 $I_7 = 10I_8$（若全程保留 $\lambda$，则接受对应的 $\lambda$ 修正镜像电流）。+1：方法与镜像比例（$I_5 = 2I_8$，$I_7 = 10I_8$）正确，但因算术或舍入笔误导致 $I_8$ 超出 +2 容差但仍在 $\pm 10\%$ 内（忽略 $\lambda$ 时为 $20.5\text{–}25.1\ \mu\mathrm{A}$）；或 $I_8$ 在 +2 容差内且一个镜像电流正确，另一个镜像比例出现单处算术或读数笔误。0：不涉及 −2 分档列出的原理性错误的前提下，镜像比例（$I_5 = 2I_8$，$I_7 = 10I_8$）正确但 $I_8$ 因代数或算术笔误偏差超过 $\pm 10\%$；或 $I_8$ 在 +2 容差内但两个镜像电流均缺失或仅因读数/算术笔误出错。−2（作为事实断言）：$I_8 \approx 10.8\ \mu\mathrm{A}$（将两只二极管上的总电源电压误取为 $2.5\ \mathrm{V}$ 而非 $3\ \mathrm{V}$）、仅按单只二极管跨接在电源上计算 $I_8$（例如取 $V_{GS8} = 3\ \mathrm{V}$ 或 $1.5\ \mathrm{V}$），或出现概念性的镜像比例错误（例如声称 $I_5 = I_8$ 或在电流镜中忽略 $W/L$ 缩放）。

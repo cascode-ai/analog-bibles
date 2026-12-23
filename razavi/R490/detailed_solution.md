@@ -117,7 +117,7 @@ $$\omega_{p1} \approx \frac1a = \frac{1}{273.2\ \mathrm{ns}} = 3.66\times10^6\ \
 
 **Non-dominant pole:**
 
-$$\omega_{p2} \approx \frac ab = \frac{273.2\times10^{-9}}{8.0\times10^{-17}}\ \mathrm{rad/s} = 3.41\times10^9\ \mathrm{rad/s}\quad(\approx 0.54\ \mathrm{GHz}),$$
+$$\omega_{p2} \approx \frac ab = \frac{273.2\times10^{-9}}{8.0\times10^{-17}}\ \mathrm{rad/s} = 3.415\times10^9\ \mathrm{rad/s}\quad(\text{exact root } 3.41\times10^9\ \mathrm{rad/s} \approx 0.54\ \mathrm{GHz}),$$
 
 about 12 % above the estimate $g_{m5}/C_L = 3.04\times10^9$ rad/s, because $g_{m5}R_L \approx 10$ is not much larger than 1.
 
@@ -135,13 +135,13 @@ The RHP zero adds phase *lag*, $-\tan^{-1}(\omega/\omega_z)$, while raising the 
 
 $$\frac{\omega_u}{\omega_z} \approx \frac{g_{m1}/C_C}{g_{m5}/C_C} = \frac{g_{m1}}{g_{m5}} \approx 0.6,$$
 
-independent of $C_C$, so the zero costs roughly $\tan^{-1}(0.6) \approx 30°$ whatever $C_C$ is (28° at $C_C = 0.9$ pF, where $\omega_u/\omega_z = 0.54$). From the full transfer function of Step 2, with the zero:
+independent of $C_C$, so the zero costs roughly $\tan^{-1}(0.6) \approx 31°$ whatever $C_C$ is (28° at $C_C = 0.9$ pF, where $\omega_u/\omega_z = 0.54$). From the full transfer function of Step 2, with the zero:
 
 | $C_C$ (plain capacitor) | 0.5 pF | 0.9 pF | 2 pF | 5 pF | 24 pF | 100 pF |
 |---|---|---|---|---|---|---|
 | PM | 27° | 34° | 43° | 51° | 56° | 57° |
 
-At $C_C = 0.9$ pF the actual margin is only about 34° (crossover $1.81\times10^9$ rad/s), and for very large $C_C$ the crossover approaches the zero and the margin saturates near 57°: **a plain capacitor cannot deliver 60° here.**
+At $C_C = 0.9$ pF the actual margin is only about 34° (crossover $1.81\times10^9$ rad/s), and as $C_C \to \infty$ both $\omega_u$ and $\omega_z$ fall as $1/C_C$ while their ratio approaches $\omega_u/\omega_z \to 0.65$ (the zero alone costs $\tan^{-1}(0.646) \approx 33°$), so the margin saturates near 57°: **a plain capacitor cannot deliver 60° here.**
 
 **Fix: a nulling resistor.** With $R_z$ in series with $C_C$, the feedforward admittance becomes $sC_C/(1 + sR_zC_C)$ and the zero moves to
 

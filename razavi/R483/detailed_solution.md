@@ -97,10 +97,10 @@ The other two poles do not depend on $C_X$, so this is exact within the model (r
 
 Phase margin from the full $T(s)$:
 
-| $C_X$ | 100 fF | 150 fF | 196 fF | 300 fF | 500 fF | 1 pF | 2 pF | 4.2 pF | 10 pF |
+| $C_X$ | 100 fF | 150 fF | 196 fF | 300 fF | 500 fF | 1 pF | 2 pF | 4.24 pF | 10 pF |
 |---|---|---|---|---|---|---|---|---|---|
-| $\omega_X$ (rad/s) | $10^{10}$ | $6.7\times10^9$ | $5.1\times10^9$ | $3.3\times10^9$ | $2\times10^9$ | $10^9$ | $5\times10^8$ | $2.4\times10^8$ | $10^8$ |
-| PM | 55.2° | 48.7° | 45.0° | 40.3° | 36.7° | 35.2° | 37.7° | 45° | 58.7° |
+| $\omega_X$ (rad/s) | $10^{10}$ | $6.7\times10^9$ | $5.1\times10^9$ | $3.3\times10^9$ | $2\times10^9$ | $10^9$ | $5\times10^8$ | $2.36\times10^8$ | $10^8$ |
+| PM | 55.2° | 48.7° | 45.0° | 40.3° | 36.7° | 35.2° | 37.7° | 45.0° | 58.7° |
 
 Starting from 100 fF, the margin falls monotonically and crosses 45° at about 0.2 pF; that is the answer. It reaches a minimum of about 35° near 0.9–1 pF, where $\omega_X$ coincides with the $R_F$–$C_A$ pole (coincident poles are the worst case). For $C_X \gtrsim 4.2$ pF node X becomes the dominant pole and the margin recovers above 45°, but between about 0.2 pF and 4.2 pF it is below 45°, so that region does not extend the allowed range from 100 fF.
 

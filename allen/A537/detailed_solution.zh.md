@@ -4,7 +4,7 @@
 
 ### 第 1 步 — 含 DAC 误差的余量
 
-第一级是理想的，因此子区间 $m=b_0b_1=0,\dots,3$ 覆盖 $mV_{REF}/4$ 到 $(m+1)V_{REF}/4$。DAC 输出
+第一级 ADC 是理想的，因此子区间 $m = 2b_0 + b_1 \in \{0,1,2,3\}$ 覆盖 $mV_{REF}/4 \le v_{in}(1) < (m+1)V_{REF}/4$。第一级 DAC 输出
 
 $$
 v_{out}(1)=\frac m4\left(V_{REF}\pm\Delta V_{REF}\right)
@@ -26,7 +26,7 @@ $$
 \Delta v_{in}(1)=\pm\frac{m\,\Delta V_{REF}}4 .
 $$
 
-第一级的跳变不受影响。$m=0$ 时移动量为零，$m=3$ 时最大：
+只要偏移后的第二级跳变点仍保持在各自子区间内（即 $|\Delta v_{in}(1)| < V_{REF}/16 = 1\ \text{LSB}$，下文的 $\pm0.5\ \text{LSB}$ INL 限制自动满足该条件，因而不会产生失码），位于 $mV_{REF}/4$（$m=1,2,3$）的第一级跳变点就不受影响。$m=0$ 时移动量为零，$m=3$ 时最大：
 
 $$
 \Delta v_{in,max}=\frac{3\,\Delta V_{REF}}4=\frac{3\,\Delta V_{REF}/4}{V_{REF}/16}\ \text{LSB}=12\,\frac{\Delta V_{REF}}{V_{REF}}\ \text{LSB}.

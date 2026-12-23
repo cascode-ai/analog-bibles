@@ -18,7 +18,7 @@ $\beta$ does not enter the phase; it only moves $\omega_u$.
 
 $$90^\circ - \tan^{-1}\frac{\omega_{u1}}{\omega_{p2}} = 60^\circ
 \quad\Longrightarrow\quad
-\frac{\omega_{u1}}{\omega_{p2}} = \tan30^\circ = \frac{1}{\sqrt3} = 0.577 .$$
+\frac{\omega_{u1}}{\omega_{p2}} = \tan30^\circ = \frac{1}{\sqrt3} \approx 0.577 .$$
 
 The magnitude condition $|H(j\omega_{u1})| = 1$ then fixes $A_0\omega_{p1}$:
 
@@ -58,10 +58,10 @@ $$\boxed{\mathrm{PM}(\beta_1) = 90^\circ - \tan^{-1}x,\qquad x = \sqrt{\frac{\sq
 
 $$
 \begin{aligned}
-\frac{16\beta_1^2}{9} &= \frac{16\times0.25}{9} = 0.444,\\
-\sqrt{1.444} &= 1.2019,\\
-x^2 &= \frac{1.2019 - 1}{2} = 0.1009, \qquad x = 0.318,\\
-\mathrm{PM} &= 90^\circ - \tan^{-1}0.318 = 90^\circ - 17.6^\circ = 72.4^\circ .
+\frac{16\beta_1^2}{9} &= \frac{16\times0.25}{9} = \frac{4}{9} \approx 0.444,\\
+\sqrt{1 + \frac{4}{9}} &= \frac{\sqrt{13}}{3} \approx 1.2019,\\
+x^2 &= \frac{\sqrt{13}/3 - 1}{2} \approx 0.1009, \qquad x \approx 0.318,\\
+\mathrm{PM} &= 90^\circ - \tan^{-1}x \approx 90^\circ - 17.6^\circ = 72.4^\circ .
 \end{aligned}
 $$
 
@@ -69,10 +69,10 @@ $$
 
 $$
 \begin{aligned}
-\frac{16\beta_1^2}{9} &= \frac{16\times0.0625}{9} = 0.111,\\
-\sqrt{1.111} &= 1.0541,\\
-x^2 &= \frac{1.0541 - 1}{2} = 0.0270, \qquad x = 0.164,\\
-\mathrm{PM} &= 90^\circ - \tan^{-1}0.164 = 90^\circ - 9.3^\circ = 80.7^\circ .
+\frac{16\beta_1^2}{9} &= \frac{16\times0.0625}{9} = \frac{1}{9} \approx 0.111,\\
+\sqrt{1 + \frac{1}{9}} &= \frac{\sqrt{10}}{3} \approx 1.0541,\\
+x^2 &= \frac{\sqrt{10}/3 - 1}{2} \approx 0.0270, \qquad x \approx 0.164,\\
+\mathrm{PM} &= 90^\circ - \tan^{-1}x \approx 90^\circ - 9.3^\circ = 80.7^\circ .
 \end{aligned}
 $$
 
@@ -94,7 +94,7 @@ with $\omega_{u1} = \omega_{p2}/\sqrt3$ from the 60° condition. Then
 
 $$\mathrm{PM} \approx 90^\circ - \tan^{-1}\frac{\beta_1}{\sqrt3},$$
 
-which gives 73.9° for $\beta_1 = 0.5$ and 81.8° for $\beta_1 = 0.25$, within 1.5° of the two-pole result (last column of the table).
+which gives 73.9° for $\beta_1 = 0.5$ and 81.8° for $\beta_1 = 0.25$, within about 1.5° of the two-pole result (last column of the table).
 
 Lowering $\beta$ scales the loop-gain magnitude down without changing its phase, so the crossover moves down, where $\omega_{p2}$ adds less lag; as $\beta_1 \to 0$ the PM approaches 90°. An amplifier compensated for unity feedback (the worst case) is therefore stable, with more margin, for any $\beta < 1$. The analysis requires $\beta_1A_0 \gg 1$, so that the dominant pole still contributes ≈ 90° at the crossover.
 

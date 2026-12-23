@@ -10,7 +10,7 @@ $$
 v_k=\tfrac12 v_{k-1}+(2b_k-1)V_{REF},\qquad k=1,\dots,5 .
 $$
 
-The word 10101 (MSB to LSB) is applied LSB first, so the applied sequence $b_1,\dots,b_5$ is $1,0,1,0,1$ and the signed values $2b_k-1$ are $+1,-1,+1,-1,+1$. Here the last bit applied ($k=5$) is the MSB.
+The word 10101 (MSB to LSB) is applied LSB first, so the applied sequence $b_1,\dots,b_5$ is $1,0,1,0,1$ and the signed values $2b_k-1$ are $+1,-1,+1,-1,+1$. Although 10101 is a palindrome (reading the same in either direction), the circuit requires LSB-first entry so that the first bit applied ($k=1$, LSB) is halved four times to weight $1/16$ while the last bit applied ($k=5$, MSB) retains weight $1$.
 
 ### Step 2 — Iterate over the five periods
 
@@ -58,7 +58,7 @@ which agrees with Step 2. With bipolar bits, the five-bit outputs span $-\tfrac{
 
 ### Step 4 — Waveform
 
-The output is a piecewise-constant staircase that alternates in sign because the bits alternate, and the swings shrink as the halving reduces the influence of earlier bits: 1, −0.5, 0.75, −0.625 and finally 0.6875.
+The output is a piecewise-constant staircase that alternates in sign because the input bits alternate: $1$, $-0.5$, $0.75$, $-0.625$, and finally $0.6875$ ($11/16$). Because each step halves the previously held output, earlier bits lose weight by a factor of $1/2$ each period: the positive levels move downward ($1 \to \frac{3}{4} \to \frac{11}{16}$) while the negative levels move slightly further negative ($-\frac{1}{2} \to -\frac{5}{8}$), narrowing on opposite sides toward $\pm\frac{2}{3}$ before stopping at $v_5/V_{REF} = \frac{11}{16}$.
 
 ![Held DAC output versus normalized time for the word 10101 applied LSB first](/q/A492/solution-waveforms.svg)
 

@@ -17,6 +17,9 @@ test("inline image viewer in a real browser", { timeout: 180000 }, async (t) => 
     await b.cdp("Emulation.setTouchEmulationEnabled", {enabled:false});
     await b.viewport(1440, 960);
     await b.open(url);
+    // The viewer is tested on a large figure in a pane that scrolls; the page itself
+    // sizes figures so that the whole question fits.
+    await b.evaluate(`document.head.insertAdjacentHTML("beforeend", "<style>.question-sheet .pics img { width: min(100%, var(--w)) !important; } .question-panel::after { content: ''; display: block; height: 320px; }</style>")`);
     await b.waitFor(`document.querySelector(${JSON.stringify(loaded + " img")})?.naturalWidth > 0`);
     await settle();
     await b.evaluate(`document.querySelector('${frame}').scrollIntoView({block:'center'})`);
@@ -169,6 +172,8 @@ test("inline image viewer in a real browser", { timeout: 180000 }, async (t) => 
     // Accelerated samples in the same scrolling stream also remain panning.
     await wheel(120);
     assert.equal(await scale(),magnification);
+    await b.evaluate(`document.querySelector('${frame}').scrollIntoView({block:'center'})`);
+    await settle();
     await b.cdp("Input.dispatchMouseEvent", {type:"mouseWheel",...await point(),deltaX:0,deltaY:160,modifiers:2});
     await settle();
     assert.equal(await scale(),1);

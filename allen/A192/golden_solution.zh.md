@@ -1,6 +1,10 @@
-$A_i(0) = g_{m2}/(g_{m1}+g_{ds1})$ ≈ 0.988；$R_{in} = 1/(g_{m1}+g_{ds1})$ ≈ 2.98 kΩ；$R_{out} = r_{ds2}$ = 250 kΩ；$f_{-3\mathrm{dB}}$ ≈ 970 MHz。
+$A_i(0) = g_{m2}/(g_{m1}+g_{ds1}) \approx 0.988$；$R_{in} = 1/(g_{m1}+g_{ds1}) \approx 2.98\ \mathrm{k\Omega}$；$R_{out} = r_{ds2} = 250\ \mathrm{k\Omega}$；$f_{-3\mathrm{dB}} \approx 971\ \mathrm{MHz}$（主极点；计入右半平面零点时为 980 MHz）。
 
-- $g_{m1} = g_{m2} = \sqrt{2\cdot110\cdot5\cdot100}$ µS = 332 µS；$g_{ds} = 0.04\cdot100$ µA = 4 µS。
-- 输入节点：二极管连接的 M1 给出 $1/(g_{m1}+g_{ds1})$ = 2.98 kΩ（若忽略 $g_{ds1}$ 则为 3.02 kΩ）。$v_{gs} = i_{in}R_{in}$，$i_{out} = g_{m2}v_{gs}$ → $A_i$ = 332/336 = 0.988（若忽略 $g_{ds1}$ 则恰为 1）。
-- 输出：$R_{out} = 1/g_{ds2}$ = 250 kΩ。
-- 输入节点处的极点：$R_L$ = 0 时，$C_{gd1}$ 被短路（M1 栅极即漏极），$C_{gd2}$ 接到交流地，$C_{bd2}$ 被短路，因此 $C = C_{gs1}+C_{gs2}+C_{bd1}+C_{gd2}$ = 55 fF。$\omega_{-3\mathrm{dB}} = (g_{m1}+g_{ds1})/C$ = 6.10×10⁹ rad/s → $f_{-3\mathrm{dB}}$ ≈ 971 MHz（仅用 $g_m$ 时为 960 MHz）。经 $C_{gd2}$ 的前馈零点位于 $g_{m2}/C_{gd2}$ ≈ 10.6 GHz，远高于此。
+- 偏置与小信号参数（$I_{D1} = I_{D2} = 100\ \mu\mathrm{A}$，$W/L = 5$，两管均工作在饱和区）：$g_{m1} = g_{m2} = \sqrt{2 K'_N (W/L) I_D} = \sqrt{2(110\ \mu\mathrm{A/V^2})(5)(100\ \mu\mathrm{A})} \approx 331.7\ \mu\mathrm{S}$；$g_{ds1} = g_{ds2} = \lambda I_D = (0.04\ \mathrm{V^{-1}})(100\ \mu\mathrm{A}) = 4\ \mu\mathrm{S}$。
+- 输入电阻与低频增益：二极管连接的 M1 给出 $R_{in} = 1/(g_{m1}+g_{ds1}) = 1/(335.7\ \mu\mathrm{S}) \approx 2.98\ \mathrm{k\Omega}$（若忽略 $g_{ds1}$ 则为 3.02 kΩ）。$R_L = 0$（M2 漏极交流短路）且 $i_{out}$ 定义为流入 M2 漏极时，$v_{gs} = i_{in}R_{in}$，$i_{out}(0) = g_{m2}v_{gs}$，因此 $A_i(0) = g_{m2}/(g_{m1}+g_{ds1}) = 331.7/335.7 \approx 0.988$（若忽略 $g_{ds1}$ 则恰为 1）。
+- 输出电阻：$i_{in} = 0$ 时公共栅极为交流地且 100 µA 偏置电流源为理想源，故 $R_{out} = r_{ds2} = 1/g_{ds2} = 250\ \mathrm{k\Omega}$。
+- −3 dB 频率：$R_L = 0$ 时，$C_{gd1}$ 被短路（M1 栅极即漏极），$C_{gd2}$ 接在栅极节点与交流地之间，$C_{bd2}$ 被短路，因此栅极节点总电容为 $C = C_{gs1}+C_{gs2}+C_{bd1}+C_{gd2} = 20+20+10+5 = 55\ \mathrm{fF}$。传输函数为 $A_i(s) = (g_{m2} - s C_{gd2})/(g_{m1}+g_{ds1}+s C)$，极点为 $\omega_p = (g_{m1}+g_{ds1})/C \approx 6.10\times10^9\ \mathrm{rad/s}$（$f_p = \omega_p/(2\pi) \approx 971\ \mathrm{MHz}$，忽略 $g_{ds1}$ 时为 960 MHz），经 $C_{gd2}$ 的右半平面前馈零点位于 $\omega_z = g_{m2}/C_{gd2} \approx 6.63\times10^{10}\ \mathrm{rad/s}$（$f_z = g_{m2}/(2\pi C_{gd2}) \approx 10.6\ \mathrm{GHz}$）。因 $f_z \gg f_p$，有 $f_{-3\mathrm{dB}} \approx f_p \approx 971\ \mathrm{MHz}$（按精确幅值 $|A_i(j\omega)| = A_i(0)/\sqrt{2}$ 计算得 $f_p/\sqrt{1 - 2(f_p/f_z)^2} \approx 980\ \mathrm{MHz}$，偏高不足 1%）。
+
+## 评分说明
+
++2：$A_i(0) \approx 0.99$（0.988，或忽略 $g_{ds1}$ 时为 1），$R_{in}$ 为 2.95–3.05 kΩ，$R_{out} = 250\ \mathrm{k\Omega}$，且采用 55 fF 栅极节点总电容得到 $f_{-3\mathrm{dB}}$ 在 940–1000 MHz 范围内（无论取主极点 971 MHz / 960 MHz，还是计入右半平面零点后的 980 MHz 均可）。+1：低频结果正确，但多算或漏算了一个较小的寄生电容且使 $f_{-3\mathrm{dB}}$ 偏差仍在 20% 以内（例如多计 $C_{gd1}$ 得 60 fF → 约 890 MHz，漏计 $C_{gd2}$ 得 50 fF → 约 1.07 GHz，或多计 $C_{bd2}$ 得 65 fF → 约 822 MHz）。0：低频结果正确，但缺失 −3 dB 频率或其误差超过 20%（例如漏计 $C_{bd1}$ 得 45 fF → 1.19 GHz、漏计 $C_{gs2}$，或同时错算多个电容）。−2（作为确定结论给出）：电流增益取成 5 或 1/5（误用 $W/L$），将 $R_{in}$ 取作 $r_{ds}$，$R_{out}$ 因偏置电流取错而偏差很大，或把角频率（rad/s）直接当作赫兹给出 −3 dB 频率（约 6 GHz）。

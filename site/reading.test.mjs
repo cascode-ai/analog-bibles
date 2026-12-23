@@ -171,7 +171,7 @@ test("reading layout and existing browser behavior", { timeout: 300000 }, async 
     const p = await panels();
     assert.ok(p.left.x < p.right.x);
     assert.ok(Math.abs(p.left.y - p.right.y) < 1);
-    assert.ok(Math.abs(p.left.width / (p.left.width + p.right.width) - .4) < .02);
+    assert.ok(Math.abs(p.left.width / (p.left.width + p.right.width) - .46) < .02);
     assert.ok(p.left.height > 250);
     assert.ok(p.right.bottom <= p.height + 1);
     assert.ok(p.pageWidth <= p.clientWidth);
@@ -399,7 +399,7 @@ test("reading layout and existing browser behavior", { timeout: 300000 }, async 
     await b.cdp("Input.dispatchMouseEvent", {type:"mousePressed",x:rect.x,y:rect.y,button:"left",clickCount:1});
     await b.cdp("Input.dispatchMouseEvent", {type:"mouseMoved",x:rect.x+100,y:rect.y,button:"left",buttons:1});
     await b.cdp("Input.dispatchMouseEvent", {type:"mouseReleased",x:rect.x+100,y:rect.y,button:"left",clickCount:1});
-    assert.ok(await b.evaluate('Number(document.querySelector(".pane-resizer").getAttribute("aria-valuenow")) > 40'));
+    assert.ok(await b.evaluate('Number(document.querySelector(".pane-resizer").getAttribute("aria-valuenow")) > 46'));
     await b.cdp("Input.dispatchKeyEvent", {type:"keyDown",key:"Home",code:"Home"});
     assert.equal(await b.evaluate('document.querySelector(".pane-resizer").getAttribute("aria-valuenow")'), "25");
     assert.equal(await b.evaluate('document.querySelector("#item").dataset.qid'), "R050");
@@ -467,6 +467,28 @@ test("reading layout and existing browser behavior", { timeout: 300000 }, async 
     assert.equal(await b.evaluate('location.search.includes("status=") || location.search.includes("key=")'), false);
     assert.equal(await b.evaluate('document.querySelector(".review-controls")'), null);
     await split();
+  });
+
+  await t.test("the whole question shows when it opens, with its figure beside or above the text", async t => {
+    t.after(() => b.viewport(1440, 900));
+    for (const [width, height, layout] of [[787, 760, "beside"], [1300, 850, "above"], [1440, 900, "above"]]) {
+      await b.viewport(width, height);
+      for (const id of ["A117", "R385", "R342", "G199"]) {
+        await b.open("/browse?scope=all&lang=zh&id=" + id);
+        await b.waitFor('document.querySelector(".question-sheet img")?.naturalWidth > 0');
+        await b.evaluate("new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))");
+        const seen = await b.evaluate(`(() => {
+          const panel = document.querySelector("#item .question-panel"), text = panel.querySelector(".q-question"), image = panel.querySelector(".pics img");
+          const floor = getComputedStyle(panel).overflowY === "auto" ? panel.getBoundingClientRect().bottom : innerHeight, t = text.getBoundingClientRect(), i = image.getBoundingClientRect();
+          return { over: Math.round(Math.max(t.bottom, i.bottom) - floor), layout: i.left >= t.right ? "beside" : i.bottom <= t.top + 1 ? "above" : "other", image: Math.round(i.height), track: text.offsetWidth - text.clientWidth };
+        })()`);
+        const at = `${width} ${id} ${JSON.stringify(seen)}`;
+        assert.ok(seen.over <= 0, at);
+        assert.equal(seen.layout, layout, at);
+        assert.ok(seen.image >= 130, at);
+        assert.equal(seen.track, 0, at);
+      }
+    }
   });
 
   await t.test("the toolbar and the solution tabs stay on one row at every width", async t => {

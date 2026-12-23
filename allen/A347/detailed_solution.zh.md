@@ -11,34 +11,34 @@
 
 ### 第 2 步 — 极性
 
-设输出共模上升 $v_c$。MC2 的电流增大 $g_{mC2}v_c/2$，MC1 的电流减小同样大小（MC5 固定二者之和）。二极管 MC3 中的电流减小，所以其 $V_{SG}$ 减小
+设输出共模上升 $v_c$。对匹配的 CMFB 差分对（$g_{mC1} = g_{mC2}$），MC2 的电流增大 $g_{mC2}v_c/2$，MC1 的电流减小同样大小（MC5 固定二者之和）。二极管 MC3 中的电流减小，所以其 $V_{SG}$ 减小
 
 $$
-\Delta V_{SG3}=\frac{g_{mC2}}{2g_{mC3}}v_c ,
+\Delta V_{SG,C3}=\frac{g_{mC2}}{2g_{mC3}}v_c ,
 $$
 
-即 M4 和 M5 的栅极上升这么多。它们的电流减小 $g_{m4}\Delta V_{SG3}$；由于输出共模变化时输入对的电流不变，折叠进共源共栅管 M6/M7 的电流减小，输出下降。环路抵消了变化：为负反馈。
+即 M4 和 M5 的栅极上升这么多。它们的电流减小 $g_{m4}\Delta V_{SG,C3}$；由于输出共模变化时输入对的电流不变，折叠进共源共栅管 M6/M7 的电流减小，输出下降。环路抵消了变化：为负反馈。
 
 ### 第 3 步 — 共模输出电阻
 
-两个折叠节点发生共模变化时，输入对不能改变其总电流（由 M3 固定），所以每个折叠节点只看到 $r_{ds4}$（$r_{ds5}$），而不是差模情形中的 $r_{ds4}\parallel r_{ds1}$。用共源共栅公式 $R\approx g_mr_{ds}R_S$：
+两个折叠节点发生共模变化时，输入对不能改变其总电流（由 M3 固定；从 M1 漏极向下看到的共模电阻为 $R_{d1,cm}\approx 2g_{m1}r_{ds1}r_{ds3}\gg r_{ds4}$），所以每个折叠节点基本只看到 $r_{ds4}$（$r_{ds5}$），而不是差模情形中的 $r_{ds4}\parallel r_{ds1}$。用共源共栅公式 $R\approx g_mr_{ds}R_S$：
 
 $$
 R_{up}\approx g_{m6}r_{ds6}r_{ds4},\qquad R_{dn}\approx g_{m8}r_{ds8}r_{ds10},
 $$
 $$
-R_{out,cm}=R_{up}\parallel R_{dn}\approx\Bigl[\frac{g_{ds4}g_{ds6}}{g_{m6}}+\frac{g_{ds8}g_{ds10}}{g_{m8}}\Bigr]^{-1} .
+R_{out,cm}=R_{up}\parallel R_{dn}\approx (g_{m6}r_{ds6}r_{ds4})\parallel(g_{m8}r_{ds8}r_{ds10})=\Bigl[\frac{g_{ds4}g_{ds6}}{g_{m6}}+\frac{g_{ds8}g_{ds10}}{g_{m8}}\Bigr]^{-1} .
 $$
 
 ### 第 4 步 — 环路增益
 
-电流变化 $g_{m4}\Delta V_{SG3}$ 在 $R_{out,cm}$ 上产生电压，故
+由于输出短路时从 M6 源极看入的电阻为 $1/g_{m6}\ll r_{ds4}$，M4 的电流变化 $g_{m4}\Delta V_{SG,C3}$ 几乎全部经 M6 传到输出端并在 $R_{out,cm}$ 上产生电压，故
 
 $$
 |LG|\approx\frac{g_{mC2}}{2g_{mC3}}\,g_{m4}\,R_{out,cm}.
 $$
 
-当各管 $g_m$、$r_{ds}$ 相等且 $g_{mC2}=g_{mC3}$ 时，$R_{out,cm}=g_mr_{ds}^2/2$，
+当各管 $g_m$、$r_{ds}$ 相等且 $g_{mC1}=g_{mC2}=g_{mC3}$ 时，$R_{out,cm}=g_mr_{ds}^2/2$，
 
 $$
 |LG|\approx\frac12\,g_m\,\frac{g_mr_{ds}^2}2=\frac{(g_mr_{ds})^2}4 .

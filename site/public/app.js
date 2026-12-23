@@ -1358,16 +1358,62 @@ function exportMenu() {
   </details>`;
 }
 
+// Tall figures go beside the text when there is room; wide ones stay above it.
+function figureLayout(q) {
+  const size = q.figSizes?.[0];
+  return size ? ` data-figure="${size[0] / size[1] > 2.1 ? "wide" : "tall"}" style="--figure-width:${size[0]}px"` : "";
+}
+
+// Shows the whole question at once where it can. The figures take the height the
+// text leaves; only when that is too little does the text tighten, by three small steps.
+function fitQuestion(card) {
+  const panel = card.querySelector(".question-panel"), sheet = panel?.querySelector(".question-sheet");
+  if (!sheet || !panel.clientWidth) return;
+  const phone = innerWidth <= 600, style = getComputedStyle(panel), link = panel.querySelector(".simulation-link");
+  const top = panel.getBoundingClientRect().top + scrollY;
+  const room = (readerBounded(panel) ? panel.clientHeight : innerHeight - top) - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom) - (link ? link.offsetHeight + 12 : 0);
+  const text = sheet.querySelector(".q-question"), pics = sheet.querySelector(".pics"), figures = [...pics.children];
+  for (let step = 0; ; step++) {
+    if (step) sheet.dataset.dense = step; else delete sheet.dataset.dense;
+    const last = step === (phone ? 1 : 3);
+    if (!figures.length) {
+      if (last || text.offsetHeight <= room) return;
+      continue;
+    }
+    const beside = pics.offsetLeft > text.offsetLeft;
+    // Everything in the figure block that is not image: captions, gaps and borders.
+    const rows = new Map();
+    for (const figure of figures) rows.set(figure.offsetTop, Math.max(rows.get(figure.offsetTop) ?? 0, figure.querySelector("img").offsetHeight));
+    const around = pics.offsetHeight - [...rows.values()].reduce((sum, height) => sum + height, 0);
+    const each = ((beside ? room : room - text.offsetHeight - parseFloat(getComputedStyle(sheet).rowGap)) - around) / rows.size - 1;
+    if (last || (each >= 170 && (!beside || text.offsetHeight <= room))) {
+      const most = phone ? innerHeight * .34 : 460;
+      sheet.style.setProperty("--figure-max", `${Math.round(Math.max(130, Math.min(most, each)))}px`);
+      return;
+    }
+  }
+}
+
+// Refit when the pane changes size. Page scrolling moves the bar by 16 px: ignore that.
+const questionSizes = new ResizeObserver(([{ target }]) => {
+  const [width, height] = [target.clientWidth, readerBounded(target) ? target.clientHeight : innerHeight];
+  if (target.fitWidth === width && Math.abs(target.fitHeight - height) < 24) return;
+  Object.assign(target, { fitWidth: width, fitHeight: height });
+  fitQuestion(target.closest(".reader") ?? target);
+});
+
 function cardBody(q) {
   return `
     <div class="cols">
       <section class="panel question-panel" tabindex="-1" role="region" aria-label="${esc(t("question"))}">
         <h4>${t("question")}</h4>
-        <div class="md q-question"><p class="empty">${t("loading")}</p></div>
-        <div class="pics">${q.figs.map((f, i) => picture(q, f, t("fig", i + 1))).join("")}</div>
+        <div class="question-sheet"${figureLayout(q)}>
+          <div class="md q-question"><p class="empty">${t("loading")}</p></div>
+          <div class="pics">${q.figs.map((f, i) => picture(q, f, t("fig", i + 1))).join("")}</div>
+        </div>
         ${q.sim ? `<a class="btn simulation-link" data-simulation href="/sim/?q=${encodeURIComponent(q.id)}">${lang === "zh" ? "打开仿真" : "Open simulation"}</a>` : ""}
       </section>
-      <div class="pane-resizer" role="separator" tabindex="0" aria-label="${esc(t("solution"))}" aria-orientation="vertical" aria-valuemin="25" aria-valuemax="70" aria-valuenow="40"></div>
+      <div class="pane-resizer" role="separator" tabindex="0" aria-label="${esc(t("solution"))}" aria-orientation="vertical" aria-valuemin="25" aria-valuemax="70" aria-valuenow="46"></div>
       <section class="panel solution-panel" tabindex="-1" role="region" aria-label="${esc(t("solution"))}">
         <div class="study-prompt" hidden>
           <p>${t("solutionHidden")}</p>
@@ -1453,7 +1499,7 @@ async function fillCard(el, q) {
     badge.textContent = t("versionUnverified");
   }
   if (!versionConfirmed && q.versionedImages) {
-    el.querySelector(".question-panel > .pics").innerHTML =
+    el.querySelector(".question-sheet > .pics").innerHTML =
       q.figs.map((f, i) => picture(contentQuestion, f, t("fig", i + 1))).join("");
   }
   questionBox.lang = contentLang.instruction || lang;
@@ -1495,6 +1541,11 @@ async function fillCard(el, q) {
   gradingBox.lang = hasChineseGrading ? "zh" : "en";
   const feedbackButton = el.querySelector(".feedback-open");
   if (feedbackButton) feedbackButton.disabled = false;
+  if (el.id === "item") {
+    fitQuestion(el);
+    questionSizes.disconnect();
+    questionSizes.observe(el.querySelector(".question-panel"));
+  }
   prepareImageViews(el.querySelector(".question-panel"));
   const saved = el.classList.contains("reader")
     ? readerBookmarks()[readerKey(q)] : feed.positions.get(q.id);
@@ -1986,7 +2037,8 @@ function render(from) {
 
 function picture(q, file, label) {
   const src = asset(q, file);
-  return `<div><a class="pic" href="${src}" data-zoom="${src}"><img src="${src}" alt="${esc(label)}" ${state.focus && /^figure-0*1\./.test(file) ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'}></a><div class="pic-label-row"><span class="pic-label">${esc(label)}</span>${imageDownloadButton(src)}</div></div>`;
+  const size = q.figSizes?.[q.figs.indexOf(file)];
+  return `<div><a class="pic" href="${src}" data-zoom="${src}"><img src="${src}"${size ? ` style="--w:${size[0]}px;--r:${(size[0] / size[1]).toFixed(3)}"` : ""} alt="${esc(label)}" ${state.focus && /^figure-0*1\./.test(file) ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'}></a><div class="pic-label-row"><span class="pic-label">${esc(label)}</span>${imageDownloadButton(src)}</div></div>`;
 }
 
 function imageDownloadButton(src) {
@@ -2794,8 +2846,11 @@ document.addEventListener("click", async (event) => {
     jumpChapter(target.id === "prev-ch" ? -1 : 1);
   } else if (target.id === "prev") {
     go(state.index - 1);
+    if (event.detail) target.blur();
   } else if (target.id === "next") {
     go(state.index + 1);
+    // After a mouse click, a later arrow key must not draw a focus ring here.
+    if (event.detail) target.blur();
   } else if (target.id === "mobile-random") {
     jumpRandom();
     closeNavigation();

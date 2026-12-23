@@ -26,13 +26,13 @@ $$\frac{W}{L} = \frac{6.48\ \mu\mathrm{m}}{0.5\ \mu\mathrm{m}} = 12.96 .$$
 
 令 $\beta = \mu_nC_{ox}W/L$：
 
-$$\beta = (134\ \mu\mathrm{A/V^2})(12.96) = 1736.6\ \mu\mathrm{A/V^2} = 1.7366\ \mathrm{mA/V^2}.$$
+$$\beta = (134\ \mu\mathrm{A/V^2})(12.96) = 1736.64\ \mu\mathrm{A/V^2} = 1.73664\ \mathrm{mA/V^2}.$$
 
 平衡时每个器件的电流为 $I_D = I_{SS}/2 = 0.5$ mA，因此由 $I_D = \tfrac12\beta V_{ov}^2$ 得
 
-$$V_{ov} = \sqrt{\frac{2I_D}{\beta}} = \sqrt{\frac{2(0.5\ \mathrm{mA})}{1.7366\ \mathrm{mA/V^2}}} = \sqrt{0.5758\ \mathrm{V^2}} = 0.759\ \mathrm{V},$$
+$$V_{ov} = \sqrt{\frac{2I_D}{\beta}} = \sqrt{\frac{2(0.5\ \mathrm{mA})}{1.73664\ \mathrm{mA/V^2}}} = \sqrt{0.5758\ \mathrm{V^2}} = 0.7588\ \mathrm{V} \approx 0.759\ \mathrm{V},$$
 
-$$g_m = \beta V_{ov} = (1.7366\ \mathrm{mA/V^2})(0.759\ \mathrm{V}) = 1.318\ \mathrm{mS}$$
+$$g_m = \beta V_{ov} = (1.73664\ \mathrm{mA/V^2})(0.7588\ \mathrm{V}) = 1.318\ \mathrm{mS}$$
 
 （也可写成 $g_m = 2I_D/V_{ov} = 1\ \mathrm{mA}/0.759\ \mathrm{V}$）。由于 $I_{SS} = 2I_D = \beta V_{ov}^2$，有 $I_{SS}/\beta = V_{ov}^2$。
 
@@ -89,9 +89,9 @@ V_m &= \sqrt{0.32}\,V_{ov} = 0.566\,V_{ov}.
 \end{aligned}
 $$
 
-取 $V_{ov} = 0.759$ V：
+取 $V_{ov} = 0.7588$ V：
 
-$$V_m = 0.566\times0.759\ \mathrm{V} = 0.429\ \mathrm{V}.$$
+$$V_m = \sqrt{0.32}\times0.7588\ \mathrm{V} = 0.429\ \mathrm{V}.$$
 
 ### 第 7 步 — 用精确特性修正并验算
 
@@ -106,16 +106,16 @@ $$V_m = 0.566\times0.759\ \mathrm{V} = 0.429\ \mathrm{V}.$$
 |---|---|---|
 | 0.40 | 0.500 % | 0.514 % |
 | 0.50 | 0.781 % | 0.816 % |
-| 0.551 | 0.948 % | 1.000 % |
-| 0.566 | 1.000 % | 1.060 % |
+| 0.5507 | 0.948 % | 1.000 % |
+| 0.5657 ($\sqrt{0.32}$) | 1.000 % | 1.058 % |
 
-因此精确的 1 % 点位于 $V_m/V_{ov} = 0.551$：
+因此精确的 1 % 点位于 $V_m/V_{ov} = 0.5507$：
 
-$$V_m = 0.551\times0.759\ \mathrm{V} = 0.418\ \mathrm{V},$$
+$$V_m = 0.5507\times0.7588\ \mathrm{V} = 0.418\ \mathrm{V},$$
 
 简单公式的误差约为 3 %。
 
-**验算。** $V_m = 0.42$ V 远小于 $\sqrt2\,V_{ov} = 1.07$ V，因此没有器件截止，第 3 步的表达式在整个周期内都成立。5 mV 的失调会引入极小的偶次分量；由于差分对在其他方面是对称的，这里将其忽略。
+**验算。** $V_m = 0.42$ V 远小于 $\sqrt2\,V_{ov} = 1.07$ V，因此没有器件截止，第 3 步的表达式在整个周期内都成立。若计入 5 mV 阈值失调，仅会引入极小的二次谐波分量（$\mathrm{HD_2} \approx 3V_{OS}V_m/(16V_{ov}^2) \approx 0.07\%$），与 1 % 的三次谐波按方和根合成后仅使 THD 增加不到 0.003 %（使 $V_m$ 偏移约 0.5 mV），因此可忽略不计。
 
 ### 结果
 
@@ -125,7 +125,7 @@ $$\mathrm{THD} \approx \mathrm{HD_3} \approx \frac{V_m^2}{32\,(V_{GS} - V_{TH})^
 
 得到
 
-$$V_m \approx \sqrt{0.32}\times0.759\ \mathrm{V} \approx 0.43\ \mathrm{V}\ \text{peak differential}$$
+$$V_m \approx \sqrt{0.32}\times0.759\ \mathrm{V} \approx 0.43\ \mathrm{V}\ (\text{差分峰值})$$
 
 （峰峰值约为 0.85 V）。精确的平方律特性给出 0.418 V，因此答案为**峰值约 0.42–0.43 V**。
 

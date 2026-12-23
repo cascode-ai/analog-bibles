@@ -16,26 +16,26 @@ $$
 V_{ov4}=\sqrt{\frac{2(125\ \mu)}{(50\ \mu)(160)}}=0.177\ \mathrm V\;\Rightarrow\;V_{PB1}=2.5-0.877=1.623\ \mathrm V .
 $$
 
-**M6, M7** (160/1, 75 µA). Their sources sit at $2.5-0.177=2.323$ V when M4 and M5 are at the edge of saturation. With the body effect ($V_{SB}=0.177$ V, $|V_T|=0.754$ V) and $V_{ov6}=\sqrt{150/(50\cdot160)}=0.137$ V, $V_{SG6}=0.89$ V. The edge value is $V_{PB2}=1.43$ V; use $V_{PB2}=1.40$ V for about 30 mV of margin.
+**M6, M7** (160/1, 75 µA). Their sources sit at $2.5-0.177=2.323$ V when M4 and M5 are at the edge of saturation. With the body effect ($V_{BS}=0.177$ V, $|V_T|=0.754$ V) and $V_{ov6}=\sqrt{150/(50\cdot160)}=0.137$ V, $V_{SG6}=0.89$ V. The edge value is $V_{PB2}=1.43$ V; use $V_{PB2}=1.40$ V for about 30 mV of margin.
 
-**M10, M11** (20/1, 75 µA). $V_{ov10}=\sqrt{150/(110\cdot20)}=0.261$ V, and the low-voltage cascode mirror sets their gates at $V_{GS10}=0.96$ V. For $V_{DS10}=0.261$ V, M8 has $V_{SB}=0.261$ V, $V_{T8}=0.757$ V and $V_{GS8}=1.018$ V. The edge value is $V_{NB2}=1.28$ V; use $V_{NB2}=1.30$ V.
+**M10, M11** (20/1, 75 µA). $V_{ov10}=\sqrt{150/(110\cdot20)}=0.261$ V, and the low-voltage cascode mirror sets their gates at $V_{GS10}=0.96$ V. For $V_{DS10}=0.261$ V, M8 has $V_{SB}=0.261$ V, $V_{T8}=0.758$ V and $V_{GS8}=1.019$ V. The edge value is $V_{NB2}=1.28$ V; use $V_{NB2}=1.30$ V.
 
 ### Step 2 — Hand estimates
 
 $$
 \begin{aligned}
-g_{m1}&=\sqrt{2(110\ \mu)(33)(50\ \mu)}=603\ \mu\mathrm S,\qquad GB=\frac{g_{m1}}{C_L}=\frac{603\ \mu\mathrm S}{20\ \mathrm{pF}}=30\ \mathrm{Mrad/s}=4.8\ \mathrm{MHz},\\
+g_{m1}&=\sqrt{2(110\ \mu)(33)(50\ \mu)}=602.5\ \mu\mathrm S,\qquad \omega_{GB}=\frac{g_{m1}}{C_L}=\frac{602.5\ \mu\mathrm S}{20\ \mathrm{pF}}=30.1\ \mathrm{Mrad/s}\;(f_{GB}=4.80\ \mathrm{MHz}),\\
 SR&=\frac{I_3}{C_L}=\frac{100\ \mu\mathrm A}{20\ \mathrm{pF}}=5\ \mathrm{V/\mu s},\qquad P_{diss}=(2.5\ \mathrm V)(I_4+I_5)=(2.5\ \mathrm V)(250\ \mu\mathrm A)=0.63\ \mathrm{mW}.
 \end{aligned}
 $$
 
-At the output, the n-channel cascode gives $R_{dn}=g_{m9}r_{ds9}r_{ds11}=(574\ \mu\mathrm S)(333\ \mathrm{k\Omega})^2=64$ MΩ. The p-channel cascode, looking up through M7 into $r_{ds2}\|r_{ds5}$, gives $R_{up}=g_{m7}r_{ds7}(r_{ds2}\|r_{ds5})=35$ MΩ. So
+At the output, neglecting cascode body effect ($g_{mb}$) and $(1+\lambda V_{DS})$ factors for a first-order estimate, the n-channel cascode gives $R_{dn}=g_{m9}r_{ds9}r_{ds11}=(574\ \mu\mathrm S)(333\ \mathrm{k\Omega})^2=64$ MΩ. The p-channel cascode, looking up through M7 into $r_{ds2}\|r_{ds5}$, gives $R_{up}=g_{m7}r_{ds7}(r_{ds2}\|r_{ds5})=35$ MΩ. So
 
 $$
 R_{out}=R_{dn}\|R_{up}=23\ \mathrm{M\Omega},\qquad A_v=g_{m1}R_{out}=1.4\times10^4\ (82.7\ \mathrm{dB}),\qquad f_{p1}=\frac{1}{2\pi R_{out}C_L}=350\ \mathrm{Hz}.
 $$
 
-The nondominant poles at the folding and mirror nodes lie at hundreds of Mrad/s, so the phase margin should be close to 90°. The ICMR runs from $V_{DS3}(\mathrm{sat})+V_{GS1}\approx0.35+0.87=1.2$ V (about 1.3 V with the body effect) up to the rail. The output range is bounded by two n-channel saturation voltages at the bottom, $V_{NB2}-V_{T9}\approx0.54$ V, and by the p-channel cascode at the top, $V_{PB2}+|V_{T7}|\approx2.15$ V. Linear settling has a time constant $1/(2\pi GB)\approx33$ ns, so 1% takes about $4.6\times33$ ns ≈ 0.15 µs.
+The nondominant poles at the folding and mirror nodes lie at hundreds of Mrad/s, so the phase margin should be close to 90°. The ICMR runs from $V_{DS3}(\mathrm{sat})+V_{GS1}\approx0.35+0.87=1.2$ V (about 1.29 V with the body effect) up to the rail. The output range is bounded by two n-channel saturation voltages at the bottom, $V_{NB2}-V_{T9}\approx0.54$ V, and by the p-channel cascode at the top, $V_{PB2}+|V_{T7}|\approx2.15$ V. Linear settling has a time constant $\tau=1/\omega_{GB}=1/(2\pi f_{GB})\approx33$ ns, so 1% takes about $4.6\times33$ ns ≈ 0.15 µs.
 
 ### Step 3 — Simulation deck
 
@@ -96,8 +96,8 @@ The operating point has $I_3=102.9\ \mu$A, $I_4=126.6\ \mu$A, $I_6=I_7=75.2\ \mu
 | Slew rate | 5 V/µs | +5.15 / −5.15 V/µs |
 | 1 % settling | ≈ 0.15 µs (small step) | 148 ns (±0.1 V), 208 ns (±0.7 V, incl. slewing) |
 
-- **Gain and pole.** The gain is 3 dB above the hand value, and the pole correspondingly lower, because the level-1 output conductances are $\lambda I_D/(1+\lambda V_{DS})$ rather than $\lambda I_D$. GB depends only on $g_{m1}/C_L$ and agrees.
+- **Gain and pole.** The simulated dc gain is 2.9 dB above the simple hand estimate (85.7 vs. 82.7 dB), and the dominant pole is correspondingly lower (259 Hz at −3.00 dB, or 259.6 Hz at −3.01 dB, vs. 350 Hz). Most of this increase (+2.0 dB) comes from the body effect ($g_{mb}$) of the cascode devices M7 and M9, whose sources do not sit at the supply rails: their effective cascode transconductances are $g_m + g_{mb}$ rather than $g_m$ alone ($g_{mb7}/g_{m7} \approx 28\%$, $g_{mb9}/g_{m9} \approx 20\%$), boosting $R_{out}$ to $30.7\ \mathrm{M\Omega}$ (with $\gamma = 0$, SPICE gives 83.6 dB and 327 Hz). The remaining +0.9 dB comes from the Level-1 $(1+\lambda V_{DS})$ factors in $g_{ds} = \lambda I_D/(1+\lambda V_{DS})$ and $g_m \propto \sqrt{I_D(1+\lambda V_{DS})}$, together with the ~3% bias-current rise. The same slight increase in $g_{m1}$ ($630\ \mu\mathrm{S}$ vs. $602.5\ \mu\mathrm{S}$) accounts for the simulated GB being 4.98 MHz versus the 4.80-MHz hand estimate.
 - **Phase margin.** It is a full 90° here because the models contain no device capacitances. With realistic junction and gate capacitances it would drop, but it would stay well above 75°, because the folding-node poles are far above 5 MHz.
-- **ICMR.** In the follower sweep the input stage works up to the 2.5-V rail ($I_3$ constant). The follower's output tracks the input only up to the output limit of 2.15 V, so above that the output range, not the ICMR, sets the limit.
+- **ICMR.** In the follower sweep, M3 reaches the edge of saturation ($V_{DS3}=V_{ov3}=0.348$ V) at $V_{in}=1.28$ V (matching the 1.29-V hand estimate with body effect), and $I_3$ drops by 5% at 1.21 V. At the top end, the input stage works up to the 2.5-V rail ($I_3$ constant), while the follower's output tracks the input cleanly only up to the output limit of 2.16 V, so above that the output range, not the ICMR, sets the limit.
 
 As expected, GB (4.98 MHz) and SR (5.15 V/µs) are about half the 10-MHz and 10-V/µs targets of the original design, because both are inversely proportional to the 20-pF load. All other properties are essentially independent of $C_L$.

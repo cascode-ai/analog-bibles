@@ -4,7 +4,7 @@
 
 ### Step 1 — Small-signal model
 
-With $\lambda = 0$, the diode-connected $M_2$ is a resistance $1/g_{m2}$ from the output to ac ground: its current from $V_{DD}$ into the output is $g_{m2}v_{sg2} = -g_{m2}v_{out}$. Its channel noise $I_{n2}$, $\overline{I_{n2}^2} = 4kT\gamma g_{m2}$, is in parallel with it, flowing into the output. $M_1$ is a current source $g_{m1}(v_{in} - v_S)$ from the output to its source node S, with its channel noise $I_{n1}$, $\overline{I_{n1}^2} = 4kT\gamma g_{m1}$, in parallel. S goes to ground through $R_S$ in series with its noise voltage $V_{nS}$, $\overline{V_{nS}^2} = 4kTR_S$.
+With $\lambda = 0$ and no body effect, the diode-connected $M_2$ is a resistance $1/g_{m2}$ from the output to ac ground: its current from $V_{DD}$ into the output is $g_{m2}v_{sg2} = -g_{m2}v_{out}$. Its channel noise $I_{n2}$, $\overline{I_{n2}^2} = 4kT\gamma g_{m2}$, is in parallel with it, flowing into the output. $M_1$ is a current source $g_{m1}(v_{in} - v_S)$ from the output to its source node S, with its channel noise $I_{n1}$, $\overline{I_{n1}^2} = 4kT\gamma g_{m1}$, in parallel. S goes to ground through $R_S$ in series with its noise voltage $V_{nS}$, $\overline{V_{nS}^2} = 4kTR_S$.
 
 <!-- diagram: diagram-01.cir -->
 
@@ -71,7 +71,7 @@ $$
 \end{aligned}
 $$
 
-For $R_S = 0$ this becomes $4kT\gamma\left(1/g_{m1} + g_{m2}/g_{m1}^2\right)$, the standard result for a common-source stage with a diode-connected load. A small $g_{m2}/g_{m1}$ both lowers the load noise and raises the gain $g_{m1}/[g_{m2}(1 + g_{m1}R_S)]$.
+For $R_S = 0$ this becomes $4kT\gamma\left(1/g_{m1} + g_{m2}/g_{m1}^2\right)$, the standard result for a common-source stage with a diode-connected load. A small $g_{m2}/g_{m1}$ both lowers the load noise and raises the gain magnitude $|A_v| = g_{m1}/[g_{m2}(1 + g_{m1}R_S)]$.
 
 ### Result
 

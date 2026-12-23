@@ -35,7 +35,7 @@ $$
 ### 第 3 步 — 零点与极点
 
 $$
-z=-\frac{g_{mII}}{AC_c}\ \ \text{(left half-plane)},\qquad
+z=-\frac{g_{mII}}{AC_c}\ \ \text{（左半平面）},\qquad
 p=-\frac{1}{R_{II}(C_c+C_{II})}.
 $$
 

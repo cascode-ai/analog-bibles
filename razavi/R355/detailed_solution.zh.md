@@ -14,7 +14,7 @@
 
 噪声电流（功率谱密度均为 $4kT\gamma g_m$，彼此互不相关）为上面已包含的 $I_{n1}$ 和 $I_{n2}$，流入 X 的 $I_{n3}$，以及流入输出端的 $I_{n4}$。此外 $g_{m1} = g_{m2}$，$g_{m3} = g_{m4}$。从输出节点流入短路线的短路输出电流为
 
-$$I_{out} = \underbrace{\left(-g_{m4}v_X + I_{n4}\right)}_{\text{delivered by } M_4} - \underbrace{i_2}_{\text{drawn by } M_2}.$$
+$$I_{out} = \underbrace{\left(-g_{m4}v_X + I_{n4}\right)}_{M_4\text{ 送入}} - \underbrace{i_2}_{M_2\text{ 抽取}}.$$
 
 <!-- diagram: diagram-01.cir -->
 

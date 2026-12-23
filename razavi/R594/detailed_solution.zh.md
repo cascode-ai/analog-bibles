@@ -93,7 +93,7 @@ $$
 
 ### 第 6 步 — 小结与体效应的作用
 
-$$1.44\ \mathrm{V} \;\le\; V_{in,CM} \;\le\; 3.09\ \mathrm{V}\ (\text{i.e. up to } V_{DD} = 3\ \mathrm{V}).$$
+$$1.44\ \mathrm{V} \;\le\; V_{in,CM} \;\le\; 3.09\ \mathrm{V}\ (\text{即最高可达 } V_{DD} = 3\ \mathrm{V}).$$
 
 不计体效应时（各处 $V_{TH} = 0.7$ V）：
 

@@ -2,13 +2,13 @@
 
 ## Reference answer
 
-≈ 34.7°.
+$\Phi_M \approx 34.7^\circ$.
 
-- The output pole scales as $1/C_L$: $|p_2| = 2GB/4 = 0.5\,GB$.
-- The LHP zero, $z_1 = -1/[C_c(R_z - 1/g_{mII})]$, does not depend on $C_L$ and stays at $-2GB$; GB $= g_{mI}/C_c$ is also unchanged.
-- $\Phi_M = 180° - 90° - \arctan(GB/0.5GB) + \arctan(GB/2GB) - \arctan(1/3) = 90° - 63.43° + 26.57° - 18.43° = 34.7°$.
-- (With the pole now below GB, the true unity-gain frequency drops to ≈ 0.64 GB; evaluated there the margin is ≈ 44°. The question asks for the phase at GB.)
+- The output pole scales as $1/C_L$ (with $C_{II} \approx C_L$ and $C_I \ll C_c, C_{II}$): $|p_2| = 2\,GB/4 = 0.5\,GB$, so $p_2 = -0.5\,GB$.
+- The LHP zero set by the fixed nulling resistor, $z_1 = -1/[C_c(R_z - 1/g_{mII})]$, does not depend on $C_L$ and remains at $-2\,GB$; $GB = g_{mI}/C_c$ and the pole at $-3\,GB$ are also unchanged.
+- Evaluating the phase margin at $\omega = GB$ (unity feedback $F = 1$, large dc gain so the dominant pole adds $\approx 90^\circ$ of lag): $\Phi_M = 180^\circ - 90^\circ - \arctan[GB/(0.5\,GB)] + \arctan[GB/(2\,GB)] - \arctan[GB/(3\,GB)] = 90^\circ - 63.43^\circ + 26.57^\circ - 18.43^\circ = 34.7^\circ$.
+- (Because $|p_2| = 0.5\,GB < GB$, the actual unity-gain crossover drops to $\omega_u \approx 0.635\,GB \approx 0.64\,GB$, where the phase margin is $\approx 43.9^\circ \approx 44^\circ$. The problem specifies evaluating the phase at $\omega = GB$.)
 
 ## Grading notes
 
-+2: $p_2$ moved to 0.5GB, zero kept at 2GB (LHP, adds lead), GB unchanged, and a margin of 34–35°. +1: correct reasoning with a slip of a few degrees, or ≈ 44° obtained consistently at the true crossover with the method stated. 0: the zero assumed to move with $p_2$ (gives 71.6° again) but stated as an assumption. −2 (asserted as fact): zero moved together with $p_2$ (cancellation preserved) presented as fact, GB divided by 4, or the LHP zero counted as lag.
++2: $|p_2| = 0.5\,GB$ ($p_2 = -0.5\,GB$), LHP zero kept at $-2\,GB$ (adding phase lead), $GB$ and the $-3\,GB$ pole unchanged, and a phase margin of $34^\circ\text{–}35^\circ$ (exact $34.7^\circ$). +1: correct pole/zero scaling and signs with an arithmetic slip of a few degrees, or $\approx 44^\circ$ ($43^\circ\text{–}45^\circ$) obtained consistently at the true unity-gain crossover ($\omega_u \approx 0.64\,GB$) with that method stated. 0: correct $p_2 = -0.5\,GB$ and $z_1 = -2\,GB$ (LHP, lead) with $GB$ unchanged, but one non-dominant singularity omitted (e.g., omitting the $-3\,GB$ pole to get $\approx 53.1^\circ$, or omitting the LHP zero to get $\approx 8.1^\circ$) or a larger arithmetic slip; or explicitly stating as an assumption that the zero is retuned to track $p_2$ (giving $\approx 71.6^\circ$). −2 (asserted as fact): claiming as fact that the fixed nulling-resistor zero automatically moves with $p_2$ (preserving cancellation), dividing $GB$ by $4$, multiplying $|p_2|$ by $4$ instead of dividing by $4$, or counting the LHP zero as phase lag.

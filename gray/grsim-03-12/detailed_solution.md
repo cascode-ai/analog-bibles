@@ -40,7 +40,7 @@ g_{m1}&=\sqrt{2\mu_nC_{ox}(W/L)I_{D1}}=1.73\ \mathrm{mA/V},&
 \chi&=\frac{\gamma}{2\sqrt{2\phi_f+V_{SB}}}=0.108,&
 g_{mb1}&=\chi g_{m1}=0.186\ \mathrm{mA/V},\\
 g_{m2}&=\frac{I_{C2}}{V_T}=9.80\ \mathrm{mA/V},&
-r_{\pi2}&=\frac{\beta_0}{g_{m2}}=10.2\ \mathrm{k\Omega},&
+r_{\pi2}&=\frac{\beta_F}{g_{m2}}=10.2\ \mathrm{k\Omega},&
 R_s&=R_B\parallel r_{\pi2}=911\ \Omega .
 \end{aligned}
 $$
@@ -50,18 +50,18 @@ $$
 With $\lambda=0$, $M_1$ is a source follower loaded by $R_s$, and its body (grounded) adds $g_{mb1}$ to the source conductance:
 
 $$
-\frac{v_{b2}}{v_i}=\frac{g_{m1}R_s}{1+(g_{m1}+g_{mb1})R_s}=\frac{(1.73)(0.911)}{1+(1.91)(0.911)}=0.574 .
+\frac{v_{b2}}{v_i}=\frac{g_{m1}R_s}{1+(g_{m1}+g_{mb1})R_s}=\frac{(1.727)(0.9108)}{1+(1.913)(0.9108)}=0.5735\approx0.573 .
 $$
 
 Both currents that leave the output node change: $M_1$'s drain current equals its source current $v_{b2}/R_s$, and $Q_2$'s collector current is $g_{m2}v_{b2}$. Both flow through $R_L$:
 
 $$
-\frac{v_o}{v_i}=-R_L\left(\frac1{R_s}+g_{m2}\right)\frac{v_{b2}}{v_i}=-(1\ \mathrm{k\Omega})(1.098+9.80)\ \mathrm{mA/V}\times0.574=-6.25 .
+\frac{v_o}{v_i}=-R_L\left(\frac1{R_s}+g_{m2}\right)\frac{v_{b2}}{v_i}=-(1\ \mathrm{k\Omega})(1.098+9.797)\ \mathrm{mA/V}\times0.5735=-6.25 .
 $$
 
 ### Step 5 — Gain with $\lambda=0.05\ \mathrm{V^{-1}}$, $r_b=100\ \Omega$, $V_A=20$ V
 
-With $V_O$ held at 2 V the currents are unchanged (the dc drop on $r_b$ is only about 0.3 mV); only $V_B$ falls, to $0.743+0.696+\sqrt{2(0.745\ \mathrm{mA})/[(2\ \mathrm{mA/V^2})(1+\lambda V_{DS1})]}=2.28$ V, because $(1+\lambda V_{DS1})=1.063$ raises $M_1$'s current at a given overdrive. The same $g_m$ values therefore apply, now with
+With $V_O$ held at 2 V the currents are nearly unchanged: the dc drop across $r_b$ is only $I_{B2}r_b\approx0.26$ mV, and the Early effect lowers $V_{BE2}$ by only about 1.5–2.5 mV (shifting $I_{C2}$ and $I_{D1}$ by less than 1%). Neglecting this tiny current shift in the hand calculation, $(1+\lambda V_{DS1})=1.063$ reduces $M_1$'s required overdrive to $0.837$ V, so $V_B$ falls to $0.743+0.696+\sqrt{2(0.745\ \mathrm{mA})/[(2\ \mathrm{mA/V^2})(1+\lambda V_{DS1})]}=2.28$ V (or $2.27$ V if the small Early shift in $V_{BE2}$ is included, matching ngspice's $2.268$ V). In the standard first-order hand model, we keep the same $g_m$ and $r_{\pi2}$ values and add
 
 $$
 r_{o1}=\frac1{\lambda I_{D1}}=26.8\ \mathrm{k\Omega},\qquad r_{o2}=\frac{V_A}{I_{C2}}=78.5\ \mathrm{k\Omega},\qquad r_b=100\ \Omega .
@@ -124,7 +124,7 @@ For the second case the models become `lambda=0.05` and `is=1e-16 bf=100 rb=100 
 | $I_{D1}$ | 0.745 mA | 0.742 mA | 0.745 mA | 0.740 mA |
 | $v_o/v_i$ | −6.25 | −6.35 | −5.35 | −5.56 |
 
-The small differences come from SPICE's $V_T=25.9$ mV at 27 °C (higher $g_{m2}$) and, in the second case, from its level-1 definitions $r_{o1}=(1+\lambda V_{DS})/(\lambda I_D)=28.7$ kΩ, $r_{o2}=(V_A+V_{CE})/I_C=84.8$ kΩ and $g_{m1}$ including $(1+\lambda V_{DS})$. Inserting these SPICE values into the nodal equations of Step 5 reproduces −6.35 and −5.56 exactly.
+The small differences come from SPICE's $V_T=25.9$ mV at 27 °C (higher $g_{m2}$) and, in the second case, from the exact device-model definitions: MOSFET level-1 gives $r_{o1}=(1+\lambda V_{DS1})/(\lambda I_{D1})=28.7$ kΩ and $g_{m1}=1.77$ mA/V (including $1+\lambda V_{DS1}$), while BJT Gummel–Poon modulates $I_C$ with $V_{CB}=V_{CE}-V_{BE,\mathrm{int}}$, giving $r_{o2}=(V_A+V_{CB})/I_{C2}=81.9$ kΩ and $r_{\pi2}=10.6$ kΩ. Inserting these SPICE small-signal values into the nodal equations of Step 5 reproduces −6.35 and −5.56 exactly.
 
 ### Step 7 — DC transfer characteristic
 

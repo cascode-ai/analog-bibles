@@ -4,7 +4,7 @@
 
 $V_X = V_Y \approx 1.54$ V.
 - X and Y drive the gates of $M_5$ and $M_6$, whose sources (and bulks) are at $V_{DD}$ and which must carry the 1 mA set by $M_7$, $M_8$.
-- $|V_{GS5}| = |V_{TH}| + \sqrt{\dfrac{2I_D}{\mu_pC_{ox}(W/L)_5}} = 0.8 + \sqrt{\dfrac{2(1\ \mathrm{mA})}{(38.4\ \mu\mathrm{A/V^2})(120)}} = 0.8 + 0.659 = 1.459$ V (no body effect; λ neglected for the bias).
+- $|V_{GS5}| = |V_{TH}| + \sqrt{\dfrac{2I_D}{\mu_pC_{ox}(W/L)_5}} = 0.8 + \sqrt{\dfrac{2(1\ \mathrm{mA})}{(38.4\ \mu\mathrm{A/V^2})(120)}} = 0.8 + 0.659 = 1.459$ V (no body effect; $\lambda$ neglected for the bias).
 - $V_X = V_Y = V_{DD} - |V_{GS5}| \approx 3 - 1.46 = 1.54$ V.
 
 ## Grading notes

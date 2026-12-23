@@ -4,7 +4,7 @@
 
 ### Step 1 — Why X and Y stay (almost) fixed during slewing
 
-$M_5$ with $C_C$ from gate to drain is a Miller integrator: $C_C$ closes a local negative-feedback loop around the inverting second stage, and $V_X$ only has to change by the small amount needed to adjust $M_5$'s current, which changes only modestly (Step 4). So $dV_X/dt$ is negligible next to the output's volts per nanosecond. X has no other capacitance, so every bit of current imbalance at X must pass through $C_C$; the same holds for Y. The current through $C_C$ from the output to X is then
+$M_5$ with $C_C$ from gate to drain is a Miller integrator: $C_C$ closes a local negative-feedback loop around the inverting second stage, and $V_X$ only shifts slightly to set $M_5$'s steady slewing current (which changes modestly from its 1-mA bias; Step 4), remaining nearly constant during the linear ramp. Hence $|dV_X/dt| \ll |dV_{out1}/dt|$. Neglecting transistor parasitic capacitances at X, every bit of current imbalance at X must pass through $C_C$; the same holds for Y. The current through $C_C$ from the output to X is then
 
 $$i_{C1} = C_C\frac{d(V_{out1} - V_X)}{dt} \approx C_C\frac{dV_{out1}}{dt}.$$
 
@@ -37,26 +37,26 @@ For the opposite input polarity the two sides swap. Each $C_C$ is charged only b
 
 Per output:
 
-$$SR = \frac{I_{SS}/2}{C_C} = \frac{0.125\ \mathrm{mA}}{0.9\ \mathrm{pF}} = 0.139\times10^9\ \mathrm{V/s} = 0.139\ \mathrm{V/ns} \approx 139\ \mathrm{V/\mu s}.$$
+$$SR = \frac{I_{SS}/2}{C_C} = \frac{0.125\ \mathrm{mA}}{0.9\ \mathrm{pF}} \approx 0.139\times10^9\ \mathrm{V/s} = 0.139\ \mathrm{V/ns} = 139\ \mathrm{V/\mu s}.$$
 
-The outputs move in opposite directions, so the differential output slews twice as fast:
+The outputs move in opposite directions, so the differential output $V_{out1} - V_{out2}$ slews twice as fast:
 
-$$SR_{diff} = 2\times0.139\ \mathrm{V/ns} = 0.278\ \mathrm{V/ns} \approx 278\ \mathrm{V/\mu s} \;\left(= \frac{I_{SS}}{C_C}\right).$$
+$$SR_{diff} = 2\cdot SR = \frac{I_{SS}}{C_C} = \frac{0.25\ \mathrm{mA}}{0.9\ \mathrm{pF}} \approx 0.278\ \mathrm{V/ns} = 278\ \mathrm{V/\mu s}.$$
 
 ### Step 4 — Is the output stage fast enough?
 
-While an output ramps at $SR = 0.139$ V/ns, the second stage must supply the current for $C_L$ and $C_C$:
+While an output ramps at $SR \approx 0.139$ V/ns (unrounded $0.1389$ V/ns), the second stage must supply the current for $C_L$ and $C_C$:
 
 $$
 \begin{aligned}
-C_L\cdot SR &= (1\ \mathrm{pF})(0.139\ \mathrm{V/ns}) = 0.139\ \mathrm{mA},\\
-C_C\cdot SR &= (0.9\ \mathrm{pF})(0.139\ \mathrm{V/ns}) = 0.125\ \mathrm{mA}\ (= I_{SS}/2),\\
-\text{total} &= 0.264\ \mathrm{mA}.
+C_L\cdot SR &= (1\ \mathrm{pF})(0.1389\ \mathrm{V/ns}) \approx 0.139\ \mathrm{mA},\\
+C_C\cdot SR &= \frac{I_{SS}}{2} = 0.125\ \mathrm{mA},\\
+\text{total} &\approx 0.264\ \mathrm{mA}.
 \end{aligned}
 $$
 
-- **Rising output** ($V_{out1}$): $M_5$ carries $1 + 0.264 = 1.26$ mA while $M_7$ sinks 1 mA; its gate (X) falls slightly to provide this.
-- **Falling output** ($V_{out2}$): $M_6$ reduces its current to $1 - 0.264 = 0.74$ mA while $M_8$ keeps sinking 1 mA, so $M_6$ stays on. (The output stage alone could pull an output down at up to $1\ \mathrm{mA}/(C_L + C_C) = 0.53$ V/ns.)
+- **Rising output** ($V_{out1}$): $M_5$ carries $1 + 0.264 = 1.264\ \mathrm{mA} \approx 1.26$ mA while $M_7$ sinks 1 mA; its gate (X) falls slightly to provide this.
+- **Falling output** ($V_{out2}$): $M_6$ reduces its current to $1 - 0.264 = 0.736\ \mathrm{mA} \approx 0.74$ mA while $M_8$ keeps sinking 1 mA, so $M_6$ stays on. (The output stage alone could pull an output down at up to $1\ \mathrm{mA}/(C_L + C_C) \approx 0.53$ V/ns.)
 
 So the slew rate is set by the first stage and $C_C$.
 

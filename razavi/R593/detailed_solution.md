@@ -66,7 +66,7 @@ The higher output is pinned at this plateau, and since the differential pair sti
 
 $$V_{out1} = V_{out2} = V_{REF} + V_{TH} + \sqrt{I_S/\beta} = V_{REF} + V_{GS}(I_S/2),$$
 
-while the plateau is $V_{REF} + V_{GS}(I_S)$. The crossing sits slightly below the upper plateau, by $(\sqrt2 - 1)\sqrt{I_S/\beta} \approx 0.41$ times the follower overdrive at $I_S/2$: outputs crossing just below the top, one output staying high while the other carries the swing, exactly as in [Fig. 2]. In short, the shared source node follows the higher gate, so the loop regulates the higher output and never sees the lower one.
+while the plateau is $V_{REF} + V_{GS}(I_S)$. The crossing sits slightly below the upper plateau, by $(\sqrt{2} - 1)\sqrt{I_S/\beta} \approx 0.41\,V_{ov}(I_S/2)$ (about $41\%$ of the follower overdrive at $I_S/2$): outputs crossing just below the top, one output staying high while the other carries the swing, exactly as in [Fig. 2]. In short, the shared source node follows the higher gate, so the loop regulates the higher output and never sees the lower one.
 
 ### Step 5 — Why a well-designed CMFB gives [Fig. 1]
 
