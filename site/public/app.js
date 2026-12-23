@@ -121,8 +121,7 @@ const STRINGS = {
     copiedMarkdown: "Question Markdown copied.",
     copyFormula: "Copy formula LaTeX",
     copyFailed: "Could not copy the formula.",
-    downloadImage: "Download original",
-    downloadFailed: "Could not download this image.",
+    markdownCopyFailed: "Could not copy the question.",
     unreviewed: "Unreviewed",
     reviewed: "Reviewed",
     reviewer: (name) => `Reviewer: ${name}`,
@@ -277,8 +276,7 @@ const STRINGS = {
     copiedMarkdown: "题目 Markdown 已复制。",
     copyFormula: "复制公式 LaTeX",
     copyFailed: "公式复制失败。",
-    downloadImage: "下载原图",
-    downloadFailed: "图片下载失败。",
+    markdownCopyFailed: "题目复制失败。",
     unreviewed: "未审核",
     reviewed: "已审核",
     reviewer: (name) => `审核人: ${name}`,
@@ -1651,7 +1649,7 @@ function withDiagrams(q, text) {
     const caption = q.diags[name];
     return `<figure class="diagram">
       <a class="pic" href="${src}" data-zoom="${src}"><img src="${src}" alt="${esc(caption || name)}" loading="lazy"></a>
-      <figcaption class="pic-label-row">${caption ? `<span class="pic-label">${esc(caption)}</span>` : ""}${imageDownloadButton(src)}</figcaption>
+      ${caption ? `<figcaption class="pic-label-row"><span class="pic-label">${esc(caption)}</span></figcaption>` : ""}
     </figure>`;
   });
 }
@@ -2062,11 +2060,7 @@ function render(from) {
 function picture(q, file, label) {
   const src = asset(q, file);
   const size = q.figSizes?.[q.figs.indexOf(file)];
-  return `<div><a class="pic" href="${src}" data-zoom="${src}"><img src="${src}"${size ? ` style="--w:${size[0]}px;--r:${(size[0] / size[1]).toFixed(3)}"` : ""} alt="${esc(label)}" ${state.focus && /^figure-0*1\./.test(file) ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'}></a><div class="pic-label-row"><span class="pic-label">${esc(label)}</span>${imageDownloadButton(src)}</div></div>`;
-}
-
-function imageDownloadButton(src) {
-  return `<button type="button" class="image-download" data-download-image="${src}"><span aria-hidden="true">↓</span>${t("downloadImage")}</button>`;
+  return `<div><a class="pic" href="${src}" data-zoom="${src}"><img src="${src}"${size ? ` style="--w:${size[0]}px;--r:${(size[0] / size[1]).toFixed(3)}"` : ""} alt="${esc(label)}" ${state.focus && /^figure-0*1\./.test(file) ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'}></a><div class="pic-label-row"><span class="pic-label">${esc(label)}</span></div></div>`;
 }
 
 // ---------- inline image reading ----------
@@ -2520,7 +2514,7 @@ async function copyQuestionMarkdown(content) {
     await copyText(exportMarkdown(content.q, content));
     notify(t("copiedMarkdown"));
   } catch {
-    notify(t("downloadFailed"), true);
+    notify(t("markdownCopyFailed"), true);
   }
 }
 
@@ -2586,16 +2580,6 @@ function downloadFile(url, filename) {
   document.body.append(link);
   link.click();
   link.remove();
-}
-
-function downloadImage(url) {
-  try {
-    const absolute = new URL(url, location.href);
-    const name = decodeURIComponent(absolute.pathname.split("/").pop() || "image");
-    downloadFile(absolute.href, name);
-  } catch {
-    notify(t("downloadFailed"), true);
-  }
 }
 
 function printQuestion(card) {
@@ -2847,9 +2831,6 @@ document.addEventListener("click", async (event) => {
     } finally {
       target.disabled = false;
     }
-  } else if (target.dataset.downloadImage) {
-    event.preventDefault();
-    downloadImage(target.dataset.downloadImage);
   } else if (target.id === "clear-search-filters" || target.id === "search-all") {
     Object.assign(state, { scope: "all", chapter: "", level: "all", reviewedOnly: false, labsOnly: false });
     refilter();
@@ -2947,7 +2928,7 @@ document.addEventListener("keydown", (event) => {
     return;
   }
   if (event.target.closest(".solution-tools, .export-menu, .formula-copy-button, #chapter-select-control") && ["Enter", " "].includes(event.key)) return;
-  if (event.target.closest(".image-view, .image-download") && ["Enter", " "].includes(event.key)) return;
+  if (event.target.closest(".image-view") && ["Enter", " "].includes(event.key)) return;
   if (event.target.closest("#search-results") && ["Enter", " "].includes(event.key)) return;
   if (event.key === "Escape") {
     $("zoom").hidden = true;

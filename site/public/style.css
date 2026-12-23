@@ -218,21 +218,20 @@ button { font: inherit; color: inherit; }
 .pic img { display: block; max-width: 100%; max-height: 520px; margin: 0 auto; }
 .pic-label { color: var(--muted); font-size: 12px; margin-top: 2px; }
 
-/* Keep figure actions beside their captions and equation actions beside the math. */
+/* Keep equation actions beside the math. */
 .pic-label-row { display: flex; align-items: center; gap: 8px; margin-block-start: 4px; text-align: start; }
-.image-download, .export-menu > summary, .formula-copy-button {
+.export-menu > summary, .formula-copy-button {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   min-height: 28px; padding: 2px 8px; border: 1px solid var(--border);
   border-radius: 5px; background: var(--surface-raised); color: var(--accent);
   font: 500 12px/1.35 var(--font-body); white-space: nowrap;
 }
-.image-download, .export-menu > summary, .formula-copy-button { cursor: pointer; }
-.image-download { margin-inline-start: auto; }
-.image-download:hover, .export-menu > summary:hover, .export-menu[open] > summary,
+.export-menu > summary, .formula-copy-button { cursor: pointer; }
+.export-menu > summary:hover, .export-menu[open] > summary,
 .formula-copy-button:hover, .formula-copy-button:focus-visible {
   border-color: var(--border-strong); background: var(--accent-soft);
 }
-.image-download:focus-visible, .export-menu > summary:focus-visible, .formula-copy-button:focus-visible {
+.export-menu > summary:focus-visible, .formula-copy-button:focus-visible {
   outline: 2px solid var(--accent); outline-offset: 2px;
 }
 .formula-copy-button {
@@ -292,7 +291,7 @@ button { font: inherit; color: inherit; }
 .toast.err { color: var(--issue); }
 
 @media (max-width: 600px) {
-  .image-download, .export-menu > summary { min-height: 34px; }
+  .export-menu > summary { min-height: 34px; }
   .formula-copy-button { inline-size: 24px; min-block-size: 24px; }
   .export-menu-items { inset-inline-end: -4px; }
 }
@@ -302,7 +301,7 @@ button { font: inherit; color: inherit; }
   :root, :root[data-theme="dark"] { color-scheme: light; --bg: #fff; --surface: #fff; --surface-raised: #fff; --text: #111; --muted: #555; --border: #bbb; --accent: #234f68; }
   body { background: #fff; color: #111; font-size: 11pt; }
   .top, .sidebar-shell, .toolbar, .export-menu,
-  .solution-tabs, .solution-tools, .feedback-open, .image-download, .toast, .pane-resizer { display: none !important; }
+  .solution-tabs, .solution-tools, .feedback-open, .toast, .pane-resizer { display: none !important; }
   .layout { display: block; max-width: none; margin: 0; padding: 0; }
   .main, .item, .reader, .reader .cols, .reader .panel, .solution-panel { display: block !important; height: auto !important; max-height: none !important; overflow: visible !important; }
   .item { padding: 0; border: 0; background: #fff; }
@@ -1232,7 +1231,7 @@ figure.diagram .pic { box-shadow: none; }
 
 /* Shared surfaces and states for reader actions. */
 :is(.top-actions button, .toolbar .steps button, .btn, .export-menu > summary,
-  .image-download, .formula-copy-button, .solution-tools button, .step-menu > summary,
+  .formula-copy-button, .solution-tools button, .step-menu > summary,
   .dialog-close),
 #sidebar-toggle {
   border: 1px solid var(--button-border, var(--control-border));
@@ -1243,7 +1242,7 @@ figure.diagram .pic { box-shadow: none; }
 }
 
 :is(.top-actions button, .toolbar .steps button, .btn, .export-menu > summary,
-  .image-download, .formula-copy-button, .solution-tools button, .step-menu > summary,
+  .formula-copy-button, .solution-tools button, .step-menu > summary,
   .dialog-close):hover:not(:disabled),
 #sidebar-toggle:hover {
   border-color: var(--control-border-hover);
@@ -1257,7 +1256,7 @@ figure.diagram .pic { box-shadow: none; }
 }
 
 :is(.top-actions button, .toolbar .steps button, .btn, .export-menu > summary,
-  .image-download, .formula-copy-button, .solution-tools button, .step-menu > summary,
+  .formula-copy-button, .solution-tools button, .step-menu > summary,
   .dialog-close):focus-visible,
 #sidebar-toggle:focus-visible,
 :is(.search, .chapter-picker select, .steps #goto):focus-visible {
@@ -1328,10 +1327,10 @@ figure.diagram .pic { box-shadow: none; }
 .row:hover { background: var(--control-fill-hover); }
 .row.on { box-shadow: inset 3px 0 var(--accent); }
 
-.export-menu > summary, .image-download { min-height: 32px; }
+.export-menu > summary { min-height: 32px; }
 
 @media (max-width: 600px) {
-  .export-menu > summary, .image-download { min-height: 36px; }
+  .export-menu > summary { min-height: 36px; }
 }
 
 /* ---------------------------------------------------------------------------
@@ -1402,8 +1401,8 @@ figure.diagram .pic { box-shadow: none; }
 .reader-context { box-shadow: none; }
 .solution-content .md .katex-display,
 .question-panel .md .katex-display { border: 0; border-radius: 8px; }
-.pic, .image-download, .export-menu > summary { box-shadow: none; }
-.export-menu > summary, .image-download, .formula-copy-button { background: transparent; }
+.pic, .export-menu > summary { box-shadow: none; }
+.export-menu > summary, .formula-copy-button { background: transparent; }
 @media print { .book-bar { display: none; } }
 
 /* Study mode uses the same answer pane and keeps hidden content out of print. */
@@ -1492,18 +1491,18 @@ body { background-image: var(--grain); }
 
 /* Buttons: plain ink. Lift, shadow and a darker ground arrive on hover. */
 :is(.btn, .toolbar .steps button, .export-menu > summary, .top-actions :is(button, a), .solution-tools button,
-  .step-menu > summary, .dialog-close, #sidebar-toggle, .image-download) {
+  .step-menu > summary, .dialog-close, #sidebar-toggle) {
   cursor: pointer;
   translate: var(--pull-x, 0px) calc(var(--pull-y, 0px) + var(--lift, 0px));
   transition: translate .15s ease-out, background-color .15s ease-out, box-shadow .15s ease-out, color .15s ease-out;
 }
-.export-menu > summary, .image-download, .step-menu > summary { border-color: transparent; border-radius: 6px; }
+.export-menu > summary, .step-menu > summary { border-color: transparent; border-radius: 6px; }
 .top-actions :is(.theme-toggle, .keyboard-help, .lang-switch) { border-color: transparent; background: transparent; color: var(--muted); }
 .solution-tools button:hover { transform: none; }
 :is(.btn, .toolbar .steps button, .export-menu > summary, .top-actions button, .solution-tools button)[data-springing] { transition: translate .55s var(--spring), background-color .15s ease-out, box-shadow .15s ease-out, color .15s ease-out; }
 @media (hover: hover) and (pointer: fine) {
   :is(.btn, .toolbar .btn, .toolbar .steps button, .toolbar .steps :is(#prev, #next), .export-menu > summary, .top-actions button, .solution-tools button,
-    .step-menu > summary, .dialog-close, #sidebar-toggle, .image-download):hover:not(:disabled) {
+    .step-menu > summary, .dialog-close, #sidebar-toggle):hover:not(:disabled) {
     --lift: -2px;
     border-color: transparent;
     background-color: color-mix(in srgb, var(--hover-ground, var(--bg)), #000 8%);
@@ -1645,7 +1644,6 @@ html[data-turn="previous"]::view-transition-new(question-card) { z-index: 1; ani
 .question-sheet .image-view { padding-top: 0; }
 .question-sheet .image-controls { top: 2px; z-index: 1; padding-inline: 6px; border-radius: 4px; background: var(--card, var(--surface)); }
 .question-sheet .pic-label-row { justify-content: center; margin-block-start: 2px; }
-.question-sheet .image-download { margin-inline-start: 0; min-height: 24px; padding-block: 0; }
 @media print { .question-sheet { display: block; } .question-sheet .pics img { width: auto; max-width: 100%; max-height: 520px; } }
 
 /* One row instead of two: with enough width the reading controls sit in the
