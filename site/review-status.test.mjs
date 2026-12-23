@@ -56,7 +56,7 @@ test("added/removed files and missing core content invalidate approval", (t) => 
   assert.equal(evaluateReview({ ...approved, hashes: missing }, missing).status, "UNREVIEWED");
 });
 
-test("the published log names every reviewer with time and never includes an email address", (t) => {
+test("the published log names the last three reviewers once each and never includes an email address", (t) => {
   const { root, write, hashes, approved } = fixture(t);
   const at = "2026-11-19T00:00Z";
   const log = (names, history) => reviewLog({ ...approved, humanApproval: { ...approved.humanApproval, ...names }, ...(history && { history }) });
@@ -66,7 +66,10 @@ test("the published log names every reviewer with time and never includes an ema
   assert.deepEqual(log({ reviewer: "Zhishuai Zhang" }, [
     { reviewer: "local-audit-human-reviewer", approvedAt: "2026-11-01T08:30:15.123Z" },
     { reviewer: "local-admin@example.invalid (local-developer)", agent: "Model [max]", approvedAt: "2026-11-10T09:00:00Z" },
-  ]), [{ by: "Zhishuai Zhang", at }, { by: "Mengmeng Luo", ai: "Model [max]", at: "2026-11-10T09:00Z" }, { by: "Mengmeng Luo", at: "2026-11-01T08:30Z" }]);
+  ]), [{ by: "Zhishuai Zhang", at }, { by: "Mengmeng Luo", ai: "Model [max]", at: "2026-11-10T09:00Z" }]);
+  const past = (reviewer, day) => ({ reviewer, approvedAt: `2026-11-${day}T00:00:00Z` });
+  assert.deepEqual(log({ reviewer: "A" }, [past("D", "01"), past("C", "02"), past("A", "03"), past("B", "04"), past("C", "05")]).map(({ by, at }) => [by, at]),
+    [["A", at], ["C", "2026-11-05T00:00Z"], ["B", "2026-11-04T00:00Z"]]);
   write({ R001: approved });
   assert.deepEqual(scanReviews(root).questions.get("R001").log, [{ by: "test-human", at }]);
   for (const change of [{ status: "IN_REVIEW" }, { hashes: {} }]) {
