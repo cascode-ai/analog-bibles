@@ -84,6 +84,8 @@ for (const book of books) {
         // The question text, for the search box.
         t: fs.readFileSync(path.join(dir, "instruction.md"), "utf8"),
         figs: files.filter((f) => f.startsWith("figure-")),
+        // Pixel sizes of those figures, so the page can lay them out before they load.
+        ...figureSizes(dir, files.filter((f) => f.startsWith("figure-"))),
         refs: files.filter((f) => f.startsWith("reference-")),
         // A worked, step-by-step solution, where one has been written.
         sol: files.includes("detailed_solution.md") ? 1 : 0,
@@ -102,6 +104,14 @@ for (const book of books) {
   }
 }
 console.log(mathCheck.finish());
+// Width and height from each PNG's header; nothing for a question without figures.
+function figureSizes(dir, figures) {
+  if (!figures.length) return {};
+  return { figSizes: figures.map((name) => {
+    const png = fs.readFileSync(path.join(dir, name));
+    return png.toString("latin1", 1, 4) === "PNG" ? [png.readUInt32BE(16), png.readUInt32BE(20)] : null;
+  }) };
+}
 // Textbook order: book, chapter, then the problems in the order the book has
 // them (numbered ids), each chapter's simulation problems after its others.
 const bookOrder = Object.fromEntries(books.map((b, i) => [b, i]));
