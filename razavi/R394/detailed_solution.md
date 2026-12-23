@@ -68,22 +68,24 @@ $$
 
 The input-side factors are **identical**; only the load on the output node differs: $R_F$ in series with $R_S\parallel(1/g_{m1})$ in the true loop, $R_F + R_S$ in the estimate. Since $R_S\parallel(1/g_{m1}) < R_S$, the true load is heavier and $T < g_{21}A_{v,open}$.
 
-**Numerical example** (illustrative): all resistors 2 kΩ, $g_{m1} = 4.5$ mS, $g_{m2} = 2.8$ mS, so $g_{m1}R_S = 9$ and $R_p = 2\ \mathrm{k}\Omega/10 = 200\ \Omega$:
+**Numerical example** (illustrative): all resistors $2\ \mathrm{k}\Omega$, $g_{m1} = 4.5\ \mathrm{mS}$, $g_{m2} = 2.8\ \mathrm{mS}$, so $g_{m1}R_S = 9$ and $R_p = 2\ \mathrm{k}\Omega/10 = 200\ \Omega$:
 
 $$
 \begin{aligned}
-T &= \frac{(4.5\ \mathrm{m})(2.8\ \mathrm{m})(2\ \mathrm{k})(2\ \mathrm{k})(2\ \mathrm{k})}{2\ \mathrm{k} + 2\ \mathrm{k} + 2\ \mathrm{k} + 9\,(4\ \mathrm{k})} = \frac{100\,800}{42\,000} = 2.4,\\
-g_{21}A_{v,open} &= (2.8\ \mathrm{m})(2\ \mathrm{k})\,(2\ \mathrm{k}\parallel4\ \mathrm{k})\,\frac{9}{4\ \mathrm{k} + 18\ \mathrm{k}} = 5.6\times1333\times4.09\times10^{-4} = 3.05 .
+T &= \frac{(4.5\ \mathrm{mS})(2.8\ \mathrm{mS})(2\ \mathrm{k}\Omega)^3}{2\ \mathrm{k}\Omega + 2\ \mathrm{k}\Omega + 2\ \mathrm{k}\Omega + 9\,(4\ \mathrm{k}\Omega)} = \frac{100.8\ \mathrm{k}\Omega}{42\ \mathrm{k}\Omega} = 2.4,\\
+g_{21}A_{v,open} &= (2.8\ \mathrm{mS})(2\ \mathrm{k}\Omega)\,(2\ \mathrm{k}\Omega\parallel 4\ \mathrm{k}\Omega)\,\frac{9}{4\ \mathrm{k}\Omega + 18\ \mathrm{k}\Omega} = 5.6\times\frac{4}{3}\ \mathrm{k}\Omega\times\frac{9}{22\ \mathrm{k}\Omega} = \frac{168}{55} \approx 3.05 .
 \end{aligned}
 $$
 
-The two-port estimate is about 25 % too high here.
+The two-port estimate is $(3.0545 - 2.4)/2.4 \approx 27\%$ too high here.
 
 ### Step 6 — Why the two results differ
 
 - **Breaking at a gate is exact:** replacing the gate's connection to X by a test source changes no impedance, so $T$ is the true return ratio.
-- **The two-port method treats the feedback network as unilateral:** its load on the output, $g_{11} = 1/(R_F + R_S)$, is computed with the S-side port **open** (no current into the source of $M_1$), and its reverse transmission $g_{12}$ is neglected.
-- **In reality** S is terminated by $1/g_{m1}$ in parallel with $R_S$, so $R_F$ draws more current from the output and the signal at S also propagates back through $R_F$, lowering the output voltage for a given $M_2$ current.
+- **The two-port method treats the feedback network as unilateral ($g_{12} = 0$):** modeling the $(R_F, R_S)$ feedback network with port 1 at $V_{out}$ and port 2 at S gives $I_1 = g_{11}v_{out} + g_{12}I_2$ and $v_S = g_{21}v_{out} + g_{22}I_2$, where $g_{11} = 1/(R_F + R_S)$, $g_{21} = R_S/(R_F + R_S)$, $g_{22} = R_F\parallel R_S$, and $g_{12} = -R_S/(R_F + R_S)$. Its load on the output, $g_{11} = 1/(R_F + R_S)$, is computed with the S-side port **open** (disconnecting $M_1$'s source so $I_2 = 0$, while $R_F$ remains in series with $R_S$), and its reverse transmission $g_{12}$ is neglected.
+- **Why the input side stays exact while the output side does not:** with $V_{in} = 0$, $M_1$ enforces $I_2 = -g_{m1}v_S$. Substituting this into the port-2 equation gives $v_S/v_{out} = g_{21}/(1 + g_{m1}g_{22}) = R_S/(R_F + R_S + g_{m1}R_FR_S)$, which does not depend on $g_{12}$. Substituting $I_2 = -g_{m1}v_S$ into the port-1 equation, however, gives the true admittance loading $V_{out}$:
+  $$\frac{I_1}{v_{out}} = g_{11} - \frac{g_{12}g_{21}g_{m1}}{1 + g_{m1}g_{22}} = \frac{1}{R_F + R_S\parallel(1/g_{m1})}.$$
+  Setting $g_{12} = 0$ drops the second term, reducing the output load to $1/g_{11} = R_F + R_S$ and yielding $g_{21}A_{v,open}$ identically. Physically, the S-side port of the feedback network is terminated by $M_1$'s source ($1/g_{m1}$), placing $1/g_{m1}$ in parallel with $R_S$; hence $R_F$ draws more current from $V_{out}$ (equivalently, the source current of $M_1$ propagates back through $R_F$ to $V_{out}$), lowering $|v_{out}|$ for a given $M_2$ current.
 - **Not the cause:** the forward amplifier is unilateral ($\lambda = 0$, no $C_{GD}$) and $\gamma = 0$; the discrepancy comes entirely from the bilateral feedback network.
 
 ### Result
@@ -94,9 +96,9 @@ whereas
 
 $$g_{21}A_{v,open} = g_{m2}R_{D1}\left[R_{D2}\parallel(R_F + R_S)\right]\frac{g_{m1}R_S}{R_F + R_S + g_{m1}R_FR_S}.$$
 
-The input-side factors are the same; the output loading differs: the true loop sees $R_F + R_S\parallel(1/g_{m1})$, the two-port estimate $R_F + R_S$. Hence $T < g_{21}A_{v,open}$ (e.g. 2.4 versus 3.0 for all resistors 2 kΩ, $g_{m1} = 4.5$ mS, $g_{m2} = 2.8$ mS). The two-port method computes the feedback network's loading with its $M_1$-side port open and neglects its reverse transmission $g_{12}$; breaking the loop at a gate gives the exact return ratio.
+The input-side factors are the same; the output loading differs: the true loop sees $R_F + R_S\parallel(1/g_{m1})$, the two-port estimate $R_F + R_S$. Hence $T < g_{21}A_{v,open}$ (e.g., $2.4$ versus $168/55 \approx 3.05$ for all resistors $2\ \mathrm{k}\Omega$, $g_{m1} = 4.5\ \mathrm{mS}$, $g_{m2} = 2.8\ \mathrm{mS}$). The two-port method computes the feedback network's loading with its $M_1$-side port open and neglects its reverse transmission $g_{12}$; breaking the loop at a gate gives the exact return ratio.
 
-**Common mistake.** Claiming that the two results are identical. They agree only when $1/g_{m1} \gg R_S$ or when $R_F$ is large enough that the output loading is unimportant.
+**Common mistake.** Claiming that the two results are identical. They agree only when $1/g_{m1} \gg R_S$, $R_F \gg R_S$, or $R_F \gg R_{D2}$ (so the output loading difference becomes negligible).
 
 **Common mistake.** Attributing the difference to channel-length modulation or body effect, both zero here.
 

@@ -2,9 +2,12 @@
 
 ## Reference answer
 
-$t_r \approx 2.2\,T_0 \approx 58$ ns (zero-value $T_0 = 26.2$ ns; an exact calculation gives ≈ 49 ns).
+$t_r \approx 2.2\,T_0 \approx 58\ \mathrm{ns}$ (zero-value time constant $T_0 = 26.2\ \mathrm{ns}$, $f_{-3\mathrm{dB}} \approx 6.08\ \mathrm{MHz}$; an exact three-pole calculation gives $t_r \approx 49\ \mathrm{ns}$).
 
-- Gain −39.1. Waveform: $v_o(t) \approx -39.1\ \mathrm{mV}(1 - e^{-t/26\ \mathrm{ns}})$: ≈ −20 mV at 20 ns, −34 mV at 50 ns, −38.6 mV at 100 ns, settled at −39.1 mV by ≈ 150 ns and flat to 300 ns.
+- **Gain:** $A_0 = -\alpha g_m R_L \frac{r_\pi}{R_S + r_\pi} = -39.1$.
+- **Output waveform (1-mV step):** Single-pole approximation $v_o(t) \approx -39.1\ \mathrm{mV}\,(1 - e^{-t/26.2\ \mathrm{ns}})$ gives $-20.9\ \mathrm{mV}$ at $20\ \mathrm{ns}$, $-33.3\ \mathrm{mV}$ at $50\ \mathrm{ns}$, $-38.2\ \mathrm{mV}$ at $100\ \mathrm{ns}$, and $-39.0\ \mathrm{mV}$ at $150\ \mathrm{ns}$ (exact three-pole response: $-19.6\ \mathrm{mV}$, $-34.2\ \mathrm{mV}$, $-38.6\ \mathrm{mV}$, and $-39.0\ \mathrm{mV}$ at the same times); it settles within $1\%$ of $-39.1\ \mathrm{mV}$ after $\approx 120\ \mathrm{ns}$ (exact $\approx 105\ \mathrm{ns}$), is effectively settled at $-39.1\ \mathrm{mV}$ by $\approx 150\ \mathrm{ns}$, and remains flat to $300\ \mathrm{ns}$.
+
+![Output voltage over 0 to 300 ns, falling to −39.1 mV within about 150 ns, single-pole and exact responses](/q/G235/solution-waveform.svg)
 
 ## Grading notes
 

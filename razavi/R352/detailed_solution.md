@@ -68,7 +68,7 @@ $$
 
 ### Step 5 — Effect of removing the capacitors
 
-With the capacitors in place, the mirror gate lines are ac-grounded at the frequencies of interest, so the noise of $M_4$ and $M_0$ is filtered out and each mirror contributes only the noise of its output device. Removing the capacitors adds $\overline{V_{n4}^2}$ and $\overline{V_{n0}^2}$: for equal device areas this **doubles** each mirror's contribution, and the input-referred current now also contains $M_0$'s noise. (If the body effect of $M_1$ were kept, the signal transconductance would become $g_{m1} + g_{mb1}$, and the output noise currents in the voltage result would be divided by $(g_{m1} + g_{mb1})^2$ instead of $g_{m1}^2$; the problem says to neglect it.)
+With the capacitors in place, the mirror gate lines are ac-grounded at the frequencies of interest, so the noise of $M_4$ and $M_0$ is filtered out and each mirror contributes only the noise of its output device. Removing the capacitors adds $\overline{V_{n4}^2}$ and $\overline{V_{n0}^2}$: for equal device areas this **doubles** each mirror's contribution, and the input-referred current now also contains $M_0$'s noise. (If the body effect of $M_1$ were kept, the signal transconductance would become $g_{m1} + g_{mb1}$, and the output short-circuit noise current PSD in $\overline{V_{n,in}^2}$ would be divided by $(g_{m1} + g_{mb1})^2$ instead of $g_{m1}^2$, multiplying both terms of $\overline{V_{n,in}^2}$ by $g_{m1}^2/(g_{m1} + g_{mb1})^2$; the problem says to neglect it.)
 
 ### Result
 

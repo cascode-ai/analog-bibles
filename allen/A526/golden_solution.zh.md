@@ -1,6 +1,10 @@
-最大转换速率 ≈ 0.78 × 10⁶ 次采样/s（转换时间 ≈ 1.28 µs）；压摆率不构成限制。
+最大转换速率 $\approx 0.78 \times 10^6\ \mathrm{samples/s}$（$0.781\ \mathrm{MS/s}$；转换时间 $T \approx 1.281\ \mu\mathrm{s} \approx 1.28\ \mu\mathrm{s}$）；压摆率不构成限制。
 
-- 最坏情况：输入距某个抽头只有 0.5 LSB，$|V^*_{in} - V_i| = \tfrac12 \cdot V_{REF}/2^6 = 5/128 = 39.1$ mV。
-- 从初始状态 0 V 开始的单极点阶跃响应：$v_{out}(t) = A_0(1 - e^{-\omega_p t})(V^*_{in} - V_i) = 10^4 \times 0.0391\,(1 - e^{-10^3 t})$（比较器输出被限幅在 1 V）。
-- 到达一半（0.5 V）：$1 - e^{-10^3T} = 0.5/390.6 = 0.00128$，因此 $T = -10^{-3}\ln(1 - 0.00128) = 1.281$ µs。速率 $= 1/T \approx 0.781$ MS/s。
-- 压摆率检查：该响应的最大斜率为 $A_0\omega_p(V^*_{in} - V_i) = 3.9 \times 10^5$ V/s = 0.39 V/µs < 3 V/µs（等价地，3 V/µs × 1.28 µs = 3.8 V ≫ 0.5 V），因此响应不受压摆率限制。
+- 最坏情况：在 [图 1] 中，采样输入 $v^*_{in}$ 接比较器同相端（`+`），理想电阻梯抽头 $V_i$ 接反相端（`−`），相邻抽头间隔 $1\ \mathrm{LSB} = V_{REF}/2^6 = 5\ \mathrm{V}/64 = 78.125\ \mathrm{mV}$。最小过驱动出现在输入位于相邻抽头正中（距抽头 $0.5\ \mathrm{LSB}$）时：$|v^*_{in} - V_i| = \tfrac12\cdot V_{REF}/2^6 = 5\ \mathrm{V}/128 = 39.0625\ \mathrm{mV} \approx 39.1\ \mathrm{mV}$。
+- 从初始状态 $0\ \mathrm{V}$ 开始的单极点阶跃响应（$1\ \mathrm{V} \to 0\ \mathrm{V}$ 对称）：$v_{out}(t) = A_0(1 - e^{-\omega_p t})(v^*_{in} - V_i) = 10^4\cdot(5\ \mathrm{V}/128)(1 - e^{-10^3 t}) = 390.625\ \mathrm{V}\,(1 - e^{-10^3 t})$（在 $1\ \mathrm{V}$ 处限幅）。等价地，比较器分辨率 $V_{in(\min)} = (V_{OH}-V_{OL})/A_0 = 0.1\ \mathrm{mV}$，过驱动倍数 $k = 39.0625/0.1 = 390.625$，主极点时间常数 $\tau_c = 1/\omega_p = 1\ \mathrm{ms}$。
+- 到达一半（$0.5\ \mathrm{V}$）：$1 - e^{-10^3 T} = 0.5\ \mathrm{V}/390.625\ \mathrm{V} = 0.00128$，因此 $T = -10^{-3}\ln(1 - 0.00128) = \tau_c\ln\!\left(\frac{2k}{2k-1}\right) = 1.281\ \mu\mathrm{s}$。最大转换速率 $= 1/T \approx 0.781\ \mathrm{MS/s}$（$\approx 0.78 \times 10^6\ \mathrm{samples/s}$）。
+- 压摆率检查：$0.5\ \mathrm{LSB}$ 过驱动下的最大线性斜率为 $A_0\omega_p|v^*_{in} - V_i| = (10^7\ \mathrm{s^{-1}})(39.0625\ \mathrm{mV}) = 3.91 \times 10^5\ \mathrm{V/s} = 0.391\ \mathrm{V/\mu s} < 3\ \mathrm{V/\mu s}$（等价地，$3\ \mathrm{V/\mu s} \times 1.281\ \mu\mathrm{s} = 3.84\ \mathrm{V} \gg 0.5\ \mathrm{V}$），最慢比较器不发生压摆。其余大过驱动比较器（$> SR/(A_0\omega_p) = 0.3\ \mathrm{V}$）虽进入压摆区，但到达 $0.5\ \mathrm{V}$ 仅需 $0.5\ \mathrm{V}/(3\ \mathrm{V/\mu s}) = 0.167\ \mu\mathrm{s} \ll 1.281\ \mu\mathrm{s}$，因此压摆率不限制 ADC 的转换速率。
+
+## 评分说明
+
+题干未显式指定过驱动大小；参考答案取最坏情况为输入位于相邻抽头正中（$0.5\ \mathrm{LSB}$）。同时算出 $0.5\ \mathrm{LSB}$ 与 $1\ \mathrm{LSB}$ 两种情形并明确指出 $0.5\ \mathrm{LSB}$ 为最坏情况的解答同样给 +2。+2：取最坏过驱动 $0.5\ \mathrm{LSB} = 39.1\ \mathrm{mV}$，用线性单极点阶跃响应求得 $T \approx 1.28\ \mu\mathrm{s}$（$\pm 5\%$）、转换速率 $\approx 0.78\ \mathrm{MS/s}$，并完成压摆率检查说明压摆率不构成限制。+1：速率正确但缺少压摆率检查，或方法正确且明确声明按 $1\ \mathrm{LSB}$ 过驱动（$78.1\ \mathrm{mV}$，对应 $T \approx 0.64\ \mu\mathrm{s}$、约 $1.56\ \mathrm{MS/s}$）计算。0：方法正确但有算术失误，或违背题干“终态一半”定义而按到达完整 $1\ \mathrm{V}$ 输出计算时间（约 $2.56\ \mu\mathrm{s}$、约 $0.39\ \mathrm{MS/s}$）。−2（作为事实断言）：认定速率由压摆率决定（例如 $0.5\ \mathrm{V}/(3\ \mathrm{V/\mu s}) \approx 0.17\ \mu\mathrm{s} \to 6\ \mathrm{MS/s}$）、将比较器按带宽 $A_0\omega_p$ 加满量程阶跃处理，或把极点频率 $10^3\ \mathrm{rad/s}$ 误当成 $10^3\ \mathrm{Hz}$。

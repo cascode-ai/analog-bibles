@@ -12,8 +12,8 @@ With $M_7$ saturated and $W/L = 100/0.5 = 200$:
 
 $$
 \begin{aligned}
-|V_{OD7}| &= \sqrt{\frac{2|I_{D7}|}{\mu_pC_{ox}(W/L)}} = \sqrt{\frac{2(0.5\ \mathrm{mA})}{(38.4\ \mu\mathrm{A/V^2})(200)}} = \sqrt{\frac{1\times10^{-3}}{7.68\times10^{-3}}}\ \mathrm{V} = \sqrt{0.1302}\ \mathrm{V} = 0.361\ \mathrm{V},\\
-|V_{GS7}| &= |V_{THP}| + |V_{OD7}| = 0.8 + 0.361 = 1.161\ \mathrm{V}.
+|V_{OD7}| &= \sqrt{\frac{2|I_{D7}|}{\mu_pC_{ox}(W/L)}} = \sqrt{\frac{2(0.5\ \mathrm{mA})}{(38.4\ \mu\mathrm{A/V^2})(200)}} = \sqrt{\frac{1\times10^{-3}}{7.68\times10^{-3}}}\ \mathrm{V} \approx \sqrt{0.1302}\ \mathrm{V} \approx 0.361\ \mathrm{V},\\
+|V_{GS7}| &= |V_{THP}| + |V_{OD7}| \approx 0.8 + 0.361 = 1.161\ \mathrm{V}.
 \end{aligned}
 $$
 
@@ -21,9 +21,9 @@ $$
 
 The source of $M_7$ is at $V_{DD}$ and its gate at X:
 
-$$V_X = V_{DD} - |V_{GS7}| = 3 - 1.161 = 1.84\ \mathrm{V}.$$
+$$V_X = V_{DD} - |V_{GS7}| \approx 3 - 1.161 = 1.839\ \mathrm{V} \approx 1.84\ \mathrm{V}.$$
 
-This does not depend on $V_{b1}$ or $V_{b2}$: if X were higher, $M_7$ would supply less than the 0.5 mA demanded below, and X would be pulled down until it supplies exactly 0.5 mA. $V_{b2}$ only has to keep $M_5$ and $M_7$ saturated (roughly between 1.04 V and 1.48 V).
+This does not depend on $V_{b1}$ or $V_{b2}$: if X were higher, $M_7$ would supply less than the 0.5 mA demanded below, and X would be pulled down until it supplies exactly 0.5 mA. $V_{b2}$ only has to keep $M_5$ and $M_7$ saturated: $M_5$ requires $V_{b2} \ge V_X - |V_{THP}| \approx 1.04$ V, and $M_7$ requires $V_{S5} = V_{b2} + |V_{GS5}| \le V_{DD} - |V_{OD7}|$, i.e., $V_{b2} \le V_{DD} - |V_{GS5}| - |V_{OD7}| \approx 1.48$ V (roughly between 1.04 V and 1.48 V).
 
 ### Step 3 — Consistency checks
 
@@ -38,6 +38,6 @@ set by $M_7$ conducting $I_{SS}/2 = 0.5$ mA with its gate at X; it is independen
 
 **Common mistake.** Treating the load as a standard two-diode cascode mirror, $V_X = V_{DD} - |V_{GS5}| - |V_{GS7}| \approx 0.68$ V. Only one gate–source voltage separates X from $V_{DD}$; $M_5$ is biased by $V_{b2}$, not diode-connected.
 
-**Common mistake.** Thinking $V_X$ is set by $V_{b1}$. $V_{b1}$ fixes the *sources* of $M_3$/$M_4$; their drain X is set by the PMOS side.
+**Common mistake.** Thinking $V_X$ is set by $V_{b1}$. $V_{b1}$ fixes the *sources* of $M_3$/$M_4$; $M_3$'s drain X is set by the PMOS side.
 
 **Common mistake.** Using $W/L = 100$ instead of $100\ \mu\mathrm{m}/0.5\ \mu\mathrm{m} = 200$, which overestimates the overdrive (0.51 V) and gives $V_X \approx 1.69$ V.

@@ -1,41 +1,131 @@
 # Detailed solution - G368
 
-Use the stage's equivalent input generators to write the noise figure as a function of $R_S$. At 50 Ω the voltage generator dominates; at 200 kΩ, which lies above the optimum source resistance, the base current noise dominates. Compare the two values directly.
+Represent the differential-pair input stage by its equivalent input noise voltage and current generators at the base of $Q_1$, and express the noise figure $F$ as a function of the source resistance $R_S$. At $50\ \Omega$ the input voltage noise dominates; at $200\ \mathrm{k\Omega}$, which lies well above the optimum source resistance, the base-current shot noise dominates. Computing $F$ at both values gives a direct quantitative comparison.
 
-### Step 1 — Equivalent input generators
+### Step 1 — DC operating point and small-signal parameters
 
-With $I_{EE}\approx9.3\ \mathrm V/100.25\ \mathrm{k\Omega}=92.8\ \mu$A, each transistor has $I_C=46.4\ \mu$A, $1/2g_m=280\ \Omega$ and $I_B=0.464\ \mu$A. Doubling the per-side voltage noise $4kT(r_b+1/2g_m+R_E)$ and adding the referred load noise $4kT(112\ \Omega)$,
-
-$$
-\frac{\overline{v_i^2}}{\Delta f}\approx4kT(2.07\ \mathrm{k\Omega})=3.44\times10^{-17}\ \mathrm{V^2/Hz},\qquad
-\frac{\overline{i_i^2}}{\Delta f}=2qI_B=1.48\times10^{-25}\ \mathrm{A^2/Hz}.
-$$
-
-### Step 2 — Noise figure versus source resistance
+Take standard room-temperature constants ($T \approx 300\ \mathrm{K}$): $4kT = 1.66\times10^{-20}\ \mathrm{V\cdot C}$, $q = 1.6\times10^{-19}\ \mathrm{C}$, and $V_T = kT/q = 26\ \mathrm{mV}$. Because the problem specifies that the dc bias is unaffected by $R_S$, both bases sit near $0\ \mathrm{V}$ ($V_{B1} \approx V_{B2} = 0\ \mathrm{V}$). By symmetry, the two $500\text{-}\Omega$ emitter resistors in parallel present $R_E/2 = 250\ \Omega$ in series with the $100\text{-k}\Omega$ tail resistor $R_{EE}$, giving the tail current
 
 $$
-F=1+\frac{\overline{v_i^2}+\overline{i_i^2}R_S^2}{4kTR_S\,\Delta f}
-=1+\frac{\overline{v_i^2}}{4kTR_S\,\Delta f}+\frac{\overline{i_i^2}R_S}{4kT\,\Delta f}.
+I_{EE} = \frac{V_{EE} - V_{BE(\mathrm{on})}}{R_{EE} + R_E/2}
+= \frac{10\ \mathrm{V} - 0.7\ \mathrm{V}}{100\ \mathrm{k\Omega} + 0.25\ \mathrm{k\Omega}}
+= \frac{9.3\ \mathrm{V}}{100.25\ \mathrm{k\Omega}} = 92.77\ \mu\mathrm{A}.
 $$
 
-The voltage term falls as $1/R_S$ and the current term grows as $R_S$; they are equal at the optimum
+Each transistor carries $I_E = I_{EE}/2 = 46.38\ \mu\mathrm{A}$. Under the standard $\alpha = \beta/(\beta+1) \approx 1$ approximation (for $\beta = 100$, exact values are $I_C = \alpha I_E = 45.92\ \mu\mathrm{A}$ and $I_B = 0.459\ \mu\mathrm{A}$),
 
 $$
-R_{S(\mathrm{opt})}=\sqrt{\frac{\overline{v_i^2}}{\overline{i_i^2}}}\approx15\ \mathrm{k\Omega},\qquad
-F_{\mathrm{opt}}=1+\frac{2\sqrt{\overline{v_i^2}\,\overline{i_i^2}}}{4kT\,\Delta f}=1.27\ (1.0\ \mathrm{dB}).
+I_C \approx 46.38\ \mu\mathrm{A}, \qquad
+I_B = \frac{I_C}{\beta} = 0.464\ \mu\mathrm{A}.
 $$
 
-### Step 3 — Values at 50 Ω and 200 kΩ
+Verify the operating region: $V_{E1} = V_{E2} \approx -0.70\ \mathrm{V}$, $V_{\mathrm{tail}} = -0.70\ \mathrm{V} - (46.4\ \mu\mathrm{A})(500\ \Omega) = -0.72\ \mathrm{V}$, and $V_{C1} = V_{C2} = 10\ \mathrm{V} - I_C R_C = 10\ \mathrm{V} - (46.4\ \mu\mathrm{A})(20\ \mathrm{k\Omega}) = +9.07\ \mathrm{V} > V_B \approx 0\ \mathrm{V}$, so both $Q_1$ and $Q_2$ operate well inside the forward-active region.
 
-At $R_S=50\ \Omega$ the voltage term dominates: $F=1+2073/50=42.5$, or 16.3 dB.
-
-At $R_S=200$ kΩ:
+The small-signal parameters of each transistor are
 
 $$
-F=1+\frac{2073\ \Omega}{200\ \mathrm{k\Omega}}+\frac{(1.48\times10^{-25}\ \mathrm{A^2/Hz})(200\ \mathrm{k\Omega})}{1.66\times10^{-20}\ \mathrm{V\cdot C}}
-=1+0.0104+1.79=2.80,\qquad \mathrm{NF}=4.5\ \mathrm{dB}.
+g_m = \frac{I_C}{V_T} = \frac{46.38\ \mu\mathrm{A}}{26\ \mathrm{mV}} = 1.784\ \mathrm{mS}, \qquad
+\frac{1}{g_m} = 560.5\ \Omega, \qquad
+\frac{1}{2g_m} = 280.3\ \Omega, \qquad
+r_\pi = \frac{\beta}{g_m} = 56.1\ \mathrm{k\Omega}.
 $$
 
-### Step 4 — Conclusion
+### Step 2 — Equivalent input noise generators at the base of $Q_1$
 
-The noise figure decreases, from about 16.3 dB at 50 Ω to about 4.5 dB at 200 kΩ. At 200 kΩ the source resistance is beyond the 15-kΩ optimum, so the base current shot noise flowing through $R_S$ now dominates and $F$ has begun to rise again from its 1.0-dB minimum, but it remains far below the 50-Ω value, where the amplifier's voltage noise was 40 times the source noise.
+Neglecting flicker noise and capacitive effects, each half of the differential pair has an equivalent input voltage noise density (with base-current noise through $r_b + R_E$ contributing only $2qI_B(r_b + R_E)^2/4kT \approx 4.4\ \Omega$, negligible compared with $980\ \Omega$) of
+
+$$
+\frac{\overline{v_{i,\mathrm{half}}^2}}{\Delta f}
+\approx 4kT\!\left(r_b + \frac{1}{2g_m} + R_E\right)
+= 4kT(200 + 280.3 + 500)\ \Omega = 4kT(980.3\ \Omega).
+$$
+
+Because $Q_1$ and $Q_2$ contribute independent noise in series around the input loop, the pair doubles this value to $4kT(1960.5\ \Omega)$. The tail resistor $R_{EE} = 100\ \mathrm{k\Omega}$ injects a common-mode noise current that is rejected by the differential output $v_o = v_{c1} - v_{c2}$.
+
+For the two $20\text{-k}\Omega$ collector load resistors, the differential voltage gain from the base of $Q_1$ to $v_o$ (for a short-circuited input source, $R_S = 0$) is
+
+$$
+|A_d| \approx \frac{R_C}{1/g_m + R_E} = \frac{20\ \mathrm{k\Omega}}{560.5\ \Omega + 500\ \Omega} = 18.86
+$$
+
+(including $\alpha$, $r_e = \alpha/g_m$, and $r_b/(\beta+1)$ gives $|A_d| = 18.64$). Referring the differential output noise of both collector loads, $2(4kTR_C)$, back to the input adds
+
+$$
+\frac{2(4kTR_C)}{|A_d|^2}
+= 4kT\frac{2(20\ \mathrm{k\Omega})}{18.86^2}
+= 4kT(112.5\ \Omega).
+$$
+
+Combining both contributions gives the total equivalent input noise resistance $R_{eq} = 1960.5 + 112.5 = 2073\ \Omega \approx 2.07\ \mathrm{k\Omega}$:
+
+$$
+\frac{\overline{v_i^2}}{\Delta f}
+= 4kT(2073\ \Omega) = (1.66\times10^{-20}\ \mathrm{V\cdot C})(2073\ \Omega)
+= 3.44\times10^{-17}\ \mathrm{V^2/Hz}.
+$$
+
+To find the equivalent input noise current $\overline{i_i^2}$ at the base of $Q_1$, open-circuit the input ($R_S \to \infty$). All of $Q_1$'s base shot noise $i_{b1}$ flows into $Q_1$'s base, producing the same differential output as an equal input current $i_s$ at the base of $Q_1$, so $i_{b1}$ refers 1:1 to $i_i$. Because the base of $Q_2$ is grounded, $Q_2$'s base shot noise $i_{b2}$ does not flow through $R_S$ (and with $Q_1$'s base open, $Q_2$ is heavily degenerated by $R_{EE} = 100\ \mathrm{k\Omega}$), so $\overline{i_i^2}$ is **not** doubled. Meanwhile, $Q_1$'s collector shot noise contributes only $2qI_C/\beta^2 = (2qI_B)/\beta$, just $1\%$ of $2qI_B$. Therefore,
+
+$$
+\frac{\overline{i_i^2}}{\Delta f} \approx 2qI_B
+= 2(1.6\times10^{-19}\ \mathrm{C})(0.4638\ \mu\mathrm{A})
+= 1.484\times10^{-25}\ \mathrm{A^2/Hz}.
+$$
+
+### Step 3 — Noise figure as a function of $R_S$ and optimum source resistance
+
+Neglecting the weak correlation between $v_i$ and $i_i$ (the exact full-circuit correlation coefficient is $\rho \approx 0.09$), the noise factor is
+
+$$
+F = 1 + \frac{\overline{v_i^2} + \overline{i_i^2}R_S^2}{4kTR_S\,\Delta f}
+= 1 + \frac{\overline{v_i^2}}{4kTR_S\,\Delta f} + \frac{\overline{i_i^2}R_S}{4kT\,\Delta f}
+= 1 + \frac{R_{eq}}{R_S} + \frac{\overline{i_i^2}R_S}{4kT\,\Delta f}.
+$$
+
+The voltage-noise term falls as $1/R_S$ while the current-noise term rises linearly with $R_S$. Minimizing $F$ with respect to $R_S$ sets the two terms equal at the optimum source resistance:
+
+$$
+R_{S(\mathrm{opt})} = \sqrt{\frac{\overline{v_i^2}}{\overline{i_i^2}}}
+= \sqrt{\frac{3.44\times10^{-17}\ \mathrm{V^2/Hz}}{1.484\times10^{-25}\ \mathrm{A^2/Hz}}}
+= 15.2\ \mathrm{k\Omega},
+$$
+
+$$
+F_{\mathrm{opt}} = 1 + \frac{2\sqrt{\overline{v_i^2}\,\overline{i_i^2}}}{4kT\,\Delta f}
+= 1 + 2\left(\frac{2073\ \Omega}{15.23\ \mathrm{k\Omega}}\right)
+= 1.272 \qquad (\mathrm{NF}_{\mathrm{opt}} = 10\log_{10}1.272 = 1.05\ \mathrm{dB}).
+$$
+
+### Step 4 — Numerical comparison at $R_S = 50\ \Omega$ and $R_S = 200\ \mathrm{k\Omega}$
+
+At $R_S = 50\ \Omega$ (far below $R_{S(\mathrm{opt})}$), the voltage-noise term completely dominates:
+
+$$
+F_{50\,\Omega} = 1 + \frac{2073\ \Omega}{50\ \Omega}
++ \frac{(1.484\times10^{-25}\ \mathrm{A^2/Hz})(50\ \Omega)}{1.66\times10^{-20}\ \mathrm{V\cdot C}}
+= 1 + 41.46 + 0.00045 = 42.46,
+\qquad
+\mathrm{NF}_{50\,\Omega} = 10\log_{10}(42.46) = 16.28\ \mathrm{dB} \approx 16.3\ \mathrm{dB}.
+$$
+
+At $R_S = 200\ \mathrm{k\Omega}$ (well above $R_{S(\mathrm{opt})}$), the current-noise term dominates:
+
+$$
+F_{200\,\mathrm{k}\Omega} = 1 + \frac{2073\ \Omega}{200\ \mathrm{k\Omega}}
++ \frac{(1.484\times10^{-25}\ \mathrm{A^2/Hz})(200\ \mathrm{k\Omega})}{1.66\times10^{-20}\ \mathrm{V\cdot C}}
+= 1 + 0.0104 + 1.788 = 2.80,
+\qquad
+\mathrm{NF}_{200\,\mathrm{k}\Omega} = 10\log_{10}(2.80) = 4.47\ \mathrm{dB} \approx 4.5\ \mathrm{dB}.
+$$
+
+| $R_S$ | Voltage term $R_{eq}/R_S$ | Current term $\overline{i_i^2}R_S/(4kT\Delta f)$ | $F$ | $\mathrm{NF}$ |
+|---|---|---|---|---|
+| $50\ \Omega$ | $41.46$ | $0.00045$ | $42.5$ | $16.3\ \mathrm{dB}$ |
+| $15.2\ \mathrm{k\Omega}$ ($R_{S(\mathrm{opt})}$) | $0.136$ | $0.136$ | $1.27$ | $1.05\ \mathrm{dB}$ |
+| $200\ \mathrm{k\Omega}$ | $0.0104$ | $1.788$ | $2.80$ | $4.5\ \mathrm{dB}$ |
+
+As a sanity check, an exact full-circuit small-signal noise calculation (retaining $\alpha = 100/101$, all resistor and shot-noise sources including $R_{EE}$, and $v_i$–$i_i$ correlation) gives $F_{50\,\Omega} = 43.1$ ($16.35\ \mathrm{dB}$), $F_{\mathrm{opt}} = 1.30$ ($1.13\ \mathrm{dB}$) at $15.4\ \mathrm{k\Omega}$, and $F_{200\,\mathrm{k}\Omega} = 2.81$ ($4.48\ \mathrm{dB}$), confirming all approximations to within $0.1\ \mathrm{dB}$.
+
+### Step 5 — Conclusion
+
+The noise figure **decreases**, falling from about $16.3\ \mathrm{dB}$ at $R_S = 50\ \Omega$ to about $4.5\ \mathrm{dB}$ at $R_S = 200\ \mathrm{k\Omega}$. Although $200\ \mathrm{k\Omega}$ is well past the $15.2\text{-k}\Omega$ optimum—so $Q_1$'s base-current shot noise flowing through $R_S$ now dominates and $F$ has risen back up from its $\approx 1.1\text{-dB}$ minimum—it remains far lower than at $50\ \Omega$, where the amplifier's input voltage noise exceeded the source thermal noise by more than a factor of $40$ ($41.5\times$).

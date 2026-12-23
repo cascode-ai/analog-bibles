@@ -5,16 +5,18 @@ import { startBrowser } from "./test-browser.mjs";
 test("review label in Browse and focused reading, both languages and narrow layouts", { timeout: 120000 }, async (t) => {
   const b = await startBrowser();
   t.after(() => b.close());
-  // Pick an unreviewed question with a detailed solution from the data, so the
-  // label assertions do not depend on which questions happen to be approved.
+  // Pick an unreviewed question with a detailed solution from the data when one
+  // exists; once 100% of questions are approved, synthesize an unreviewed state
+  // on a non-R001 question so the badge rendering stays continuously verified.
   await b.viewport(1440, 960);
   await b.open("/browse?lang=zh");
   await b.waitFor("state.ready && state.all.length > 0");
   const target = await b.evaluate(`(() => {
-    const q = state.all.find(q => q.reviewStatus !== "APPROVED" && q.sol > 0);
-    return q && { id: q.id, book: q.book };
+    const q = state.all.find(q => q.reviewStatus !== "APPROVED" && q.sol > 0)
+      ?? state.all.find(q => q.id !== "R001" && q.sol > 0);
+    return q && { id: q.id, book: q.book, synthetic: q.reviewStatus === "APPROVED" };
   })()`);
-  assert.ok(target, "expected at least one unreviewed question with a detailed solution");
+  assert.ok(target, "expected at least one question with a detailed solution");
   for (const [url, width, label] of [
     [`/browse?scope=${target.book}&id=${target.id}&view=focus&lang=zh`, 1440, "未审核"],
     [`/browse?scope=${target.book}&id=${target.id}&lang=en`, 390, "Unreviewed"],
@@ -24,6 +26,16 @@ test("review label in Browse and focused reading, both languages and narrow layo
     await b.open(url);
     const header = `document.querySelector("[data-qid=${target.id}] > .head")`;
     await b.waitFor(header);
+    if (target.synthetic) {
+      await b.evaluate(`(async () => {
+        const q = state.all.find(item => item.id === ${JSON.stringify(target.id)});
+        q.reviewStatus = "UNREVIEWED";
+        delete q.reviews;
+        if (state.focus) await renderItem();
+        else renderFeed(state.index);
+      })()`);
+    }
+    await b.waitFor(`${header}?.querySelector(".review-status")`);
     const links = await b.evaluate(`(() => {
       const head = ${header};
       const label = head.querySelector(".review-status");

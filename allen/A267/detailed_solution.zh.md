@@ -31,8 +31,10 @@ $$
 为消除系统失调，M6 的栅极应位于电流镜电压，$V_{GS3}=V_{GS6}$，即单位宽长比的电流相等：
 
 $$
-S_3=S_4=S_6\frac{I_5/2}{I_6}=43\cdot\frac{15\ \mu\mathrm A}{95\ \mu\mathrm A}=6.7\approx7 .
+S_3=S_4=S_6\frac{I_5/2}{I_6}=43\cdot\frac{15\ \mu\mathrm A}{95\ \mu\mathrm A}=6.8\approx7
 $$
+
+（若采用未舍入的 $S_6=42.5$ 则得 $6.7$，同样取整为 $7$）。
 
 电流镜极点检查，取 $C_{gs3}\approx0.67W_3L_3C_{ox}$，$g_{m3}=\sqrt{2(110\ \mu\mathrm{A/V^2})(7)(15\ \mu\mathrm A)}=152\ \mu\mathrm S$：
 

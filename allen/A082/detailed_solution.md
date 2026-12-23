@@ -42,8 +42,8 @@ R=\frac{v_{DS}}{i_D}=\frac{1}{\beta\big(V_C-V_T-v_{DS}/2\big)},
 r_{ds}=\Big(\frac{\partial i_D}{\partial v_{DS}}\Big)^{-1}=\frac{1}{\beta\big(V_C-V_T-v_{DS}\big)} .
 $$
 
-Both depend on $v_{DS}$; they reduce to $r_{ds}=L/[K'W(V_C-V_T)]$ only as $v_{DS}\to0$. The large-signal resistance changes by the fraction $v_{DS}/[2(V_C-V_T)]$; for example, 5% at $v_{DS}=0.1(V_C-V_T)$. In [Fig. 2] the gate is tied to the fixed $V_{BIAS}$, so in practice $V_{GS}$ also moves with the source voltage, adding further nonlinearity.
+Both depend on $v_{DS}$; they reduce to $r_{ds}=L/[K'W(V_C-V_T)]$ only as $v_{DS}\to0$. For small $v_{DS}$, the large-signal resistance increases by approximately $v_{DS}/[2(V_C-V_T)]$ (exact relative change $v_{DS}/[2(V_C-V_T)-v_{DS}]$, e.g., $5.3\%$ at $v_{DS}=0.1(V_C-V_T)$). In [Fig. 2] the gate is tied to the fixed $V_{BIAS}$, so in practice $V_{GS}$ also moves with the source voltage, adding further nonlinearity.
 
 ### Step 4 — Which is more linear
 
-The parallel pair of [Fig. 1] is more linear: to the accuracy of the square-law model its resistance $1/[2\beta(V_C-V_T)]$ is independent of $v_{AB}$, whereas the single transistor's resistance contains the term $-\beta v_{DS}^2/2$ and varies with $v_{DS}$. The pair also gives half the resistance of one device of the same size. Effects outside this model (body effect, mobility degradation) leave a small residual nonlinearity.
+The parallel pair of [Fig. 1] is more linear: to the accuracy of the square-law model its resistance $1/[2\beta(V_C-V_T)]$ is independent of $v_{AB}$, whereas the single transistor's current $i_D$ retains the quadratic term $-\beta v_{DS}^2/2$, making its resistance vary with $v_{DS}$. The pair also gives half the resistance of one device of the same size. Effects outside this model (body effect, mobility degradation) leave a small residual nonlinearity.

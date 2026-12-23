@@ -1,7 +1,17 @@
-低频：$\overline{v_i^2}/\Delta f \approx 4kT(800\ \Omega) \approx 1.3\times10^{-17}$ V²/Hz（≈ 3.6 nV/√Hz）；$\overline{i_i^2} \approx 0$。加入电容后，$\overline{v_i^2}$ 在约 1 GHz 以下保持平坦，约在 8 GHz 处增大为两倍（在采用这些参数的混合 π 模型中 ≈ 8.3 GHz）；该频率下的等效输入噪声电流约为 $4\times10^{-22}$ A²/Hz 量级（≈ 20 pA/√Hz）。
+低频：$\overline{v_i^2}/\Delta f \approx 4kT(799\ \Omega) \approx 1.33\times10^{-17}\ \mathrm{V^2/Hz}$（$\approx 3.64\ \mathrm{nV/\sqrt{Hz}}$）；$\overline{i_i^2}/\Delta f = 0$。加入电容后，$\overline{v_i^2}$ 在约 $1\ \mathrm{GHz}$ 以下保持平坦，约在 $8.3\ \mathrm{GHz}$ 处增大为两倍（在恒定 $C_\mu = 50\ \mathrm{fF}$、$\mathrm{TF} = 14.62\ \mathrm{ps}$ 的 SPICE 仿真中为 $8.34\ \mathrm{GHz}$）；该频率下的等效输入噪声电流谱密度为 $\overline{i_i^2}/\Delta f \approx 4.2\times10^{-22}\ \mathrm{A^2/Hz}$（$\approx 20.5\ \mathrm{pA/\sqrt{Hz}}$）。
 
-- 直流：$V_{BE1} = 0.026\ln(10^{-3}/10^{-16}) = 0.778$ V，$V_{E1} = 1.01\text{ mA}\times100 = 0.101$ V，$V_{B1} = 0.879$ V，$I_{R1} = 2.93$ mA，$I_{D1} = 2.94$ mA，$g_{m,M1} = \sqrt{2\cdot60\ \mu\cdot100\cdot2.94\text{ m}} = 5.94$ mS（$V_{ov} = 0.99$ V，$V_i \approx 2.57$ V）。
-- 折合到栅极：$M_1$ 为 $4kT\frac{2}{3g_m} = 4kT(112\ \Omega)$；$R_1$ 的噪声电流 $4kT/R_1$ 经 $1/g_m$ 折合：$4kT(94\ \Omega)$。
-- $Q_1$ 级的噪声（在其基极处：$r_b$、$R_2$、$1/2g_m$、基极电流噪声流经 $R_2$ + 跟随器输出电阻 108 Ω + $r_b$、$R_3$）要除以跟随器开路增益的平方 $[g_mR_1/(1+g_mR_1)]^2 = 0.64^2 = 0.41$：$r_b$ 244、$R_2$ 244、$i_c$ 40、$i_b$ 45、$R_3$ 20 Ω。
-- 总计 ≈ $4kT(799\ \Omega) = 1.33\times10^{-17}$ V²/Hz；增益 $v_o/v_i \approx 9.9$。在没有栅极电流和电容的情况下，输入电流噪声为零。
-- 计入电容后（$C_\pi = g_m/2\pi f_T - C_\mu \approx 0.56$ pF）：随着级增益在 $f_T$ 附近下降，折合到输入的集电极散粒噪声增大；小信号数值计算给出 $\overline{v_i^2} = 2\times$（增大为两倍）的频率 ≈ 8.3 GHz，该处 $\overline{i_i^2} \approx 4.2\times10^{-22}$ A²/Hz（主要是集电极噪声经输入电容折合所致）。
+- 直流工作点：$I_{B1} = 10\ \mu\mathrm{A}$，$I_{E1} = 1.01\ \mathrm{mA}$，$V_{BE1} = (0.026\ \mathrm{V})\ln(10^{-3}/10^{-16}) = 0.778\ \mathrm{V}$，$V_{E1} = 0.101\ \mathrm{V}$，$V_{B1} = 0.879\ \mathrm{V}$，$V_{C1} = 5 - (1\ \mathrm{mA})(2\ \mathrm{k\Omega}) = 3.0\ \mathrm{V}$（$Q_1$ 处于正向放大区）；$I_{R1} = 2.93\ \mathrm{mA}$，$I_{D1} = 2.94\ \mathrm{mA}$，$g_{m,M1} = \sqrt{2(60\ \mu\mathrm{A/V^2})(100)(2.94\ \mathrm{mA})} = 5.94\ \mathrm{mS}$，$V_{ov1} = 0.99\ \mathrm{V}$，$V_i \approx 2.57\ \mathrm{V}$（$V_{DS1} \approx 4.12\ \mathrm{V} > V_{ov1}$，$M_1$ 处于饱和区）；$g_{m,Q1} = 38.5\ \mathrm{mS}$，$r_\pi = 2.60\ \mathrm{k\Omega}$。
+- 直接折合到栅极：$M_1$ 沟道噪声 $4kT\frac{2}{3g_{m,M1}} = 4kT(112\ \Omega)$；$R_1$ 热噪声电流 $4kT/R_1$ 经 $1/g_{m,M1}$ 折合得 $4kT/(g_{m,M1}^2 R_1) = 4kT(94\ \Omega)$。
+- $Q_1$ 级噪声先折合至其基极（由输出电阻 $R_o = R_1 \parallel 1/g_{m,M1} = 108\ \Omega$ 的跟随器驱动，基极串联总电阻 $R_b = R_o + r_b = 208\ \Omega$）：$r_b$ 贡献 $4kT(100\ \Omega)$，$R_2$ 贡献 $4kT(100\ \Omega)$，集电极散粒噪声 $2qI_{C1}[1/g_{m,Q1} + (R_b+R_2)/\beta]^2 = 4kT(16.3\ \Omega)$，基极散粒噪声 $2qI_{B1}(R_b+R_2)^2 = 4kT(18.3\ \Omega)$，$R_3$ 贡献 $4kTR_3/A_2^2 = 4kT(8.3\ \Omega)$（基极处合计 $4kT(243\ \Omega)$）。再除以跟随器开路增益的平方 $A_f^2 = [g_{m,M1}R_1/(1+g_{m,M1}R_1)]^2 = 0.641^2 = 0.410$ 折合到栅极：$r_b\ 244\ \Omega$、$R_2\ 244\ \Omega$、$i_c\ 40\ \Omega$、$i_b\ 45\ \Omega$、$R_3\ 20\ \Omega$。
+- 低频等效输入总噪声：$\overline{v_i^2}/\Delta f = 4kT(799\ \Omega) = 1.33\times10^{-17}\ \mathrm{V^2/Hz}$（$3.64\ \mathrm{nV/\sqrt{Hz}}$）；低频总电压增益为反相增益 $v_o/v_i = -A_f|A_2| \approx -9.9$。在无栅极漏电流和电容时，$\overline{i_i^2}/\Delta f = 0$。
+- 计入电容后（$C_{gs} = 150\ \mathrm{fF}$、$C_{sb} = 50\ \mathrm{fF}$、以 `cjc=50f mjc=0` 实现恒定 $C_\mu = 50\ \mathrm{fF}$，并在 SPICE 工作点 $g_{m,Q1} = 38.6\ \mathrm{mS}$ 下取 $C_\pi = g_{m,Q1}/(2\pi f_T) - C_\mu = 0.564\ \mathrm{pF}$，即 $\mathrm{TF} = 14.62\ \mathrm{ps}$）：随着频率逼近 $f_T$，折合到输入的集电极散粒噪声占主导并快速上升，$\overline{v_i^2}$ 在 $f \approx 8.34\ \mathrm{GHz}$（约 $8.3\ \mathrm{GHz}$）处增大为低频值的两倍（$2.66\times10^{-17}\ \mathrm{V^2/Hz}$）；该处 $\overline{i_i^2}/\Delta f \approx 4.2\times10^{-22}\ \mathrm{A^2/Hz}$（$\approx 20.5\ \mathrm{pA/\sqrt{Hz}}$，主要由集电极散粒噪声经输入电容折合产生）。（若仅设 `cjc=50f` 而保留 SPICE 默认的压控结电容指数 `mjc=0.33`，则 $V_{CB} \approx 2.12\ \mathrm{V}$ 时 $C_\mu$ 降至 $32.1\ \mathrm{fF}$，加倍频率移至 $6.8\ \mathrm{GHz}$，该处 $\overline{i_i^2}/\Delta f \approx 3.0\times10^{-22}\ \mathrm{A^2/Hz}$。）
+
+## 评分说明
+
+正确答案应给出低频 $\overline{v_i^2}/\Delta f$ 为 $4kT(700\text{–}900\ \Omega) \approx 1.2\text{–}1.5\times10^{-17}\ \mathrm{V^2/Hz}$ 且 $\overline{i_i^2} \approx 0$，SPICE 仿真在 $\pm 15\%$ 内验证该低频值，并给出数 GHz 量级（约 $5\text{–}12\ \mathrm{GHz}$，接近 $f_T$）的噪声加倍频率以及该频率下 $10^{-22}\text{–}10^{-21}\ \mathrm{A^2/Hz}$ 量级的等效输入噪声电流谱密度。由于高频数值取决于 SPICE 对 $f_T$ 与 $C_\mu$ 的建模方式（例如恒定电容 `mjc=0` 与默认压控 `mjc=0.33`），允许约 1.5 倍的偏差范围。
+
+- **+2**：手算与 SPICE 仿真的低频和高频结果自洽且均落在上述范围内，推导完整严谨。
+- **+1**：低频手算与 SPICE 验证正确，但高频部分不完整或仿真设置存在次要瑕疵（例如漏求 $\overline{i_i^2}$ 或其数值偏离上述范围）。
+- **0**：由于可定位的建模或代数失误导致低频值偏差超过 $30\%$，或仅正确完成了一半所求的计算/仿真。
+- **−1**：存在多处建模错误（例如遗漏多个主要噪声源或直流偏置求解错误）导致噪声估计严重偏离，且缺少有效的高频 SPICE 验证。
+- **−2**：断言基本物理或电路原理错误：声称 MOS 栅极存在散粒噪声导致非零低频输入电流噪声、忽略源极跟随器增益（未将 $Q_1$ 级噪声除以 $A_f^2 \approx 0.41$），或无依据地断言加倍频率远低于 $1\ \mathrm{GHz}$。

@@ -12,7 +12,7 @@ $I_{D5}$ is set by $V_{GS5} = V_X$, so after settling $V_X$ must return to its v
 
 ### Step 2 — Where the injected charge goes
 
-After $S_1$ opens, X connects only to $C_1$ (to $V_{out1}$), $C_2$ (to $V_{out2}$) and $C_{GS5}$ (to ground), so its total charge changes only by $\Delta q$. With $C_1 = C_2$ a differential output change contributes nothing, so only the CM change enters:
+After $S_1$ opens, X connects only to $C_1$ (to $V_{out1}$), $C_2$ (to $V_{out2}$) and $C_{GS5}$ (to ground), so its total charge changes only by $\Delta q$. Because the stage is symmetric ($M_1 = M_2$, $M_3 = M_4$) and the perturbation at X is purely common-mode, both outputs shift equally in steady state ($\Delta V_{out1} = \Delta V_{out2} = \Delta V_{out,CM}$); moreover, when $C_1 = C_2$ any differential output change cancels automatically. Thus only the CM change enters:
 
 $$C_1(\Delta V_X - \Delta V_{out,CM}) + C_2(\Delta V_X - \Delta V_{out,CM}) + C_{GS5}\,\Delta V_X = \Delta q,$$
 
@@ -33,7 +33,7 @@ $$
 
 The charge cannot stay on $C_{GS5}$ (that would change $V_X$), so it sits on $C_1$ and $C_2$, changing their stored voltage by $\Delta q/(C_1 + C_2)$, and the outputs move instead of X.
 
-**Sign.** $S_1$ is an NMOS switch, so it injects electrons, $\Delta q < 0$, and the output CM level **rises**:
+**Sign.** If $S_1$ is an NMOS switch (the usual choice since $V_X = V_{GS5}$ sits near ground), it injects electrons, $\Delta q < 0$, so the output CM level **rises**:
 
 $$\Delta V_{out,CM} = +\frac{|\Delta q|}{C_1 + C_2},$$
 
@@ -41,9 +41,9 @@ i.e. $|\Delta q|/(2C)$ for $C_1 = C_2 = C$.
 
 ### Step 4 — Including the finite loop gain
 
-A change $\Delta V_X$ changes the tail current by $g_{m5}\Delta V_X$, which $M_1$, $M_2$ (common-gate for CM signals) draw from the output nodes, whose CM resistance is set by $r_{O3}$ and $r_{O4}$:
+A change $\Delta V_X$ changes the tail current by $g_{m5}\Delta V_X$, which $M_1$, $M_2$ (common-gate for CM signals, cascoding $M_5$ so the impedance looking down into each branch is much larger than $r_{O3}, r_{O4}$) split between the two output nodes. Equivalently, for the combined CM output node, $M_5$ draws total current $g_{m5}\Delta V_X$ from the parallel CM load resistance $R_L = r_{O3}\parallel r_{O4}$:
 
-$$\Delta V_{out,CM} = -A_{CM}\,\Delta V_X, \qquad A_{CM} \approx g_{m5}\,(r_{O3}\parallel r_{O4}).$$
+$$\Delta V_{out,CM} = -A_{CM}\,\Delta V_X, \qquad A_{CM} \approx g_{m5}R_L = g_{m5}\,(r_{O3}\parallel r_{O4}).$$
 
 <!-- diagram: diagram-01.cir -->
 
@@ -66,7 +66,7 @@ in agreement with Step 3; the residual at the gate of $M_5$ is smaller than the 
 
 ### Step 5 — The transient
 
-1. **Right after $S_1$ opens**, before the loop reacts, the outputs have not moved, so X jumps by about
+1. **Right after $S_1$ opens**, before the loop reacts, assuming the outputs are momentarily held fixed (e.g., by output load capacitance much larger than $C_1 + C_2$), X jumps by about
 $$\Delta V_X(0^+) \approx \frac{\Delta q}{C_1 + C_2 + C_{GS5}}$$
 (downward, for electrons).
 2. **Loop response.** The lower $V_X$ reduces $I_{D5}$ below the load current; the excess load current charges both outputs upward, and through $C_1$ and $C_2$ they pull X back up.

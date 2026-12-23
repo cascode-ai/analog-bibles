@@ -14,7 +14,7 @@ $$
 
 $$
 I_8=\frac{5\ \mathrm V-0.7\ \mathrm V-\sqrt{2I_8/(110\ \mu\mathrm{A/V^2})}}{100\ \mathrm{k\Omega}}
-\;\Rightarrow\; I_8=35.0\ \mu\mathrm A,\quad V_{GS8}=1.50\ \mathrm V.
+\;\Rightarrow\; I_8=35.0\ \mu\mathrm A\ (35.02\ \mu\mathrm A),\quad V_{GS8}=1.50\ \mathrm V\ (1.498\ \mathrm V).
 $$
 
 即使 M8 无限宽（$V_{GS8}\to0.7$ V）也只有 43 µA，所以无论 M8 取何尺寸都有 $I_8<50$ µA，M5 和 M7 的宽长比必须大于 M8。
@@ -73,10 +73,10 @@ $$
 
 ### 第 6 步 — 补偿电容和调零电阻
 
-密勒补偿（Miller compensation）运放的单位增益频率为 $GB=g_{m1}/C_c$（rad/s），取 GB = $2\pi(1\ \mathrm{MHz})$：
+密勒补偿（Miller compensation）运放的单位增益角频率为 $GB=g_{m1}/C_c$（单位 rad/s），取 $GB = 2\pi(1\ \mathrm{MHz}) = 2\pi\times 10^6\ \mathrm{rad/s}$：
 
 $$
-C_c=\frac{g_{m1}}{2\pi\,GB}=\frac{74.2\ \mu\mathrm S}{2\pi(10^6\ \mathrm{Hz})}=11.8\ \mathrm{pF}.
+C_c=\frac{g_{m1}}{GB}=\frac{74.2\ \mu\mathrm S}{2\pi(10^6\ \mathrm{Hz})}=11.8\ \mathrm{pF}.
 $$
 
 $R_z$ 与 $C_c$ 串联时，零点位于 $z=1/[C_c(1/g_{m6}-R_z)]$。取
@@ -89,13 +89,13 @@ $$
 
 ### 第 7 步 — 最大负载电容
 
-零点消除后，相位裕度只由输出极点 $|p_2|\approx g_{m6}/C_L$ 决定：$\Phi_M=90^\circ-\arctan(GB/|p_2|)$。60° 裕度要求 $|p_2|\ge\tan60^\circ\,GB=1.73\,GB$：
+零点消除后，相位裕度只由输出极点 $|p_2|\approx g_{m6}/C_L$ 决定：$\Phi_M=90^\circ-\arctan(GB/|p_2|)$。$60^\circ$ 裕度要求 $|p_2|\ge\tan 60^\circ\,GB=\sqrt{3}\,GB$：
 
 $$
-C_L\le\frac{g_{m6}}{1.73(2\pi)(10^6\ \mathrm{Hz})}=\frac{200\ \mu\mathrm S}{1.087\times10^{7}\ \mathrm{s^{-1}}}=18.4\ \mathrm{pF}.
+C_L\le\frac{g_{m6}}{\sqrt{3}\,GB}=\frac{200\ \mu\mathrm S}{\sqrt{3}\cdot 2\pi(10^6\ \mathrm{Hz})}=\frac{200\ \mu\mathrm S}{1.088\times 10^{7}\ \mathrm{rad/s}}=18.4\ \mathrm{pF}.
 $$
 
-若取 45° 裕度（$|p_2|\ge GB$），上限为 $g_{m6}/GB=31.8$ pF。
+若取 $45^\circ$ 裕度（$|p_2|\ge GB$），上限为 $g_{m6}/GB=31.8$ pF。
 
 ### 第 8 步 — 压摆率和摆幅校核
 
@@ -107,7 +107,7 @@ $$
 
 输出下降沿驱动 $C_L=18.4$ pF 时，输出电流沉把速率限制在约 $I_7/(C_L+C_c)=100\ \mu\mathrm A/30.2\ \mathrm{pF}=3.3$ V/µs，所以内部值 4.2 V/µs 是轻载时运放的压摆率。
 
-输入共模为零时所有器件都饱和。由 M5、M1、M6、M7 的饱和边界得到的范围为
+由过驱动电压得 $V_{GS1}=V_{TN}+\sqrt{2I_1/(K'_N S_1)}=0.7+\sqrt{50/110}=1.374\ \mathrm V$、$V_{DS5,\mathrm{sat}}=V_{DS7,\mathrm{sat}}=V_{GS8}-V_{TN}=0.798\ \mathrm V$、$V_{SD6,\mathrm{sat}}=V_{SG6}-|V_{TP}|=1.7-0.7=1.0\ \mathrm V$。输入共模为零时所有器件都饱和。由 M5、M1、M6、M7 的饱和边界得到的范围为
 
 $$
 \begin{aligned}

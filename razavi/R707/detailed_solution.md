@@ -37,7 +37,7 @@ $$
 
 Each kelvin between $M_{REF}$ and $M_k$ thus shifts $I_k$ by roughly 0.5–1.5 %. A modest 5-K gradient across a large die (common near power-hungry blocks) gives 2.5–7.5 % of **systematic** error, which changes with time as the chip's activity (and its heat map) changes. Sharing one $V_{GS}$ does **not** cancel this: it is exactly what transmits the reference's temperature-dependent $V_{GS}$ to devices at other temperatures.
 
-**Wire resistance makes [Fig. 1] worse.** The bias currents of all blocks return through the shared ground line, so the source of each $M_k$ sits above the reference's ground by the accumulated IR drop, lowering its current by $g_m\times(\text{drop})$. The wire's own temperature coefficient (about +0.3 to +0.4 %/K for aluminium) makes this error temperature dependent too. (Noise and supply bounce on the long gate line are also shared by all blocks.)
+**Wire resistance makes [Fig. 1] worse.** The bias currents of all blocks return through the shared ground line, so the source of each $M_k$ sits above the reference's ground by the accumulated IR drop $\Delta V_{\mathrm{IR}}$, lowering its current by $g_m \Delta V_{\mathrm{IR}}$. The wire's own temperature coefficient (about +0.3 to +0.4 %/K for aluminium) makes this error temperature dependent too. (Noise and supply bounce on the long gate line are also shared by all blocks.)
 
 ### Step 3 — Why [Fig. 2] is insensitive to the gradient
 

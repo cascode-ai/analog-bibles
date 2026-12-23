@@ -14,7 +14,7 @@ Solving the two equations simultaneously:
 
 $$
 I_8=\frac{5\ \mathrm V-0.7\ \mathrm V-\sqrt{2I_8/(110\ \mu\mathrm{A/V^2})}}{100\ \mathrm{k\Omega}}
-\;\Rightarrow\; I_8=35.0\ \mu\mathrm A,\quad V_{GS8}=1.50\ \mathrm V.
+\;\Rightarrow\; I_8=35.0\ \mu\mathrm A\ (35.02\ \mu\mathrm A),\quad V_{GS8}=1.50\ \mathrm V\ (1.498\ \mathrm V).
 $$
 
 Even an infinitely wide M8 ($V_{GS8}\to0.7$ V) gives only 43 µA, so $I_8<50$ µA for any M8, and M5 and M7 must have larger aspect ratios than M8.
@@ -73,10 +73,10 @@ This exceeds 4000. Because the devices are already minimum size, the gain cannot
 
 ### Step 6 — Compensation capacitor and nulling resistor
 
-The unity-gain frequency of the Miller-compensated op amp is $GB=g_{m1}/C_c$ in rad/s, so with GB = $2\pi(1\ \mathrm{MHz})$:
+The unity-gain angular frequency of the Miller-compensated op amp is $GB=g_{m1}/C_c$ (in rad/s), so with $GB = 2\pi(1\ \mathrm{MHz}) = 2\pi\times 10^6\ \mathrm{rad/s}$:
 
 $$
-C_c=\frac{g_{m1}}{2\pi\,GB}=\frac{74.2\ \mu\mathrm S}{2\pi(10^6\ \mathrm{Hz})}=11.8\ \mathrm{pF}.
+C_c=\frac{g_{m1}}{GB}=\frac{74.2\ \mu\mathrm S}{2\pi(10^6\ \mathrm{Hz})}=11.8\ \mathrm{pF}.
 $$
 
 With $R_z$ in series with $C_c$, the zero is at $z=1/[C_c(1/g_{m6}-R_z)]$. Choosing
@@ -89,13 +89,13 @@ moves the zero to infinity; a slightly larger $R_z$ places it in the left half-p
 
 ### Step 7 — Maximum load capacitance
 
-With the zero removed, the phase margin is set by the output pole $|p_2|\approx g_{m6}/C_L$ alone: $\Phi_M=90^\circ-\arctan(GB/|p_2|)$. A 60° margin requires $|p_2|\ge\tan60^\circ\,GB=1.73\,GB$:
+With the zero removed, the phase margin is set by the output pole $|p_2|\approx g_{m6}/C_L$ alone: $\Phi_M=90^\circ-\arctan(GB/|p_2|)$. A $60^\circ$ margin requires $|p_2|\ge\tan 60^\circ\,GB=\sqrt{3}\,GB$:
 
 $$
-C_L\le\frac{g_{m6}}{1.73(2\pi)(10^6\ \mathrm{Hz})}=\frac{200\ \mu\mathrm S}{1.087\times10^{7}\ \mathrm{s^{-1}}}=18.4\ \mathrm{pF}.
+C_L\le\frac{g_{m6}}{\sqrt{3}\,GB}=\frac{200\ \mu\mathrm S}{\sqrt{3}\cdot 2\pi(10^6\ \mathrm{Hz})}=\frac{200\ \mu\mathrm S}{1.088\times 10^{7}\ \mathrm{rad/s}}=18.4\ \mathrm{pF}.
 $$
 
-For a 45° margin ($|p_2|\ge GB$) the limit is $g_{m6}/GB=31.8$ pF.
+For a $45^\circ$ margin ($|p_2|\ge GB$) the limit is $g_{m6}/GB=31.8$ pF.
 
 ### Step 8 — Slew rate and swing check
 
@@ -107,7 +107,7 @@ $$
 
 On a falling output edge into $C_L=18.4$ pF the output sink limits the rate to about $I_7/(C_L+C_c)=100\ \mu\mathrm A/30.2\ \mathrm{pF}=3.3$ V/µs, so the internal value 4.2 V/µs is the op amp's slew rate for light loads.
 
-All devices are saturated at zero common-mode input. The ranges, from the saturation limits of M5, M1, M6 and M7, are
+From the overdrive voltages, $V_{GS1}=V_{TN}+\sqrt{2I_1/(K'_N S_1)}=0.7+\sqrt{50/110}=1.374\ \mathrm V$, $V_{DS5,\mathrm{sat}}=V_{DS7,\mathrm{sat}}=V_{GS8}-V_{TN}=0.798\ \mathrm V$, and $V_{SD6,\mathrm{sat}}=V_{SG6}-|V_{TP}|=1.7-0.7=1.0\ \mathrm V$. All devices are saturated at zero common-mode input. The ranges, from the saturation limits of M5, M1, M6 and M7, are
 
 $$
 \begin{aligned}

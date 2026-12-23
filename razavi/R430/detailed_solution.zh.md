@@ -12,8 +12,8 @@ $M_7$ 饱和，且 $W/L = 100/0.5 = 200$：
 
 $$
 \begin{aligned}
-|V_{OD7}| &= \sqrt{\frac{2|I_{D7}|}{\mu_pC_{ox}(W/L)}} = \sqrt{\frac{2(0.5\ \mathrm{mA})}{(38.4\ \mu\mathrm{A/V^2})(200)}} = \sqrt{\frac{1\times10^{-3}}{7.68\times10^{-3}}}\ \mathrm{V} = \sqrt{0.1302}\ \mathrm{V} = 0.361\ \mathrm{V},\\
-|V_{GS7}| &= |V_{THP}| + |V_{OD7}| = 0.8 + 0.361 = 1.161\ \mathrm{V}.
+|V_{OD7}| &= \sqrt{\frac{2|I_{D7}|}{\mu_pC_{ox}(W/L)}} = \sqrt{\frac{2(0.5\ \mathrm{mA})}{(38.4\ \mu\mathrm{A/V^2})(200)}} = \sqrt{\frac{1\times10^{-3}}{7.68\times10^{-3}}}\ \mathrm{V} \approx \sqrt{0.1302}\ \mathrm{V} \approx 0.361\ \mathrm{V},\\
+|V_{GS7}| &= |V_{THP}| + |V_{OD7}| \approx 0.8 + 0.361 = 1.161\ \mathrm{V}.
 \end{aligned}
 $$
 
@@ -21,9 +21,9 @@ $$
 
 $M_7$ 的源极接 $V_{DD}$，栅极接 X：
 
-$$V_X = V_{DD} - |V_{GS7}| = 3 - 1.161 = 1.84\ \mathrm{V}.$$
+$$V_X = V_{DD} - |V_{GS7}| \approx 3 - 1.161 = 1.839\ \mathrm{V} \approx 1.84\ \mathrm{V}.$$
 
-这一电压与 $V_{b1}$、$V_{b2}$ 无关：若 X 更高，$M_7$ 提供的电流就会少于下方要求的 0.5 mA，X 将被拉低，直到它恰好提供 0.5 mA。$V_{b2}$ 只需使 $M_5$ 和 $M_7$ 保持饱和（大约在 1.04 V 与 1.48 V 之间）。
+这一电压与 $V_{b1}$、$V_{b2}$ 无关：若 X 更高，$M_7$ 提供的电流就会少于下方要求的 0.5 mA，X 将被拉低，直到它恰好提供 0.5 mA。$V_{b2}$ 只需使 $M_5$ 和 $M_7$ 保持饱和：$M_5$ 饱和要求 $V_{b2} \ge V_X - |V_{THP}| \approx 1.04$ V，$M_7$ 饱和要求 $V_{S5} = V_{b2} + |V_{GS5}| \le V_{DD} - |V_{OD7}|$，即 $V_{b2} \le V_{DD} - |V_{GS5}| - |V_{OD7}| \approx 1.48$ V（大约在 1.04 V 与 1.48 V 之间）。
 
 ### 第 3 步 — 自洽性检查
 
@@ -38,6 +38,6 @@ $$V_X = V_{DD} - |V_{GS7}| = 3 - (0.8 + 0.361) \approx 1.84\ \mathrm{V},$$
 
 **常见错误。** 把负载当作标准的双二极管共源共栅电流镜，得到 $V_X = V_{DD} - |V_{GS5}| - |V_{GS7}| \approx 0.68$ V。X 与 $V_{DD}$ 之间只隔一个栅源电压；$M_5$ 由 $V_{b2}$ 偏置，而不是二极管连接（diode-connected）的。
 
-**常见错误。** 认为 $V_X$ 由 $V_{b1}$ 决定。$V_{b1}$ 确定的是 $M_3$/$M_4$ 的**源极**；它们的漏极 X 由 PMOS 一侧决定。
+**常见错误。** 认为 $V_X$ 由 $V_{b1}$ 决定。$V_{b1}$ 确定的是 $M_3$/$M_4$ 的**源极**；$M_3$ 的漏极 X 由 PMOS 一侧决定。
 
 **常见错误。** 用 $W/L = 100$ 代替 $100\ \mu\mathrm{m}/0.5\ \mu\mathrm{m} = 200$，这会把过驱动电压（overdrive voltage）高估为 0.51 V，并得到 $V_X \approx 1.69$ V。

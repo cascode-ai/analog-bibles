@@ -31,8 +31,10 @@ $$
 For zero systematic offset the gate of M6 should sit at the mirror voltage, $V_{GS3}=V_{GS6}$, i.e. equal current per unit aspect ratio:
 
 $$
-S_3=S_4=S_6\frac{I_5/2}{I_6}=43\cdot\frac{15\ \mu\mathrm A}{95\ \mu\mathrm A}=6.7\approx7 .
+S_3=S_4=S_6\frac{I_5/2}{I_6}=43\cdot\frac{15\ \mu\mathrm A}{95\ \mu\mathrm A}=6.8\approx7
 $$
+
+(using the unrounded $S_6=42.5$ gives $6.7$, which also rounds to $7$).
 
 Mirror-pole check, with $C_{gs3}\approx0.67W_3L_3C_{ox}$ and $g_{m3}=\sqrt{2(110\ \mu\mathrm{A/V^2})(7)(15\ \mu\mathrm A)}=152\ \mu\mathrm S$:
 

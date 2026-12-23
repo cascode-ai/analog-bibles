@@ -1,5 +1,9 @@
-$v_{OUT}$ ≈ 0.25 V（0.2515 V）；M2 截止，M1 向负载提供 ≈ 0.50 mA。
+$v_{OUT} \approx 0.25\ \mathrm{V}$（$0.2515\ \mathrm{V}$）；M2 截止，M1 向负载提供 $\approx 0.50\ \mathrm{mA}$（$0.503\ \mathrm{mA}$）。
 
-- 栅极电压：M1 为 1.2 V，M2 为 −0.2 V。先设 M2 截止（其导通需要 $v_{OUT} > -0.2 + 0.5$ = 0.3 V）。
-- M1 饱和：$2.5\ \mathrm{mA/V^2}(1.2 - v_{OUT} - 0.5)^2 = v_{OUT}/500\ \Omega$ → $1.25(0.7-v)^2 = v$ → $v = [2.75-\sqrt{4.5}]/2.5$ = 0.2515 V。
-- 检验：$v_{OUT}$ = 0.25 V < 0.3 V，故 M2 确实截止；$V_{DS1}$ = 1.25 V > $V_{GS1}-V_{TN}$ = 0.45 V，故 M1 饱和。此处的大信号增益仅 ≈ 0.5，与小信号分析的预测一致。
+- 栅极电压：$V_{G1} = 0.5 + 0.7 = 1.2\ \mathrm{V}$，$V_{G2} = 0.5 - 0.7 = -0.2\ \mathrm{V}$。先设 M2 截止（M2 导通需要 $V_{SG2} = v_{OUT} - (-0.2\ \mathrm{V}) > |V_{TP}| = 0.5\ \mathrm{V}$，即 $v_{OUT} > 0.3\ \mathrm{V}$）。
+- M1 饱和且 $\frac{1}{2}K'_N(W_1/L_1) = 2.5\ \mathrm{mA/V^2}$：$(2.5\ \mathrm{mA/V^2})(1.2\ \mathrm{V} - v_{OUT} - 0.5\ \mathrm{V})^2 = v_{OUT}/500\ \Omega$ $\rightarrow$ $1.25(0.7-v)^2 = v$ $\rightarrow$ $1.25v^2 - 2.75v + 0.6125 = 0$ $\rightarrow$ $v = (2.75 - \sqrt{4.5})/2.5 = 0.2515\ \mathrm{V}$（舍去另一根 $1.95\ \mathrm{V}$，因其对应 $V_{GS1} < V_{TN}$）。
+- 检验：$v_{OUT} = 0.2515\ \mathrm{V} < 0.3\ \mathrm{V}$（$V_{SG2} = 0.4515\ \mathrm{V} < 0.5\ \mathrm{V}$），故 M2 确实截止；$V_{GS1} - V_{TN} = 0.4485\ \mathrm{V} > 0$ 且 $V_{DS1} = 1.2485\ \mathrm{V} > 0.4485\ \mathrm{V}$，故 M1 饱和。此处的大信号增益 $v_{OUT}/v_{IN} \approx 0.503$ 仍接近静态小信号增益 $A_v = (g_{m1}+g_{m2})R_L/[1+(g_{m1}+g_{m2})R_L] = 0.5$（在 $v_{IN}=0$ 时 $I_{DQ}=100\ \mu\mathrm{A}$、$g_{m1}=g_{m2}=1\ \mathrm{mS}$），因为 M2 直到 $v_{IN}=0.4\ \mathrm{V}$（$v_{OUT}=0.2\ \mathrm{V}$）时才截止。
+
+## 评分说明
+
++2：通过单管 M1 导通的大信号 KCL 方程求得 $v_{OUT} \approx 0.25\ \mathrm{V}$（$0.24\text{–}0.26\ \mathrm{V}$，精确值 $0.2515\ \mathrm{V}$），并验证 M2 截止（$V_{SG2} < 0.5\ \mathrm{V}$ 或 $v_{OUT} < 0.3\ \mathrm{V}$；一并验证 M1 饱和 $V_{DS1} > V_{GS1}-V_{TN}$ 更佳）。+1：正确列出单管 M1 的大信号方程并求得 $\approx 0.25\ \mathrm{V}$（$0.2515\ \mathrm{V}$），但遗漏了 M2 截止的检验。0：单管 M1 建模与方程正确，但在解二次方程时出现孤立代数笔误；或者误设两管同时饱和导通列写 $I_{D1}-I_{D2}=v_{OUT}/R_L$（因对称参数使二次项抵消而碰巧得到 $0.250\ \mathrm{V}$，却未发现 $V_{SG2}=0.45\ \mathrm{V}<0.5\ \mathrm{V}$），抑或直接线性外推静态小信号增益（$0.5 \times 0.5\ \mathrm{V} = 0.25\ \mathrm{V}$）而未检验 M2 截止。−2（作为事实断言）：给出 $0.5\ \mathrm{V}$（误按单位增益处理）、误取非物理解 $1.95\ \mathrm{V}$、假设两管同时导通且因 KCL 或 $V_{TP}$ 符号错误得出错误数值，或忽略两只 $0.7\ \mathrm{V}$ 偏置电池（导致 $v_{OUT}=0\ \mathrm{V}$）。

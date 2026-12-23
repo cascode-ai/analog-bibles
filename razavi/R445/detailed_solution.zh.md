@@ -75,6 +75,6 @@ $$\left(\frac{W}{L}\right)_7 = \left(\frac{W}{L}\right)_8 = \frac{0.5\ \mathrm{m
 
 **常见错误。** 把 $M_7$ 和 $M_8$ 当作工作在饱和区（saturation region）的电流源。$V_{DS} = 0.1$ V 而过驱动电压（overdrive voltage）为 0.8 V，它们处于深线性区；若用饱和区公式，会得到 $W/L = 2(0.5\ \mathrm{mA})/[(134\ \mu\mathrm{A/V^2})(0.8\ \mathrm{V})^2] \approx 11.7$。
 
-**常见错误。** 每个器件取 1 mA（得到 $W/L \approx 100$）或 0.25 mA。$M_7$ 和 $M_8$ 平分差分对的总电流 1 mA，各为 0.5 mA。
+**常见错误。** 每个器件取 1 mA（得到 $W/L \approx 100$）或 0.25 mA。$M_7$ 和 $M_8$ 平分底部对管的总电流 1 mA，各为 0.5 mA。
 
 **常见错误。** 把 $M_7$、$M_8$ 的 $V_{GS}$ 取为 $V_{out} - V_P$。它们的源极接地，因此 $V_{GS} = 1.5$ V；$V_P$ 是它们的**漏极**电压。
