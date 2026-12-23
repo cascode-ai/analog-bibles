@@ -441,7 +441,7 @@ figure.diagram figcaption { margin-top: 4px; color: var(--muted); font-size: 12p
   .single-reading .head { flex: none; }
   .single-reading .reader .cols {
     flex: 1; min-height: 0; max-width: none;
-    grid-template-columns: minmax(0, var(--question-width, 40%)) 8px minmax(0, 1fr);
+    grid-template-columns: minmax(0, var(--question-width, 46%)) 8px minmax(0, 1fr);
     gap: 0; margin-top: 10px; border-top: 1px solid var(--border);
   }
   .single-reading .reader .panel {
@@ -1617,3 +1617,38 @@ html[data-turn="previous"]::view-transition-new(question-card) { z-index: 1; ani
   body.single-reading .top { margin-bottom: 0; }
   .single-reading .layout { transition: height .2s ease-out; }
 }
+
+/* ---------- The whole question at a glance ----------
+   Less height above it, figures beside the text or above it, and figures no taller
+   than the room that is left (app.js sets --figure-max and data-dense). */
+.single-reading .reader { padding-top: 0; }
+.single-reading .reader > .head { padding-block: 12px 10px; }
+.single-reading .reader .head .problem-title { font-size: clamp(20px, 2vw, 26px); }
+.question-panel > h4 { position: absolute !important; width: 1px; height: 1px; margin: 0 !important; padding: 0 !important; overflow: hidden; clip-path: inset(50%); }
+.question-panel { container: question / inline-size; }
+.single-reading .reader .question-panel { padding-top: 12px; padding-bottom: 12px; }
+.question-panel .md, .question-panel .md:lang(zh) { max-width: 46em; margin-inline: 0; padding-bottom: 0; }
+.question-panel .md p { margin-bottom: .75em; }
+.question-panel .md > :last-child { margin-bottom: 0; }
+.question-panel .md h2 { margin: 1.1em 0 .5em; }
+.question-panel .md .katex-display { margin-block: .8em; }
+.question-sheet[data-dense="1"] .md { line-height: 1.68; }
+.question-sheet[data-dense="2"] .md { font-size: 15px; line-height: 1.62; }
+.question-sheet[data-dense="3"] .md { font-size: 14px; line-height: 1.55; }
+.question-sheet[data-dense="3"] .md p { margin-bottom: .55em; }
+
+.question-sheet { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; }
+.question-sheet > .pics { order: -1; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); margin-top: 0; }
+.question-sheet > .pics:empty { display: none; }
+@container question (min-width: 600px) {
+  .question-sheet[data-figure="tall"] { grid-template-columns: minmax(0, 1fr) minmax(0, min(44%, var(--figure-width))); gap: 26px; }
+  .question-sheet[data-figure="tall"] > .pics { order: 0; grid-template-columns: minmax(0, 1fr); }
+}
+.question-sheet .pics img { width: min(100%, var(--w, 100%), calc(var(--figure-max, 420px) * var(--r, 1.4))); height: auto; max-height: none; aspect-ratio: var(--r); }
+/* Rounding alone can otherwise give the text its own scroll bar. */
+.question-sheet .md { overflow-y: hidden; }
+.question-sheet .image-view { padding-top: 0; }
+.question-sheet .image-controls { top: 2px; z-index: 1; padding-inline: 6px; border-radius: 4px; background: var(--card, var(--surface)); }
+.question-sheet .pic-label-row { justify-content: center; margin-block-start: 2px; }
+.question-sheet .image-download { margin-inline-start: 0; min-height: 24px; padding-block: 0; }
+@media print { .question-sheet { display: block; } .question-sheet .pics img { width: auto; max-width: 100%; max-height: 520px; } }
