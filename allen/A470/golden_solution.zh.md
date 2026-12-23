@@ -1,6 +1,10 @@
-$\frac{480}{31}R \le R_9 \le \frac{480}{29}R$，即 $15.48R \le R_9 \le 16.55R$（标称值 16R）。
+$\frac{480}{31}R \le R_9 \le \frac{480}{29}R$，即约 $15.48R \le R_9 \le 16.55R$（标称值 $16R$，约 $-3.2\%/+3.4\%$）。
 
-推导（1 LSB $= V_{REF}/256$）：
-- $v_{out} = V_{REF}\left[\frac{m}{16} + \frac{R}{R_9}\cdot\frac{n}{16}\right]$，其中 $m$（位 $b_0$–$b_3$）和 $n$（位 $b_4$–$b_7$）各取 0…15。
-- INL $= 256\cdot\frac{n}{16}\cdot\frac{R}{R_9} - n = n\left(\frac{16R}{R_9} - 1\right)$ LSB，在 $n = 15$ 时最大。
-- $15\left|\frac{16R}{R_9} - 1\right| \le 0.5$ → $\frac{29}{30} \le \frac{16R}{R_9} \le \frac{31}{30}$ → $\frac{480}{31}R \le R_9 \le \frac{480}{29}R$。
+推导（$1\,\mathrm{LSB} = V_{REF}/256$）：
+- 设 $m = 8b_0 + 4b_1 + 2b_2 + b_3$，$n = 8b_4 + 4b_5 + 2b_6 + b_7$（取值均为 $0\text{–}15$）。取 $R_{10} = R$，由三级反相运放电路得 $v_{out} = V_{REF}\left[\frac{m}{16} + \frac{R}{R_9}\cdot\frac{n}{16}\right]$，而理想输出为 $v_{out,ideal} = V_{REF}\left[\frac{m}{16} + \frac{n}{256}\right]$。
+- $\mathrm{INL} = \frac{v_{out} - v_{out,ideal}}{V_{REF}/256} = 16n\frac{R}{R_9} - n = n\left(\frac{16R}{R_9} - 1\right)\,\mathrm{LSB}$，与 $m$ 无关，在 $n = 15$（低 4 位全为 1）时幅值最大。
+- $15\left|\frac{16R}{R_9} - 1\right| \le 0.5 \;\Longrightarrow\; \frac{29}{30} \le \frac{16R}{R_9} \le \frac{31}{30} \;\Longrightarrow\; \frac{480}{31}R \le R_9 \le \frac{480}{29}R$。
+
+## 评分说明
+
++2：精确范围 $\frac{480}{31}R \le R_9 \le \frac{480}{29}R$，或小数范围 $15.48R$ 至 $16.55R$（允许容差 $\pm 0.01R$，亦涵盖保守向内舍入的 $15.49R$ 至 $16.55R$），并指出最坏情况出现在低 4 位全为 1（$n = 15$）。+1：方法及最坏码字（$n = 15$）正确，但有轻微算术笔误、仅一侧边界正确，或采用一阶线性近似 $R_9 \approx 16R(1 \pm 1/30)$ 而给出 $15.47R$ 至 $16.53R$。0：INL 表达式正确，但最坏情况取在错误码字上（例如取 $n = 16$，对应 $\pm 0.5/16$ 相对误差并得到 $15.52R$ 至 $16.52R$；或取 $n = 8$，得到 $15.06R$ 至 $17.07R$），导致边界明显偏差。−2（作为事实断言）：给出围绕 $R$ 或 $R/16$ 的范围（混淆 $R_9$ 与 $R_{10}$ 的作用或把增益比颠倒），仅对单个最低位 $n = 1$ 施加 $\pm 0.5\,\mathrm{LSB}$ 限制（$\pm 50\%$ 相对误差，得 $10.67R$ 至 $32R$），或把 4 位子 DAC 的 LSB（$V_{REF}/16$）误当作 8 位 DAC 的 LSB（$V_{REF}/256$）（得 $10.43R$ 至 $34.29R$）。

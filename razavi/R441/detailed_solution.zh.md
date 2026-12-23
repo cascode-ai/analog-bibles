@@ -4,11 +4,11 @@
 
 ### 第 1 步 — 反馈环路与噪声源
 
-把 $M_3$ 的漏极（$M_2$ 的栅极）记为节点 G。若 X 升高，$M_3$ 会把 G 拉低，从而减小 $V_{GS2}$，把 X 推回去。这一局部反馈使 X 几乎保持不变，并使输出电阻（output resistance）大约增大到原来的 $(1 + A_3)$ 倍，其中
+把 $M_3$ 的漏极（$M_2$ 的栅极）记为节点 G。若 X 升高，$M_3$ 会把 G 拉低，从而减小 $V_{GS2}$，把 X 推回去。这一局部反馈使 X 几乎保持不变，并使从 $M_2$ 漏极看进去的输出电阻（output resistance）大约增大到原来的 $(1 + A_3)$ 倍，其中
 
 $$A_3 = g_{m3}(r_{O3}\parallel r_{OP1})$$
 
-是辅助放大器的增益。各个互不相关的噪声电流（每个都接在相应晶体管的漏极与源极之间）为
+是辅助放大器的电压增益幅值。各个互不相关的噪声电流（每个都接在相应晶体管的漏极与源极之间）为
 
 $$
 \overline{I_{n1}^2} = 4kT\gamma g_{m1},\quad
@@ -97,7 +97,7 @@ V_{n,in}\Big|_{M_2} &= \frac{I_{n2}}{g_{m1}Kr_{O1}}\\
 \end{aligned}
 $$
 
-与 $M_1$ 的噪声项相比，这一项多了一个很小的因子 $g_{m1}/\{g_{m2}[g_{m1}r_{O1}(1 + A_3)]^2\}$：源极接有大电阻（$r_{O1}$，局部反馈又使它看起来更大）作为负反馈的共源共栅管，其噪声电流大部分只在自身内部循环。
+与 $M_1$ 的噪声项相比，这一项多了一个很小的因子 $g_{m1}/\{g_{m2}[g_{m1}r_{O1}(1 + A_3)]^2\}$：由于局部反馈把 $M_2$ 的有效跨导从 $g_{m2}$ 提升至 $\approx g_{m2}(1 + A_3)$（使源极负反馈因子 $g_{m2}r_{O1}$ 增大了 $1 + A_3$ 倍），$M_2$ 的噪声电流大部分只在自身内部循环，几乎不流向 $r_{O1}$ 和输出端。
 
 ### 第 7 步 — 辅助放大器（$M_3$ 和 $M_{P1}$）的噪声
 
@@ -135,9 +135,9 @@ $$\overline{V_{n,in}^2}\Big|_{M_3,M_{P1}} \approx \frac{4kT\gamma}{(g_{m1}r_{O1}
 将互不相关的噪声功率相加：
 
 $$
-\overline{V_{n,in}^2} = \frac{4kT\gamma}{g_{m1}} + \frac{4kT\gamma g_{mP2}}{g_{m1}^2}
-+ \underbrace{\frac{4kT\gamma}{g_{m2}\left[g_{m1}r_{O1}(1 + A_3)\right]^2}}_{M_2,\ \text{negligible}}
-+ \underbrace{\frac{4kT\gamma}{(g_{m1}r_{O1})^2}\left(\frac{1}{g_{m3}} + \frac{g_{mP1}}{g_{m3}^2}\right)}_{M_3,\,M_{P1},\ \text{negligible}} .
+\overline{V_{n,in}^2} \approx \frac{4kT\gamma}{g_{m1}} + \frac{4kT\gamma g_{mP2}}{g_{m1}^2}
++ \underbrace{\frac{4kT\gamma}{g_{m2}\left[g_{m1}r_{O1}(1 + A_3)\right]^2}}_{M_2,\ \text{可忽略}}
++ \underbrace{\frac{4kT\gamma}{(g_{m1}r_{O1})^2}\left(\frac{1}{g_{m3}} + \frac{g_{mP1}}{g_{m3}^2}\right)}_{M_3,\,M_{P1},\ \text{可忽略}} .
 $$
 
 略去两个被抑制的项（除非 $g_{m3}$ 极小，否则这样做成立），并代入 $\gamma = 2/3$：
@@ -148,7 +148,7 @@ $$\overline{V_{n,in}^2} \approx 4kT\gamma\left(\frac{1}{g_{m1}} + \frac{g_{mP2}}
 
 ### 结果
 
-$$\overline{V_{n,in}^2} \approx 4kT\gamma\left(\frac{1}{g_{m1}} + \frac{g_{mP2}}{g_{m1}^2}\right), \qquad \gamma = \frac23 .$$
+$$\overline{V_{n,in}^2} \approx 4kT\gamma\left(\frac{1}{g_{m1}} + \frac{g_{mP2}}{g_{m1}^2}\right) = \frac{8kT}{3}\left(\frac{1}{g_{m1}} + \frac{g_{mP2}}{g_{m1}^2}\right), \qquad \gamma = \frac23 .$$
 
 $M_1$ 和输出电流源 $M_{P2}$ 起主导作用。共源共栅管 $M_2$ 的噪声被抑制了 $[g_{m1}r_{O1}(1 + A_3)]^2 g_{m2}/g_{m1}$ 倍，辅助放大器（$M_3$、$M_{P1}$）的噪声被抑制了 $(g_{m1}r_{O1})^2$ 倍，因此两者在低频下都可以忽略。
 

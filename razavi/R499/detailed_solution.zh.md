@@ -74,9 +74,9 @@ $$
 
 $$
 \begin{aligned}
-\omega_{p1} &= \frac{1}{(1\ \mathrm{M}\Omega)(52.8)(9.02\ \mathrm{pF})} = 2.1\times10^3\ \mathrm{rad/s}\quad(\approx 330\ \mathrm{Hz}),\ \text{input node A},\\
-\omega_{p2} &\approx 3.75\times10^8\ \mathrm{rad/s}\quad(\approx 60\ \mathrm{MHz}),\ \text{output node Y},\\
-\omega_{p3} &\approx 3.0\times10^{10}\ \mathrm{rad/s}\quad(\approx 4.7\ \mathrm{GHz}),\ \text{drain of } M_1 .
+\omega_{p1} &= \frac{1}{(1\ \mathrm{M}\Omega)(52.8)(9.02\ \mathrm{pF})} = 2.1\times10^3\ \mathrm{rad/s}\quad(\approx 330\ \mathrm{Hz}),\ \text{输入节点 A},\\
+\omega_{p2} &\approx 3.75\times10^8\ \mathrm{rad/s}\quad(\approx 60\ \mathrm{MHz}),\ \text{输出节点 Y},\\
+\omega_{p3} &\approx 3.0\times10^{10}\ \mathrm{rad/s}\quad(\approx 4.7\ \mathrm{GHz}),\ M_1\text{ 的漏极}.
 \end{aligned}
 $$
 

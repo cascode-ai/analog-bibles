@@ -2,13 +2,13 @@
 
 ## Reference answer
 
-$I_8 \approx 22.8$ µA, $I_5 = 2I_8 \approx 45.7$ µA, $I_7 = 10I_8 \approx 228$ µA.
+$I_8 \approx 22.8\ \mu\mathrm{A}$, $I_5 = 2I_8 \approx 45.7\ \mu\mathrm{A}$, $I_7 = 10I_8 \approx 228\ \mu\mathrm{A}$.
 
-- The two diodes share the 3 V supply: $V_{SG9} + V_{GS8} = 3$ V, with $I_8 = \frac{50\ \mu}{2}(V_{SG9} - 0.7)^2 = \frac{110\ \mu}{2}(V_{GS8} - 0.7)^2$.
-- Overdrives: $V_{ov9} = \sqrt{110/50}\,V_{ov8} = 1.483V_{ov8}$ and $V_{ov9} + V_{ov8} = 3 - 1.4 = 1.6$ V → $V_{ov8} = 0.644$ V ($V_{GS8} = 1.344$ V), $V_{ov9} = 0.956$ V.
-- $I_8 = 55\ \mu \times 0.644^2 = 22.8$ µA; $I_5 = (S_5/S_8)I_8 = 2I_8 = 45.7$ µA; $I_7 = (S_7/S_8)I_8 = 10I_8 = 228$ µA.
-- Consistency: $S_6/S_4 = 10 = 2S_7/S_5$, so M6 carries $I_7$ at $V_{SG6} = V_{SG4}$.
+- With aspect ratio $S = W/L$ ($S_8 = S_9 = 1$, $S_5 = 2$, $S_7 = 10$), the two series diode-connected transistors share the $3\ \mathrm{V}$ supply ($V_{DD} - V_{SS} = 1.5\ \mathrm{V} - (-1.5\ \mathrm{V}) = 3\ \mathrm{V}$): $V_{SG9} + V_{GS8} = 3\ \mathrm{V}$, and equal currents give $I_8 = \frac{50\ \mu\mathrm{A/V^2}}{2}(V_{SG9} - 0.7\ \mathrm{V})^2 = \frac{110\ \mu\mathrm{A/V^2}}{2}(V_{GS8} - 0.7\ \mathrm{V})^2$.
+- Overdrives: $V_{ov9} = \sqrt{110/50}\,V_{ov8} \approx 1.4832\,V_{ov8}$ and $V_{ov9} + V_{ov8} = 3 - 0.7 - 0.7 = 1.6\ \mathrm{V}$ $\Rightarrow$ $V_{ov8} \approx 0.6443\ \mathrm{V}$ ($V_{GS8} \approx 1.344\ \mathrm{V}$), $V_{ov9} \approx 0.9557\ \mathrm{V}$ ($V_{SG9} \approx 1.656\ \mathrm{V}$).
+- Using unrounded intermediates: $I_8 = (55\ \mu\mathrm{A/V^2})(0.6443\ \mathrm{V})^2 \approx 22.83\ \mu\mathrm{A} \approx 22.8\ \mu\mathrm{A}$; $I_5 = (S_5/S_8)I_8 = 2I_8 \approx 45.67\ \mu\mathrm{A} \approx 45.7\ \mu\mathrm{A}$; $I_7 = (S_7/S_8)I_8 = 10I_8 \approx 228.3\ \mu\mathrm{A} \approx 228\ \mu\mathrm{A}$.
+- Consistency: $S_6/S_4 = 100/10 = 10 = 2S_7/S_5$, so at balanced first-stage bias ($I_4 = I_5/2$) M6 carries $I_7$ at $V_{SG6} = V_{SG4}$.
 
 ## Grading notes
 
-+2: $I_8$ ≈ 22.8 µA (22–25 µA if λ is included), $I_5 = 2I_8$, $I_7 = 10I_8$. +1: correct method with a slip in $I_8$ (within ±10 %) or ratios right with $I_8$ slightly off. 0: correct ratios only, $I_8$ wrong. −2 (asserted as fact): $I_8$ ≈ 10.8 µA (total diode voltage taken as 2.5 V instead of 3 V), $I_8$ from only one diode across 3 V, or wrong mirror ratios (e.g. $I_5 = I_8$).
++2: $I_8 \approx 22.8\ \mu\mathrm{A}$ (within $\pm 3\%$, i.e., $22.1\text{–}23.5\ \mu\mathrm{A}$ when neglecting $\lambda$; or $\approx 24.5\ \mu\mathrm{A}$, within $24.0\text{–}25.0\ \mu\mathrm{A}$, if $\lambda$ is included consistently in the bias branch), with $I_5 = 2I_8$ (accepting $45.6\text{–}45.7\ \mu\mathrm{A}$ from rounding) and $I_7 = 10I_8$ (or the corresponding $\lambda$-adjusted mirror currents if $\lambda$ is retained throughout). +1: correct method and mirror ratios ($I_5 = 2I_8$, $I_7 = 10I_8$), with an arithmetic/rounding slip leaving $I_8$ outside the +2 tolerance but within $\pm 10\%$ ($20.5\text{–}25.1\ \mu\mathrm{A}$ without $\lambda$); or $I_8$ within the +2 tolerance and one mirror current correct, with a single arithmetic/reading slip on the other mirror ratio. 0: excluding the fundamental errors listed under −2, either the mirror ratios ($I_5 = 2I_8$, $I_7 = 10I_8$) are right while $I_8$ is off by more than $\pm 10\%$ due to an algebraic/arithmetic slip, or $I_8$ is within the +2 tolerance while both mirror currents are missing or wrong only due to reading/arithmetic slips. −2 (asserted as fact): $I_8 \approx 10.8\ \mu\mathrm{A}$ (total supply across the two diodes taken as $2.5\ \mathrm{V}$ instead of $3\ \mathrm{V}$), $I_8$ computed from only one diode across the supply (e.g., $V_{GS8} = 3\ \mathrm{V}$ or $1.5\ \mathrm{V}$), or a conceptual mirror-ratio error (e.g., claiming $I_5 = I_8$ or ignoring $W/L$ scaling in the current mirror).

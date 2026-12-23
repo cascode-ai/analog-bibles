@@ -18,7 +18,7 @@ $\beta$ 不进入相位表达式；它只移动 $\omega_u$。
 
 $$90^\circ - \tan^{-1}\frac{\omega_{u1}}{\omega_{p2}} = 60^\circ
 \quad\Longrightarrow\quad
-\frac{\omega_{u1}}{\omega_{p2}} = \tan30^\circ = \frac{1}{\sqrt3} = 0.577 .$$
+\frac{\omega_{u1}}{\omega_{p2}} = \tan30^\circ = \frac{1}{\sqrt3} \approx 0.577 .$$
 
 于是幅值条件 $|H(j\omega_{u1})| = 1$ 确定了 $A_0\omega_{p1}$：
 
@@ -58,10 +58,10 @@ $$\boxed{\mathrm{PM}(\beta_1) = 90^\circ - \tan^{-1}x,\qquad x = \sqrt{\frac{\sq
 
 $$
 \begin{aligned}
-\frac{16\beta_1^2}{9} &= \frac{16\times0.25}{9} = 0.444,\\
-\sqrt{1.444} &= 1.2019,\\
-x^2 &= \frac{1.2019 - 1}{2} = 0.1009, \qquad x = 0.318,\\
-\mathrm{PM} &= 90^\circ - \tan^{-1}0.318 = 90^\circ - 17.6^\circ = 72.4^\circ .
+\frac{16\beta_1^2}{9} &= \frac{16\times0.25}{9} = \frac{4}{9} \approx 0.444,\\
+\sqrt{1 + \frac{4}{9}} &= \frac{\sqrt{13}}{3} \approx 1.2019,\\
+x^2 &= \frac{\sqrt{13}/3 - 1}{2} \approx 0.1009, \qquad x \approx 0.318,\\
+\mathrm{PM} &= 90^\circ - \tan^{-1}x \approx 90^\circ - 17.6^\circ = 72.4^\circ .
 \end{aligned}
 $$
 
@@ -69,10 +69,10 @@ $$
 
 $$
 \begin{aligned}
-\frac{16\beta_1^2}{9} &= \frac{16\times0.0625}{9} = 0.111,\\
-\sqrt{1.111} &= 1.0541,\\
-x^2 &= \frac{1.0541 - 1}{2} = 0.0270, \qquad x = 0.164,\\
-\mathrm{PM} &= 90^\circ - \tan^{-1}0.164 = 90^\circ - 9.3^\circ = 80.7^\circ .
+\frac{16\beta_1^2}{9} &= \frac{16\times0.0625}{9} = \frac{1}{9} \approx 0.111,\\
+\sqrt{1 + \frac{1}{9}} &= \frac{\sqrt{10}}{3} \approx 1.0541,\\
+x^2 &= \frac{\sqrt{10}/3 - 1}{2} \approx 0.0270, \qquad x \approx 0.164,\\
+\mathrm{PM} &= 90^\circ - \tan^{-1}x \approx 90^\circ - 9.3^\circ = 80.7^\circ .
 \end{aligned}
 $$
 
@@ -88,19 +88,19 @@ $$
 
 忽略第二个极点对**幅值**的影响（一个因子 $\sqrt{1 + x^2}$，在 $\beta = 1$ 时也只有 1.15），增益交点与 $\beta$ 成正比：
 
-$$\omega_u \approx \beta_1A_0\omega_{p1}\quad\text{and}\quad\omega_{u1} \approx A_0\omega_{p1}\ \ \Longrightarrow\ \ \omega_u \approx \beta_1\,\omega_{u1} = \frac{\beta_1}{\sqrt3}\,\omega_{p2},$$
+$$\omega_u \approx \beta_1A_0\omega_{p1}\quad\text{且}\quad\omega_{u1} \approx A_0\omega_{p1}\ \ \Longrightarrow\ \ \omega_u \approx \beta_1\,\omega_{u1} = \frac{\beta_1}{\sqrt3}\,\omega_{p2},$$
 
 其中 $\omega_{u1} = \omega_{p2}/\sqrt3$ 来自 60° 条件。于是
 
 $$\mathrm{PM} \approx 90^\circ - \tan^{-1}\frac{\beta_1}{\sqrt3},$$
 
-$\beta_1 = 0.5$ 时得 73.9°，$\beta_1 = 0.25$ 时得 81.8°，与双极点结果相差不超过 1.5°（见表的最后一列）。
+$\beta_1 = 0.5$ 时得 73.9°，$\beta_1 = 0.25$ 时得 81.8°，与双极点结果相差约 1.5° 以内（见表的最后一列）。
 
 减小 $\beta$ 会按比例缩小环路增益的幅值而不改变其相位，因此增益交点下移，而在更低的频率处 $\omega_{p2}$ 引入的相位滞后更小；当 $\beta_1 \to 0$ 时，PM 趋近 90°。因此，按单位增益反馈（最坏情况）补偿的放大器，在任何 $\beta < 1$ 下都是稳定的，而且裕度更大。该分析要求 $\beta_1A_0 \gg 1$，使主极点在增益交点处仍贡献 ≈ 90°。
 
 ### 结果
 
-$$\mathrm{PM}(\beta_1) = 90^\circ - \tan^{-1}x,\qquad x = \frac{\omega_u}{\omega_{p2}} \text{ solving } x\sqrt{1 + x^2} = \frac{2\beta_1}{3},\ \text{ i.e. } x = \sqrt{\frac{\sqrt{1 + 16\beta_1^2/9} - 1}{2}} .$$
+$$\mathrm{PM}(\beta_1) = 90^\circ - \tan^{-1}x,\qquad x = \frac{\omega_u}{\omega_{p2}}\text{ 满足 }x\sqrt{1 + x^2} = \frac{2\beta_1}{3},\ \text{即 }x = \sqrt{\frac{\sqrt{1 + 16\beta_1^2/9} - 1}{2}} .$$
 
 随着 $\beta_1$ 减小，相位裕度**增大**并趋近 90°，例如 $\beta_1 = 0.5$ 时 ≈ 72°，$\beta_1 = 0.25$ 时 ≈ 81°。忽略第二个极点对幅值的影响，可得更简单的估计 $\mathrm{PM} \approx 90^\circ - \tan^{-1}(\beta_1/\sqrt3)$（≈ 74° 和 ≈ 82°）。
 

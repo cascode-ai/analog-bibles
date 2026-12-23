@@ -58,10 +58,10 @@ $$
 z_{oa}\approx r_{o2}\left[1+\frac{g_{m2}R'_E\,r_{\pi2}}{r_{\pi2}+R_b+R'_E}\right]=299\ \mathrm{k\Omega},
 $$
 
-and the two-port formula $(1+T)z_{oa}=14.4$ MΩ would follow. That overestimates $Z_{out}$: the loop holds the emitter current of $Q_2$, and the collector current differs from it by the base current, which is not sensed. With the emitter current held fixed, a voltage $v$ at the collector drives $v/r_{o2}$ through $r_{o2}$, and keeping the emitter current constant forces $g_{m2}v_{be2}(1+1/\beta)=-v/r_{o2}$, so the collector current changes by only $v/[(\beta+1)r_{o2}]$. The output impedance is therefore bounded by $(\beta+1)r_{o2}=20$ MΩ, and with $T\approx47$ an exact nodal solution gives
+and the two-port formula $(1+T)z_{oa}=14.4$ MΩ would follow. That overestimates $Z_{out}$: the loop holds the emitter current of $Q_2$, and the collector current differs from it by the base current, which is not sensed. With the emitter current held fixed, a voltage $v$ at the collector drives $v/r_{o2}$ through $r_{o2}$, and keeping the emitter current constant forces $g_{m2}v_{be2}(1+1/\beta)=-v/r_{o2}$, so the collector current changes by only $v/[(\beta+1)r_{o2}]$. The output impedance is therefore bounded by $(\beta+1)r_{o2}=20.1\ \mathrm{M\Omega}$. Applying Blackman's formula with $g_{m1}$ as the reference controlled source gives $Z_{out}(g_{m1}=0)=307.6\ \mathrm{k\Omega}$, short-circuit return ratio $T_{sc}=45.75$, and open-circuit return ratio $T_{oc}=0.700$ (nonzero because with $i_o=0$ the $Q_2$ base current $i_{b2}$ still flows through the emitter into $R_E$ and $R_F$); both Blackman's formula and exact 4-node analysis yield
 
 $$
-Z_{out}\approx8.5\ \mathrm{M\Omega}.
+Z_{out}=307.6\ \mathrm{k\Omega}\cdot\frac{1+45.75}{1+0.700}=8.46\ \mathrm{M\Omega}\approx 8.5\ \mathrm{M\Omega}.
 $$
 
 Summary: $i_o/i_s\approx-10.7$, $T\approx47$, $Z_{in}\approx9.9\ \Omega$, $Z_{out}\approx8.5$ MΩ.

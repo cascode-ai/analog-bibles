@@ -62,7 +62,7 @@ $$R_\square = \frac{\rho}{x_j} = \frac{1}{q\mu_nN_Dx_j}.$$
 
 栅边缘与接触孔之间的源/漏区有 $E/W$ 个方块，按比例缩小不改变这一数目，因此
 
-$$R_{S/D} = R_\square\,\frac{E}{W} \;\to\; \alpha\,R_{S/D}\quad\text{(instead of staying constant)}.$$
+$$R_{S/D} = R_\square\,\frac{E}{W} \;\to\; \alpha\,R_{S/D}\quad\text{（而不是保持不变）}.$$
 
 **接触电阻。** $R_c = \rho_c/A_c$，其中 $\rho_c$ 为比接触电阻率，$A_c$ 为接触面积。$A_c$ 减小 $\alpha^2$ 倍，而在 $N_D$ 固定时 $\rho_c$ 并不改善（更高的表面掺杂才能使金属–硅势垒变薄），因此 $R_c$ 最多可增大到 $\alpha^2$ 倍。
 

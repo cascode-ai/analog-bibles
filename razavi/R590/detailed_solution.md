@@ -14,9 +14,9 @@ $$A_v = \frac{v_{out}}{-v_X} = g_{m1}\,(r_{O1}\parallel r_{O3}).$$
 
 ### Step 2 — Small-signal parameters
 
-Each branch carries $I_D = I_{SS}/2 = 0.5$ mA (not the full tail current), and $W/L = 50/0.5 = 100$:
+Each branch carries $I_D = I_{SS}/2 = 0.5$ mA (not the full tail current), and $(W/L)_1 = 50/0.5 = 100$. All transistors operate in saturation at the 1.5-V output CM level; using the standard saturation small-signal expressions $g_m = \sqrt{2\mu C_{ox}(W/L)I_D}$ and $r_O = 1/(\lambda I_D)$ (where the 1.5-V output CM level establishes the bias point and does not enter $A_v$ directly):
 
-$$g_{m1} = \sqrt{2\,(134\times10^{-6}\ \mathrm{A/V^2})(100)(0.5\times10^{-3}\ \mathrm{A})} = \sqrt{1.34\times10^{-5}}\ \mathrm{A/V} = 3.66\ \mathrm{mS},$$
+$$g_{m1} = \sqrt{2\,\mu_n C_{ox}\left(\frac{W}{L}\right)_1 I_D} = \sqrt{2\,(134\times10^{-6}\ \mathrm{A/V^2})(100)(0.5\times10^{-3}\ \mathrm{A})} = \sqrt{1.34\times10^{-5}}\ \mathrm{A/V} = 3.66\ \mathrm{mS},$$
 
 $$
 \begin{aligned}
@@ -29,7 +29,7 @@ $$
 
 ### Step 3 — Closed-loop gain from charge conservation at X
 
-In amplification the left plate of $C_1$ moves from the input to $V_{CM}$, a step $\Delta V_{in}$ (half of the differential input, with sign). X connects only to capacitors and a MOS gate, so its charge is conserved:
+In the sampling (reset) mode, the switches across $C_3$ and $C_4$ are closed, shorting each drain to its own gate so that by differential symmetry the differential voltages are initially zero ($v_X = v_{out} = 0$, and $C_3$ holds zero charge) while the left plate of $C_1$ samples $V_{in1} = V_{CM} + v_{in}/2$. When switching to amplification mode, the switches across $C_3$ and $C_4$ open and the left plate of $C_1$ moves from $V_{in1}$ to $V_{CM}$, applying a voltage step $\Delta V_{in} = V_{CM} - V_{in1} = -v_{in}/2$. Node X connects only to capacitors and a MOS gate, so its charge is conserved:
 
 $$C_1\,(\Delta V_X - \Delta V_{in}) + C_3\,(\Delta V_X - \Delta V_{out}) = 0.$$
 
@@ -47,7 +47,9 @@ with the feedback factor (the fraction of the output that the $C_3$/$C_1$ divide
 
 $$\beta = \frac{C_3}{C_1 + C_3}.$$
 
-Both halves are identical, so the same expression holds for the full differential gain.
+Because $\Delta V_{in} = -v_{in}/2$ and both halves are identical, the full differential closed-loop gain from the sampled input $v_{in} = V_{in1} - V_{in2}$ to the settled output $v_{out}$ is non-inverting:
+
+$$\frac{v_{out}}{v_{in}} = \frac{\Delta V_{out}}{-\Delta V_{in}} = \frac{C_1}{C_3}\cdot\frac{1}{1 + \dfrac{1}{\beta A_v}}.$$
 
 ### Step 4 — Numbers
 
@@ -68,13 +70,13 @@ The gain error is the relative shortfall from the nominal gain:
 $$
 \begin{aligned}
 \varepsilon &= \frac{4 - 3.32}{4} = 1 - \frac{1}{1 + 1/(\beta A_v)} = \frac{1}{1 + \beta A_v}\\
-&= \frac{1}{1 + 4.88} = \frac{1}{5.88} = 0.170 = 17\ \%.
+&= \frac{1}{1 + 4.88} = \frac{1}{5.88} = 0.170 = 17.0\%.
 \end{aligned}
 $$
 
-The first-order approximation $\varepsilon \approx 1/(\beta A_v) = (C_1 + C_3)/(C_3A_v) = 20.5\ \%$ needs $\beta A_v \gg 1$, which fails here, so it overestimates the error noticeably.
+The first-order approximation $\varepsilon \approx 1/(\beta A_v) = (C_1 + C_3)/(C_3 A_v) = 20.5\%$ needs $\beta A_v \gg 1$, which fails here, so it overestimates the error noticeably.
 
-The error is large because a single pair with current-source loads gives only $A_v \approx 24$, and only one fifth of the output is fed back, so the loop gain is below 5. A gain error of 1 % or less would need a loop gain of about 100, i.e. an amplifier gain of about 500 (cascodes or a second stage).
+The error is large because a single pair with current-source loads gives only $A_v \approx 24$, and only one fifth of the output is fed back, so the loop gain is below 5. A gain error of 1% or less would need a loop gain of about 100, i.e. an amplifier gain of about 500 (cascodes or a second stage).
 
 ### Result
 
@@ -82,8 +84,8 @@ $A_v = g_{m1}(r_{O1}\parallel r_{O3}) = 3.66\ \mathrm{mS}\times6.67\ \mathrm{k}\
 
 $$\frac{C_1/C_3}{1 + 1/(\beta A_v)} = \frac{4}{1.205} \approx 3.32$$
 
-instead of 4: a **gain error of about 17 %** (exact, $1/(1 + \beta A_v)$), or 20.5 % with the first-order formula $(C_1 + C_3)/(C_3A_v)$.
+instead of 4: a **gain error of about 17.0%** (exact, $1/(1 + \beta A_v)$; or $-17.0\%$ as a signed shortfall), or 20.5% with the first-order formula $(C_1 + C_3)/(C_3 A_v)$.
 
-**Common mistake.** Leaving out the feedback factor and quoting $1/A_v \approx 4\ \%$. $C_1$ also loads the summing node, so only $\beta = 0.2$ of the output is fed back; the relevant quantity is the loop gain $\beta A_v$.
+**Common mistake.** Leaving out the feedback factor and quoting $1/A_v \approx 4\%$. $C_1$ also loads the summing node, so only $\beta = 0.2$ of the output is fed back; the relevant quantity is the loop gain $\beta A_v$.
 
-**Common mistake.** Miscalculating $A_v$: using $r_{O1} + r_{O3}$ (they are in parallel at the output), putting the full 1-mA tail current into one transistor (each side carries $I_{SS}/2$), or using the PMOS $\lambda$ for the NMOS device.
+**Common mistake.** Miscalculating $A_v$: using $r_{O1} + r_{O3}$ (they are in parallel at the output), putting the full 1-mA tail current into one transistor (each side carries $I_{SS}/2$), using the same $\lambda$ for both devices (e.g., applying $\lambda_p$ to both NMOS and PMOS), or omitting one transistor's output resistance.
