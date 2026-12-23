@@ -131,8 +131,6 @@ const STRINGS = {
     reviewed: "Reviewed",
     reviewer: (name) => `Reviewer: ${name}`,
     reviewerAi: (model) => ` with ${model}`,
-    reviewCount: (n) => `${n} reviews`,
-    reviewLogNote: "Earlier reviews covered the version at that time.",
     versionUnverified: "Version unverified",
     revisionHistory: "Revision history",
     feedback: "Report a problem",
@@ -284,8 +282,6 @@ const STRINGS = {
     reviewed: "已审核",
     reviewer: (name) => `审核人: ${name}`,
     reviewerAi: (model) => `, ${model}`,
-    reviewCount: (n) => `共 ${n} 次`,
-    reviewLogNote: "较早的审核针对当时的版本。",
     versionUnverified: "版本未核实",
     revisionHistory: "修订历史",
     feedback: "反馈此题",
@@ -1323,8 +1319,7 @@ function warmNeighbors(reader, direction) {
   });
 }
 
-// Who approved the question, with which AI and when. More than one approval
-// folds into a list with the newest first.
+// Who approved the question, with which AI and when: one line per person, newest first.
 function reviewTime(at) {
   const d = new Date(at), two = (n) => String(n).padStart(2, "0");
   return `<time datetime="${esc(at)}">${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())} ${two(d.getHours())}:${two(d.getMinutes())}</time>`;
@@ -1334,15 +1329,8 @@ function reviewCredit(q) {
   if (q.reviewStatus !== "APPROVED") return "";
   const log = q.reviews ?? [];
   const row = ({ by, ai, at }) => `[${reviewTime(at)}] ${esc((by ? t("reviewer", by) : t("reviewed")) + (ai ? t("reviewerAi", ai) : ""))}`;
-  const names = [...new Set(log.map((review) => review.by).filter(Boolean))];
-  const body = !log.length ? `<span class="reviewed-by">${t("reviewed")}</span>`
-    : log.length === 1 ? `<span class="reviewed-by">${row(log[0])}</span>`
-    : `<details class="review-log">
-        <summary><span class="reviewed-by">[${reviewTime(log[0].at)}] ${esc(names.length ? t("reviewer", names.join(", ")) : t("reviewed"))} · ${t("reviewCount", log.length)}</span></summary>
-        <ol>${log.map((review) => `<li>${row(review)}</li>`).join("")}</ol>
-        <p>${t("reviewLogNote")}</p>
-      </details>`;
-  return `<footer class="card-foot">${body}</footer>`;
+  const rows = log.length ? log.map(row) : [t("reviewed")];
+  return `<footer class="card-foot">${rows.map((text) => `<div class="reviewed-by">${text}</div>`).join("")}</footer>`;
 }
 
 function cardHead(q) {

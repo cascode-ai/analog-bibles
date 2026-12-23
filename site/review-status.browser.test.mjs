@@ -137,17 +137,15 @@ test("categorized feedback pre-fills a GitHub Issue for approved and unreviewed 
   assert.deepEqual(b.errors, []);
 });
 
-test("approved questions list every reviewer, the assisting AI and the time", { timeout: 60000 }, async t => {
+test("approved questions list the last reviewers, the assisting AI and the time", { timeout: 60000 }, async t => {
   const b = await startBrowser();
   t.after(() => b.close());
   const at = "2026-12-22T23:08Z", first = "2026-12-01T10:00Z";
   const shown = iso => { const d = new Date(iso), two = n => String(n).padStart(2, "0"); return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())} ${two(d.getHours())}:${two(d.getMinutes())}`; };
   const [now, before] = [shown(at), shown(first)];
-  for (const [url, width, single, summary, rows, nameless] of [
-    ["/browse?id=R001&lang=zh", 320, `[${now}] 审核人: Zhishuai Zhang, Claude Opus 5.6 [extra]`, `[${now}] 审核人: Zhishuai Zhang, Mengmeng Luo · 共 2 次`,
-      [`[${now}] 审核人: Zhishuai Zhang, Claude Opus 5.6 [extra]`, `[${before}] 审核人: Mengmeng Luo`], `[${now}] 已审核`],
-    ["/browse?id=R001&lang=en", 1440, `[${now}] Reviewer: Zhishuai Zhang with Claude Opus 5.6 [extra]`, `[${now}] Reviewer: Zhishuai Zhang, Mengmeng Luo · 2 reviews`,
-      [`[${now}] Reviewer: Zhishuai Zhang with Claude Opus 5.6 [extra]`, `[${before}] Reviewer: Mengmeng Luo`], `[${now}] Reviewed`],
+  for (const [url, width, both, nameless] of [
+    ["/browse?id=R001&lang=zh", 320, [`[${now}] 审核人: Zhishuai Zhang, Claude Opus 5.6 [extra]`, `[${before}] 审核人: Mengmeng Luo`], `[${now}] 已审核`],
+    ["/browse?id=R001&lang=en", 1440, [`[${now}] Reviewer: Zhishuai Zhang with Claude Opus 5.6 [extra]`, `[${before}] Reviewer: Mengmeng Luo`], `[${now}] Reviewed`],
   ]) {
     await b.viewport(width, 844);
     await b.open(url);
@@ -157,19 +155,18 @@ test("approved questions list every reviewer, the assisting AI and the time", { 
         const q = {...state.all[0], reviewStatus:"APPROVED", reviews};
         const el = document.createElement("div"); el.innerHTML = cardHead(q) + cardBody(q);
         const foot = el.querySelector(".cols + .card-foot");
-        return {text: foot.querySelector(".reviewed-by").textContent, rows: [...foot.querySelectorAll("li")].map(li => li.textContent), markup: Boolean(foot.querySelector("b"))};
+        return {rows: [...foot.querySelectorAll(".reviewed-by")].map(row => row.textContent), markup: Boolean(foot.querySelector("b"))};
       });
     })()`);
-    assert.deepEqual(cards.map(card => card.text).slice(0, 3), [single, summary, nameless]);
-    assert.deepEqual(cards[1].rows, rows);
+    assert.deepEqual(cards.slice(0, 3).map(card => card.rows), [[both[0]], both, [nameless]]);
     assert.equal(cards[3].markup, false);
     assert.equal(await b.evaluate('(() => { const q = {...state.all[0], reviewStatus:"UNREVIEWED"}; return cardBody(q).includes("card-foot"); })()'), false);
-    await b.evaluate(`(async () => { Object.assign(state.cards[state.index], {reviewStatus:"APPROVED", reviews:[{by:"Zhishuai Zhang", ai:"Claude Opus 5.6 [extra]", at:"${at}"}, {by:"Mengmeng Luo", at:"${first}"}]}); await renderItem(); document.querySelector("#item .review-log").open = true; })()`);
+    await b.evaluate(`(async () => { Object.assign(state.cards[state.index], {reviewStatus:"APPROVED", reviews:[{by:"Zhishuai Zhang", ai:"Claude Opus 5.6 [extra]", at:"${at}"}, {by:"Mengmeng Luo", at:"${first}"}]}); await renderItem(); })()`);
     assert.equal(await b.evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
   }
   const approved = await b.evaluate('state.all.filter(q => q.reviewStatus === "APPROVED").map(q => q.id === "R001" ? [{by:"checked above", at:"-"}] : q.reviews)');
   assert.ok(approved.length > 0);
-  assert.ok(approved.every(log => log?.length && log.every(review => review.by && review.at && !JSON.stringify(review).includes("@"))), "every approval has a name and a time");
+  assert.ok(approved.every(log => log?.length && log.length <= 3 && new Set(log.map(review => review.by)).size === log.length && log.every(review => review.by && review.at && !JSON.stringify(review).includes("@"))), "every approval has a name and a time");
   assert.deepEqual(b.errors, []);
 });
 
