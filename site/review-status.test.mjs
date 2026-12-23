@@ -66,7 +66,7 @@ test("the published log names every reviewer with time and never includes an ema
   assert.deepEqual(log({ reviewer: "Zhishuai Zhang" }, [
     { reviewer: "local-audit-human-reviewer", approvedAt: "2026-11-01T08:30:15.123Z" },
     { reviewer: "local-admin@example.invalid (local-developer)", agent: "Model [max]", approvedAt: "2026-11-10T09:00:00Z" },
-  ]), [{ by: "Zhishuai Zhang", at }, { by: "lmm2024", ai: "Model [max]", at: "2026-11-10T09:00Z" }, { by: "lmm2024", at: "2026-11-01T08:30Z" }]);
+  ]), [{ by: "Zhishuai Zhang", at }, { by: "Mengmeng Luo", ai: "Model [max]", at: "2026-11-10T09:00Z" }, { by: "Mengmeng Luo", at: "2026-11-01T08:30Z" }]);
   write({ R001: approved });
   assert.deepEqual(scanReviews(root).questions.get("R001").log, [{ by: "test-human", at }]);
   for (const change of [{ status: "IN_REVIEW" }, { hashes: {} }]) {

@@ -144,15 +144,15 @@ test("approved questions list every reviewer, the assisting AI and the time", { 
   const shown = iso => { const d = new Date(iso), two = n => String(n).padStart(2, "0"); return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())} ${two(d.getHours())}:${two(d.getMinutes())}`; };
   const [now, before] = [shown(at), shown(first)];
   for (const [url, width, single, summary, rows, nameless] of [
-    ["/browse?id=R001&lang=zh", 320, `[${now}] 审核人: Zhishuai Zhang, Claude Opus 5.6 [extra]`, `[${now}] 审核人: Zhishuai Zhang, lmm2024 · 共 2 次`,
-      [`[${now}] 审核人: Zhishuai Zhang, Claude Opus 5.6 [extra]`, `[${before}] 审核人: lmm2024`], `[${now}] 已审核`],
-    ["/browse?id=R001&lang=en", 1440, `[${now}] Reviewer: Zhishuai Zhang with Claude Opus 5.6 [extra]`, `[${now}] Reviewer: Zhishuai Zhang, lmm2024 · 2 reviews`,
-      [`[${now}] Reviewer: Zhishuai Zhang with Claude Opus 5.6 [extra]`, `[${before}] Reviewer: lmm2024`], `[${now}] Reviewed`],
+    ["/browse?id=R001&lang=zh", 320, `[${now}] 审核人: Zhishuai Zhang, Claude Opus 5.6 [extra]`, `[${now}] 审核人: Zhishuai Zhang, Mengmeng Luo · 共 2 次`,
+      [`[${now}] 审核人: Zhishuai Zhang, Claude Opus 5.6 [extra]`, `[${before}] 审核人: Mengmeng Luo`], `[${now}] 已审核`],
+    ["/browse?id=R001&lang=en", 1440, `[${now}] Reviewer: Zhishuai Zhang with Claude Opus 5.6 [extra]`, `[${now}] Reviewer: Zhishuai Zhang, Mengmeng Luo · 2 reviews`,
+      [`[${now}] Reviewer: Zhishuai Zhang with Claude Opus 5.6 [extra]`, `[${before}] Reviewer: Mengmeng Luo`], `[${now}] Reviewed`],
   ]) {
     await b.viewport(width, 844);
     await b.open(url);
     const cards = await b.evaluate(`(() => {
-      const one = {by:"Zhishuai Zhang", ai:"Claude Opus 5.6 [extra]", at:"${at}"}, two = {by:"lmm2024", at:"${first}"};
+      const one = {by:"Zhishuai Zhang", ai:"Claude Opus 5.6 [extra]", at:"${at}"}, two = {by:"Mengmeng Luo", at:"${first}"};
       return [[one], [one, two], [{at:"${at}"}], [{by:"<b>x</b>", at:"${at}"}]].map(reviews => {
         const q = {...state.all[0], reviewStatus:"APPROVED", reviews};
         const el = document.createElement("div"); el.innerHTML = cardHead(q) + cardBody(q);
@@ -164,7 +164,7 @@ test("approved questions list every reviewer, the assisting AI and the time", { 
     assert.deepEqual(cards[1].rows, rows);
     assert.equal(cards[3].markup, false);
     assert.equal(await b.evaluate('(() => { const q = {...state.all[0], reviewStatus:"UNREVIEWED"}; return cardBody(q).includes("card-foot"); })()'), false);
-    await b.evaluate(`(async () => { Object.assign(state.cards[state.index], {reviewStatus:"APPROVED", reviews:[{by:"Zhishuai Zhang", ai:"Claude Opus 5.6 [extra]", at:"${at}"}, {by:"lmm2024", at:"${first}"}]}); await renderItem(); document.querySelector("#item .review-log").open = true; })()`);
+    await b.evaluate(`(async () => { Object.assign(state.cards[state.index], {reviewStatus:"APPROVED", reviews:[{by:"Zhishuai Zhang", ai:"Claude Opus 5.6 [extra]", at:"${at}"}, {by:"Mengmeng Luo", at:"${first}"}]}); await renderItem(); document.querySelector("#item .review-log").open = true; })()`);
     assert.equal(await b.evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
   }
   const approved = await b.evaluate('state.all.filter(q => q.reviewStatus === "APPROVED").map(q => q.id === "R001" ? [{by:"checked above", at:"-"}] : q.reviews)');
