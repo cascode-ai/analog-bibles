@@ -82,7 +82,8 @@ const REVIEWER_NAMES = {
   "Token Zhang (tokenzhang)": "Zhishuai Zhang",
 };
 
-// Everyone who approved the question, newest first: name, assisting AI and time.
+// The last three people who approved the question, newest first. Each appears once,
+// with the AI and time of their latest approval; review-status.json keeps the rest.
 // Anything else that looks like an email address is never published.
 export function reviewLog(record) {
   const publish = ({ reviewer, agent, approvedAt }) => {
@@ -90,7 +91,11 @@ export function reviewLog(record) {
     const ai = !agent || agent.trim() === "none" || agent.includes("@") ? "" : agent.trim();
     return { ...(by && { by }), ...(ai && { ai }), at: approvedAt.slice(0, 16) + "Z" };
   };
-  return [record.humanApproval, ...(record.history ?? []).toReversed()].map(publish);
+  const people = new Map();
+  for (const review of [record.humanApproval, ...(record.history ?? []).toReversed()].map(publish)) {
+    if (!people.has(review.by)) people.set(review.by, review);
+  }
+  return [...people.values()].slice(0, 3);
 }
 
 export function scanReviews(root) {
