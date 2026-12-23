@@ -1418,6 +1418,8 @@ function fitQuestion(card) {
 
 // Refit when the pane changes size. Page scrolling moves the bar by 16 px: ignore that.
 const questionSizes = new ResizeObserver(([{ target }]) => {
+  // In the phone's question dialog keep the page's fit, or closing it moves the page.
+  if (target.closest(".question-peek")) return;
   const [width, height] = [target.clientWidth, readerBounded(target) ? target.clientHeight : innerHeight];
   if (target.fitWidth === width && Math.abs(target.fitHeight - height) < 24) return;
   Object.assign(target, { fitWidth: width, fitHeight: height });
