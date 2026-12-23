@@ -17,7 +17,7 @@ Saturation requires $|V_{DS3}| \ge |V_{GS3}| - |V_{TH3}|$, i.e.
 
 $$|V_{GS3}| - V_{GS5} \ge |V_{GS3}| - |V_{TH3}| \quad\Longrightarrow\quad V_{GS5} \le |V_{TH3}| .$$
 
-With $V_{GS5} \approx |V_{TH3}|$ this is just met: $M_3$ is **at the edge of the triode region**, still saturated, so it is described by $g_{m3}$ and (with $\lambda = 0$) an infinite $r_{O3}$.
+With $V_{GS5} \approx |V_{TH3}|$ this is just met: $M_3$ is **at the edge of the triode region**, still saturated, so it is described by $g_{m3}$ and (with $\lambda = 0$) an infinite $r_{O3}$. Meanwhile, $M_5$ has $V_{D5} = V_{DD} > V_X = V_{G5} > V_{G5} - V_{TH5}$, so $M_5$ is automatically in saturation.
 
 ### Step 2 — Small-signal model
 
@@ -58,11 +58,15 @@ $$|V_{DS3}| = |V_{GS3}| - V_{GS5} \approx |V_{GS3}| - |V_{TH3}| = |V_{ov3}|,$$
 
 about one overdrive, so the output can sit roughly $|V_{TH3}|$ higher with the same load resistance $1/g_{m3}$.
 
-**With $\gamma \neq 0$ or $\lambda \neq 0$.** The follower gain becomes $A_{SF} = g_{m5}/(g_{m5} + g_{mb5}) < 1$ and $r_{O3}$ appears in parallel:
+**With $\gamma \neq 0$ or $\lambda \neq 0$.** Including body effect ($g_{mb5}$) and channel-length modulation ($r_{O5}$, still with an ideal bias current source for $M_5$), KCL at $s_5$ gives $g_{m5}(v_x - v_{s5}) - g_{mb5}v_{s5} = v_{s5}/r_{O5}$, so the follower gain becomes
 
-$$R_X = r_{O3} \parallel \frac{1}{A_{SF}\,g_{m3}} \approx \left(1 + \frac{g_{mb5}}{g_{m5}}\right)\frac{1}{g_{m3}} \parallel r_{O3},$$
+$$A_{SF} = \frac{g_{m5}}{g_{m5} + g_{mb5} + 1/r_{O5}} \approx \frac{g_{m5}}{g_{m5} + g_{mb5}} < 1 \qquad (g_{m5}r_{O5} \gg 1),$$
 
-still close to $1/g_{m3}$. Each follower senses only its own node, so the load presents $1/g_{m3}$ to both differential and common-mode signals.
+and $r_{O3}$ appears in parallel at node X:
+
+$$R_X = r_{O3} \parallel \frac{1}{A_{SF}\,g_{m3}} = r_{O3} \parallel \frac{1 + g_{mb5}/g_{m5} + 1/(g_{m5}r_{O5})}{g_{m3}} \approx r_{O3} \parallel \left(1 + \frac{g_{mb5}}{g_{m5}}\right)\frac{1}{g_{m3}},$$
+
+still close to $1/g_{m3}$. (If the follower bias current source has finite output resistance $r_{OI}$, replace $r_{O5}$ with $r_{O5} \parallel r_{OI}$.) Each follower senses only its own node, so the load presents $1/g_{m3}$ to both differential and common-mode signals.
 
 ### Result
 

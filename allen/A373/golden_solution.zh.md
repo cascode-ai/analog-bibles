@@ -1,4 +1,8 @@
 $V_{in} \gtrsim 100$ mV。
-- 单极点阶跃响应为 $v_{out}(t) = A_v(0)V_{in}(1 - e^{-\omega_c t})$，其斜率在 $t = 0$ 时最大：$A_v(0)V_{in}\,\omega_c$。
-- 当该斜率超过压摆率时发生压摆：$V_{in} > \dfrac{SR}{A_v(0)\,\omega_c} = \dfrac{10^6\ \mathrm{V/s}}{10^4\times10^3\ \mathrm{s^{-1}}} = 0.1$ V。
-- 若改为要求在输出变化了其摆幅一半（0.5 V）时斜率仍超过 SR，则由 $\omega_c(A_vV_{in} - 0.5\ \mathrm{V}) > SR$ 得 $V_{in} > 100.05$ mV——实际上相同。
+- 以初始逻辑电平 $V_{OL}$ 为参考来度量输出变化 $v_{out}(t)$，线性单极点阶跃响应为 $v_{out}(t) = A_v(0)V_{in}(1 - e^{-\omega_c t})$，其斜率在 $t = 0$ 时最大：$A_v(0)V_{in}\,\omega_c$。
+- 当该初始斜率超过压摆率时开始发生压摆：$V_{in} > \dfrac{SR}{A_v(0)\,\omega_c} = \dfrac{10^6\ \mathrm{V/s}}{10^4\times10^3\ \mathrm{s^{-1}}} = 0.1$ V（$100$ mV）。
+- 其他等价的半摆幅判据给出几乎相同的阈值：令单极点传输延迟 $t_{p,\mathrm{lin}} = \tau_c\ln\dfrac{2k}{2k-1}$（$\tau_c = 1/\omega_c = 1$ ms，$k = V_{in}/V_{in}(\min)$，$V_{in}(\min) = 0.1$ mV）小于压摆受限延迟 $t_{p,\mathrm{slew}} = \dfrac{V_{OH}-V_{OL}}{2\,SR} = 0.5\ \mu$s，得 $k > 1000.25$（$V_{in} > 100.025$ mV）；若要求输出变化半摆幅（$0.5$ V）时线性斜率仍超过 $SR$，则由 $\omega_c(A_v(0)V_{in} - 0.5\ \mathrm{V}) > SR$ 得 $V_{in} > 100.05$ mV（全摆幅 $1$ V 对应 $100.1$ mV）——均约为 $100$ mV。
+
+## 评分说明
+
++2：得到阈值 $\approx 100$ mV（$99.95\text{–}100.1$ mV 均可，不等号写作 $>$ 或 $\ge$ 均可），推导依据既可以是比较线性响应斜率 $A_v(0)V_{in}\omega_c$（在 $t = 0$、半摆幅或全摆幅处）与 $SR$，也可以是比较单极点传输延迟与压摆受限传输延迟 $t_{p,\mathrm{lin}} = \tau_c\ln\frac{2k}{2k-1} < t_{p,\mathrm{slew}} = \frac{V_{OH}-V_{OL}}{2\,SR}$（得 $V_{in} > 100.025$ mV，或在大 $k$ 近似下得 $100$ mV）。+1：判据正确但有轻微算术或 2 倍因子失误（例如 $t_{p,\mathrm{slew}}$ 漏掉因子 2 得 $50$ mV），或给出正确阈值（$\approx 100$ mV）但判据仅略微提及。0：物理判据正确（斜率与 $SR$ 比较，或 $t_{p,\mathrm{lin}}$ 与 $t_{p,\mathrm{slew}}$ 比较），但因算术或单位换算失误使阈值偏离约一个数量级（例如 $10$ mV、将 rad/s 误作 Hz 得 $15.9$ mV，或 $1$ V）。−2（作为事实断言）：物理判据错误，例如漏掉直流增益（按 $SR/\omega_c = SR\cdot\tau_c = 1000$ V 计算）、把阈值直接等同于 $V_{in}(\min) = 0.1$ mV、压摆不等号方向写反（声称更小的阶跃才会压摆），或声称该比较器不会发生压摆。

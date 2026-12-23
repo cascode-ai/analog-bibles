@@ -4,19 +4,29 @@
 
 ### 第 1 步 — 谐振回路的等效并联电阻
 
-由 $Q = \omega L_P/R_S$，以及在 1 GHz 处
+在 $f = 1$ GHz（$\omega = 2\pi f = 2\pi\times10^9\ \mathrm{rad/s}$）处，5 nH 电感的感抗为
 
-$$\omega L_P = (2\pi\times10^9\ \mathrm{s^{-1}})(5\times10^{-9}\ \mathrm{H}) = 31.4\ \Omega,$$
+$$\omega L_P = (2\pi\times10^9\ \mathrm{rad/s})(5\times10^{-9}\ \mathrm{H}) = 10\pi\ \Omega \approx 31.42\ \Omega.$$
 
-得到串联损耗电阻为
+对题给 $L_P = 5$ nH 与 $Q = 4$ 有两种紧密相关的理解：
 
-$$R_S = \frac{\omega L_P}{Q} = \frac{31.4\ \Omega}{4} = 7.85\ \Omega .$$
+1. **并联电感模型（$L_P = 5$ nH 即为谐振回路的并联等效电感）。** 按并联 $L_P$–$R_P$ 支路的品质因数定义 $Q = R_P/(\omega L_P)$，直接得到精确的等效并联电阻
 
-在谐振频率附近，$R_S$–$L_P$ 串联支路等效于 $L_P$ 与
+$$R_P = Q\,\omega L_P = 4\times10\pi\ \Omega = 40\pi\ \Omega \approx 125.7\ \Omega \approx 126\ \Omega$$
 
-$$R_P = R_S(1 + Q^2) \approx Q^2R_S = Q\,\omega L_P = 4\times31.4\ \Omega = 126\ \Omega$$
+（其等效串联支路参数为 $L_S = L_P Q^2/(1 + Q^2) \approx 4.71$ nH、$R_S = R_P/(1 + Q^2) \approx 7.39\ \Omega$）。
 
-并联（精确换算给出 $7.85\ \Omega\times(1 + 16) = 134\ \Omega$；这里采用 126 Ω）。由于只考虑电感损耗，$R_P$ 是每个谐振回路中唯一的损耗。
+2. **串联电感模型（5 nH 为物理串联电感 $L_S$）。** 此时由 $Q = \omega L_S/R_S$ 得到串联损耗电阻
+
+$$R_S = \frac{\omega L_S}{Q} = \frac{10\pi\ \Omega}{4} \approx 7.854\ \Omega.$$
+
+在谐振频率附近，$R_S$–$L_S$ 串联支路精确等效于 $L_{P,eq} = L_S(1 + Q^{-2}) = 5\ \mathrm{nH}\times(17/16) \approx 5.31$ nH 与
+
+$$R_P = R_S(1 + Q^2) = (7.854\ \Omega)(1 + 16) = 42.5\pi\ \Omega \approx 133.5\ \Omega \approx 134\ \Omega$$
+
+并联；而采用常见的高 $Q$ 近似（$1 + Q^2 \approx Q^2$）则回到 $L_{P,eq} \approx L_S = 5$ nH 与 $R_P \approx Q^2R_S = Q\,\omega L_S \approx 125.7\ \Omega \approx 126\ \Omega$。
+
+下文采用 $R_P = Q\omega L_P = 40\pi\ \Omega \approx 126\ \Omega$，同时注明精确串并联换算（$R_P \approx 133.5\ \Omega$）使结果增大 $6.25\%$。由于只考虑电感损耗，$R_P$ 是每个谐振回路中唯一的损耗。
 
 ### 第 2 步 — 稳态下的漏极电流
 
@@ -34,9 +44,9 @@ $$I_1 = \frac{2}{\pi}(1\ \mathrm{mA}) = 0.637\ \mathrm{mA}.$$
 
 <!-- diagram: diagram-01.cir -->
 
-直流分量（$I_{SS}/2$）流过电感而没有压降，因此 X 和 Y 以 $V_{DD}$ 为中心。在 1 GHz 的谐振频率处，$L_P$ 与节点电容相互抵消，谐振回路阻抗为 $R_P$；而在各次谐波处，电容对电流起旁路作用，几乎不产生电压。因此每个节点的幅度为
+直流分量（$I_{SS}/2$）流过理想并联模型电感时不产生压降，因此 X 和 Y 以 $V_{DD}$ 为中心（即使按物理串联电阻模型计入直流压降，$(I_{SS}/2)R_S \approx (0.5\ \mathrm{mA})(7.85\ \Omega) \approx 3.9\ \mathrm{mV}$，相对 $V_{DD}$ 也可忽略）。在 1 GHz 的谐振频率处，$L_P$ 与节点电容相互抵消，谐振回路阻抗为 $R_P$；而在各次谐波处，电容对电流起旁路作用，几乎不产生电压（在 $Q = 4$ 时，三次谐波处 $|Z(3\omega)|/R_P = [1 + Q^2(3 - 1/3)^2]^{-1/2} \approx 0.093$，故三次谐波电压仅约为基波的 $\frac{1}{3}\times 9.3\% \approx 3.1\%$）。因此每个节点的幅度为
 
-$$A = I_1R_P = \frac{2}{\pi}I_{SS}R_P = (0.637\ \mathrm{mA})(126\ \Omega) = 80\ \mathrm{mV},$$
+$$A = I_1R_P = \frac{2}{\pi}I_{SS}(Q\cdot 2\pi f L_P) = 4 I_{SS} Q f L_P = (0.637\ \mathrm{mA})(125.7\ \Omega) = 80.0\ \mathrm{mV},$$
 
 $$V_X(t) \approx V_{DD} - A\cos\omega t, \qquad V_Y(t) \approx V_{DD} + A\cos\omega t .$$
 
@@ -49,13 +59,13 @@ X 和 Y 反向运动：
 | 每个节点，$V_X$ 或 $V_Y$ | ≈ 80 mV | ≈ 160 mV |
 | 差分，$V_X - V_Y$ | ≈ 160 mV | ≈ 320 mV |
 
-（若采用精确值 $R_P = 134\ \Omega$，各值约大 6 %：单端幅度为 85 mV。）
+（若采用精确串并联换算值 $R_P = 42.5\pi\ \Omega \approx 133.5\ \Omega$，各项均为原来的 $17/16 = 1.0625$ 倍，即增大 $6.25\%$：单端幅度为 $85$ mV，差分幅度或单端峰峰值为 $170$ mV，差分峰峰值为 $340$ mV。）
 
 ### 第 5 步 — 合理性与局限
 
-- **为什么摆幅这么小？** $Q = 4$ 时谐振回路电阻只有 126 Ω；对于相同的电流，$Q$ 值更高的电感会给出成比例增大的 $R_P$ 和摆幅。
-- **起振。** 振荡器需要 $g_mR_P \ge 1$，即每个晶体管在 0.5 mA 时 $g_m \ge 1/(126\ \Omega) = 7.96$ mS，这意味着过驱动电压至多为 $2I_D/g_m = 1\ \mathrm{mA}/7.96\ \mathrm{mS} = 0.126$ V（器件很宽）。
-- **切换是否完全？** 完全导向需要 $|V_X - V_Y| \gtrsim \sqrt2\,(V_{GS} - V_{TH})_{eq} \approx \sqrt2\times0.126 = 0.18$ V，与估算的 160 mV 差分幅度相当。切换只是部分完成，因此基波电流以及摆幅可能比估算值略小；变容二极管和晶体管的损耗还会使其进一步减小。
+- **为什么摆幅这么小？** $Q = 4$ 时谐振回路电阻只有 $126\ \Omega$；对于相同的电流，$Q$ 值更高的电感会给出成比例增大的 $R_P$ 和摆幅。
+- **起振。** 振荡器需要 $g_mR_P \ge 1$，即每个晶体管在 $I_D = 0.5$ mA 时 $g_m \ge 1/(125.7\ \Omega) \approx 7.96$ mS。在平方律饱和模型下，这给出了平衡态过驱动电压的上限：$(V_{GS} - V_{TH})_{eq} = 2I_D/g_m \le 1\ \mathrm{mA}/7.96\ \mathrm{mS} \approx 0.126$ V（器件很宽）。
+- **切换是否完全？** 平方律差分对实现完全电流导向需要 $|V_X - V_Y| \ge \sqrt{2}\,(V_{GS} - V_{TH})_{eq}$。刚好在 $g_mR_P = 1$ 起振边界处，该阈值为 $\sqrt{2}\times 0.126 \approx 0.178$ V（$\approx 0.18$ V），已超过估算的 160 mV 差分幅度；若留出工程起振裕度（$g_mR_P \approx 1.5\text{–}2$，即 $g_m \approx 12\text{–}16$ mS、$g_m/I_D \approx 24\text{–}32\ \mathrm{V}^{-1}$），过驱动电压虽然降至 0.126 V 以下，但晶体管会进入中/弱反型区，差分切换过渡宽度仍约为 $4nV_T \approx 0.13$ V（取 $n \approx 1.3$），依然占 160 mV 差分峰值的很大比例。因此切换只是部分完成而非理想陡峭方波，实际基波电流和摆幅会略小于 80 mV 的理想上限估算（变容二极管和晶体管的损耗还会使其进一步减小）。
 
 因此，每个节点约 80 mV 的估算值是一个量级正确、偏上限的数值。
 

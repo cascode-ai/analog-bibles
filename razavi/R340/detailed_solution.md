@@ -86,7 +86,7 @@ $$\overline{V_{n,in}^2} = \frac{4kT\left[\gamma g_{m1}R_F^2 + R_F + R_S(1 + g_{m
 - **$g_{m2} \to 0$** ($M_2$ becomes a noiseless ideal current source):
 $$\overline{V_{n,in}^2} \to \frac{4kT\left[\gamma g_{m1}R_F^2 + R_F + R_S(1 + g_{m1}R_F)^2\right]}{(g_{m1}R_F)^2} = 4kT\left[\frac{\gamma}{g_{m1}} + \frac{1}{g_{m1}^2R_F} + R_S\frac{(1 + g_{m1}R_F)^2}{(g_{m1}R_F)^2}\right],$$
 the result for the same circuit with an ideal current source on top.
-- **$R_S = 0$:** $K_2 = R_F$ and the gain is $(g_{m1} + g_{m2})R_F$, so
+- **$R_S = 0$:** $K_2 = R_F$ and the gain is $A_v = -(g_{m1} + g_{m2})R_F$, so
 $$\overline{V_{n,in}^2} = \frac{4kT\left[\gamma(g_{m1} + g_{m2})R_F^2 + R_F\right]}{(g_{m1} + g_{m2})^2R_F^2} = \frac{4kT\gamma}{g_{m1} + g_{m2}} + \frac{4kT}{(g_{m1} + g_{m2})^2R_F},$$
 a CMOS inverter (total transconductance $g_{m1} + g_{m2}$) loaded by $R_F$ to ground, as expected.
 - **Dimensions:** $g_{m1}R_F^2$, $R_F$, $R_S(1+g_{m1}R_F)^2$ and $g_{m2}K_2^2$ are all in ohms and the denominator is dimensionless, so the result is in V²/Hz.
@@ -99,7 +99,7 @@ $$\overline{V_{n,in}^2} = \frac{4kT\left[\gamma g_{m1}R_F^2 + R_F + R_S(1+g_{m1}
 
 The gain is $A_v = -(g_{m1}R_F + g_{m2}K_2)$, because $M_2$ also amplifies the input. The four numerator terms come from $M_1$, $R_F$, $R_S$ and $M_2$, in that order.
 
-**Common mistake.** Taking the gain as $g_{m1}R_F$, as if $M_2$ were a fixed-bias current source. $M_2$'s gate is driven by $v_{in}$, so it injects the signal current $-g_{m2}v_{in}$ at the output and adds $g_{m2}K_2$ to the gain; leaving it out overestimates the input-referred noise.
+**Common mistake.** Taking the gain as $-g_{m1}R_F$, as if $M_2$ were a fixed-bias current source. $M_2$'s gate is driven by $v_{in}$, so it injects the signal current $-g_{m2}v_{in}$ at the output and adds $g_{m2}K_2$ to the gain magnitude; leaving it out overestimates the input-referred noise.
 
 **Common mistake.** Misreading $R_F$ as a resistor from the output to ground. It connects the output to the source of $M_1$, so with $R_S \ne 0$ the injected currents produce a source voltage that $M_1$ amplifies, which is where the term $g_{m1}R_FR_S$ in $K_2$ comes from.
 

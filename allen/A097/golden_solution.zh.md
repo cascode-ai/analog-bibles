@@ -1,6 +1,10 @@
-$S_{V_{DD}}^{V_{REF}} = \dfrac{\sqrt{\beta_P}\,V_{DD}}{\sqrt{\beta_P}(V_{DD} - |V_{TP}|) + \sqrt{\beta_N}\,V_{TN}}$，当 $\sqrt{\beta_N}V_{TN} = \sqrt{\beta_P}|V_{TP}|$ 时等于 1，特别是 $\beta_N = \beta_P$ 且 $V_{TN} = |V_{TP}|$ 时（此时 $V_{REF} = V_{DD}/2$）。
+$S_{V_{DD}}^{V_{REF}} = \dfrac{\sqrt{\beta_P}\,V_{DD}}{\sqrt{\beta_P}(V_{DD} - |V_{TP}|) + \sqrt{\beta_N}\,V_{TN}} = \dfrac{V_{DD}}{V_{DD} - |V_{TP}| + \sqrt{\beta_N/\beta_P}\,V_{TN}}$（适用于 $V_{DD} > V_{TN} + |V_{TP}|$），当且仅当 $\sqrt{\beta_N}\,V_{TN} = \sqrt{\beta_P}\,|V_{TP}|$ 时等于 $1$，特别是当 $\beta_N = \beta_P$ 且 $V_{TN} = |V_{TP}|$ 时成立（此时 $V_{REF} = V_{DD}/2$）。
 
-- 两个器件都饱和（二极管连接）且流过相同的电流：$\tfrac{\beta_N}{2}(V_{REF} - V_{TN})^2 = \tfrac{\beta_P}{2}(V_{DD} - V_{REF} - |V_{TP}|)^2$。
-- 两边开平方：$V_{REF} = \dfrac{\sqrt{\beta_P}(V_{DD} - |V_{TP}|) + \sqrt{\beta_N}V_{TN}}{\sqrt{\beta_N} + \sqrt{\beta_P}}$，因此 $\partial V_{REF}/\partial V_{DD} = \sqrt{\beta_P}/(\sqrt{\beta_N} + \sqrt{\beta_P})$。
-- 由 $S = \dfrac{V_{DD}}{V_{REF}}\cdot\dfrac{\sqrt{\beta_P}}{\sqrt{\beta_N} + \sqrt{\beta_P}}$ 得到上面的表达式。
-- $V_{REF}$ 具有 $aV_{DD} + b$ 的形式，其中 $b \propto \sqrt{\beta_N}V_{TN} - \sqrt{\beta_P}|V_{TP}|$；$S = 1$ 当且仅当 $b = 0$。当 $\beta_N = \beta_P$ 且 $V_{TN} = |V_{TP}|$ 时：$V_{REF} = V_{DD}/2$，因此 $V_{DD}$ 变化 10% 会使 $V_{REF}$ 变化 10%，与电阻分压器相同。其他情况下 $S$ 不等于 1（当 $V_{DD} \gg V_T$ 时趋于 1）。
+- 当 $V_{REF}$ 端无外接负载电流且 $V_{DD} > V_{TN} + |V_{TP}|$ 时，两个二极管连接的增强型器件均导通并工作在饱和区（$V_{DS1} = V_{GS1} = V_{REF} > V_{GS1} - V_{TN}$，$V_{SD2} = V_{SG2} = V_{DD} - V_{REF} > V_{SG2} - |V_{TP}|$；且各自源极与衬底相连，无体效应），流过相同电流：$\tfrac{\beta_N}{2}(V_{REF} - V_{TN})^2 = \tfrac{\beta_P}{2}(V_{DD} - V_{REF} - |V_{TP}|)^2$。
+- 两边取正平方根：$V_{REF} = \dfrac{\sqrt{\beta_P}(V_{DD} - |V_{TP}|) + \sqrt{\beta_N}\,V_{TN}}{\sqrt{\beta_N} + \sqrt{\beta_P}}$，因此 $\dfrac{\partial V_{REF}}{\partial V_{DD}} = \dfrac{\sqrt{\beta_P}}{\sqrt{\beta_N} + \sqrt{\beta_P}}$。
+- 由 $S_{V_{DD}}^{V_{REF}} = \dfrac{V_{DD}}{V_{REF}}\cdot\dfrac{\sqrt{\beta_P}}{\sqrt{\beta_N} + \sqrt{\beta_P}}$ 得到上面的表达式。
+- 记 $V_{REF} = aV_{DD} + b$，其中 $a = \dfrac{\sqrt{\beta_P}}{\sqrt{\beta_N} + \sqrt{\beta_P}}$、$b = \dfrac{\sqrt{\beta_N}\,V_{TN} - \sqrt{\beta_P}\,|V_{TP}|}{\sqrt{\beta_N} + \sqrt{\beta_P}}$，则 $S_{V_{DD}}^{V_{REF}} = \dfrac{aV_{DD}}{aV_{DD} + b}$，当且仅当 $b = 0$（即 $\sqrt{\beta_N}\,V_{TN} = \sqrt{\beta_P}\,|V_{TP}|$）时等于 $1$。当 $\beta_N = \beta_P$ 且 $V_{TN} = |V_{TP}|$ 时：$b = 0$ 且 $V_{REF} = V_{DD}/2$，故 $S_{V_{DD}}^{V_{REF}} = 1$（$V_{DD}$ 变化 10% 会使 $V_{REF}$ 变化 10%，与电阻分压器相同）。当 $b \neq 0$ 时，$S_{V_{DD}}^{V_{REF}}$ 不等于 $1$（$b > 0$ 时 $S < 1$，$b < 0$ 时 $S > 1$），并在 $aV_{DD} \gg |b|$（即 $V_{DD} \gg \big|\sqrt{\beta_N/\beta_P}\,V_{TN} - |V_{TP}|\big|$）时趋于 $1$。
+
+## 评分说明
+
++2：给出一般形式的灵敏度表达式（或等价形式，如 $V_{DD}/(V_{DD} - |V_{TP}| + \sqrt{\beta_N/\beta_P}\,V_{TN})$，或采用带符号的 $V_{TP} < 0$ 并写作 $V_{DD} + V_{TP}$），证明匹配情况（$\beta_N = \beta_P$、$V_{TN} = |V_{TP}|$，得 $V_{REF} = V_{DD}/2$）下 $S_{V_{DD}}^{V_{REF}} = 1$，并指出使灵敏度严格等于 1 的条件 $\sqrt{\beta_N}\,V_{TN} = \sqrt{\beta_P}\,|V_{TP}|$（或匹配条件）。+1：仅对匹配情况正确推导出 $S = 1$ 而未给出一般表达式，或一般表达式推导中有轻微代数笔误。0：正确列出电流相等方程（或解出 $V_{REF}$），但未完成灵敏度推导。−2（作为事实断言）：断言匹配情况下 $S = 0$ 或 $S = 1/2$（例如漏掉 $V_{DD}/V_{REF}$ 因子），或声称匹配器件下灵敏度小于 1 是该电路的特性。

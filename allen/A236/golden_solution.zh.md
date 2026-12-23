@@ -1,4 +1,9 @@
-$A_v = \dfrac{g_{m1}}{g_{m1}+g_{mbs1}+g_{ds1}+g_{ds2}} = \dfrac{1}{1+\eta_1+(\lambda_1+\lambda_2)\sqrt{I_DL_1/(2K'_NW_1)}}$——基本上与 $I_D$ 无关（≈ $1/(1+\eta_1)$），仅随 $I_D$ 增大而略有下降；$R_{out} \approx \dfrac{1}{g_{m1}+g_{mbs1}} \propto I_D^{-1/2}$；$|p| \approx \dfrac{g_{m1}+g_{mbs1}}{C_1+C_2} \propto I_D^{1/2}$。
+$A_v = \dfrac{g_{m1}}{g_{m1}+g_{mbs1}+g_{ds1}+g_{ds2}} = \dfrac{1}{1+\eta_1+(\lambda_1+\lambda_2)\sqrt{I_DL_1/(2K'_NW_1)}}$——基本上与 $I_D$ 无关（$\approx \dfrac{1}{1+\eta_1}$），仅随 $I_D$ 增大而略有下降；$R_{out} = \dfrac{1}{g_{m1}+g_{mbs1}+g_{ds1}+g_{ds2}} \approx \dfrac{1}{g_{m1}+g_{mbs1}} \propto I_D^{-1/2}$；$|p| = \dfrac{g_{m1}+g_{mbs1}+g_{ds1}+g_{ds2}}{C_1+C_2} \approx \dfrac{g_{m1}+g_{mbs1}}{C_1+C_2} \propto I_D^{1/2}$。
 
-- 这里 $\eta_1 = g_{mbs1}/g_{m1} = \gamma/(2\sqrt{2|\phi_F|+V_{SB}})$ 由偏置电压决定，而与电流无关。
-- 输出电导以 $g_{m1}(1+\eta_1) \propto \sqrt{I_D}$ 为主，因此输出电阻和（高频）输出极点分别按 $I_D^{-1/2}$ 和 $I_D^{1/2}$ 变化。
+- 这里 $g_{m1} = \sqrt{2K'_N(W_1/L_1)I_D} \propto I_D^{1/2}$，$g_{mbs1} = \eta_1 g_{m1}$，其中 $\eta_1 = \gamma/(2\sqrt{2|\phi_F|+V_{SB1}})$ 因 $V_{SB1}$ 保持不变而与 $I_D$ 无关；纯电容负载下无直流输出电流，两管直流电流相等（$I_{D1}=I_{D2}=I_D$），故 $g_{ds1}+g_{ds2} = (\lambda_1+\lambda_2)I_D$。
+- $C_1 = C_{gs1}$ 为输入与输出之间的电容，$C_2 = C_L + C_{bs1} + C_{bd2} + C_{gd2}$ 为输出节点 $v_{out}$ 到交流地的总电容（含固定负载电容 $C_L$）。在强反型饱和区且所有 $W/L$ 及 $V_{SB1} = V_{OUT}-V_{SS} = V_{DB2}$ 固定时，$C_1$ 与 $C_2$ 均不随 $I_D$ 变化。
+- 由于 $g_{m1}(1+\eta_1) \gg g_{ds1}+g_{ds2}$，输出电导由 $(1+\eta_1)g_{m1} \propto I_D^{1/2}$ 主导，因此 $R_{out} \propto I_D^{-1/2}$，（高频）输出极点 $|p| \propto I_D^{1/2}$（只要 $C_2/C_1 > \eta_1$，左半平面零点 $|z| = g_{m1}/C_1 \propto I_D^{1/2}$ 即高于 $|p|$）。
+
+## 评分说明
+
++2：增益 $\approx$ 常数（给出增益公式 $A_v = \dfrac{g_{m1}}{g_{m1}+g_{mbs1}+g_{ds1}+g_{ds2}}$ 或展开的器件参数形式 $\dfrac{1}{1+\eta_1+(\lambda_1+\lambda_2)\sqrt{I_DL_1/(2K'_NW_1)}}$，并指出 $A_v \approx 1/(1+\eta_1)$ 且通过 $(g_{ds1}+g_{ds2})/g_{m1}$ 随 $I_D$ 略有下降），$R_{out} \propto I_D^{-1/2}$，以及 $|p| \propto I_D^{1/2}$（将输出节点总电容 $C_1+C_2$ 或 $C_L$ 视为常数；若取 $\lambda_1=\lambda_2=\lambda_N$ 写作 $2\lambda_N$ 同样给分）。+1：三项比例关系均正确，但遗漏增益公式，或因省略体效应项（$g_{mbs1}$ / $\eta_1$）和/或沟道长度调制项（$g_{ds1}+g_{ds2}$，例如写成严格常数 $A_v = 1/(1+\eta_1)$ 或 $A_v \approx 1$）而使增益公式简化。0：三项标度关系答对两项，且不存在下述原理性错误（例如仅有一项标度指数出现孤立代数笔误）。−1：对下述原理性错误作保留/试探性表述，或基于错误的小信号模型得出正确比例关系（例如将输出电阻当作 $r_{ds1} \parallel r_{ds2}$ 却仍声称 $R_{out} \propto I_D^{-1/2}$）。−2（作为事实断言，优先于上述部分给分档位）：声称增益像共源增益级那样满足 $A_v \propto I_D^{-1/2}$、声称 $R_{out} \propto 1/I_D$（并由此按 $r_{ds}$ 主导的输出模型推出 $|p| \propto I_D$），或给出大于 1 的电压增益。

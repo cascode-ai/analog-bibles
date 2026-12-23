@@ -25,13 +25,13 @@ Call the tail node P, the folding node F, and the drain of the bottom NMOS curre
 
 Short the output to ac ground.
 
-**Tail to $M_1$.** F then looks into the source of $M_5$, a low impedance, so $v_F \approx 0$. KCL at P (current down through $M_1$ = current leaving through the tail half):
+**Tail to $M_1$.** F then looks into the source of $M_5$ in parallel with $r_{OP}$, a low impedance $R_L \approx 1/(g_{m5} + g_{mb5}) \ll r_{O1}$. Since $v_F = -i_1 R_L$, the $v_F/r_{O1}$ term in $i_1 = -(g_{m1} + g_{mb1})v_P + (v_F - v_P)/r_{O1}$ is only $-(R_L/r_{O1})\,i_1$, negligible relative to $i_1$ (even though $v_F$ and $v_P$ have comparable magnitudes). KCL at P (current down through $M_1$ = current leaving through the tail half) therefore gives:
 
 $$
 \begin{aligned}
--(g_{m1} + g_{mb1} + 1/r_{O1})\,v_P &= \frac{g_{mT}}{2}v_E + \frac{v_P}{2r_{OT}}\\
-v_P &= -\frac{(g_{mT}/2)\,v_E}{g_{m1} + g_{mb1} + 1/r_{O1} + 1/(2r_{OT})}\\
-i_1 &= -(g_{m1} + g_{mb1} + 1/r_{O1})\,v_P \approx \frac{g_{mT}}{2}v_E .
+-(g_{m1} + g_{mb1} + 1/r_{O1})\,v_P &\approx \frac{g_{mT}}{2}v_E + \frac{v_P}{2r_{OT}}\\
+v_P &\approx -\frac{(g_{mT}/2)\,v_E}{g_{m1} + g_{mb1} + 1/r_{O1} + 1/(2r_{OT})}\\
+i_1 &\approx -(g_{m1} + g_{mb1} + 1/r_{O1})\,v_P \approx \frac{g_{mT}}{2}v_E .
 \end{aligned}
 $$
 

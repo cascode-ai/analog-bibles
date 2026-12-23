@@ -25,13 +25,13 @@ $v_E$ 对两半电路的作用相同，因此 $v_{out1} = v_{out2} = v_{out,CM}$
 
 将输出端短路到交流地。
 
-**从尾电流管到 $M_1$。** 此时 F 看进 $M_5$ 的源极，这是一个低阻抗，因此 $v_F \approx 0$。对节点 P 列 KCL 方程（向下流过 $M_1$ 的电流 = 经尾电流管的一半流出的电流）：
+**从尾电流管到 $M_1$。** 此时 F 看进 $M_5$ 的源极并与 $r_{OP}$ 并联，总阻抗很低，$R_L \approx 1/(g_{m5} + g_{mb5}) \ll r_{O1}$。由于 $v_F = -i_1 R_L$，在 $i_1 = -(g_{m1} + g_{mb1})v_P + (v_F - v_P)/r_{O1}$ 中，$v_F/r_{O1} = -(R_L/r_{O1})\,i_1$ 相对 $i_1$ 可忽略（尽管 $v_F$ 与 $v_P$ 处于同一量级）。因此对节点 P 列 KCL 方程（向下流过 $M_1$ 的电流 = 经尾电流管的一半流出的电流）可得：
 
 $$
 \begin{aligned}
--(g_{m1} + g_{mb1} + 1/r_{O1})\,v_P &= \frac{g_{mT}}{2}v_E + \frac{v_P}{2r_{OT}}\\
-v_P &= -\frac{(g_{mT}/2)\,v_E}{g_{m1} + g_{mb1} + 1/r_{O1} + 1/(2r_{OT})}\\
-i_1 &= -(g_{m1} + g_{mb1} + 1/r_{O1})\,v_P \approx \frac{g_{mT}}{2}v_E .
+-(g_{m1} + g_{mb1} + 1/r_{O1})\,v_P &\approx \frac{g_{mT}}{2}v_E + \frac{v_P}{2r_{OT}}\\
+v_P &\approx -\frac{(g_{mT}/2)\,v_E}{g_{m1} + g_{mb1} + 1/r_{O1} + 1/(2r_{OT})}\\
+i_1 &\approx -(g_{m1} + g_{mb1} + 1/r_{O1})\,v_P \approx \frac{g_{mT}}{2}v_E .
 \end{aligned}
 $$
 
@@ -49,7 +49,7 @@ $$
 
 由于 $1/(g_{m5} + g_{mb5}) \ll r_{OP}$，$i_1$ 几乎全部取自经 $M_5$ 流入输出端的电流。因此
 
-$$G_{m,CM} \approx \frac{g_{mT}}{2}, \qquad \text{current into each output} = -\frac{g_{mT}}{2}v_E .$$
+$$G_{m,CM} \approx \frac{g_{mT}}{2}, \qquad \text{流入每个输出端的电流} = -\frac{g_{mT}}{2}v_E .$$
 
 ### 第 4 步 — 每一侧的共模输出电阻
 

@@ -29,18 +29,20 @@ r_3 &= \frac{V_T}{I_{C3}} = \frac{25.85\ \mathrm{mV}}{222.5\ \mu\mathrm{A}} = 11
 \end{aligned}
 $$
 
-With $4kT = 4(1.38\times10^{-23})(300) = 1.657\times10^{-20}$ J and $\gamma = 2/3$:
+With $4kT = 4(1.381\times10^{-23}\ \mathrm{J/K})(300\ \mathrm{K}) = 1.657\times10^{-20}\ \mathrm{J}$ and $\gamma = 2/3$ (using unrounded intermediate values):
 
 $$
 \begin{aligned}
-\overline{i_3^2} = \overline{i_4^2} &= 4kT\gamma g_{m4} = (1.657\times10^{-20})(0.667)(0.620\times10^{-3}) = 6.85\times10^{-24}\ \mathrm{A^2/Hz},\\
-\overline{i_5^2} &= 4kT\gamma g_{m5} = (1.657\times10^{-20})(0.667)(2.76\times10^{-3}) = 3.05\times10^{-23}\ \mathrm{A^2/Hz},\\
+\overline{i_3^2} = \overline{i_4^2} &= 4kT\gamma g_{m4} = (1.657\times10^{-20})\left(\frac{2}{3}\right)(0.620\times10^{-3}) = 6.84\times10^{-24}\ \mathrm{A^2/Hz},\\
+\overline{i_5^2} &= 4kT\gamma g_{m5} = (1.657\times10^{-20})\left(\frac{2}{3}\right)(2.76\times10^{-3}) = 3.05\times10^{-23}\ \mathrm{A^2/Hz},\\
 \overline{v_{R1}^2} &= 4kTR_1 = 1.657\times10^{-17}\ \mathrm{V^2/Hz},\\
 \overline{v_{R2}^2} &= 4kTR_2 = 3.31\times10^{-17}\ \mathrm{V^2/Hz}.
 \end{aligned}
 $$
 
 ### Step 3 — The loop: what gate-driven current does the op amp produce?
+
+Because $M_3$ and $M_4$ are inverting common-source stages and $R_1 + r > r$, a small increase in $v_g$ pulls $v_Y$ down more than $v_X$, making $v_Y - v_X < 0$ and driving $v_g = A_1(v_Y - v_X)$ back down; the loop thus has net negative feedback with loop gain $T = A_1 g_{m4} R_1 > 0$, so the ideal op amp ($A_1 \to \infty$) enforces $v_X = v_Y$.
 
 At X the current $g + i_3$ flows into $r$; at Y the current $g + i_4$ flows through $R_1$ (with $v_{R1}$ in series) and then $r$:
 
@@ -104,29 +106,31 @@ $$
 
 ### Step 7 — Total
 
+Summing the unrounded spectral densities:
+
 $$
 \begin{aligned}
-\overline{v_{out}^2} &= \left(38.3^2 + 37.4^2 + 12.7^2 + 11.7^2 + 5.8^2\right)\ (\mathrm{nV})^2/\mathrm{Hz}\\
-&= (1469 + 1397 + 162 + 136 + 33)\ (\mathrm{nV})^2/\mathrm{Hz}\\
-&= 3198\ (\mathrm{nV})^2/\mathrm{Hz} \approx 3.2\times10^{-15}\ \mathrm{V^2/Hz},
+\overline{v_{out}^2} &= \left(38.33^2 + 37.38^2 + 12.74^2 + 11.68^2 + 5.76^2\right)\ (\mathrm{nV})^2/\mathrm{Hz}\\
+&= (1469.2 + 1396.9 + 162.3 + 136.4 + 33.1)\ (\mathrm{nV})^2/\mathrm{Hz}\\
+&= 3197.9\ (\mathrm{nV})^2/\mathrm{Hz} \approx 3.20\times10^{-15}\ \mathrm{V^2/Hz},
 \end{aligned}
 $$
 
-$$\sqrt{\overline{v_{out}^2}} \approx 56.5\ \mathrm{nV/\sqrt{Hz}}.$$
+$$\sqrt{\overline{v_{out}^2}} = \sqrt{3197.9}\ \mathrm{nV/\sqrt{Hz}} \approx 56.6\ \mathrm{nV/\sqrt{Hz}}.$$
 
 - $R_1$ and $M_4$ dominate: their noise appears directly as an X–Y imbalance and is amplified by $K(R_2 + r_3)/R_1 \approx 9.4$, the same factor that amplifies the PTAT voltage (and would amplify an op-amp offset).
 - $M_3$'s noise is weighted only by the small resistance at X (517 Ω versus 1517 Ω at Y); $M_5$ and $R_2$ add at the output without loop gain. Both are minor.
-- With the bipolar resistances (wrongly) set to zero, $M_3$ would drop out and $M_4$'s factor would shrink to $KR_2 = 8.9$ kΩ, giving about 45 nV/√Hz.
+- With the bipolar resistances (wrongly) set to zero, $M_3$ would drop out and $M_4$'s factor would shrink to $KR_2 = 8.9$ kΩ, giving about 44.8 nV/√Hz (≈ 45 nV/√Hz).
 
 ### Result
 
-$$\overline{V_{n,out}^2} \approx 3.2\times10^{-15}\ \mathrm{V^2/Hz}, \qquad \sqrt{\overline{V_{n,out}^2}} \approx 56\ \mathrm{nV/\sqrt{Hz}}.$$
+$$\overline{V_{n,out}^2} \approx 3.20\times10^{-15}\ \mathrm{V^2/Hz}, \qquad \sqrt{\overline{V_{n,out}^2}} \approx 56.6\ \mathrm{nV/\sqrt{Hz}}.$$
 
 It follows from
 
 $$\overline{v_{out}^2} = (R_2 + r_3)^2\left[K^2\left(\frac{r}{R_1}\right)^2\overline{i_3^2} + K^2\left(\frac{R_1 + r}{R_1}\right)^2\overline{i_4^2} + K^2\frac{4kT}{R_1} + \overline{i_5^2}\right] + 4kTR_2,$$
 
-with $\overline{i_{3,4}^2} = 4kT\gamma g_{m4}$, $\overline{i_5^2} = 4kT\gamma g_{m5}$, $g_{m4} = 0.62$ mS, $g_{m5} = 2.76$ mS, $r = 517\ \Omega$, $r_3 = 116\ \Omega$ and $K = 4.45$. The contributions are $R_1$ 38.3, $M_4$ 37.4, $M_3$ 12.7, $M_5$ 11.7 and $R_2$ 5.8 nV/√Hz.
+with $\overline{i_{3,4}^2} = 4kT\gamma g_{m4}$, $\overline{i_5^2} = 4kT\gamma g_{m5}$, $g_{m4} = 0.620$ mS, $g_{m5} = 2.76$ mS, $r = 517\ \Omega$, $r_3 = 116\ \Omega$ and $K = 4.45$. The contributions are $R_1$ 38.3, $M_4$ 37.4, $M_3$ 12.7, $M_5$ 11.7 and $R_2$ 5.8 nV/√Hz.
 
 **Common mistake.** Treating the PMOS gates as an ac ground, so that only $M_5$ and $R_2$ contribute (about 13 nV/√Hz). The op amp drives the gate to cancel any X–Y imbalance, so the noise of $M_3$, $M_4$ and $R_1$ reaches the gate and, through $M_5$, the output.
 

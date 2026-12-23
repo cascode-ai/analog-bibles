@@ -97,8 +97,8 @@ $$\varepsilon = \left(\frac{S}{D}\right)^2 = \left(\frac{C_1 + C_2}{C_1 + C_2 + 
 
 exactly the **square** of the main amplifier's own error (Step 2). For example:
 
-- $G_mR_{out} = 100$, $C_1 = C_2$: single amplifier $2/102 = 1.96\ \%$; with the correction $(1.96\ \%)^2 = 0.038\ \%$;
-- $G_mR_{out} = 1000$, $C_1/C_2 = 4$: single amplifier $5/1005 = 0.50\ \%$; with the correction $2.5\times10^{-5}$.
+- $G_mR_{out} = 100$, $C_1 = C_2$: single amplifier $2/102 \approx 1.96\ \%$; with the correction $(2/102)^2 \approx 0.0384\ \%$;
+- $G_mR_{out} = 1000$, $C_1/C_2 = 4$: single amplifier $5/1005 \approx 0.498\ \%$; with the correction $(5/1005)^2 \approx 2.48\times10^{-5}$ ($0.00248\ \%$).
 
 The error is not zero because $V_X$ is the input error of an amplifier that delivers its *whole* output current by itself; with the error amplifier's help the main amplifier still needs a residual $V_M$, $S/D$ times the replica's value, so the cancellation is complete only to first order.
 

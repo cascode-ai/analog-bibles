@@ -29,18 +29,20 @@ r_3 &= \frac{V_T}{I_{C3}} = \frac{25.85\ \mathrm{mV}}{222.5\ \mu\mathrm{A}} = 11
 \end{aligned}
 $$
 
-由 $4kT = 4(1.38\times10^{-23})(300) = 1.657\times10^{-20}$ J 及 $\gamma = 2/3$：
+由 $4kT = 4(1.381\times10^{-23}\ \mathrm{J/K})(300\ \mathrm{K}) = 1.657\times10^{-20}\ \mathrm{J}$ 及 $\gamma = 2/3$（以未舍入中间值计算）：
 
 $$
 \begin{aligned}
-\overline{i_3^2} = \overline{i_4^2} &= 4kT\gamma g_{m4} = (1.657\times10^{-20})(0.667)(0.620\times10^{-3}) = 6.85\times10^{-24}\ \mathrm{A^2/Hz},\\
-\overline{i_5^2} &= 4kT\gamma g_{m5} = (1.657\times10^{-20})(0.667)(2.76\times10^{-3}) = 3.05\times10^{-23}\ \mathrm{A^2/Hz},\\
+\overline{i_3^2} = \overline{i_4^2} &= 4kT\gamma g_{m4} = (1.657\times10^{-20})\left(\frac{2}{3}\right)(0.620\times10^{-3}) = 6.84\times10^{-24}\ \mathrm{A^2/Hz},\\
+\overline{i_5^2} &= 4kT\gamma g_{m5} = (1.657\times10^{-20})\left(\frac{2}{3}\right)(2.76\times10^{-3}) = 3.05\times10^{-23}\ \mathrm{A^2/Hz},\\
 \overline{v_{R1}^2} &= 4kTR_1 = 1.657\times10^{-17}\ \mathrm{V^2/Hz},\\
 \overline{v_{R2}^2} &= 4kTR_2 = 3.31\times10^{-17}\ \mathrm{V^2/Hz}.
 \end{aligned}
 $$
 
 ### 第 3 步 — 环路：运放产生多大的栅极驱动电流？
+
+由于 $M_3$ 与 $M_4$ 均为反相共源级且 $R_1 + r > r$，公共栅极电压 $v_g$ 略微升高时，$v_Y$ 的下降幅度大于 $v_X$，从而使 $v_Y - v_X < 0$，运放输出 $v_g = A_1(v_Y - v_X)$ 被拉回；因此环路整体为负反馈，环路增益 $T = A_1 g_{m4} R_1 > 0$，理想运放（$A_1 \to \infty$）迫使 $v_X = v_Y$。
 
 在 X 处，电流 $g + i_3$ 流入 $r$；在 Y 处，电流 $g + i_4$ 先流过 $R_1$（与 $v_{R1}$ 串联），再流过 $r$：
 
@@ -80,11 +82,11 @@ $$\overline{v_{out}^2} = (R_2 + r_3)^2\left[K^2\left(\frac{r}{R_1}\right)^2\over
 
 $$
 \begin{aligned}
-\frac{K(R_2 + r_3)}{R_1} &= \frac{4.45\times2116}{1000} = 9.42 &&(\text{for } v_{R1}),\\
-\frac{K(R_2 + r_3)(R_1 + r)}{R_1} &= 9.42\times1517\ \Omega = 14.29\ \mathrm{k}\Omega &&(\text{for } i_4),\\
-\frac{K(R_2 + r_3)\,r}{R_1} &= 9.42\times517\ \Omega = 4.87\ \mathrm{k}\Omega &&(\text{for } i_3),\\
-R_2 + r_3 &= 2.12\ \mathrm{k}\Omega &&(\text{for } i_5),\\
-1 &&&(\text{for } v_{R2}).
+\frac{K(R_2 + r_3)}{R_1} &= \frac{4.45\times2116}{1000} = 9.42 &&(\text{对应 } v_{R1}),\\
+\frac{K(R_2 + r_3)(R_1 + r)}{R_1} &= 9.42\times1517\ \Omega = 14.29\ \mathrm{k}\Omega &&(\text{对应 } i_4),\\
+\frac{K(R_2 + r_3)\,r}{R_1} &= 9.42\times517\ \Omega = 4.87\ \mathrm{k}\Omega &&(\text{对应 } i_3),\\
+R_2 + r_3 &= 2.12\ \mathrm{k}\Omega &&(\text{对应 } i_5),\\
+1 &&&(\text{对应 } v_{R2}).
 \end{aligned}
 $$
 
@@ -104,29 +106,31 @@ $$
 
 ### 第 7 步 — 总噪声
 
+按未舍入的各分项谱密度求和：
+
 $$
 \begin{aligned}
-\overline{v_{out}^2} &= \left(38.3^2 + 37.4^2 + 12.7^2 + 11.7^2 + 5.8^2\right)\ (\mathrm{nV})^2/\mathrm{Hz}\\
-&= (1469 + 1397 + 162 + 136 + 33)\ (\mathrm{nV})^2/\mathrm{Hz}\\
-&= 3198\ (\mathrm{nV})^2/\mathrm{Hz} \approx 3.2\times10^{-15}\ \mathrm{V^2/Hz},
+\overline{v_{out}^2} &= \left(38.33^2 + 37.38^2 + 12.74^2 + 11.68^2 + 5.76^2\right)\ (\mathrm{nV})^2/\mathrm{Hz}\\
+&= (1469.2 + 1396.9 + 162.3 + 136.4 + 33.1)\ (\mathrm{nV})^2/\mathrm{Hz}\\
+&= 3197.9\ (\mathrm{nV})^2/\mathrm{Hz} \approx 3.20\times10^{-15}\ \mathrm{V^2/Hz},
 \end{aligned}
 $$
 
-$$\sqrt{\overline{v_{out}^2}} \approx 56.5\ \mathrm{nV/\sqrt{Hz}}.$$
+$$\sqrt{\overline{v_{out}^2}} = \sqrt{3197.9}\ \mathrm{nV/\sqrt{Hz}} \approx 56.6\ \mathrm{nV/\sqrt{Hz}}.$$
 
 - $R_1$ 和 $M_4$ 占主导：它们的噪声直接表现为 X–Y 之间的不平衡，并被放大 $K(R_2 + r_3)/R_1 \approx 9.4$ 倍，这与放大 PTAT 电压的因子相同（运放失调也会被同样放大）。
 - $M_3$ 的噪声只以 X 处的小电阻加权（517 Ω，而 Y 处为 1517 Ω）；$M_5$ 和 $R_2$ 在输出端直接叠加，不经过环路增益。两者都是次要的。
-- 若（错误地）把双极型晶体管的电阻设为零，$M_3$ 的贡献将消失，$M_4$ 的传输系数将减小为 $KR_2 = 8.9$ kΩ，结果约为 45 nV/√Hz。
+- 若（错误地）把双极型晶体管的电阻设为零，$M_3$ 的贡献将消失，$M_4$ 的传输系数将减小为 $KR_2 = 8.9$ kΩ，结果约为 44.8 nV/√Hz（≈ 45 nV/√Hz）。
 
 ### 结果
 
-$$\overline{V_{n,out}^2} \approx 3.2\times10^{-15}\ \mathrm{V^2/Hz}, \qquad \sqrt{\overline{V_{n,out}^2}} \approx 56\ \mathrm{nV/\sqrt{Hz}}.$$
+$$\overline{V_{n,out}^2} \approx 3.20\times10^{-15}\ \mathrm{V^2/Hz}, \qquad \sqrt{\overline{V_{n,out}^2}} \approx 56.6\ \mathrm{nV/\sqrt{Hz}}.$$
 
 它由下式得到
 
 $$\overline{v_{out}^2} = (R_2 + r_3)^2\left[K^2\left(\frac{r}{R_1}\right)^2\overline{i_3^2} + K^2\left(\frac{R_1 + r}{R_1}\right)^2\overline{i_4^2} + K^2\frac{4kT}{R_1} + \overline{i_5^2}\right] + 4kTR_2,$$
 
-其中 $\overline{i_{3,4}^2} = 4kT\gamma g_{m4}$，$\overline{i_5^2} = 4kT\gamma g_{m5}$，$g_{m4} = 0.62$ mS，$g_{m5} = 2.76$ mS，$r = 517\ \Omega$，$r_3 = 116\ \Omega$，$K = 4.45$。各项贡献为：$R_1$ 38.3，$M_4$ 37.4，$M_3$ 12.7，$M_5$ 11.7，$R_2$ 5.8 nV/√Hz。
+其中 $\overline{i_{3,4}^2} = 4kT\gamma g_{m4}$，$\overline{i_5^2} = 4kT\gamma g_{m5}$，$g_{m4} = 0.620$ mS，$g_{m5} = 2.76$ mS，$r = 517\ \Omega$，$r_3 = 116\ \Omega$，$K = 4.45$。各项贡献为：$R_1$ 38.3，$M_4$ 37.4，$M_3$ 12.7，$M_5$ 11.7，$R_2$ 5.8 nV/√Hz。
 
 **常见错误。** 把 PMOS 的栅极当作交流地，从而只有 $M_5$ 和 $R_2$ 有贡献（约 13 nV/√Hz）。运放驱动栅极以抵消 X–Y 之间的任何不平衡，因此 $M_3$、$M_4$ 和 $R_1$ 的噪声会到达栅极，并经 $M_5$ 到达输出端。
 

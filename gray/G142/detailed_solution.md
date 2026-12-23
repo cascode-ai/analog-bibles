@@ -14,7 +14,7 @@ $M_5$ is diode-connected with its gate and drain tied to the drain of $M_6$, so 
 
 ### Step 2 — Lowest gate voltage: saturation edge of $M_6$
 
-$M_3$, $M_4$, $M_5$ and $M_6$ form one series branch, and no current flows into the MOS gates, so $M_6$ carries the fixed current $|I_{D3}|$ of the source $M_3$. For $M_6$ to remain a driver in the active (saturation) region, with its source at $-V_{SS}$,
+$M_3$, $M_4$, $M_5$ and $M_6$ form one series branch, and no current flows into the MOS gates. As $V_{d6}$ falls, $V_{d3}=V_{d6}+|V_{gs5}|+V_{gs4}$ falls as well, so $V_{SD3}=V_{DD}-V_{d3}$ increases and $M_3$ stays well in the active (saturation) region (assuming adequate supply headroom), while diode-connected $M_4$ and $M_5$ remain in saturation ($V_{GD}=0$). Neglecting channel-length modulation, $M_6$ therefore carries the fixed current $|I_{D3}|$ of the source $M_3$. With both its source and body tied to $-V_{SS}$ ($V_{SB6}=0$), $M_6$ stays in the active (saturation) region as a high-gain driver provided
 
 $$
 V_{DS6}\ge V_{ov6}=V_{GS6}-V_{t6}=\sqrt{\frac{2|I_{D3}|}{k_n'(W/L)_6}},
@@ -33,10 +33,10 @@ This plays the role that the overdrive of $M_3$ plays in the positive limit.
 Adding the source-gate voltage of $M_2$:
 
 $$
-V_o^-=-V_{SS}+V_{ov6}+|V_{gs2}|,\qquad |V_{gs2}|=|V_{t2}|+|V_{ov2}|,
+V_o^-=-V_{SS}+V_{ov6}+|V_{gs2}|=-V_{SS}+V_{ov6}-V_{gs2},\qquad |V_{gs2}|=|V_{t2}|+|V_{ov2}|,
 $$
 
-where $|V_{gs2}|$ is evaluated at the current $M_2$ sinks at that output, $|I_{d2}|\approx|V_o^-|/R_L$ (plus any small residual current of $M_1$). Two effects make $|V_{gs2}|$ large:
+where $V_{gs2}<0$ is the signed gate-source voltage of p-channel $M_2$ and $|V_{gs2}|$ is evaluated at the current $M_2$ sinks at that output, $|I_{d2}|\approx|V_o^-|/R_L$ (plus any small residual current of $M_1$). Notice that $M_2$ is guaranteed to remain in saturation at this limit because its drain is at $-V_{SS}$ and its gate is at $V_{g2,\min}=-V_{SS}+V_{ov6}$, giving $V_{SD2}=V_o^-+V_{SS}=V_{ov6}+|V_{gs2}|>|V_{gs2}|-|V_{t2}|=|V_{ov2}|$. Two effects make $|V_{gs2}|$ large:
 
 - the overdrive grows as the square root of the load current, $|V_{ov2}|=\sqrt{2|I_{d2}|/(k_p'(W/L)_2)}$;
 - body effect: the n-well of $M_2$ is at $V_{DD}$, so its source-bulk reverse bias $V_{BS2}=V_{DD}-V_o$ is largest at negative outputs, which raises $|V_{t2}|$.

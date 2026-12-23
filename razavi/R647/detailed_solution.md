@@ -4,19 +4,29 @@
 
 ### Step 1 — Equivalent parallel resistance of the tank
 
-With $Q = \omega L_P/R_S$ and, at 1 GHz,
+At $f = 1$ GHz ($\omega = 2\pi f = 2\pi\times10^9\ \mathrm{rad/s}$), the inductive reactance of a 5 nH inductor is
 
-$$\omega L_P = (2\pi\times10^9\ \mathrm{s^{-1}})(5\times10^{-9}\ \mathrm{H}) = 31.4\ \Omega,$$
+$$\omega L_P = (2\pi\times10^9\ \mathrm{rad/s})(5\times10^{-9}\ \mathrm{H}) = 10\pi\ \Omega \approx 31.42\ \Omega.$$
 
-the series loss resistance is
+There are two closely related ways to interpret the given $L_P = 5$ nH and $Q = 4$:
 
-$$R_S = \frac{\omega L_P}{Q} = \frac{31.4\ \Omega}{4} = 7.85\ \Omega .$$
+1. **Parallel-inductance model ($L_P = 5$ nH is already the parallel tank inductance).** By definition of the quality factor of a parallel $L_P$–$R_P$ branch, $Q = R_P/(\omega L_P)$, so
 
-Near resonance the series $R_S$–$L_P$ branch is equivalent to $L_P$ in parallel with
+$$R_P = Q\,\omega L_P = 4\times10\pi\ \Omega = 40\pi\ \Omega \approx 125.7\ \Omega \approx 126\ \Omega$$
 
-$$R_P = R_S(1 + Q^2) \approx Q^2R_S = Q\,\omega L_P = 4\times31.4\ \Omega = 126\ \Omega$$
+is exact (the equivalent series branch has $L_S = L_P Q^2/(1 + Q^2) \approx 4.71$ nH and $R_S = R_P/(1 + Q^2) \approx 7.39\ \Omega$).
 
-(the exact conversion gives $7.85\ \Omega\times(1 + 16) = 134\ \Omega$; we use 126 Ω). With only inductor losses considered, $R_P$ is the only loss in each tank.
+2. **Series-inductance model (5 nH is the physical series inductance $L_S$).** Then $Q = \omega L_S/R_S$ gives the series loss resistance
+
+$$R_S = \frac{\omega L_S}{Q} = \frac{10\pi\ \Omega}{4} \approx 7.854\ \Omega.$$
+
+Near resonance the series $R_S$–$L_S$ branch converts exactly to $L_{P,eq} = L_S(1 + Q^{-2}) = 5\ \mathrm{nH}\times(17/16) \approx 5.31$ nH in parallel with
+
+$$R_P = R_S(1 + Q^2) = (7.854\ \Omega)(1 + 16) = 42.5\pi\ \Omega \approx 133.5\ \Omega \approx 134\ \Omega,$$
+
+while the standard high-$Q$ approximation ($1 + Q^2 \approx Q^2$) recovers $L_{P,eq} \approx L_S = 5$ nH and $R_P \approx Q^2R_S = Q\,\omega L_S \approx 125.7\ \Omega \approx 126\ \Omega$.
+
+We use $R_P = Q\omega L_P = 40\pi\ \Omega \approx 126\ \Omega$ below and also note the $+6.25\%$ exact series-conversion result ($R_P \approx 133.5\ \Omega$). With only inductor losses considered, $R_P$ is the only loss in each tank.
 
 ### Step 2 — Drain currents in steady state
 
@@ -34,9 +44,9 @@ Each tank is driven by its drain current; the diagram shows one side, with $i_{D
 
 <!-- diagram: diagram-01.cir -->
 
-The dc component ($I_{SS}/2$) flows through the inductor with no drop, so X and Y are centred at $V_{DD}$. At the 1-GHz resonance $L_P$ and the node capacitance cancel and the tank impedance is $R_P$, while at the harmonics the capacitance shunts the current and little voltage develops. Each node's amplitude is therefore
+The dc component ($I_{SS}/2$) flows through the ideal parallel-model inductor with no drop, so X and Y are centred at $V_{DD}$ (even in the physical series-resistance model, the dc drop $(I_{SS}/2)R_S \approx (0.5\ \mathrm{mA})(7.85\ \Omega) \approx 3.9\ \mathrm{mV}$ is negligible compared to $V_{DD}$). At the 1-GHz resonance $L_P$ and the node capacitance cancel and the tank impedance is $R_P$, while at the harmonics the capacitance shunts the current and little voltage develops (at $3\omega$ with $Q = 4$, $|Z(3\omega)|/R_P = [1 + Q^2(3 - 1/3)^2]^{-1/2} \approx 0.093$, so the 3rd-harmonic voltage is only $\frac{1}{3}\times 9.3\% \approx 3.1\%$ of the fundamental). Each node's amplitude is therefore
 
-$$A = I_1R_P = \frac{2}{\pi}I_{SS}R_P = (0.637\ \mathrm{mA})(126\ \Omega) = 80\ \mathrm{mV},$$
+$$A = I_1R_P = \frac{2}{\pi}I_{SS}(Q\cdot 2\pi f L_P) = 4 I_{SS} Q f L_P = (0.637\ \mathrm{mA})(125.7\ \Omega) = 80.0\ \mathrm{mV},$$
 
 $$V_X(t) \approx V_{DD} - A\cos\omega t, \qquad V_Y(t) \approx V_{DD} + A\cos\omega t .$$
 
@@ -49,13 +59,13 @@ X and Y move in opposite directions:
 | Each node, $V_X$ or $V_Y$ | ≈ 80 mV | ≈ 160 mV |
 | Differential, $V_X - V_Y$ | ≈ 160 mV | ≈ 320 mV |
 
-(With the exact $R_P = 134\ \Omega$, the values are about 6 % larger: 85 mV single-ended amplitude.)
+(With the exact series-to-parallel conversion $R_P = 42.5\pi\ \Omega \approx 133.5\ \Omega$, every entry is $17/16 = 1.0625$ times larger, i.e. $+6.25\%$: $85$ mV single-ended amplitude, $170$ mV differential amplitude or single-ended peak-to-peak, and $340$ mV differential peak-to-peak.)
 
 ### Step 5 — Plausibility and limitations
 
-- **Why so small?** With $Q = 4$ the tank resistance is only 126 Ω; a higher-$Q$ inductor gives a proportionally larger $R_P$ and swing for the same current.
-- **Start-up.** The oscillator needs $g_mR_P \ge 1$, i.e. $g_m \ge 1/(126\ \Omega) = 7.96$ mS at 0.5 mA per transistor, which means an overdrive of at most $2I_D/g_m = 1\ \mathrm{mA}/7.96\ \mathrm{mS} = 0.126$ V (a wide device).
-- **Is the switching complete?** Full steering needs $|V_X - V_Y| \gtrsim \sqrt2\,(V_{GS} - V_{TH})_{eq} \approx \sqrt2\times0.126 = 0.18$ V, comparable to the estimated 160-mV differential amplitude. The switching is only partial, so the fundamental current, and the swing, may be somewhat smaller than estimated; varactor and transistor losses would reduce it further.
+- **Why so small?** With $Q = 4$ the tank resistance is only $126\ \Omega$; a higher-$Q$ inductor gives a proportionally larger $R_P$ and swing for the same current.
+- **Start-up.** The oscillator needs $g_mR_P \ge 1$, i.e. $g_m \ge 1/(125.7\ \Omega) \approx 7.96$ mS at $I_D = 0.5$ mA per transistor. In square-law saturation this puts an upper bound on the equilibrium overdrive voltage of $(V_{GS} - V_{TH})_{eq} = 2I_D/g_m \le 1\ \mathrm{mA}/7.96\ \mathrm{mS} \approx 0.126$ V (a wide device).
+- **Is the switching complete?** Full current steering of a square-law differential pair requires $|V_X - V_Y| \ge \sqrt{2}\,(V_{GS} - V_{TH})_{eq}$. Right at the $g_mR_P = 1$ start-up boundary this threshold is $\sqrt{2}\times 0.126 \approx 0.178$ V ($\approx 0.18$ V), already exceeding the 160-mV differential amplitude. With a practical start-up margin ($g_mR_P \approx 1.5\text{–}2$, i.e. $g_m \approx 12\text{–}16$ mS and $g_m/I_D \approx 24\text{–}32\ \mathrm{V}^{-1}$), the overdrive drops below 0.126 V and the transistors enter moderate/weak inversion, where the differential switching width is still $\sim 4nV_T \approx 0.13$ V (for $n \approx 1.3$)—a substantial fraction of the 160-mV differential peak. Thus the switching is only partial rather than an abrupt square wave, so the actual fundamental current and swing are somewhat smaller than the 80-mV ideal estimate (and varactor and transistor losses reduce them further).
 
 The estimate of about 80 mV per node is thus an upper-end value of the right order.
 

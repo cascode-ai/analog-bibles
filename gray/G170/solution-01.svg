@@ -1,0 +1,280 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 578" role="img" aria-labelledby="g170-title g170-desc" xml:lang="en">
+  <title id="g170-title">G170: Complementary Telescopic-Cascode Op Amp and Output Swing</title>
+  <desc id="g170-desc">Left: schematic of the telescopic-cascode op amp with n-channel input pair (M1, M2), tail source M5, n-channel cascodes (M1A, M2A) biased by diode-connected M9 and IC, and high-swing p-channel cascode current-mirror load (M3, M4, M3A, M4A), with DC node voltages annotated. Right: active output voltage window versus common-mode input voltage V_IC for +/-1.5 V supplies (optimum V_IC = -0.1 V giving -0.9 V to +1.1 V, 2.0 V peak-to-peak swing) and key symbolic/numerical results.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "DejaVu Sans", Arial, sans-serif; }
+  </style>
+
+  <!-- White background -->
+  <rect x="0" y="0" width="960" height="578" fill="#ffffff"/>
+
+  <!-- Main heading -->
+  <text x="20" y="32" font-size="18" font-weight="700" fill="#111827">Telescopic-Cascode Op Amp (n-Input, High-Swing p-Load) &amp; Output Swing</text>
+
+  <!-- Panel frames -->
+  <rect x="18" y="48" width="504" height="492" rx="8" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.2"/>
+  <rect x="538" y="48" width="404" height="320" rx="8" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.2"/>
+  <rect x="538" y="380" width="404" height="160" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+
+  <!-- ==================== LEFT PANEL: SCHEMATIC ==================== -->
+  <text x="34" y="70" font-size="13" font-weight="700" fill="#111827">Circuit Schematic (with DC Node Potentials)</text>
+
+  <!-- Supply rails -->
+  <line x1="88" y1="94" x2="462" y2="94" stroke="#111827" stroke-width="2.2"/>
+  <text x="276" y="86" text-anchor="middle" font-size="13.5" font-weight="700" fill="#111827"><tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">DD</tspan><tspan dy="-2.8">&#8203;</tspan></text>
+
+  <line x1="88" y1="508" x2="462" y2="508" stroke="#111827" stroke-width="2.2"/>
+  <text x="276" y="526" text-anchor="middle" font-size="13.5" font-weight="700" fill="#111827">−<tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">SS</tspan><tspan dy="-2.8">&#8203;</tspan></text>
+
+  <!-- PMOS load transistors M3, M4, M3A, M4A -->
+  
+    <g stroke="#111827" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="166" y1="114" x2="166" y2="142" stroke-width="2.1"/>
+      <line x1="172" y1="116" x2="172" y2="140" stroke-width="2.1"/>
+      <line x1="180" y1="128" x2="172" y2="128"/>
+      <polyline points="166,118 148,118 148,104"/>
+      <polyline points="166,138 148,138 148,152"/>
+      <polygon points="163,118 155,114.5 155,121.5" fill="#111827" stroke="none"/>
+    </g>
+  
+    <g stroke="#111827" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="386" y1="114" x2="386" y2="142" stroke-width="2.1"/>
+      <line x1="380" y1="116" x2="380" y2="140" stroke-width="2.1"/>
+      <line x1="372" y1="128" x2="380" y2="128"/>
+      <polyline points="386,118 404,118 404,104"/>
+      <polyline points="386,138 404,138 404,152"/>
+      <polygon points="389,118 397,114.5 397,121.5" fill="#111827" stroke="none"/>
+    </g>
+  
+    <g stroke="#111827" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="166" y1="178" x2="166" y2="206" stroke-width="2.1"/>
+      <line x1="172" y1="180" x2="172" y2="204" stroke-width="2.1"/>
+      <line x1="180" y1="192" x2="172" y2="192"/>
+      <polyline points="166,182 148,182 148,168"/>
+      <polyline points="166,202 148,202 148,216"/>
+      <polygon points="163,182 155,178.5 155,185.5" fill="#111827" stroke="none"/>
+    </g>
+  
+    <g stroke="#111827" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="386" y1="178" x2="386" y2="206" stroke-width="2.1"/>
+      <line x1="380" y1="180" x2="380" y2="204" stroke-width="2.1"/>
+      <line x1="372" y1="192" x2="380" y2="192"/>
+      <polyline points="386,182 404,182 404,168"/>
+      <polyline points="386,202 404,202 404,216"/>
+      <polygon points="389,182 397,178.5 397,185.5" fill="#111827" stroke="none"/>
+    </g>
+
+  <!-- NMOS cascode, input, M9, tail M5 -->
+  
+    <g stroke="#111827" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="166" y1="290" x2="166" y2="318" stroke-width="2.1"/>
+      <line x1="172" y1="292" x2="172" y2="316" stroke-width="2.1"/>
+      <line x1="180" y1="304" x2="172" y2="304"/>
+      <polyline points="166,294 148,294 148,280"/>
+      <polyline points="166,314 148,314 148,328"/>
+      <polygon points="151,314 159,310.5 159,317.5" fill="#111827" stroke="none"/>
+    </g>
+  
+    <g stroke="#111827" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="386" y1="290" x2="386" y2="318" stroke-width="2.1"/>
+      <line x1="380" y1="292" x2="380" y2="316" stroke-width="2.1"/>
+      <line x1="372" y1="304" x2="380" y2="304"/>
+      <polyline points="386,294 404,294 404,280"/>
+      <polyline points="386,314 404,314 404,328"/>
+      <polygon points="401,314 393,310.5 393,317.5" fill="#111827" stroke="none"/>
+    </g>
+  
+    <g stroke="#111827" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="258" y1="342" x2="258" y2="370" stroke-width="2.1"/>
+      <line x1="252" y1="344" x2="252" y2="368" stroke-width="2.1"/>
+      <line x1="244" y1="356" x2="252" y2="356"/>
+      <polyline points="258,346 276,346 276,332"/>
+      <polyline points="258,366 276,366 276,380"/>
+      <polygon points="273,366 265,362.5 265,369.5" fill="#111827" stroke="none"/>
+    </g>
+  
+    <g stroke="#111827" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="130" y1="366" x2="130" y2="394" stroke-width="2.1"/>
+      <line x1="124" y1="368" x2="124" y2="392" stroke-width="2.1"/>
+      <line x1="116" y1="380" x2="124" y2="380"/>
+      <polyline points="130,370 148,370 148,356"/>
+      <polyline points="130,390 148,390 148,404"/>
+      <polygon points="145,390 137,386.5 137,393.5" fill="#111827" stroke="none"/>
+    </g>
+  
+    <g stroke="#111827" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="422" y1="366" x2="422" y2="394" stroke-width="2.1"/>
+      <line x1="428" y1="368" x2="428" y2="392" stroke-width="2.1"/>
+      <line x1="436" y1="380" x2="428" y2="380"/>
+      <polyline points="422,370 404,370 404,356"/>
+      <polyline points="422,390 404,390 404,404"/>
+      <polygon points="407,390 415,386.5 415,393.5" fill="#111827" stroke="none"/>
+    </g>
+  
+    <g stroke="#111827" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="258" y1="450" x2="258" y2="478" stroke-width="2.1"/>
+      <line x1="252" y1="452" x2="252" y2="476" stroke-width="2.1"/>
+      <line x1="244" y1="464" x2="252" y2="464"/>
+      <polyline points="258,454 276,454 276,440"/>
+      <polyline points="258,474 276,474 276,488"/>
+      <polygon points="273,474 265,470.5 265,477.5" fill="#111827" stroke="none"/>
+    </g>
+
+  <!-- Vertical & horizontal conductors -->
+  <g stroke="#111827" stroke-width="1.8" fill="none" stroke-linecap="round">
+    <!-- Top rails to M3, M4 sources -->
+    <line x1="148" y1="94" x2="148" y2="104"/>
+    <line x1="404" y1="94" x2="404" y2="104"/>
+    <!-- M3->M3A, M4->M4A -->
+    <line x1="148" y1="152" x2="148" y2="168"/>
+    <line x1="404" y1="152" x2="404" y2="168"/>
+    <!-- M3A->M1A, M4A->M2A -->
+    <line x1="148" y1="216" x2="148" y2="280"/>
+    <line x1="404" y1="216" x2="404" y2="280"/>
+    <!-- M1A->M1, M2A->M2 -->
+    <line x1="148" y1="328" x2="148" y2="356"/>
+    <line x1="404" y1="328" x2="404" y2="356"/>
+    <!-- M1, M2 sources to common-source node S -->
+    <polyline points="148,404 148,422 404,422 404,404"/>
+    <!-- M9 source to node S, M5 drain to node S, M5 source to -VSS -->
+    <line x1="276" y1="380" x2="276" y2="422"/>
+    <line x1="276" y1="422" x2="276" y2="440"/>
+    <line x1="276" y1="488" x2="276" y2="508"/>
+
+    <!-- M3-M4 gate wire -->
+    <line x1="180" y1="128" x2="372" y2="128"/>
+    <!-- High-swing mirror feedback from node X to M3/M4 gates (bridge over M3A/M4A gate wire) -->
+    <polyline points="148,234 200,234 200,198"/>
+    <path d="M 200,198 A 6,6 0 0 1 200,186"/>
+    <line x1="200" y1="186" x2="200" y2="128"/>
+
+    <!-- M3A-M4A gate wire and V_BP bias port -->
+    <line x1="180" y1="192" x2="372" y2="192"/>
+    <line x1="276" y1="192" x2="276" y2="164"/>
+
+    <!-- I_C current source from local V_DD bar to GA -->
+    <line x1="264" y1="222" x2="288" y2="222" stroke-width="2.4"/>
+    <line x1="276" y1="222" x2="276" y2="240"/>
+    <circle cx="276" cy="252" r="12" fill="#ffffff"/>
+    <line x1="276" y1="246" x2="276" y2="255"/>
+    <polygon points="276,260 272.5,253 279.5,253" fill="#111827" stroke="none"/>
+    <line x1="276" y1="264" x2="276" y2="304"/>
+
+    <!-- M1A-M2A gate wire (node GA) and M9 diode connection -->
+    <line x1="180" y1="304" x2="372" y2="304"/>
+    <line x1="276" y1="304" x2="276" y2="332"/>
+    <polyline points="244,356 236,356 236,326 276,326"/>
+
+    <!-- Input terminals -->
+    <line x1="86" y1="380" x2="116" y2="380"/>
+    <line x1="436" y1="380" x2="466" y2="380"/>
+
+    <!-- Output terminal -->
+    <line x1="404" y1="248" x2="454" y2="248"/>
+
+    <!-- Tail bias V_B5 terminal -->
+    <line x1="212" y1="464" x2="244" y2="464"/>
+  </g>
+
+  <!-- Junction dots & ports -->
+  <circle cx="148.0" cy="94.0" r="3.2" fill="#111827"/> <circle cx="404.0" cy="94.0" r="3.2" fill="#111827"/> <circle cx="276.0" cy="508.0" r="3.2" fill="#111827"/>
+  <circle cx="200.0" cy="128.0" r="3.2" fill="#111827"/> <circle cx="148.0" cy="234.0" r="3.2" fill="#111827"/> <circle cx="276.0" cy="192.0" r="3.2" fill="#111827"/>
+  <circle cx="404.0" cy="248.0" r="3.2" fill="#111827"/> <circle cx="276.0" cy="304.0" r="3.2" fill="#111827"/> <circle cx="276.0" cy="326.0" r="3.2" fill="#111827"/> <circle cx="276.0" cy="422.0" r="3.2" fill="#111827"/>
+  <circle cx="276.0" cy="164.0" r="3.4" fill="#ffffff" stroke="#0f5c8c" stroke-width="1.8"/>
+  <circle cx="86.0" cy="380.0" r="3.4" fill="#ffffff" stroke="#111827" stroke-width="1.8"/>
+  <circle cx="466.0" cy="380.0" r="3.4" fill="#ffffff" stroke="#111827" stroke-width="1.8"/>
+  <circle cx="454.0" cy="248.0" r="3.4" fill="#ffffff" stroke="#0f5c8c" stroke-width="1.8"/>
+  <circle cx="212.0" cy="464.0" r="3.4" fill="#ffffff" stroke="#111827" stroke-width="1.8"/>
+
+  <!-- Device labels -->
+  <g font-size="13" font-weight="700" fill="#111827">
+    <text x="134" y="133" text-anchor="end"><tspan font-style="italic">M</tspan><tspan dy="2.8" font-size="76%">3</tspan><tspan dy="-2.8">&#8203;</tspan></text>
+    <text x="418" y="133" text-anchor="start"><tspan font-style="italic">M</tspan><tspan dy="2.8" font-size="76%">4</tspan><tspan dy="-2.8">&#8203;</tspan></text>
+    <text x="134" y="197" text-anchor="end"><tspan font-style="italic">M</tspan><tspan dy="2.8" font-size="76%">3A</tspan><tspan dy="-2.8">&#8203;</tspan></text>
+    <text x="418" y="197" text-anchor="start"><tspan font-style="italic">M</tspan><tspan dy="2.8" font-size="76%">4A</tspan><tspan dy="-2.8">&#8203;</tspan></text>
+    <text x="134" y="309" text-anchor="end"><tspan font-style="italic">M</tspan><tspan dy="2.8" font-size="76%">1A</tspan><tspan dy="-2.8">&#8203;</tspan></text>
+    <text x="418" y="309" text-anchor="start"><tspan font-style="italic">M</tspan><tspan dy="2.8" font-size="76%">2A</tspan><tspan dy="-2.8">&#8203;</tspan></text>
+    <text x="160" y="385" text-anchor="start"><tspan font-style="italic">M</tspan><tspan dy="2.8" font-size="76%">1</tspan><tspan dy="-2.8">&#8203;</tspan></text>
+    <text x="392" y="385" text-anchor="end"><tspan font-style="italic">M</tspan><tspan dy="2.8" font-size="76%">2</tspan><tspan dy="-2.8">&#8203;</tspan></text>
+    <text x="288" y="361" text-anchor="start"><tspan font-style="italic">M</tspan><tspan dy="2.8" font-size="76%">9</tspan><tspan dy="-2.8">&#8203;</tspan></text>
+    <text x="288" y="469" text-anchor="start"><tspan font-style="italic">M</tspan><tspan dy="2.8" font-size="76%">5</tspan><tspan dy="-2.8">&#8203;</tspan></text>
+    <text x="294" y="257" text-anchor="start"><tspan font-style="italic">I</tspan><tspan dy="2.8" font-size="76%">C</tspan><tspan dy="-2.8">&#8203;</tspan></text>
+  </g>
+  <text x="276" y="216" text-anchor="middle" font-size="11" font-weight="600" fill="#111827"><tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">DD</tspan><tspan dy="-2.8">&#8203;</tspan></text>
+
+  <!-- Port labels -->
+  <text x="80" y="372" text-anchor="end" font-size="12" font-weight="700" fill="#111827">+</text>
+  <text x="80" y="388" text-anchor="end" font-size="11.5" fill="#0f5c8c"><tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">IC</tspan><tspan dy="-2.8">&#8203;</tspan></text>
+  <text x="472" y="372" text-anchor="start" font-size="12" font-weight="700" fill="#111827">−</text>
+  <text x="472" y="388" text-anchor="start" font-size="11.5" fill="#0f5c8c"><tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">IC</tspan><tspan dy="-2.8">&#8203;</tspan></text>
+  <text x="462" y="253" text-anchor="start" font-size="13.5" font-weight="700" fill="#0f5c8c"><tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">O</tspan><tspan dy="-2.8">&#8203;</tspan></text>
+  <text x="204" y="468" text-anchor="end" font-size="12" font-weight="600" fill="#111827"><tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">B5</tspan><tspan dy="-2.8">&#8203;</tspan></text>
+
+  <!-- Annotated DC node potentials -->
+  <g font-size="10.8" fill="#0f5c8c">
+    <text x="284" y="168" text-anchor="start" font-weight="600"><tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">BP</tspan><tspan dy="-2.8">&#8203;</tspan> = <tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">DD</tspan><tspan dy="-2.8">&#8203;</tspan> − 1.4 V</text>
+    <text x="140" y="164" text-anchor="end"><tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">DD</tspan><tspan dy="-2.8">&#8203;</tspan> − 0.2 V</text>
+    <text x="412" y="164" text-anchor="start"><tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">DD</tspan><tspan dy="-2.8">&#8203;</tspan> − 0.2 V</text>
+    <text x="140" y="238" text-anchor="end"><tspan font-weight="700">X:</tspan> <tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">DD</tspan><tspan dy="-2.8">&#8203;</tspan> − 1.2 V</text>
+    <text x="322" y="297" text-anchor="middle"><tspan font-weight="700">GA:</tspan> <tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">IC</tspan><tspan dy="-2.8">&#8203;</tspan> + 0.2 V</text>
+    <text x="140" y="346" text-anchor="end"><tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">IC</tspan><tspan dy="-2.8">&#8203;</tspan> − 1.0 V</text>
+    <text x="412" y="346" text-anchor="start"><tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">IC</tspan><tspan dy="-2.8">&#8203;</tspan> − 1.0 V</text>
+    <text x="286" y="438" text-anchor="start"><tspan font-weight="700">S:</tspan> <tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">IC</tspan><tspan dy="-2.8">&#8203;</tspan> − 1.2 V</text>
+  </g>
+  <text x="288" y="375" font-size="10" fill="#4b5563">(<tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">ov9</tspan><tspan dy="-2.8">&#8203;</tspan> = 0.4 V)</text>
+
+  <!-- ==================== RIGHT TOP PANEL: SWING PLOT ==================== -->
+  <text x="554" y="72" font-size="13" font-weight="700" fill="#111827">Output Window vs. <tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">IC</tspan><tspan dy="-2.8">&#8203;</tspan> (Example: ±1.5 V Supplies)</text>
+
+  <!-- Shaded regions inside plot -->
+  <rect x="602.0" y="98.0" width="62.8" height="220.0" fill="#f3f4f6"/>
+  <rect x="853.2" y="98.0" width="62.8" height="220.0" fill="#f3f4f6"/>
+  <polygon points="664.8,127.3 853.2,127.3 853.2,186.0 664.8,274.0" fill="#e0f2fe" opacity="0.92"/>
+
+  <!-- Grid lines -->
+  <line x1="602.0" y1="98.0" x2="602.0" y2="318.0" stroke="#e5e7eb" stroke-width="1"/><line x1="680.5" y1="98.0" x2="680.5" y2="318.0" stroke="#e5e7eb" stroke-width="1"/><line x1="759.0" y1="98.0" x2="759.0" y2="318.0" stroke="#e5e7eb" stroke-width="1"/><line x1="837.5" y1="98.0" x2="837.5" y2="318.0" stroke="#e5e7eb" stroke-width="1"/><line x1="916.0" y1="98.0" x2="916.0" y2="318.0" stroke="#e5e7eb" stroke-width="1"/><line x1="602.0" y1="318.0" x2="916.0" y2="318.0" stroke="#e5e7eb" stroke-width="1"/><line x1="602.0" y1="281.3" x2="916.0" y2="281.3" stroke="#e5e7eb" stroke-width="1"/><line x1="602.0" y1="244.7" x2="916.0" y2="244.7" stroke="#e5e7eb" stroke-width="1"/><line x1="602.0" y1="208.0" x2="916.0" y2="208.0" stroke="#e5e7eb" stroke-width="1"/><line x1="602.0" y1="171.3" x2="916.0" y2="171.3" stroke="#e5e7eb" stroke-width="1"/><line x1="602.0" y1="134.7" x2="916.0" y2="134.7" stroke="#e5e7eb" stroke-width="1"/><line x1="602.0" y1="98.0" x2="916.0" y2="98.0" stroke="#e5e7eb" stroke-width="1"/>
+
+  <!-- ICMR vertical boundary dashed lines -->
+  <line x1="664.8" y1="98.0" x2="664.8" y2="318.0" stroke="#b45309" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <line x1="853.2" y1="98.0" x2="853.2" y2="318.0" stroke="#4b5563" stroke-width="1.3" stroke-dasharray="4 3"/>
+
+  <!-- Active output boundary curves -->
+  <line x1="664.8" y1="127.3" x2="853.2" y2="127.3" stroke="#0f5c8c" stroke-width="2.4"/>
+  <line x1="664.8" y1="274.0" x2="853.2" y2="186.0" stroke="#0f766e" stroke-width="2.4"/>
+
+  <!-- Optimal max-swing vertical double-headed arrow (explicit arrowheads) -->
+  <line x1="674.8" y1="136.3" x2="674.8" y2="265.0" stroke="#b45309" stroke-width="1.8"/>
+  <polygon points="674.8,130.3 671.0,138.3 678.6,138.3" fill="#b45309"/>
+  <polygon points="674.8,271.0 671.0,263.0 678.6,263.0" fill="#b45309"/>
+
+  <!-- Key points -->
+  <circle cx="664.8" cy="127.3" r="3.6" fill="#0f5c8c"/>
+  <circle cx="664.8" cy="274.0" r="3.8" fill="#b45309"/>
+  <circle cx="853.2" cy="127.3" r="3.2" fill="#0f5c8c"/>
+  <circle cx="853.2" cy="186.0" r="3.2" fill="#0f766e"/>
+
+  <!-- Axes box & ticks -->
+  <rect x="602.0" y="98.0" width="314.0" height="220.0" fill="none" stroke="#111827" stroke-width="1.4"/>
+  <line x1="602.0" y1="318.0" x2="602.0" y2="323.0" stroke="#111827" stroke-width="1.2"/><text x="602.0" y="336.0" text-anchor="middle" font-size="11" fill="#4b5563">−0.5</text><line x1="680.5" y1="318.0" x2="680.5" y2="323.0" stroke="#111827" stroke-width="1.2"/><text x="680.5" y="336.0" text-anchor="middle" font-size="11" fill="#4b5563">0</text><line x1="759.0" y1="318.0" x2="759.0" y2="323.0" stroke="#111827" stroke-width="1.2"/><text x="759.0" y="336.0" text-anchor="middle" font-size="11" fill="#4b5563">0.5</text><line x1="837.5" y1="318.0" x2="837.5" y2="323.0" stroke="#111827" stroke-width="1.2"/><text x="837.5" y="336.0" text-anchor="middle" font-size="11" fill="#4b5563">1</text><line x1="916.0" y1="318.0" x2="916.0" y2="323.0" stroke="#111827" stroke-width="1.2"/><text x="916.0" y="336.0" text-anchor="middle" font-size="11" fill="#4b5563">1.5</text><line x1="597.0" y1="318.0" x2="602.0" y2="318.0" stroke="#111827" stroke-width="1.2"/><text x="593.0" y="322.0" text-anchor="end" font-size="11" fill="#4b5563">−1.5</text><line x1="597.0" y1="281.3" x2="602.0" y2="281.3" stroke="#111827" stroke-width="1.2"/><text x="593.0" y="285.3" text-anchor="end" font-size="11" fill="#4b5563">−1</text><line x1="597.0" y1="244.7" x2="602.0" y2="244.7" stroke="#111827" stroke-width="1.2"/><text x="593.0" y="248.7" text-anchor="end" font-size="11" fill="#4b5563">−0.5</text><line x1="597.0" y1="208.0" x2="602.0" y2="208.0" stroke="#111827" stroke-width="1.2"/><text x="593.0" y="212.0" text-anchor="end" font-size="11" fill="#4b5563">0</text><line x1="597.0" y1="171.3" x2="602.0" y2="171.3" stroke="#111827" stroke-width="1.2"/><text x="593.0" y="175.3" text-anchor="end" font-size="11" fill="#4b5563">0.5</text><line x1="597.0" y1="134.7" x2="602.0" y2="134.7" stroke="#111827" stroke-width="1.2"/><text x="593.0" y="138.7" text-anchor="end" font-size="11" fill="#4b5563">1</text><line x1="597.0" y1="98.0" x2="602.0" y2="98.0" stroke="#111827" stroke-width="1.2"/><text x="593.0" y="102.0" text-anchor="end" font-size="11" fill="#4b5563">1.5</text>
+
+  <!-- Axis titles -->
+  <text x="759.0" y="354.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111827">Common-mode input <tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">IC</tspan><tspan dy="-2.8">&#8203;</tspan> (V)</text>
+  <text x="558" y="208.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111827" transform="rotate(-90 558 208.0)">Output voltage <tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">O</tspan><tspan dy="-2.8">&#8203;</tspan> (V)</text>
+
+  <!-- Plot annotations -->
+  <text x="759.0" y="119.3" text-anchor="middle" font-size="10.8" font-weight="600" fill="#0f5c8c"><tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">O,max</tspan><tspan dy="-2.8">&#8203;</tspan> = <tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">DD</tspan><tspan dy="-2.8">&#8203;</tspan> − 0.4 V = 1.1 V</text>
+  <text x="787.0" y="256.0" text-anchor="middle" font-size="10.8" font-weight="600" fill="#0f766e"><tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">O,min</tspan><tspan dy="-2.8">&#8203;</tspan> = <tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">IC</tspan><tspan dy="-2.8">&#8203;</tspan> − 0.8 V</text>
+  <text x="740.2" y="162.5" text-anchor="middle" font-size="11" font-weight="600" fill="#0f5c8c">Active output region</text>
+  <text x="682.8" y="204.3" text-anchor="start" font-size="10.8" font-weight="700" fill="#b45309">Max swing 2.0 V</text>
+  <text x="668.8" y="292.0" text-anchor="start" font-size="10.4" font-weight="600" fill="#b45309">Opt. <tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">IC</tspan><tspan dy="-2.8">&#8203;</tspan> = −0.1 V</text>
+  <text x="847.2" y="160.7" text-anchor="end" font-size="10.4" fill="#4b5563">0.8 V</text>
+  <text x="633.4" y="219.0" text-anchor="middle" font-size="9.8" fill="#4b5563" transform="rotate(-90 633.4 219.0)"><tspan font-style="italic">M</tspan><tspan dy="2.8" font-size="76%">5</tspan><tspan dy="-2.8">&#8203;</tspan> triode</text>
+  <text x="884.6" y="219.0" text-anchor="middle" font-size="9.8" fill="#4b5563" transform="rotate(-90 884.6 219.0)"><tspan font-style="italic">M</tspan><tspan dy="2.8" font-size="76%">1A</tspan><tspan dy="-2.8">&#8203;</tspan> triode</text>
+
+  <!-- ==================== RIGHT BOTTOM PANEL: SUMMARY ==================== -->
+  <text x="554" y="402" font-size="13" font-weight="700" fill="#111827">Key Results (|<tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">t</tspan><tspan dy="-2.8">&#8203;</tspan>| = 1 V, |<tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">ov</tspan><tspan dy="-2.8">&#8203;</tspan>| = 0.2 V)</text>
+  <text x="554" y="426" font-size="11.3" fill="#111827"><tspan font-weight="600" fill="#0f5c8c">Upper limit: </tspan><tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">O,max</tspan><tspan dy="-2.8">&#8203;</tspan> = <tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">DD</tspan><tspan dy="-2.8">&#8203;</tspan> − 2|<tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">ov</tspan><tspan dy="-2.8">&#8203;</tspan>| = <tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">DD</tspan><tspan dy="-2.8">&#8203;</tspan> − 0.4 V</text><text x="554" y="449" font-size="11.3" fill="#111827"><tspan font-weight="600" fill="#0f5c8c">Lower limit: </tspan><tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">O,min</tspan><tspan dy="-2.8">&#8203;</tspan> = <tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">IC</tspan><tspan dy="-2.8">&#8203;</tspan> − <tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">t</tspan><tspan dy="-2.8">&#8203;</tspan> + <tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">ov</tspan><tspan dy="-2.8">&#8203;</tspan> = <tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">IC</tspan><tspan dy="-2.8">&#8203;</tspan> − 0.8 V</text><text x="554" y="472" font-size="11.3" fill="#111827"><tspan font-weight="600" fill="#0f5c8c">Swing(<tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">IC</tspan><tspan dy="-2.8">&#8203;</tspan>): </tspan>Δ<tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">O</tspan><tspan dy="-2.8">&#8203;</tspan> = <tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">DD</tspan><tspan dy="-2.8">&#8203;</tspan> − <tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">IC</tspan><tspan dy="-2.8">&#8203;</tspan> + <tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">t</tspan><tspan dy="-2.8">&#8203;</tspan> − 3|<tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">ov</tspan><tspan dy="-2.8">&#8203;</tspan>| = <tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">DD</tspan><tspan dy="-2.8">&#8203;</tspan> − <tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">IC</tspan><tspan dy="-2.8">&#8203;</tspan> + 0.4 V</text><text x="554" y="495" font-size="11.3" fill="#111827"><tspan font-weight="600" fill="#0f5c8c">Optimum <tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">IC</tspan><tspan dy="-2.8">&#8203;</tspan>: </tspan><tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">IC,opt</tspan><tspan dy="-2.8">&#8203;</tspan> = −<tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">SS</tspan><tspan dy="-2.8">&#8203;</tspan> + <tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">t</tspan><tspan dy="-2.8">&#8203;</tspan> + 2<tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">ov</tspan><tspan dy="-2.8">&#8203;</tspan> = −<tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">SS</tspan><tspan dy="-2.8">&#8203;</tspan> + 1.4 V</text><text x="554" y="518" font-size="11.3" fill="#111827"><tspan font-weight="600" fill="#0f5c8c">Max swing: </tspan>Δ<tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">O,max</tspan><tspan dy="-2.8">&#8203;</tspan> = <tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">DD</tspan><tspan dy="-2.8">&#8203;</tspan> + <tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">SS</tspan><tspan dy="-2.8">&#8203;</tspan> − 5|<tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">ov</tspan><tspan dy="-2.8">&#8203;</tspan>| = <tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">DD</tspan><tspan dy="-2.8">&#8203;</tspan> + <tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">SS</tspan><tspan dy="-2.8">&#8203;</tspan> − 1.0 V</text>
+
+  <!-- Footer note -->
+  <text x="20" y="562" font-size="10.5" fill="#4b5563">Body effect ignored; <tspan font-style="italic">M</tspan><tspan dy="2.8" font-size="76%">9</tspan><tspan dy="-2.8">&#8203;</tspan> uses <tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">ov9</tspan><tspan dy="-2.8">&#8203;</tspan> = 2<tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">ov</tspan><tspan dy="-2.8">&#8203;</tspan> = 0.4 V so <tspan font-style="italic">M</tspan><tspan dy="2.8" font-size="76%">1</tspan><tspan dy="-2.8">&#8203;</tspan>, <tspan font-style="italic">M</tspan><tspan dy="2.8" font-size="76%">2</tspan><tspan dy="-2.8">&#8203;</tspan> track at the active edge (<tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">DS</tspan><tspan dy="-2.8">&#8203;</tspan> = 0.2 V) for any <tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">IC</tspan><tspan dy="-2.8">&#8203;</tspan>; upper ICMR <tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">IC</tspan><tspan dy="-2.8">&#8203;</tspan> ≤ <tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">DD</tspan><tspan dy="-2.8">&#8203;</tspan> − 0.4 V (requires <tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">DD</tspan><tspan dy="-2.8">&#8203;</tspan> + <tspan font-style="italic">V</tspan><tspan dy="2.8" font-size="76%">SS</tspan><tspan dy="-2.8">&#8203;</tspan> ≥ 1.8 V).</text>
+</svg>

@@ -17,7 +17,7 @@ $$
 
 $$|V_{GS3}| - V_{GS5} \ge |V_{GS3}| - |V_{TH3}| \quad\Longrightarrow\quad V_{GS5} \le |V_{TH3}| .$$
 
-当 $V_{GS5} \approx |V_{TH3}|$ 时，这一条件恰好满足：$M_3$ **处于线性区边缘**，但仍然饱和，因此可以用 $g_{m3}$ 和（$\lambda = 0$ 时）无穷大的 $r_{O3}$ 来描述。
+当 $V_{GS5} \approx |V_{TH3}|$ 时，这一条件恰好满足：$M_3$ **处于线性区边缘**，但仍然饱和，因此可以用 $g_{m3}$ 和（$\lambda = 0$ 时）无穷大的 $r_{O3}$ 来描述。同时，$M_5$ 满足 $V_{D5} = V_{DD} > V_X = V_{G5} > V_{G5} - V_{TH5}$，因此自然处于饱和区。
 
 ### 第 2 步 — 小信号模型（small-signal model）
 
@@ -58,11 +58,15 @@ $$|V_{DS3}| = |V_{GS3}| - V_{GS5} \approx |V_{GS3}| - |V_{TH3}| = |V_{ov3}|,$$
 
 约一个过驱动电压，因此在负载电阻同为 $1/g_{m3}$ 的情况下，输出可以高出大约 $|V_{TH3}|$。
 
-**当 $\gamma \neq 0$ 或 $\lambda \neq 0$ 时。** 跟随器增益变为 $A_{SF} = g_{m5}/(g_{m5} + g_{mb5}) < 1$，且 $r_{O3}$ 并联出现：
+**当 $\gamma \neq 0$ 或 $\lambda \neq 0$ 时。** 计入体效应（$g_{mb5}$）与沟道长度调制效应（$r_{O5}$，仍假设 $M_5$ 由理想电流源偏置），节点 $s_5$ 处的 KCL 为 $g_{m5}(v_x - v_{s5}) - g_{mb5}v_{s5} = v_{s5}/r_{O5}$，因此跟随器增益变为
 
-$$R_X = r_{O3} \parallel \frac{1}{A_{SF}\,g_{m3}} \approx \left(1 + \frac{g_{mb5}}{g_{m5}}\right)\frac{1}{g_{m3}} \parallel r_{O3},$$
+$$A_{SF} = \frac{g_{m5}}{g_{m5} + g_{mb5} + 1/r_{O5}} \approx \frac{g_{m5}}{g_{m5} + g_{mb5}} < 1 \qquad (g_{m5}r_{O5} \gg 1),$$
 
-仍接近 $1/g_{m3}$。每个跟随器只检测自己的节点，因此该负载对差模和共模信号都呈现 $1/g_{m3}$。
+同时 $r_{O3}$ 在节点 X 处并联出现：
+
+$$R_X = r_{O3} \parallel \frac{1}{A_{SF}\,g_{m3}} = r_{O3} \parallel \frac{1 + g_{mb5}/g_{m5} + 1/(g_{m5}r_{O5})}{g_{m3}} \approx r_{O3} \parallel \left(1 + \frac{g_{mb5}}{g_{m5}}\right)\frac{1}{g_{m3}},$$
+
+仍接近 $1/g_{m3}$。（若跟随器的偏置电流源具有有限输出电阻 $r_{OI}$，只需将 $r_{O5}$ 替换为 $r_{O5} \parallel r_{OI}$。）每个跟随器只检测自己的节点，因此该负载对差模和共模信号都呈现 $1/g_{m3}$。
 
 ### 结果
 
