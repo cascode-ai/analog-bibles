@@ -5,14 +5,24 @@ import { startBrowser } from "./test-browser.mjs";
 test("review label in Browse and focused reading, both languages and narrow layouts", { timeout: 120000 }, async (t) => {
   const b = await startBrowser();
   t.after(() => b.close());
+  // Pick an unreviewed question with a detailed solution from the data, so the
+  // label assertions do not depend on which questions happen to be approved.
+  await b.viewport(1440, 960);
+  await b.open("/browse?lang=zh");
+  await b.waitFor("state.ready && state.all.length > 0");
+  const target = await b.evaluate(`(() => {
+    const q = state.all.find(q => q.reviewStatus !== "APPROVED" && q.sol > 0);
+    return q && { id: q.id, book: q.book };
+  })()`);
+  assert.ok(target, "expected at least one unreviewed question with a detailed solution");
   for (const [url, width, label] of [
-    ["/browse?scope=razavi&id=R377&view=focus&lang=zh", 1440, "未审核"],
-    ["/browse?scope=razavi&id=R377&lang=en", 390, "Unreviewed"],
-    ["/browse?scope=razavi&id=R377&lang=zh&view=list", 320, "未审核"],
+    [`/browse?scope=${target.book}&id=${target.id}&view=focus&lang=zh`, 1440, "未审核"],
+    [`/browse?scope=${target.book}&id=${target.id}&lang=en`, 390, "Unreviewed"],
+    [`/browse?scope=${target.book}&id=${target.id}&lang=zh&view=list`, 320, "未审核"],
   ]) {
     await b.viewport(width, 960);
     await b.open(url);
-    const header = 'document.querySelector("[data-qid=R377] > .head")';
+    const header = `document.querySelector("[data-qid=${target.id}] > .head")`;
     await b.waitFor(header);
     const links = await b.evaluate(`(() => {
       const head = ${header};
@@ -23,7 +33,7 @@ test("review label in Browse and focused reading, both languages and narrow layo
     assert.equal(links.label, label);
     assert.equal(links.tag, "SPAN");
     assert.equal(links.tabIndex, -1);
-    assert.equal(links.history, "https://github.com/cascode-ai/analog-bibles/commits/main/razavi/R377/");
+    assert.equal(links.history, `https://github.com/cascode-ai/analog-bibles/commits/main/${target.book}/${target.id}/`);
     assert.equal(links.historyLabel, label === "未审核" ? "修订历史" : "Revision history");
     assert.equal(await b.evaluate('document.querySelector(".review-status").parentElement.matches(".head")'), true);
     assert.equal(await b.evaluate('document.querySelector(".solution-tabs .review-status")'), null);

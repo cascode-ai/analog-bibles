@@ -452,7 +452,7 @@ test('Reviewed links and the directory share the effective review filter', { tim
   await b.cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
   await b.cdp('Page.navigate', { url: origin + '/zh/' });
   await b.waitFor('document.querySelector("#reviewedLink")?.textContent');
-  assert.equal(await b.evaluate('document.querySelector("#reviewedLink").textContent'), '已审核 ' + counts[0]);
+  assert.equal(await b.evaluate('document.querySelector("#reviewedLink").textContent.replaceAll(",", "")'), '已审核 ' + counts[0]);
   assert.equal(await b.evaluate(`(() => {
     const study = getComputedStyle(document.querySelector('.features a'));
     return ['#total', '#metricsLink span', '#reviewedLink'].every(selector => {
@@ -462,7 +462,7 @@ test('Reviewed links and the directory share the effective review filter', { tim
     });
   })()`), true);
   await click('[data-book="gray"]');
-  assert.equal(await b.evaluate('document.querySelector("#reviewedLink").textContent'), '已审核 ' + counts[1]);
+  assert.equal(await b.evaluate('document.querySelector("#reviewedLink").textContent.replaceAll(",", "")'), '已审核 ' + counts[1]);
   await click('#reviewedLink');
   await b.waitFor('location.pathname === "/browse" && state.ready && state.reviewedOnly');
   assert.equal(await b.evaluate('state.scope'), 'gray');
