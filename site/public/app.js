@@ -20,15 +20,11 @@ const STRINGS = {
     searchAll: "Clear filters and search all books",
     sideWidth: "Sidebar width",
     analytics: "Analytics",
-    analyticsTitle: "Open visitor analytics",
-    changelog: "Changelog ↗",
-    homepage: "Homepage ↗",
     privacy: "Privacy",
     themeLabel: "Theme",
     themeToggle: "Toggle light and dark theme",
     themeDark: "Dark",
     themeLight: "Light",
-    visits: (uv, pv) => `${uv} visitors · ${pv} views`,
     sideWidthTitle: "Drag to resize; double-click to reset",
     book: "Book",
     chapterPicker: "Chapter",
@@ -171,15 +167,11 @@ const STRINGS = {
     searchAll: "清除筛选并搜索全部教材",
     sideWidth: "侧边栏宽度",
     analytics: "访问统计",
-    analyticsTitle: "打开访问统计",
-    changelog: "更新日志 ↗",
-    homepage: "个人主页 ↗",
     privacy: "隐私",
     themeLabel: "主题",
     themeToggle: "切换深浅色主题",
     themeDark: "深色",
     themeLight: "浅色",
-    visits: (uv, pv) => `${uv} 位访客 · ${pv} 次浏览`,
     sideWidthTitle: "拖动调整宽度，双击恢复默认",
     book: "教材",
     chapterPicker: "章节",
@@ -397,12 +389,9 @@ function applyLanguage() {
   button.setAttribute("aria-label", t("switchLang"));
   const brand = document.querySelector(".top .brand");
   if (brand) brand.href = lang === "zh" ? "/zh/" : "/?lang=en";
-  const home = $("homepage-link");
-  if (home) home.href = lang === "zh" ? "https://www.tokenzhang.com/zh/" : "https://www.tokenzhang.com/";
   applyTheme();
   for (const id of ["study-mode", "mobile-study-mode"]) $(id).setAttribute("aria-pressed", String(state.studyMode));
   applySidebar();
-  showVisitStats();
 }
 
 function applySidebar() {
@@ -537,18 +526,9 @@ compactNavigation?.addEventListener("change", () => {
 
 
 // ---------- visitor analytics, as on Analog Canvas ----------
-// The bottom bar shows the public totals to every visitor. Only the
-// production site counts this page load: once, without blocking anything,
-// and never for a browser that asks not to be tracked.
-let visitStats = null;
-
-function showVisitStats() {
-  const link = $("visit-stats");
-  if (!link) return;
-  link.hidden = !visitStats;
-  if (visitStats) link.textContent = t("visits", num(visitStats.uv), num(visitStats.pv));
-}
-
+// The homepage shows the public totals. Only the production site counts this
+// page load: once, without blocking anything, and never for a browser that asks
+// not to be tracked.
 function reportPageLoad() {
   if (document.visibilityState === "hidden") return;
   let largestPaint = 0;
@@ -584,15 +564,6 @@ function reportPageLoad() {
 
 function trackVisit() {
   if (typeof fetch !== "function") return;
-  fetch("/api/stats", { cache: "no-store" })
-    .then((response) => (response.ok ? response.json() : null))
-    .then((value) => {
-      if (value && Number.isFinite(value.pv) && Number.isFinite(value.uv)) {
-        visitStats = value;
-        showVisitStats();
-      }
-    })
-    .catch(() => {});
   const host = String(location.hostname || "");
   const counted = host === "analog-bibles.tokenzhang.com" || host.endsWith(".workers.dev");
   if (!counted) return;

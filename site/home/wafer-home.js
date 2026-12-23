@@ -451,8 +451,7 @@ function refreshFilters(){
   $('filters').querySelectorAll('button').forEach(b=>b.onclick=()=>{filter=b.dataset.book;updateFilter()});
   const browse=filter==='all'?`${base}?lang=${lang}`:url(filter);
   $('metricsLink').href=browse;
-  $('studyLink').href=browse+'&study=1';
-  $('metricsNote').textContent=' · '+(filter==='all'?tr('3 部教材','3 textbooks'):bookNames[filter]);
+  $('startLink').href=browse;
   const reviewed=filter==='all'?Object.values(reviewedCounts).reduce((a,b)=>a+b,0):(reviewedCounts[filter]||0);
   $('reviewedNote').hidden=!Object.keys(reviewedCounts).length;
   $('reviewedLink').href=browse+'&reviewed=1';

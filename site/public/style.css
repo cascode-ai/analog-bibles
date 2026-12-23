@@ -301,7 +301,7 @@ button { font: inherit; color: inherit; }
   @page { margin: 16mm; }
   :root, :root[data-theme="dark"] { color-scheme: light; --bg: #fff; --surface: #fff; --surface-raised: #fff; --text: #111; --muted: #555; --border: #bbb; --accent: #234f68; }
   body { background: #fff; color: #111; font-size: 11pt; }
-  .top, .sidebar-shell, .toolbar, .site-foot, .export-menu,
+  .top, .sidebar-shell, .toolbar, .export-menu,
   .solution-tabs, .solution-tools, .feedback-open, .image-download, .toast, .pane-resizer { display: none !important; }
   .layout { display: block; max-width: none; margin: 0; padding: 0; }
   .main, .item, .reader, .reader .cols, .reader .panel, .solution-panel { display: block !important; height: auto !important; max-height: none !important; overflow: visible !important; }
@@ -365,7 +365,7 @@ details.grading summary { cursor: pointer; color: var(--muted); font-size: 13px;
 .md h3 { font-size: 14px; margin: 1em 0 .4em; }
 
 /* The top bar stays on screen; the toolbar and the sidebar stick just below it. */
-:root { --top-h: 56px; --foot-h: 30px; }
+:root { --top-h: 56px; }
 .top { position: sticky; top: 0; z-index: 10; height: var(--top-h); padding-top: 0; padding-bottom: 0; }
 .toolbar { top: var(--top-h); }
 .side { top: calc(var(--top-h) + 12px); max-height: calc(100vh - var(--top-h) - 24px); }
@@ -430,8 +430,8 @@ figure.diagram figcaption { margin-top: 4px; color: var(--muted); font-size: 12p
 @media (min-width: 1000px) and (min-height: 600px) {
   body.single-reading { height: 100vh; height: 100dvh; overflow: hidden; }
   .single-reading .layout {
-    max-width: none; height: calc(100vh - var(--top-h) - var(--foot-h));
-    height: calc(100dvh - var(--top-h) - var(--foot-h));
+    max-width: none; height: calc(100vh - var(--top-h));
+    height: calc(100dvh - var(--top-h));
     grid-template-columns: var(--side-w, 260px) minmax(0, 1fr); gap: 14px;
   }
   .single-reading .side { position: static; min-height: 0; max-height: 100%; }
@@ -582,24 +582,6 @@ figure.diagram figcaption { margin-top: 4px; color: var(--muted); font-size: 12p
 .head .revision-history:is(:hover, :focus-visible) { color: var(--text); }
 .missing-question :is(.toolbar, .sidebar-shell) { display: none; }
 
-/* The bar at the bottom of the page: visitor counts, analytics, privacy. */
-.site-foot {
-  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 4px 14px;
-  min-height: var(--foot-h); box-sizing: border-box; padding: 4px 16px;
-  border-top: 1px solid var(--border); background: var(--bg);
-  color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums;
-}
-.site-foot a { color: var(--muted); text-decoration: none; }
-.site-foot a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 0.15rem; }
-.foot-links { grid-column: 2; display: flex; gap: 14px; }
-.foot-links a + a::before { content: "·"; margin-right: 14px; color: var(--border-strong, var(--border)); }
-.site-foot #visit-stats { grid-column: 3; justify-self: end; white-space: nowrap; }
-@media (max-width: 900px) {
-  .site-foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; padding: 8px 16px; }
-  .foot-links { flex-wrap: wrap; justify-content: center; gap: 4px 10px; }
-  .foot-links a + a::before { margin-right: 10px; }
-  .site-foot #visit-stats { justify-self: auto; }
-}
 
 /* Generated circuit SVGs use black ink on a white canvas. Re-tone those
    textbook diagrams in dark mode while leaving plots and photographs intact. */
@@ -995,7 +977,6 @@ body { background: var(--bg); }
 .pic { background: var(--image-surface); border-color: var(--border); }
 .figure, figure.diagram { scroll-margin-top: 72px; }
 .figure.diagram .pic, figure.diagram .pic { box-shadow: inset 0 0 0 1px var(--border); }
-.site-foot { background: var(--bg); border-top-color: var(--border); }
 
 @media (max-width: 900px) {
   .single-reading .reader { padding-inline: 14px; }
@@ -1408,7 +1389,6 @@ figure.diagram .pic { box-shadow: none; }
 .question-panel .md .katex-display { border: 0; border-radius: 8px; }
 .pic, .image-download, .export-menu > summary { box-shadow: none; }
 .export-menu > summary, .image-download, .formula-copy-button { background: transparent; }
-.site-foot { border-top-color: var(--border); }
 @media print { .book-bar { display: none; } }
 
 /* Study mode uses the same answer pane and keeps hidden content out of print. */
@@ -1493,7 +1473,7 @@ figure.diagram .pic { box-shadow: none; }
   --spring: linear(0, .01, .037 2.2%, .144 4.6%, .56 10.6%, .8 14.4%, .985 18.8%, 1.085 23.2%, 1.123 28.2%, 1.105 33.5%, 1.019 46%, .985 54%, .98 60%, 1.002 78%, 1);
 }
 body { background-image: var(--grain); }
-.toolbar, .site-foot { background-image: var(--grain); }
+.toolbar { background-image: var(--grain); }
 
 /* Buttons: plain ink. Lift, shadow and a darker ground arrive on hover. */
 :is(.btn, .toolbar .steps button, .export-menu > summary, .top-actions :is(button, a), .solution-tools button,
