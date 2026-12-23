@@ -8,6 +8,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { scanReviews } from "./review-status.mjs";
+import { writeHistory } from "./revision-history.mjs";
 import { createMathCheck } from "./check-math.mjs";
 import katex from "katex";
 import { chapterTitles } from "./chapter-titles.mjs";
@@ -124,6 +125,7 @@ index.sort((a, b) => {
   if (ka !== kb) return ka - kb;
   return va < vb ? -1 : va > vb ? 1 : 0;
 });
+writeHistory(root, dist, books, index, reviews.questions, hash);
 // The full index stays at /index.json for anyone who reads it directly.
 fs.writeFileSync(path.join(dist, "index.json"), JSON.stringify(index));
 

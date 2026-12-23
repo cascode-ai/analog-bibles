@@ -16,6 +16,8 @@ jobs:
       BROWSER_PATH: /usr/bin/google-chrome
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0 # Build the per-question revision timelines.
       - uses: actions/setup-node@v6
         with:
           node-version: 22

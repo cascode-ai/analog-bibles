@@ -255,6 +255,25 @@ test("the Worker returns localized problem metadata before JavaScript runs", asy
   }
 });
 
+test("each question points to a content-hashed chapter with its own revision timeline", () => {
+  const chapters = new Map();
+  for (const q of index) {
+    assert.match(q.history, /^[a-f0-9]{10}$/);
+    if (!chapters.has(q.history)) {
+      const data = distFile(`assets/history/${q.history}.json`);
+      assert.equal(crypto.createHash("sha256").update(data).digest("hex").slice(0, 10), q.history);
+      assert.doesNotMatch(data, /@|"(?:hashes|sha|humanApproval)":/);
+      chapters.set(q.history, JSON.parse(data));
+    }
+    const { complete, timelines } = chapters.get(q.history);
+    const events = timelines[q.id];
+    assert.ok(Array.isArray(events), q.id);
+    if (complete) assert.ok(events.some(e => e.commit), q.id);
+    if (q.reviewStatus === "APPROVED") assert.ok(events.some(e => e.status === "APPROVED"), q.id);
+    assert.ok(events.every((e, i) => !i || Date.parse(e.at) <= Date.parse(events[i - 1].at)), q.id);
+  }
+});
+
 test("hashed startup assets and immutable cache headers are preserved", () => {
   const hash = (data) => crypto.createHash("sha256").update(data).digest("hex").slice(0, 10);
   for (const [kind, url] of Object.entries(boot)) {
