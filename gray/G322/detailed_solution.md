@@ -51,26 +51,27 @@ $$
 
 $$
 \frac{5C_{m1}}{3+6.5C_{m1}}=\frac{12}{C_{m1}}\quad\Rightarrow\quad 5C_{m1}^2-78C_{m1}-36=0
-\quad\Rightarrow\quad C_{m1}=\frac{78+\sqrt{78^2+720}}{10}=16.0\ \mathrm{pF}.
+\quad\Rightarrow\quad C_{m1}=\frac{78+\sqrt{78^2+720}}{10}\approx 16.05\ \mathrm{pF}\ (\approx 16.0\ \mathrm{pF}).
 $$
-Then $|p_2|=0.075\,g_{m1}/\mathrm{pF}$ and $|p_3|=0.75\,g_{m1}/\mathrm{pF}$; for example, 75 and 750 Mrad/s if $g_{m1}=1$ mA/V.
+Then $|p_2|\approx 0.0748\,g_{m1}/\mathrm{pF}\ (\approx 0.075\,g_{m1}/\mathrm{pF})$ and $|p_3|\approx 0.748\,g_{m1}/\mathrm{pF}\ (\approx 0.75\,g_{m1}/\mathrm{pF})$; for example, about 0.75 and 7.5 Grad/s if $g_{m1}=10$ mA/V (for which $g_{m1}R_1=50\gg1$).
 
 ### Step 5 — Choose $C_{m2}$ for 45°
 
 With $p_3$ far away, the phase above $|p_1|$ is about $-90^\circ-\tan^{-1}(\omega/|p_2|)$. The usual 45° rule places $|p_2|$ at $\omega_u$:
 $$
-\frac{g_{m0}}{C_{m2}}=\frac{1.2\,g_{m1}}{C_{m1}}\quad\Rightarrow\quad C_{m2}=\frac{C_{m1}}{1.2}=13.4\ \mathrm{pF}\qquad(g_{m0}=g_{m1}).
+\frac{g_{m0}}{C_{m2}}=\frac{1.2\,g_{m1}}{C_{m1}}\quad\Rightarrow\quad C_{m2}=\frac{C_{m1}}{1.2}\approx 13.37\ \mathrm{pF}\approx 13.4\ \mathrm{pF}\qquad(g_{m0}=g_{m1}),
 $$
+using the unrounded $C_{m1}\approx 16.05$ pF (the rounded $16.0$ pF gives $13.3$ pF).
 
 ### Step 6 — Check with the full loop gain
 
-Evaluating $T(j\omega)=g_{m0}/(j\omega C_{m2}\,D'(j\omega))$ with $C_{m1}=16.0$ pF and $C_{m2}=13.4$ pF:
+Evaluating $T(j\omega)=g_{m0}/(j\omega C_{m2}\,D'(j\omega))$ with the unrounded design values $C_{m1}=16.05$ pF and $C_{m2}=13.37$ pF:
 
 | Model | Crossover ($g_{m1}/\mathrm{pF}$) | Actual $\lvert p_3\rvert/\lvert p_2\rvert$ | Phase margin |
 |---|---|---|---|
 | $C_0$ neglected | 0.060 | 7.9 | 49° |
 | $C_0$ included | 0.060 | 7.7 | 48° |
 
-The true crossover lies below $|p_2|$, which more than offsets the roughly 5° of phase lost to $p_3$, so the margin is at least 45°. The design is therefore $C_{m1}\approx16$ pF and $C_{m2}\approx13.4$ pF.
+(With the rounded values $C_{m1}=16.0$ pF and $C_{m2}=13.4$ pF, the actual pole ratios are $7.8$ and $7.6$, and the phase margins are still $49^\circ$ and $48^\circ$.) The true crossover lies below $|p_2|$, which more than offsets the roughly 5° of phase lost to $p_3$, so the margin is at least 45°. The design is therefore $C_{m1}\approx16$ pF and $C_{m2}\approx13.4$ pF.
 
-If the specifications are instead imposed exactly, with the actual root ratio of $D'$ equal to 10 and an exact 45° margin at the true crossover, the same model with $C_0$ included gives $C_{m1}=19.8$ pF and $C_{m2}=14.1$ pF. These values are also independent of $g_{m1}$.
+If the specifications are instead imposed exactly, with the actual root ratio of $D'$ equal to 10 and an exact 45° margin at the true crossover, the same model with $C_0$ included gives $C_{m1}=19.8$ pF and $C_{m2}=14.1$ pF (or $C_{m1}=19.3$ pF and $C_{m2}=13.2$ pF with $C_0$ neglected). These values are also independent of $g_{m1}$.

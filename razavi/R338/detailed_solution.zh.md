@@ -11,13 +11,13 @@
 
 <!-- diagram: diagram-01.cir -->
 
-$M_1$ 的信号电流从 X 抽取，而 X 同时由 $R_S$ 和 $M_2$（其源极呈现 $1/g_{m2}$ 的阻抗）供电；只有经 $M_2$ 提供的那部分才会到达 $R_D$。
+$M_1$ 的信号电流从 X 抽取，而 X 同时由 $R_S$ 和 $M_2$（其源极呈现 $1/g_{m2}$ 的阻抗）提供电流；只有经 $M_2$ 提供的那部分才会到达 $R_D$。
 
 ### 第 2 步 — 节点 X 的 KCL
 
 流出 X 的电流之和为零：
 
-$$\underbrace{g_{m1}v_{in} + I_{n1}}_{\text{through } M_1} + \underbrace{g_{m2}v_X + I_{n2}}_{\text{through } M_2} + \underbrace{\frac{v_X}{R_S} - I_{nS}}_{\text{through } R_S} = 0 ,$$
+$$\underbrace{g_{m1}v_{in} + I_{n1}}_{\text{流经 } M_1} + \underbrace{g_{m2}v_X + I_{n2}}_{\text{流经 } M_2} + \underbrace{\frac{v_X}{R_S} - I_{nS}}_{\text{流经 } R_S} = 0 ,$$
 
 $$
 \begin{aligned}

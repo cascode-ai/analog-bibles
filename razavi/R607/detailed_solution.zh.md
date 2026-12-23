@@ -25,7 +25,7 @@ $$I_D = \tfrac12\mu_nC_{ox}\tfrac{W}{L}(V_{ov} + V_m\cos\omega t)^2 = \text{DC} 
 
 $$\mathrm{HD2} = \frac{V_m}{4V_{ov}}.$$
 
-**差分对。** 偶次谐波相互抵消，而 $\Delta I = kV_{ov}V_{in}\sqrt{1 - V_{in}^2/(4V_{ov}^2)} \approx kV_{ov}V_{in} - kV_{in}^3/(8V_{ov})$（其中 $k = \mu_nC_{ox}W/L$）中的三次项给出
+**差分对。** 设差分输入为 $V_{in} = V_m\cos\omega t$（$V_m \ll V_{ov}$），偶次谐波相互抵消，而 $\Delta I = kV_{ov}V_{in}\sqrt{1 - V_{in}^2/(4V_{ov}^2)} \approx kV_{ov}V_{in} - kV_{in}^3/(8V_{ov})$（其中 $k = \mu_nC_{ox}W/L$）中的三次项给出
 
 $$\mathrm{HD3} = \frac{V_m^2}{32V_{ov}^2},$$
 
@@ -33,7 +33,7 @@ $$\mathrm{HD3} = \frac{V_m^2}{32V_{ov}^2},$$
 
 **一句话概括折中关系。** 由 $V_{ov} = 2IR_D/|A_v|$：
 
-$$\mathrm{HD2}_{CS} = \frac{|A_v|\,V_m}{8\,IR_D}, \qquad \mathrm{HD3}_{pair} = \frac{|A_v|^2V_m^2}{128\,(IR_D)^2}.$$
+$$\mathrm{HD2}_{\mathrm{CS}} = \frac{|A_v|\,V_m}{8\,IR_D}, \qquad \mathrm{HD3}_{\mathrm{pair}} = \frac{|A_v|^2V_m^2}{128\,(IR_D)^2}.$$
 
 对于给定的 $IR_D$ 和输入幅度，失真与增益成正比（共源级）或与增益的平方成正比（差分对）。例如：取 $IR_D = 1$ V，$V_m = 20$ mV，$V_{ov} = 0.4$ V 的共源级有 $|A_v| = 5$，HD2 = 1.25 %；把过驱动电压降到 0.2 V 会使增益加倍到 10，但 HD2 也加倍到 2.5 %。过驱动电压较小时，斜率 $g_m$ 在整个摆幅范围内变化很快。
 
@@ -55,11 +55,11 @@ $$V_{DD} - IR_D - \frac{|A_v|V_m}{2} \;\ge\; V_{in,CM} + \frac{V_m}{2} - V_{TH}.
 
 增大 $IR_D$ 会从两方面侵蚀不等式左边：直流压降增大，输出偏移也增大。一旦不等式不再成立，晶体管就会在输出峰值处进入**线性区**，增量增益骤降，输出波形被削平：产生严重失真。
 
-把 $|A_v| = 2IR_D/V_{ov}$ 与 $IR_D \le V_{DD} - V_{ov} - (\text{swing})$ 结合：
+记峰值输出摆幅为 $V_{\mathrm{out},p} = |A_v|V_m$（差分对中为差分峰值输出摆幅），把 $|A_v| = 2IR_D/V_{ov}$ 与共源级的余量约束 $IR_D \le V_{DD} - V_{ov} - (V_{\mathrm{out},p} + V_m)$ 结合：
 
-$$|A_v| \le \frac{2\,(V_{DD} - V_{ov} - \text{swing})}{V_{ov}},$$
+$$|A_v| \le \frac{2\,(V_{DD} - V_{ov} - V_{\mathrm{out},p} - V_m)}{V_{ov}},$$
 
-因此在给定电源电压下，增益越高，留给线性输出摆幅的空间就越小，而单纯增大 $R_D$ 最终会把器件推入线性区。
+差分对也有类似约束，只需将分子中的 $V_{ov}$ 替换为 $V_{in,CM} - V_{TH}$，并将 $V_{\mathrm{out},p} + V_m$ 替换为 $(V_{\mathrm{out},p} + V_m)/2$。因此在给定电源电压下，增益越高，留给线性输出摆幅的空间就越小，而单纯增大 $R_D$ 最终会把器件推入线性区。
 
 ### 第 4 步 — 两种机理小结
 

@@ -21,7 +21,7 @@ $$
 $I_{S2}/I_{S1}$ 不变，所以在任何温度下 $\Delta V_{EB}$、$I_2=\Delta V_{EB}/R_3$ 和 $I_1$ 都不变。电流相同时，$V_{EB2}=V_T\ln(I_2/I_{S2})$ 下降
 
 $$
-V_T\ln\frac{2I_S}{I_S}=V_T\ln2=(25.7\ \mathrm{mV})(0.693)=17.8\ \mathrm{mV}\quad\text{at }298\ \mathrm K .
+V_T\ln\frac{2I_S}{I_S}=V_T\ln2=(25.7\ \mathrm{mV})(0.693)=17.8\ \mathrm{mV}\quad\text{（}298\ \mathrm K\text{ 时）}.
 $$
 
 因此在任何温度下

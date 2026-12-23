@@ -178,7 +178,7 @@ $$
 - **$M_1$ 的偏置电流：** $I_{D1} = (V_{DD} - V_X)/R_{D1} \approx 0.76$ mA，其中 $V_X = 1.48$ V 由 $|V_{GS2}| = 1.52$ V 决定。
 - **所需的 $V_{in}$（形式解）：** $V_{in} = V_S + V_{GS1} = 1.68 + 1.04 \approx 2.72$ V。然而，这使 $M_1$ 的源极（1.68 V）比其漏极（1.48 V）**高出**约 0.2 V，这对于导通的 NMOS 是不可能的。在这些电阻值下无法建立 $I_{D2} = 1$ mA：$I_{D2}$ 不能超过约 0.84 mA；若要求 $M_1$ 饱和，则只能达到约 0.61 mA。
 - **增益（形式解，按题给电流）：** $g_{m1} = 4.52$ mS，$g_{m2} = 2.77$ mS，$A_{open} = 6.05$，$\beta = 0.5$，$T = 3.03$，因此
-$$A_v = \frac{V_{out}}{V_{in}} \approx +1.50\quad(\text{feedback analysis}),\qquad 1.53\ (\text{exact nodal analysis}).$$
+$$A_v = \frac{V_{out}}{V_{in}} \approx +1.50\quad\text{（反馈分析）},\qquad 1.53\ \text{（精确节点分析）}.$$
 
 **常见错误。** 假设 $I_{D1} = I_{D2}$。$I_{D1}$ 由 $R_{D1}$ 上的压降决定，而该压降必须等于 $|V_{GS2}|$：$I_{D1} = 1.522\ \mathrm{V}/2\ \mathrm{k\Omega} = 0.76$ mA。
 

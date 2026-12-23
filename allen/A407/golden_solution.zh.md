@@ -1,6 +1,10 @@
-增益 ≈ 6.9 V/V（不计输出电导时为 7.4）；$f_{-3dB} \approx 2.6$ MHz。
-- 电流：M1、M2 各流过 25 µA；M5、M6 提供 20 µA，因此二极管连接负载 M3、M4 只流过 5 µA。
-- $g_{m1} = \sqrt{2\cdot110\cdot10\cdot25}\ \mu\mathrm{S} = 234.5\ \mu$S；$g_{m3} = \sqrt{2\cdot50\cdot2\cdot5}\ \mu\mathrm{S} = 31.6\ \mu$S。
-- 节点电导：$g_{m3}+g_{ds3}+g_{ds5}+g_{ds1} = 31.62+0.25+1.0+1.0 = 33.9\ \mu$S → $A_v = 234.5/33.9 = 6.92$（理想值 $g_{m1}/g_{m3} = 7.42$）：电流注入使得在 M1 较小的情况下，增益从 $\sqrt{(110\cdot10)/(50\cdot2)} = 3.3$ 提高到 ≈ 7。
-- 每个节点的电容：$2C_L = 2$ pF 加上 $C_{bd1}$（38.5 fF）、$C_{gd1}$（2.2 fF）、$C_{bd3}$、$C_{bd5}$（各 5.6 fF）、$C_{gs3}$（3.7 fF）、$C_{gd5}$（0.4 fF），≈ 2.06 pF（计入侧壁电容时 ≈ 2.08 pF）。
-- $f_{-3dB} = 33.9\ \mu\mathrm{S}/(2\pi\cdot2.06\ \mathrm{pF}) \approx 2.6$ MHz（若只用 $g_{m3}$，≈ 2.4–2.5 MHz）。
+增益 $v_{out}/v_{in} \approx 6.92\ \mathrm{V/V}$（不计输出电导时为 $7.42\ \mathrm{V/V}$）；$f_{-3\,\mathrm{dB}} \approx 2.60\ \mathrm{MHz}$。
+- 电流：M1、M2 各流过 $25\ \mu\mathrm{A}$；M5、M6 从 M7、M8 镜像提供 $20\ \mu\mathrm{A}$，因此二极管连接负载 M3、M4 只流过 $5\ \mu\mathrm{A}$。
+- 小信号参数：$g_{m1} = \sqrt{2\cdot110\cdot10\cdot25}\ \mu\mathrm{S} = 234.52\ \mu\mathrm{S}$；$g_{m3} = \sqrt{2\cdot50\cdot2\cdot5}\ \mu\mathrm{S} = 31.62\ \mu\mathrm{S}$；$g_{ds1} = 1.00\ \mu\mathrm{S}$，$g_{ds3} = 0.25\ \mu\mathrm{S}$，$g_{ds5} = 1.00\ \mu\mathrm{S}$。
+- 节点电导与增益：$G = g_{m3}+g_{ds1}+g_{ds3}+g_{ds5} = 31.62+1.00+0.25+1.00 = 33.87\ \mu\mathrm{S}$（$\approx 33.9\ \mu\mathrm{S}$）$\to$ $A_v = v_{out}/v_{in} = g_{m1}/G = 234.52/33.87 = 6.92\ \mathrm{V/V}$（按图 1 极性为正值；理想值 $g_{m1}/g_{m3} = 7.42\ \mathrm{V/V}$）。电流注入使得在 M1 较小的情况下，理想增益从 $\sqrt{(110\cdot10)/(50\cdot2)} = 3.32$ 提高到 $\approx 7$。
+- 每个输出节点的电容：$2C_L = 2000\ \mathrm{fF}$，加上 $C_{bd1} = 38.5 + 11.4 = 49.9\ \mathrm{fF}$、$C_{gd1} = 2.20\ \mathrm{fF}$、$C_{bd3} = C_{bd5} = 5.6 + 4.9 = 10.5\ \mathrm{fF}$（共 $21.0\ \mathrm{fF}$）、$C_{gs3} = 3.73\ \mathrm{fF}$ 和 $C_{gd5} = 0.44\ \mathrm{fF}$，按漏区全周长 $2W+10\ \mu\mathrm{m}$ 计得 $C \approx 2.077\ \mathrm{pF} \approx 2.08\ \mathrm{pF}$（不含栅极一侧按 $W+10\ \mu\mathrm{m}$ 计为 $\approx 2.072\ \mathrm{pF}$；不计侧壁电容时为 $\approx 2.056\ \mathrm{pF} \approx 2.06\ \mathrm{pF}$）。
+- 带宽：$f_{-3\,\mathrm{dB}} = G/(2\pi C) = 33.87\ \mu\mathrm{S}/(2\pi\cdot2.077\ \mathrm{pF}) \approx 2.60\ \mathrm{MHz}$（采用三边侧壁或计入 M5–M7 精确两节点耦合时仍为 $2.60\ \mathrm{MHz}$；不计侧壁电容时为 $\approx 2.62\ \mathrm{MHz}$；若只用 $g_{m3}$，则为 $\approx 2.42\text{–}2.45\ \mathrm{MHz}$）。
+
+## 评分说明
+
++2：正确求得 $5\ \mu\mathrm{A}$ 负载电流，增益在 $6.8\text{–}7.5\ \mathrm{V/V}$ 内，带宽在 $2.4\text{–}2.7\ \mathrm{MHz}$ 内，且正确计入 $2C_L$ 负载及结电容和交叠寄生电容（计入或不计侧壁电容、计入或不计输出电导均可）。+1：忽略器件寄生电容（$\approx 2.5\text{–}2.7\ \mathrm{MHz}$）但其余步骤均正确，或存在一处小数值失误使两个最终结果仍接近 $6.9\ \mathrm{V/V}$ 与 $2.6\ \mathrm{MHz}$。0：增益正确但最终带宽因计算或单位错误而出错（如数量级差错得出 $2.6\ \mathrm{GHz}$，或把 rad/s 直接当作 Hz 给出），或电流读错（例如按负载电流 $25\ \mu\mathrm{A}$ 计算得增益 $\approx 3.3$）但其余方法正确。−2（作为确定结论给出）：误认为 M5/M6 从输出节点抽取电流、按 $g_{m1}r_{ds}$ 计算增益，或用 $C_L$ 代替 $2C_L$ 并声称带宽为 $\approx 5\ \mathrm{MHz}$。

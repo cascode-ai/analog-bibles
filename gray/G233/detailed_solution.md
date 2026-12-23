@@ -16,7 +16,7 @@ $$
 R_{\pi0}=R_S\parallel r_\pi=5\ \mathrm{k\Omega}\parallel2.6\ \mathrm{k\Omega}=1.71\ \mathrm{k\Omega}.
 $$
 
-Both circuits have nearly the same low-frequency gain, −39.5 (common emitter) and −39.1 (cascode).
+Both circuits have nearly the same low-frequency gain: $-g_mR_L\frac{r_\pi}{R_S+r_\pi}=-39.5$ for the common-emitter stage and $-\alpha g_mR_L\frac{r_\pi}{R_S+r_\pi}=-39.1$ for the cascode (with $\alpha=\beta/(\beta+1)=0.990$).
 
 ### Step 2 — Common-emitter stage
 
@@ -41,10 +41,10 @@ The Miller-multiplied $C_\mu$ contributes almost 80% of $T_0$.
 
 ### Step 3 — Cascode stage
 
-The collector of $Q_1$ (node $x$) now drives the emitter of the common-base $Q_2$. With the base of $Q_2$ grounded, a test voltage $v$ at the emitter draws $v/r_\pi+g_mv$, so the resistance at $x$ is
+The collector of $Q_1$ (node $x$) now drives the emitter of the common-base $Q_2$. With the base of $Q_2$ at ac ground and $r_o=\infty$, $Q_1$'s collector looks open (when $C_{\mu1}$ is open) and $R_L$ does not reflect into node $x$; a test voltage $v$ at the emitter of $Q_2$ draws $v/r_\pi+g_mv$, so the resistance at $x$ is
 
 $$
-R_x=\frac{r_\pi}{\beta+1}=\frac{2.6\ \mathrm{k\Omega}}{101}=25.7\ \Omega .
+R_x=\frac{r_\pi}{\beta+1}=r_\pi\parallel\frac1{g_m}=\frac{2.6\ \mathrm{k\Omega}}{101}=25.7\ \Omega .
 $$
 
 This resistance also applies to $C_{\pi2}$, which sits directly between emitter and grounded base. Then
@@ -57,20 +57,20 @@ $C_{\mu2}$ and $C_{cs2}$ connect the output to ac ground and see $R_L$ (the coll
 
 | Capacitor | $C$ (pF) | $R_{j0}$ | $R_{j0}C_j$ (ns) |
 |---|---|---|---|
-| $C_{\pi1}$ | 11.84 | 1.71 kΩ | 20.3 |
+| $C_{\pi1}$ | 11.84 | 1.71 kΩ | 20.26 |
 | $C_{\mu1}$ | 0.4 | 3.43 kΩ | 1.37 |
 | $C_{cs1}$ | 1 | 25.7 Ω | 0.03 |
 | $C_{\pi2}$ | 11.84 | 25.7 Ω | 0.30 |
-| $C_{\mu2}$ | 0.4 | 3 kΩ | 1.2 |
-| $C_{cs2}$ | 1 | 3 kΩ | 3.0 |
-| Sum $T_0$ | | | 26.2 |
+| $C_{\mu2}$ | 0.4 | 3 kΩ | 1.20 |
+| $C_{cs2}$ | 1 | 3 kΩ | 3.00 |
+| Sum $T_0$ | | | 26.16 |
 
 $$
-f_{-3\mathrm{dB}}\approx\frac1{2\pi(26.2\ \mathrm{ns})}=6.08\ \mathrm{MHz}.
+f_{-3\mathrm{dB}}\approx\frac1{2\pi(26.16\ \mathrm{ns})}=6.08\ \mathrm{MHz}.
 $$
 
 ### Step 4 — Comparison
 
-The cascode widens the bandwidth by about $104.1/26.2\approx4$ at almost the same gain. The gain from the base to the collector of $Q_1$ falls from $-g_mR_L=-115$ to $-g_mR_x\approx-1$, so the Miller term of $C_{\mu1}$ drops from 80.8 ns to 1.37 ns. What remains is dominated by $C_{\pi1}$ charging through $R_S\parallel r_\pi$ (20.3 ns), which the cascode cannot remove; this is why the improvement is smaller than the factor of about 5 seen for the MOS stages, whose input capacitance is relatively smaller.
+The cascode widens the bandwidth by about $104.1/26.16\approx4$ at almost the same gain. The gain from the base to the collector of $Q_1$ falls from $-g_mR_L=-115$ to $-g_mR_x=-\alpha\approx-1$, so the $C_{\mu1}$ time constant (dominated by the Miller effect in the CE stage) drops from 80.8 ns to 1.37 ns. What remains is dominated by $C_{\pi1}$ charging through $R_S\parallel r_\pi$ (20.3 ns), which the cascode cannot remove; this is why the improvement is smaller than the factor of about 5 seen for the companion MOS stages, whose input capacitance is relatively smaller.
 
-Exact solution of the circuits gives 1.54 MHz and 7.1 MHz; the cascode estimate is conservative because its time constants are less dominated by a single term.
+Exact transfer-function analysis of the circuits gives 1.54 MHz and 7.10 MHz; the cascode estimate is conservative because its time constants are less dominated by a single term.

@@ -17,7 +17,7 @@ $$
 \end{aligned}
 $$
 
-Only the ratio $\omega_{p2}/\omega_{p1} = 4$ matters; the value $\omega_{p1} = 1$ MHz merely sets the frequency scale.
+Only the ratio $\omega_{p2}/\omega_{p1} = 4$ affects the phase margin; the stated value $\omega_{p1} = 1$ MHz (following Razavi's convention of writing pole frequencies in Hz, i.e., $f_{p1} = 1$ MHz or $\omega_{p1} = 2\pi \times 1$ MHz) merely sets the frequency scale.
 
 ### Step 2 — Gain-crossover frequency
 
@@ -37,20 +37,20 @@ $$
 
 The positive root is
 
-$$u = \frac{-17 + \sqrt{17^2 - 4(16 - 16\times10^6)}}{2} = \frac{-17 + \sqrt{64\,000\,225}}{2} = \frac{-17 + 8000.014}{2} = 3991.5 ,$$
+$$u = \frac{-17 + \sqrt{17^2 - 4(16 - 16\times10^6)}}{2} = \frac{-17 + \sqrt{64\,000\,225}}{2} = \frac{-17 + 8000.014}{2} \approx 3991.51 ,$$
 
 so
 
-$$x_u = \sqrt{3991.5} = 63.18, \qquad \omega_u \approx 63.2\,\omega_{p1}.$$
+$$x_u = \sqrt{3991.51} \approx 63.18, \qquad \omega_u \approx 63.2\,\omega_{p1}.$$
 
-**Quick estimate.** Both poles lie far below the crossover, so $\sqrt{1 + x^2} \approx x$ and $\sqrt{1 + x^2/16} \approx x/4$: $|H| \approx 1000/(x\cdot x/4) = 4000/x^2 = 1$, giving $x_u \approx \sqrt{4000} = 63.25$, within 0.1 % of the exact value.
+**Quick estimate.** Both poles lie far below the crossover, so $\sqrt{1 + x^2} \approx x$ and $\sqrt{1 + x^2/16} \approx x/4$: $|H| \approx 1000/(x\cdot x/4) = 4000/x^2 = 1$, giving $x_u \approx \sqrt{4000} = 63.25$, only about 0.11 % above the exact value.
 
 ### Step 3 — Phase at the crossover
 
 $$
 \begin{aligned}
 \tan^{-1}(63.18) &= 89.09°,\\
-\tan^{-1}\left(\frac{63.18}{4}\right) = \tan^{-1}(15.79) &= 86.38°,\\
+\tan^{-1}\left(\frac{63.18}{4}\right) = \tan^{-1}(15.795) &= 86.38°,\\
 \angle H(j\omega_u) &= -(89.09° + 86.38°) = -175.47° .
 \end{aligned}
 $$
@@ -59,7 +59,7 @@ $$
 
 $$\mathrm{PM} = 180° + \angle H(j\omega_u) = 180° - 175.47° = 4.53° .$$
 
-**Check.** For large $z$, $\tan^{-1}z \approx 90° - 1/z$ (radians), so the two "missing" phases are $1/x_u$ and $4/x_u$:
+**Check.** For large $z$, $\tan^{-1}z = \pi/2 - \tan^{-1}(1/z) \approx \pi/2 - 1/z$ (in radians), so the two "missing" phase contributions from $\pi$ are $1/x_u$ and $4/x_u$:
 
 $$\mathrm{PM} \approx \frac{1 + 4}{x_u} = \frac{5}{63.18}\ \mathrm{rad} = 0.0791\ \mathrm{rad} = 4.53° .\ \checkmark$$
 
@@ -78,7 +78,7 @@ Doubling the pole spacing raises the crossover by only $\sqrt2$, and with $A_0 =
 
 ### Result
 
-$$\omega_u \approx 63.2\,\omega_{p1}\ (\approx 63.2\ \mathrm{MHz}), \qquad \angle H(j\omega_u) \approx -175.5°, \qquad \mathrm{PM} \approx 4.5° .$$
+$$\omega_u \approx 63.2\,\omega_{p1}\ (f_u \approx 63.2\ \mathrm{MHz}), \qquad \angle H(j\omega_u) \approx -175.5°, \qquad \mathrm{PM} \approx 4.5° .$$
 
 The loop is stable but very poorly damped.
 

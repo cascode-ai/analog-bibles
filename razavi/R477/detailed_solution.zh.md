@@ -17,7 +17,7 @@ $$
 \end{aligned}
 $$
 
-起作用的只是比值 $\omega_{p2}/\omega_{p1} = 4$；$\omega_{p1} = 1$ MHz 这一数值只决定频率标度。
+相位裕度仅取决于极点比值 $\omega_{p2}/\omega_{p1} = 4$；题给 $\omega_{p1} = 1$ MHz（沿用教材以 Hz 标注极点频率的习惯，即 $f_{p1} = 1$ MHz、$\omega_{p1} = 2\pi \times 1$ MHz）只决定频率标度。
 
 ### 第 2 步 — 增益交点频率
 
@@ -37,20 +37,20 @@ $$
 
 正根为
 
-$$u = \frac{-17 + \sqrt{17^2 - 4(16 - 16\times10^6)}}{2} = \frac{-17 + \sqrt{64\,000\,225}}{2} = \frac{-17 + 8000.014}{2} = 3991.5 ,$$
+$$u = \frac{-17 + \sqrt{17^2 - 4(16 - 16\times10^6)}}{2} = \frac{-17 + \sqrt{64\,000\,225}}{2} = \frac{-17 + 8000.014}{2} \approx 3991.51 ,$$
 
 因此
 
-$$x_u = \sqrt{3991.5} = 63.18, \qquad \omega_u \approx 63.2\,\omega_{p1}.$$
+$$x_u = \sqrt{3991.51} \approx 63.18, \qquad \omega_u \approx 63.2\,\omega_{p1}.$$
 
-**快速估算。** 两个极点都远低于交点，因此 $\sqrt{1 + x^2} \approx x$，$\sqrt{1 + x^2/16} \approx x/4$：$|H| \approx 1000/(x\cdot x/4) = 4000/x^2 = 1$，得到 $x_u \approx \sqrt{4000} = 63.25$，与精确值相差不到 0.1 %。
+**快速估算。** 两个极点都远低于交点，因此 $\sqrt{1 + x^2} \approx x$，$\sqrt{1 + x^2/16} \approx x/4$：$|H| \approx 1000/(x\cdot x/4) = 4000/x^2 = 1$，得到 $x_u \approx \sqrt{4000} = 63.25$，仅比精确值高约 0.11 %。
 
 ### 第 3 步 — 交点处的相位
 
 $$
 \begin{aligned}
 \tan^{-1}(63.18) &= 89.09°,\\
-\tan^{-1}\left(\frac{63.18}{4}\right) = \tan^{-1}(15.79) &= 86.38°,\\
+\tan^{-1}\left(\frac{63.18}{4}\right) = \tan^{-1}(15.795) &= 86.38°,\\
 \angle H(j\omega_u) &= -(89.09° + 86.38°) = -175.47° .
 \end{aligned}
 $$
@@ -59,7 +59,7 @@ $$
 
 $$\mathrm{PM} = 180° + \angle H(j\omega_u) = 180° - 175.47° = 4.53° .$$
 
-**验证。** 当 $z$ 很大时，$\tan^{-1}z \approx 90° - 1/z$（以弧度计），因此两个“缺少”的相位分别为 $1/x_u$ 和 $4/x_u$：
+**验证。** 当 $z$ 很大时，在弧度制下 $\tan^{-1}z = \pi/2 - \tan^{-1}(1/z) \approx \pi/2 - 1/z$，因此距 $\pi$ 两个“缺少”的相位分别为 $1/x_u$ 和 $4/x_u$：
 
 $$\mathrm{PM} \approx \frac{1 + 4}{x_u} = \frac{5}{63.18}\ \mathrm{rad} = 0.0791\ \mathrm{rad} = 4.53° .\ \checkmark$$
 
@@ -78,7 +78,7 @@ $$x_u \approx \sqrt{kA_0}, \qquad \mathrm{PM} \approx \frac{1 + k}{\sqrt{kA_0}}\
 
 ### 结果
 
-$$\omega_u \approx 63.2\,\omega_{p1}\ (\approx 63.2\ \mathrm{MHz}), \qquad \angle H(j\omega_u) \approx -175.5°, \qquad \mathrm{PM} \approx 4.5° .$$
+$$\omega_u \approx 63.2\,\omega_{p1}\ (f_u \approx 63.2\ \mathrm{MHz}), \qquad \angle H(j\omega_u) \approx -175.5°, \qquad \mathrm{PM} \approx 4.5° .$$
 
 环路是稳定的，但阻尼非常差。
 

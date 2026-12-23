@@ -4,7 +4,7 @@
 
 ### 第 1 步 — 哪条支路更强
 
-$Q_A$ 为高电平时 $M_4$ 导通，向电容**注入** $|I_{D4}|$；$Q_{B\Delta}$ 为高电平时 $M_3$ 导通，$M_1$ 从电容中**抽出** $I_{D3}$。失配为
+$\overline{Q_A}$ 为低电平（即 $Q_A$ 为高电平）时 $M_4$ 导通，$M_2$ 向电容**注入** $|I_{D4}|$；$Q_{B\Delta}$ 为高电平时 $M_3$ 导通，$M_1$ 从电容中**抽出** $I_{D3}$。失配为
 
 $$\Delta I = |I_{D4}| - I_{D3} > 0, \qquad \Delta I \ll I_{D3} \approx I_P,$$
 
@@ -24,13 +24,13 @@ $$\Delta V_{cont} = \frac{\Delta I\,T_P}{C}$$
 
 ### 第 3 步 — 波形 (b)：环路移动相位，直到净电荷为零
 
-锁定时 $V_{cont}$ 的平均值不变，因此每个周期的净电荷必须为零；由于 UP 电流较大，DOWN 支路必须导通更长时间。环路通过让**反馈边沿比参考边沿提前** $\Delta t$ 到达来实现这一点：
+锁定时 $V_{cont}$ 的平均值不变，因此每个周期的净电荷必须为零；由于 UP 电流较大，DOWN 支路必须导通更长时间。物理上，波形 (a) 中不断上升的 $V_{cont}$ 会使 VCO 加速（当 $K_{VCO} > 0$），从而推动**反馈边沿比参考边沿提前** $\Delta t$ 到达，直至达到平衡：
 
 1. 反馈边沿使 $Q_B$ 置位，因此在 $\Delta t$ 内只有 $I_{D3}$ 流动：净电流为 $-I_{D3}$，$V_{cont}$ 下降。
 2. 随后参考边沿使 $Q_A$ 置位，$T_P$ 之后复位动作发生。在这段重叠时间内，净电流为 $+\Delta I$，$V_{cont}$ 斜坡式回升。
 3. 然后两条支路同时关断。
 
-因此 DOWN 支路导通 $T_P + \Delta t$，UP 支路导通 $T_P$，与波形 (b) 中的电流曲线一致。（波形 (b) 中 $\overline{Q_A}$ 和 $Q_{B\Delta}$ 曲线的边沿先后顺序是反着画的；决定电荷的是电流曲线，而较弱的支路必须先开始导通。）
+因此 DOWN 支路导通 $T_P + \Delta t$，UP 支路导通 $T_P$，与波形 (b) 中的电流曲线一致。（图 1(b) 中 $\overline{Q_A}$ 和 $Q_{B\Delta}$ 曲线的起始边沿与 $I_{D3}$、$|I_{D4}|$ 的先后顺序画反了：应是 $Q_{B\Delta}$ 先上升、$\overline{Q_A}$ 后下降；决定电荷转移的是电流曲线，而较弱的支路必须先开始导通。）
 
 ### 第 4 步 — 电荷平衡
 
@@ -53,22 +53,22 @@ $$
 
 $$\Delta\phi = 2\pi\,\frac{\Delta t}{T_{in}} = 2\pi\,\frac{\Delta I}{I_{D3}}\cdot\frac{T_P}{T_{in}} \approx 2\pi\,\frac{\Delta I}{I_P}\cdot\frac{T_P}{T_{in}},$$
 
-这里利用了 $I_{D3} \approx I_P$（$\Delta I \ll I_P$）。反馈（VCO）边沿比参考边沿超前这一数值。
+这里利用了 $I_{D3} \approx I_P$（$\Delta I \ll I_P$）。反馈（VCO）边沿比参考边沿超前这一数值。（若改为 $I_{D3} > |I_{D4}|$，则 UP 支路先导通，参考边沿比反馈边沿超前相同幅值 $|\Delta\phi| \approx 2\pi\,(|\Delta I|/I_P)(T_P/T_{in})$。）
 
-**数值示例。** 取 $T_{in} = 10$ ns（100 MHz 参考频率），$T_P = 0.5$ ns，失配为 10 %，即 $\Delta I/I_P = 0.1$：
+**数值示例。** 取 $T_{in} = 10$ ns（100 MHz 参考频率），$T_P = 0.5$ ns，失配为 10%，即 $\Delta I/I_{D3} \approx \Delta I/I_P = 0.1$：
 
 $$
 \begin{aligned}
-\Delta t &= (0.5\ \mathrm{ns})(0.1) = 50\ \mathrm{ps},\\
-\Delta\phi &= 2\pi\,\frac{50\ \mathrm{ps}}{10\ \mathrm{ns}} = 2\pi(0.005) = 0.0314\ \mathrm{rad} \approx 1.8^\circ .
+\Delta t &\approx (0.5\ \mathrm{ns})(0.1) = 50\ \mathrm{ps},\\
+\Delta\phi &\approx 2\pi\,\frac{50\ \mathrm{ps}}{10\ \mathrm{ns}} = 2\pi(0.005) \approx 0.0314\ \mathrm{rad} = 1.8^\circ .
 \end{aligned}
 $$
 
 ### 第 6 步 — 解读
 
-- **偏移随 $T_P$ 而不是随 $T_{in}$ 成比例变化**，因为只有在两条支路同时导通时失配才起作用。更短的复位脉冲可以减小偏移，但 $T_P$ 必须足够长，使开关和电流源能完全导通，否则就会出现死区。
+- **时间偏移 $\Delta t$ 正比于 $T_P$（而非 $T_{in}$），因此相位偏移 $\Delta\phi$ 正比于 $T_P/T_{in}$**，因为只有在两条支路同时导通时失配才起作用。缩短复位脉冲宽度 $T_P$ 可以减小 $\Delta\phi$（在 $T_P$ 固定时，参考频率 $f_{in} = 1/T_{in}$ 越高，$\Delta\phi$ 越大），但 $T_P$ 必须足够长，使开关和电流源能完全导通，否则就会出现死区。
 - **偏移正比于 $\Delta I/I_P$**，因此仔细匹配 UP 与 DOWN 电流（包括它们随输出电压的变化）是主要的解决办法。
-- **纹波依然存在。** 即使在锁定状态下，$V_{cont}$ 每个周期也会下降约 $I_{D3}\Delta t/C$，再斜坡式回升 $\Delta I\,T_P/C$（另加任何串联电阻上的跳变），从而在输出端产生参考边带（reference sideband），也称“杂散”。
+- **纹波依然存在。** 即使在锁定状态下，$V_{cont}$ 每个周期也会先下降 $I_{D3}\Delta t/C$，再斜坡式回升等量的 $\Delta I\,T_P/C$（另加任何串联稳定电阻上的阶跃跳变），从而在输出端产生参考边带（reference sideband），也称“杂散”。
 
 ### 结果
 
@@ -78,7 +78,7 @@ $$|I_{D4}|\,T_P = I_{D3}\,(T_P + \Delta t) \quad\Rightarrow\quad \Delta t = T_P\
 
 $$\Delta\phi = 2\pi\,\frac{\Delta t}{T_{in}} = 2\pi\,\frac{\Delta I}{I_{D3}}\cdot\frac{T_P}{T_{in}} \approx 2\pi\,\frac{\Delta I}{I_P}\cdot\frac{T_P}{T_{in}} .$$
 
-反馈边沿比参考边沿超前 $\Delta t$。偏移同时正比于相对电流失配和复位脉冲宽度。
+反馈边沿比参考边沿超前 $\Delta t$。相位偏移同时正比于相对电流失配 $\Delta I/I_P$ 与比值 $T_P/T_{in}$。
 
 **常见错误。** 写成与 $T_P$ 无关的 $\Delta\phi = 2\pi\,\Delta I/I_P$。失配电流只在重叠时间 $T_P$ 内流动；在周期的其余时间里，两条支路都是关断的。
 
