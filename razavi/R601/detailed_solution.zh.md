@@ -10,7 +10,7 @@ $$k = (134\ \mu\mathrm{A/V^2})(40) = 5.36\ \mathrm{mA/V^2},$$
 
 再由 $I = \tfrac12kV_{ov}^2$，
 
-$$V_{ov} = \sqrt{\frac{2I}{k}} = \sqrt{\frac{2(0.5\ \mathrm{mA})}{5.36\ \mathrm{mA/V^2}}} = \sqrt{0.1866}\ \mathrm{V} = 0.432\ \mathrm{V}.$$
+$$V_{ov} = \sqrt{\frac{2I}{k}} = \sqrt{\frac{2(0.5\ \mathrm{mA})}{5.36\ \mathrm{mA/V^2}}} = \sqrt{0.1866}\ \mathrm{V} = 0.4319\ \mathrm{V} \approx 0.432\ \mathrm{V}.$$
 
 ### 第 2 步 — 正弦输入下的漏极电流
 
@@ -21,7 +21,7 @@ $$
 I_D &= \tfrac12k\,(V_{ov} + V_m\cos\omega t)^2\\
 &= \tfrac12kV_{ov}^2 + kV_{ov}V_m\cos\omega t + \tfrac12kV_m^2\cos^2\omega t\\
 &= \tfrac12kV_{ov}^2 + kV_{ov}V_m\cos\omega t + \tfrac14kV_m^2\,(1 + \cos2\omega t)\qquad\left(\cos^2\theta = \tfrac12 + \tfrac12\cos2\theta\right)\\
-&= \underbrace{I + \tfrac14kV_m^2}_{\text{DC}} + \underbrace{kV_{ov}V_m}_{\text{fundamental}}\cos\omega t + \underbrace{\tfrac14kV_m^2}_{\text{2nd harmonic}}\cos2\omega t .
+&= \underbrace{I + \tfrac14kV_m^2}_{\text{直流}} + \underbrace{kV_{ov}V_m}_{\text{基波}}\cos\omega t + \underbrace{\tfrac14kV_m^2}_{\text{二次谐波}}\cos2\omega t .
 \end{aligned}
 $$
 
@@ -29,20 +29,20 @@ $$
 
 ### 第 3 步 — 二次谐波失真
 
-$$\mathrm{HD2} = \frac{\text{2nd-harmonic amplitude}}{\text{fundamental amplitude}} = \frac{\tfrac14kV_m^2}{kV_{ov}V_m} = \frac{V_m}{4V_{ov}}.$$
+$$\mathrm{HD2} = \frac{\text{二次谐波幅度}}{\text{基波幅度}} = \frac{\tfrac14kV_m^2}{kV_{ov}V_m} = \frac{V_m}{4V_{ov}}.$$
 
 $V_{out} = V_{DD} - R_DI_D$ 把电流的每个交流分量都乘以同一个 $-R_D$，因此输出具有相同的 HD2；由于只有一个谐波，THD = HD2。数值计算：
 
 $$
 \begin{aligned}
-g_m &= kV_{ov} = (5.36\ \mathrm{mA/V^2})(0.432\ \mathrm{V}) = 2.32\ \mathrm{mS},\\
-\text{fundamental} &= g_mV_m = (2.32\ \mathrm{mS})(0.1\ \mathrm{V}) = 232\ \mu\mathrm{A},\\
-\text{2nd harmonic} &= \tfrac14kV_m^2 = \tfrac14(5.36\ \mathrm{mA/V^2})(0.01\ \mathrm{V^2}) = 13.4\ \mu\mathrm{A},\\
-\mathrm{HD2} &= \frac{13.4}{232} = \frac{0.1\ \mathrm{V}}{4\times0.432\ \mathrm{V}} = 0.0579 = 5.8\ \%\quad(-24.7\ \mathrm{dB}),
+g_m &= kV_{ov} = (5.36\ \mathrm{mA/V^2})(0.4319\ \mathrm{V}) = 2.315\ \mathrm{mS} \approx 2.32\ \mathrm{mS},\\
+\text{基波幅度} &= g_mV_m = (2.315\ \mathrm{mS})(0.1\ \mathrm{V}) = 231.5\ \mu\mathrm{A} \approx 232\ \mu\mathrm{A},\\
+\text{二次谐波幅度} &= \tfrac14kV_m^2 = \tfrac14(5.36\ \mathrm{mA/V^2})(0.01\ \mathrm{V^2}) = 13.4\ \mu\mathrm{A},\\
+\mathrm{HD2} &= \frac{13.4\ \mu\mathrm{A}}{231.5\ \mu\mathrm{A}} = \frac{0.1\ \mathrm{V}}{4\times0.4319\ \mathrm{V}} = 0.0579 = 5.8\ \%\quad(-24.7\ \mathrm{dB}),
 \end{aligned}
 $$
 
-按功率之比则为 $0.0579^2 = 3.4\times10^{-3}$。HD2 比较的是栅极摆幅与过驱动电压：$V_{ov}$ 越大，同样 100 mV 的摆幅沿抛物线移动的相对范围就越小。
+按功率之比则为 $0.05788^2 = 3.35\times10^{-3} \approx 3.4\times10^{-3}$。HD2 比较的是栅极摆幅与过驱动电压：$V_{ov}$ 越大，同样 100 mV 的摆幅沿抛物线移动的相对范围就越小。
 
 ### 第 4 步 — $W/L$ 加倍
 
@@ -50,12 +50,12 @@ $$
 
 $$
 \begin{aligned}
-V_{ov} &= \sqrt{\frac{2(0.5\ \mathrm{mA})}{10.72\ \mathrm{mA/V^2}}} = \sqrt{0.0933}\ \mathrm{V} = 0.305\ \mathrm{V},\\
-\mathrm{HD2} &= \frac{0.1}{4\times0.305} = 0.0819 = 8.2\ \%.
+V_{ov} &= \sqrt{\frac{2(0.5\ \mathrm{mA})}{10.72\ \mathrm{mA/V^2}}} = \sqrt{0.09328}\ \mathrm{V} = 0.3054\ \mathrm{V} \approx 0.305\ \mathrm{V},\\
+\mathrm{HD2} &= \frac{0.1\ \mathrm{V}}{4\times0.3054\ \mathrm{V}} = 0.0819 = 8.2\ \% \quad (-21.7\ \mathrm{dB}).
 \end{aligned}
 $$
 
-过驱动电压降低 $\sqrt2$ 倍，因此失真**升高** $\sqrt2$ 倍。
+由于 $V_{ov} - V_m = 0.205\ \mathrm{V} > 0$，晶体管在整个信号周期内仍始终导通（并按题意处于饱和区）。过驱动电压降低 $\sqrt2$ 倍，因此失真**升高** $\sqrt2$ 倍。
 
 ### 第 5 步 — $I$ 加倍
 
@@ -63,8 +63,8 @@ $$
 
 $$
 \begin{aligned}
-V_{ov} &= \sqrt{\frac{2(1\ \mathrm{mA})}{5.36\ \mathrm{mA/V^2}}} = \sqrt{0.373}\ \mathrm{V} = 0.611\ \mathrm{V},\\
-\mathrm{HD2} &= \frac{0.1}{4\times0.611} = 0.0409 = 4.1\ \%.
+V_{ov} &= \sqrt{\frac{2(1\ \mathrm{mA})}{5.36\ \mathrm{mA/V^2}}} = \sqrt{0.3731}\ \mathrm{V} = 0.6108\ \mathrm{V} \approx 0.611\ \mathrm{V},\\
+\mathrm{HD2} &= \frac{0.1\ \mathrm{V}}{4\times0.6108\ \mathrm{V}} = 0.0409 = 4.1\ \% \quad (-27.8\ \mathrm{dB}).
 \end{aligned}
 $$
 
@@ -88,7 +88,7 @@ $$\mathrm{HD2} = \frac{V_m}{4V_{ov}} \propto \sqrt{\frac{W/L}{I}}.$$
 
 平方律漏极电流只含有二次谐波：
 
-$$\mathrm{HD2} = \frac{V_m}{4\,(V_{GS} - V_{TH})} = \frac{0.1\ \mathrm{V}}{4\times0.432\ \mathrm{V}} \approx 5.8\ \%$$
+$$\mathrm{HD2} = \frac{V_m}{4\,(V_{GS} - V_{TH})} = \frac{0.1\ \mathrm{V}}{4\times0.4319\ \mathrm{V}} = 5.79\ \% \approx 5.8\ \%$$
 
 （其中 $V_{GS} - V_{TH} = 0.432$ V），输出电压具有相同的失真。把 $W/L$ 加倍会使过驱动电压降到 0.305 V，并使 HD2 **升高**到约 8.2 %（×√2）；把 $I$ 加倍会使过驱动电压升到 0.611 V，并使 HD2 **降低**到约 4.1 %（÷√2）。
 

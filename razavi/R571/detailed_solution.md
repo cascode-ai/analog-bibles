@@ -4,7 +4,7 @@
 
 ### Step 1 — Terminals, overdrive and device constant
 
-After $t_0$ the gate is at 3 V. The lower-potential terminal, the grounded input, is the source, and $V_{out}$ is the drain:
+After $t_0$ the gate is at 3 V; measure $t$ from $t_0$ (i.e., set $t_0 = 0$). The lower-potential terminal, the grounded input, is the source, and $V_{out}$ is the drain:
 
 $$V_{GS} = 3\ \mathrm{V}, \qquad V_{DS} = V_{out}, \qquad V_{SB} = 0 ,$$
 
@@ -102,11 +102,11 @@ $V_{out}$ first falls on a straight line, then curves into an exponential tail w
 About **0.73 ns** after $t_0$ (≈ 49 ps in saturation plus ≈ 684 ps in the triode region):
 
 - $\beta = 5.36$ mA/V² and $V_{DD} - V_{TH} = 2.3$ V. The source is the grounded input terminal, so $V_{SB} = 0$ and there is no body effect.
-- Saturation ($V_{out}$ from 3 V to 2.3 V): constant current $\tfrac12\beta(2.3\ \mathrm{V})^2 = 14.2$ mA, so $t_1 = 0.7\ \mathrm{V}\times1\ \mathrm{pF}/14.2\ \mathrm{mA} = 49.4$ ps.
+- Saturation ($V_{out}$ from 3 V to 2.3 V): constant current $\tfrac12\beta(2.3\ \mathrm{V})^2 = 14.18$ mA, so $t_1 = 0.7\ \mathrm{V}\times1\ \mathrm{pF}/14.18\ \mathrm{mA} = 49.4$ ps.
 - Triode: $V_{out} = \dfrac{2(V_{DD} - V_{TH})e^{-u}}{1 + e^{-u}}$ with $u = \beta(V_{DD} - V_{TH})(t - t_1)/C_H$ and $C_H/[\beta(V_{DD} - V_{TH})] = 81.1$ ps. $V_{out} = 1$ mV at $u = 8.43$, i.e. $t - t_1 = 684$ ps.
 
-**Common mistake.** Treating $M_1$ as saturated throughout, i.e. discharging at 14.2 mA all the way down, which gives about 0.21 ns. Below $V_{out} = 2.3$ V the device is in triode, and its current falls in proportion to $V_{out}$, giving the long exponential tail.
+**Common mistake.** Treating $M_1$ as saturated throughout, i.e. discharging at 14.18 mA all the way down, which gives about 0.21 ns. Below $V_{out} = 2.3$ V the device is in triode, and its current falls in proportion to $V_{out}$, giving the long exponential tail.
 
-**Common mistake.** Dropping the ½ in the saturation or triode current, or using $V_{DD}$ instead of $V_{DD} - V_{TH}$ as the overdrive. Each error changes the time scale by 30 % or more (using 3 V instead of 2.3 V shortens the triode time constant to 62 ps).
+**Common mistake.** Misplacing the $\tfrac12$ factor in the triode current (for example, adding an extra $\tfrac12$ in front of $\beta[V_{ov}V_{out} - V_{out}^2/2]$ doubles the triode time to ≈ 1.37 ns, omitting the overall $\tfrac12$ in $\tfrac12\beta[2V_{ov}V_{out} - V_{out}^2]$ halves it to ≈ 0.34 ns, and dropping the $\tfrac12$ on $V_{out}^2$ makes $I_D = 0$ at $V_{out} = V_{ov}$), or using $V_{DD} = 3$ V instead of $V_{DD} - V_{TH} = 2.3$ V as the overdrive (which shortens $\tau$ by 23% to 62.2 ps and cuts the total time by 26% to ≈ 0.54 ns). Missing the $\tfrac12$ in the saturation current alone only halves $t_1$ from 49.4 ps to 24.7 ps (changing the total time by 3.4% to ≈ 0.71 ns), because the triode tail dominates.
 
 **Common mistake.** Adding a body effect. The source is the grounded input terminal and the bulk is grounded, so $V_{SB} = 0$ and $V_{TH} = 0.7$ V throughout.

@@ -1,7 +1,11 @@
-$Y(z) = z^{-1}X(z) + (1 + z^{-2})Q(z)$；$N(f) = \dfrac{2\Delta}{\sqrt{6f_s}}\left|\cos\dfrac{2\pi f}{f_s}\right|$；$n_o = \dfrac{\pi\Delta}{6M^{3/2}}$；对于 100 MHz 下的 12 位，$M \approx 381$，$f_B \approx 131$ kHz。
+$Y(z) = z^{-1}X(z) + (1 + z^{-2})Q(z)$；$|N(f)| = \dfrac{2\Delta}{\sqrt{6f_s}}\left|\cos\dfrac{2\pi f}{f_s}\right|$；带内均方噪声功率 $n_o^2 \approx \dfrac{\pi^2\Delta^2}{36M^3}$，故带内噪声有效值 $n_o \approx \dfrac{\pi\Delta}{6M^{3/2}}$；对于 $f_s = 100\ \mathrm{MHz}$ 下的 12 位性能，$M \ge 380.7 \approx 381$，$f_B \le 131.3\ \mathrm{kHz} \approx 131\ \mathrm{kHz}$。
 
 - 谐振器（resonator）：内环给出 $V = z^{-1}(U - z^{-1}V)$，因此 $V = \dfrac{z^{-1}}{1 + z^{-2}}U$，其中 $U = X + z^{-1}Y$，$Y = V + Q$。
-- 因此 $Y\left(1 - \dfrac{z^{-2}}{1 + z^{-2}}\right) = \dfrac{z^{-1}X}{1 + z^{-2}} + Q$，故 $Y = z^{-1}X + (1 + z^{-2})Q$：STF $= z^{-1}$，NTF $= 1 + z^{-2}$，零点位于 $f_s/4 = f_o$。
-- $|N(f)| = \dfrac{\Delta}{\sqrt{6f_s}}|1 + e^{-j4\pi f/f_s}| = \dfrac{2\Delta}{\sqrt{6f_s}}|\cos(2\pi f/f_s)|$，在 $f_o$ 附近 $\approx \dfrac{2\Delta}{\sqrt{6f_s}}\cdot\dfrac{2\pi|f - f_o|}{f_s}$。
-- $n_o^2 = \int_{f_1}^{f_2}|N|^2df \approx \dfrac{2\pi^2\Delta^2}{9}\left(\dfrac{f_B}{f_s}\right)^3 = \dfrac{\pi^2\Delta^2}{36M^3}$。
-- 12 位：$M^{1.5} \ge \dfrac{\pi}{6}2^{12}\sqrt{12} = 7.43\times10^3$，因此 $M \ge 381$，$f_B = f_s/(2M) \le 131$ kHz。
+- 外环：$Y\left(1 - \dfrac{z^{-2}}{1 + z^{-2}}\right) = \dfrac{z^{-1}X}{1 + z^{-2}} + Q$，故 $Y(z) = z^{-1}X(z) + (1 + z^{-2})Q(z)$：$\mathrm{STF}(z) = z^{-1}$，$\mathrm{NTF}(z) = 1 + z^{-2}$，零点位于 $z = \pm j$，即 $f_s/4 = f_o$。
+- 噪声谱密度：$N(f) = (1 + e^{-j4\pi f/f_s})\dfrac{\Delta}{\sqrt{6f_s}}$，其幅值为 $|N(f)| = \dfrac{\Delta}{\sqrt{6f_s}}|1 + e^{-j4\pi f/f_s}| = \dfrac{2\Delta}{\sqrt{6f_s}}\left|\cos\dfrac{2\pi f}{f_s}\right|$，在 $f_o$ 附近（$f_B \ll f_o$）有 $|N(f)| \approx \dfrac{2\Delta}{\sqrt{6f_s}}\cdot\dfrac{2\pi|f - f_o|}{f_s}$。
+- 带内噪声：在 $f_1 = f_o - f_B/2$ 到 $f_2 = f_o + f_B/2$ 上对 $|N(f)|^2$ 积分，得带内均方噪声功率 $n_o^2 = \int_{f_1}^{f_2}|N(f)|^2\,df \approx \dfrac{2\pi^2\Delta^2}{9}\left(\dfrac{f_B}{f_s}\right)^3 = \dfrac{\pi^2\Delta^2}{36M^3}$（与相同 $M = f_s/(2f_B)$ 下的一阶低通 $\Delta\Sigma$ 调制器一致），因而带内噪声有效值（沿用 Allen 教材记号记为 $n_o$，尽管题干口语化地称 $n_o$ 为“噪声功率”）为 $n_o \approx \dfrac{\pi\Delta}{6M^{3/2}}$。
+- $f_s = 100\ \mathrm{MHz}$ 下的 12 位性能：由 $n_o \le \dfrac{\Delta}{2^{12}\sqrt{12}}$ 得 $M^{3/2} \ge \dfrac{\pi}{6}2^{12}\sqrt{12} = \dfrac{\pi}{\sqrt{3}}2^{12} \approx 7.429\times10^3$，因此 $M \ge 380.74 \approx 381$，$f_B = \dfrac{f_s}{2M} \le 131.3\ \mathrm{kHz} \approx 131\ \mathrm{kHz}$。
+
+## 评分说明
+
++2：得到 $Y(z) = z^{-1}X(z) + (1 + z^{-2})Q(z)$、$|N(f)| = (2\Delta/\sqrt{6f_s})|\cos(2\pi f/f_s)|$（或等价复形式 $N(f)$）、均方噪声功率 $n_o^2 \approx \pi^2\Delta^2/(36M^3)$ 及/或噪声有效值 $n_o \approx \pi\Delta/(6M^{3/2})$（只要后续有效值比较保持量纲一致，对题干所求“噪声功率 $n_o$”给出任一形式均可），且 $f_B \approx 131\ \mathrm{kHz}$（$\pm 5\%$）。+1：传递函数与带内噪声表达式均正确，但 $f_B$ 存在数值计算失误（在 $\pm 15\%$ 以内）。0：分析过程正确，但采用了与题干不同的分辨率判据（例如取 $\mathrm{rms} \le \Delta/2^{12}$ 得 $f_B \approx 301\ \mathrm{kHz}$）并给出推理；或 $\mathrm{NTF}$ 与 $|N(f)|$ 正确，但计算 $n_o$ 与 $f_B$ 时出现积分或 2 倍因子错误。−2（作为事实断言）：声称该电路为低通（直流零点）噪声整形，得出错误的 $\mathrm{NTF}$（如 $1 - z^{-2}$ 或 $1 + z^{-1}$），对 $|N(f)|$ 而非 $|N(f)|^2$ 积分，或求得的带宽偏差超过 3 倍。

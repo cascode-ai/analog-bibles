@@ -38,7 +38,7 @@ Doubling the poly doping as well, with unchanged mobility, would give $\rho' = \
 
 ### Step 4 — Why this matters
 
-- **Gate resistance vs. transconductance.** $g_m = \mu C_{ox}(W/L)V_{ov}$ is unchanged by ideal scaling ($C_{ox} \times 2$, $W/L$ unchanged, $V_{ov}/2$), so $R_Gg_m$ doubles and the thermal noise of the gate resistance, $4kTR_G$, becomes twice as significant relative to the channel noise.
+- **Gate resistance vs. transconductance.** $g_m = \mu C_{ox}(W/L)V_{ov}$ is unchanged by ideal scaling ($C_{ox} \times 2$, $W/L$ unchanged, $V_{ov}/2$), so $R_Gg_m$ doubles. Compared with the input-referred channel thermal noise $4kT\gamma/g_m$, the input-referred gate thermal noise $4kTR_{G,\text{eff}}$ (with $R_{G,\text{eff}} = R_G/3$ for a gate contacted at one end) has ratio $R_{G,\text{eff}}g_m/\gamma \propto R_Gg_m$, becoming twice as significant relative to the channel noise.
 - **Gate RC time constant.** $C_G = WLC_{ox}$ scales as $(1/2)(1/2)(2) = 1/2$, so
 $$R'_GC'_G = (2R_G)\left(\tfrac12C_G\right) = R_GC_G,$$
 unchanged, whereas the intrinsic delays halve: relative to the device speed, the gate RC becomes twice as important.

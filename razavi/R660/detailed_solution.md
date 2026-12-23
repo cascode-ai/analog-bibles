@@ -1,6 +1,6 @@
 # Detailed solution - R660
 
-**Approach.** The ripple frequency-modulates the VCO. Integrate the instantaneous frequency to get the VCO phase, use the fact that a ÷M circuit divides the *total phase* by M, and expand the divider output with the narrowband-FM approximation: a carrier at $\omega_0/M$ with sidebands $\pm\omega_m$ from it. Then examine what happens when $\omega_0/M - \omega_m$ becomes negative.
+**Approach.** The ripple frequency-modulates the VCO. Integrate the instantaneous frequency to get the VCO phase, use the fact that a ÷M circuit divides the *total phase* by $M$, and expand the divider output with the narrowband-FM approximation: a carrier at $\omega_0/M$ with sidebands $\pm\omega_m$ from it. Then examine what happens when $\omega_0/M - \omega_m$ becomes negative.
 
 ### Step 1 — VCO phase with a ripple on the control line
 
@@ -31,7 +31,7 @@ $$\frac{\text{sideband}}{\text{carrier}}\bigg|_{VCO} = \frac{\beta_{VCO}}{2} = \
 
 ### Step 3 — What a ÷M circuit does to the phase
 
-A ÷M circuit produces one output cycle each time the input phase advances by $2\pi M$, so its output phase is the input phase divided by M:
+A ÷M circuit produces one output cycle each time the input phase advances by $2\pi M$, so its output phase is the input phase divided by $M$:
 
 $$
 \begin{aligned}
@@ -40,7 +40,7 @@ $$
 \end{aligned}
 $$
 
-The carrier ($\omega_0 \to \omega_0/M$) and the peak frequency deviation ($K_{VCO}V_m \to K_{VCO}V_m/M$) are divided by M, but the **modulation rate $\omega_m$ is unchanged**: the phase still wiggles at $\omega_m$, with M times less amplitude.
+The carrier ($\omega_0 \to \omega_0/M$) and the peak frequency deviation ($K_{VCO}V_m \to K_{VCO}V_m/M$) are divided by $M$, but the **modulation rate $\omega_m$ is unchanged**: the phase still wiggles at $\omega_m$, with $M$ times less amplitude.
 
 ### Step 4 — Spectrum at the divider output
 
@@ -81,13 +81,13 @@ the lower sideband **folds** to $\omega_m - \omega_0/M$. The divider output cont
 | folded lower sideband | $\omega_m - \omega_0/M$ | $K_{VCO}V_m/(2M\omega_m)$ (sign inverted) |
 | upper sideband | $\omega_m + \omega_0/M$ | $K_{VCO}V_m/(2M\omega_m)$ |
 
-The sidebands are now symmetric about $\omega_m$ (at $\omega_m \pm \omega_0/M$), not about the carrier. If $\omega_m > 2\omega_0/M$, even the "lower" sideband lies *above* the carrier.
+The sidebands are now symmetric about $\omega_m$ (at $\omega_m \pm \omega_0/M$), not about the carrier. If $\omega_m = 2\omega_0/M$, the folded lower sideband lands directly on the carrier $\omega_0/M$; if $\omega_m > 2\omega_0/M$, even the "lower" sideband lies *above* the carrier.
 
 **Example.** Same numbers but $\omega_m = 2\pi(25\ \mathrm{MHz}) > \omega_0/M = 2\pi(10\ \mathrm{MHz})$. The divider output has the carrier at 10 MHz and sidebands at $25 - 10 = 15$ MHz and $25 + 10 = 35$ MHz, each with relative amplitude $100\ \mathrm{kHz}/(2\times100\times25\ \mathrm{MHz}) = 2\times10^{-5}$ (−94 dBc). The VCO output itself had ordinary sidebands at $1000 \pm 25$ MHz.
 
 ### Step 7 — Harmonics of the square-wave output (refinement)
 
-The square wave also has odd harmonics at $k\omega_0/M$ ($k = 3, 5, \dots$) with amplitudes falling as $1/k$. The $k$-th harmonic has phase $k\phi_{div}$, i.e. index $k\beta$, so its sidebands at $k\omega_0/M \pm \omega_m$ have absolute amplitude $(A/k)(k\beta/2) = A\beta/2$, the same as those of the fundamental. In Case 2 they interleave with the harmonics; for example, $|3\omega_0/M - \omega_m|$ may land near or even below the fundamental (in the example above, $30 - 25 = 5$ MHz). In Case 1 they stay clustered around each harmonic.
+A 50%-duty-cycle square wave also has odd harmonics at $k\omega_0/M$ ($k = 3, 5, \dots$) with amplitudes falling as $1/k$. The $k$-th harmonic has phase $k\phi_{div}$, i.e., modulation index $k\beta$; as long as $k\beta \ll 1$, its sidebands at $|k\omega_0/M \pm \omega_m|$ have absolute amplitude $(A/k)(k\beta/2) = A\beta/2$, the same as those of the fundamental (for very large $k$ where $k\beta \gtrsim 1$, the small-angle approximation $J_1(k\beta) \approx k\beta/2$ breaks down and the sidebands eventually roll off). In Case 2 they interleave with the harmonics; for example, $|3\omega_0/M - \omega_m|$ may land near or even below the fundamental (in the example above, $30 - 25 = 5$ MHz). In Case 1 they stay clustered around each harmonic.
 
 ### Result
 
@@ -95,13 +95,13 @@ The divider output has a carrier at $\omega_0/M$ and sidebands at $\omega_0/M \p
 
 $$\frac{K_{VCO}V_m}{2M\omega_m},$$
 
-i.e. $M$ times ($20\log M$ dB) lower than at the VCO output.
+i.e. $M$ times ($20\log_{10} M$ dB) lower than at the VCO output.
 
 - **$\omega_0/M > \omega_m$:** both sidebands are at positive frequencies, $\omega_0/M - \omega_m$ and $\omega_0/M + \omega_m$, symmetric about the carrier.
-- **$\omega_0/M < \omega_m$:** the lower sideband falls at a negative frequency and folds to $\omega_m - \omega_0/M$. The output contains $\omega_0/M$, $\omega_m - \omega_0/M$ and $\omega_m + \omega_0/M$; the sidebands are symmetric about $\omega_m$ rather than about the carrier (both lie above the carrier if $\omega_m > 2\omega_0/M$).
+- **$\omega_0/M < \omega_m$:** the lower sideband falls at a negative frequency and folds to $\omega_m - \omega_0/M$. The output contains $\omega_0/M$, $\omega_m - \omega_0/M$ and $\omega_m + \omega_0/M$; the sidebands are symmetric about $\omega_m$ rather than about the carrier (the folded lower sideband coincides with the carrier if $\omega_m = 2\omega_0/M$, and both lie above the carrier if $\omega_m > 2\omega_0/M$).
 
 **Common mistake.** Placing the sidebands at $\omega_0/M \pm \omega_m/M$. The divider scales the *phase* (hence the carrier and the frequency deviation) by $1/M$, but the phase still varies at the rate $\omega_m$.
 
-**Common mistake.** Assuming the relative sideband level is unchanged after division. The modulation index $\beta = K_{VCO}V_m/(M\omega_m)$ drops by M, so the sidebands drop by $20\log M$ dB relative to the carrier.
+**Common mistake.** Assuming the relative sideband level is unchanged after division. The modulation index $\beta = K_{VCO}V_m/(M\omega_m)$ drops by $M$, so the sidebands drop by $20\log_{10} M$ dB relative to the carrier.
 
 **Common mistake.** In the second case, keeping a "sideband" at the negative frequency $\omega_0/M - \omega_m$ or saying it "disappears". It reappears at the mirrored positive frequency $\omega_m - \omega_0/M$.

@@ -45,7 +45,7 @@ $$
 
 ![Simulated vOUT versus vIN from 0 to 5 V for R1 = 200 kΩ, with the 2.5 V point at vIN = 0.963 V marked](/q/alsim-03-6-06/solution-transfer.svg)
 
-| $v_{IN}$ | 0.8 V | 0.9 V | 0.963 V | 1.0 V | 2.0 V | 5.0 V |
+| $v_{IN}$ | 0.8 V | 0.9 V | 0.9628 V | 1.0 V | 2.0 V | 5.0 V |
 |---|---|---|---|---|---|---|
 | $v_{OUT}$ (ngspice) | 4.96 V | 4.83 V | 2.50 V | 0.22 V | 0.03 V | 0.01 V |
 
@@ -85,7 +85,7 @@ Because the gain is about 94, an input error of only 10 mV moves the output by a
 | Quantity | Hand | ngspice |
 |---|---|---|
 | Low-frequency gain | 39.5 dB, 180° | 39.48 dB, 179.9° |
-| −3 dB frequency | 53.7 kHz | 53.6 kHz (phase 134.9°) |
+| −3 dB frequency | 53.7 kHz | 53.6 kHz (phase 135.1°; 135.0° at the 53.7 kHz pole) |
 | Unity-gain frequency | 5.06 MHz | 5.06 MHz |
 | At 100 MHz | −25.9 dB, 90° | −25.9 dB, 90.0° |
 
@@ -96,7 +96,7 @@ The response is that of a single pole: flat, then −20 dB/decade, with the phas
 ![Simulated transient response from 0 to 4 µs with the PWL input dashed, showing a fast fall near 1 µs and a slow linear recovery after 3.05 µs](/q/alsim-03-6-06/solution-transient.svg)
 
 - Up to 1 µs, $v_{IN}=0$, M1 is off and $v_{OUT}=5$ V.
-- When $v_{IN}$ rises to 3 V, M1 has $V_{ov}=2.3$ V and can sink about $(275\ \mu\mathrm{A/V^2})(2.3)^2(1.2)=1.75$ mA. That discharges 5 pF in a few nanoseconds per volt: $v_{OUT}$ crosses 2.5 V at 1.044 µs, is below 0.1 V by 1.06 µs, and settles at 0.02 V.
+- When $v_{IN}$ rises to 3 V, M1 has $V_{ov}=2.3$ V and can sink about $(275\ \mu\mathrm{A/V^2})(2.3)^2(1.2)=1.75$ mA. That discharges 5 pF in a few nanoseconds per volt: $v_{OUT}$ crosses 2.5 V at 1.044 µs, drops below 0.1 V at 1.061 µs, and settles at 0.02 V.
 - At about 3.04 µs $v_{IN}$ falls below 0.7 V and M1 turns off. Only M2's mirror current, about 21 µA, charges the load, so the output rises as a nearly linear ramp:
 
 $$

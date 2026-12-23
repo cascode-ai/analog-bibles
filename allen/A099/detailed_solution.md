@@ -4,13 +4,13 @@ M2 mirrors M1 with a 1:1 ratio, so $I_{REF}$ equals the current set by $R$ and t
 
 ### Step 1 — Reference current
 
-M1 and M2 are identical (100/1) with the same $V_{GS}$, so $I_{REF}=I_1$, where
+M1 is diode-connected ($V_{DS1}=V_{GS1}>V_{GS1}-V_T$, so it operates in saturation). Assuming M2 is also in saturation and ignoring channel-length modulation, M1 and M2 are identical (100/1) with the same $V_{GS}$, so $I_{REF}=I_1$, where
 
 $$
 I_1=\frac{V_{DD}-V_{GS1}}{R},\qquad V_{GS1}=V_T+\sqrt{\frac{2I_1}{K'(W/L)}} .
 $$
 
-The two equations are solved together (by iteration). The overdrive is only 30–60 mV for this wide device at a few microamperes, so $V_{GS1}\approx V_T$ and $I_{REF}\approx(V_{DD}-V_T)/R$. Nominally (25 °C, 5 V, 500 kΩ, $V_T=0.7$ V):
+The two equations are solved together (by iteration). The overdrive voltage $V_{ON}=V_{GS1}-V_T=\sqrt{2I_1/[K'(W/L)]}$ is only 30–60 mV for this wide device at a few microamperes, so $V_{GS1}\approx V_T$ and $I_{REF}\approx(V_{DD}-V_T)/R$. Nominally (25 °C, 5 V, 500 kΩ, $V_T=0.7$ V):
 
 $$
 I_{REF}=\frac{5\ \mathrm V-0.7\ \mathrm V-0.039\ \mathrm V}{500\ \mathrm{k\Omega}}=8.52\ \mu\mathrm A .

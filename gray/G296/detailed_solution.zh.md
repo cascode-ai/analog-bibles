@@ -1,46 +1,64 @@
 # 详细步骤 - G296
 
-把 300 kHz 极点下移到主极点位置 $p_1'$，剩下的次极点只有 2 MHz 和 25 MHz 两个。20 dB 的闭环增益确定了低频环路增益 $T_0$；再选取 $|p_1'|$，使环路增益在其余极点已消耗 $45^\circ$ 相位处穿过单位值。最后由交点频率得到带宽。
+把 $300$ kHz 极点下移到主极点位置 $p_1'$，剩下的次极点只有 $2$ MHz 和 $25$ MHz 两个。$20$ dB 的闭环增益确定了低频环路增益 $T_0$；再选取 $|p_1'|$，使环路增益在其余极点保留 $45^\circ$ 相位裕度处穿过单位值。最后由补偿后的环路增益求得加反馈后的闭环带宽。
 
 ### 第 1 步 — 低频环路增益
 
-20 dB 闭环增益即 $A_0=10$。由 $A_0=a_0/(1+T_0)$，$a_0=5000$：
+$20$ dB 闭环电压/电流增益即 $A_0 = 10^{20/20} = 10$。由负反馈关系 $A_0 = a_0/(1+T_0)$，$a_0 = 5000$：
 $$
-T_0=\frac{a_0}{A_0}-1=499,\qquad f=\frac{T_0}{a_0}=0.0998 .
+T_0 = \frac{a_0}{A_0} - 1 = \frac{5000}{10} - 1 = 499,\qquad f = \frac{T_0}{a_0} = \frac{499}{5000} = 0.0998 .
 $$
-环路增益为
+（若近似取 $f \approx 1/A_0 = 0.1$，则 $T_0 = 500$，对 $|p_1'|$ 的影响仅 $0.2\%$。）用 $f_{\mathrm{s}}$ 表示信号频率（以区别于反馈系数 $f$），并按题意以 Hz 表示各极点幅值（故 $j\omega/(2\pi|p_i|) = jf_{\mathrm{s}}/|p_i|$），则补偿后的环路增益为
 $$
-T(jf_\mathrm{s})=\frac{499}{\left(1+j\dfrac{f_\mathrm{s}}{|p_1'|}\right)\left(1+j\dfrac{f_\mathrm{s}}{2\ \mathrm{MHz}}\right)\left(1+j\dfrac{f_\mathrm{s}}{25\ \mathrm{MHz}}\right)} .
+T(jf_{\mathrm{s}}) = \frac{499}{\left(1+j\dfrac{f_{\mathrm{s}}}{|p_1'|}\right)\left(1+j\dfrac{f_{\mathrm{s}}}{2\ \mathrm{MHz}}\right)\left(1+j\dfrac{f_{\mathrm{s}}}{25\ \mathrm{MHz}}\right)} .
 $$
 
 ### 第 2 步 — 精确的 $45^\circ$ 设计
 
-在交点 $f_0\gg|p_1'|$ 处，主极点贡献几乎恰好 $-90^\circ$，因此 $45^\circ$ 裕度要求另外两个极点共贡献 $45^\circ$：
+在单位环路增益穿越频率 $f_0 \gg |p_1'|$ 处，主极点贡献接近 $-90^\circ$。在主极点 $-90^\circ$ 近似下，$45^\circ$ 相位裕度要求两个次极点共贡献 $45^\circ$：
 $$
-\tan^{-1}\frac{f_0}{2\ \mathrm{MHz}}+\tan^{-1}\frac{f_0}{25\ \mathrm{MHz}}=45^\circ\ \Rightarrow\ f_0\approx1.75\ \mathrm{MHz}.
+\tan^{-1}\frac{f_0}{2\ \mathrm{MHz}} + \tan^{-1}\frac{f_0}{25\ \mathrm{MHz}} = 45^\circ .
 $$
-在 $f_0$ 处主极点因子 $\approx f_0/|p_1'|$，另外两个因子为 $\sqrt{1+0.874^2}=1.33$ 和 $\sqrt{1+0.070^2}=1.00$。令 $|T(f_0)|=1$：
+利用 $\tan(\alpha+\beta)=1$，以 MHz 为单位化简为 $f_0^2 + (2+25)f_0 - 2\times 25 = 0$，其正根为
 $$
-|p_1'|\approx\frac{f_0\times1.33\times1.00}{499}=4.65\ \mathrm{kHz}.
+f_0 = \frac{-27 + \sqrt{27^2 + 200}}{2}\ \mathrm{MHz} = \frac{-27 + \sqrt{929}}{2}\ \mathrm{MHz} \approx 1.740\ \mathrm{MHz}\ (1.74\ \mathrm{MHz}).
 $$
-不作 $-90^\circ$ 近似、联立求解幅值和相位条件，得 $|p_1'|=4.66$ kHz，$f_0=1.75$ MHz。
+在 $f_0 = 1.740$ MHz 处，主极点幅值因子 $\sqrt{1+(f_0/|p_1'|)^2} \approx f_0/|p_1'|$，另外两个极点因子分别为 $\sqrt{1+(1.740/2)^2} = \sqrt{1+0.870^2} \approx 1.325$ 和 $\sqrt{1+(1.740/25)^2} = \sqrt{1+0.0696^2} \approx 1.0024$。令 $|T(jf_0)| = 1$（使用未舍入中间值计算）：
+$$
+|p_1'| \approx \frac{1.740\ \mathrm{MHz} \times 1.325 \times 1.0024}{499} \approx 4.63\ \mathrm{kHz}.
+$$
+由于主极点实际贡献的是 $-\tan^{-1}(1.740\ \mathrm{MHz}/4.63\ \mathrm{kHz}) = -89.85^\circ$ 而非 $-90^\circ$，$|p_1'| = 4.63$ kHz 的实际相位裕度为 $\mathrm{PM} \approx 45.15^\circ$。
 
-### 第 3 步 — 快速估算与校验
+不作 $-90^\circ$ 近似、直接联立求解精确的三极点幅值与相位条件 $|T(jf_0)| = 1$ 和 $\angle T(jf_0) = -135^\circ$，其余两个极点可多承担 $0.15^\circ$（合计 $45.15^\circ$），解得
+$$
+|p_1'| \approx 4.66\ \mathrm{kHz}\ (4.664\ \mathrm{kHz}),\qquad f_0 \approx 1.75\ \mathrm{MHz}\ (1.748\ \mathrm{MHz}),
+$$
+此时 $\angle T(jf_0) = -89.85^\circ - 41.15^\circ - 4.00^\circ = -135.00^\circ$（$\mathrm{PM} = 45.00^\circ$）。（若取 $T_0 = 500$，精确联立解为 $|p_1'| \approx 4.65$ kHz，$f_0 \approx 1.75$ MHz。）
 
-常用准则是让 $|T|$ 从 499 以 $-20$ dB/dec 下降，恰在第二个极点 2 MHz 处降到单位值：
+### 第 3 步 — 快速渐近估算与校验
+
+教材常用的波特图渐近准则是让 $|T|$ 从 $T_0 = 499$ 以 $-20$ dB/dec 下降，恰在第二个极点 $2$ MHz 处降到单位值：
 $$
-|p_1'|=\frac{2\ \mathrm{MHz}}{499}=4.0\ \mathrm{kHz}.
+|p_1'| = \frac{2\ \mathrm{MHz}}{499} \approx 4.01\ \mathrm{kHz}\ (\approx 4.0\ \mathrm{kHz}).
 $$
-取此值时精确交点在 1.57 MHz，此处 $\angle T=-90.0^\circ-38.1^\circ-3.6^\circ\approx-131.6^\circ$，即 $\mathrm{PM}\approx48^\circ$，略高于要求。$|p_1'|\approx4.0$ kHz（准则）或 4.66 kHz（精确 $45^\circ$）都满足指标；它是单位增益设计值的十倍，因为 $T_0$ 小了十倍。
+（若取 $T_0 = 500$，则为 $2\ \mathrm{MHz}/500 = 4.00$ kHz。）由于 $2$ MHz 极点在 $2$ MHz 附近已使 $|T|$ 低于渐近线，精确的单位环路增益穿越频率降为 $f_0 \approx 1.57$ MHz，此处
+$$
+\angle T(jf_0) = -89.85^\circ - 38.13^\circ - 3.59^\circ = -131.58^\circ \approx -131.6^\circ,
+$$
+即 $\mathrm{PM} \approx 48.4^\circ$，略保守于 $45^\circ$ 指标。$|p_1'| \approx 4.0$ kHz（渐近准则）或 $4.66$ kHz（精确 $45^\circ$，或在 $-90^\circ$ 近似下为 $4.63$ kHz）均满足设计要求。与单位增益反馈（$f = 1$、$T_0 = 5000$，所需主极点约为 $400$–$463$ Hz）相比，此处主极点幅值提高了约十倍，因为 $T_0$ 减小了十倍。
 
 ### 第 4 步 — 加反馈后的带宽
 
-闭环增益 $A=\dfrac1f\cdot\dfrac{T}{1+T}$ 在 $|T|$ 接近单位值之前保持在 $1/f\approx10$ 附近，因此带宽由交点决定。几种等价的度量：
+闭环传递函数
+$$
+A(jf_{\mathrm{s}}) = \frac{a(jf_{\mathrm{s}})}{1 + f a(jf_{\mathrm{s}})} = \frac{1}{f}\cdot\frac{T(jf_{\mathrm{s}})}{1 + T(jf_{\mathrm{s}})}
+$$
+在 $|T| \gg 1$ 时保持在 $A_0 = 10$ 附近（因为 $1/f \approx 10.02$ 且 $T_0/(1+T_0) = 499/500$），在 $|T|$ 接近单位值后开始滚降。两种设计对应的常见带宽度量如下：
 
-| 度量 | 4.0 kHz 设计 | 4.66 kHz 设计 |
+| 度量 | $4.01$ kHz 设计（$2$ MHz/$499$） | $4.66$ kHz 设计（精确 $45^\circ$） |
 |---|---|---|
-| 单位环路增益频率 | 1.57 MHz | 1.75 MHz |
-| $(1+T_0)\lvert p_1'\rvert$ | 2.0 MHz | 2.3 MHz |
-| 闭环 $-3$ dB 点（含峰化） | 2.6 MHz（峰化 1.8 dB） | 2.9 MHz（峰化 2.3 dB） |
+| 单位环路增益频率 $f_0$ | $1.57$ MHz | $1.75$ MHz |
+| 单极点闭环估算 $(1+T_0)\lvert p_1'\rvert$ | $2.00$ MHz | $2.33$ MHz |
+| 精确闭环 $-3$ dB 带宽（含峰化） | $2.62$ MHz（峰化 $1.8$ dB） | $2.91$ MHz（峰化 $2.3$ dB） |
 
-因此加反馈后的带宽名义上约为 2 MHz，与上一种情况的单位增益设计相同，因为两种情况都把交点放在 2 MHz 极点处。结果：$|p_1'|\approx4.6$ kHz（快速准则为 4.0 kHz），带宽约为 2 MHz。
+由于 $45^\circ$（$48.4^\circ$）相位裕度对应一对欠阻尼共轭闭环主极点（$4.66$ kHz 设计阻尼比 $\zeta \approx 0.42$，$4.01$ kHz 设计 $\zeta \approx 0.46$），闭环幅频响应出现约 $2.3$ dB（$1.8$ dB）峰化，从而使精确 $-3$ dB 带宽高于 $f_0$ 和单极点估算 $(1+T_0)|p_1'|$。因此加反馈后的带宽名义上约为 $2$ MHz，与单位增益补偿时的名义带宽同量级，因为两种情况下环路增益穿越频率都受制于固定在 $2$ MHz 处的第二个极点。结果：$|p_1'| \approx 4.66$ kHz（约 $4.7$ kHz；快速渐近准则为 $4.0$ kHz），带宽名义上约为 $2$ MHz（穿越频率 $1.57$–$1.75$ MHz，精确 $-3$ dB 带宽 $2.6$–$2.9$ MHz）。

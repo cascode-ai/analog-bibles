@@ -4,15 +4,25 @@ Use the hybrid-π model with $r_b$ from the internal base $b'$ to ac ground, the
 
 ### Step 1 — Small-signal parameters
 
+With $\beta_0=\beta=100$ and the internal base–emitter voltage defined as $v_1=v_{b'}-v_e$:
+
 $$
-g_m=\frac{I_C}{V_T}=\frac{0.5\ \mathrm{mA}}{26\ \mathrm{mV}}=19.2\ \mathrm{mA/V},\qquad
+g_m=\frac{I_C}{V_T}=\frac{0.5\ \mathrm{mA}}{26\ \mathrm{mV}}=19.23\ \mathrm{mA/V}\approx19.2\ \mathrm{mA/V},\qquad
 r_\pi=\frac{\beta_0}{g_m}=5.2\ \mathrm{k\Omega},\qquad
 z_\pi=\frac{r_\pi}{1+sr_\pi C_\pi}.
 $$
 
 ### Step 2 — Input impedance at the emitter
 
-Looking into the emitter, the circuit is an emitter follower driven from the source resistance $r_b$. Neglecting $C_\mu$ (it connects $b'$ to the grounded collector and only matters near $1/(r_bC_\mu)$, i.e. GHz), a test current $i_x$ into the emitter flows through $z_\pi$ and $r_b$ while the controlled source adds $g_mv_1$:
+Looking into the emitter, the circuit is an emitter follower driven from the source resistance $r_b$. Neglecting $C_\mu$ for now (it connects $b'$ to the grounded collector in parallel with $r_b$, so it only shifts the zero slightly via $C_\pi+C_\mu$ since $C_\mu\ll C_\pi$ and adds a second pole at $1/(2\pi r_bC_\mu)=2.65$ GHz), apply a test current $i_x$ into the emitter. KCL at the emitter gives
+
+$$
+i_x+g_mv_1=\frac{v_e-v_{b'}}{z_\pi}=-\frac{v_1}{z_\pi}
+\;\Rightarrow\;
+i_x=-v_1\frac{1+g_mz_\pi}{z_\pi},
+$$
+
+and KCL at the internal base $b'$ gives $v_{b'}/r_b=-v_1/z_\pi$, so $v_e=v_{b'}-v_1=-v_1(z_\pi+r_b)/z_\pi$. Taking the ratio $z_i=v_e/i_x$:
 
 $$
 z_i=\frac{z_\pi+r_b}{1+g_mz_\pi}
@@ -21,9 +31,9 @@ $$
 
 - Low frequency: $z_i(0)=\dfrac{r_\pi+r_b}{\beta_0+1}=\dfrac{5.4\ \mathrm{k\Omega}}{101}=53.5\ \Omega$.
 - High frequency: $z_i(\infty)=r_b=200\ \Omega$.
-- Zero: $\dfrac{r_\pi+r_b}{r_br_\pi C_\pi}=5.19\times10^8$ rad/s (82.6 MHz); pole: $\dfrac{\beta_0+1}{r_\pi C_\pi}=1.94\times10^9$ rad/s (309 MHz).
+- Zero: $\omega_z=\dfrac{r_\pi+r_b}{r_br_\pi C_\pi}=5.19\times10^8$ rad/s (82.6 MHz); pole: $\omega_p=\dfrac{\beta_0+1}{r_\pi C_\pi}=1.94\times10^9$ rad/s (309 MHz).
 
-The zero lies below the pole, so $|z_i|$ rises with frequency: the impedance is inductive.
+The zero lies below the pole, so $|z_i|$ rises with frequency: the impedance is inductive. (Checking the $C_\mu$ approximation: replacing $r_b$ by $r_b\parallel(1/sC_\mu)$ gives $z_i(s)=[r_\pi+r_b+sr_br_\pi(C_\pi+C_\mu)]/[(1+sr_bC_\mu)(\beta_0+1+sr_\pi C_\pi)]$, which lowers the zero by 2.9% to 80.2 MHz and raises $|z_i(100\ \mathrm{MHz})|$ by only 1.7% from 79.9 Ω to 81.2 Ω.)
 
 ### Step 3 — Input equivalent circuit
 
@@ -43,11 +53,11 @@ $$
 
 <!-- diagram: diagram-01.cir -->
 
-The emitter node goes to ground through $R_2$, and in parallel through $R_1$ in series with $L$. Check: $R_1\parallel R_2=53.5\ \Omega=z_i(0)$. (The common approximations $R_1\approx1/g_m+r_b/\beta_0=54\ \Omega$ and $L\approx C_\pi r_\pi r_b/\beta_0=104$ nH assume $r_b\gg R_1$, which is not well satisfied here.)
+The emitter node goes to ground through $R_2$, and in parallel through $R_1$ in series with $L$. Check: $R_1\parallel R_2=53.5\ \Omega=z_i(0)$. Notice that dividing numerator and denominator by $\beta_0r_b$ gives $R_1=(1/g_m+r_b/\beta_0)/[1-1/(g_mr_b)]$ and $L=(C_\pi r_\pi r_b/\beta_0)/[1-1/(g_mr_b)]$. The common simple approximations $R_1\approx1/g_m+r_b/\beta_0=54\ \Omega$ and $L\approx C_\pi r_\pi r_b/\beta_0=104$ nH assume $g_mr_b\gg1$ (i.e. $r_b\gg R_1$), which is not well satisfied here since $1/(g_mr_b)=52/200=0.26$; using those approximate values directly in $R_2\parallel(R_1+sL)$ yields $R_1\parallel R_2=42.5\ \Omega$ at dc and $64.6\ \Omega\approx65\ \Omega$ at 100 MHz (with the same zero at 82.6 MHz).
 
 ### Step 4 — Output impedance at the collector
 
-With the emitter driven by an ideal current source that is set to zero, KCL at the emitter gives $g_mv_1+v_1/z_\pi=0$, so $v_1=0$: the $g_m$ generator carries no signal and $z_\pi$ carries no current. A test voltage at the collector then drives current only through $C_\mu$ into $b'$ and through $r_b$ to ground:
+With the emitter driven by an ideal current source that is set to zero (ac open), KCL at the emitter gives $g_mv_1+v_1/z_\pi=0$. Since $g_m+1/z_\pi=(\beta_0+1)/r_\pi+sC_\pi\ne0$ on the $j\omega$ axis, this forces $v_1=0$: the $g_m$ generator carries no signal and $z_\pi$ carries no current. A test voltage at the collector then drives current only through $C_\mu$ into $b'$ and through $r_b$ to ground:
 
 $$
 z_o=r_b+\frac1{sC_\mu},

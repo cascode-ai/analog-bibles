@@ -4,7 +4,7 @@
 
 ### Step 1 — Current budget
 
-Call the drains of $M_1$, $M_2$ (the folding nodes) X and Y. $P = 6$ mW at $V_{DD} = 3$ V allows $6\ \mathrm{mW}/3\ \mathrm{V} = 2$ mA, drawn from $V_{DD}$ by the tail and by $M_9$, $M_{10}$. **Choice:** $I_{SS} = 1$ mA (0.5 mA per input device) and $|I_{D9}| = |I_{D10}| = 0.5$ mA:
+The drains of $M_1$, $M_2$ (the folding nodes) are labeled X and Y in Fig. 1. $P = 6$ mW at $V_{DD} = 3$ V allows $6\ \mathrm{mW}/3\ \mathrm{V} = 2$ mA, drawn from $V_{DD}$ by the tail and by $M_9$, $M_{10}$. **Choice:** $I_{SS} = 1$ mA (0.5 mA per input device) and $|I_{D9}| = |I_{D10}| = 0.5$ mA:
 
 $$I_{SS} + |I_{D9}| + |I_{D10}| = 1 + 0.5 + 0.5 = 2\ \mathrm{mA}.$$
 
@@ -30,11 +30,11 @@ With $W/L = 2|I_D|/(\mu C_{ox}V_{OD}^2)$:
 
 $$
 \begin{aligned}
-\left(\frac WL\right)_{5,6} &= \frac{2(1\ \mathrm{mA})}{(134\ \mu\mathrm{A/V^2})(0.5\ \mathrm{V})^2} = \frac{2\times10^{-3}}{33.5\times10^{-6}} = 60,\\
-\left(\frac WL\right)_{3,4} &= \frac{2(0.5\ \mathrm{mA})}{(134\ \mu\mathrm{A/V^2})(0.4\ \mathrm{V})^2} = \frac{1\times10^{-3}}{21.4\times10^{-6}} = 47,\\
-\left(\frac WL\right)_{7\text{–}10} &= \frac{2(0.5\ \mathrm{mA})}{(38.4\ \mu\mathrm{A/V^2})(0.45\ \mathrm{V})^2} = \frac{1\times10^{-3}}{7.78\times10^{-6}} = 129,\\
-\left(\frac WL\right)_{1,2} &= \frac{2(0.5\ \mathrm{mA})}{(38.4\ \mu\mathrm{A/V^2})(0.3\ \mathrm{V})^2} = \frac{1\times10^{-3}}{3.46\times10^{-6}} = 289,\\
-\left(\frac WL\right)_{tail} &= \frac{2(1\ \mathrm{mA})}{(38.4\ \mu\mathrm{A/V^2})(0.4\ \mathrm{V})^2} = \frac{2\times10^{-3}}{6.14\times10^{-6}} = 326 .
+\left(\frac WL\right)_{5,6} &= \frac{2(1\ \mathrm{mA})}{(134\ \mu\mathrm{A/V^2})(0.5\ \mathrm{V})^2} = \frac{2\times10^{-3}}{33.5\times10^{-6}} \approx 60,\\
+\left(\frac WL\right)_{3,4} &= \frac{2(0.5\ \mathrm{mA})}{(134\ \mu\mathrm{A/V^2})(0.4\ \mathrm{V})^2} = \frac{1\times10^{-3}}{21.44\times10^{-6}} \approx 47,\\
+\left(\frac WL\right)_{7\text{–}10} &= \frac{2(0.5\ \mathrm{mA})}{(38.4\ \mu\mathrm{A/V^2})(0.45\ \mathrm{V})^2} = \frac{1\times10^{-3}}{7.776\times10^{-6}} \approx 129,\\
+\left(\frac WL\right)_{1,2} &= \frac{2(0.5\ \mathrm{mA})}{(38.4\ \mu\mathrm{A/V^2})(0.3\ \mathrm{V})^2} = \frac{1\times10^{-3}}{3.456\times10^{-6}} \approx 289,\\
+\left(\frac WL\right)_{tail} &= \frac{2(1\ \mathrm{mA})}{(38.4\ \mu\mathrm{A/V^2})(0.4\ \mathrm{V})^2} = \frac{2\times10^{-3}}{6.144\times10^{-6}} \approx 326 .
 \end{aligned}
 $$
 
@@ -83,13 +83,13 @@ R_{out} &= R_{down}\parallel R_{up} = \frac{250\times222}{250 + 222}\ \mathrm{k\
 \end{aligned}
 $$
 
-$$A_v \approx g_{m1}\Big\{\big[g_{m3}r_{O3}(r_{O1}\parallel r_{O5})\big]\parallel\big[g_{m7}r_{O7}r_{O9}\big]\Big\} = (3.33\ \mathrm{mS})(118\ \mathrm{k\Omega}) \approx 390 .$$
+$$A_v \approx g_{m1}\Big\{\big[g_{m3}r_{O3}(r_{O1}\parallel r_{O5})\big]\parallel\big[g_{m7}r_{O7}r_{O9}\big]\Big\} = (3.33\ \mathrm{mS})(118\ \mathrm{k\Omega}) \approx 392 .$$
 
-**With the body effect of the cascodes**, $g_m \to g_m(1 + \eta)$ with $\eta_3 = 0.45/(2\sqrt{0.9 + 0.5}) = 0.19$ and $\eta_7 = 0.4/(2\sqrt{0.8 + 0.45}) = 0.18$: $R_{down} = 298\ \mathrm{k\Omega}$, $R_{up} = 262\ \mathrm{k\Omega}$, $R_{out} = 139\ \mathrm{k\Omega}$ and $A_v \approx 460$. Any reasonable design of this kind gives a few hundred.
+**With the body effect of the cascodes**, $g_m \to g_m(1 + \eta)$ with $\eta_3 = 0.45/(2\sqrt{0.9 + 0.5}) = 0.190$ and $\eta_7 = 0.4/(2\sqrt{0.8 + 0.45}) = 0.179$: $R_{down} \approx 298\ \mathrm{k\Omega}$, $R_{up} \approx 262\ \mathrm{k\Omega}$, $R_{out} \approx 139\ \mathrm{k\Omega}$ and $A_v \approx 464$. Any reasonable design of this kind gives a few hundred.
 
 ### Step 6 — Can the input common-mode level be 0 V?
 
-The input devices are PMOS, so their sources sit **above** their gates: $V_P = V_{in,CM} + |V_{GS1}|$. At $V_{in,CM} = 0$, with the bulk at $V_{DD}$, $|V_{TH1}| = 0.8 + 0.4(\sqrt{0.8 + 3 - V_P} - \sqrt{0.8})$. Iterating $V_P = |V_{TH1}| + 0.3$ from $V_P = 1.4$ V: $|V_{TH1}| = 0.8 + 0.4(\sqrt{2.4} - 0.894) = 1.062$ V, so $V_P = 1.362$ V; then $|V_{TH1}| = 0.8 + 0.4(\sqrt{2.438} - 0.894) = 1.067$ V:
+Let $P$ denote the common-source node of $M_1$ and $M_2$. The input devices are PMOS, so their sources sit **above** their gates: $V_P = V_{in,CM} + |V_{GS1}|$. At $V_{in,CM} = 0$, with the bulk at $V_{DD}$, $|V_{TH1}| = 0.8 + 0.4(\sqrt{0.8 + 3 - V_P} - \sqrt{0.8})$. Iterating $V_P = |V_{TH1}| + 0.3$ from $V_P = 1.4$ V: $|V_{TH1}| = 0.8 + 0.4(\sqrt{2.4} - 0.894) = 1.062$ V, so $V_P = 1.362$ V; then $|V_{TH1}| = 0.8 + 0.4(\sqrt{2.438} - 0.894) = 1.067$ V:
 
 $$|V_{TH1}| \approx 1.07\ \mathrm{V},\qquad V_P \approx 1.37\ \mathrm{V}.$$
 
@@ -106,9 +106,9 @@ So **yes**, the input common-mode level can be 0 V, and even somewhat negative (
 
 ### Result
 
-One consistent design: total current 2 mA ($I_{SS} = 1$ mA, 0.5 mA in each cascode branch, 1 mA in $M_5$/$M_6$); overdrive budget $V_{OD3} + V_{OD5} + |V_{OD7}| + |V_{OD9}| = 0.4 + 0.5 + 0.45 + 0.45 = 1.8$ V, giving 1.2 V peak-to-peak per output (2.4 V differential); $(W/L)_{5,6} \approx 60$, $(W/L)_{3,4} \approx 47$, $(W/L)_{7\text{–}10} \approx 129$, $(W/L)_{1,2} \approx 290$ (0.3-V overdrive), tail $\approx 326$, all with $L = 0.5\ \mu$m.
+One consistent design: total current 2 mA ($I_{SS} = 1$ mA, 0.5 mA in each cascode branch, 1 mA in $M_5$/$M_6$); overdrive budget $V_{OD3} + V_{OD5} + |V_{OD7}| + |V_{OD9}| = 0.4 + 0.5 + 0.45 + 0.45 = 1.8$ V, giving 1.2 V peak-to-peak per output (2.4 V differential); $(W/L)_{5,6} \approx 60$, $(W/L)_{3,4} \approx 47$, $(W/L)_{7\text{–}10} \approx 129$, $(W/L)_{1,2} \approx 289$ (0.3-V overdrive), tail $\approx 326$, all with $L = 0.5\ \mu$m.
 
-$$A_v \approx g_{m1}\Big\{\big[g_{m3}r_{O3}(r_{O1}\parallel r_{O5})\big]\parallel\big[g_{m7}r_{O7}r_{O9}\big]\Big\} \approx 390\quad(\approx 460\ \text{with the body effect of the cascodes}).$$
+$$A_v \approx g_{m1}\Big\{\big[g_{m3}r_{O3}(r_{O1}\parallel r_{O5})\big]\parallel\big[g_{m7}r_{O7}r_{O9}\big]\Big\} \approx 392\quad(\approx 464\ \text{with the body effect of the cascodes}).$$
 
 Yes, the input common-mode level can be zero: with PMOS inputs, $V_P \approx 1.37$ V leaves ample room for the tail, and the input devices stay saturated as long as $V_X \le V_{in,CM} + |V_{TH1}| \approx 1.07$ V, while $M_5$ only needs $V_X \ge 0.5$ V.
 

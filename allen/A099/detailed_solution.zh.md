@@ -4,13 +4,13 @@ M2 以 1:1 镜像 M1，因此 $I_{REF}$ 等于由 $R$ 和二极管连接的 M1 �
 
 ### 第 1 步 — 基准电流
 
-M1 与 M2 相同（100/1），$V_{GS}$ 也相同，因此 $I_{REF}=I_1$，其中
+M1 为二极管连接（$V_{DS1}=V_{GS1}>V_{GS1}-V_T$，必然工作在饱和区）。假设 M2 也工作在饱和区并忽略沟道长度调制，由于 M1 与 M2 相同（100/1）且 $V_{GS}$ 相同，因此 $I_{REF}=I_1$，其中
 
 $$
 I_1=\frac{V_{DD}-V_{GS1}}{R},\qquad V_{GS1}=V_T+\sqrt{\frac{2I_1}{K'(W/L)}} .
 $$
 
-两式联立（迭代）求解。对这样宽的器件，在几微安下过驱动电压只有 30–60 mV，因此 $V_{GS1}\approx V_T$，$I_{REF}\approx(V_{DD}-V_T)/R$。标称情况（25 °C、5 V、500 kΩ、$V_T=0.7$ V）：
+两式联立（迭代）求解。对这样宽的器件，在几微安下过驱动电压 $V_{ON}=V_{GS1}-V_T=\sqrt{2I_1/[K'(W/L)]}$ 只有 30–60 mV，因此 $V_{GS1}\approx V_T$，$I_{REF}\approx(V_{DD}-V_T)/R$。标称情况（25 °C、5 V、500 kΩ、$V_T=0.7$ V）：
 
 $$
 I_{REF}=\frac{5\ \mathrm V-0.7\ \mathrm V-0.039\ \mathrm V}{500\ \mathrm{k\Omega}}=8.52\ \mu\mathrm A .

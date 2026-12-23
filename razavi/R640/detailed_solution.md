@@ -94,9 +94,13 @@ g_m &= \frac{R_P(C_1 + C_2)^2}{R_P^2C_1C_2 - L_1(C_1 + C_2)} .
 \end{aligned}
 $$
 
-With $\omega_0^2 = (C_1 + C_2)/(L_1C_1C_2)$ and $Q = R_P/(\omega_0L_1)$, so that $Q^2 = R_P^2C_1C_2/[L_1(C_1 + C_2)]$, multiplying by $R_P$ and dividing numerator and denominator by $R_P^2C_1C_2$:
+With $\omega_0^2 = (C_1 + C_2)/(L_1C_1C_2)$ and $Q = R_P/(\omega_0L_1)$, so that $Q^2 = R_P^2C_1C_2/[L_1(C_1 + C_2)]$, the denominator $R_P^2C_1C_2 - L_1(C_1 + C_2)$ is positive if and only if $Q > 1$. Applying the Routh–Hurwitz criterion to $D(s) = a_3s^3 + a_2s^2 + a_1s + a_0$ (where all $a_i > 0$), right-half-plane (growing) poles require $a_3a_0 \ge a_2a_1$, which simplifies directly to
 
-$$g_mR_P = \frac{R_P^2(C_1 + C_2)^2}{R_P^2C_1C_2 - L_1(C_1 + C_2)} = \frac{(C_1 + C_2)^2/(C_1C_2)}{1 - 1/Q^2} = \frac{(C_1 + C_2)^2}{C_1C_2}\cdot\frac{Q^2}{Q^2 - 1},$$
+$$g_m\left[R_P^2C_1C_2 - L_1(C_1 + C_2)\right] \ge R_P(C_1 + C_2)^2.$$
+
+This confirms two facts at once: (i) if $Q \le 1$, no positive $g_m$ can satisfy the inequality and the circuit cannot oscillate; (ii) for $Q > 1$, increasing $g_m$ above the threshold pushes the complex-conjugate poles into the right half-plane. Multiplying by $R_P$ and dividing numerator and denominator by $R_P^2C_1C_2$:
+
+$$g_mR_P \ge \frac{R_P^2(C_1 + C_2)^2}{R_P^2C_1C_2 - L_1(C_1 + C_2)} = \frac{(C_1 + C_2)^2/(C_1C_2)}{1 - 1/Q^2} = \frac{(C_1 + C_2)^2}{C_1C_2}\cdot\frac{Q^2}{Q^2 - 1} \qquad (Q > 1),$$
 
 and at this threshold $\omega_{osc}^2 = g_mR_P/[(C_1 + C_2)L_1] = \omega_0^2\,Q^2/(Q^2 - 1)$. For $Q = 10$ the correction factor is $100/99 \approx 1.01$, so the high-$Q$ results are accurate.
 
@@ -125,12 +129,12 @@ $$\frac{V_D}{I_{in}} = \frac{R_PL_1C_1s^2 + L_1s + R_P}{R_PC_1C_2L_1s^3 + (C_1 +
 and requiring the denominator to vanish at $s = j\omega$ gives:
 
 - **Frequency:** $\omega_{osc}^2 = \dfrac{g_mL_1 + R_P(C_1 + C_2)}{R_PL_1C_1C_2} \approx \dfrac{1}{L_1\,C_1C_2/(C_1 + C_2)}$.
-- **Condition:** $g_mR_P \ge \dfrac{(C_1 + C_2)^2}{C_1C_2}$ (at least 4, minimum at $C_1 = C_2$); exactly, $g_mR_P \ge \dfrac{(C_1 + C_2)^2}{C_1C_2}\cdot\dfrac{Q^2}{Q^2 - 1}$.
+- **Condition:** $g_mR_P \ge \dfrac{(C_1 + C_2)^2}{C_1C_2}$ (at least 4, minimum at $C_1 = C_2$); exactly, $g_mR_P \ge \dfrac{(C_1 + C_2)^2}{C_1C_2}\cdot\dfrac{Q^2}{Q^2 - 1}$ (requiring $Q > 1$).
 
 Both are identical to the Colpitts oscillator.
 
 **Common mistake.** Writing $\omega_{osc} = 1/\sqrt{L_1(C_1 + C_2)}$. The loop through the inductor passes through $C_1$ and $C_2$ in series (gate–ground–drain), so the resonance capacitance is $C_1C_2/(C_1 + C_2)$.
 
-**Common mistake.** Using $g_mR_P \ge 1$. The $L_1$–$C_1$ divider delivers only part of the drain swing to the gate, which raises the requirement to $(C_1 + C_2)^2/(C_1C_2) \ge 4$.
+**Common mistake.** Using $g_mR_P \ge 1$. Because $R_P$ sits across the entire tank ($V_D - V_G$) rather than from drain to ground, the capacitive tap splits the tank voltage into two complementary fractions: $V_D \approx \dfrac{C_1}{C_1 + C_2}(V_D - V_G)$ at the drain and $V_G \approx -\dfrac{C_2}{C_1 + C_2}(V_D - V_G)$ at the gate (note that $|V_G/V_D| \approx C_2/C_1$ can even exceed $1$ when $C_2 > C_1$). Their product scales the effective negative conductance across the tank down to $g_m\,\dfrac{C_1C_2}{(C_1 + C_2)^2} \le \dfrac{g_m}{4}$, raising the start-up requirement to $g_mR_P \ge (C_1 + C_2)^2/(C_1C_2) \ge 4$.
 
 **Common mistake.** Concluding that the circuit cannot oscillate because a common-source stage inverts. Near resonance the $L_1$–$C_1$ network provides a second inversion, so the loop phase is 360°.

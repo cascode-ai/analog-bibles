@@ -10,7 +10,7 @@ $$k = (134\ \mu\mathrm{A/V^2})(40) = 5.36\ \mathrm{mA/V^2},$$
 
 and from $I = \tfrac12kV_{ov}^2$,
 
-$$V_{ov} = \sqrt{\frac{2I}{k}} = \sqrt{\frac{2(0.5\ \mathrm{mA})}{5.36\ \mathrm{mA/V^2}}} = \sqrt{0.1866}\ \mathrm{V} = 0.432\ \mathrm{V}.$$
+$$V_{ov} = \sqrt{\frac{2I}{k}} = \sqrt{\frac{2(0.5\ \mathrm{mA})}{5.36\ \mathrm{mA/V^2}}} = \sqrt{0.1866}\ \mathrm{V} = 0.4319\ \mathrm{V} \approx 0.432\ \mathrm{V}.$$
 
 ### Step 2 — Drain current with a sinusoidal input
 
@@ -35,14 +35,14 @@ $V_{out} = V_{DD} - R_DI_D$ scales every AC component of the current by the same
 
 $$
 \begin{aligned}
-g_m &= kV_{ov} = (5.36\ \mathrm{mA/V^2})(0.432\ \mathrm{V}) = 2.32\ \mathrm{mS},\\
-\text{fundamental} &= g_mV_m = (2.32\ \mathrm{mS})(0.1\ \mathrm{V}) = 232\ \mu\mathrm{A},\\
+g_m &= kV_{ov} = (5.36\ \mathrm{mA/V^2})(0.4319\ \mathrm{V}) = 2.315\ \mathrm{mS} \approx 2.32\ \mathrm{mS},\\
+\text{fundamental} &= g_mV_m = (2.315\ \mathrm{mS})(0.1\ \mathrm{V}) = 231.5\ \mu\mathrm{A} \approx 232\ \mu\mathrm{A},\\
 \text{2nd harmonic} &= \tfrac14kV_m^2 = \tfrac14(5.36\ \mathrm{mA/V^2})(0.01\ \mathrm{V^2}) = 13.4\ \mu\mathrm{A},\\
-\mathrm{HD2} &= \frac{13.4}{232} = \frac{0.1\ \mathrm{V}}{4\times0.432\ \mathrm{V}} = 0.0579 = 5.8\ \%\quad(-24.7\ \mathrm{dB}),
+\mathrm{HD2} &= \frac{13.4\ \mu\mathrm{A}}{231.5\ \mu\mathrm{A}} = \frac{0.1\ \mathrm{V}}{4\times0.4319\ \mathrm{V}} = 0.0579 = 5.8\ \%\quad(-24.7\ \mathrm{dB}),
 \end{aligned}
 $$
 
-or $0.0579^2 = 3.4\times10^{-3}$ as a power ratio. HD2 compares the gate swing with the overdrive: a larger $V_{ov}$ makes the same 100-mV swing a smaller excursion along the parabola.
+or $0.05788^2 = 3.35\times10^{-3} \approx 3.4\times10^{-3}$ as a power ratio. HD2 compares the gate swing with the overdrive: a larger $V_{ov}$ makes the same 100-mV swing a smaller excursion along the parabola.
 
 ### Step 4 — Doubling $W/L$
 
@@ -50,12 +50,12 @@ With $W/L = 80$, $k = 10.72\ \mathrm{mA/V^2}$ and the same current:
 
 $$
 \begin{aligned}
-V_{ov} &= \sqrt{\frac{2(0.5\ \mathrm{mA})}{10.72\ \mathrm{mA/V^2}}} = \sqrt{0.0933}\ \mathrm{V} = 0.305\ \mathrm{V},\\
-\mathrm{HD2} &= \frac{0.1}{4\times0.305} = 0.0819 = 8.2\ \%.
+V_{ov} &= \sqrt{\frac{2(0.5\ \mathrm{mA})}{10.72\ \mathrm{mA/V^2}}} = \sqrt{0.09328}\ \mathrm{V} = 0.3054\ \mathrm{V} \approx 0.305\ \mathrm{V},\\
+\mathrm{HD2} &= \frac{0.1\ \mathrm{V}}{4\times0.3054\ \mathrm{V}} = 0.0819 = 8.2\ \% \quad (-21.7\ \mathrm{dB}).
 \end{aligned}
 $$
 
-The overdrive falls by $\sqrt2$, so the distortion **rises** by $\sqrt2$.
+Since $V_{ov} - V_m = 0.205\ \mathrm{V} > 0$, the transistor still remains on (and saturated, as given) throughout the cycle. The overdrive falls by $\sqrt2$, so the distortion **rises** by $\sqrt2$.
 
 ### Step 5 — Doubling $I$
 
@@ -63,8 +63,8 @@ With $I = 1$ mA and $W/L = 40$:
 
 $$
 \begin{aligned}
-V_{ov} &= \sqrt{\frac{2(1\ \mathrm{mA})}{5.36\ \mathrm{mA/V^2}}} = \sqrt{0.373}\ \mathrm{V} = 0.611\ \mathrm{V},\\
-\mathrm{HD2} &= \frac{0.1}{4\times0.611} = 0.0409 = 4.1\ \%.
+V_{ov} &= \sqrt{\frac{2(1\ \mathrm{mA})}{5.36\ \mathrm{mA/V^2}}} = \sqrt{0.3731}\ \mathrm{V} = 0.6108\ \mathrm{V} \approx 0.611\ \mathrm{V},\\
+\mathrm{HD2} &= \frac{0.1\ \mathrm{V}}{4\times0.6108\ \mathrm{V}} = 0.0409 = 4.1\ \% \quad (-27.8\ \mathrm{dB}).
 \end{aligned}
 $$
 
@@ -88,7 +88,7 @@ Both changes raise $g_m$ (and the gain) by $\sqrt2$, but only the current increa
 
 The square-law drain current contains only a second harmonic:
 
-$$\mathrm{HD2} = \frac{V_m}{4\,(V_{GS} - V_{TH})} = \frac{0.1\ \mathrm{V}}{4\times0.432\ \mathrm{V}} \approx 5.8\ \%$$
+$$\mathrm{HD2} = \frac{V_m}{4\,(V_{GS} - V_{TH})} = \frac{0.1\ \mathrm{V}}{4\times0.4319\ \mathrm{V}} = 5.79\ \% \approx 5.8\ \%$$
 
 (with $V_{GS} - V_{TH} = 0.432$ V), and the output voltage has the same distortion. Doubling $W/L$ lowers the overdrive to 0.305 V and **raises** HD2 to about 8.2 % (×√2); doubling $I$ raises the overdrive to 0.611 V and **lowers** HD2 to about 4.1 % (÷√2).
 

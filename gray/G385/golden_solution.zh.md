@@ -1,6 +1,10 @@
-$a_{cmc} \approx -396$（半边电路的精确节点解为 −394；简单估算 $-g_{m5h}r_{o3} = -400$ 同样可以接受）。
+采用标准共源共栅近似 $G_m \approx g_{m5h}$ 时 $a_{cmc} \approx -396$（共模半边电路的精确节点解为 $-6700/17 \approx -394$；简单估算 $-g_{m5h}r_{o3} = -400$ 同样可以接受）。
 
-- 共模半边电路（half circuit）：将 $M_5$ 分成两半，每半的宽度和电流各为一半：$g_{m5h} = 2(50\ \mu\text{A})/0.1\ \text{V} = 1$ mA/V，$r_{o5h} = 2(10\ \text{V}/100\ \mu\text{A}) = 200$ kΩ。
-- $M_{5h}$ 是一个共源级（common-source stage），其电流经共栅连接的 $M_1$ 流到输出节点：$a_{cmc} = -g_{m5h}(R_{o(\text{down})}\|r_{o3})$。
-- $R_{o(\text{down})} = r_{o1}(1 + g_{m1}r_{o5h}) \approx (200\ \text{k})(1)(200\ \text{k})/1\ \text{k} = 40$ MΩ（$g_{m1} = 1$ mA/V，$r_{o1} = 200$ kΩ）；$r_{o3} = 400$ kΩ；$R_{o(\text{down})}\|r_{o3} \approx 396$ kΩ。
-- $a_{cmc} = -(1\ \text{mA/V})(396\ \text{k}\Omega) \approx -396$。符号为负：抬高 $M_5$ 的栅压会增大尾电流，从而把两个输出都拉低。
+- 共模半边电路（CM half-circuit）：由对称性（$M_1 = M_2$、$M_3 = M_4$、$v_{ic} = 0$、$v_{g3} = v_{g4} = 0$），将 $M_5$ 拆分为两个并联的一半，每半的宽度和电流（$I_{D5h} = 50\ \mu\mathrm{A}$）减半而 $|V_{ov}| = 0.1\ \mathrm{V}$ 不变：$g_{m5h} = 2I_{D5h}/|V_{ov}| = 2(50\ \mu\mathrm{A})/0.1\ \mathrm{V} = 1\ \mathrm{mA/V}$，$r_{o5h} = 2r_{o5} = 2(10\ \mathrm{V}/100\ \mu\mathrm{A}) = 200\ \mathrm{k\Omega}$。其余器件为 $g_{m1} = 1\ \mathrm{mA/V}$，$r_{o1} = V_{An}/I_{D1} = 200\ \mathrm{k\Omega}$，$r_{o3} = |V_{Ap}|/|I_{D3}| = 400\ \mathrm{k\Omega}$。
+- 共源共栅输出电阻：$M_{5h}$ 作为共源级，其电流经共栅连接的 $M_1$ 流向负载为 $r_{o3}$ 的输出节点。从 $M_1$ 漏极向下看的电阻为 $R_{o(\mathrm{down})} = r_{o1}(1 + g_{m1}r_{o5h}) + r_{o5h} = (200\ \mathrm{k\Omega})(201) + 200\ \mathrm{k\Omega} = 40.4\ \mathrm{M\Omega}$（近似为 $g_{m1}r_{o1}r_{o5h} = 40\ \mathrm{M\Omega}$），故 $R_{\mathrm{out}} = R_{o(\mathrm{down})}\parallel r_{o3} = 40.4\ \mathrm{M\Omega}\parallel 400\ \mathrm{k\Omega} \approx 396.1\ \mathrm{k\Omega}$。
+- 增益：取共源共栅短路跨导近似 $G_m \approx g_{m5h} = 1\ \mathrm{mA/V}$，得 $a_{cmc} \approx -g_{m5h}(R_{o(\mathrm{down})}\parallel r_{o3}) \approx -(1\ \mathrm{mA/V})(396.1\ \mathrm{k\Omega}) \approx -396$。计入 $M_1$ 源极处的精确分流（$G_m = g_{m5h}\frac{1+g_{m1}r_{o1}}{1+g_{m1}r_{o1}+r_{o1}/r_{o5h}} = \frac{201}{202}\ \mathrm{mA/V} \approx 0.9950\ \mathrm{mA/V}$）可得精确节点解 $a_{cmc} = -G_m R_{\mathrm{out}} = -6700/17 \approx -394.1 \approx -394$。忽略 $R_{o(\mathrm{down})} \gg r_{o3}$ 则得 $-g_{m5h}r_{o3} = -g_{m5}(r_{o3}\parallel r_{o4}) = -400$。
+- 符号为负：抬高 $M_5$ 的栅压会增大尾电流 $I_{D5}$，从而将两个输出 $v_{o1}$ 和 $v_{o2}$ 都拉低。
+
+## 评分说明
+
++2：$-396$（$\pm 3\%$；精确节点解 $-394.1 \approx -394$、共源共栅近似 $-g_{m5h}(R_{o(\mathrm{down})}\parallel r_{o3}) \approx -396$ 以及简化结果 $-g_{m5}(r_{o3}\parallel r_{o4}) = -g_{m5h}r_{o3} = -400$ 均符合要求），且负号正确、小信号结构正确（共模半边电路中取 $g_{m5h} = g_{m5}/2$，或在全电路中用完整的 $g_{m5}$ 驱动 $r_{o3}\parallel r_{o4}$，且输出电阻约为 $r_{o3}$ 与共源共栅 $M_1$ 的并联）。+1：幅值在 $\pm 3\%$ 内且结构正确，但负号缺失或表述不清。0：共模半边电路/共源共栅分析方法与结构正确，但因参数代错或算术失误导致幅值超出 $\pm 3\%$（例如计算 $r_{o3}$ 时误用 $V_{An}$ 而非 $|V_{Ap}|$ 得约 $-199$，或 $r_{o3}$、$g_{m5h}$ 计算出现算术错误）。$-2$（作为确定结论给出）：使用完整的 $g_{m5} = 2\ \mathrm{mA/V}$ 却未相应将半边电路输出电阻减半（得约 $-792$ 或 $-800$）、明确断言增益为正，或忽略共源共栅对输出电阻的提升而误用 $r_{o1}\parallel r_{o3}$（例如得出 $-g_{m5h}(r_{o1}\parallel r_{o3}) \approx -133$ 或 $-g_{m5}(r_{o1}\parallel r_{o3}) \approx -267$）。

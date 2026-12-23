@@ -18,11 +18,11 @@ The wire is a distributed RC line with $r = R_{wire}/L$ and $c = C_{wire}/L$ per
 
 <!-- diagram: diagram-01.cir -->
 
-In the Elmore delay, the element $c\,dx$ at distance $x$ is charged through the wire resistance $rx$:
+In the Elmore delay for the full driver-plus-wire circuit above (taking the continuum limit $N \to \infty$), the capacitance element $c\,dx$ at distance $x$ is charged through total upstream resistance $R_S + rx$. Isolating the wire's own resistance $rx$ (i.e., an ideal zero-impedance driver, $R_S = 0$) gives the wire's intrinsic distributed delay:
 
 $$T_D = \int_0^L (rx)(c\,dx) = \frac{rcL^2}{2} = \frac12R_{wire}C_{wire} = \tfrac12(20\ \Omega)(44\times10^{-15}\ \mathrm{F}) = \tfrac12(0.88\ \mathrm{ps}) = 0.44\ \mathrm{ps}.$$
 
-(With the 50 %-of-a-step definition, $\approx 0.38R_{wire}C_{wire} = 0.33$ ps.)
+(With the 50%-of-a-step definition for the line alone under an ideal zero-impedance driver, $T_{50} \approx 0.38R_{wire}C_{wire} = 0.334\ \mathrm{ps} \approx 0.33\ \mathrm{ps}$; note that this is a 50% propagation delay rather than a time constant, and not the total delay with the 500-Ω source.)
 
 ### Step 3 — Lumped time constant of the driver
 
@@ -34,24 +34,24 @@ $$\frac{R_SC_{wire}}{T_D} = \frac{22\ \mathrm{ps}}{0.44\ \mathrm{ps}} = 50 = \fr
 
 The total Elmore delay from the source to the end of the wire is
 
-$$T_{total} = R_SC_{wire} + \tfrac12R_{wire}C_{wire} = 22 + 0.44 = 22.4\ \mathrm{ps},$$
+$$T_{total} = \int_0^L (R_S + rx)(c\,dx) = R_SC_{wire} + \tfrac12R_{wire}C_{wire} = 22 + 0.44 = 22.44\ \mathrm{ps} \approx 22.4\ \mathrm{ps},$$
 
-of which the wire's own resistance accounts for only 2 %: the driver charging the wire capacitance sets the delay.
+of which the wire's own resistance accounts for only $0.44/22.44 \approx 2\%$ (and similarly, the exact 50% step-response delay of the full circuit is $\approx 15.6\ \mathrm{ps}$ vs. $\ln 2 \cdot R_SC_{wire} \approx 15.25\ \mathrm{ps}$ lumped, a $+2.3\%$ difference): the driver charging the wire capacitance sets the delay.
 
 **Comparison with a 1-µm-wide wire** (same length and layer):
 
-| Width | $R_{wire}$ | $C_{wire}$ | $\tfrac12R_{wire}C_{wire}$ | $R_SC_{wire}$ | total |
+| Width | $R_{wire}$ | $C_{wire}$ | $\tfrac12R_{wire}C_{wire}$ | $R_SC_{wire}$ | Total |
 |---|---|---|---|---|---|
-| 1 µm | 40 Ω | 37 fF | 0.74 ps | 18.5 ps | 19.2 ps |
-| 2 µm | 20 Ω | 44 fF | 0.44 ps | 22 ps | 22.4 ps |
+| 1 µm | 40 Ω | 37 fF | 0.74 ps | 18.5 ps | 19.24 ps |
+| 2 µm | 20 Ω | 44 fF | 0.44 ps | 22 ps | 22.44 ps |
 
-Widening halves the resistance but raises the capacitance by only 19 % (the fringe part does not grow), so the wire's own delay falls. With a 500-Ω driver, however, the dominant $R_SC$ *increases* with the extra capacitance, so the wider wire is slower overall. Widening pays off only when the wire resistance is comparable to the driver resistance.
+Widening halves the resistance ($40\ \Omega \to 20\ \Omega$) and doubles the bottom-plate capacitance ($7\ \mathrm{fF} \to 14\ \mathrm{fF}$), while the fringe term stays fixed at $30\ \mathrm{fF}$. Thus total capacitance rises by only 19 % ($37\ \mathrm{fF} \to 44\ \mathrm{fF}$), so the wire's own delay falls. With a 500-Ω driver, however, the dominant $R_SC_{wire}$ *increases* with the extra capacitance, so the wider wire is slower overall. Widening pays off only when the wire resistance is large enough relative to the driver resistance (specifically, minimizing $T_{total}$ with respect to $W$ requires $R_{wire}C_{fr}/2 > R_SC_{pp}$, which for this 1,000-µm line holds only below $W_{opt} \approx 0.41\ \mu\mathrm{m}$).
 
 ### Result
 
-- $R_{wire} = 20\ \Omega$, $C_{wire} = 14 + 30 = 44$ fF.
-- Distributed wire delay $T_D = \tfrac12R_{wire}C_{wire} \approx 0.44$ ps (≈ 0.33 ps at the 50 % point).
-- Lumped time constant $R_SC_{wire} = 22$ ps, about **50 times larger**; total source-to-end delay ≈ 22.4 ps.
+- $R_{wire} = 20\ \Omega$, $C_{wire} = 14 + 30 = 44\ \mathrm{fF}$.
+- Distributed wire delay $T_D = \tfrac12R_{wire}C_{wire} = 0.44\ \mathrm{ps}$ ($\approx 0.33\ \mathrm{ps}$ for the 50% step delay of the wire alone under an ideal driver).
+- Lumped time constant $R_SC_{wire} = 22\ \mathrm{ps}$, **50 times larger** than $T_D$; total source-to-end Elmore delay $T_{total} = 22.44\ \mathrm{ps} \approx 22.4\ \mathrm{ps}$.
 
 The wire's own delay is negligible; the driver dominates.
 

@@ -1,4 +1,8 @@
 只出现二次谐波（second harmonic），因为平方律漏极电流严格是二次函数：$\mathrm{HD2} = V_m/[4(V_{GS}-V_{TH})] \approx 5.8\%$。把 $W/L$ 加倍使其升高到 ≈ 8.2%（×√2）；把 $I$ 加倍使其降低到 ≈ 4.1%（÷√2）。
-- 过驱动电压（overdrive voltage）：$V_{GS}-V_{TH} = \sqrt{2I/(\mu_nC_{ox}W/L)} = \sqrt{2(0.5\ \mathrm{mA})/(134\ \mu\mathrm{A/V^2}\times40)} = 0.432$ V。
-- $I_D = \tfrac12\mu_nC_{ox}\tfrac WL(V_{ov} + V_m\cos\omega t)^2 = I + \mu_nC_{ox}\tfrac WL V_{ov}V_m\cos\omega t + \tfrac14\mu_nC_{ox}\tfrac WL V_m^2[1+\cos 2\omega t]$，因此 $\mathrm{HD2} = V_m/(4V_{ov}) = 0.1/(4\times0.432) = 5.79\%$（THD = HD2；按功率之比为 $3.4\times10^{-3}$，即 −24.7 dB）。输出电压 $V_{DD} - R_DI_D$ 具有相同的比值。
-- W/L 加倍：$V_{ov} = 0.305$ V → HD2 = 8.19%。I 加倍：$V_{ov} = 0.611$ V → HD2 = 4.09%。失真只取决于过驱动电压，$\propto\sqrt{(W/L)/I}$。
+- 过驱动电压（overdrive voltage）：$V_{ov} = V_{GS}-V_{TH} = \sqrt{2I/(\mu_nC_{ox}W/L)} = \sqrt{2(0.5\ \mathrm{mA})/(134\ \mu\mathrm{A/V^2}\times40)} = 0.4319\ \mathrm{V} \approx 0.432\ \mathrm{V}$。
+- $I_D = \tfrac12\mu_nC_{ox}\tfrac WL(V_{ov} + V_m\cos\omega t)^2 = I + \mu_nC_{ox}\tfrac WL V_{ov}V_m\cos\omega t + \tfrac14\mu_nC_{ox}\tfrac WL V_m^2[1+\cos 2\omega t]$，因此 $\mathrm{HD2} = V_m/(4V_{ov}) = 0.1/(4\times0.4319) = 5.79\%$（$\mathrm{THD} = \mathrm{HD2}$；按功率之比为 $3.35\times10^{-3} \approx 3.4\times10^{-3}$，即 −24.7 dB）。输出电压 $V_{DD} - R_DI_D$ 具有相同的比值。
+- $W/L$ 加倍：$V_{ov} = 0.3054\ \mathrm{V} \approx 0.305\ \mathrm{V} \to \mathrm{HD2} = 8.19\%$（≈ 8.2%，−21.7 dB；由于 $V_{ov} > V_m$，晶体管仍始终导通）。$I$ 加倍：$V_{ov} = 0.6108\ \mathrm{V} \approx 0.611\ \mathrm{V} \to \mathrm{HD2} = 4.09\%$（≈ 4.1%，−27.8 dB）。失真只取决于过驱动电压，$\propto\sqrt{(W/L)/I}$。
+
+## 评分说明
+
++2：由 $V_{ov} \approx 0.432\ \mathrm{V}$ 求得 $\mathrm{HD2} \approx 5.8\%$（相对误差 $\pm 5\%$，即 $5.5\%\text{–}6.1\%$），明确指出平方律模型下只存在二次谐波（无三次或更高次谐波），并正确给出两种缩放结果：$W/L$ 加倍时约为 $8.2\%$（$\times\sqrt{2}$），$I$ 加倍时约为 $4.1\%$（$\div\sqrt{2}$）。若明确采用等价的 dB 表示（$-24.7\ \mathrm{dB}$；$2\times W/L$ 时 $-21.7\ \mathrm{dB}$ 即 $+3.0\ \mathrm{dB}$；$2\times I$ 时 $-27.8\ \mathrm{dB}$ 即 $-3.0\ \mathrm{dB}$）或明确按功率比定义（$3.35\times 10^{-3} \approx 3.4\times 10^{-3}$；$2\times W/L$ 时 $\times 2$；$2\times I$ 时 $\div 2$），同样给 +2。+1：主结果正确（在容差内），但遗漏其中一种缩放结果，或一种/两种缩放仅给出方向正确的定性结论（或未说明不存在更高次谐波）。0：失真公式 $\mathrm{HD2} = V_m/(4V_{ov})$ 正确，但在计算 $V_{ov}$ 或代值时出现孤立算术疏漏使结果偏差超过 $\pm 5\%$ 相对误差；或主结果正确但两种缩放结果均缺失；不适用于下述 −2 档中的概念或公式错误。−2（作为事实断言）：失真公式错误（例如误得 $V_m/(2V_{ov}) \approx 11.6\%$，或在严格平方律模型中声称存在非零/主导的三次谐波），或缩放方向说反（声称 $W/L$ 加倍会降低失真，或 $I$ 加倍会增大失真）。

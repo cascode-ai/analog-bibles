@@ -18,11 +18,11 @@ $$c = 14 + 30 = 44\ \mathrm{aF/\mu m}, \qquad C_{wire} = cL = (44\ \mathrm{aF/\m
 
 <!-- diagram: diagram-01.cir -->
 
-在 Elmore 延迟中，距离为 $x$ 处的电容元 $c\,dx$ 经导线电阻 $rx$ 充电：
+在以上完整“驱动源 + 导线”电路的 Elmore 延迟中（取连续极限 $N \to \infty$），距离 $x$ 处的电容元 $c\,dx$ 经上游总电阻 $R_S + rx$ 充电。单独分离出导线自身电阻 $rx$ 的贡献（即理想零阻抗驱动源 $R_S = 0$ 时），得到导线固有的分布式延迟：
 
 $$T_D = \int_0^L (rx)(c\,dx) = \frac{rcL^2}{2} = \frac12R_{wire}C_{wire} = \tfrac12(20\ \Omega)(44\times10^{-15}\ \mathrm{F}) = \tfrac12(0.88\ \mathrm{ps}) = 0.44\ \mathrm{ps}.$$
 
-（若按阶跃响应 50 % 点的定义，$\approx 0.38R_{wire}C_{wire} = 0.33$ ps。）
+（若按理想零阻抗驱动源下导线自身阶跃响应的 50% 点定义，则 $T_{50} \approx 0.38R_{wire}C_{wire} = 0.334\ \mathrm{ps} \approx 0.33\ \mathrm{ps}$；注意这是 50% 传播延迟而非时间常数，也不是包含 500 Ω 驱动源时的总延迟。）
 
 ### 第 3 步 — 驱动源的集总时间常数
 
@@ -34,24 +34,24 @@ $$\frac{R_SC_{wire}}{T_D} = \frac{22\ \mathrm{ps}}{0.44\ \mathrm{ps}} = 50 = \fr
 
 从源到导线末端的总 Elmore 延迟为
 
-$$T_{total} = R_SC_{wire} + \tfrac12R_{wire}C_{wire} = 22 + 0.44 = 22.4\ \mathrm{ps},$$
+$$T_{total} = \int_0^L (R_S + rx)(c\,dx) = R_SC_{wire} + \tfrac12R_{wire}C_{wire} = 22 + 0.44 = 22.44\ \mathrm{ps} \approx 22.4\ \mathrm{ps},$$
 
-其中导线自身电阻的贡献只占 2 %：延迟由驱动源对导线电容的充电决定。
+其中导线自身电阻的贡献只占 $0.44/22.44 \approx 2\%$（类似地，完整电路精确的 50% 阶跃响应延迟约为 $15.6\ \mathrm{ps}$，相比集总值 $\ln 2 \cdot R_SC_{wire} \approx 15.25\ \mathrm{ps}$ 仅增加约 $2.3\%$）：延迟由驱动源对导线电容的充电决定。
 
 **与 1 µm 宽导线的比较**（长度和层相同）：
 
 | 宽度 | $R_{wire}$ | $C_{wire}$ | $\tfrac12R_{wire}C_{wire}$ | $R_SC_{wire}$ | 总计 |
 |---|---|---|---|---|---|
-| 1 µm | 40 Ω | 37 fF | 0.74 ps | 18.5 ps | 19.2 ps |
-| 2 µm | 20 Ω | 44 fF | 0.44 ps | 22 ps | 22.4 ps |
+| 1 µm | 40 Ω | 37 fF | 0.74 ps | 18.5 ps | 19.24 ps |
+| 2 µm | 20 Ω | 44 fF | 0.44 ps | 22 ps | 22.44 ps |
 
-加宽使电阻减半，而电容只增大 19 %（边缘电容部分不增大），因此导线自身的延迟下降。然而在 500 Ω 驱动源下，起主导作用的 $R_SC$ 会因附加电容而**增大**，因此较宽的导线总体上反而更慢。只有当导线电阻与驱动源电阻相当时，加宽才有好处。
+加宽使电阻减半（$40\ \Omega \to 20\ \Omega$）、底面平板电容加倍（$7\ \mathrm{fF} \to 14\ \mathrm{fF}$），而边缘电容保持在 $30\ \mathrm{fF}$ 不变。因此总电容只增大 19%（$37\ \mathrm{fF} \to 44\ \mathrm{fF}$），导线自身的延迟下降。然而在 500 Ω 驱动源下，起主导作用的 $R_SC_{wire}$ 会因附加电容而**增大**，因此较宽的导线总体上反而更慢。只有当导线电阻相对驱动源电阻足够大时，加宽才有好处（具体而言，对 $T_{total}$ 关于 $W$ 求极值可知仅当 $R_{wire}C_{fr}/2 > R_SC_{pp}$ 时加宽能减小总延迟，对该 1,000 µm 导线仅在 $W < W_{opt} \approx 0.41\ \mu\mathrm{m}$ 时成立）。
 
 ### 结果
 
-- $R_{wire} = 20\ \Omega$，$C_{wire} = 14 + 30 = 44$ fF。
-- 分布式导线延迟 $T_D = \tfrac12R_{wire}C_{wire} \approx 0.44$ ps（按 50 % 点计 ≈ 0.33 ps）。
-- 集总时间常数 $R_SC_{wire} = 22$ ps，约**大 50 倍**；从源到末端的总延迟 ≈ 22.4 ps。
+- $R_{wire} = 20\ \Omega$，$C_{wire} = 14 + 30 = 44\ \mathrm{fF}$。
+- 分布式导线延迟 $T_D = \tfrac12R_{wire}C_{wire} = 0.44\ \mathrm{ps}$（按理想源驱动下导线自身的 50% 阶跃延迟计约为 $0.33\ \mathrm{ps}$）。
+- 集总时间常数 $R_SC_{wire} = 22\ \mathrm{ps}$，是 $T_D$ 的 **50 倍**；从源到末端的总 Elmore 延迟 $T_{total} = 22.44\ \mathrm{ps} \approx 22.4\ \mathrm{ps}$。
 
 导线自身的延迟可以忽略；驱动源起主导作用。
 

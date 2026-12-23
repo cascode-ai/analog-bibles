@@ -4,10 +4,10 @@
 
 ### 第 1 步 — $V_{in}<0$：二极管导通，反相放大器
 
-若环路闭合，理想运放保持 $V_-=V_+=0$，即虚地（virtual ground）。输入电阻中流过朝向信号源的电流 $V_{in}/1\ \mathrm{k\Omega}$，即必须有大小为 $|V_{in}|/1\ \mathrm{k\Omega}$ 的电流从 $V_{out}$ 节点经反馈电阻流入虚地节点。$V_{out}$ 不带负载，这个电流只能从运放输出经二极管流入 $V_{out}$ 节点，即正向。所以二极管导通，假设自洽，且
+若环路闭合，理想运放保持 $V_-=V_+=0$，即虚地（virtual ground）。输入电阻中从虚地节点流向信号源的电流为 $(0-V_{in})/1\,\mathrm{k\Omega}=-V_{in}/1\,\mathrm{k\Omega}=|V_{in}|/1\,\mathrm{k\Omega}$；由于理想运放输入端不取电流，同样的电流 $|V_{in}|/1\,\mathrm{k\Omega}$ 必须从 $V_{out}$ 节点经反馈电阻流入虚地节点。$V_{out}$ 不带负载，这个电流只能从运放输出经二极管流入 $V_{out}$ 节点，即正向。所以二极管导通，假设自洽，且
 
 $$
-V_{out}=-\frac{1\ \mathrm{k\Omega}}{1\ \mathrm{k\Omega}}V_{in}=-V_{in}>0 .
+V_{out}=-\frac{1\,\mathrm{k\Omega}}{1\,\mathrm{k\Omega}}V_{in}=-V_{in}>0 .
 $$
 
 二极管压降位于反馈环路之内；运放输出只是比 $V_{out}$ 高一个二极管压降，该压降不出现在 $V_{out}$ 中。
@@ -27,7 +27,7 @@ $$
 两段在 $V_{in}=0$ 时都给出 $V_{out}=0$，因此
 
 $$
-V_{out}=|V_{in}|=\begin{cases}-V_{in},&V_{in}<0,\\ +V_{in},&V_{in}>0.\end{cases}
+V_{out}=|V_{in}|=\begin{cases}-V_{in},&V_{in}<0,\\ +V_{in},&V_{in}\ge 0.\end{cases}
 $$
 
 该电路是精密全波整流器（绝对值电路）：特性为 "V" 形，斜率分别为 $-1$ 和 $+1$，不含二极管的正向压降。

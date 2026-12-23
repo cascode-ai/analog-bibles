@@ -38,7 +38,7 @@ $$\frac{R'_\square}{R_\square} = \frac{R'_G}{R_G} = \frac{\rho'/(t/2)}{\rho/t} =
 
 ### 第 4 步 — 为什么这很重要
 
-- **栅极电阻与跨导（transconductance）。** 理想按比例缩小不改变 $g_m = \mu C_{ox}(W/L)V_{ov}$（$C_{ox} \times 2$，$W/L$ 不变，$V_{ov}/2$），因此 $R_Gg_m$ 加倍，栅极电阻的热噪声（thermal noise）$4kTR_G$ 相对于沟道噪声的重要性变为原来的两倍。
+- **栅极电阻与跨导（transconductance）。** 理想按比例缩小不改变 $g_m = \mu C_{ox}(W/L)V_{ov}$（$C_{ox} \times 2$，$W/L$ 不变，$V_{ov}/2$），因此 $R_Gg_m$ 加倍。与折算到输入端的沟道热噪声（thermal noise）$4kT\gamma/g_m$ 相比，折算到输入端的栅极热噪声 $4kTR_{G,\text{eff}}$（一端接触的栅极为 $R_{G,\text{eff}} = R_G/3$）之比 $R_{G,\text{eff}}g_m/\gamma \propto R_Gg_m$ 加倍，因此栅极电阻噪声相对于沟道噪声的重要性变为原来的两倍。
 - **栅极 RC 时间常数。** $C_G = WLC_{ox}$ 按 $(1/2)(1/2)(2) = 1/2$ 缩放，因此
 $$R'_GC'_G = (2R_G)\left(\tfrac12C_G\right) = R_GC_G,$$
 保持不变，而本征延迟减半：相对于器件速度，栅极 RC 的重要性变为原来的两倍。

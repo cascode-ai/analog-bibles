@@ -4,7 +4,7 @@
 
 ### Step 1 — Drain current and overdrive
 
-With $V_{ov} = V_{GS} - V_{TH}$ ($V_{TH}$ constant), $g_m = dI_D/dV_{ov} = \beta V_{ov}^2$. Integrating, with $I_D = 0$ at $V_{ov} = 0$ (so the constant is zero):
+With $V_{ov} = V_{GS} - V_{TH} \ge 0$ ($V_{TH}$ constant) in saturation at fixed $V_{DS}$ (neglecting channel-length modulation), $g_m = \partial I_D/\partial V_{GS} = dI_D/dV_{ov} = \beta V_{ov}^2$. Integrating, with $I_D = 0$ at $V_{ov} = 0$ (so the constant is zero):
 
 $$I_D = \frac{\beta}{3}V_{ov}^3
 \quad\Longrightarrow\quad
@@ -20,9 +20,11 @@ $$g_m = \beta\left(\frac{3I_D}{\beta}\right)^{2/3} = \beta\cdot\frac{(3I_D)^{2/3
 
 $$\boxed{g_m = \sqrt[3]{9\beta I_D^2} = 3^{2/3}\beta^{1/3}I_D^{2/3} \approx 2.08\,\beta^{1/3}I_D^{2/3}}$$
 
-At fixed $\beta$, $g_m \propto I_D^{2/3}$: doubling the current raises $g_m$ by $2^{2/3} = 1.59$, against $\sqrt2 = 1.41$ for a square-law device ($g_m = \sqrt{2\mu_nC_{ox}(W/L)I_D}$).
+At fixed $\beta$, $g_m \propto I_D^{2/3}$: doubling the current raises $g_m$ by $2^{2/3} \approx 1.59$, against $\sqrt{2} \approx 1.41$ for a square-law device ($g_m = \sqrt{2\mu_nC_{ox}(W/L)I_D}$).
 
 ### Step 3 — $g_m$ in terms of $I_D$ and $V_{GS} - V_{TH}$
+
+For $V_{GS} > V_{TH}$ ($V_{ov} > 0$, $I_D > 0$):
 
 $$\frac{g_m}{I_D} = \frac{\beta V_{ov}^2}{\tfrac{\beta}{3}V_{ov}^3} = \frac{3}{V_{ov}}
 \quad\Longrightarrow\quad

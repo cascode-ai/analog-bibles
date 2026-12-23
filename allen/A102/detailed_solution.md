@@ -4,7 +4,7 @@ Replace the NMOS by its small-signal model, set $V_{DD}$ to ac ground and apply 
 
 ### Step 1 — Small-signal circuit
 
-With $V_{DD}$ at ac ground, $R$ connects $V_{REF}$ to ground. The transistor (drain at $V_{REF}$, source grounded) is saturated, since $V_{DS}=V_{REF}>V_{GS}$ for any divider ratio. Its model is a controlled current $g_mv_{gs}$ from drain to source in parallel with $g_{ds}=1/r_{ds}$; the source is at ground, so $v_{gs}=v_g$. The divider $R_1$ (drain to gate) and $R_2$ (gate to ground) is a series path of $R_1+R_2$ from $V_{REF}$ to ground.
+With $V_{DD}$ at ac ground, $R$ connects $V_{REF}$ to ground. For an enhancement NMOS ($V_T>0$) conducting in steady state ($V_{GS}>V_T$), the transistor (drain at $V_{REF}$, source grounded) is saturated, since $V_{DS}=V_{REF}=(1+R_1/R_2)V_{GS}>V_{GS}>V_{GS}-V_T$ for any positive divider resistors $R_1,R_2$. Its low-frequency small-signal model is a controlled current $g_mv_{gs}$ from drain to source in parallel with $g_{ds}=1/r_{ds}$; the source is grounded, so $v_{gs}=v_g$ and $v_{bs}=0$ (no body effect). The divider $R_1$ (drain to gate) and $R_2$ (gate to ground) forms a series path of $R_1+R_2$ from $V_{REF}$ to ground.
 
 ### Step 2 — Gate voltage and test current
 
@@ -22,18 +22,24 @@ $$
 
 ### Step 3 — Output resistance
 
-The first three terms belong to the transistor–divider combination. Multiplying its conductance by $R_1+R_2$,
+The first three terms belong to the transistor–divider combination, whose small-signal conductance over the common denominator $R_1+R_2$ is
 
 $$
-r_{out}=R\,\Big\|\,\frac{R_1+R_2}{1+g_mR_2+g_{ds}(R_1+R_2)} .
+g_{td}=g_m\frac{R_2}{R_1+R_2}+g_{ds}+\frac{1}{R_1+R_2}=\frac{1+g_mR_2+g_{ds}(R_1+R_2)}{R_1+R_2} .
+$$
+
+Taking the reciprocal gives the resistance of the transistor–divider branch, and combining it in parallel with the fourth branch $R$ (conductance $1/R$) yields
+
+$$
+r_{out}=\frac{v_{out}}{i_t}=\frac{1}{1/R+g_{td}}=R\,\Big\|\,\frac{R_1+R_2}{1+g_mR_2+g_{ds}(R_1+R_2)} .
 $$
 
 ### Step 4 — Usual approximation
 
-For $g_mR_2\gg1$ and $g_{ds}\ll g_mR_2/(R_1+R_2)$ (large $r_{ds}$), the denominator reduces to $g_mR_2$:
+For $g_mR_2\gg1$ and $g_{ds}\ll g_mR_2/(R_1+R_2)$ (i.e., $r_{ds}\gg (1/g_m)(1+R_1/R_2)$), the denominator of the second branch reduces to $g_mR_2$. Because $R$ is usually also much larger than this branch resistance ($R\gg (1/g_m)(1+R_1/R_2)$), its parallel contribution is negligible:
 
 $$
-r_{out}\approx\frac{R_1+R_2}{g_mR_2}=\frac1{g_m}\left(1+\frac{R_1}{R_2}\right)=\frac1{g_m}\frac{V_{REF}}{V_{GS}} ,
+r_{out}\approx R\,\Big\|\,\frac{R_1+R_2}{g_mR_2}\approx\frac{R_1+R_2}{g_mR_2}=\frac1{g_m}\left(1+\frac{R_1}{R_2}\right)=\frac1{g_m}\frac{V_{REF}}{V_{GS}} ,
 $$
 
-since the same divider sets $V_{REF}=V_{GS}(1+R_1/R_2)$. The circuit behaves as a diode-connected transistor, of resistance $1/g_m$, scaled up by the same factor as the voltage. $R$ is usually much larger than this and its parallel contribution is negligible.
+since the same divider sets $V_{REF}=V_{GS}(1+R_1/R_2)$ at dc (with zero gate current). The circuit behaves as a diode-connected transistor, of resistance $1/g_m$, scaled up by the same factor as the voltage.
