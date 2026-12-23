@@ -34,7 +34,7 @@ $$
 
 so $W/L$ should be as small as possible. At a given area, $W/L=W^2/(WL)$, so the smallest ratio uses the smallest width and the full area: again $W=0.6\ \mu$m and $L=8.33\ \mu$m, giving $W/L=0.072$.
 
-Both mechanisms lead to the same long, narrow device, each using its full 5-µm² share. Compared with a square $1.58\times1.58\ \mu$m device of the same area, the flicker noise drops by $(8.33/1.58)^2=27.8$ and the thermal noise by $\sqrt{1/0.072}=3.73$ (both in power).
+Both mechanisms lead to the same long, narrow device, each using its full 5-µm² share. Compared with a square $2.236\times2.236\ \mu$m ($\sqrt{5}\ \mu$m) device of the same area, the flicker noise drops by $(8.333/2.236)^2=13.9$ and the thermal noise by $\sqrt{1/0.072}=3.73$ (both in power).
 
 ### Step 4 — Cost of the design
 
@@ -68,8 +68,8 @@ All three geometries have $WL=5\ \mu\mathrm m^2$:
 
 | $W/L$ (µm/µm) | $V_{GS}$ (V) | $g_m$ (µS) | Flicker $\overline{i_o^2}/\Delta f$ at 10 Hz, SPICE (A²/Hz) | Hand $2\cdot\dfrac{2k'IK_f}{C_{ox}L^2f}$ | Thermal $\overline{i_o^2}/\Delta f$, SPICE (A²/Hz) | Hand $2\cdot4kT\tfrac23g_m$ |
 |---|---|---|---|---|---|---|
-| 0.6/8.33 | 1.80 | 16.7 | $7.75\times10^{-21}$ | $7.78\times10^{-21}$ | $3.70\times10^{-25}$ | $3.70\times10^{-25}$ |
-| 1.58/1.58 | 0.92 | 62.2 | $2.15\times10^{-19}$ | $2.16\times10^{-19}$ | $1.38\times10^{-24}$ | $1.38\times10^{-24}$ |
+| 0.6/8.33 | 1.80 | 16.7 | $7.75\times10^{-21}$ | $7.77\times10^{-21}$ | $3.70\times10^{-25}$ | $3.70\times10^{-25}$ |
+| 2.236/2.236 | 0.92 | 62.2 | $1.08\times10^{-19}$ | $1.08\times10^{-19}$ | $1.38\times10^{-24}$ | $1.38\times10^{-24}$ |
 | 8.33/0.6 | 0.69 | 232 | $1.50\times10^{-18}$ | $1.50\times10^{-18}$ | $5.13\times10^{-24}$ | $5.13\times10^{-24}$ |
 
-The ratios follow the predictions: the flicker noise of the square device is 27.8 times that of the long device, $(8.33/1.58)^2$, and its thermal noise is 3.73 times larger, $\sqrt{1/0.072}$. The short, wide device is the worst in both cases. The chosen design, $W=0.6\ \mu$m and $L=8.33\ \mu$m for both transistors, gives the lowest output noise in both regimes.
+The ratios follow the predictions: the flicker noise of the square device is 13.9 times that of the long device, $(8.333/2.236)^2$, and its thermal noise is 3.73 times larger, $\sqrt{1/0.072}$. The short, wide device is the worst in both cases. The chosen design, $W=0.6\ \mu$m and $L=8.33\ \mu$m for both transistors, gives the lowest output noise in both regimes.

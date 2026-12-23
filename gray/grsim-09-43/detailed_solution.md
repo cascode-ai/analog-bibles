@@ -10,15 +10,31 @@ $$
 \mathscr{R}_0=g_{m1}R_1\,g_{m6}R_2\approx4.3\times10^{4},\qquad f_{p1}\approx\frac{1}{2\pi g_{m6}R_2R_1C_c}\approx72\ \mathrm{Hz},\qquad f_u\approx\frac{g_{m1}}{2\pi C_c}=3.1\ \mathrm{MHz}.
 $$
 
-Between $f_{p1}$ and $f_u$ the magnitude falls as $f_u/f$: about 3100 at 1 kHz and 31 at 100 kHz, with a phase near −90°. $M_9$ cancels the right-half-plane zero, so beyond $f_u$ only the non-dominant poles add phase lag. These come from the output node (loaded by $C_c$ and the gate-drain capacitances), the mirror node of $M_3$–$M_4$, and $M_9$'s channel capacitance with its resistance.
+Between $f_{p1}$ and $f_u$ the magnitude falls as $f_u/f$: about 3100 at 1 kHz and 31 at 100 kHz, with a phase near −90°. $M_9$ cancels the right-half-plane zero, so beyond $f_u$ only the non-dominant poles add phase lag. These come from the second-stage / output pole (set by $g_{m6}$ with $C_c$, $C_{gs6}$, and the output-node capacitances including $M_1$'s gate loading), the current-mirror node of $M_3$–$M_4$, the differential-pair tail node, and $M_9$'s channel capacitance with its resistance.
 
 ### Step 2 — The two injections
 
-A deck of the op amp of [Fig. 1] is used (level-1 models with effective dimensions, $\lambda_n=0.031$, $\lambda_p=0.0156\ \mathrm{V^{-1}}$, body effect, overlap capacitances; no junction areas are specified, so only gate and overlap capacitances are present). $M_9$ is 4/10.3 µm (effective) with its gate at +5 V, giving 5.13 kΩ. The input (gate of $M_2$) is grounded for ac.
+A self-contained level-1 deck of the op amp of [Fig. 1] is used with effective lengths ($L_{\text{eff}} = 6.4\ \mu\mathrm{m}$, $\lambda_n = 0.2/6.4 = 0.03125\ \mathrm{V^{-1}}$, $\lambda_p = 0.1/6.4 = 0.015625\ \mathrm{V^{-1}}$, body-effect parameters $\gamma_n = 0.21\ \mathrm{V^{1/2}}$, $2\phi_{fn} = 0.58\ \mathrm{V}$ from $N_A = 10^{15}\ \mathrm{cm^{-3}}$ and $\gamma_p = 0.67\ \mathrm{V^{1/2}}$, $2\phi_{fp} = 0.70\ \mathrm{V}$ from $N_D = 10^{16}\ \mathrm{cm^{-3}}$, and gate-overlap capacitances $0.35\ \mathrm{fF/\mu m}$; no junction areas or junction capacitance parameters are specified, so only gate and overlap capacitances are present). $M_9$ is sized from $R_Z = 1/g_{m6,\text{hand}} \approx 5.15\ \mathrm{k\Omega}$ at $W/L_{\text{eff}} = 4/10.3\ \mu\mathrm{m}$ with its gate at +5 V, giving 5.13 kΩ in simulation. The input (gate of $M_2$) is grounded for ac.
 
 ```spice
 * grsim-09-43 injections at X (return side o, driven side inp = gate of M1)
-.include oa.inc
+.model nm nmos level=1 kp=60.4u vto=0.7 lambda=0.03125 gamma=0.21 phi=0.58 tox=40n
++ cgso=0.35n cgdo=0.35n
+.model pm pmos level=1 kp=30.2u vto=-0.7 lambda=0.015625 gamma=0.67 phi=0.70 tox=40n
++ cgso=0.35n cgdo=0.35n
+VDD vdd 0 5
+VSS vss 0 -5
+IB g8 vss 20u
+M8 g8 g8 vdd vdd pm w=100u l=6.4u
+M5 s g8 vdd vdd pm w=100u l=6.4u
+M7 o g8 vdd vdd pm w=100u l=6.4u
+M1 d1 inp s vdd pm w=100u l=6.4u
+M2 d2 inn s vdd pm w=100u l=6.4u
+M3 d1 d1 vss vss nm w=50u l=6.4u
+M4 d2 d1 vss vss nm w=50u l=6.4u
+M6 o d2 vss vss nm w=100u l=6.4u
+M9 d2 vdd z vss nm w=4u l=10.3u
+CC z o 5p
 Vin inn 0 dc 0
 Vt inp o dc 0 ac 0
 It 0 o dc 0 ac 1
@@ -63,4 +79,4 @@ At 1 kHz and 100 kHz, $|\mathscr{R}'_i|\gg|\mathscr{R}'_v|$, so $\mathscr{R}\app
 | Frequency of −180° | tens of MHz | 120 MHz |
 | Gain margin | a few tens of dB | 36.5 dB |
 
-The return ratio behaves like a single-pole system up to and well beyond its unity-gain frequency. The phase stays within 6° of −90° from 1 kHz to 3 MHz, which gives a large phase margin. The somewhat higher simulated gain and $f_u$ come from the level-1 currents, which exceed nominal by a few percent. The phase lag at 10 MHz is modest (−106°) for two reasons: without junction areas the non-dominant poles lie well above 10 MHz (the phase reaches −180° only at 120 MHz), and $M_9$'s resistance (5.13 kΩ) slightly exceeds $1/g_{m6}$ (4.65 kΩ in the simulation), which moves the compensation zero into the left half-plane, where it adds a little phase lead. Including drain junction capacitances would lower the non-dominant poles and reduce both margins somewhat.
+The return ratio behaves like a single-pole system up to and well beyond its unity-gain frequency. The phase stays within 6° of −90° from 1 kHz to 3 MHz, which gives a large phase margin. The somewhat higher simulated gain and $f_u$ come from the level-1 currents, which exceed nominal by a few percent. (Note: the tabulated $5.36\times10^{4}$ / 94.6 dB is read at the 10-Hz sweep start; in the $f\to0$ dc limit $\mathscr{R}_0 = 5.43\times10^{4}$ / 94.7 dB with a true −3-dB pole at 59.5 Hz, and interpolating the −180° crossing between the 100-pts/dec grid points gives 119.3 MHz and GM = 36.4 dB vs. 120 MHz / 36.5 dB on the grid.) The phase lag at 10 MHz is modest (−106°) for two reasons: without junction areas the non-dominant poles lie well above 10 MHz (the phase reaches −180° only at 120 MHz), and $M_9$'s resistance (5.13 kΩ) slightly exceeds $1/g_{m6}$ (4.65 kΩ in the simulation), which moves the compensation zero into the left half-plane (near −45 MHz), where it adds phase lead. Retuning $M_9$ to the simulated $1/g_{m6} = 4.65\ \mathrm{k\Omega}$ ($W/L_{\text{eff}} = 4/9.35\ \mu\mathrm{m}$) changes 10 MHz to $0.305\angle{-114.2^\circ}$, $\mathrm{PM} = 81.9^\circ$, and −180° to 65 MHz ($\mathrm{GM} = 31.8\ \mathrm{dB}$); including typical drain/source junction capacitances (e.g., 2–9 µm diffusion length) lowers the non-dominant poles further, moving 10-MHz phase to −113° to −126°, −180° to 30–56 MHz, and GM to 24–31 dB.

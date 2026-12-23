@@ -67,7 +67,7 @@ $$
 
 ### 第 6 步 — SPICE 验证
 
-采用 level-1 模型：$K_P=194$ 和 $64.7\ \mu$A/V²，$V_{TO}=0.6$ 和 $-0.8$ V，LD $=0.14\ \mu$m（使 $L-2\mathrm{LD}=L_{\text{eff}}=0.72\ \mu$m，把 $X_d$ 一并计入），$\lambda_n=0.0278$、$\lambda_p=0.0556\ \mathrm{V^{-1}}$，$t_{ox}=80$ Å。ngspice-46 的 level-1 闪烁噪声项等于 $\mathrm{KF}\,g_m^2/(C_{ox}WL_{\text{eff}}f)$（通过扫描几何尺寸验证），因此两种器件都取 KF $=K_f=3\times10^{-24}$、AF $=1$ 即再现题给模型；若用经典形式 $\mathrm{KF}\,I_D/(C_{ox}L_{\text{eff}}^2f)$，等效值应为 $2k'K_f$。$M_9$ 取 $W/L=7.25/1$，使其导通电阻等于 $1/g_{m6}$。输出经 1-TH 电感接回 $M_1$ 栅极，该栅极再经 1-GF 电容接地。这样只建立直流偏置，在噪声频率上不影响环路。对于 PMOS 输入对且电流镜二极管位于 $M_1$ 一侧的结构，$M_1$ 栅极是反相输入端，因此信号源驱动 $M_2$ 栅极。
+采用 level-1 模型：$K_P=194$ 和 $64.7\ \mu$A/V²，$V_{TO}=0.6$ 和 $-0.8$ V，LD $=0.14\ \mu$m（使 $L-2\mathrm{LD}=L_{\text{eff}}=0.72\ \mu$m，把 $X_d$ 一并计入），$\lambda_n=0.0278$、$\lambda_p=0.0556\ \mathrm{V^{-1}}$，$t_{ox}=80$ Å。ngspice-46 的 level-1 默认闪烁噪声项（`nlev=2`）等于 $\mathrm{KF}\,g_m^2/(C_{ox}WL_{\text{eff}}f^{\mathrm{AF}})$（通过扫描几何尺寸验证），因此两种器件都取 KF $=K_f=3\times10^{-24}$、AF $=1$ 即再现题给模型；只有在采用经典 SPICE2/3 形式 $\mathrm{KF}\,I_D^{\mathrm{AF}}/(C_{ox}L_{\text{eff}}^2f)$（ngspice 中需显式设置 `nlev=0`）时，AF $=1$ 才对应 KF $=2k'K_f$（n 管 $\approx 1.16\times10^{-27}$，p 管 $\approx 3.9\times10^{-28}$）。$M_9$ 取 $W/L=7.25/1$，使其导通电阻等于 $1/g_{m6}$。输出经 1-TH 电感接回 $M_1$ 栅极，该栅极再经 1-GF 电容接地。这样只建立直流偏置，在噪声频率上不影响环路。对于 PMOS 输入对且电流镜二极管位于 $M_1$ 一侧的结构，$M_1$ 栅极是反相输入端，因此信号源驱动 $M_2$ 栅极。
 
 ```spice
 * grsim-11-26 CMOS op amp input noise

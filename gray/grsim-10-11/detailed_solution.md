@@ -60,11 +60,13 @@ Q8 w g7 0 qn
 Q7 g7 g7 0 qn
 RB vcc g7 43.95k
 Vo o 0 1.556
+.op
 .dc Ii 10u 1m 10u
+.print dc -i(Vo)
 .end
 ```
 
-The output is held at $2V_{BE}=1.556$ V by `Vo`, whose current is $I_o$.
+The output is held at $2V_{BE}=1.556$ V by `Vo`, whose outgoing current `-i(Vo)` is $I_o$.
 
 | $I_i$ (µA) | 10 | 30 | 100 | 300 | 1000 |
 |---|---|---|---|---|---|

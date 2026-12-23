@@ -1,4 +1,7 @@
 * Translinear circuit for Io = Ii^(3/2)/sqrt(IB): input stack Q1-Q3, follower Q4 with sink IB, output Q5 over diode Q6
+.options temp=28.57 tnom=28.57
+.model qn npn is=1e-17 bf=100
+* for the last case: .model qn npn is=1e-17 bf=100 rb=200 re=2
 VCC vcc 0 5
 Ii vcc x 100u
 Q1 x x n2 qn
@@ -10,6 +13,8 @@ Q6 n6 n6 0 qn
 Q8 w g7 0 qn
 Q7 g7 g7 0 qn
 RB vcc g7 43.95k
-Vo o 0 {2*VBE}
-.model qn npn is=1e-17 bf=100
+Vo o 0 1.556
+.op
+.dc Ii 10u 1m 10u
+.print dc -i(Vo)
 .end
