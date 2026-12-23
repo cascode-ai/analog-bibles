@@ -33,7 +33,7 @@ $$
 
 $$
 \begin{aligned}
-\text{inside a group of four }(b_2b_3:\ 00\to01\to10\to11):&\quad 15/16\ \mathrm{LSB},\quad \mathrm{DNL}=-0.0625\ \mathrm{LSB},\\
+\text{每组四个码字内 }(b_2b_3:\ 00\to01\to10\to11):&\quad 15/16\ \mathrm{LSB},\quad \mathrm{DNL}=-0.0625\ \mathrm{LSB},\\
 0011\to0100,\ 1011\to1100:&\quad (48-45)/16=3/16\ \mathrm{LSB},\quad \mathrm{DNL}=-0.8125\ \mathrm{LSB},\\
 0111\to1000:&\quad (128-93)/16=35/16\ \mathrm{LSB},\quad \mathrm{DNL}=+1.1875\ \mathrm{LSB}.
 \end{aligned}

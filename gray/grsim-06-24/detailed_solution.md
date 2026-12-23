@@ -4,9 +4,9 @@ For part (a), write the voltage of each node in the signal path relative to $-V_
 
 ### Step 1 — (a) Node voltages in the first stage
 
-Call the input transistors $M_1$ (threshold $V_{t1}$), the diode-connected mirror device $M_3$ (threshold $V_{t3}$), and the tail transistor $M_T$. All n-channel devices have overdrive $V_{ovn}$ and the p-channel sources $|V_{ovp}|$; a device is active when $|V_{DS}|\ge|V_{ov}|$.
+Call the input transistors $M_1$ (threshold $V_{t1}$), the diode-connected mirror device $M_3$ (threshold $V_{t3}$), and the tail transistor $M_T$. All n-channel devices have overdrive $V_{ovn}$ and the p-channel sources have overdrive magnitude $V_{ovp} = |V_{ovp}| \ge 0$; a device is active when $|V_{DS}| \ge |V_{ov}|$.
 
-The mirror diode sits at $-V_{SS}+V_{t3}+V_{ovn}$. The battery adds $V$, so each input drain sits at
+The diode-connected mirror device $M_3$ sits at $-V_{SS}+V_{t3}+V_{ovn}$. In dc balance, the second-stage n-channel transistor (source also at $-V_{SS}$, so its threshold equals $V_{t3}$, with overdrive $V_{ovn}$) holds the right mirror drain at the same voltage $-V_{SS}+V_{t3}+V_{ovn}$ (keeping the right mirror device active with $V_{DS} = V_{t3}+V_{ovn} \ge V_{ovn}$). Each battery adds $V$, so each input drain sits at
 
 $$
 V_{D1}=-V_{SS}+V_{t3}+V_{ovn}+V ,
@@ -29,7 +29,7 @@ $$
 V\le V_{DD}+V_{SS}-V_{t3}-V_{ovn}-|V_{ovp}| .
 $$
 
-At that largest $V$ the upper limit becomes $V_{DD}-|V_{ovp}|+V_{t1}$, above $V_{DD}$. The level shift therefore lets the first-stage drains sit high, so the input range can include the positive supply, while the mirror and the second-stage gate stay one $V_{GS}$ above $-V_{SS}$.
+At that largest $V$ the upper limit becomes $V_{DD}-|V_{ovp}|+V_{t1}$, which exceeds $V_{DD}$ for typical CMOS ($V_{t1} > |V_{ovp}|$). The level shift therefore lets the first-stage drains sit high, so the input range can include the positive supply, while the mirror and the second-stage gate stay one $V_{GS}$ above $-V_{SS}$.
 
 ### Step 3 — (a) Output swing
 
@@ -69,7 +69,7 @@ $$
 
 ### Step 6 — (b) Large-signal $I$–$V$ characteristic
 
-With the lower end at $-V_{SS}$, $M_2$'s gate-source voltage is $V-V_{GS1}=V-0.75$ V. It conducts once that exceeds $V_t$, i.e. for $V>1.35$ V. It is then saturated, since $V_{DS2}=V>V_{GS2}-V_t=V-1.35$ V, so
+With the lower end at $-V_{SS} = -1.65\ \mathrm{V}$, the positive terminal sits at $V_+ = -V_{SS} + V \in [-1.65,\ 0]\ \mathrm{V}$, well below $V_{DD} + V_t = 2.25\ \mathrm{V}$, so $M_1$ remains active throughout the sweep. $M_2$'s gate-source voltage is $V_{GS2} = V - V_{GS1} = V - 0.75\ \mathrm{V}$. It conducts once that exceeds $V_t$, i.e. for $V > 1.35\ \mathrm{V}$. It is then saturated, since $V_{DS2} = V > V_{GS2} - V_t = V - 1.35\ \mathrm{V}$, so
 
 $$
 I=\tfrac12\mu_nC_{ox}\left(\tfrac WL\right)_2(V-1.35\ \mathrm V)^2=100\ \mu\mathrm A\left(\frac{V-1.35\ \mathrm V}{0.15\ \mathrm V}\right)^2\quad(V>1.35\ \mathrm V),
@@ -97,4 +97,4 @@ VV  p vss 0
 | $I$, hand (µA) | 0 | 11.1 | 44.4 | 100 | 178 | 278 | 400 |
 | $I$, ngspice (µA) | 0 | 11.1 | 44.4 | 99.9 | 177.6 | 277.6 | 399.8 |
 
-The simulation gives a battery voltage of 1.5001 V at 100 µA and a slope resistance of 750 Ω there, meeting both specifications. Below about $V_{GS1}=0.75$ V the ideal $I_B$ pulls $M_1$'s source below $-V_{SS}$. A transistor current source would instead collapse in that region, which does not matter because $I$ is already zero.
+The simulation gives a battery voltage of 1.5001 V at 100 µA and a slope resistance of 750 Ω there, meeting both specifications. Below about $V_{GS1}=0.75$ V the ideal $I_B$ pulls $M_1$'s source below $-V_{SS}$ (clamped near $-V_{SS} - 0.6\ \mathrm{V} \approx -2.25\ \mathrm{V}$ by $M_1$'s source–bulk junction diode in SPICE for $V \lesssim 0.15\ \mathrm{V}$). A transistor current source would instead collapse in that region, which does not matter because $I$ is already zero.

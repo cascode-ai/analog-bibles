@@ -1,6 +1,6 @@
 # Detailed solution - A171
 
-The circuit is a folded cascode: M1 converts $v_{in}$ to a current, which is folded at node A (drains of M1, M2, M3 and source of M4) into the p-channel cascode M4; M2 and M3 supply the dc current, and M5–M6 form an n-channel cascode current sink. Compute $R_{out}$ as the resistance looking up into M4 in parallel with that looking down into M5–M6, then the gain as $-G_mR_{out}$, where $G_m$ is the fraction of $g_{m1}v_{in}$ that reaches the output.
+The circuit is a folded cascode: M1 converts $v_{in}$ to a current, which is folded at node A (drains of M1, M2, M3 and source of M4) into the p-channel cascode M4; M2 and M3 supply the dc current, and M5–M6 form an n-channel cascode current sink. Compute $R_{out}$ as the resistance looking up into M4 in parallel with that looking down into M5–M6, then the gain as $-G_mR_{out}$, where $G_m$ is the short-circuit transconductance (the portion of $g_{m1}$ whose current reaches the shorted output).
 
 ### Step 1 — Small-signal parameters
 
@@ -45,16 +45,16 @@ Keeping only the $g_mr_{ds}R$ terms ($4.52$ MΩ and $29.3$ MΩ) gives the usual 
 
 ### Step 4 — Voltage gain
 
-With the output shorted to ac ground, M1's current $g_{m1}v_{in}$ divides at node A between $R_A$ and the source of M4, whose resistance is about $1/(g_{m4}+g_{ds4})=3.1$ kΩ. Current division gives the short-circuit transconductance
+With the output shorted to ac ground ($v_{out}=0$) and body effect neglected, M1's current $g_{m1}v_{in}$ divides at node A between $R_A$ and the source of M4, whose small-signal resistance is $1/(g_{m4}+g_{ds4})=3.11$ kΩ. Current division gives the exact short-circuit transconductance
 
 $$
 G_m=g_{m1}\,\frac{g_{m4}+g_{ds4}}{g_{m4}+g_{ds4}+1/R_A}=0.958\,g_{m1}=449\ \mu\mathrm S ,
 $$
 
-and the open-circuit gain is
+and the open-circuit gain is (using unrounded intermediate values)
 
 $$
-A_v=\frac{v_{out}}{v_{in}}=-G_mR_{out}=-(449\ \mu\mathrm S)(4.13\ \mathrm{M\Omega})=-1.85\times10^3\ \mathrm{V/V}.
+A_v=\frac{v_{out}}{v_{in}}=-G_mR_{out}=-(449.5\ \mu\mathrm S)(4.126\ \mathrm{M\Omega})=-1855\ \mathrm{V/V}\approx -1.85\times10^3\ \mathrm{V/V}.
 $$
 
-The sign is negative: a rise of $v_{in}$ pulls more current out of node A, so less flows through M4 into the output. A full three-node analysis (nodes A, output, M5–M6) gives −1855, and the common shortcut $-g_{m1}R_{out}$ with the approximate $R_{out}=3.91$ MΩ gives −1836; the gain is therefore about $-1.85\times10^3$ V/V with $R_{out}\approx4.1$ MΩ.
+The sign is negative: a rise of $v_{in}$ pulls more current out of node A, so less flows through M4 into the output. Because both $G_m$ and $R_{out}$ are exact under the small-signal model, $-G_mR_{out}=-1855$ matches a full three-node analysis (nodes A, output, M5–M6) identically. The common shortcut $-g_{m1}R_{out}$ with the approximate $R_{out}=3.91$ MΩ gives −1836; the gain is therefore about $-1.85\times10^3$ V/V with $R_{out}\approx4.1$ MΩ.

@@ -26,13 +26,13 @@ $$\frac{W}{L} = \frac{6.48\ \mu\mathrm{m}}{0.5\ \mu\mathrm{m}} = 12.96 .$$
 
 With $\beta = \mu_nC_{ox}W/L$:
 
-$$\beta = (134\ \mu\mathrm{A/V^2})(12.96) = 1736.6\ \mu\mathrm{A/V^2} = 1.7366\ \mathrm{mA/V^2}.$$
+$$\beta = (134\ \mu\mathrm{A/V^2})(12.96) = 1736.64\ \mu\mathrm{A/V^2} = 1.73664\ \mathrm{mA/V^2}.$$
 
 At equilibrium each device carries $I_D = I_{SS}/2 = 0.5$ mA, so from $I_D = \tfrac12\beta V_{ov}^2$:
 
-$$V_{ov} = \sqrt{\frac{2I_D}{\beta}} = \sqrt{\frac{2(0.5\ \mathrm{mA})}{1.7366\ \mathrm{mA/V^2}}} = \sqrt{0.5758\ \mathrm{V^2}} = 0.759\ \mathrm{V},$$
+$$V_{ov} = \sqrt{\frac{2I_D}{\beta}} = \sqrt{\frac{2(0.5\ \mathrm{mA})}{1.73664\ \mathrm{mA/V^2}}} = \sqrt{0.5758\ \mathrm{V^2}} = 0.7588\ \mathrm{V} \approx 0.759\ \mathrm{V},$$
 
-$$g_m = \beta V_{ov} = (1.7366\ \mathrm{mA/V^2})(0.759\ \mathrm{V}) = 1.318\ \mathrm{mS}$$
+$$g_m = \beta V_{ov} = (1.73664\ \mathrm{mA/V^2})(0.7588\ \mathrm{V}) = 1.318\ \mathrm{mS}$$
 
 (equivalently $g_m = 2I_D/V_{ov} = 1\ \mathrm{mA}/0.759\ \mathrm{V}$). Since $I_{SS} = 2I_D = \beta V_{ov}^2$, $I_{SS}/\beta = V_{ov}^2$.
 
@@ -89,9 +89,9 @@ V_m &= \sqrt{0.32}\,V_{ov} = 0.566\,V_{ov}.
 \end{aligned}
 $$
 
-With $V_{ov} = 0.759$ V:
+With $V_{ov} = 0.7588$ V:
 
-$$V_m = 0.566\times0.759\ \mathrm{V} = 0.429\ \mathrm{V}.$$
+$$V_m = \sqrt{0.32}\times0.7588\ \mathrm{V} = 0.429\ \mathrm{V}.$$
 
 ### Step 7 — Refinement with the exact characteristic, and checks
 
@@ -106,16 +106,16 @@ A numerical Fourier analysis of the exact characteristic $\Delta I = g_m\Delta V
 |---|---|---|
 | 0.40 | 0.500 % | 0.514 % |
 | 0.50 | 0.781 % | 0.816 % |
-| 0.551 | 0.948 % | 1.000 % |
-| 0.566 | 1.000 % | 1.060 % |
+| 0.5507 | 0.948 % | 1.000 % |
+| 0.5657 ($\sqrt{0.32}$) | 1.000 % | 1.058 % |
 
-So the exact 1 % point is at $V_m/V_{ov} = 0.551$:
+So the exact 1 % point is at $V_m/V_{ov} = 0.5507$:
 
-$$V_m = 0.551\times0.759\ \mathrm{V} = 0.418\ \mathrm{V},$$
+$$V_m = 0.5507\times0.7588\ \mathrm{V} = 0.418\ \mathrm{V},$$
 
 and the simple formula is accurate to about 3 %.
 
-**Checks.** $V_m = 0.42$ V is well below $\sqrt2\,V_{ov} = 1.07$ V, so no device turns off and the Step 3 expression holds over the whole cycle. The 5-mV offset would add a tiny even-order component, ignored since the pair is otherwise symmetric.
+**Checks.** $V_m = 0.42$ V is well below $\sqrt2\,V_{ov} = 1.07$ V, so no device turns off and the Step 3 expression holds over the whole cycle. Including the 5-mV threshold offset adds only a tiny second-harmonic component ($\mathrm{HD_2} \approx 3V_{OS}V_m/(16V_{ov}^2) \approx 0.07\%$), which increases the 1 % THD in quadrature by less than 0.003 % (shifting $V_m$ by about 0.5 mV) and is therefore negligible.
 
 ### Result
 

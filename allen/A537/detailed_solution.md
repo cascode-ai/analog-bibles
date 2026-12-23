@@ -4,7 +4,7 @@ An error in the first-stage DAC reference does not move the stage-1 decisions, w
 
 ### Step 1 — Residue with the DAC error
 
-Stage 1 is ideal, so subrange $m=b_0b_1=0,\dots,3$ covers $mV_{REF}/4$ to $(m+1)V_{REF}/4$. The DAC outputs
+The stage-1 ADC is ideal, so subrange $m = 2b_0 + b_1 \in \{0,1,2,3\}$ covers $mV_{REF}/4 \le v_{in}(1) < (m+1)V_{REF}/4$. The stage-1 DAC outputs
 
 $$
 v_{out}(1)=\frac m4\left(V_{REF}\pm\Delta V_{REF}\right)
@@ -26,7 +26,7 @@ $$
 \Delta v_{in}(1)=\pm\frac{m\,\Delta V_{REF}}4 .
 $$
 
-The stage-1 transitions are unaffected. The shift is zero for $m=0$ and largest for $m=3$:
+The stage-1 transitions at $mV_{REF}/4$ ($m=1,2,3$) are unaffected as long as each shifted stage-2 transition stays inside its own subrange (i.e., $|\Delta v_{in}(1)| < V_{REF}/16 = 1\ \text{LSB}$, which is satisfied under the $\pm0.5\ \text{LSB}$ INL bound below, so no codes are missing). The shift is zero for $m=0$ and largest for $m=3$:
 
 $$
 \Delta v_{in,max}=\frac{3\,\Delta V_{REF}}4=\frac{3\,\Delta V_{REF}/4}{V_{REF}/16}\ \text{LSB}=12\,\frac{\Delta V_{REF}}{V_{REF}}\ \text{LSB}.

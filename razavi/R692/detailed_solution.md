@@ -17,11 +17,11 @@ The well and substrate contacts (n+ in n-well, p+ in p-substrate) are not juncti
 
 ### Step 2 — Nominal small-signal gain
 
-With $\lambda = 0$: $M_1$ has $v_{gs1} = v_{in} - v_S$ and, since its bulk is the grounded substrate, $v_{bs1} = -v_S$; $R_S$ runs from S to ground; the diode-connected $M_2$ is a resistance $1/g_{m2}$ from out to ac ground, with no body effect (source and bulk at $V_{DD}$).
+Assume both $M_1$ and $M_2$ operate in saturation with $\lambda = 0$. Then $M_1$ has $v_{gs1} = v_{in} - v_S$ and, since its bulk is the grounded substrate, $v_{bs1} = -v_S$; $R_S$ runs from S to ground; the diode-connected $M_2$ acts as a resistance $1/g_{m2}$ from out to ac ground, with no body effect (source and bulk at $V_{DD}$). The small-signal diagram below also draws the fault spreading resistance $R_{sub}$ in parallel with $R_S$: in the nominal circuit $R_{sub}$ is absent ($R_{sub} \to \infty$), and it is introduced in Step 3(a) when $M_1$'s source junction spikes.
 
 <!-- diagram: diagram-01.cir -->
 
-The drain current $i_d$ flows through $R_S$, so $v_S = i_dR_S$ and
+In the nominal circuit ($R_{sub} \to \infty$), the drain current $i_d$ flows through $R_S$, so $v_S = i_dR_S$ and
 
 $$i_d = g_{m1}(v_{in} - v_S) + g_{mb1}(-v_S) = g_{m1}v_{in} - (g_{m1} + g_{mb1})R_S\,i_d \quad\Longrightarrow\quad i_d = \frac{g_{m1}}{1 + (g_{m1} + g_{mb1})R_S}\,v_{in}.$$
 
@@ -33,15 +33,19 @@ $$A_{v,\text{nom}} = \frac{v_{out}}{v_{in}} = -\frac{g_{m1}}{g_{m2}\big[1 + (g_{
 
 ### Step 3 — Effect of each possible spike
 
-**(a) Source junction of $M_1$ spiked.** The source of $M_1$ is shorted to the grounded substrate: a small resistance $R_{sub}$ from S to ground appears in parallel with $R_S$. With $R_{sub} \ll R_S$, $v_S = 0$ (so also $v_{bs1} = 0$), and Step 2 gives
+**(a) Source junction of $M_1$ spiked.** The source of $M_1$ is shorted to the grounded substrate: a small spreading resistance $R_{sub}$ from S to ground appears in parallel with $R_S$, replacing $R_S$ in Step 2 by $R_{\text{eff}} = R_S \parallel R_{sub} < R_S$:
 
-$$i_d = g_{m1}v_{in}, \qquad A_v = -\frac{g_{m1}}{g_{m2}} ,$$
+$$A_v = -\frac{g_{m1}}{g_{m2}\big[1 + (g_{m1} + g_{mb1})(R_S \parallel R_{sub})\big]}.$$
 
-larger than nominal by the factor
+Even for a non-negligible finite $R_{sub}$, reducing the effective source resistance from $R_S$ to $R_S \parallel R_{sub}$ already lowers degeneration and increases $|A_v|$. When $R_{sub} \ll R_S$ and $R_{sub} \ll 1/(g_{m1} + g_{mb1})$, $v_S \approx 0$ (so also $v_{bs1} \approx 0$), and Step 2 gives
 
-$$\frac{|A_v|}{|A_{v,\text{nom}}|} = 1 + (g_{m1} + g_{mb1})R_S > 1 .$$
+$$i_d \approx g_{m1}v_{in}, \qquad A_v \approx -\frac{g_{m1}}{g_{m2}} ,$$
 
-For example, with $g_{m1}R_S = 1$ the gain roughly doubles. The DC current also rises, but with a diode-connected load $g_{m1}/g_{m2} = \sqrt{\mu_n(W/L)_1/[\mu_p(W/L)_2]}$ does not depend on the bias current, so the gain is higher regardless of the new bias point. **This matches the symptom.**
+larger in magnitude than nominal by the factor
+
+$$\frac{|A_v|}{|A_{v,\text{nom}}|} \approx 1 + (g_{m1,\text{nom}} + g_{mb1,\text{nom}})R_S > 1 ,$$
+
+where $g_{m1,\text{nom}}$ and $g_{mb1,\text{nom}}$ are evaluated at the nominal bias point. For example, with $g_{m1,\text{nom}}R_S = 1$ the gain roughly doubles. Bypassing $R_S$ also lowers $V_S$ toward ground, raising $V_{GS1}$, removing body effect on $V_{TH1}$, and increasing the DC current $I_D$ (which pulls $V_{out}$ down); as long as $M_1$ remains in saturation ($V_{out} \ge V_{in} - V_{TH1}$; diode-connected $M_2$ stays in saturation whenever it conducts), the square-law ratio $g_{m1}/g_{m2} = \sqrt{\mu_n(W/L)_1/[\mu_p(W/L)_2]}$ is independent of $I_D$, so $g_{m1}/g_{m2}$ is unchanged at the new bias point and the gain magnitude is strictly higher. **This matches the symptom.**
 
 The other three do not:
 

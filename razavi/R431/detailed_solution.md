@@ -4,15 +4,15 @@
 
 ### Step 1 — The fixed voltages
 
-Each branch carries 0.5 mA; all devices have $W/L = 200$, and $\gamma = 0$:
+With $\lambda = 0$ and matched devices, the PMOS current mirror forces each branch to carry $I_D = I_{SS}/2 = 0.5$ mA. All transistors have $W/L = 100/0.5 = 200$, and $\gamma = 0$:
 
-$$V_{OD} = \sqrt{\frac{2(0.5\ \mathrm{mA})}{(134\ \mu\mathrm{A/V^2})(200)}} = 0.193\ \mathrm{V},\qquad V_{GS1\text{–}4} = 0.7 + 0.193 = 0.893\ \mathrm{V}.$$
+$$V_{OD} = \sqrt{\frac{2I_D}{\mu_n C_{ox}(W/L)}} = \sqrt{\frac{2(0.5\ \mathrm{mA})}{(134\ \mu\mathrm{A/V^2})(200)}} = 0.193\ \mathrm{V},\qquad V_{GS1\text{–}4} = V_{TH} + V_{OD} = 0.7 + 0.193 = 0.893\ \mathrm{V}.$$
 
 The drain of $M_2$ (source of the cascode $M_4$) is pinned at
 
 $$V_{D2} = V_{b1} - V_{GS4} = 1.7 - 0.893 = 0.807\ \mathrm{V},$$
 
-regardless of $V_{out}$. For the PMOS devices, $|V_{OD}| = \sqrt{2(0.5\ \mathrm{mA})/((38.4\ \mu\mathrm{A/V^2})(200))} = 0.361$ V.
+regardless of $V_{out}$. For the PMOS devices, $|V_{OD}| = \sqrt{2I_D/(\mu_p C_{ox}\,W/L)} = \sqrt{2(0.5\ \mathrm{mA})/((38.4\ \mu\mathrm{A/V^2})(200))} = 0.361$ V and $|V_{GS5\text{–}8}| = |V_{THp}| + |V_{OD}| = 0.8 + 0.361 = 1.161$ V.
 
 ### Step 2 — Lower limit: $M_4$
 
@@ -31,17 +31,17 @@ V_{out} &\le 1.507\ \mathrm{V}.
 \end{aligned}
 $$
 
-$M_1$ gives the same limit (gate at $V_{in} \approx V_{out}$, drain at $V_{b1} - V_{GS3} = 0.807$ V). Symbolically, $V_{out,max} = V_{b1} - V_{GS4} + V_{TH2}$.
+$M_1$ gives the same limit (gate at $V_{in} \approx V_{out}$, drain at $V_{b1} - V_{GS3} = 0.807$ V). Symbolically, $V_{out,max} = V_{b1} - V_{GS4} + V_{TH2} = V_{b1} - V_{OD4}$ (since $\gamma = 0$ gives $V_{TH2} = V_{TH4}$).
 
 ### Step 4 — The other devices do not bind
 
-- **PMOS side.** With $V_{b2}$ chosen properly, the low-voltage cascode $M_8$/$M_6$ stays saturated up to $V_{out} = V_{DD} - |V_{OD8}| - |V_{OD6}| = 3 - 0.361 - 0.361 = 2.28$ V, well above 1.51 V.
-- **Tail.** $V_P = V_{out} - V_{GS2} \ge 1.0 - 0.893 = 0.107$ V stays above ground over the whole range.
-- **$M_3$:** its drain is at $V_X = V_{DD} - |V_{GS7}| = 1.84$ V, above $V_{b1} - V_{TH} = 1.0$ V. ✓
+- **PMOS side.** Node $X$ is at $V_X = V_{DD} - |V_{GS7}| = 3 - 1.161 = 1.84$ V. Keeping $M_5$ and $M_7$/$M_8$ saturated requires $V_X - |V_{TH5}| \le V_{b2} \le V_{DD} - |V_{OD7}| - |V_{GS5}|$, i.e. $1.04\ \mathrm{V} \le V_{b2} \le 1.48\ \mathrm{V}$. With $V_{b2}$ chosen at the optimal value ($1.48$ V), the low-voltage cascode $M_8$/$M_6$ stays saturated up to $V_{out} = V_{DD} - |V_{OD8}| - |V_{OD6}| = 3 - 0.361 - 0.361 = 2.28$ V (and even at the lowest valid $V_{b2} = 1.04$ V, $M_6$ allows up to $V_X = 1.84$ V), well above 1.51 V.
+- **Tail.** The tail node (common source of $M_1$ and $M_2$) sits at $V_P = V_{out} - V_{GS2} \ge 1.0 - 0.893 = 0.107$ V, staying above ground over the whole range.
+- **$M_3$:** its drain is at $V_X = 1.84$ V, above $V_{b1} - V_{TH3} = 1.0$ V. ✓
 
 ### Step 5 — Swing
 
-$$\text{swing} = 1.507 - 1.0 \approx 0.51\ \mathrm{V}.$$
+$$\text{swing} = 1.507 - 1.0 = 0.507\ \mathrm{V} \approx 0.51\ \mathrm{V}.$$
 
 $V_{out,max} - V_{out,min} = (V_{b1} - V_{GS4} + V_{TH}) - (V_{b1} - V_{TH}) = V_{TH} - V_{OD4} = 0.7 - 0.193$ V, independent of $V_{b1}$: moving $V_{b1}$ only shifts the window. Raising $V_{out}$ pushes the input pair toward triode, lowering it pushes $M_4$ there, so the telescopic cascode makes a poor unity-gain buffer even though its open-loop range is much wider.
 

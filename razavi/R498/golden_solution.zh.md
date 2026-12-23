@@ -1,6 +1,10 @@
-极点 ≈ 8.7×10⁵ rad/s（输入节点）、≈ 3.5×10⁸ rad/s（输出节点 Y，现在主要由 0.5 pF 负载决定）和 ≈ 1.1×10¹⁰ rad/s（$M_1$ 的漏极）。环路增益（loop gain）≈ 1.2×10⁵，因此环路不稳定（PM ≈ −32°）。
-- 小信号参数与无负载时相同：$g_{m1}$ = 5.18 mS，$r_{O1}$ = 10 kΩ，$g_{m2}$ = 2.77 mS，$r_{O2}$ = 5 kΩ，$g_{m3}$ = 0.164 mS，$r_{O3}$ = 1 MΩ，$T_0 = g_{m3}r_{O3}g_{m1}r_{O1}g_{m2}r_{O2} \approx 1.17\times10^5$。电容：$C_{GS1}$ = 84，$C_{GD1}$ = 20，$C_{GS2}$ = 79，$C_{GD2}$ = 15，$C_{GS3}$ = 8.4，$C_{GD3}$ = 2 fF。
-- 输入节点 A：$1/\{r_{O3}[C_{GS1} + (1 + g_{m1}r_{O1})C_{GD1} + C_{GD3}]\}$ ≈ 1/(1 MΩ × 1.14 pF) ≈ 8.8×10⁵ rad/s（不变）。
-- 输出节点 Y：$1/[r_{O2}(C_L + C_{GD2} + C_{GS3} + C_{GD3})]$ = 1/(5 kΩ × 0.525 pF) ≈ 3.8×10⁸ rad/s（完整模型为 3.5×10⁸）。
-- $M_1$ 的漏极：$C_{GD1}$ 以及现在负载更重的 Y 节点使该极点分裂（pole splitting）到高频，完整模型中 ≈ 1.1×10¹⁰ rad/s。按密勒效应（Miller effect）逐节点估算得 1/(10 kΩ × 0.32 pF) ≈ 3×10⁸ rad/s，这在这里会产生误导。
-- $T_0\omega_A \approx 10^{11}$ rad/s ≫ 次极点（non-dominant pole）：不稳定（完整模型 PM ≈ −32°）。
+极点 $\approx 8.7\times10^5$ rad/s（输入节点 A）、$\approx 3.5\times10^8$ rad/s（输出节点 Y，主要由 0.5 pF 负载决定）和 $\approx 1.1\times10^{10}$ rad/s（$M_1$ 的漏极）。环路增益（loop gain）$\approx 1.2\times10^5$，因此未补偿环路不稳定（PM $\approx -32^\circ$）。
+- 小信号参数（采用标准饱和区模型 $r_O = 1/(\lambda I_D)$，直流偏置与 $g_m$ 中忽略 $\lambda V_{DS}$）：$g_{m1} \approx 5.18$ mS，$r_{O1} = 10$ kΩ，$g_{m2} \approx 2.77$ mS，$r_{O2} = 5$ kΩ，$g_{m3} \approx 0.164$ mS，$r_{O3} = 1$ MΩ，$T_0 = g_{m3}r_{O3}g_{m1}r_{O1}g_{m2}r_{O2} \approx 1.17\times10^5$。电容：$C_{GS1} = 84$，$C_{GD1} = 20$，$C_{GS2} = 79$，$C_{GD2} = 15$，$C_{GS3} = 8.4$，$C_{GD3} = 2$ fF。
+- 输入节点 A（主极点，与 $C_L$ 无关）：$1/\{r_{O3}[C_{GS1} + (1 + g_{m1}r_{O1})C_{GD1} + C_{GD3}]\} \approx 1/(1\ \mathrm{M}\Omega \times 1.14\ \mathrm{pF}) \approx 8.8\times10^5$ rad/s（完整三节点模型为 $8.74\times10^5$ rad/s，$\approx 140$ kHz）。
+- 输出节点 Y：$1/[r_{O2}(C_L + C_{GD2} + C_{GS3} + C_{GD3})] = 1/(5\ \mathrm{k}\Omega \times 0.5254\ \mathrm{pF}) \approx 3.8\times10^8$ rad/s（简化两节点模型 $1/a \approx 3.4\times10^8$ rad/s；完整模型为 $3.54\times10^8$ rad/s，$\approx 56$ MHz）。
+- $M_1$ 的漏极（节点 B）：在 $C_{GD1}$ 的极点分裂（pole splitting）以及 Y 节点重负载 $C_L$ 的共同作用下推至高频，完整模型中 $\approx 1.1\times10^{10}$ rad/s（$1.06\times10^{10}$ rad/s，$\approx 1.7$ GHz）。按密勒效应（Miller effect）逐节点估算得 $1/(10\ \mathrm{k}\Omega \times 0.322\ \mathrm{pF}) \approx 3.1\times10^8$ rad/s，这在这里会产生误导。
+- 稳定性核查（题目不作强制要求）：$T_0\omega_A \approx 1.0\times10^{11}$ rad/s $\gg$ 次极点（non-dominant pole），因此环路不稳定（增益交点约 $5.7\times10^9$ rad/s；完整模型 PM $\approx -32^\circ$，仅计三个极点时 PM $\approx -25^\circ$）。
+
+## 评分说明
+
++2：主极点 $\approx (8.7\text{–}8.8)\times10^5$ rad/s，输出极点 $\approx (3.4\text{–}3.9)\times10^8$ rad/s（由 0.5 pF 负载电容与 $r_{O2}$ 决定），且 $M_1$ 漏极处的第三个极点 $\gtrsim 10^9\text{–}10^{10}$ rad/s（极点分裂）或明确指出其被推向高频。以 Hz 给出的对应频率（$\approx 140$ kHz、$54\text{–}62$ MHz、$\gtrsim 0.2\text{–}1.7$ GHz）同等接受。（上述数值容差均基于标准的 $g_m = \sqrt{2\mu C_{ox}(W/L)I_D}$ 与 $r_O = 1/(\lambda I_D)$ 模型；若明确采用并一贯使用包含 $(1 + \lambda V_{DS})$ 的完整模型，应按该模型核对极点：$\approx 6.4\times10^5$、$2.45\times10^8$ 和 $1.13\times10^{10}$ rad/s。）由于题目只要求估算极点，对稳定性或频率补偿的补充讨论加分但不作强制要求。+1：主极点与输出极点均落在 +2 容差范围内，但 $M_1$ 漏极极点采用逐节点密勒估算（$\approx 3\times10^8$ rad/s）或缺失；三个极点全部正确但在环路增益或稳定性附加说明中给出错误结论（例如断言环路稳定）也给 +1。0：仅主极点正确（其余极点缺失或因算术/电容失误出错，且不存在下述源极跟随器概念错误）。-2（作为事实断言）：用 $1/g_{m2}$ 而非 $r_{O2}$ 计算输出极点（即把 $M_2$ 误当作源极跟随器），无论主极点是否正确均按此档判分。

@@ -1,77 +1,89 @@
 # Detailed solution - A090
 
-Identify the self-biased cascode topology, find the dc node voltages from the square law (neglecting $\lambda$ for the bias), check that every device is saturated, and then derive the small-signal input and output resistances and the two minimum voltages.
+Identify the self-biased cascode topology, find the dc node voltages from the square law (neglecting $\lambda$ for the bias), verify that every device is saturated, and then derive the current ratio, small-signal input and output resistances, and the two minimum voltages.
 
 ### Step 1 — Topology and dc bias
 
-The input node (top of $R$) drives the gates of the cascode devices M3 and M4; the bottom of $R$, which is the drain of M3, drives the gates of M1 and M2. The 50 µA input current flows through $R$, M3 and M1. For M1 (10/1):
+The input node (top of $R$) drives the gates of the cascode devices M3 and M4 ($V_{G3} = V_{G4} = V_{in}$); the bottom of $R$, which is the drain of M3, drives the gates of M1 and M2 ($V_{G1} = V_{G2} = V_{D3}$). Since MOSFET gates draw no dc current, the entire $I_{D1} = I_{D3} = 50\ \mu\mathrm{A}$ input bias current flows through $R$, M3, and M1. Neglecting channel-length modulation in the dc bias and body effect ($V_T = V_{T0} = 0.7\ \mathrm{V}$), the overdrive voltage $V_{ON} = V_{GS} - V_{T0}$ for M1 ($W/L = 10/1$) is
 
 $$
-V_{ON1}=\sqrt{\frac{2(50\ \mu\mathrm A)}{(110\ \mu\mathrm{A/V^2})(10)}}=0.302\ \mathrm V,\qquad V_{GS1}=1.002\ \mathrm V,\qquad IR=(50\ \mu\mathrm A)(12.9\ \mathrm{k\Omega})=0.645\ \mathrm V .
+V_{ON1} = \sqrt{\frac{2 I_{D1}}{K'(W/L)_1}} = \sqrt{\frac{2(50\ \mu\mathrm{A})}{(110\ \mu\mathrm{A/V^2})(10)}} = 0.3015\ \mathrm{V} \approx 0.302\ \mathrm{V},
 $$
 
-The drain of M3 is at $V_{GS1}=1.002$ V and the input node at $V_{GS1}+IR=1.647$ V. M3 has the same size and current as M1, so $V_{GS3}=1.002$ V and its source, the drain of M1, is at $1.647-1.002=0.645$ V. Hence
-
 $$
-V_{DS1}=0.645\ \mathrm V,\qquad V_{DS3}=1.002-0.645=0.357\ \mathrm V,
+V_{GS1} = V_{T0} + V_{ON1} = 1.0015\ \mathrm{V} \approx 1.002\ \mathrm{V}, \qquad IR = (50\ \mu\mathrm{A})(12.9\ \mathrm{k\Omega}) = 0.645\ \mathrm{V}.
 $$
 
-both above $V_{ON}=0.302$ V, so M1 and M3 are saturated.
+The drain of M3 sits at $V_{D3} = V_{GS1} = 1.002\ \mathrm{V}$ and the input node at $V_{in} = V_{GS1} + IR = 1.6465\ \mathrm{V} \approx 1.647\ \mathrm{V}$. Because M3 has the same size and current as M1 (with body effect neglected), $V_{ON3} = 0.3015\ \mathrm{V}$ and $V_{GS3} = 1.0015\ \mathrm{V}$, so its source (the drain of M1) sits at $V_{S3} = V_{in} - V_{GS3} = IR = 0.645\ \mathrm{V}$. Hence
+
+$$
+V_{DS1} = 0.645\ \mathrm{V}, \qquad V_{DS3} = V_{D3} - V_{S3} = 1.0015 - 0.645 = 0.3565\ \mathrm{V} \approx 0.357\ \mathrm{V},
+$$
+
+both above $V_{ON} = 0.302\ \mathrm{V}$, confirming that M1 and M3 are saturated.
 
 ### Step 2 — Current ratio
 
-M2 and M4 are ten times wider than M1 and M3 and have the same gate voltages, so at ten times the current they have the same $V_{GS}$; the source of M4 is then at $1.647-1.002=0.645$ V, so $V_{DS2}=V_{DS1}$ and even the $\lambda$ terms match. Therefore
+M2 and M4 are ten times wider than M1 and M3 and share the same gate voltages ($V_{G2} = V_{G1}$, $V_{G4} = V_{G3}$). At ten times the current ($I_{D2} = I_{D4} = 500\ \mu\mathrm{A}$), they have the same overdrive ($V_{ON2} = V_{ON4} = 0.3015\ \mathrm{V}$) and gate-source voltage ($V_{GS2} = V_{GS4} = 1.0015\ \mathrm{V}$). The source of M4 is therefore at $V_{DS2} = V_{G4} - V_{GS4} = 0.645\ \mathrm{V} > V_{ON2}$, so M2 is saturated with $V_{DS2} = V_{DS1}$, and even the $(1 + \lambda V_{DS})$ factors of M1 and M2 match. Hence the dc current ratio is
 
 $$
-\frac{i_{out}}{i_{in}}=\frac{(W/L)_2}{(W/L)_1}=10,
+\frac{I_{out}}{I_{in}} = \frac{(W/L)_2}{(W/L)_1} = \frac{100}{10} = 10,
 $$
 
-consistent with the 500 µA output bias.
+consistent with the $500\ \mu\mathrm{A}$ output bias. In small-signal operation with the output ac-shorted ($v_{out} = 0$) and neglecting $g_{ds}$, $i_{in} \approx g_{m1}v_{g1}$ (see Step 3) and $i_{out} \approx g_{m2}v_{g1}$, so the small-signal current gain is likewise $i_{out}/i_{in} \approx g_{m2}/g_{m1} = 10$ (including $g_{ds}$ changes this by less than $0.01\%$, giving $10.000$).
 
 ### Step 3 — Input resistance
 
-All of $i_{in}$ flows through $R$ into the drain of M3 (the gates of M3 and M4 draw no current). In the cascoded branch, the current through M3 equals that of M1, $g_{m1}v_{g1}$, where $v_{g1}$ is the voltage at the bottom of $R$. Thus $v_{g1}=i_{in}/g_{m1}$ and $v_{in}=v_{g1}+i_{in}R$:
+All of $i_{in}$ flows through $R$ into the drain of M3 (the gates of M3 and M4 draw no low-frequency current). Because M3 and M1 are in series with no other branch at their common node, KCL forces $i_{d3} = i_{d1} = i_{in}$. Neglecting channel-length modulation in M1 ($g_{ds1} \ll g_{m1}$), $i_{d1} \approx g_{m1}v_{g1}$, where $v_{g1}$ is the small-signal voltage at the bottom of $R$. Thus $v_{g1} \approx i_{in}/g_{m1}$ and $v_{in} = v_{g1} + i_{in}R$:
 
 $$
-g_{m1}=\frac{2I}{V_{ON1}}=\frac{2(50\ \mu\mathrm A)}{0.302\ \mathrm V}=332\ \mu\mathrm S,\qquad
-R_{in}\approx R+\frac{1}{g_{m1}}=12.9\ \mathrm{k\Omega}+3.02\ \mathrm{k\Omega}=15.9\ \mathrm{k\Omega}.
+g_{m1} = \frac{2 I_{D1}}{V_{ON1}} = \frac{2(50\ \mu\mathrm{A})}{0.3015\ \mathrm{V}} = 331.7\ \mu\mathrm{S} \approx 332\ \mu\mathrm{S},
 $$
+
+$$
+R_{in} \approx R + \frac{1}{g_{m1}} = 12.9\ \mathrm{k\Omega} + 3.015\ \mathrm{k\Omega} = 15.92\ \mathrm{k\Omega} \approx 15.9\ \mathrm{k\Omega}.
+$$
+
+Retaining $g_{ds1}$ and $g_{ds3}$ in the two-transistor input branch gives $R_{in} = 15.84\ \mathrm{k\Omega}$ (or $15.80\ \mathrm{k\Omega}$ with the full $(1+\lambda v_{DS})$ dc bias, matching ngspice level 1).
 
 ### Step 4 — Output resistance
 
-The output looks into M4 degenerated by $r_{ds2}$, with both gates at fixed small-signal voltages:
+To find $R_{out}$ looking into the drain of M4, set $i_{in} = 0$ (the ideal $50\ \mu\mathrm{A}$ bias source is an ac open circuit). Because MOSFET gates draw no low-frequency current, applying a test voltage $v_{out}$ produces no current in the input branch, so $v_{g1} = v_{g2} = 0$ and $v_{in} = v_{g3} = v_{g4} = 0$. The output therefore sees M4 (with body effect neglected, $g_{mb4} = 0$) source-degenerated by $r_{ds2}$:
 
 $$
-g_{m4}=\sqrt{2(110\ \mu\mathrm{A/V^2})(100)(500\ \mu\mathrm A)}=3.32\ \mathrm{mS},\qquad
-r_{ds2}=r_{ds4}=\frac{1}{(0.04\ \mathrm{V^{-1}})(500\ \mu\mathrm A)}=50\ \mathrm{k\Omega},
+g_{m4} = \sqrt{2 K'(W/L)_4 I_{D4}} = \sqrt{2(110\ \mu\mathrm{A/V^2})(100)(500\ \mu\mathrm{A})} = 3.317\ \mathrm{mS} \approx 3.32\ \mathrm{mS},
 $$
 
 $$
-R_{out}=r_{ds2}+r_{ds4}+g_{m4}r_{ds4}r_{ds2}=0.1\ \mathrm{M\Omega}+(3.32\ \mathrm{mS})(50\ \mathrm{k\Omega})^2=8.39\ \mathrm{M\Omega}.
+r_{ds2} = r_{ds4} \approx \frac{1}{\lambda I_{D4}} = \frac{1}{(0.04\ \mathrm{V^{-1}})(500\ \mu\mathrm{A})} = 50\ \mathrm{k\Omega},
 $$
 
-The dominant term alone gives 8.29 MΩ. Keeping the $(1+\lambda v_{DS})$ factor in $r_{ds}$ raises this slightly, to about 8.8 MΩ near the minimum output voltage (ngspice level 1 gives 8.9 MΩ at $v_{OUT}=1.2$ V).
+$$
+R_{out} = r_{ds2} + r_{ds4} + g_{m4}r_{ds4}r_{ds2} = 0.10\ \mathrm{M\Omega} + (3.317\ \mathrm{mS})(50\ \mathrm{k\Omega})^2 = 8.39\ \mathrm{M\Omega} \approx 8.4\ \mathrm{M\Omega}.
+$$
+
+The dominant term $g_{m4}r_{ds4}r_{ds2}$ alone gives $8.29\ \mathrm{M\Omega}$ ($\approx 8.3\ \mathrm{M\Omega}$). Keeping the $(1+\lambda v_{DS})$ factor of the given model in both the dc bias and $r_{ds} = (1+\lambda V_{DS})/(\lambda I_D)$ raises this slightly to $8.79\ \mathrm{M\Omega}$ at the ideal-$500\ \mu\mathrm{A}$ dc operating point ($v_{OUT} = V_{D3} \approx 1.00\ \mathrm{V}$, $V_{in} = 1.643\ \mathrm{V}$) and $8.89\ \mathrm{M\Omega}$ ($\approx 8.9\ \mathrm{M\Omega}$) at $v_{OUT} = 1.2\ \mathrm{V}$ (verified in ngspice level 1).
 
 ### Step 5 — Minimum input and output voltages
 
-The input node sits at $V_{GS1}+IR$, so
+At the $50\ \mu\mathrm{A}$ bias current (with M1 and M3 already verified to be saturated in Step 1), the input node sits at $V_{GS1} + IR$, so
 
 $$
-V_{MIN}(\text{in})=V_{GS1}+IR=1.002+0.645=1.65\ \mathrm V .
+V_{MIN}(\text{in}) = V_{GS1} + IR = 1.0015\ \mathrm{V} + 0.645\ \mathrm{V} = 1.647\ \mathrm{V} \approx 1.65\ \mathrm{V}
 $$
 
-M4 is saturated while $v_{OUT}\ge V_{G4}-V_T$:
+($1.643\ \mathrm{V}$ if $(1+\lambda v_{DS})$ is kept in the dc bias). On the output side, M2 already has $V_{DS2} = 0.645\ \mathrm{V} > V_{ON2}$, so as $v_{OUT}$ decreases, M4 leaves saturation first at $v_{DS4} = V_{ON4}$, i.e., $v_{OUT} = V_{G4} - V_{T0}$:
 
 $$
-V_{MIN}(\text{out})=1.647\ \mathrm V-0.7\ \mathrm V=0.95\ \mathrm V\;(=V_{DS2}+V_{ON4}=0.645+0.302).
+V_{MIN}(\text{out}) = V_{G4} - V_{T0} = 1.6465\ \mathrm{V} - 0.7\ \mathrm{V} = 0.947\ \mathrm{V} \approx 0.95\ \mathrm{V}\;(= V_{DS2} + V_{ON4} = 0.645 + 0.3015\ \mathrm{V})
 $$
 
-Because $IR=0.645$ V exceeds $V_{ON}$, M1 and M2 have $V_{DS}$ larger than needed, and $V_{MIN}(\text{out})$ is above the ideal high-swing value $2V_{ON}=0.60$ V; choosing $R$ so that $IR\approx V_{ON}$ (about 6 kΩ) would reach it.
+($0.943\ \mathrm{V}$ with $\lambda$ in the dc bias). Because $IR = 0.645\ \mathrm{V}$ exceeds $V_{ON}$, M1 and M2 have $V_{DS}$ larger than needed, and $V_{MIN}(\text{out})$ is above the ideal high-swing value $2V_{ON} = 0.60\ \mathrm{V}$; choosing $R$ so that $IR \approx V_{ON}$ (about $6.0\ \mathrm{k\Omega}$) would reach it.
 
 | Quantity | Value |
 |---|---|
 | $R_{in}$ | 15.9 kΩ |
 | $i_{out}/i_{in}$ | 10 |
-| $R_{out}$ | 8.4 MΩ |
+| $R_{out}$ | 8.4 MΩ (dominant term 8.3 MΩ) |
 | $V_{MIN}(\text{in})$ | 1.65 V |
 | $V_{MIN}(\text{out})$ | 0.95 V |
