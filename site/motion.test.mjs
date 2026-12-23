@@ -101,13 +101,13 @@ test("reader motion follows its timings and never gets in the way", { timeout: 1
     const bar = y => b.evaluate(`(async () => { scrollTo(0, ${y}); await new Promise(r => setTimeout(r, 330)); const s = getComputedStyle(document.querySelector(".top"));
       return { height: document.querySelector(".top").getBoundingClientRect().height, card: Math.round(document.getElementById("item").getBoundingClientRect().top + scrollY), blur: s.backdropFilter, duration: s.transitionDuration.split(",")[0] }; })()`);
     const rest = await bar(0), before = await bar(78), after = await bar(300);
-    assert.equal(rest.height, 80);
-    assert.equal(before.height, 80);
-    assert.equal(after.height, 64);
+    assert.equal(rest.height, 56);
+    assert.equal(before.height, 56);
+    assert.equal(after.height, 48);
     assert.equal(after.card, rest.card);
     assert.equal(after.blur, "blur(12px)");
     assert.equal(after.duration, "0.2s");
-    assert.equal((await bar(0)).height, 80);
+    assert.equal((await bar(0)).height, 56);
   });
 
   await t.test("a sideways finger turns the card; a short or vertical one does not", async () => {
