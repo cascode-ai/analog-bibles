@@ -11,7 +11,7 @@ $$
 \mathrm{DNL}_{k\to k+1}=(V_{k+1}-V_k)-1=\mathrm{INL}_{k+1}-\mathrm{INL}_k .
 $$
 
-A DNL of $+1$ means a step of 2 LSB, and a DNL of $-1$ means a step of 0 (a flat step). The INL is the running sum of the DNLs.
+A DNL of $+1$ means a step of 2 LSB, and a DNL of $-1$ means a step of 0 (a flat step). In general $\mathrm{INL}_k = \mathrm{INL}_0 + \sum_{j=0}^{k-1}\mathrm{DNL}_{j\to j+1}$, so with zero offset error ($\mathrm{INL}_0 = 0$) the INL is the running sum of the DNLs.
 
 ### Step 2 — Construct the characteristic
 
@@ -41,6 +41,6 @@ Adding $k$ gives the outputs, and differencing gives the DNLs:
 
 ### Step 4 — Plot
 
-![Example 3-bit DAC output versus code, showing INL of plus and minus 1 LSB and DNL of plus and minus 1 LSB against the ideal line](/q/A416/solution-curves.svg)
+![Example 3-bit DAC output versus code, showing INL of +1 and −1 LSB and DNL of +1 and −1 LSB against the ideal characteristic](/q/A416/solution-curves.svg)
 
-The analog output is plotted in LSB, so the full-scale value can be anything; multiplying the axis by FSR/8 gives volts. Each code produces one output level; the thin lines only connect them to show the steps. Any other curve with the same features satisfies the specification equally well: somewhere a 2-LSB step and a flat step, and one level exactly 1 LSB above and another exactly 1 LSB below the ideal line. A flat step (DNL $=-1$) does not make the DAC non-monotonic, since two codes simply give the same output; that would need DNL $<-1$.
+The analog output is plotted in LSB, so the full-scale value can be anything; multiplying the axis by FSR/8 gives volts. Each code produces one output level; the blue line segments only connect them to show the steps. Any other curve with the same features satisfies the specification equally well: somewhere a 2-LSB step and a flat step, and one level exactly 1 LSB above and another exactly 1 LSB below the ideal line. A flat step (DNL $=-1$) does not make the DAC non-monotonic, since two codes simply give the same output; that would need DNL $<-1$.

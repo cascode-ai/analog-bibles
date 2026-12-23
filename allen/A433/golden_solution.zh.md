@@ -1,4 +1,11 @@
+# 参考答案 - A433
+
 $T \approx 1.05$ µs。
 
-- 闭环带宽（closed-loop bandwidth）$\omega_H = \beta\cdot GB$，其中 $\beta = 1/(1 + D)$；最坏情况是从 0000 到 1111 的阶跃：$\beta = 16/31$，$\omega_H = 2\pi(10^6)(16/31) = 3.24\times10^6$ rad/s，终值为 $15V_{REF}/16$。
-- $\dfrac{15}{16}V_{REF}e^{-\omega_H T} \le \dfrac{V_{REF}}{32}$ → $T = \ln(30)/\omega_H = 1.049$ µs（若误差以 $V_{REF}$ 为参照，则 $\ln 32/\omega_H$ = 1.07 µs）。
+- 定义归一化数字输入权重 $D = b_0/2 + b_1/4 + b_2/8 + b_3/16 = R_0\sum_{i=0}^{3} b_i/R_{i+1} \in \{0, 1/16, \dots, 15/16\}$。在 $V_{OS} = 0$ 时，反馈系数为 $\beta = 1/(1 + D)$，单极点闭环带宽（closed-loop bandwidth）为 $\omega_H = \beta\,\omega_{GB}$，其中 $\omega_{GB} = 2\pi\,\mathrm{GB} = 2\pi\times 10^6$ rad/s。
+- 最坏情况是从 0000（$v_{out} = 0$）到 1111（终值 $v_{out}(\infty) = -15V_{REF}/16$，阶跃幅值 $15|V_{REF}|/16$）的跳变，此时输出阶跃和闭环时间常数同时达到最大：$\beta = 16/31$，$\omega_H = (16/31)(2\pi\times 10^6\ \mathrm{rad/s}) = 3.243\times 10^6$ rad/s（$\tau = 1/\omega_H = 0.308$ µs）。
+- 要求剩余误差幅值降到 $0.5\ \mathrm{LSB} = |V_{REF}|/32$ 以内：$\dfrac{15}{16}|V_{REF}|e^{-\omega_H T} \le \dfrac{|V_{REF}|}{32}$ → $T = \ln(30)/\omega_H = 1.049$ µs $\approx 1.05$ µs（若将满量程阶跃幅值近似为 $|V_{REF}|$，或等价地要求相对实际阶跃的归一化误差满足 $e^{-\omega_H T} \le 1/2^5 = 1/32$，则得 $\ln(32)/\omega_H = 1.069$ µs $\approx 1.07$ µs）。
+
+## 评分说明
+
++2：由 $\beta = 16/31$（最坏跳变 0000 → 1111）和 0.5 LSB 建立判据得到 1.0–1.1 µs（精确值 $\ln(30)/\omega_H = 1.05$ µs 或满量程近似 $\ln(32)/\omega_H = 1.07$ µs 均可）。+1：方法与 $\beta = 16/31$ 正确，但采用略有不同的已声明建立判据，或明确采用 $\beta \approx 1/2$ 近似（约 1.08–1.10 µs）。0：思路正确但存在算术失误。−2（作为确定结论给出）：取 $\beta = 1$（约 0.54 µs）、将赫兹单位的 $\mathrm{GB}$ 直接当作 rad/s 使用（约 6.6 µs），或把转换时间等同于单个时间常数（约 0.31 µs）。

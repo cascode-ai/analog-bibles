@@ -52,18 +52,18 @@ The linear terms cancel exactly, and the result does not depend on $I_1$ or $V_t
 The law requires both branches to conduct, $I_A\ge0$ and $I_B\ge0$:
 
 $$
-|V_i|\le2\sqrt{\frac{2I_1}{\beta}}=\sqrt{\frac{8I_1}{\beta}}=\sqrt{\frac{8(50\ \mu\mathrm{A})}{1200\ \mu\mathrm{A/V^2}}}=0.577\ \mathrm{V},
+|V_i|\le2\sqrt{\frac{2I_1}{\beta}}=\sqrt{\frac{8I_1}{\beta}}=\sqrt{\frac{8(50\ \mu\mathrm{A})}{1200\ \mu\mathrm{A/V^2}}}=\frac{1}{\sqrt{3}}\ \mathrm{V}\approx 0.577\ \mathrm{V},
 $$
 
-where $I_o=2I_1=100\ \mu$A. Beyond this, one branch is off and
+where $I_o=2I_1=100\ \mu\mathrm{A}$. Beyond this limit, one branch cuts off and the remaining conducting branch gives
 
 $$
-I_o=\frac{\beta}{8}\left(|V_i|+0.577\ \mathrm{V}\right)^2-2I_1=(150\ \mu\mathrm{A/V^2})(|V_i|+0.577\ \mathrm{V})^2-100\ \mu\mathrm{A},
+I_o=\frac{\beta}{8}\left(|V_i|+\sqrt{\frac{8I_1}{\beta}}\right)^2-2I_1=(150\ \mu\mathrm{A/V^2})\left(|V_i|+\frac{1}{\sqrt{3}}\ \mathrm{V}\right)^2-100\ \mu\mathrm{A},
 $$
 
-which grows more slowly than the square law (273 µA instead of 300 µA at $|V_i|=1$ V).
+which grows more slowly than the square law ($273.2\ \mu\mathrm{A}$ instead of $300\ \mu\mathrm{A}$ at $|V_i|=1\ \mathrm{V}$, evaluated with the unrounded boundary $1/\sqrt{3}\ \mathrm{V}\approx 0.57735\ \mathrm{V}$).
 
-**Saturation check** with the suggested bias ($V_-=3$ V, output at 3.5 V). $M_1$ and $M_4$ have their gates at most 3.577 V and their drains at 3.5 V, so $V_{GD}<V_t$. The drains of $M_2$ and $M_3$ sit at $M_9$'s gate, about 4 V, above their gates. The PMOS devices $M_6$, $M_7$ have their sources near 2 V and their drains at ground. All devices therefore stay saturated over the range.
+**Saturation check** with the suggested bias ($V_-=3\ \mathrm{V}$, output at $3.5\ \mathrm{V}$). Diode-connected $M_5$, $M_8$, and $M_9$ are saturated whenever conducting. Over $|V_i|\le 0.577\ \mathrm{V}$: $M_1$ and $M_4$ have gates at most $3.577\ \mathrm{V}$ and drains at $3.5\ \mathrm{V}$, so $V_{GD}\le 0.077\ \mathrm{V}<V_{tn}$; $M_2$ and $M_3$ have their drains at $V_{g9}=V_{DD}-|V_{tp}|-\sqrt{2(I_A+I_B)/\beta}\in[3.72,3.89]\ \mathrm{V}$, above their gates ($V_{GD}<0<V_{tn}$); $M_{10}$ has $V_{D10}=3.5\ \mathrm{V}<V_{g9}+|V_{tp}|\in[4.42,4.59]\ \mathrm{V}$; and PMOS $M_6$, $M_7$ have gates $V_{g5}\in[0.45,1.60]\ \mathrm{V}$ and $V_{g8}=1.02\ \mathrm{V}$ (sources $1.72\text{–}2.30\ \mathrm{V}$) with drains at $0\ \mathrm{V}$, so $V_D=0<V_G+|V_{tp}|$. All devices therefore stay saturated over the square-law range (and every conducting device remains saturated across the full $|V_i|\le 1\ \mathrm{V}$ sweep, with minimum saturation margin $\ge 0.20\ \mathrm{V}$).
 
 ### Step 5 — SPICE verification
 
@@ -101,9 +101,9 @@ $I_o$ is the current flowing from the output node into `Vo`.
 | $300\ \mu\mathrm{A/V^2}\cdot V_i^2$ or the Step-4 law | 25.06 µA | 75.00 µA | 99.88 µA | 144.74 µA | 273.21 µA |
 | ngspice | 25.06 µA | 75.00 µA | 99.88 µA | 144.74 µA | 273.21 µA |
 
-![Output current versus input voltage from −1 V to 1 V: an exact parabola 300 µA/V²·Vi² up to 100 µA at ±0.577 V, then growing more slowly, 273 µA at ±1 V instead of 300 µA](/q/grsim-10-12/solution-transfer.svg)
+![DC transfer characteristic Io(Vi) from −1 V to 1 V: exact parabola 300 µA/V²·Vi² up to 100 µA at ±0.577 V, then slower single-branch growth reaching 273.2 µA at ±1 V instead of 300 µA](/q/grsim-10-12/solution-transfer.svg)
 
-Inside $|V_i|\le0.577$ V the simulated characteristic matches $300\ \mu\mathrm{A/V^2}\cdot V_i^2$ to within $10^{-5}$ µA, and it is symmetric in $V_i$. Outside, it follows the single-branch law of Step 4.
+Inside $|V_i|\le0.577\ \mathrm{V}$ the simulated characteristic matches $300\ \mu\mathrm{A/V^2}\cdot V_i^2$ to within $\sim 10^{-5}\ \mu\mathrm{A}$ (max $1.03\times 10^{-5}\ \mu\mathrm{A}$ right at the cutoff edge, $<5\times 10^{-6}\ \mu\mathrm{A}$ elsewhere), and it is symmetric in $V_i$. Outside, it follows the unrounded single-branch law of Step 4.
 
 ### Step 6 — Sine-wave drive
 
@@ -122,6 +122,6 @@ With $V_a=0.5$ V, $\beta V_a^2/8=(150\ \mu\mathrm{A/V^2})(0.25\ \mathrm{V^2})=37
 | Second harmonic (2 kHz) | 37.50 µA, phase −90° (a cosine term) |
 | Third and fourth harmonics | below $10^{-14}$ A |
 
-![Input and output waveforms for a 0.5-V, 1-kHz sine input: Io is a raised cosine between 0 and 75 µA at 2 kHz, twice the input frequency](/q/grsim-10-12/solution-waveform.svg)
+![Transient waveforms for a 0.5-V, 1-kHz sine input Vi (right axis) and output current Io (left axis): Io is a raised cosine between 0 and 75 µA at 2 kHz with 37.5 µA DC mean and zero fundamental](/q/grsim-10-12/solution-waveform.svg)
 
-The output contains only a dc term and the second harmonic, of equal amplitude $\beta V_a^2/8$, and no fundamental. The circuit is therefore a squarer and a frequency doubler. A fundamental would appear only through device mismatch or a dc offset $V_0$ added to $V_i$ (amplitude $(\beta/2)V_0V_a$). Driving beyond ±0.577 V would break the square law at the peaks and add fourth and higher even harmonics.
+The output contains only a dc term and the second harmonic, of equal amplitude $\beta V_a^2/8$, and no fundamental. The circuit is therefore a squarer and a frequency doubler. A fundamental would appear only through device mismatch or a dc offset $V_0$ added to $V_i$ (amplitude $(\beta/2)|V_0|V_a$). Driving beyond $\pm 0.577\ \mathrm{V}$ breaks the square law at the peaks while preserving even symmetry, adding fourth and higher even harmonics.

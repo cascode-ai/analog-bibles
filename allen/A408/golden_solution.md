@@ -2,11 +2,11 @@
 
 ## Reference answer
 
-$t_p \approx 2.53\,\tau_L$.
-- Amplifier output (normalized to $V_{OH}-V_{OL}$): $0.25(1-e^{-t/\tau_L})$. It reaches 0.05 at $t_1 = -\tau_L\ln(1-0.2) = 0.223\tau_L$.
-- Latch: $t_2 = \tau_L\ln(0.5/0.05) = 2.303\tau_L$.
-- Total: $2.526\tau_L$.
+$t_p/\tau_L = \ln 12.5 \approx 2.53$ (unrounded $2.526$, equivalently $t_p \approx 2.53\,\tau_L$, dimensionless normalized delay).
+- Amplifier stage (zero initial output, single-pole time constant $\tau_a = 1/\omega_{-3\,\mathrm{dB}} = \tau_L$, dc gain $A_{v0} = 5\ \mathrm{V/V}$): with input step $0.05(V_{OH}-V_{OL})$, the normalized output is $v_{amp}(t)/(V_{OH}-V_{OL}) = 5(0.05)(1 - e^{-t/\tau_L}) = 0.25(1 - e^{-t/\tau_L})$. It reaches $\Delta V_i/(V_{OH}-V_{OL}) = 0.05$ at $t_1/\tau_L = -\ln(1 - 0.05/0.25) = -\ln 0.8 = \ln(5/4) \approx 0.2231$ ($t_1 \approx 0.223\,\tau_L$).
+- Latch stage: from $\Delta V_i = 0.05(V_{OH}-V_{OL})$ to half the output swing $(V_{OH}-V_{OL})/2$, $t_2/\tau_L = \ln[(V_{OH}-V_{OL})/(2\Delta V_i)] = \ln(0.5/0.05) = \ln 10 \approx 2.3026$ ($t_2 \approx 2.303\,\tau_L$).
+- Total normalized propagation delay: $t_p/\tau_L = (t_1 + t_2)/\tau_L = \ln(5/4) + \ln 10 = \ln 12.5 \approx 2.526 \approx 2.53$ (equivalently $t_p \approx 2.526\,\tau_L$).
 
 ## Grading notes
 
-+2: ≈ 2.53 $\tau_L$ (±3 %) with $t_1$ ≈ 0.22 $\tau_L$ and $t_2$ ≈ 2.30 $\tau_L$. +1: correct method with a slip in one term. 0: only one of the two delays right. −2 (asserted as fact): amplifier treated as instantaneous with no explanation, latch delay computed as $\tau_L\ln 2$, or the amplifier modelled as growing exponentially.
++2: $t_p/\tau_L \approx 2.53$ (dimensionless, or equivalently $t_p \approx 2.53\,\tau_L$; $\pm 3\%$, i.e. $2.45\text{–}2.60$) with $t_1/\tau_L \approx 0.223$ ($0.22$) and $t_2/\tau_L \approx 2.303$ ($2.30$). +1: both stage delay expressions set up correctly with a minor algebraic or arithmetic slip in one term. 0: only one of the two stage delays formulated and evaluated correctly (e.g., formula error or omission in the other stage without asserting a −2 error). −2 (asserted as fact): amplifier treated as instantaneous with no explanation, latch delay computed as $\tau_L\ln 2$, or the amplifier modelled as growing exponentially.

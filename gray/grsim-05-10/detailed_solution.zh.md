@@ -7,7 +7,7 @@
 两管基极相连，因此 $Q_1$（npn）只在 $V_i-V_o\ge0.6$ V 时导通，$Q_2$（pnp）只在 $V_o-V_i\ge0.6$ V 时导通。
 
 - **死区，$|V_i|<0.6$ V。** 两管都不导通，$R_L$ 中无电流，$V_o=0$。
-- **$Q_1$ 跟随，$0.6<V_i<15.4$ V。** $V_o=V_i-0.6$ V，斜率为 1，$I_{C1}=V_o/R_L$。
+- **$Q_1$ 跟随，$0.6<V_i<15.4$ V。** $V_o=V_i-0.6$ V，斜率为 1，$I_{C1}=\alpha_F I_{E1}\approx V_o/R_L$（手算取 $\alpha_F\approx 1$；SPICE 中 $\beta_F=100$ 对应 $\alpha_F=100/101\approx 0.990$）。
 - **$Q_1$ 饱和。** $V_o$ 被限制在 $V_{CC}-V_{CE(\text{sat})}=14.8$ V，在 $V_i=15.4$ V 时达到。
 - 负侧与之镜像对称：$-15.4<V_i<-0.6$ V 时 $V_o=V_i+0.6$ V，超出后 $V_o=-14.8$ V。
 
@@ -32,18 +32,20 @@ $V_i=A\sin\omega t$ 时，器件在 $\omega t=\arcsin(0.6\ \mathrm V/A)$ 处开�
 两管均取 $I_S=10^{-16}$ A、$\beta_F=100$、$r_b=100\ \Omega$、$r_c=20\ \Omega$。对 $V_i$ 做 `.dc` 扫描得到传输曲线；对每种幅值进行 1 kHz 瞬态仿真，并用 `fourier` 分析最后一个周期。
 
 ```spice
-* grsim-05-10 class B output stage (A = 1, 10, 20 V)
+* grsim-05-10 class B output stage (repeat with A = 1, 10, 20 V)
 .model qn npn is=1e-16 bf=100 rb=100 rc=20
 .model qp pnp is=1e-16 bf=100 rb=100 rc=20
 VCC vcc 0 15
 VEE vee 0 -15
-Vi  in  0 sin(0 10 1k)
+Vi  in  0 dc 0 sin(0 10 1k)
 Q1 vcc in out qn
 Q2 vee in out qp
 RL out 0 2k
-.dc Vi -20 20 0.01
-.tran 1u 4m 2m 0.5u
-.four 1k v(out)
+.control
+dc Vi -20 20 0.025
+tran 1u 4m 2m 0.5u
+fourier 1k v(out)
+.endc
 .end
 ```
 
@@ -55,13 +57,15 @@ RL out 0 2k
 |---|---|---|
 | 1 V | 0.40 V / 0.28 V | 0.20 mA / 0.137 mA |
 | 10 V | 9.4 V / 9.18 V | 4.7 mA / 4.55 mA |
-| 20 V | 14.8 V / 15.55 V | 7.4 mA / 饱和前 7.25 mA |
+| 20 V | 14.8 V / 15.55 V | 7.4 mA / 饱和前 7.26 mA |
 
-![1 V、10 V 和 20 V 输入下的仿真输出波形，过零处有交越失真，20 V 时出现削波](/q/grsim-05-10/solution-waveforms.zh.svg)
+![1 V、10 V 和 20 V 输入下的仿真输出波形，过零处有交越失真，20 V 时出现软削波](/q/grsim-05-10/solution-waveforms.zh.svg)
 
 ![三种幅值下 Q1 与 Q2 的仿真集电极电流](/q/grsim-05-10/solution-currents.zh.svg)
 
-20 V 时仿真的削波是“软”的。$Q_1$ 饱和后，理想信号源继续把基极推到 $V_{CC}$ 以上：基极-集电极结正偏，输入经 $r_b$ 直接驱动负载，$V_o$ 继续缓慢上升（斜率约 0.17），达到 15.55 V。同一基极电流经集电极流入 $V_{CC}$，因此 $I_{C1}$ 反向，在输入峰值处约为 −28 mA，而不像手算模型那样平顶于 7.4 mA。实际驱动级不可能把基极抬到电源之上 5 V，因此仿真的这一部分反映的是理想信号源的作用。
+20 V 时仿真的削波是“软”的。$Q_1$ 进入饱和（$V_i\approx 15.52$ V 附近放大区集电极电流峰值为 $7.26$ mA）后，理想信号源继续把基极推到 $V_{CC}$ 以上，使基极-发射极结与基极-集电极结同时正偏。正偏的基极-集电极结经集电极电阻 $r_c = 20\ \Omega$ 把内部基极节点钳位到 $V_{CC}$，因此 $r_b = 100\ \Omega$ 与 $r_c \parallel R_L \approx 19.8\ \Omega$ 构成电阻分压器，斜率为
+$$\frac{dV_o}{dV_i} \approx \frac{r_c \parallel R_L}{r_b + (r_c \parallel R_L)} \approx \frac{r_c}{r_b + r_c} = \frac{20}{100 + 20} \approx 0.167$$
+（ngspice 实测 $0.165$；若令 $r_c = 0$，则 $V_o$ 几乎平钳位在 $V_{CC} = 15$ V），在 $V_i = 20$ V 时使 $V_o$ 缓慢上升到 $15.55$ V。在此峰值处，基极电流达 $I_B \approx 35.7$ mA，而负载仅取走 $I_E = V_o/R_L \approx 7.78$ mA，其余基极电流经集电极倒灌入 $V_{CC}$，因此 $I_{C1} = I_E - I_B \approx -28.0$ mA，而不像手算模型那样平顶于 $7.4$ mA。实际驱动级不可能把基极抬到电源之上 5 V，因此仿真的这一部分反映的是理想信号源的作用。
 
 ### 第 5 步 — 谐波失真
 
@@ -69,9 +73,9 @@ RL out 0 2k
 
 | $A$ | 基波（SPICE） | $HD_2$（SPICE） | $HD_3$ 突变模型 / SPICE | $HD_5$（SPICE） | THD（SPICE） |
 |---|---|---|---|---|---|
-| 1 V | 0.180 V | ≈ $10^{-10}$ | 45.8 % / 53.4 % | 7.1 % | 54.3 % |
-| 10 V | 8.97 V | ≈ $10^{-11}$ | 2.7 % / 3.6 % | 2.1 % | 4.5 % |
-| 20 V | 17.0 V | ≈ $10^{-11}$ | 8.7 % / 5.9 % | 4.1 % | 7.2 % |
+| 1 V | 0.180 V | $\approx 1.5\times 10^{-8}\%$ | 45.8 % / 53.4 % | 7.1 % | 54.3 % |
+| 10 V | 8.97 V | $\approx 2.4\times 10^{-9}\%$ | 2.7 % / 3.6 % | 2.1 % | 4.5 % |
+| 20 V | 17.0 V | $\approx 9.2\times 10^{-10}\%$ | 8.7 % / 5.9 % | 4.1 % | 7.2 % |
 
 - $HD_2$ 在数值精度内为零：npn 与 pnp 模型相同，特性严格奇对称。
 - 1 V 时交越失真占主导；SPICE 中更严重，因为等效死区（约 0.7 V）占幅值的比例更大。
