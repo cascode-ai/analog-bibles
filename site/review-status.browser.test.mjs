@@ -2,6 +2,43 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { startBrowser } from "./test-browser.mjs";
 
+test("revision dialog loads reviews and file changes on demand, with keyboard and GitHub fallback", { timeout: 120000 }, async t => {
+  const b = await startBrowser();
+  t.after(() => b.close());
+  for (const [id, lang, view, width] of [["A141", "zh", "focus", 320], ["A057", "en", "list", 1400]]) {
+    await b.viewport(width, 640);
+    const start = b.requests.length;
+    await b.open(`/browse?scope=allen&id=${id}&lang=${lang}&view=${view}`);
+    const link = `document.querySelector("[data-qid='${id}'] .revision-history")`;
+    assert.ok(!b.requests.slice(start).some(r => r.path.startsWith("/assets/history/")));
+    await b.evaluate(`${link}.focus(); ${link}.click()`);
+    await b.waitFor('historyDialog.open && $("history-content").querySelector("li.approved")');
+    assert.equal(await b.evaluate('$("history-title").textContent'), (lang === "zh" ? "修订历史" : "Revision history") + " · " + id);
+    assert.equal(await b.evaluate('$("history-github").href'), await b.evaluate(link + ".href"));
+    assert.equal(await b.evaluate('document.activeElement.id'), "history-close");
+    assert.equal(await b.evaluate('historyDialog.scrollWidth <= historyDialog.clientWidth && $("history-content").scrollWidth <= $("history-content").clientWidth'), true);
+    const body = await b.evaluate('$("history-content").textContent');
+    assert.ok(body.includes(lang === "zh" ? "人工审核通过" : "Approved by a reviewer"));
+    assert.ok(body.includes("Agent: "));
+    const dates = await b.evaluate('[...$("history-content").querySelectorAll("time")].map(el => Date.parse(el.dateTime))');
+    assert.deepEqual(dates, dates.toSorted((a, b) => b - a));
+    const commits = await b.evaluate('[...$("history-content").querySelectorAll("a")].map(a => a.href)');
+    if (!body.includes(await b.evaluate('t("historyUnavailable")'))) {
+      assert.ok(commits.length > 0);
+      for (const url of commits) assert.match(url, /^https:\/\/github\.com\/cascode-ai\/analog-bibles\/commit\/[a-f0-9]{40}$/);
+    }
+    await b.cdp("Input.dispatchKeyEvent", { type: "keyDown", key: "Escape", code: "Escape" });
+    await b.waitFor(`!historyDialog.open && document.activeElement === ${link}`);
+  }
+  await b.evaluate(`state.all.find(q => q.id === "A057").history = "missing";
+    document.querySelector("[data-qid=A057] .revision-history").click()`);
+  await b.waitFor('$("history-content").textContent.includes(t("loadFailed"))');
+  assert.equal(await b.evaluate('$("history-content").querySelector("li")'), null);
+  assert.match(await b.evaluate('$("history-github").href'), /\/commits\/main\/allen\/A057\/$/);
+  await b.evaluate('$("history-close").click()');
+  assert.deepEqual(b.errors, []);
+});
+
 test("review label in Browse and focused reading, both languages and narrow layouts", { timeout: 120000 }, async (t) => {
   const b = await startBrowser();
   t.after(() => b.close());

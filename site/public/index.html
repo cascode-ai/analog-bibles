@@ -131,6 +131,14 @@
 </div>
 <div class="zoom" id="zoom" hidden><img alt=""></div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="history-dialog" class="history-dialog" aria-labelledby="history-title">
+  <div class="dialog-head">
+    <h2 id="history-title"></h2>
+    <button type="button" id="history-close" class="dialog-close" data-i18n-aria="backToReading" aria-label="Back to reading" autofocus><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button>
+  </div>
+  <div id="history-content" aria-live="polite"></div>
+  <div class="dialog-foot"><a id="history-github" data-i18n="historyGithub" target="_blank" rel="noopener"></a></div>
+</dialog>
 <dialog id="feedback-dialog" class="feedback-dialog" aria-labelledby="feedback-title">
   <div class="dialog-head">
     <h2 id="feedback-title" data-i18n="feedback">Report a problem</h2>

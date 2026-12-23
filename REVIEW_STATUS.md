@@ -16,6 +16,12 @@ AI helps draft the solutions. A maintainer checks the problem and solution in th
 
 Each approval covers a specific version of the whole problem, including its statement, answers, grading notes, translations, figures, and other files in the problem folder. Adding, removing, or changing any file invalidates the approval. When the current version has a valid approval, the reader lists the last three reviewers, the assisting AI, and the time below the question, and omits the “Unreviewed” label. The review is performed by a project maintainer, and errors can still remain. Use “Report a problem” on the question to flag an error.
 
+### 修订历史 / Revision history
+
+点击题头「修订历史」可按本地时间倒序查看题目目录的 Git 提交和有时间记录的人工审核。每次审核仅对应当时的版本，同一人的多次审核分别显示。弹窗保留 GitHub 文件历史和各次提交的链接。构建时使用完整 Git 历史，按章节生成带内容哈希的静态文件，打开弹窗时才加载。浅克隆或源码包的本地构建只显示审核记录。
+
+Open **Revision history** in a question header to see file commits and dated review decisions in local time, newest first. Each approval applies to the version reviewed at the time. The dialog links to individual commits and the directory history on GitHub. Build from a full Git checkout to include file revisions. Local builds from shallow clones or source archives show only reviews.
+
 ## 审核清单
 
 审核清单由两部分共同组成，不修改题目 Markdown，不读取独立审核工作区，不包含 Gemini 报告、聊天记录或 PDF 批次：

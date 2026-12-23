@@ -129,6 +129,15 @@ const STRINGS = {
     reviewerAi: (model) => ` with ${model}`,
     versionUnverified: "Version unverified",
     revisionHistory: "Revision history",
+    historyGithub: "View file history on GitHub ↗",
+    historyNote: "Each review applies to the version checked at the time. Times are local.",
+    historyUnavailable: "File history is available on GitHub.",
+    historyEmpty: "No revisions recorded yet.",
+    historyCommit: "Content revision",
+    historyAdded: "Content added",
+    historyLink: (id) => `View commit ${id} on GitHub`,
+    historyParts: { question: "Question", answer: "Reference answer / grading", detailed: "Detailed solution", figures: "Figures", other: "Other files" },
+    historyStatus: { APPROVED: "Approved by a reviewer", NEEDS_REVISION: "Revision requested", IN_REVIEW: "In review", UNREVIEWED: "Marked unreviewed" },
     feedback: "Report a problem",
     feedbackPrompt: "Describe the problem",
     feedbackArea: "Where is the problem?",
@@ -276,6 +285,15 @@ const STRINGS = {
     reviewerAi: (model) => `, ${model}`,
     versionUnverified: "版本未核实",
     revisionHistory: "修订历史",
+    historyGithub: "在 GitHub 查看文件历史 ↗",
+    historyNote: "每次审核仅对应当时的版本。时间按本地时区显示。",
+    historyUnavailable: "文件修订记录可前往 GitHub 查看。",
+    historyEmpty: "暂无修订记录。",
+    historyCommit: "内容修订",
+    historyAdded: "新增内容",
+    historyLink: (id) => `在 GitHub 查看提交 ${id}`,
+    historyParts: { question: "题干", answer: "参考答案与评分说明", detailed: "详细步骤", figures: "配图", other: "其他文件" },
+    historyStatus: { APPROVED: "人工审核通过", NEEDS_REVISION: "需要修订", IN_REVIEW: "审核中", UNREVIEWED: "标为未审核" },
     feedback: "反馈此题",
     feedbackPrompt: "请描述你发现的问题",
     feedbackArea: "问题在哪个部分？",
@@ -453,6 +471,7 @@ let barFollower = 0;
 const compactNavigation = window.matchMedia?.("(max-width: 1199px)");
 const navigationDialog = $("navigation-dialog");
 const shortcutsDialog = $("shortcuts-dialog");
+const historyDialog = $("history-dialog");
 
 function updateOverlayState() {
   document.body.classList.toggle("overlay-open", Boolean(document.querySelector("dialog[open]")));
@@ -511,7 +530,9 @@ navigationDialog.addEventListener("close", restoreNavigation);
 $("keyboard-help").addEventListener("click", openShortcuts);
 $("shortcuts-close").addEventListener("click", () => shortcutsDialog.close());
 shortcutsDialog.addEventListener("close", updateOverlayState);
-for (const dialog of [navigationDialog, shortcutsDialog]) {
+$("history-close").addEventListener("click", () => historyDialog.close());
+historyDialog.addEventListener("close", updateOverlayState);
+for (const dialog of [navigationDialog, shortcutsDialog, historyDialog]) {
   dialog.addEventListener("click", (event) => {
     const rect = dialog.getBoundingClientRect();
     if (event.target === dialog && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) dialog.close();
@@ -1304,8 +1325,40 @@ function reviewCredit(q) {
   return `<footer class="card-foot">${rows.map((text) => `<div class="reviewed-by">${text}</div>`).join("")}</footer>`;
 }
 
+const repo = "https://github.com/cascode-ai/analog-bibles";
+
+function historyRow({ at, commit, added, parts, status, by, ai }) {
+  const title = commit ? t(added ? "historyAdded" : "historyCommit") : t("historyStatus")[status];
+  const detail = commit
+    ? esc(parts.map(part => t("historyParts")[part]).join(" · ")) +
+      ` <a href="${repo}/commit/${encodeURIComponent(commit)}" aria-label="${esc(t("historyLink", commit.slice(0, 8)))}" target="_blank" rel="noopener">${esc(commit.slice(0, 8))} ↗</a>`
+    : [by && esc(t("reviewer", by)), ai && `Agent: ${esc(ai)}`].filter(Boolean).join("<br>");
+  return `<li class="${status === "APPROVED" ? "approved" : ""}">
+    <div><strong>${esc(title)}</strong> ${reviewTime(at)}</div>${detail}</li>`;
+}
+
+async function openHistory(link, q) {
+  $("history-title").textContent = t("revisionHistory") + " · " + q.id;
+  $("history-github").href = link.href;
+  // Each request owns a fresh node so a late response cannot replace another question's history.
+  const panel = document.createElement("div");
+  panel.textContent = t("loading");
+  $("history-content").replaceChildren(panel);
+  $("history-content").scrollTop = 0;
+  historyDialog.showModal();
+  updateOverlayState();
+  try {
+    const { timelines, complete } = await getJSON(`/assets/history/${q.history}.json`);
+    const events = timelines[q.id];
+    panel.innerHTML = (complete ? "" : `<p>${t("historyUnavailable")}</p>`) +
+      (events.length ? `<p>${t("historyNote")}</p><ol>${events.map(historyRow).join("")}</ol>`
+        : complete ? t("historyEmpty") : "");
+  } catch {
+    panel.textContent = t("loadFailed") + " " + t("historyUnavailable");
+  }
+}
+
 function cardHead(q) {
-  const repo = "https://github.com/cascode-ai/analog-bibles";
   const historyUrl = `${repo}/commits/main/${encodeURIComponent(q.book)}/${encodeURIComponent(q.id)}/`;
   return `
     <div class="head">
@@ -1313,7 +1366,7 @@ function cardHead(q) {
       <span class="id">${esc(q.id)}</span>
       ${q.reviewStatus !== "APPROVED" ? `<span class="review-status">${t("unreviewed")}</span>` : ""}
       <span class="tag lv-${q.level}">${t(q.level)}</span>
-      <a class="revision-history" href="${historyUrl}" target="_blank" rel="noopener">${t("revisionHistory")}</a>
+      <a class="revision-history" href="${historyUrl}" target="_blank" rel="noopener"${q.history ? ' aria-haspopup="dialog" aria-controls="history-dialog"' : ""}>${t("revisionHistory")}</a>
       ${exportMenu()}
     </div>`;
 }
@@ -2727,6 +2780,15 @@ document.addEventListener("click", async (event) => {
       url.searchParams.set("returnKey", token);
       target.href = url.href;
     } catch { /* storage unavailable: filters still travel in the link */ }
+  }
+  if (target.matches(".revision-history") && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+    const id = target.closest("[data-qid]").dataset.qid;
+    const q = state.all.find(question => question.id === id);
+    if (q?.history) {
+      event.preventDefault();
+      await openHistory(target, q);
+    }
+    return;
   }
   if (target.dataset.proxy) {
     // Phone menu: the same action as the toolbar button it stands in for.

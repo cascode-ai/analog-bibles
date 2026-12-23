@@ -6,6 +6,8 @@ import { startBrowser } from "./test-browser.mjs";
 test("reader motion follows its timings and never gets in the way", { timeout: 120000 }, async t => {
   const b = await startBrowser({ motion: true });
   t.after(() => b.close());
+  // Exercise both modes even when the host OS defaults to reduced motion.
+  await b.cdp("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "no-preference" }] });
   const mouse = (x, y) => b.cdp("Input.dispatchMouseEvent", { type: "mouseMoved", x, y });
   const box = selector => b.evaluate(`(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height, cx: r.x + r.width / 2, cy: r.y + r.height / 2 }; })()`);
   const qid = () => b.evaluate('document.getElementById("item").dataset.qid');
@@ -28,15 +30,18 @@ test("reader motion follows its timings and never gets in the way", { timeout: 1
     const state = await b.evaluate(`(() => {
       document.querySelector('[data-solution-tab="detailed"]').click();
       const fold = document.querySelector(".solution-panel > .fold");
-      return { hidden: fold.getAttribute("aria-hidden"), inert: fold.inert, ids: fold.querySelectorAll("[id]").length, sheets: fold.querySelectorAll(".fold-sheet").length,
+      return { duration: fold.querySelector(".fold-flap").getAnimations()[0].effect.getTiming().duration,
+        hidden: fold.getAttribute("aria-hidden"), inert: fold.inert, ids: fold.querySelectorAll("[id]").length, sheets: fold.querySelectorAll(".fold-sheet").length,
         live: !document.querySelector('[data-solution-content="detailed"]').hidden, selected: document.querySelector('[data-solution-tab="detailed"]').getAttribute("aria-selected") };
     })()`);
-    assert.deepEqual(state, { hidden: "true", inert: true, ids: 0, sheets: 3, live: true, selected: "true" });
-    await delay(650);
-    assert.equal(await b.evaluate('document.querySelectorAll(".fold").length'), 0);
+    assert.deepEqual(state, { duration: 460, hidden: "true", inert: true, ids: 0, sheets: 3, live: true, selected: "true" });
+    // Slow renderers may start the first animation frame well after the click.
+    // Check the configured duration and wait for the actual cleanup.
+    const waitForFold = () => b.waitFor('document.querySelectorAll(".fold").length === 0');
+    await waitForFold();
     // Text on the folding sheet starts exactly where it was on the page.
     await b.evaluate(`document.querySelector('[data-solution-tab="answer"]').click()`);
-    await delay(650);
+    await waitForFold();
     const drift = await b.evaluate(`(() => {
       const tops = root => [...root.querySelectorAll("li, p")].map(el => el.getBoundingClientRect().top);
       const before = tops(document.querySelector('[data-solution-content="answer"]'));
@@ -45,7 +50,7 @@ test("reader motion follows its timings and never gets in the way", { timeout: 1
       return copies.map((top, i) => Math.abs(top - before[i]));
     })()`);
     assert.ok(drift.length > 1 && drift.every(px => px < 1), `drift ${drift}`);
-    await delay(650);
+    await waitForFold();
   });
 
   await t.test("menus open 120 ms after hover and close 300 ms after leaving", async () => {
