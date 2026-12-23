@@ -5,8 +5,12 @@ import crypto from "node:crypto";
 export const STATUSES = ["UNREVIEWED", "IN_REVIEW", "NEEDS_REVISION", "APPROVED"];
 export const REVIEW_SCOPE = "question-directory-v1";
 export const AGENT_REQUIRED_AFTER = "2026-12-22T23:00:00Z";
+export const REVIEWS_DIR = "reviews";
+export const LEGACY_MANIFEST = "review-status.json";
+
 const AGENT_REQUIRED_AFTER_MS = Date.parse(AGENT_REQUIRED_AFTER);
 const UTC_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$/;
+const COMPACT_SHA = /^[a-f0-9]{16}(?:[a-f0-9]{48})?$/;
 const object = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
 const sha256 = (bytes) => crypto.createHash("sha256").update(bytes).digest("hex");
 
@@ -22,6 +26,210 @@ export function hashQuestion(dir, prefix = "") {
     else throw new Error(`Unsupported question entry: ${name}`);
   }
   return hashes;
+}
+
+// Single 16-hex (64-bit) digest over the whole question directory (filenames + file bytes).
+// Any added, removed, renamed, or modified byte changes this digest.
+export function questionDigest(hashes) {
+  const hash = crypto.createHash("sha256");
+  for (const name of Object.keys(hashes).sort()) {
+    hash.update(name).update("\0").update(String(hashes[name])).update("\n");
+  }
+  return hash.digest("hex").slice(0, 16);
+}
+
+const approvalEntry = ({ reviewer, agent, approvedAt }) => ({ reviewer, ...(agent && { agent }), approvedAt });
+const approvalKey = (approval) => `${approval.approvedAt} ${approval.reviewer}`;
+
+// Oldest first, without duplicates and without the current approval.
+export function mergeHistory(current, ...lists) {
+  const all = new Map();
+  const currentKey = current?.reviewer && current?.approvedAt ? approvalKey(current) : "";
+  for (const approval of lists.flat()) {
+    if (approval?.reviewer && approval.approvedAt && approvalKey(approval) !== currentKey) {
+      all.set(approvalKey(approval), approvalEntry(approval));
+    }
+  }
+  return [...all.values()].sort((a, b) => Date.parse(a.approvedAt) - Date.parse(b.approvedAt));
+}
+
+// Normalize a compact JSONL line ({ id, sha, by, ai, at, status? }) into the internal record shape.
+function normalizeEvent(raw) {
+  if (!object(raw)) return raw;
+  if ("humanApproval" in raw || "hashes" in raw) return raw;
+  const status = raw.status ?? "APPROVED";
+  if (status !== "APPROVED") {
+    return { status, ...(raw.at && { updatedAt: raw.at }), ...(raw.updatedAt && { updatedAt: raw.updatedAt }) };
+  }
+  return {
+    status: "APPROVED",
+    scope: REVIEW_SCOPE,
+    sha: raw.sha,
+    humanApproval: {
+      kind: "human",
+      decision: "APPROVED",
+      reviewer: raw.by,
+      ...(raw.ai !== undefined && { agent: raw.ai }),
+      approvedAt: raw.at,
+    },
+  };
+}
+
+function contentMatches(record, hashes) {
+  if (!object(record) || !object(hashes) || !Object.keys(hashes).length) return false;
+  if (typeof record.sha === "string") {
+    return COMPACT_SHA.test(record.sha) && record.sha.slice(0, 16) === questionDigest(hashes);
+  }
+  if (!object(record.hashes)) return false;
+  const expected = Object.keys(hashes).sort();
+  const saved = Object.keys(record.hashes).sort();
+  if (expected.length !== saved.length) return false;
+  for (let i = 0; i < expected.length; i++) {
+    const name = expected[i];
+    if (saved[i] !== name || record.hashes[name] !== hashes[name]) return false;
+  }
+  return true;
+}
+
+function eventTimestampMs(event) {
+  const ts = event?.humanApproval?.approvedAt ?? event?.updatedAt ?? event?.at;
+  if (typeof ts !== "string") return -Infinity;
+  const parsed = Date.parse(ts);
+  return Number.isFinite(parsed) ? parsed : -Infinity;
+}
+
+function sortEvents(events) {
+  return events
+    .map((event, index) => ({ event, index, ts: eventTimestampMs(event) }))
+    .sort((a, b) => (a.ts !== b.ts ? a.ts - b.ts : a.index - b.index))
+    .map(({ event }) => event);
+}
+
+/**
+ * Load all review events from legacy `review-status.json` (frozen baseline)
+ * and append-only `reviews/*.jsonl` shards. Returns Map<questionId, event[]>.
+ */
+export function loadReviewEvents(root) {
+  const byId = new Map();
+  const addEvent = (id, record) => {
+    if (!byId.has(id)) byId.set(id, []);
+    byId.get(id).push(normalizeEvent(record));
+  };
+
+  let loadedSource = false;
+
+  const legacyPath = path.join(root, LEGACY_MANIFEST);
+  if (fs.existsSync(legacyPath)) {
+    const manifest = JSON.parse(fs.readFileSync(legacyPath, "utf8"));
+    if (!object(manifest) || manifest.schemaVersion !== 1 || !object(manifest.records)) {
+      throw new Error("Invalid review-status.json schema");
+    }
+    for (const [id, record] of Object.entries(manifest.records)) {
+      addEvent(id, record);
+    }
+    loadedSource = true;
+  }
+
+  const reviewsDir = path.join(root, REVIEWS_DIR);
+  if (fs.existsSync(reviewsDir)) {
+    const entries = fs.readdirSync(reviewsDir, { withFileTypes: true })
+      .filter((entry) => entry.isFile() && entry.name.endsWith(".jsonl"))
+      .map((entry) => entry.name)
+      .sort((a, b) => a.localeCompare(b));
+    for (const fileName of entries) {
+      const fullPath = path.join(reviewsDir, fileName);
+      const lines = fs.readFileSync(fullPath, "utf8").split(/\r?\n/);
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i].trim();
+        if (!line) continue;
+        let parsed;
+        try {
+          parsed = JSON.parse(line);
+        } catch (err) {
+          throw new Error(`Invalid review JSONL schema in ${REVIEWS_DIR}/${fileName}:${i + 1}: ${err.message}`);
+        }
+        if (!object(parsed) || typeof parsed.id !== "string" || !parsed.id.trim()) {
+          throw new Error(`Invalid review JSONL schema in ${REVIEWS_DIR}/${fileName}:${i + 1}: missing question id`);
+        }
+        const { id, ...record } = parsed;
+        addEvent(id, record);
+      }
+      loadedSource = true;
+    }
+  }
+
+  if (!loadedSource) {
+    throw new Error(`Missing review manifest schema (expected ${REVIEWS_DIR}/*.jsonl or ${LEGACY_MANIFEST})`);
+  }
+
+  for (const [id, events] of byId.entries()) {
+    byId.set(id, sortEvents(events));
+  }
+  return byId;
+}
+
+function collectApprovalHistory(events, activeApproval) {
+  const lists = [];
+  let invalidHistory = false;
+  for (const ev of events) {
+    if (ev?.history !== undefined) {
+      if (!Array.isArray(ev.history)) {
+        invalidHistory = true;
+      } else {
+        for (const past of ev.history) {
+          if (!object(past) || typeof past.reviewer !== "string" || !past.reviewer.trim() ||
+              !UTC_TIME.test(past.approvedAt) || !Number.isFinite(Date.parse(past.approvedAt)) ||
+              (past.agent !== undefined && (typeof past.agent !== "string" || !past.agent.trim()))) {
+            invalidHistory = true;
+          } else {
+            lists.push(past);
+          }
+        }
+      }
+    }
+    if (ev?.status === "APPROVED" && object(ev.humanApproval) &&
+        typeof ev.humanApproval.reviewer === "string" && ev.humanApproval.reviewer.trim() &&
+        typeof ev.humanApproval.approvedAt === "string" && UTC_TIME.test(ev.humanApproval.approvedAt) &&
+        Number.isFinite(Date.parse(ev.humanApproval.approvedAt))) {
+      lists.push(ev.humanApproval);
+    }
+  }
+  if (invalidHistory) return { history: null, invalidHistory: true };
+  return { history: mergeHistory(activeApproval, lists), invalidHistory: false };
+}
+
+/**
+ * Resolve one question's review event stream against its current directory hashes.
+ * - If the newest event explicitly sets a non-APPROVED status, it wins.
+ * - Otherwise, prefer the newest valid APPROVED event matching `hashes` so concurrent
+ *   approvals of an older snapshot never break a valid approval of the current files.
+ * - All earlier valid approvals across all shards are preserved in `history`.
+ */
+export function resolveReviewEvents(events, hashes) {
+  if (!events || events.length === 0) return undefined;
+  const ordered = sortEvents(events);
+  if (ordered.length === 1) return ordered[0];
+
+  const latest = ordered[ordered.length - 1];
+  let chosen = latest;
+
+  if (latest?.status === "APPROVED" && hashes) {
+    for (let i = ordered.length - 1; i >= 0; i--) {
+      const candidate = ordered[i];
+      if (candidate?.status === "APPROVED" && contentMatches(candidate, hashes) &&
+          evaluateReview(candidate, hashes).status === "APPROVED") {
+        chosen = candidate;
+        break;
+      }
+    }
+  }
+
+  if (!object(chosen) || chosen.status !== "APPROVED") return chosen;
+
+  const { history, invalidHistory } = collectApprovalHistory(ordered, chosen.humanApproval);
+  if (invalidHistory) return { ...chosen, history: [{}] };
+  const { history: _drop, ...rest } = chosen;
+  return history.length ? { ...rest, history } : rest;
 }
 
 export function evaluateReview(record, hashes) {
@@ -57,7 +265,13 @@ export function evaluateReview(record, hashes) {
       if (!Object.hasOwn(hashes, name)) errors.push(`Missing required content: ${name}`);
     }
   }
-  if (record.status === "APPROVED" || record.hashes !== undefined) {
+  if (record.sha !== undefined) {
+    if (typeof record.sha !== "string" || !COMPACT_SHA.test(record.sha)) {
+      errors.push("Invalid directory digest: sha");
+    } else if (!Object.keys(hashes).length || record.sha.slice(0, 16) !== questionDigest(hashes)) {
+      errors.push("Content changed: directory digest mismatch");
+    }
+  } else if (record.status === "APPROVED" || record.hashes !== undefined) {
     if (!object(record.hashes) || !Object.keys(record.hashes).length) errors.push("Missing SHA-256 hashes");
     else {
       const expected = Object.keys(hashes).sort();
@@ -94,8 +308,7 @@ export function reviewLog(record) {
 }
 
 export function scanReviews(root) {
-  const manifest = JSON.parse(fs.readFileSync(path.join(root, "review-status.json"), "utf8"));
-  if (!object(manifest) || manifest.schemaVersion !== 1 || !object(manifest.records)) throw new Error("Invalid review-status.json schema");
+  const eventsById = loadReviewEvents(root);
   const difficulty = JSON.parse(fs.readFileSync(path.join(root, "difficulty.json"), "utf8"));
   const exercises = JSON.parse(fs.readFileSync(path.join(root, "exercises.json"), "utf8"));
   const questions = new Map();
@@ -111,10 +324,11 @@ export function scanReviews(root) {
       if (!indexed.has(id)) errors.push(`${id}: Question missing from difficulty index`);
       const dir = path.join(root, book, id);
       const hashes = fs.existsSync(dir) ? hashQuestion(dir) : {};
-      const review = evaluateReview(manifest.records[id], hashes);
+      const record = resolveReviewEvents(eventsById.get(id), hashes);
+      const review = evaluateReview(record, hashes);
       if (!fs.existsSync(dir)) review.errors.push("Question directory missing");
       if (review.errors.length) review.status = "UNREVIEWED";
-      if (review.status === "APPROVED") review.log = reviewLog(manifest.records[id]);
+      if (review.status === "APPROVED") review.log = reviewLog(record);
       questions.set(id, review);
       errors.push(...review.errors.map((message) => `${id}: ${message}`));
       const chapter = exercises[id]?.ch ?? "unknown";
@@ -125,7 +339,7 @@ export function scanReviews(root) {
       total[review.status]++;
     }
   }
-  for (const id of Object.keys(manifest.records)) {
+  for (const id of eventsById.keys()) {
     if (!questions.has(id)) errors.push(`${id}: Review record refers to a nonexistent question`);
   }
   return { questions, errors, total, byBook, groups };

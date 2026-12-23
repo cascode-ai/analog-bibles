@@ -18,42 +18,24 @@ Each approval covers a specific version of the whole problem, including its stat
 
 ## 审核清单
 
-`review-status.json` 是独立的审核清单，不修改题目 Markdown，不读取独立审核工作区，不包含 Gemini 报告、聊天记录或 PDF 批次。
+审核清单由两部分共同组成，不修改题目 Markdown，不读取独立审核工作区，不包含 Gemini 报告、聊天记录或 PDF 批次：
+
+- **`reviews/*.jsonl`（所有新增审核写入这里）**：按审阅人或「审阅人 + 协同 AI 通道」分片的追加式精简 JSONL 日志（例如 `reviews/zhishuai-zhang-gemini.jsonl`、`reviews/zhishuai-zhang-claude.jsonl`、`reviews/mengmeng-luo.jsonl`）。每条仅需 1 行 5 个字段、1 个 16 位目录指纹 `sha`；不同同事或通道只往各自文件末尾追加，多人并行提 PR 或同时复审同一道题均为 0 冲突。
+- **`review-status.json`（只读历史基线）**：保留早期全量记录与既有仿真校验兼容，日常审核 PR 不再修改该文件。
 
 ## 数据结构
 
-顶层为 `schemaVersion: 1` 与以题目 ID 为键的 `records`。每条记录的 `status` 可为：
+`reviews/*.jsonl` 中每行为一条独立 JSON 审核记录（缺省 `status` 为 `APPROVED`）：
 
-- `UNREVIEWED`：未审核，也是缺省状态。
-- `IN_REVIEW`：审核中。
-- `NEEDS_REVISION`：待修订。
-- `APPROVED`：记录人工批准决定，且批准范围、身份字段、时间及所有哈希通过格式或内容校验。
-
-示意记录（占位哈希无效，不能直接作为批准记录使用）：
-
-```json
-{
-  "schemaVersion": 1,
-  "records": {
-    "R001": {
-      "status": "APPROVED",
-      "scope": "question-directory-v1",
-      "humanApproval": {
-        "kind": "human",
-        "decision": "APPROVED",
-        "reviewer": "Zhishuai Zhang",
-        "agent": "Gemini Neon [Extra High]",
-        "approvedAt": "2026-12-22T23:00:00Z"
-      },
-      "hashes": {
-        "instruction.md": "此处须填写64位小写SHA-256",
-        "golden_solution.md": "此处须填写64位小写SHA-256",
-        "detailed_solution.md": "此处须填写64位小写SHA-256"
-      }
-    }
-  }
-}
+```jsonl
+{"id":"R001","sha":"9f86d081884c7d65","by":"Zhishuai Zhang","ai":"Gemini Neon [Extra High]","at":"2026-12-23T00:15:00Z"}
 ```
+
+- `sha` 是整个题目目录（按相对路径排序后的全部文件名与原始字节）计算出的单个 16 位小写十六进制 SHA-256 摘要，与旧版逐文件列哈希具备同等严格校验能力：目录内任一文件增删、改名或改动任意字节，`sha` 即刻失配并使批准失效。
+- `by` 为人工审阅人，`ai` 为协同核验的 AI/Agent（自 `2026-12-22T23:00:00Z` 起必填；纯人工填 `"none"`），`at` 为 UTC 时间；若需显式撤回或标记非批准状态，可追加带 `"status": "NEEDS_REVISION"` / `"IN_REVIEW"` / `"UNREVIEWED"` 的行。
+- 构建与校验时，`site/review-status.mjs` 统一读取 `review-status.json` 基线与所有 `reviews/*.jsonl` 并按时间聚合，自动保留历次所有审阅人记录；并发合入的旧快照批准不会覆盖已匹配当前目录指纹的有效 `APPROVED`。
+
+旧版 `review-status.json` 中的记录沿用原有 `schemaVersion: 1` 结构（支持 `UNREVIEWED`、`IN_REVIEW`、`NEEDS_REVISION`、`APPROVED` 及可选 `history`），向后完全兼容。
 
 `question-directory-v1` 表示人工批准整个题目目录：原题、参考答案（含评分说明）、详细步骤、所有译文、配图和其他支持文件。`hashes` 必须列出目录内**全部**文件，以相对目录的 `/` 路径为键，值为原始文件字节的完整 SHA-256。缺少三个核心 Markdown 中的任一个，均不能批准。任一文件增删或字节变化会使整题批准失效；跨平台换行变化也会失效。此版本不支持局部或单语言批准，避免一个语言的批准错误地隐藏另一个语言的标签。
 
@@ -70,13 +52,13 @@ Each approval covers a specific version of the whole problem, including its stat
    node --input-type=module -e "import {hashQuestion} from './site/review-status.mjs'; console.log(JSON.stringify(hashQuestion('razavi/R001'), null, 2))"
    ```
 
-   也可以用下面的命令写入人工已经作出的批准。它会计算哈希，并把原来的批准移入 `history`：
+   推荐使用下面的命令将人工已经作出的批准以精简单行格式追加到对应的 `reviews/<通道>.jsonl` 文件中（按 `--reviewer` 与 `--agent` 家族自动分片，可用 `--file <name>.jsonl` 指定文件名），永不修改已有记录：
 
    ```sh
    node tools/record-approval.mjs --reviewer "Zhishuai Zhang" --agent "Claude Opus 5.6 [extra]" razavi/R001 allen/A117
    ```
 
-   如果其他工具整条覆盖了记录、丢了 `history`，运行 `node tools/record-approval.mjs --rebuild-history` 可从 git 历史补回。
+   如需阶段性整理 `reviews/` 下的分片文件，可运行 `node tools/record-approval.mjs --compact` 无损折叠为 `reviews/0000-compacted.jsonl`。
 
 3. 将快照和批准记录写入清单，执行 `npm run review:check` 及 `npm test`，按正常代码审阅流程验收。不得将未审内容的哈希直接刷新以消除失效状态。
 

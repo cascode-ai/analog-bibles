@@ -6,7 +6,7 @@
  * worked reference answer, detailed derivation, and grading notes) and
  * validates/records strictly structured QA verdicts bound to file SHA-256 hashes.
  *
- * Note: Automated QA verdicts are stored separately from `review-status.json`
+ * Note: Automated QA verdicts are stored separately from `reviews/*.jsonl`
  * and never grant human approval (see REVIEW_STATUS.md).
  */
 
@@ -15,7 +15,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import http from "node:http";
 import { fileURLToPath } from "node:url";
-import { hashQuestion, evaluateReview } from "../site/review-status.mjs";
+import { hashQuestion, evaluateReview, loadReviewEvents, resolveReviewEvents } from "../site/review-status.mjs";
 
 export const PACKET_SCHEMA_VERSION = "analog-bibles.qa.packet.v1";
 export const VERDICT_SCHEMA_VERSION = "analog-bibles.qa.verdict.v1";
@@ -101,8 +101,7 @@ function makeRng(seed) {
 export function loadCatalog(root = DEFAULT_ROOT) {
   const exercises = JSON.parse(fs.readFileSync(path.join(root, "exercises.json"), "utf8"));
   const difficulty = JSON.parse(fs.readFileSync(path.join(root, "difficulty.json"), "utf8"));
-  const manifest = JSON.parse(fs.readFileSync(path.join(root, "review-status.json"), "utf8"));
-  const records = manifest.records || {};
+  const eventsById = loadReviewEvents(root);
 
   const items = [];
   const byId = new Map();
@@ -115,7 +114,7 @@ export function loadCatalog(root = DEFAULT_ROOT) {
         if (!fs.existsSync(dir)) continue;
         const exMeta = exercises[id] || {};
         const fileHashes = hashQuestion(dir);
-        const review = evaluateReview(records[id], fileHashes);
+        const review = evaluateReview(resolveReviewEvents(eventsById.get(id), fileHashes), fileHashes);
         const entry = {
           id,
           book,
