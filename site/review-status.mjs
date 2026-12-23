@@ -232,6 +232,30 @@ export function resolveReviewEvents(events, hashes) {
   return history.length ? { ...rest, history } : rest;
 }
 
+function approvalMetadataErrors(record) {
+  const errors = [];
+  const human = record.humanApproval;
+  if (!object(human) || human.decision !== "APPROVED" || human.kind !== "human" ||
+      typeof human.reviewer !== "string" || !human.reviewer.trim() ||
+      typeof human.approvedAt !== "string" ||
+      !UTC_TIME.test(human.approvedAt) ||
+      !Number.isFinite(Date.parse(human.approvedAt))) errors.push("Missing explicit human approval/identity/UTC timestamp");
+  else {
+    const requiresAgent = Date.parse(human.approvedAt) >= AGENT_REQUIRED_AFTER_MS;
+    if (human.agent !== undefined && (typeof human.agent !== "string" || !human.agent.trim())) {
+      errors.push("Invalid agent identity in humanApproval.agent");
+    } else if (requiresAgent && (typeof human.agent !== "string" || !human.agent.trim())) {
+      errors.push("Missing explicit agent/model identity in humanApproval.agent");
+    }
+  }
+  // Earlier approvals are kept for the record; they do not approve this version.
+  if (record.history !== undefined && !(Array.isArray(record.history) && record.history.every((past) => object(past) &&
+      typeof past.reviewer === "string" && past.reviewer.trim() && UTC_TIME.test(past.approvedAt) && Number.isFinite(Date.parse(past.approvedAt)) &&
+      (past.agent === undefined || (typeof past.agent === "string" && past.agent.trim()))))) errors.push("Invalid approval history");
+  if (record.scope !== REVIEW_SCOPE) errors.push("Missing or unsupported approval scope");
+  return errors;
+}
+
 export function evaluateReview(record, hashes) {
   const errors = [];
   const result = (status = "UNREVIEWED") => ({ status: errors.length ? "UNREVIEWED" : status, errors });
@@ -242,25 +266,7 @@ export function evaluateReview(record, hashes) {
   }
   // AI reports and the presence of metadata never grant human approval.
   if (record.status === "APPROVED") {
-    const human = record.humanApproval;
-    if (!object(human) || human.decision !== "APPROVED" || human.kind !== "human" ||
-        typeof human.reviewer !== "string" || !human.reviewer.trim() ||
-        typeof human.approvedAt !== "string" ||
-        !UTC_TIME.test(human.approvedAt) ||
-        !Number.isFinite(Date.parse(human.approvedAt))) errors.push("Missing explicit human approval/identity/UTC timestamp");
-    else {
-      const requiresAgent = Date.parse(human.approvedAt) >= AGENT_REQUIRED_AFTER_MS;
-      if (human.agent !== undefined && (typeof human.agent !== "string" || !human.agent.trim())) {
-        errors.push("Invalid agent identity in humanApproval.agent");
-      } else if (requiresAgent && (typeof human.agent !== "string" || !human.agent.trim())) {
-        errors.push("Missing explicit agent/model identity in humanApproval.agent");
-      }
-    }
-    // Earlier approvals are kept for the record; they do not approve this version.
-    if (record.history !== undefined && !(Array.isArray(record.history) && record.history.every((past) => object(past) &&
-        typeof past.reviewer === "string" && past.reviewer.trim() && UTC_TIME.test(past.approvedAt) && Number.isFinite(Date.parse(past.approvedAt)) &&
-        (past.agent === undefined || (typeof past.agent === "string" && past.agent.trim()))))) errors.push("Invalid approval history");
-    if (record.scope !== REVIEW_SCOPE) errors.push("Missing or unsupported approval scope");
+    errors.push(...approvalMetadataErrors(record));
     for (const name of ["instruction.md", "golden_solution.md", "detailed_solution.md"]) {
       if (!Object.hasOwn(hashes, name)) errors.push(`Missing required content: ${name}`);
     }
@@ -296,18 +302,43 @@ const REVIEWER_NAMES = {
   "Token Zhang (tokenzhang)": "Zhishuai Zhang",
 };
 
+function publicApproval({ reviewer, agent, approvedAt }) {
+  const name = reviewer.trim();
+  const by = Object.hasOwn(REVIEWER_NAMES, name) ? REVIEWER_NAMES[name] : name.includes("@") ? "" : name;
+  const ai = !agent || agent.trim() === "none" || agent.includes("@") ? "" : agent.trim();
+  return { ...(by && { by }), ...(ai && { ai }), at: approvedAt };
+}
+
+// Keep every dated decision, including reviews of prior versions. These events
+// never decide the status of the current files. Only evaluateReview does that.
+function reviewTimeline(events = []) {
+  const decisions = [], approvals = [];
+  for (const event of events) {
+    if (!STATUSES.includes(event?.status)) continue;
+    if (event.status !== "APPROVED") {
+      const at = event.updatedAt ?? event.at;
+      if (typeof at === "string" && UTC_TIME.test(at) && Number.isFinite(Date.parse(at))) decisions.push({ status: event.status, at });
+      continue;
+    }
+    if (approvalMetadataErrors(event).length) continue;
+    const saved = event.sha !== undefined ? typeof event.sha === "string" && COMPACT_SHA.test(event.sha) :
+      object(event.hashes) && Object.keys(event.hashes).length &&
+      Object.values(event.hashes).every(value => typeof value === "string" && /^[a-f0-9]{64}$/.test(value));
+    if (saved) approvals.push(...(event.history ?? []), event.humanApproval);
+  }
+  for (const approval of mergeHistory(null, approvals)) {
+    decisions.push({ status: "APPROVED", ...publicApproval(approval) });
+  }
+  return decisions;
+}
+
 // The last three people who approved the question, newest first. Each appears once,
 // with the AI and time of their latest approval; review-status.json keeps the rest.
 // Anything else that looks like an email address is never published.
 export function reviewLog(record) {
-  const publish = ({ reviewer, agent, approvedAt }) => {
-    const by = REVIEWER_NAMES[reviewer.trim()] ?? (reviewer.includes("@") ? "" : reviewer.trim());
-    const ai = !agent || agent.trim() === "none" || agent.includes("@") ? "" : agent.trim();
-    return { ...(by && { by }), ...(ai && { ai }), at: approvedAt.slice(0, 16) + "Z" };
-  };
   const people = new Map();
-  for (const review of [record.humanApproval, ...(record.history ?? []).toReversed()].map(publish)) {
-    if (!people.has(review.by)) people.set(review.by, review);
+  for (const review of [record.humanApproval, ...(record.history ?? []).toReversed()].map(publicApproval)) {
+    if (!people.has(review.by)) people.set(review.by, { ...review, at: review.at.slice(0, 16) + "Z" });
   }
   return [...people.values()].slice(0, 3);
 }
@@ -334,6 +365,7 @@ export function scanReviews(root) {
       if (!fs.existsSync(dir)) review.errors.push("Question directory missing");
       if (review.errors.length) review.status = "UNREVIEWED";
       if (review.status === "APPROVED") review.log = reviewLog(record);
+      review.timeline = reviewTimeline(eventsById.get(id));
       questions.set(id, review);
       errors.push(...review.errors.map((message) => `${id}: ${message}`));
       const chapter = exercises[id]?.ch ?? "unknown";

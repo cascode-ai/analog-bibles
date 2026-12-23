@@ -22,6 +22,8 @@ jobs:
         run: echo "::notice::CLOUDFLARE_API_TOKEN is not set; skipping the deploy."
       - uses: actions/checkout@v6
         if: env.HAS_TOKEN == 'true'
+        with:
+          fetch-depth: 0 # Build the per-question revision timelines.
       - uses: actions/setup-node@v6
         if: env.HAS_TOKEN == 'true'
         with:

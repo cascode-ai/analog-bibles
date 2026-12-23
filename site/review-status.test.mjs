@@ -5,6 +5,7 @@ import path from "node:path";
 import { test } from "node:test";
 import { evaluateReview, hashQuestion, loadReviewEvents, questionDigest, reviewLog, scanReviews, REVIEW_SCOPE, AGENT_REQUIRED_AFTER } from "./review-status.mjs";
 import { appendApprovals, channelFilename, compactReviews, mergeHistory } from "../tools/record-approval.mjs";
+import { parseContentHistory } from "./revision-history.mjs";
 
 const files = ["instruction.md", "golden_solution.md", "detailed_solution.md", "instruction.zh.md", "figure-1.png"];
 function fixture(t) {
@@ -22,6 +23,43 @@ function fixture(t) {
   const write = (records) => fs.writeFileSync(path.join(root, "review-status.json"), JSON.stringify({ schemaVersion: 1, records }));
   return { root, dir, hashes, approved, write };
 }
+
+test("content history groups bilingual edits by question and commit", () => {
+  const commit = "a".repeat(40);
+  const earlier = "b".repeat(40);
+  const history = parseContentHistory([
+    "@@" + commit + " 1600000100", "", "M\tallen/A057/golden_solution.md",
+    "M\tallen/A057/golden_solution.zh.md", "A\tallen/A057/figure-01.png",
+    "D\tgray/grsim-04-19/diagram.cir", "@@" + earlier + " 1600000000",
+    "A\tallen/A057/instruction.md", "A\tallen/A057/detailed_solution.md",
+  ].join("\r\n"));
+  assert.deepEqual(history.get("allen/A057"), [
+    { commit, at: "2020-09-13T12:28:20.000Z", added: false, parts: ["answer", "figures"] },
+    { commit: earlier, at: "2020-09-13T12:26:40.000Z", added: true, parts: ["question", "detailed"] },
+  ]);
+  assert.deepEqual(history.get("gray/grsim-04-19")[0].parts, ["other"]);
+  assert.equal(history.has("allen/A141"), false);
+});
+
+test("timeline keeps repeat decisions and redacts private fields even after revocation", t => {
+  const { root, write, approved } = fixture(t);
+  const past = { reviewer: "private@example.com", agent: "hidden@example.com", approvedAt: "2026-10-10T10:00:00Z" };
+  write({ R001: { ...approved, history: [past, past] } });
+  appendApprovals(root, { reviewer: "test-human", agent: "none", questions: ["razavi/R001"], approvedAt: "2026-12-23T02:00:00Z" });
+  fs.writeFileSync(path.join(root, "reviews", "flags.jsonl"), [
+    { id: "R001", by: "bad", at: "2026-12-23T02:01:00Z", sha: "a".repeat(16) },
+    { id: "R001", status: "NEEDS_REVISION", at: "2026-12-23T02:03:00Z" },
+  ].map(x => JSON.stringify(x)).join("\n"));
+  const q = scanReviews(root).questions.get("R001");
+  assert.equal(q.status, "NEEDS_REVISION");
+  assert.equal(q.log, undefined);
+  assert.deepEqual(q.timeline.toSorted((a, b) => a.at.localeCompare(b.at)), [
+    { status: "APPROVED", at: past.approvedAt },
+    { status: "APPROVED", by: "test-human", at: approved.humanApproval.approvedAt },
+    { status: "APPROVED", by: "test-human", at: "2026-12-23T02:00:00Z" },
+    { status: "NEEDS_REVISION", at: "2026-12-23T02:03:00Z" },
+  ]);
+});
 
 test("missing review and Gemini PASS remain unreviewed; explicit human approval is required", (t) => {
   const { hashes, approved } = fixture(t);
@@ -163,8 +201,8 @@ test("compact 1-hash reviews/*.jsonl supports concurrent appends, co-signing, st
     questions: ["razavi/R001"],
     approvedAt: "2026-12-23T00:15:00Z",
   });
-  assert.equal(resA.file, "reviews/zhishuai-zhang-gemini.jsonl");
-  assert.equal(resB.file, "reviews/mengmeng-luo-claude.jsonl");
+  assert.equal(resA.file, path.join("reviews", "zhishuai-zhang-gemini.jsonl"));
+  assert.equal(resB.file, path.join("reviews", "mengmeng-luo-claude.jsonl"));
 
   // Verify the written line is ultra-compact: 5 fields, single 16-hex directory digest.
   const written = JSON.parse(fs.readFileSync(path.join(root, resA.file), "utf8").trim());
