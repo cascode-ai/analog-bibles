@@ -84,6 +84,10 @@ test("reader motion follows its timings and never gets in the way", { timeout: 1
     assert.ok(Math.abs((await shift())[0] - 9) < .2, "30 % of 30 px");
     await mouse(rest.x + rest.w + 70, rest.cy); await delay(80);
     assert.ok(Math.abs((await shift())[0] - 12) < .2, "at most 12 px");
+    // Other buttons lift but stay where they are.
+    const plain = await box("#study-mode");
+    await mouse(plain.cx + 20, plain.cy); await delay(80);
+    assert.equal(await b.evaluate('document.querySelectorAll("[data-pulled]").length'), 0, "only the main buttons are magnetic");
     await mouse(rest.cx, rest.cy); await delay(260);
     const hover = await b.evaluate('(() => { const s = getComputedStyle(document.getElementById("next")); return { translate: s.translate, cursor: s.cursor, shadow: s.boxShadow !== "none", duration: s.transitionDuration.split(",")[0], easing: s.transitionTimingFunction.split(",")[0] }; })()');
     assert.deepEqual(hover, { translate: "0px -2px", cursor: "pointer", shadow: true, duration: "0.15s", easing: "ease-out" });

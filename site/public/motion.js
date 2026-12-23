@@ -23,8 +23,8 @@ document.addEventListener("click", (event) => {
 
 // A mouse within 80 px pulls the nearest button towards it: 30 % of the distance
 // to its centre, at most 12 px. Only one button moves, so neighbours never collide.
-const magnetTargets = `.btn, .toolbar .steps button, .export-menu > summary, .top-actions :is(button, a),
-  .solution-tools button, .step-menu > summary, .dialog-close, #sidebar-toggle`;
+// Only the three that matter most: previous, next and "report a problem".
+const magnetTargets = "#prev, #next, .feedback-open";
 let magnet = null, magnetFrame = 0;
 
 function releaseMagnet() {
