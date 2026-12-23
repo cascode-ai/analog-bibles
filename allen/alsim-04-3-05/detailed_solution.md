@@ -30,17 +30,17 @@ $$
 V_{OUT}(\min)=2V_{ON}=0.426\ \mathrm V .
 $$
 
-With the body effect, M2 has $V_{SB2}=V_{DS1}\approx0.17$ V, which raises $V_{T2}$ to about 0.74 V. This lowers $V_{DS1}$ to roughly 0.17–0.18 V, just inside the triode region of M1, and M2 then saturates for $v_{OUT}\ge V_{G2}-V_{T2}\approx0.39$ V.
+With the body effect, M2 has $V_{SB2}=V_{DS1}$, which raises its threshold according to $V_{T2}=V_{T0}+\gamma(\sqrt{2|\phi_F|+V_{SB2}}-\sqrt{2|\phi_F|})$. Solving $V_{DS1}=V_{G2}-(V_{T2}+V_{ON})$ self-consistently at 10 µA gives $V_{DS1}\approx0.174$ V and $V_{T2}\approx0.739$ V (about 0.74 V). This lowers $V_{DS1}$ to roughly 0.17–0.18 V, just inside the triode region of M1, and M2 then saturates for $v_{OUT}\ge V_{G2}-V_{T2}\approx0.39$ V.
 
 ### Step 3 — Hand analysis: output resistance
 
 Treating M1 as saturated, with $g_{m2}=\sqrt{2K'(W/L)I}=\sqrt{2(110\ \mu)(4)(10\ \mu)}=93.8\ \mu$S and $r_{ds}=1/(\lambda I)=2.5$ MΩ,
 
 $$
-r_{out}=r_{ds1}+r_{ds2}+g_{m2}r_{ds1}r_{ds2}=5\ \mathrm{M\Omega}+(93.8\ \mu\mathrm S)(2.5\ \mathrm{M\Omega})^2=0.59\ \mathrm{G\Omega},
+r_{out}=r_{ds1}+r_{ds2}+g_{m2}r_{ds1}r_{ds2}=5\ \mathrm{M\Omega}+(93.8\ \mu\mathrm S)(2.5\ \mathrm{M\Omega})^2=0.59\ \mathrm{G\Omega}.
 $$
 
-or about 0.72 GΩ with $g_{mbs2}$. If M1 slips into the triode region its $r_{ds1}$ falls, and $r_{out}$ falls with it.
+Including the body transconductance of M2 at $V_{SB2}\approx0.174$ V, $g_{mbs2}=\frac{\gamma}{2\sqrt{2|\phi_F|+V_{SB2}}}g_{m2}\approx0.214(93.8\ \mu\mathrm S)=20.1\ \mu$S, which raises the cascode resistance to $r_{out}=r_{ds1}+r_{ds2}+(g_{m2}+g_{mbs2})r_{ds1}r_{ds2}\approx0.72$ GΩ. If M1 slips into the triode region its $r_{ds1}$ falls, and $r_{out}$ falls with it.
 
 ### Step 4 — Simulation deck
 
@@ -80,7 +80,7 @@ $$
 | $i_{OUT}$, LEVEL 1 (µA) | 9.20 | 9.42 | 9.44 | 9.48 | 9.58 |
 
 The curve flattens above about 0.4 V, as Step 2 predicts, but its level is well below 10 µA. The cause is the mismatch of drain–source voltages between the two mirror devices: M3 is diode connected at $V_{DS3}=0.83$ V, while M1 sits at $V_{DS1}=0.28$ V.
-- In LEVEL 3, the static-feedback term (ETA) lowers the threshold by $\sigma V_{DS}$ with $\sigma\approx0.036$. M1's threshold is therefore about $0.036(0.83-0.28)=20$ mV higher than M3's. That is a large fraction of the roughly 0.14-V saturation voltage, so M1 conducts about 25% less.
+- In LEVEL 3, M1 remains in saturation ($V_{DS1}=0.282\ \mathrm V > V_{DSAT1}\approx0.14\ \mathrm V$, aided by the higher $\mu_0 C_{ox}$ and the narrow-width `DELTA` shift on M4), but the static-feedback term (ETA) lowers the threshold by $\sigma V_{DS}$ with $\sigma\approx0.036$. M1's threshold is therefore about $0.036(0.83-0.28)=20$ mV higher than M3's. That is a large fraction of the roughly 0.14-V saturation voltage, so M1 conducts about 24% less.
 - KAPPA (channel-length modulation) adds a smaller deficit. With ETA set to 0 the same deck gives 9.56 µA.
 - The LEVEL-1 run with the hand parameters shows the square-law version of the same effect. There, $V_{DS1}=0.177$ V lies below $V_{ON}$, so M1 is slightly in triode, and the λ term favours the diode M3; together they give 9.48 µA.
 

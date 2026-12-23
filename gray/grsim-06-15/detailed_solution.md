@@ -1,6 +1,6 @@
 # Detailed solution - grsim-06-15
 
-Use the square law with $L_{\text{eff}}=0.72$ µm for every device, so the drawn 150/1, 100/1 and 50/1 become effective ratios of 208.3, 138.9 and 69.4. Mirror ratios give the bias currents, $g_m$ and $r_o$ at those currents give the two-stage gain, saturation conditions give the common-mode range, and small-signal paths from each rail give the supply gains. A level-1 ngspice model checks each result.
+Use the square law with $L_{\text{eff}}=0.72$ µm for every device, so the drawn 150/1, 100/1 and 50/1 become effective ratios of 208.3, 138.9 and 69.4. Denote the supply rails as $V_{DD}=+1.5$ V and $V_{SS}=-1.5$ V (labeled $-V_{DD}=-1.5$ V in Fig. 1). Mirror ratios give the bias currents, $g_m$ and $r_o$ at those currents give the two-stage gain, saturation conditions give the common-mode range, and small-signal paths from each rail give the supply gains. A level-1 ngspice model checks each result.
 
 ### Step 1 — Bias currents and overdrives
 
@@ -10,7 +10,7 @@ $$
 |I_{D5}|=|I_{D7}|=200\ \mu\mathrm A,\qquad |I_{D1}|=|I_{D2}|=I_{D3}=I_{D4}=100\ \mu\mathrm A,\qquad I_{D6}=200\ \mu\mathrm A .
 $$
 
-The second stage is balanced: $(W/L)_6=2(W/L)_4$ carries twice $M_4$'s current, so $M_3$, $M_4$ and $M_6$ have equal current densities and $V_{GS6}=V_{GS4}$ at zero offset. With $V_{ov}=\sqrt{2I_D/(k'W/L_{\text{eff}})}$:
+The second stage is balanced: $(W/L)_6=2(W/L)_4$ carries twice $M_4$'s current, so $M_3$, $M_4$ and $M_6$ have equal current densities and $V_{GS6}=V_{GS4}$ at zero offset. Moreover, $\mu_n C_{ox}(W/L)_{3,4} = (194)(69.44) \approx 1.347\times10^4\ \mu\mathrm{A/V^2}$ matches $\mu_p C_{ox}(W/L)_{1,2} = (64.7)(208.33) \approx 1.348\times10^4\ \mu\mathrm{A/V^2}$ (since $\mu_n/\mu_p \approx 3$ and $W_1/W_3 = 3$). With $V_{ov}=\sqrt{2I_D/(k'W/L_{\text{eff}})}$:
 
 $$
 |V_{ov1,2}|=\sqrt{\frac{2(100\ \mu\mathrm A)}{(64.7\ \mu\mathrm{A/V^2})(208.3)}}=0.122\ \mathrm V=V_{ov3,4}=V_{ov6},\qquad |V_{ov5,7,8}|=0.172\ \mathrm V .
@@ -18,53 +18,57 @@ $$
 
 ### Step 2 — Low-frequency differential gain
 
-With $g_m=2I_D/V_{ov}$ and $r_o=1/(\lambda I_D)$, $\lambda=0.0556\ \mathrm{V^{-1}}$:
+With $g_m=2I_D/V_{ov}$ and $r_o=1/(\lambda I_D)$, using $\lambda=(dX_d/dV_{DS})/L_{\text{eff}} = 0.04/0.72 = 0.0556\ \mathrm{V^{-1}}$ ($|V_A| = 18$ V):
 
 $$
-g_{m1}=\frac{2(100\ \mu\mathrm A)}{0.122\ \mathrm V}=1.64\ \mathrm{mS},\quad g_{m6}=3.28\ \mathrm{mS},\quad r_{o2}=r_{o4}=180\ \mathrm{k\Omega},\quad r_{o6}=r_{o7}=90\ \mathrm{k\Omega}.
+g_{m1}=g_{m3}=\frac{2(100\ \mu\mathrm A)}{0.122\ \mathrm V}=1.64\ \mathrm{mS},\quad g_{m6}=3.28\ \mathrm{mS},\quad r_{o2}=r_{o4}=180\ \mathrm{k\Omega},\quad r_{o6}=r_{o7}=90\ \mathrm{k\Omega}.
 $$
 
 The mirror-loaded first stage has gain $g_{m1}(r_{o2}\parallel r_{o4})$ and the common-source second stage $-g_{m6}(r_{o6}\parallel r_{o7})$:
 
 $$
-A_{v1}=(1.64\ \mathrm{mS})(90\ \mathrm{k\Omega})=148,\qquad A_{v2}=-(3.28\ \mathrm{mS})(45\ \mathrm{k\Omega})=-148,\qquad A_v=-2.2\times10^4\ (87\ \mathrm{dB}),
+A_{v1}=(1.64\ \mathrm{mS})(90\ \mathrm{k\Omega})=+148,\qquad A_{v2}=-(3.28\ \mathrm{mS})(45\ \mathrm{k\Omega})=-148,\qquad A_v\approx -2.2\times10^4\ (87\ \mathrm{dB}),
 $$
 
-with $v_i$ defined as $v_{g1}-v_{g2}$: the gate of $M_1$ is the inverting input as seen at $v_o$.
+(unrounded $-2.18\times10^4$, $86.8$ dB), with $v_i$ defined as $v_{g1}-v_{g2}$: when $v_{g1}$ rises, $|I_{D1}|$ and $I_{D3}=I_{D4}$ fall while $|I_{D2}|$ rises, driving the first-stage output ($M_6$'s gate) up and $v_o$ down, so the gate of $M_1$ is the inverting input as seen at $v_o$.
 
 ### Step 3 — Input common-mode range
 
-The bodies of $M_1$, $M_2$ are tied to their sources, so $|V_{t1}|=0.8$ V throughout.
+The bodies of $M_1$, $M_2$ are tied to their common source, so $|V_{t1}|=0.8$ V throughout (no body effect).
 
-- **Upper limit**: $M_5$ must stay saturated, so the common source may rise no higher than $V_{DD}-|V_{ov5}|$, and the input sits $|V_{t1}|+|V_{ov1}|$ below it:
+- **Upper limit**: $M_5$ must stay saturated ($V_{SD5} \ge |V_{ov5}|$), so the common source may rise no higher than $V_{DD}-|V_{ov5}|$, and the input sits $|V_{t1}|+|V_{ov1}|$ below it:
 $$
-V_{IC}<1.5-0.172-0.8-0.122=+0.41\ \mathrm V.
+V_{IC}<V_{DD}-|V_{ov5}|-|V_{t1}|-|V_{ov1}|=1.5-0.172-0.8-0.122=+0.41\ \mathrm V.
 $$
-- **Lower limit**: $M_1$'s drain is held at $-V_{SS}+V_{GS3}=-1.5+0.722=-0.778$ V; $M_1$ stays saturated while its gate is above that drain minus $|V_{t1}|$:
+- **Lower limit**: $M_1$'s drain is held at $V_{D1}=V_{SS}+V_{GS3}=-1.5+0.722=-0.778$ V (and $M_2$'s drain is at the same voltage at balance, $V_{SS}+V_{GS6}$). $M_1$ and $M_2$ stay saturated while $V_{SD1}\ge |V_{ov1}|$, i.e. while the gate stays above the drain minus $|V_{t1}|$:
 $$
-V_{IC}>-1.5+V_{t3}+V_{ov3}-|V_{t1}|=-1.58\ \mathrm V .
+V_{IC}>V_{SS}+V_{t3}+V_{ov3}-|V_{t1}|=-1.5+0.6+0.122-0.8=-1.58\ \mathrm V .
 $$
-This is below the negative rail, so the range extends from about −1.5 V to +0.41 V.
+Because this lower limit lies below the negative rail, the practical input common-mode range extends from about $-1.5$ V to $+0.41$ V.
 
 ### Step 4 — Gain from each supply
 
-**Negative supply.** With the gates of $M_6$ and $M_7$ held (the first-stage output and the $M_8$ gate do not move with $V_{SS}$ to first order), $r_{o6}$ and $r_{o7}$ form a divider from $-V_{SS}$ to $V_{DD}$:
+In both cases the differential inputs are at ac ground ($v_{g1}=v_{g2}=0$), and the ideal bias current source $I_B$ fixes $v_{sg8}=0$, so the gate node $v_{g8}$ moves 1-for-1 with $v_{dd}$ ($v_{g8}=v_{dd}$) and is unaffected by $v_{ss}$. Thus $v_{sg5}=v_{sg7}=0$ for both supply perturbations, and $M_5$, $M_7$ act purely as output resistances $r_{o5}$, $r_{o7}$ to $v_{dd}$. Furthermore, because the first stage is symmetric ($M_1=M_2$, $M_3=M_4$, identical input voltages), setting $v_y=v_x$ gives identical terminal voltages and currents in $(M_1,M_2)$ and $(M_3,M_4)$; hence the first-stage output $v_y$ (the gate of $M_6$) tracks node $x$ identically ($v_y=v_x$).
+
+**Negative supply ($v_{dd}=0$, perturbation $v_{ss}$ on the negative rail).** Since $v_{g8}=0$, $M_7$ acts simply as $r_{o7}$ to ac ground ($V_{DD}$). In the first stage, the NMOS mirror ($M_3$, $M_4$) is referenced to $v_{ss}$, while looking up into $M_1$'s drain (source-degenerated by $2r_{o5}$ in the common-mode half-circuit) presents a very large impedance $R_{\text{up}} \approx 2g_{m1}r_{o1}r_{o5} \approx 53\ \mathrm{M\Omega}$ to ac ground. Hence $v_{ss}$ changes the current in $M_3$ by only $\Delta i_{d3} \approx -v_{ss}/(2g_{m1}r_{o1}r_{o5})$, so $v_x - v_{ss} \approx -v_{ss}/(2g_{m1}r_{o1}g_{m3}r_{o5}) \approx -1.1\times10^{-5}\,v_{ss}$: node $x$ tracks $v_{ss}$ almost 1-for-1. By symmetry $v_y = v_x \approx v_{ss}$, so **$M_6$'s gate-source voltage stays nearly zero** ($v_{gs6} = v_y - v_{ss} \approx -1.1\times10^{-5}\,v_{ss} \approx 0$). (Notice that $v_{g6}=v_y$ moves *with* $v_{ss}$ rather than staying fixed; if $v_{g6}$ were held at ac ground, $M_6$ would act as a common-gate stage with gain $\approx +g_{m6}(r_{o6}\parallel r_{o7}) \approx +148$.) With both $v_{gs6}\approx 0$ and $v_{sg7}=0$, $r_{o6}$ and $r_{o7}$ simply form a voltage divider from $v_{ss}$ to ac ground ($V_{DD}$):
 
 $$
-A^-=\frac{v_o}{v_{ss}}=\frac{r_{o7}}{r_{o6}+r_{o7}}=0.5,\qquad PSRR^-=\frac{|A_v|}{A^-}\approx4.4\times10^4\ (93\ \mathrm{dB}).
+A^-=\frac{v_o}{v_{ss}}\approx\frac{r_{o7}}{r_{o6}+r_{o7}}=0.5,\qquad PSRR^-=\frac{|A_v|}{A^-}\approx4.4\times10^4\ (93\ \mathrm{dB}).
 $$
 
-**Positive supply.** Two paths cancel. The gates of $M_5$, $M_7$, $M_8$ follow $V_{DD}$, so these devices see only a change in $|V_{DS}|$. Through $M_7$ alone the output follows with $+r_{o6}/(r_{o6}+r_{o7})=+0.5$. Through $M_5$, the tail current grows by $v_{dd}/r_{o5}$; half of it flows into each side, both $V_{GS3}$ and $V_{GS4}$ rise by $v_{dd}/(2g_{m3}r_{o5})$, and $M_6$ amplifies that:
+Including the tiny $v_{gs6}$ term adds $+g_{m6}(r_{o6}\parallel r_{o7})/(2g_{m1}r_{o1}g_{m3}r_{o5}) \approx +0.0017$, giving $A^- = 0.5017$ in exact matched small-signal analysis.
+
+**Positive supply ($v_{ss}=0$, perturbation $v_{dd}$ on the positive rail).** Two paths cancel to first order. Through $M_7$ alone ($v_{sg7}=0$), the output follows $v_{dd}$ with $+r_{o6}/(r_{o6}+r_{o7})=+0.5$. Through $M_5$ ($v_{sg5}=0$), the tail current grows by $\Delta i_{\text{tail}} \approx v_{dd}/r_{o5}$ and splits equally between $M_1$ and $M_2$, raising $v_x \approx v_{dd}/(2g_{m3}r_{o5})$. By first-stage symmetry, node $y$ rises by the same amount ($v_{gs6} = v_y = v_x \approx v_{dd}/(2g_{m3}r_{o5})$), and $M_6$ amplifies it by $-g_{m6}(r_{o6}\parallel r_{o7})$:
 
 $$
-A^+\approx\frac{r_{o6}}{r_{o6}+r_{o7}}-\frac{g_{m6}(r_{o6}\parallel r_{o7})}{2g_{m3}r_{o5}}=0.5-\frac{148}{2(1.64\ \mathrm{mS})(90\ \mathrm{k\Omega})}=0.5-0.5\approx0 .
+A^+\approx\frac{r_{o6}}{r_{o6}+r_{o7}}-\frac{g_{m6}(r_{o6}\parallel r_{o7})}{2g_{m3}r_{o5}}=(r_{o6}\parallel r_{o7})I_{D6}\left(\frac{1}{|V_{A7}|}-\frac{1}{|V_{A5}|}\frac{V_{ov3}}{V_{ov6}}\right)=0.5-\frac{148}{2(1.64\ \mathrm{mS})(90\ \mathrm{k\Omega})}=0.5-0.5\approx0 .
 $$
 
-The cancellation is exact to first order because $V_{A5}=V_{A7}$ and $V_{ov3}=V_{ov6}$; $PSRR^+$ is therefore very large.
+The cancellation is exact to first order because $|V_{A5}|=|V_{A7}|$ and $V_{ov3}=V_{ov6}$. Retaining second-order conductances in exact matched nodal analysis leaves a small residue $\approx \frac{r_{o6}}{r_{o6}+r_{o7}}\bigl(\frac{1}{g_{m3}r_{o3}}+\frac{1}{2g_{m1}r_{o5}}\bigr) \approx +3.4\times10^{-3}$; $PSRR^+$ is therefore very large.
 
 ### Step 5 — SPICE check
 
-Level-1 models with $L=L_{\text{eff}}=0.72$ µm and $\lambda=0.0556\ \mathrm{V^{-1}}$ (the body effect plays no role: every other source is at its body's rail). A 1-GΩ resistor from $v_o$ to the $M_1$ gate with a 1-F capacitor to ground closes the loop at dc only, nulling the offset while leaving the loop open at the 1-Hz AC analysis. The small-signal source is then applied to the $M_2$ gate, to $V_{DD}$ or to $V_{SS}$ in turn. $M_9$ and the 5-pF capacitor are omitted.
+Level-1 models with $L=L_{\text{eff}}=0.72$ µm and $\lambda=0.0556\ \mathrm{V^{-1}}$ (the body effect plays no role: $M_1$ and $M_2$ have body tied to source, and every other source is at its body's rail). A 1-GΩ resistor from $v_o$ to the inverting input (`inp`, $M_1$'s gate) with a 1-F capacitor to ground closes negative feedback at dc only, nulling the offset while leaving the loop open at the 1-Hz AC analysis ($\omega R_f C_f \approx 6.3\times10^9 \gg |A_v|$). The small-signal source is then applied to `inm` ($M_2$'s gate, the non-inverting input, yielding $+|A_v|$ so $A_v = v_o/(v_{g1}-v_{g2}) = -|A_v|$), to $V_{DD}$, or to $V_{SS}$ in turn. $M_9$ and the 5-pF capacitor are omitted.
 
 ```spice
 * grsim-06-15 two-stage CMOS op amp
@@ -93,8 +97,8 @@ Vin inm 0 dc 0 ac 1
 | $\lvert I_{D5}\rvert$, $\lvert I_{D7}\rvert$ | 200 µA, 200 µA | 196 µA, 206 µA |
 | $\lvert I_{D1}\rvert=I_{D3}$, $I_{D6}$ | 100 µA, 200 µA | 98.0 µA, 206 µA |
 | $\lvert A_v\rvert$ | $2.2\times10^4$ | $2.73\times10^4$ |
-| Common-mode range | −1.58 V (below rail) to +0.41 V | −1.5 V to ≈ +0.42 V |
-| $A^+$ | ≈ 0 | −0.018 |
-| $A^-$ | 0.5 | 0.505 |
+| Common-mode range | $-1.58$ V (below rail) to $+0.41$ V | $-1.5$ V to $\approx +0.42$ V |
+| $A^+$ | $\approx 0$ | $-0.018$ |
+| $A^-$ | $0.5$ | $+0.505$ |
 
-All transistors are saturated at the operating point. The currents differ by a few percent through channel-length modulation, since $M_5$ and $M_7$ have different $|V_{DS}|$ from $M_8$. The simulated gain is about 25 % higher because level-1 writes $r_o=(1+\lambda V_{DS})/(\lambda I_D)$ and also raises $g_m$ by the same factor. For the common-mode range, a unity-gain follower sweep tracks to within 5 µV up to +0.45 V, with $M_5$'s $|V_{SD}|$ reaching its 0.17-V overdrive near +0.42 V; at the bottom, $M_1$ still has $|V_{SD}|=0.40$ V at −1.3 V, and the follower is then limited only by its own output swing near the rail. The positive-supply gain is nearly cancelled, leaving only a small residue, and the negative-supply gain is the $r_o$ divider value of 0.5.
+All transistors are saturated at the operating point. The currents differ by a few percent through channel-length modulation, since $M_5$ ($|V_{DS5}| = 0.58$ V) and $M_7$ ($|V_{DS7}| = 1.50$ V) have different $|V_{DS}|$ from $M_8$ ($|V_{DS8}| = 0.97$ V). The simulated gain is about 25 % higher than the unrounded hand value ($2.18\times10^4$) because the level-1 equation $I_D = \tfrac12 k'(W/L)V_{ov}^2(1+\lambda V_{DS})$ raises $r_o = (1+\lambda V_{DS})/(\lambda I_D)$ by $(1+\lambda V_{DS})$ and, at a given drain current $I_D$, raises $g_m = \sqrt{2k'(W/L)I_D(1+\lambda V_{DS})}$ by $\sqrt{1+\lambda V_{DS}}$; across two stages (each boosted by $\approx 1.12$, including the small mirror-current shifts), the product increases by $\approx 1.25$. For the common-mode range, in a unity-gain follower ($v_o$ connected to $M_1$'s gate and $V_{IC}$ swept at $M_2$'s gate), $M_5$'s $|V_{SD}|$ reaches its $0.17$-V overdrive near $+0.42$ V (tracking error stays within $5\ \mu$V from $0$ to $+0.45$ V and within $35\ \mu$V down to $-1.35$ V); below $\approx -1.38$ V the follower is limited only by $M_6$'s output swing near the negative rail, while $M_1$ still has $|V_{SD1}|=0.40$ V at $-1.3$ V (and in an open-loop test holding $v_o=0$, $M_1$ and $M_2$ remain saturated down to $-1.5$ V with $|V_{SD1}|=0.20\ \mathrm V > 0.125$ V). For the supplies, $A^+$ is nearly cancelled — the small negative residue ($-0.018$) occurs because $V_{DS6}=1.50$ V exceeds $V_{DS3}=0.72$ V and $I_{D6}=206\ \mu$A exceeds $2I_{D3}=196\ \mu$A, making $g_{m6}=3.46$ mS about $4.5\%$ larger than $2g_{m3}=3.31$ mS so the indirect path slightly over-cancels $+0.5$ — while $A^- = +0.505$ matches the $r_o$ divider value of $0.5$ (with node $y$ tracking $v_{ss}$ at $v_y/v_{ss}=0.99997$ in ngspice).

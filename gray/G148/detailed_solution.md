@@ -30,13 +30,13 @@ so $\epsilon\approx1001/a$. Note that the noise gain is $1/f=1001$, not the sign
 ### Step 3 — Required open-loop gain
 
 $$
-\epsilon\le10^{-3}\ \Rightarrow\ af\ge999\ \Rightarrow\ a\ge999\times1001=1.0\times10^{6}.
+\epsilon\le10^{-3}\ \Rightarrow\ af\ge999\ \Rightarrow\ a\ge999\times1001=999\,999\approx1.0\times10^{6}.
 $$
 
 The error grows as $a$ falls, so this bound must hold at the low end of the tolerance, $a_{\min}=0.5\,a_{nom}$ (the +100 % end only reduces the error):
 
 $$
-a_{nom}\ge\frac{1.0\times10^6}{0.5}=2.0\times10^{6}.
+a_{nom}\ge\frac{999\,999}{0.5}=1\,999\,998\approx2.0\times10^{6}.
 $$
 
 The op amp must have a nominal open-loop gain of at least about $2\times10^6$ (126 dB), so that its lowest value of about $10^6$ still keeps the gain within 0.1 % of 1000.

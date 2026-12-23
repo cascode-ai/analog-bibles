@@ -30,17 +30,17 @@ $$
 V_{OUT}(\min)=2V_{ON}=0.426\ \mathrm V .
 $$
 
-计入体效应后，M2 的 $V_{SB2}=V_{DS1}\approx0.17$ V，使 $V_{T2}$ 升高到约 0.74 V。于是 $V_{DS1}$ 降到约 0.17–0.18 V，M1 刚好进入线性区，而 M2 在 $v_{OUT}\ge V_{G2}-V_{T2}\approx0.39$ V 时饱和。
+计入体效应后，M2 的 $V_{SB2}=V_{DS1}$，其阈值按 $V_{T2}=V_{T0}+\gamma(\sqrt{2|\phi_F|+V_{SB2}}-\sqrt{2|\phi_F|})$ 升高。在 10 µA 下自洽求解 $V_{DS1}=V_{G2}-(V_{T2}+V_{ON})$，得到 $V_{DS1}\approx0.174$ V、$V_{T2}\approx0.739$ V（约 0.74 V）。于是 $V_{DS1}$ 降到约 0.17–0.18 V，M1 刚好进入线性区，而 M2 在 $v_{OUT}\ge V_{G2}-V_{T2}\approx0.39$ V 时饱和。
 
 ### 第 3 步 — 手算：输出电阻
 
 把 M1 视为饱和，$g_{m2}=\sqrt{2K'(W/L)I}=\sqrt{2(110\ \mu)(4)(10\ \mu)}=93.8\ \mu$S，$r_{ds}=1/(\lambda I)=2.5$ MΩ：
 
 $$
-r_{out}=r_{ds1}+r_{ds2}+g_{m2}r_{ds1}r_{ds2}=5\ \mathrm{M\Omega}+(93.8\ \mu\mathrm S)(2.5\ \mathrm{M\Omega})^2=0.59\ \mathrm{G\Omega},
+r_{out}=r_{ds1}+r_{ds2}+g_{m2}r_{ds1}r_{ds2}=5\ \mathrm{M\Omega}+(93.8\ \mu\mathrm S)(2.5\ \mathrm{M\Omega})^2=0.59\ \mathrm{G\Omega}.
 $$
 
-计入 $g_{mbs2}$ 后约为 0.72 GΩ。若 M1 滑入线性区，其 $r_{ds1}$ 减小，$r_{out}$ 也随之减小。
+在 $V_{SB2}\approx0.174$ V 处计入 M2 的体跨导，$g_{mbs2}=\frac{\gamma}{2\sqrt{2|\phi_F|+V_{SB2}}}g_{m2}\approx0.214(93.8\ \mu\mathrm S)=20.1\ \mu$S，于是共源共栅输出电阻升至 $r_{out}=r_{ds1}+r_{ds2}+(g_{m2}+g_{mbs2})r_{ds1}r_{ds2}\approx0.72$ GΩ。若 M1 滑入线性区，其 $r_{ds1}$ 减小，$r_{out}$ 也随之减小。
 
 ### 第 4 步 — 仿真网表
 
@@ -80,7 +80,7 @@ $$
 | $i_{OUT}$，LEVEL 1（µA） | 9.20 | 9.42 | 9.44 | 9.48 | 9.58 |
 
 如第 2 步所预测，曲线在约 0.4 V 以上变平，但其电平明显低于 10 µA。原因是两个镜像器件的漏源电压不匹配：M3 为二极管连接，$V_{DS3}=0.83$ V，而 M1 处于 $V_{DS1}=0.28$ V。
-- 在 LEVEL 3 中，静态反馈项（ETA）使阈值降低 $\sigma V_{DS}$，$\sigma\approx0.036$。因此 M1 的阈值比 M3 高约 $0.036(0.83-0.28)=20$ mV。这在约 0.14 V 的饱和电压中占了很大比例，所以 M1 的电流约少 25%。
+- 在 LEVEL 3 中，M1 仍处于饱和区（$V_{DS1}=0.282\ \mathrm V > V_{DSAT1}\approx0.14\ \mathrm V$，得益于更高的 $\mu_0 C_{ox}$ 以及 M4 上 `DELTA` 引起的窄沟道阈值升高），但静态反馈项（ETA）使阈值降低 $\sigma V_{DS}$，$\sigma\approx0.036$。因此 M1 的阈值比 M3 高约 $0.036(0.83-0.28)=20$ mV。这在约 0.14 V 的饱和电压中占了很大比例，所以 M1 的电流约少 24%。
 - KAPPA（沟道长度调制）带来较小的额外不足。把 ETA 设为 0，同一网表给出 9.56 µA。
 - 用手算参数的 LEVEL-1 仿真表现出同一效应的平方律版本。此时 $V_{DS1}=0.177$ V 低于 $V_{ON}$，M1 略处于线性区，而 λ 项又偏向二极管连接的 M3；二者合起来得到 9.48 µA。
 

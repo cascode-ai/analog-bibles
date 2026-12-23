@@ -89,19 +89,19 @@ $$
 $$\overline{V_{n,in}^2} \approx 4kTR_1 + \frac{4kT}{R_2}\left(R_1 + \frac{1}{G_m}\right)^2 + \frac{4kT\gamma}{G_m}\left(1 + \frac{R_1}{R_2}\right)^2 .$$
 
 - $R_1$ 的噪声与输入串联，全部出现在输入端。
-- $R_2$ 的噪声电流流过约 $R_1 + 1/G_m$ 的电阻，转化为输入电压；当 $R_1 \ll R_2$ 时，这就是熟悉的 $4kTR_1^2/R_2$，只是略有增大。
+- $R_2$ 的噪声电流流过约 $R_1 + 1/G_m$ 的电阻，转化为输入电压；当 $G_mR_1 \gg 1$（即 $1/G_m \ll R_1$）时，这趋近于熟悉的 $4kTR_1^2/R_2$，并因 $1/G_m$ 项而略有增大。
 - 反相器本身的输入噪声 $4kT\gamma/G_m$ 要乘以 $(1 + R_1/R_2)^2$：它以噪声增益 $1 + R_2/R_1$ 到达输出端，而信号的增益只有 $R_2/R_1$。
 
 ### 第 6 步 — 数量级估计（示例）
 
-取 $R_1 = 1\ \mathrm{k\Omega}$，$R_2 = 10\ \mathrm{k\Omega}$，$G_m \approx 10.8$ mS，这是 $W/L = 50/0.5$ 的反相器在 3 V 电源下偏置于翻转点（trip point）时的值；再取 $\gamma = 2/3$，$T = 300$ K，于是 $4kT = 1.66\times10^{-20}$ J，$G_mR_2 = 107.6$：
+取 $R_1 = 1\ \mathrm{k\Omega}$，$R_2 = 10\ \mathrm{k\Omega}$，$G_m = 10.76\ \mathrm{mS}$（$\approx 10.8\ \mathrm{mS}$，对应 $W/L = 50/0.5$ 的反相器在 3 V 电源下偏置于翻转点（trip point）时的典型值）；再取 $\gamma = 2/3$，$T = 300\ \mathrm{K}$，于是 $4kT \approx 1.657\times10^{-20}\ \mathrm{J}$，$G_mR_2 = 107.6$：
 
 $$
 \begin{aligned}
-4kTR_1 &= (1.66\times10^{-20})(10^3) = 1.66\times10^{-17}\ \mathrm{V^2/Hz},\\
-\frac{R_2(1 + G_mR_1)}{G_mR_2 - 1} &= \frac{10^4\times11.76}{106.6}\ \Omega = 1103\ \Omega,\quad \frac{4kT}{R_2}(1103)^2 = 2.0\times10^{-18}\ \mathrm{V^2/Hz},\\
-\frac{R_1 + R_2}{G_mR_2 - 1} &= \frac{11\times10^3}{106.6}\ \Omega = 103.2\ \Omega,\quad 4kT\gamma G_m(103.2)^2 = 1.3\times10^{-18}\ \mathrm{V^2/Hz},\\
-\overline{V_{n,in}^2} &\approx 1.98\times10^{-17}\ \mathrm{V^2/Hz}\quad(4.5\ \mathrm{nV/\sqrt{Hz}}),
+4kTR_1 &\approx (1.657\times10^{-20})(10^3) = 1.657\times10^{-17}\ \mathrm{V^2/Hz},\\
+\frac{R_2(1 + G_mR_1)}{G_mR_2 - 1} &= \frac{10^4\times11.76}{106.6}\ \Omega \approx 1103\ \Omega,\quad \frac{4kT}{R_2}(1103.2)^2 \approx 2.02\times10^{-18}\ \mathrm{V^2/Hz},\\
+\frac{R_1 + R_2}{G_mR_2 - 1} &= \frac{11\times10^3}{106.6}\ \Omega \approx 103.2\ \Omega,\quad 4kT\gamma G_m(103.19)^2 \approx 1.27\times10^{-18}\ \mathrm{V^2/Hz},\\
+\overline{V_{n,in}^2} &\approx 1.985\times10^{-17}\ \mathrm{V^2/Hz}\approx 2.0\times10^{-17}\ \mathrm{V^2/Hz}\quad(4.46\ \mathrm{nV/\sqrt{Hz}}\approx 4.5\ \mathrm{nV/\sqrt{Hz}}),
 \end{aligned}
 $$
 

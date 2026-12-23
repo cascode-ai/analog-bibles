@@ -4,40 +4,50 @@ $V_o=-10$ V 时，pnp 输出器件 $Q_{20}$ 吸收负载电流，$Q_{14}$ 几乎
 
 ### 第 1 步 — 输出器件 $Q_{20}$
 
-负载电流 $10\ \mathrm V/1\ \mathrm{k\Omega}=10$ mA 从地经 $R_L$ 向上流入输出节点。$Q_{14}$ 几乎截止，全部电流由 $Q_{20}$ 的发射极吸收：
+负载电流 $10\ \mathrm V/1\ \mathrm{k\Omega}=10$ mA 从地经 $R_L$ 向上流入输出节点。$Q_{14}$ 几乎截止，全部电流由 $Q_{20}$ 的发射极吸收（$\beta_F(\mathrm{pnp})=50$）：
 
 $$
-|I_{E20}|=10\ \mathrm{mA},\qquad |I_{C20}|=\frac{\beta_F}{\beta_F+1}|I_{E20}|=\frac{50}{51}(10\ \mathrm{mA})=9.80\ \mathrm{mA},\qquad |I_{B20}|=\frac{10\ \mathrm{mA}}{51}=0.196\ \mathrm{mA}.
+|I_{E20}|=10\ \mathrm{mA},\qquad |I_{C20}|=\frac{\beta_F}{\beta_F+1}|I_{E20}|=\frac{50}{51}(10\ \mathrm{mA})=9.804\ \mathrm{mA}\approx 9.80\ \mathrm{mA},\qquad |I_{B20}|=\frac{10\ \mathrm{mA}}{51}=0.196\ \mathrm{mA}.
 $$
 
+结压降保留四位小数（因为 1 mV 舍入误差会使指数电流偏移近 4%）：
+
 $$
-|V_{BE20}|=(26\ \mathrm{mV})\ln\frac{9.80\ \mathrm{mA}}{10^{-14}\ \mathrm A}=0.718\ \mathrm V.
+|V_{BE20}|=(26\ \mathrm{mV})\ln\frac{9.804\ \mathrm{mA}}{10^{-14}\ \mathrm A}=0.7179\ \mathrm V\approx 0.718\ \mathrm V.
 $$
 
 ### 第 2 步 — 二极管 $Q_{19}$ 与 $Q_{18}$
 
-$Q_{13A}$ 向 $Q_{14}$ 基极节点注入 0.2 mA。几乎截止的 $Q_{14}$ 的基极电流可以忽略（下面验证），因此二极管串流过 $I_D\approx0.2$ mA：
+$Q_{13A}$ 向 $Q_{14}$ 基极节点注入 0.2 mA。几乎截止的 $Q_{14}$ 的基极电流可以忽略（下面验证），因此二极管串流过 $I_D\approx 0.200$ mA：
 
 $$
-I_{19}=I_{18}\approx0.20\ \mathrm{mA},\qquad V_{D}=(26\ \mathrm{mV})\ln\frac{0.2\ \mathrm{mA}}{10^{-14}\ \mathrm A}=0.617\ \mathrm V .
+I_{19}=I_{18}\approx 0.200\ \mathrm{mA},\qquad V_{D19}=V_{D18}=(26\ \mathrm{mV})\ln\frac{0.200\ \mathrm{mA}}{10^{-14}\ \mathrm A}=0.6167\ \mathrm V\approx 0.617\ \mathrm V,
 $$
+
+故 $V_{D19}+V_{D18}=1.2334\ \mathrm V$。
 
 ### 第 3 步 — 由回路 KVL 求 $Q_{14}$
 
 $Q_{14}$ 的基极比 $V_2$ 高两个二极管压降，输出比 $V_2$ 高 $|V_{BE20}|$，故
 
 $$
-V_{BE14}=V_{D19}+V_{D18}-|V_{BE20}|=1.233\ \mathrm V-0.718\ \mathrm V=0.516\ \mathrm V,
+V_{BE14}=V_{D19}+V_{D18}-|V_{BE20}|=1.2334\ \mathrm V-0.7179\ \mathrm V=0.5155\ \mathrm V,
 $$
 $$
-I_{C14}=I_Se^{V_{BE14}/V_T}=(10^{-14}\ \mathrm A)\,e^{0.516/0.026}\approx4.1\ \mu\mathrm A .
+I_{C14}=I_Se^{V_{BE14}/V_T}=(10^{-14}\ \mathrm A)\,e^{0.5155/0.026}=4.08\ \mu\mathrm A\approx 4.1\ \mu\mathrm A.
 $$
 
-其基极电流 $4.1\ \mu\mathrm A/200\approx20$ nA，二极管中仍有 0.19998 mA，验证了第 2 步。其发射极电流只使 $|I_{E20}|$ 改变 0.04%。
+等价地，由于四个结具有相同的 $I_S$ 和 $V_T$，由跨线性回路关系 $I_{C14}|I_{C20}|=I_{C19}I_{C18}$ 可直接求解而无电压舍入误差：
 
-### 第 4 步 — 由 $V_2$ 处 KCL 求 $Q_{23}$
+$$
+I_{C14}=\frac{I_{C19}I_{C18}}{|I_{C20}|}\approx\frac{(0.200\ \mathrm{mA})^2}{9.804\ \mathrm{mA}}=4.08\ \mu\mathrm A\approx 4.1\ \mu\mathrm A.
+$$
 
-$Q_{23}$ 是 pnp 跟随器，发射极在 $V_2$。流入该节点的有上方来的二极管电流以及从 $Q_{20}$ 基极流出的基极电流，二者都经 $Q_{23}$ 的发射极流出：
+其基极电流 $4.08\ \mu\mathrm A/200\approx 20$ nA，二极管中仍有 0.19998 mA，验证了第 2 步。其发射极电流（$4.10\ \mu\mathrm A$）只使 $|I_{E20}|$ 改变 0.04%。
+
+### 第 4 步 — 由 $V_2$ 处 KCL 求 $Q_{23}$ 及工作区检验
+
+$Q_{23}$ 是 pnp 跟随器，发射极在 $V_2$。流入节点 $V_2$ 的有上方来的二极管电流以及从 $Q_{20}$ 基极流出的基极电流，二者汇总后离开节点 $V_2$ 流入 $Q_{23}$ 的发射极：
 
 $$
 |I_{E23}|=I_D+|I_{B20}|=0.200\ \mathrm{mA}+0.196\ \mathrm{mA}=0.396\ \mathrm{mA},
@@ -46,7 +56,7 @@ $$
 |I_{C23}|=\frac{50}{51}(0.396\ \mathrm{mA})=0.388\ \mathrm{mA},\qquad |I_{B23}|=7.8\ \mu\mathrm A.
 $$
 
-基极电流 $|I_{B23}|$ 流入 $Q_{17}$。
+基极电流 $|I_{B23}|$ 流入 $Q_{17}$ 的集电极。在 $V_o=-10$ V、$\pm V_{CC}=\pm 15$ V 下检验工作区：$V_2=V_o-|V_{BE20}|=-10.72$ V，$V_{B14}=V_o+V_{BE14}=-9.48$ V，$|V_{BE23}|=(26\ \mathrm{mV})\ln(0.388\ \mathrm{mA}/10^{-14}\ \mathrm A)=0.634$ V，得 $V_1=V_2-|V_{BE23}|=-11.35$ V。由此 $V_{CE14}=25.0$ V、$V_{EC20}=5.0$ V、$V_{EC23}=4.28$ V、$V_{CE17}=3.65$ V、$V_{EC13A}=24.48$ V，确认所有器件均稳妥处于正向放大区。
 
 ### 第 5 步 — 小结
 
@@ -54,7 +64,7 @@ $$
 |---|---|
 | $Q_{20}$ | $\lvert I_E\rvert=10.0$ mA，$\lvert I_C\rvert=9.80$ mA，$\lvert I_B\rvert=0.196$ mA |
 | $Q_{19}$、$Q_{18}$ | 各 0.20 mA |
-| $Q_{14}$ | $I_C\approx4.1\ \mu$A（几乎截止） |
+| $Q_{14}$ | $I_C\approx 4.1\ \mu$A（几乎截止） |
 | $Q_{23}$ | $\lvert I_E\rvert=0.396$ mA，$\lvert I_C\rvert=0.388$ mA |
 
-$Q_{14}$ 并未完全截止：即使在较大的负向摆幅下，AB 类偏置仍维持几微安的电流。图中未表明二极管连接器件是 npn 还是 pnp；无论哪种，其端电流都是 0.2 mA，得到的 $I_{C14}$ 都在约 3.9–4.1 µA 之间。
+$Q_{14}$ 并未完全截止：即使在较大的负向摆幅下，AB 类偏置仍维持几微安的电流。图中未表明二极管连接器件是 npn 还是 pnp；无论哪种，其端电流都是 0.200 mA，计入各自基极电流后（npn 时 $I_C = 0.199$ mA，pnp 时 $0.196$ mA）分别给出 $I_{C14}=4.04\ \mu$A（npn）或 $3.92\ \mu$A（pnp），因此 $I_{C14}$ 始终在约 3.9–4.1 µA 之间。

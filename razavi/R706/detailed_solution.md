@@ -35,7 +35,7 @@ gate bar (poly)           ###x###########x###################
 D spine (metal 1)            dddddddddddddddddddddddddddddddd
 ```
 
-(`#` poly, `s`/`d` metal 1, `x` metal crossing over poly.) The two combs interdigitate without touching. Because the number of fingers is even, both outer diffusions are sources and the drain comb is reached from one side only. By mirroring, **the source comb, drain comb and gate bar can be put on whichever sides we choose**, and that freedom makes the global routing possible.
+(`#` poly, `s`/`d` metal 1, `x` metal crossing over poly.) The two combs interdigitate without touching. Because the number of fingers is even, both outer diffusions are sources and the drain comb is reached from one side only. By mirroring vertically, **the drain comb (with the gate bar beside it) can be placed on either the top or the bottom, with the source comb on the opposite side**, while keeping all gate fingers parallel (and extending the gate bar to either the left or the right); that freedom makes the global routing possible.
 
 ### Step 4 — A planar routing with poly + metal 1
 
@@ -56,42 +56,42 @@ Drawn naively through the centre (as in the figure), $G_1$ crosses $G_2$ and $D_
 - **$D_2$ (metal 1):** from TR's drain comb along the top edge, down the outside of the left column, and along the bottom edge to BL's drain comb; on the periphery, it can leave anywhere on the left.
 - **$S$ (metal 1):** TL–TR through the upper half of the vertical channel (TL's top comb to TR's bottom comb, above $D_1$); BL–BR through the lower half (BL's top comb to BR's bottom comb, below $D_1$); TL–BL along the left edge, *inside* the $D_2$ loop. It leaves at the bottom, from BR's source comb, toward the tail.
 - **$G_1$ (poly):** from TL's gate bar into the vertical channel, straight down (under $S$ and $D_1$) to BR's gate bar, and out at the bottom of the vertical channel to the input.
-- **$G_2$ (poly):** from TR's gate bar along the top edge and down the left edge (alongside $D_2$) to BL's gate bar; its input contact is on the left edge.
+- **$G_2$ (poly):** from TR's gate bar along the top edge and down the left edge (inside $D_2$) to BL's gate bar; on the left edge it passes under $D_2$ (poly under metal 1) to exit to $V_{in2}$, where its input contact sits outside the $D_2$ loop.
 
 Map of the routing (`1` = $D_1$, `2` = $D_2$, `s` = $S$, all metal 1; `*` = $G_1$, `:` = $G_2$, both poly; `x` = poly passing under metal 1):
 
 ```
-  222222222222222222222222222222222222222222222
-  2                                           2
-  2 ::::::::::::::::::::::::::::::::          2
-  2 : ssssssssssssssssssssssss     :          2
-  2 : s   +---------------+  s     :  +---------------+
-  2 : s   | S comb        |  s     :::| D, gate bar   |
-  2 : s   | 1/2 M1  (TL)  |  s        | 1/2 M2  (TR)  |
-  2 : s   |               |  s        |               |
-  2 : s   | gate bar, D   |**x****    | S comb        |
-  2 : s   +---------------+  s   *    +---------------+
-  2 : s           1          ssssxsssssssssssss
-  2 : s           1              *
-  2 : s           111111111111111x1111111111111111111111111111111
-  2 : s                          *            1
-  2 : ssssssssssssssssssssssssss *            1
-  2 :     +---------------+    s *    +---------------+
-  2 :     | S comb        |    s *****| D, gate bar   |
-  2 :     | 1/2 M2  (BL)  |    s *    | 1/2 M1  (BR)  |
-  2 :     |               |    s *    |               |
-  2 ::::::| gate bar, D   |    s *    | S comb        |
-  2       +---------------+    s *    +---------------+
-  2               2            ssxsssssssssssss
-  22222222222222222              *            s
-                                 *            s
-                                 *            s
+  2222222222222222222222222222222222222222222222222
+      2                                           2
+      2 ::::::::::::::::::::::::::::::::          2
+      2 : ssssssssssssssssssssssss     :          2
+      2 : s   +---------------+  s     :  +---------------+
+      2 : s   | S comb        |  s     :::| D, gate bar   |
+      2 : s   | 1/2 M1  (TL)  |  s        | 1/2 M2  (TR)  |
+      2 : s   |               |  s        |               |
+      2 : s   | gate bar, D   |**x****    | S comb        |
+      2 : s   +---------------+  s   *    +---------------+
+      2 : s           1          ssssxsssssssssssss
+      2 : s           1              *
+      2 : s           111111111111111x1111111111111111111111111111111
+      2 : s                          *            1
+      2 : ssssssssssssssssssssssssss *            1
+      2 :     +---------------+    s *    +---------------+
+      2 :     | S comb        |    s *****| D, gate bar   |
+  ::::x::     | 1/2 M2  (BL)  |    s *    | 1/2 M1  (BR)  |
+      2 :     |               |    s *    |               |
+      2 ::::::| gate bar, D   |    s *    | S comb        |
+      2       +---------------+    s *    +---------------+
+      2               2            ssxsssssssssssss
+      22222222222222222              *            s
+                                     *            s
+                                     *            s
 ```
 
 ### Step 5 — Checking every crossing
 
 - **Metal 1 vs. metal 1.** $D_1$ occupies only the horizontal channel and exits to the right; the upper $S$ link stays above it and the lower one below it; the left-edge $S$ link runs inside $D_2$ without touching it; $D_2$ never enters the channels or the right side. **No metal-1 crossings.**
-- **Poly vs. poly.** $G_1$ stays in the vertical channel below TL's gate-bar level and exits at the bottom; $G_2$ crosses the top of the vertical channel above that level and then stays on the left periphery, entering BL from the left. **No poly crossings.**
+- **Poly vs. poly.** $G_1$ stays in the vertical channel below TL's gate-bar level and exits at the bottom; $G_2$ crosses the top of the vertical channel above that level, stays on the left periphery to enter BL from the left, and exits to the left under $D_2$. **No poly crossings.**
 - **Poly vs. active.** Both gate nets run only in channels and around the edge, entering each half device at its gate bar outside the active area. **No parasitic transistors.**
 - **Poly vs. metal 1.** These are the only crossings (marked `x`, plus the drain stripes over each gate bar), and they are allowed.
 
@@ -99,7 +99,7 @@ So **two interconnect layers, polysilicon and metal 1, are sufficient**, and by 
 
 ### Step 6 — The price of the minimum, and the practical choice
 
-The two-layer solution sacrifices the symmetry that motivates a common-centroid layout: $D_1$ is short (through the middle) while $D_2$ is long (around the outside), so the outputs see different wiring capacitance and resistance, and $G_2$ is a long, resistive poly line (noise, delay), unlike $G_1$. A practical layout therefore adds **metal 2** for the crossings, so that $D_1$ and $D_2$ (and $G_1$, $G_2$ in metal) run symmetrically through the centre: poly + metal 1 + metal 2, three layers. More than three is never necessary.
+The two-layer planar routing sacrifices the symmetry that motivates a common-centroid layout: $D_1$ is short (through the middle) while $D_2$ is long (around the outside), so the outputs see different wiring capacitance and resistance, and $G_2$ is a long, resistive poly line (noise, delay), unlike $G_1$. (Even if short poly jumpers were used to route the two drains symmetrically in two layers, the added poly/contact resistance and parasitic capacitance in the drain paths would still degrade performance.) A practical layout therefore adds **metal 2** for the crossings, so that $D_1$ and $D_2$ (and $G_1$, $G_2$ in metal) run symmetrically through the centre: poly + metal 1 + metal 2, three layers. More than three is never necessary.
 
 ### Result
 

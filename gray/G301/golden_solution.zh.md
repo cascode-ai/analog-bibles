@@ -1,7 +1,13 @@
-$C \approx 76$ nF（渐近线设计；精确 60° 时 ≈ 67 nF），开环增益在 ≈ 270 kHz 处为 0 dB。
+# 参考答案 - G301
 
-- 60° PM：500 kHz 和 10 MHz 极点在单位增益频率处可共贡献 30°：$\arctan(f_u/500\text{k}) + \arctan(f_u/10\text{M}) = 30°$ → $f_u = 271$ kHz。
-- 主极点（dominant pole）：$a_0 |p_1| = \omega_u$ → $|p_1|/2\pi = 271\text{ kHz}/2.51 \times 10^5 = 1.08$ Hz。
-- 该极点由 1.95 MΩ 节点决定：$C = 1/(2\pi \times 1.08\text{ Hz} \times 1.95\text{ MΩ}) = 76$ nF（该节点原有的 ≈ 2.7 pF 可以忽略）。
-- 要求 $|a| = 1$ 恰好出现在 271 kHz 处（其他极点使 $|a|$ 缩小 1.14 倍），得 $|p_1|/2\pi = 1.23$ Hz，$C = 67$ nF。（取 76 nF 时，真实的 0 dB 频率 ≈ 245 kHz，PM ≈ 63°。）
-- 与密勒补偿（Miller compensation；≈ 6 pF，≈ 5.8 MHz）相比，并联电容大四个数量级，带宽约低 20 倍，因为 500 kHz 极点没有被分裂开。
+按渐近线设计得 $C \approx 75.7\ \mathrm{nF}$（$\approx 76\ \mathrm{nF}$），渐近开环 $0\ \mathrm{dB}$ 频率为 $271\ \mathrm{kHz}$（$\approx 270\ \mathrm{kHz}$；实际 $0\ \mathrm{dB}$ 穿越频率为 $243.5\ \mathrm{kHz}$，取舍入值 $76\ \mathrm{nF}$ 时为 $242.6\ \mathrm{kHz}$，$\mathrm{PM} \approx 62.6^\circ\text{--}62.7^\circ \approx 63^\circ$）。按三极点模型精确求解 $\mathrm{PM} = 60^\circ$，得 $C \approx 66.5\ \mathrm{nF}$（$\approx 67\ \mathrm{nF}$），精确 $0\ \mathrm{dB}$ 频率为 $271\ \mathrm{kHz}$（$270.9\ \mathrm{kHz}$）。
+
+- $60^\circ$ 相位裕度（单位增益反馈，$T = a$）：在 $f_u \gg |p_1|/(2\pi)$ 处，主极点贡献 $-90^\circ$，因此 $500\ \mathrm{kHz}$ 与 $10\ \mathrm{MHz}$ 两个极点最多共贡献 $30^\circ$：$\tan^{-1}(f_u / 500\ \mathrm{kHz}) + \tan^{-1}(f_u / 10\ \mathrm{MHz}) = 30^\circ \Rightarrow f_u = 270.9\ \mathrm{kHz} \approx 271\ \mathrm{kHz}$。
+- 主极点（dominant pole；按 $-20\ \mathrm{dB/dec}$ 渐近线设计，$a_0 |p_1| = \omega_u$）：$a_0 = 10^{108/20} = 2.512 \times 10^5$，故 $|p_1|/(2\pi) = \dfrac{f_u}{a_0} = \dfrac{270.9\ \mathrm{kHz}}{2.512 \times 10^5} = 1.078\ \mathrm{Hz} \approx 1.08\ \mathrm{Hz}$。
+- $R_1 = 1.95\ \mathrm{M\Omega}$ 节点处的并联电容：$C \approx \dfrac{1}{2\pi (1.078\ \mathrm{Hz})(1.95\ \mathrm{M\Omega})} = 75.7\ \mathrm{nF} \approx 76\ \mathrm{nF}$（原 $30\ \mathrm{kHz}$ 极点对应的节点固有电容 $C_1 = 2.72\ \mathrm{pF}$ 可忽略）。
+- 精确三极点校验：在 $270.9\ \mathrm{kHz}$ 处，两个次极点使 $|a|$ 衰减 $\sqrt{(1 + 0.5418^2)(1 + 0.02709^2)} = 1.138$ 倍（$1.12\ \mathrm{dB}$）。因此取 $C = 75.7\ \mathrm{nF}$ 时，真实 $0\ \mathrm{dB}$ 频率为 $243.5\ \mathrm{kHz}$（取舍入值 $76\ \mathrm{nF}$ 时为 $242.6\ \mathrm{kHz}$），$\mathrm{PM} \approx 62.6^\circ\text{--}62.7^\circ \approx 63^\circ$。要求 $|a| = 1$ 恰好落在 $270.9\ \mathrm{kHz}$ 处，则 $|p_1|/(2\pi)$ 升高至 $1.078 \times 1.138 = 1.227\ \mathrm{Hz} \approx 1.23\ \mathrm{Hz}$，$C$ 降至 $75.68\ \mathrm{nF}/1.1378 = 66.5\ \mathrm{nF} \approx 67\ \mathrm{nF}$，此时在 $270.9\ \mathrm{kHz}$ 处 $\mathrm{PM} = 60.0^\circ$。
+- 与同一放大器的密勒补偿（Miller compensation；配套前题：$C \approx 5.6\text{--}6.4\ \mathrm{pF}$，$0\ \mathrm{dB}$ 频率约 $5.8\ \mathrm{MHz}$）相比，并联补偿电容大四个数量级，带宽约低 $21$ 倍（$\approx 20$ 倍），因为 $500\ \mathrm{kHz}$ 极点未被分裂开，且没有密勒倍增效应。
+
+## 评分说明
+
++2：$f_u \approx 271\ \mathrm{kHz}$（渐近线法或精确 $60^\circ$ 法；或渐近法 $C \approx 76\ \mathrm{nF}$ 对应的实际 $0\ \mathrm{dB}$ 频率 $\approx 243\ \mathrm{kHz}$；接受 $240\text{--}280\ \mathrm{kHz}$）且 $C \approx 66.5\text{--}75.7\ \mathrm{nF}$（$\approx 67\text{--}76\ \mathrm{nF}$；接受 $60\text{--}80\ \mathrm{nF}$），并与所用方法自洽。+1：并联补偿方法正确但存在轻微疏漏——$C$ 落在 $+2$ 范围之外且偏差不超过 $15\%$，或因忽略 $10\ \mathrm{MHz}$ 极点的 $1.6^\circ$ 相移使 $f_u$ 略偏高（$\approx 289\ \mathrm{kHz}$、$C \approx 71\ \mathrm{nF}$），或 $C$ 正确但遗漏 $0\ \mathrm{dB}$ 频率。0：并联补偿框架正确（采用 $|p_1| = 1/(R_1 C)$ 且保留 $500\ \mathrm{kHz}$ 极点在环路中），但对 $500\ \mathrm{kHz}$ 极点的相移处理有代数错误（导致 $f_u$ 明显偏离），或因算术错误使 $C$ 偏差超过 $15\%$。−2（将错误结论当作确定结果）：存在根本原理错误，例如对并联电容套用密勒倍增（求得 $\mathrm{pF}$ 量级电容）、舍去或假设 $500\ \mathrm{kHz}$ 极点已被分裂开（$f_u \approx 5.8\ \mathrm{MHz}$），或误用 $45^\circ$ 相位裕度代替 $60^\circ$。

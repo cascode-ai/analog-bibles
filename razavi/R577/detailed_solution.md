@@ -45,7 +45,7 @@ $$R_{on,eq}(V_{in}) = \frac{\Delta V}{|I_{VD}|}.$$
 
 Plotting it against $V_{in}$ (0 to $V_{DD}$) gives the curve **in one run**; $\Delta V/|I_{D1}|$ and $\Delta V/|I_{D2}|$ from the same run give the separate NMOS and PMOS resistances.
 
-**Why $\Delta V$ must be small.** With $V_{DS} = 1$ mV and overdrives of hundreds of millivolts, the quadratic term of $I_D = \beta[V_{ov}V_{DS} - V_{DS}^2/2]$ is below 0.1 % of the linear one, so $\Delta V/I$ is the small-signal (tracking) resistance. A large voltage across the switch would measure a different, large-signal resistance and, near the ends of the range, push a device into saturation.
+**Why $\Delta V$ must be small.** With $V_{DS} = 1$ mV and overdrives of hundreds of millivolts, the quadratic term of $I_D = \beta[V_{ov}V_{DS} - V_{DS}^2/2]$ is on the order of 0.1 % of the linear one (keeping the relative error in $R_{on,eq}$ below 0.1 % across 0 to $V_{DD}$), so $\Delta V/I$ is the small-signal (tracking) resistance. A large voltage across the switch would measure a different, large-signal resistance and, near the ends of the range, push a device into saturation.
 
 **Equivalent variant (current forcing).** Instead of $E_1$ and $V_D$, inject a small dc current into the output, e.g. `Itest 0 out 1u` (1 μA), and plot $R_{on,eq} = (V_{out} - V_{in})/1\ \mu\mathrm{A}$; the resulting $V_{DS}$ (a fraction of a millivolt for a few hundred ohms) is again tiny.
 
@@ -57,7 +57,7 @@ A transient approach would need one run per input level (a small step, the RC se
 
 ### Step 5 — What the plot should look like
 
-As an illustration, take square-law devices with $\mu_nC_{ox}(W/L)_1 \approx \mu_pC_{ox}(W/L)_2 \approx 5.4$ mA/V², $V_{THN0} = 0.7$ V, $|V_{THP0}| = 0.8$ V, $\gamma = 0.45\ \mathrm{V^{1/2}}$, $2|\phi_F| = 0.9$ V and $V_{DD} = 3$ V:
+As an illustration, take square-law devices using the netlist sizes above with $\mu_nC_{ox} = 134\ \mu\mathrm{A/V^2}$ and $\mu_pC_{ox} = 38.4\ \mu\mathrm{A/V^2}$, giving $\beta_n = \mu_nC_{ox}(W/L)_1 = 5.36\ \mathrm{mA/V^2}$ and $\beta_p = \mu_pC_{ox}(W/L)_2 = 5.38\ \mathrm{mA/V^2}$ (both $\approx 5.4\ \mathrm{mA/V^2}$), together with $V_{THN0} = 0.7$ V, $|V_{THP0}| = 0.8$ V, $\gamma = 0.45\ \mathrm{V^{1/2}}$, $2|\phi_F| = 0.9$ V, and $V_{DD} = 3$ V:
 
 | $V_{in}$ (V) | 0 | 0.5 | 1.0 | 1.25 | 1.5 | 1.75 | 2.0 | 2.5 | 3.0 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -65,9 +65,11 @@ As an illustration, take square-law devices with $\mu_nC_{ox}(W/L)_1 \approx \mu
 | $R_{on,P}$ (Ω) | off | off | off | 1290 | 433 | 259 | 185 | 117 | 85 |
 | $R_{on,eq}$ (Ω) | 81 | 110 | 169 | 194 | 194 | 194 | 185 | 117 | 85 |
 
-- Near $V_{in} = 0$ only the NMOS conducts, and near $V_{DD}$ only the PMOS does.
-- In the middle both conduct and their conductances add, forming a broad hump, about 195 Ω here.
-- Without body effect, and with matched $\beta$ and $|V_{TH}|$, the total conductance $\beta(V_{DD} - V_{in} - V_{TH}) + \beta(V_{in} - V_{TH}) = \beta(V_{DD} - 2V_{TH})$ would be flat in the middle; the body effect raises both thresholds mid-range and creates the peak, which is why the bulks must be connected realistically.
+![Illustrative DC-sweep on-resistance curves R_on,eq, R_on,N, and R_on,P versus input level V_in from 0 to V_DD, compared with the flat no-body-effect baseline](/q/R577/solution-01.svg)
+
+- Near $V_{in} = 0$ only the NMOS conducts (turning off at $V_{in} \approx 1.97$ V), and near $V_{DD}$ only the PMOS does (turning on at $V_{in} \approx 1.12$ V).
+- In the middle ($1.12\text{–}1.97$ V) both conduct and their conductances add, forming a broad hump peaking at about 194 Ω (at $V_{in} \approx 1.44$ V) here.
+- Without body effect ($\gamma = 0$) and with matched $\beta$, the total conductance $\beta(V_{DD} - V_{in} - V_{THN0}) + \beta(V_{in} - |V_{THP0}|) = \beta(V_{DD} - V_{THN0} - |V_{THP0}|)$ would be flat in the middle (about 124 Ω across $0.8\text{–}2.3$ V here); the body effect raises both thresholds mid-range, narrows the overlap window, and creates the 194 Ω peak, which is why the bulks must be connected realistically.
 
 ### Result
 

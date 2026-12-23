@@ -55,15 +55,22 @@ The transistor and $C_2$ have dropped out: the closed-loop response is just the 
 
 ### Step 5 — Can the circuit oscillate?
 
-Oscillation needs closed-loop poles on the $j\omega$ axis or in the right half-plane. The poles are the roots of
+Oscillation needs closed-loop poles on the $j\omega$ axis or in the right half-plane. The poles of $V_{out}/I_{in}$ are the roots of
 
-$$R_PL_PC_Ps^2 + L_Ps + R_P = 0 \quad\Longleftrightarrow\quad s^2 + \frac{1}{R_PC_P}\,s + \frac{1}{L_PC_P} = 0 .$$
+$$R_PL_PC_Ps^2 + L_Ps + R_P = 0 \quad\Longleftrightarrow\quad s^2 + \frac{1}{R_PC_P}\,s + \frac{1}{L_PC_P} = 0 ,$$
 
-Their sum is $-1/(R_PC_P)$ and their product $1/(L_PC_P)$, so both have real part
+which gives
 
-$$\mathrm{Re}\{s\} = -\frac{1}{2R_PC_P} < 0 ,$$
+$$s_{1,2} = -\frac{1}{2R_PC_P} \pm \sqrt{\left(\frac{1}{2R_PC_P}\right)^2 - \frac{1}{L_PC_P}} .$$
 
-in the **left half-plane** for any finite $R_P$. On the $j\omega$ axis the response stays finite, largest at $\omega = 1/\sqrt{L_PC_P}$, where it equals $R_P$. The loss in $R_P$ is never compensated, so **the circuit does not oscillate**, whatever $g_m$ is: the transistor's current is cancelled by the $C_2$ current and never supplies energy to the tank.
+Because all coefficients are positive for any finite $R_P > 0$ (sum of roots $-1/(R_PC_P) < 0$ and product $1/(L_PC_P) > 0$), **both poles lie strictly in the open left half-plane** ($\mathrm{Re}\{s_{1,2}\} < 0$):
+
+- when the tank is underdamped or critically damped ($Q = R_P\sqrt{C_P/L_P} \ge 1/2$), the poles are complex conjugates (or repeated real) with $\mathrm{Re}\{s_{1,2}\} = -1/(2R_PC_P) < 0$;
+- when the tank is overdamped ($Q < 1/2$), the poles are two distinct negative real roots ($s_1, s_2 < 0$).
+
+(The internal mode eliminated in Step 3 from $g_m + C_2s = 0$, which still appears in $V_X/I_{in} = \dfrac{C_2s}{g_m + C_2s}\dfrac{1}{Y_T(s)}$, is $s = -g_m/C_2 < 0$, also strictly in the left half-plane, so there is no hidden unstable mode either.)
+
+On the $j\omega$ axis the response stays finite, with maximum magnitude $R_P$ at $\omega = 1/\sqrt{L_PC_P}$ (where $V_{out}/I_{in} = R_P$). The loss in $R_P$ is never compensated, so **the circuit does not oscillate**, whatever $g_m$ is: the transistor's current is cancelled by the $C_2$ current and never supplies energy to the tank.
 
 **Consistency check with a voltage stimulus.** With a small $V_{in}$ at the gate, KCL at X gives $g_m(V_{in} - V_X) + (V_{out} - V_X)C_2s = 0$, and the output node then gives $Y_TV_{out} = 0$, i.e. $V_{out} = 0$: the gate signal never reaches the tank. A Colpitts oscillator needs a second capacitor $C_1$ from X to ground, so that the capacitive divider can feed part of the output back to the source.
 
@@ -71,10 +78,10 @@ in the **left half-plane** for any finite $R_P$. On the $j\omega$ axis the respo
 
 $$\frac{V_{out}}{I_{in}} = L_Ps \parallel R_P \parallel \frac{1}{C_Ps} = \frac{R_PL_Ps}{R_PL_PC_Ps^2 + L_Ps + R_P},$$
 
-which is simply the tank impedance. Node X has no ac path to ground, so the current of $C_2$ is returned exactly by $M_1$, and the pair draws no net current from the output. The poles have real part $-1/(2R_PC_P) < 0$, and the response is finite on the $j\omega$ axis (maximum $R_P$ at $\omega = 1/\sqrt{L_PC_P}$), so **the circuit cannot oscillate**.
+which is simply the tank impedance. Node X has no ac path to ground, so the current of $C_2$ is returned exactly by $M_1$, and the pair draws no net current from the output. All poles lie strictly in the left half-plane for any finite $R_P > 0$ (both tank poles satisfy $\mathrm{Re}\{s\} < 0$, with $\mathrm{Re}\{s\} = -1/(2R_PC_P)$ for an underdamped/critically damped tank and two negative real poles for an overdamped tank, and the cancelled node-X mode is $s = -g_m/C_2 < 0$), and the response stays finite on the $j\omega$ axis (maximum magnitude $R_P$ at $\omega = 1/\sqrt{L_PC_P}$), so **the circuit cannot oscillate**.
 
 **Common mistake.** Adding a capacitor $C_1$ from X to ground, as in a Colpitts oscillator, and then finding an oscillation condition. With an ideal $I_b$, node X connects only to $C_2$ and $M_1$.
 
 **Common mistake.** Counting the current of $M_1$ as an independent contribution to the output node, forgetting that KCL at X ties it to the $C_2$ current. The two cancel, which is why the transistor drops out of $V_{out}/I_{in}$.
 
-**Common mistake.** Concluding that the circuit oscillates because the tank has a resonance. The tank alone has poles at $\mathrm{Re}\{s\} = -1/(2R_PC_P)$; oscillation needs an active element that cancels the loss of $R_P$, and here the transistor provides none.
+**Common mistake.** Concluding that the circuit oscillates because the tank has a resonance. The tank alone is strictly damped (all poles in the left half-plane, with $\mathrm{Re}\{s\} = -1/(2R_PC_P) < 0$ for an underdamped tank); oscillation needs an active element that cancels the loss of $R_P$, and here the transistor provides none.

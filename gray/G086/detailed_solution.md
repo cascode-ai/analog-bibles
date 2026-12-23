@@ -1,44 +1,84 @@
 # Detailed solution - G086
 
-This is the MOS version of the actively loaded differential pair, so the gain is again $v_o/v_i=G_mR_o$. With the mirror load, the short-circuit output current uses both halves of the input pair, giving $G_m=g_{m1}$. The output resistance is $r_{o2}\|r_{o4}$. All that remains is to compute $g_m$ and $r_o$ with the effective channel lengths, since both $W/L$ and $\lambda$ depend on $L_{\text{eff}}$.
+This is the MOS version of the actively loaded differential pair, so the unloaded small-signal voltage gain is $v_o/v_i=G_mR_o$. With the current-mirror load, the short-circuit output current combines both halves of the input pair to give $G_m\approx g_{m1}$, and the output resistance is $R_o\approx r_{o2}\|r_{o4}$. All that remains is to compute $g_m$ and $r_o$ using the effective channel lengths $L_{\text{eff}}=L_{\text{drwn}}-2L_d-X_d$, since both $W/L$ and $\lambda$ depend on $L_{\text{eff}}$.
 
 ### Step 1 — Bias and small-signal parameters
 
-The ideal 100-µA tail splits equally, so every transistor carries $I_D=50\ \mu\mathrm A$. The square law in saturation gives $g_m=\sqrt{2k'(W/L_{\text{eff}})I_D}$. For the NMOS input pair, $W/L_{\text{eff}}=50/0.76=65.8$:
+Assuming sufficient supply headroom so that all four transistors operate in saturation, the ideal 100-µA tail current splits equally between the matched halves, giving $I_D=50\ \mu\mathrm A$ in $M_1$–$M_4$. With $X_d=0$, the effective channel lengths are $L_{\text{eff},n}=1-2(0.12)=0.76\ \mu\mathrm m$ and $L_{\text{eff},p}=1-2(0.18)=0.64\ \mu\mathrm m$.
+
+From $t_{ox}=150$ Å and $\varepsilon_{ox}=3.9\varepsilon_0$, the unrounded oxide capacitance is $C_{ox}=\varepsilon_{ox}/t_{ox}=2.302\ \mathrm{fF/\mu m^2}$, giving $k'_n=\mu_nC_{ox}=126.6\ \mu\mathrm{A/V^2}$ and $k'_p=\mu_pC_{ox}=57.55\ \mu\mathrm{A/V^2}$ (rounded to $127$ and $57.6\ \mu\mathrm{A/V^2}$ in the problem statement). From the saturation square law, $g_m=\sqrt{2k'(W/L_{\text{eff}})I_D}$. For the NMOS input pair, $W_n/L_{\text{eff},n}=50/0.76=65.79$:
 
 $$
-g_{m1}=g_{m2}=\sqrt{2(126.6\ \mu\mathrm{A/V^2})(65.8)(50\ \mu\mathrm A)}=0.913\ \mathrm{mA/V},\qquad V_{ov,n}=\frac{2I_D}{g_{m1}}=0.110\ \mathrm V .
+g_{m1}=g_{m2}=\sqrt{2(126.6\ \mu\mathrm{A/V^2})\!\left(\frac{50}{0.76}\right)\!(50\ \mu\mathrm A)}=0.9127\ \mathrm{mA/V}\approx 0.913\ \mathrm{mA/V},\qquad V_{ov,n}=\frac{2I_D}{g_{m1}}=0.110\ \mathrm V.
 $$
 
-For the PMOS load, $W/L_{\text{eff}}=100/0.64=156$, so $g_{m3}=g_{m4}=0.949\ \mathrm{mA/V}$ ($V_{ov,p}=0.105$ V). The output resistances are
+For the PMOS mirror load, $W_p/L_{\text{eff},p}=100/0.64=156.25$, so
 
 $$
-r_{o2}=\frac1{\lambda_nI_D}=\frac1{(0.105\ \mathrm{V^{-1}})(50\ \mu\mathrm A)}=190\ \mathrm{k\Omega},\qquad
-r_{o4}=\frac1{\lambda_pI_D}=\frac1{(0.0625\ \mathrm{V^{-1}})(50\ \mu\mathrm A)}=320\ \mathrm{k\Omega}.
+g_{m3}=g_{m4}=\sqrt{2(57.55\ \mu\mathrm{A/V^2})(156.25)(50\ \mu\mathrm A)}=0.9483\ \mathrm{mA/V}\approx 0.948\ \mathrm{mA/V},\qquad |V_{ov,p}|=\frac{2I_D}{g_{m3}}=0.105\ \mathrm V.
 $$
 
-### Step 2 — Transconductance
-
-With the output at ac ground, the tail node is a virtual ground for the differential signal, and $i_{d1}=-i_{d2}=g_{m1}v_i/2$. $M_3$ and $M_4$ mirror $i_{d1}$ into the output. The output therefore receives $i_{d1}$ from the mirror, and $M_2$ draws $g_{m1}v_i/2$ less, so the total is
+(Using the rounded values $k'_n=127\ \mu\mathrm{A/V^2}$ and $k'_p=57.6\ \mu\mathrm{A/V^2}$ gives $g_{m1}=0.914\ \mathrm{mA/V}$ and $g_{m3}=0.949\ \mathrm{mA/V}$.) Using the unrounded $\lambda_n=(dX_d/dV_{DS})_n/L_{\text{eff},n}=0.08/0.76=0.1053\ \mathrm{V^{-1}}$ and $\lambda_p=0.04/0.64=0.0625\ \mathrm{V^{-1}}$, the first-order output resistances $r_o=1/(\lambda I_D)$ are
 
 $$
-i_{o,sc}=\frac{g_{m1}v_i}2+\frac{g_{m1}v_i}2=g_{m1}v_i,\qquad G_m=g_{m1}=0.913\ \mathrm{mA/V}.
+r_{o1}=r_{o2}=\frac{1}{\lambda_nI_D}=\frac{1}{(0.1053\ \mathrm{V^{-1}})(50\ \mu\mathrm A)}=190.0\ \mathrm{k\Omega},\qquad
+r_{o3}=r_{o4}=\frac{1}{\lambda_pI_D}=\frac{1}{(0.0625\ \mathrm{V^{-1}})(50\ \mu\mathrm A)}=320\ \mathrm{k\Omega}.
 $$
 
-The MOS mirror has no base-current error, so its gain is 1 up to small $r_o$ effects. Raising the gate of $M_1$ increases the current pushed into the output, so the gain is positive.
+(Using the rounded $\lambda_n=0.105\ \mathrm{V^{-1}}$ gives $r_{o2}=190.5\ \mathrm{k\Omega}$.)
+
+### Step 2 — Short-circuit transconductance
+
+Short the output node to ac ground ($v_o=0$). Decompose the single-ended input ($v_{g1}=v_i$, $v_{g2}=0$) into a common-mode part $v_{ic}=v_i/2$ and a differential part $v_{id}=v_i$ ($+v_i/2$ at $M_1$, $-v_i/2$ at $M_2$). Because the tail current source is ideal, the common-mode part shifts the common-source node by $v_s\approx +v_i/2$ without producing net drain current (up to tiny $r_o$ asymmetry), while for the differential part the tail node acts as a virtual ground (since the diode load $1/g_{m3}\ll r_{o1}$). Thus $v_{gs1}\approx +v_i/2$, $v_{gs2}\approx -v_i/2$, and $i_{d1}=-i_{d2}\approx g_{m1}v_i/2$.
+
+$M_3$ and $M_4$ form a unity-gain MOS current mirror (with zero gate-current error, so the mirror ratio is $1$ up to small $r_o$ effects) that sources $i_{d1}$ downward into the output node. Simultaneously, $M_2$ sinks $g_{m1}v_i/2$ less current from the output, so the total short-circuit output current flowing into the output node is
+
+$$
+i_{o,\text{sc}}=i_{d1}-i_{d2}\approx\frac{g_{m1}v_i}{2}+\frac{g_{m1}v_i}{2}=g_{m1}v_i,\qquad G_m=\frac{i_{o,\text{sc}}}{v_i}\approx g_{m1}=0.913\ \mathrm{mA/V}.
+$$
+
+Raising the gate of $M_1$ increases the net current pushed into the output node, so the voltage gain $v_o/v_i$ is positive (non-inverting).
 
 ### Step 3 — Output resistance
 
-A test current into the output sees $r_{o4}$ directly, because the gate of $M_4$ sits at the low-impedance diode node ($\approx1/g_{m3}$). The part entering the drain of $M_2$ sees about $2r_{o2}$, since $M_2$ is degenerated by the $1/g_{m1}$ at the source of $M_1$. That current flows through $M_1$ into $M_3$ and is mirrored back into the output by $M_4$. This doubles its effect, so the $M_2$ path contributes $r_{o2}$:
+Set $v_i=0$ (both input gates at ac ground) and apply a test voltage $v_t$ at the output node, measuring the test current $i_t$ entering the output node.
+
+- Because $M_4$'s source is at ac ground, $M_4$'s output resistance directly draws $v_t/r_{o4}$ upward out of the output node.
+- Looking into the drain of $M_2$, $M_2$ is degenerated by the resistance looking into the source of $M_1$, $R_{s1}=(r_{o1}+R_{D1})/(1+g_{m1}r_{o1})\approx 1/g_{m1}$, where $R_{D1}=(1/g_{m3})\|r_{o3}\approx 1/g_{m3}\ll r_{o1}$ is the diode-connected load impedance of $M_3$. With matched $M_1$ and $M_2$ ($g_{m1}=g_{m2}$, $r_{o1}=r_{o2}$), the resistance looking into $M_2$'s drain is
+  $$
+  R_{d2}=r_{o2}+(1+g_{m2}r_{o2})R_{s1}=2r_{o2}+R_{D1}\approx 2r_{o2},
+  $$
+  so a current $i_{d2}=v_t/(2r_{o2}+R_{D1})\approx v_t/(2r_{o2})$ flows downward into the drain of $M_2$.
+- Since the ideal tail current source is an ac open, $i_{d1}=-i_{d2}$: this same current $i_{d2}$ flows upward through $M_1$ into the drain of $M_3$, reducing $M_3$'s downward current and raising the mirror gate node by $v_x=i_{d2}R_{D1}\approx i_{d2}/g_{m3}$.
+- Raising $M_4$'s gate by $v_x$ reduces $M_4$'s downward current by $g_{m4}v_x=\frac{g_{m3}}{g_{m3}+g_{o3}}i_{d2}\approx i_{d2}$, which is equivalent to an extra ac current $\approx i_{d2}$ drawn **out of** the output node upward through $M_4$ (adding to $i_{d2}$ in the test current rather than canceling it).
+
+Summing all three currents leaving the output node gives
 
 $$
-R_o\approx r_{o2}\,\|\,r_{o4}=190\ \mathrm{k\Omega}\,\|\,320\ \mathrm{k\Omega}=119\ \mathrm{k\Omega}.
+i_t=\frac{v_t}{r_{o4}}+i_{d2}+g_{m4}v_x\approx\frac{v_t}{r_{o4}}+2i_{d2}\approx\frac{v_t}{r_{o4}}+\frac{v_t}{r_{o2}},
 $$
 
-### Step 4 — Voltage gain
+so the $M_2$–mirror path contributes $r_{o2}$ in parallel with $r_{o4}$:
 
 $$
-\frac{v_o}{v_i}=G_mR_o=(0.913\ \mathrm{mA/V})(119\ \mathrm{k\Omega})=+109 .
+R_o\approx r_{o2}\,\|\,r_{o4}=190\ \mathrm{k\Omega}\,\|\,320\ \mathrm{k\Omega}=119.2\ \mathrm{k\Omega}\approx 119\ \mathrm{k\Omega}.
 $$
 
-A full nodal solution of the small-signal circuit gives $R_o=119.5\ \mathrm{k\Omega}$ and $v_o/v_i=108.6$, confirming the approximations.
+### Step 4 — Voltage gain and exact nodal check
+
+Combining the unrounded $G_m\approx g_{m1}=0.9127\ \mathrm{mA/V}$ and $R_o\approx 119.2\ \mathrm{k\Omega}$,
+
+$$
+\frac{v_o}{v_i}=G_mR_o\approx(0.9127\ \mathrm{mA/V})(119.2\ \mathrm{k\Omega})=+108.8\approx +109.
+$$
+
+(Using the rounded problem values $k'_n=127\ \mu\mathrm{A/V^2}$ and $\lambda_n=0.105\ \mathrm{V^{-1}}$ gives $R_o=119.4\ \mathrm{k\Omega}$ and $v_o/v_i=+109.1\approx +109$.)
+
+Solving the exact three-node small-signal KCL equations ($v_s$, $v_x$, $v_o$, with $g_{o2}=1/r_{o2}$ and $g_{o4}=1/r_{o4}$) yields
+
+$$
+R_o=(r_{o2}\,\|\,r_{o4})\!\left(1+\frac{1}{2(g_{m3}+g_{o4})r_{o2}}\right)=119.5\ \mathrm{k\Omega},\qquad
+\frac{v_o}{v_i}=g_{m1}(r_{o2}\,\|\,r_{o4})\,\frac{1+\frac{1}{2g_{m3}r_{o4}}}{1+\frac{1}{g_{m3}r_{o4}}}=+108.6,
+$$
+
+confirming the hand-analysis approximations to within 0.3%.

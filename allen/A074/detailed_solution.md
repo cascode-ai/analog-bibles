@@ -1,16 +1,16 @@
 # Detailed solution - A074
 
-While $\phi_1$ is high, $C_1$ charges to the source voltage. On the falling edge, charge from the channel and from the gate–drain overlap is injected onto $C_1$ and lowers its voltage. Evaluate the operating-point threshold (with body effect), confirm the slow regime, and evaluate the two terms of the given error expression.
+While $\phi_1$ is high, $C_1$ charges to the source voltage. On the falling edge, negative charge from the collapsing n-channel and from capacitive coupling through the gate–drain overlap is injected onto $C_1$, lowering its voltage. Evaluate the operating-point threshold (with body effect), confirm the slow regime, and evaluate the two terms of the given error expression.
 
 ### Step 1 — Voltage before the falling edge and threshold
 
-$\phi_1$ stays high long enough for $C_1$ to charge fully, so the switch carries no current at the end of the pulse and both of its terminals are at $V_S=2.0$ V. With the bulk at ground, $V_{SB}=2$ V:
+$\phi_1$ stays high long enough for $C_1$ to charge fully; at the end of the high phase (just before the falling edge), the switch carries no current and both of its terminals are at $V_S=2.0$ V (which M1 can pass without threshold drop, as verified below). With the bulk at ground, $V_{SB}=2.0$ V:
 
 $$
 V_T=V_{T0}+\gamma\Big(\sqrt{2|\phi_F|+V_{SB}}-\sqrt{2|\phi_F|}\Big)=0.7\ \mathrm V+0.4\ \mathrm{V^{1/2}}\big(\sqrt{2.7\ \mathrm V}-\sqrt{0.7\ \mathrm V}\big)=1.023\ \mathrm V .
 $$
 
-The switch therefore turns off when the falling gate reaches $V_S+V_T=3.023$ V.
+Since $V_H - V_T = 5\ \mathrm V - 1.023\ \mathrm V = 3.977\ \mathrm V > V_S = 2.0\ \mathrm V$ (equivalently $V_H > V_S + V_T = 3.023\ \mathrm V$), M1 indeed remains strongly on up to $v_{out} = 2.0$ V and turns off when the falling gate crosses $V_S+V_T=3.023$ V.
 
 ### Step 2 — Parameters of the falling edge and slow-regime check
 
@@ -26,7 +26,7 @@ $$
 The slow regime requires the gate to fall slowly compared with the rate at which the switch can conduct charge back to the source. With $V_{HT}=V_H-V_S-V_T=5-2-1.023=1.977$ V,
 
 $$
-\frac{\beta V_{HT}^2}{2C_L}=\frac{(550\ \mu\mathrm{A/V^2})(1.977\ \mathrm V)^2}{2(30\ \mathrm{fF})}=3.6\times10^{10}\ \mathrm{V/s}\gg U=5\times10^{8}\ \mathrm{V/s},
+\frac{\beta V_{HT}^2}{2C_L}=\frac{(550\ \mu\mathrm{A/V^2})(1.977\ \mathrm V)^2}{2(30\ \mathrm{fF})}=3.58\times10^{10}\ \mathrm{V/s}\gg U=5\times10^{8}\ \mathrm{V/s},
 $$
 
 so the slow-regime expression applies.
@@ -51,7 +51,7 @@ $$
 
 $$
 V_{error}=0.077\ \mathrm V+0.504\ \mathrm V=0.581\ \mathrm V,\qquad
-v_{out}(t_1)=V_S-V_{error}=2.0\ \mathrm V-0.581\ \mathrm V=1.42\ \mathrm V .
+v_{out}(t_1)=V_S-V_{error}=2.0\ \mathrm V-0.581\ \mathrm V=1.419\ \mathrm V\approx 1.42\ \mathrm V .
 $$
 
-The error is negative-going because the falling gate removes charge from the n-channel switch and the overlap. It is dominated by the overlap feedthrough, since the 5 fF overlap is one sixth of the 30 fF hold capacitor; ignoring the body effect ($V_T=0.7$ V) would underestimate it and give 1.47 V.
+The error is negative-going (lowering $v_{out}$ below $V_S$) because, as the gate falls, electrons (negative charge) are expelled from the collapsing n-channel onto $C_1$ and the falling gate couples additional negative charge onto $C_1$ (equivalently removing positive charge from its top plate) through the gate–drain overlap capacitance. The error is dominated by the overlap feedthrough because the $5\ \mathrm{fF}$ overlap capacitance is one sixth of the $30\ \mathrm{fF}$ hold capacitor; ignoring the body effect ($V_T=0.7$ V) would underestimate the turn-off voltage $V_S + V_T$ and give $v_{out}(t_1) \approx 1.47$ V. Note also that the problem's given textbook expression adopts the standard $W\cdot\mathrm{CGDO}\ll C_L$ form ($W\cdot\mathrm{CGDO}/C_L$ rather than the capacitive divider $W\cdot\mathrm{CGDO}/(C_L+W\cdot\mathrm{CGDO})$); because $W\cdot\mathrm{CGDO} = C_1/6$ here, using the exact post-turn-off divider would reduce the second term from $0.504$ V to $0.432$ V (giving $v_{out} \approx 1.49$ V).

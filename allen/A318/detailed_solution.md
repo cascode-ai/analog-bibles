@@ -23,7 +23,7 @@ With 2 µm × W diffusions at zero bias, $C_{bd}=C_J(2W)+C_{JSW}\cdot2(W+2\ \mu\
 | Node | Contributions | Value |
 |---|---|---|
 | B (to ground) | $C_\mu$, $C_{bd8}$, $C_{gd8}$, $C_{sb9}$ | 1 + 0.27 + 0.03 + 0.02 = 1.32 pF |
-| Output (to ground) | $C_L$, $C_{bd11}$, $C_{gd11}$ | 100 + 3.37 + 0.32 = 103.7 pF |
+| Output (to ground) | $C_L$, $C_{bd11}$, $C_{gd11}$ | 100 + 3.38 + 0.32 = 103.7 pF |
 | B to output | $C_\pi$ | 10 pF |
 | M9 gate to B | $C_{gs9}$ | 0.019 pF |
 

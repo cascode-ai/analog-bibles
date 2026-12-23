@@ -30,13 +30,13 @@ $$
 ### 第 3 步 — 所需开环增益
 
 $$
-\epsilon\le10^{-3}\ \Rightarrow\ af\ge999\ \Rightarrow\ a\ge999\times1001=1.0\times10^{6}.
+\epsilon\le10^{-3}\ \Rightarrow\ af\ge999\ \Rightarrow\ a\ge999\times1001=999\,999\approx1.0\times10^{6}.
 $$
 
 $a$ 越小误差越大，因此该下限必须在容差的下端 $a_{\min}=0.5\,a_{nom}$ 处成立（+100% 一端只会减小误差）：
 
 $$
-a_{nom}\ge\frac{1.0\times10^6}{0.5}=2.0\times10^{6}.
+a_{nom}\ge\frac{999\,999}{0.5}=1\,999\,998\approx2.0\times10^{6}.
 $$
 
 运放的标称开环增益至少约为 $2\times10^6$（126 dB），这样其最低值约 $10^6$ 时，增益仍保持在 1000 的 0.1% 以内。

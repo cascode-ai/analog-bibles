@@ -89,19 +89,19 @@ $$
 $$\overline{V_{n,in}^2} \approx 4kTR_1 + \frac{4kT}{R_2}\left(R_1 + \frac{1}{G_m}\right)^2 + \frac{4kT\gamma}{G_m}\left(1 + \frac{R_1}{R_2}\right)^2 .$$
 
 - $R_1$'s noise is in series with the input and appears in full.
-- $R_2$'s noise current flows through roughly $R_1 + 1/G_m$ to become an input voltage; for $R_1 \ll R_2$ this is the familiar $4kTR_1^2/R_2$, slightly increased.
+- $R_2$'s noise current flows through roughly $R_1 + 1/G_m$ to become an input voltage; for $G_mR_1 \gg 1$ (i.e. $1/G_m \ll R_1$) this approaches the familiar $4kTR_1^2/R_2$, slightly increased by the $1/G_m$ term.
 - The bare inverter's input noise $4kT\gamma/G_m$ is multiplied by $(1 + R_1/R_2)^2$: it reaches the output with the noise gain $1 + R_2/R_1$, while the signal sees only $R_2/R_1$.
 
 ### Step 6 — Sense of scale (illustration)
 
-With $R_1 = 1\ \mathrm{k\Omega}$, $R_2 = 10\ \mathrm{k\Omega}$, $G_m \approx 10.8$ mS (an inverter with $W/L = 50/0.5$ at its trip point on a 3-V supply), $\gamma = 2/3$ and $T = 300$ K, so $4kT = 1.66\times10^{-20}$ J and $G_mR_2 = 107.6$:
+With $R_1 = 1\ \mathrm{k\Omega}$, $R_2 = 10\ \mathrm{k\Omega}$, $G_m = 10.76\ \mathrm{mS}$ ($\approx 10.8\ \mathrm{mS}$, for an inverter with $W/L = 50/0.5$ at its trip point on a 3-V supply), $\gamma = 2/3$ and $T = 300\ \mathrm{K}$, we have $4kT \approx 1.657\times10^{-20}\ \mathrm{J}$ and $G_mR_2 = 107.6$:
 
 $$
 \begin{aligned}
-4kTR_1 &= (1.66\times10^{-20})(10^3) = 1.66\times10^{-17}\ \mathrm{V^2/Hz},\\
-\frac{R_2(1 + G_mR_1)}{G_mR_2 - 1} &= \frac{10^4\times11.76}{106.6}\ \Omega = 1103\ \Omega,\quad \frac{4kT}{R_2}(1103)^2 = 2.0\times10^{-18}\ \mathrm{V^2/Hz},\\
-\frac{R_1 + R_2}{G_mR_2 - 1} &= \frac{11\times10^3}{106.6}\ \Omega = 103.2\ \Omega,\quad 4kT\gamma G_m(103.2)^2 = 1.3\times10^{-18}\ \mathrm{V^2/Hz},\\
-\overline{V_{n,in}^2} &\approx 1.98\times10^{-17}\ \mathrm{V^2/Hz}\quad(4.5\ \mathrm{nV/\sqrt{Hz}}),
+4kTR_1 &\approx (1.657\times10^{-20})(10^3) = 1.657\times10^{-17}\ \mathrm{V^2/Hz},\\
+\frac{R_2(1 + G_mR_1)}{G_mR_2 - 1} &= \frac{10^4\times11.76}{106.6}\ \Omega \approx 1103\ \Omega,\quad \frac{4kT}{R_2}(1103.2)^2 \approx 2.02\times10^{-18}\ \mathrm{V^2/Hz},\\
+\frac{R_1 + R_2}{G_mR_2 - 1} &= \frac{11\times10^3}{106.6}\ \Omega \approx 103.2\ \Omega,\quad 4kT\gamma G_m(103.19)^2 \approx 1.27\times10^{-18}\ \mathrm{V^2/Hz},\\
+\overline{V_{n,in}^2} &\approx 1.985\times10^{-17}\ \mathrm{V^2/Hz}\approx 2.0\times10^{-17}\ \mathrm{V^2/Hz}\quad(4.46\ \mathrm{nV/\sqrt{Hz}}\approx 4.5\ \mathrm{nV/\sqrt{Hz}}),
 \end{aligned}
 $$
 

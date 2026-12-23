@@ -2,13 +2,15 @@
 
 ## Reference answer
 
-+INL = +1 LSB, −INL = 0 LSB; DNL = 0 LSB (every vertical step is 1 LSB); no missing codes; monotonic.
++INL = +1 LSB, −INL = 0 LSB; +DNL = 0 LSB, −DNL = 0 LSB (every vertical step is 1 LSB); no missing codes; monotonic.
 
-- In subrange $m$ (4m to 4m + 4 LSB) the residue $6[v_{in}(1) - 4m\ \mathrm{LSB}]$ reaches the stage-2 thresholds $V_{REF}/4$, $V_{REF}/2$, $3V_{REF}/4$ early, at $v_{in}(1) = 4m + \tfrac23$, $4m + \tfrac43$ and $4m + 2$ LSB (ideal: $4m + 1, 2, 3$).
-- From $4m+2$ LSB the residue exceeds $3V_{REF}/4$ and stage 2 saturates at 11.
-- Staircase per subrange: codes $4m$, $4m+1$, $4m+2$ each about 0.67 LSB wide, then $4m+3$ for 2 LSB (from $4m+2$ to $4m+4$); all 16 codes appear.
-- Vertical difference: +1 on $4m+\tfrac23$ to $4m+1$, $4m+\tfrac43$ to $4m+2$ and $4m+2$ to $4m+3$; 0 elsewhere; never negative. So +INL = +1 LSB, −INL = 0.
-- Every step is +1 code: DNL = 0 by the vertical-step definition; monotonic. (Measured as code widths instead, the widths would be 0.67 and 2 LSB.)
+- In subrange $m$ ($m = 0, 1, 2, 3$, covering $4m$ to $4m + 4$ LSB), the residue $6[v_{in}(1) - 4m\ \mathrm{LSB}]$ reaches the stage-2 thresholds $V_{REF}/4$, $V_{REF}/2$, $3V_{REF}/4$ early, at $v_{in}(1) = 4m + \tfrac23$, $4m + \tfrac43$, and $4m + 2$ LSB (ideal: $4m + 1$, $4m + 2$, $4m + 3$ LSB).
+- From $4m+2$ LSB onward, the residue reaches or exceeds $3V_{REF}/4$ and stage 2 saturates at 11.
+- Staircase per subrange: codes $4m$, $4m+1$, $4m+2$ are each $\tfrac23 \approx 0.67$ LSB wide, then $4m+3$ is 2 LSB wide (from $4m+2$ to $4m+4$ LSB); all 16 codes appear.
+- Vertical difference (actual minus ideal): $+1$ LSB on $[4m+\tfrac23, 4m+1)$, $[4m+\tfrac43, 4m+2)$, and $[4m+2, 4m+3)$ (before each stage-2 ideal transition); 0 elsewhere (including $[4m+3, 4m+4)$ before the stage-1 transitions at 4, 8, 12 LSB); never negative. So +INL = +1 LSB, −INL = 0 LSB.
+- Every vertical step is $+1$ code: +DNL = −DNL = 0 LSB by the vertical-step definition; monotonic. (Measured as code widths instead, the widths are $\tfrac23 \approx 0.67$ LSB and 2 LSB, giving width errors of $-\tfrac13 \approx -0.33$ LSB and $+1$ LSB.)
+
+![Actual and ideal 4-bit staircase characteristics with an interstage gain of 6](/q/A536/solution-curves.svg)
 
 ## Grading notes
 

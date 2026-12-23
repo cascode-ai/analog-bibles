@@ -27,16 +27,16 @@ For example, $Q_7$'s $V_{BE}$ is higher by $(26\ \mathrm{mV})\ln(4.6)=40$ mV, le
 - **Output followers.** $Q_3$'s and $Q_4$'s collectors are at $6-(1.1\ \mathrm{k\Omega})(2.25\ \mathrm{mA})=3.53$ V, so the outputs (emitters of $Q_5$, $Q_6$) are at about 2.83 V.
 - **Input-stage collectors.** Node $C_1$ (the base of $Q_4$) is fed by the 2.4-kΩ resistor and by the 7-kΩ resistor from the output, and supplies $I_{C1}$:
 $$
-\frac{6-V_{C1}}{2.4\ \mathrm{k\Omega}}+\frac{2.83-V_{C1}}{7\ \mathrm{k\Omega}}=I_{C1}\ \Rightarrow\ V_{C1}\approx1.1\ \mathrm{V},
+\frac{6-V_{C1}}{2.4\ \mathrm{k\Omega}}+\frac{2.83-V_{C1}}{7\ \mathrm{k\Omega}}=I_{C1}\ \Rightarrow\ V_{C1}\approx1.17\ \mathrm{V},
 $$
-so each 7-kΩ resistor carries about 0.25 mA from the output into the input-stage collector.
-- **$Q_5$, $Q_6$** supply their current source and this feedback current (no dc current flows in $R_L$ by symmetry): $I_{C5}=I_{C6}=3.39+0.25=3.64$ mA.
+so each 7-kΩ resistor carries about $(2.83-1.17)\ \mathrm{V}/7\ \mathrm{k\Omega}=0.24$ mA from the output into the input-stage collector.
+- **$Q_5$, $Q_6$** supply their current source and this feedback current (no dc current flows in $R_L$ by symmetry): $I_{C5}=I_{C6}=3.39+0.24=3.63$ mA ($3.71$ mA without the $V_T\ln$ correction).
 
-All transistors are in the active region: for example $Q_1$'s collector (≈1.1 V) is above its base (0 V), and $Q_3$, $Q_4$'s emitters (≈0.4 V) are above $Q_9$'s emitter (−4.6 V).
+All transistors are in the active region: for example $Q_1$'s collector ($\approx 1.17$ V) is above its base ($0$ V), $Q_7$'s collector ($V_{t1}\approx -2.14$ V) is above its base ($-3.91$ V), and $Q_3$, $Q_4$'s emitters ($\approx 0.47$ V, i.e. $Q_9$'s collector) are well above $Q_9$'s base ($-3.91$ V) and emitter ($-4.65$ V).
 
 ### Step 3 — (b) Small-signal parameters and the input stage
 
-From $g_m=I_C/V_T$ and $r_\pi=\beta/g_m$ ($\beta=100$): $g_{m1}=g_{m4}=86.3$ mS, $r_{\pi1}=r_{\pi4}=1.16\ \mathrm{k\Omega}$; $g_{m5}=140$ mS, $r_{\pi5}=714\ \Omega$.
+Using the unrounded $V_T\ln$-corrected currents ($I_{C1}=I_{C4}=2.247$ mA, $I_{C5}=3.626$ mA) with $g_m=I_C/V_T$ and $r_\pi=\beta/g_m$ ($\beta=100$): $g_{m1}=g_{m4}=86.4$ mS, $r_{\pi1}=r_{\pi4}=1.16\ \mathrm{k\Omega}$ ($1157\ \Omega$); $g_{m5}=139$ mS, $r_{\pi5}=717\ \Omega$.
 
 For a differential input, the joined 640-Ω resistors and the emitters of $Q_3$, $Q_4$ are ac grounds. Each input transistor is a common-emitter stage with 640 Ω of emitter degeneration, driven by $v_i/2$:
 
@@ -50,35 +50,35 @@ $R_{\text{in}}$ is the differential input resistance.
 
 The half circuit of the output stage (with $R_L/2=1\ \mathrm{k\Omega}$ to ground at the output) has three nodes: $X$ (collector of $Q_1$, base of $Q_4$) with 2.4 kΩ and $r_{\pi4}$ to ground; $Y$ (collector of $Q_4$, base of $Q_5$) with 1.1 kΩ to ground; and the output $O$ (emitter of $Q_5$) with 1 kΩ to ground. The 7-kΩ resistor $R_F$ connects $O$ back to $X$. The current $-i_{c1}$ is the input to node $X$.
 
-The feedback resistor senses the output voltage and returns a current, so the feedback is shunt-shunt with $f=-1/R_F$. Its loading is $R_F$ to ground at both $X$ and $O$. The basic amplifier is then:
+The feedback resistor senses the half-circuit output voltage $v_O = v_o/2$ and returns a current, so the feedback is shunt-shunt with $f=-1/R_F=-1/(7\ \mathrm{k\Omega})$. Its loading is $R_F$ to ground at both $X$ and $O$. The basic amplifier is then:
 
-- **Node $X$:** $R_X=2.4\ \mathrm{k\Omega}\parallel7\ \mathrm{k\Omega}\parallel r_{\pi4}=0.703\ \mathrm{k\Omega}$.
+- **Node $X$:** $R_X=2.4\ \mathrm{k\Omega}\parallel7\ \mathrm{k\Omega}\parallel r_{\pi4}=0.702\ \mathrm{k\Omega}$.
 - **$Q_4$:** collector current $g_{m4}v_x$ into $R_Y=1.1\ \mathrm{k\Omega}\parallel R_{i5}$, where $R_{i5}=r_{\pi5}+(\beta+1)(1\ \mathrm{k\Omega}\parallel7\ \mathrm{k\Omega})=89.1\ \mathrm{k\Omega}$, so $R_Y=1.087\ \mathrm{k\Omega}$.
 - **$Q_5$ follower:** gain $(\beta+1)(875\ \Omega)/R_{i5}=0.992$.
 
 $$
-a=\frac{v_o}{i_x}=-R_Xg_{m4}R_Y(0.992)=-65.4\ \mathrm{k\Omega},\qquad T=af=\frac{65.4\ \mathrm{k\Omega}}{7\ \mathrm{k\Omega}}=9.34,\qquad A_t=\frac{a}{1+T}=-6.32\ \mathrm{k\Omega}.
+a=\frac{v_O}{i_x}=-R_Xg_{m4}R_Y(0.992)=-65.4\ \mathrm{k\Omega},\qquad T=af=\frac{65.4\ \mathrm{k\Omega}}{7\ \mathrm{k\Omega}}=9.35,\qquad A_t=\frac{a}{1+T}=-6.32\ \mathrm{k\Omega}.
 $$
 
-The output-stage loop gain is therefore about 9.3; an exact nodal solution of the half circuit gives the same values ($T=9.35$ as the return ratio of $Q_4$, $A_t=-6.32\ \mathrm{k\Omega}$).
+The output-stage loop gain is therefore about 9.35 (9.45 using equal-$V_{BE}$ bias); an exact nodal solution of the half circuit gives the same values ($T=9.35$ as the return ratio of $Q_4$, $A_t=-6.32\ \mathrm{k\Omega}$).
 
 ### Step 5 — (b) Overall gain and output impedance
 
-Since $X$ receives $-i_{c1}$, the half output is $v_o/2=(6.32\ \mathrm{k\Omega})\,i_{c1}$, and
+Since $X$ receives $i_x=-i_{c1}$, the half output is $v_O=v_o/2=(6.32\ \mathrm{k\Omega})\,i_{c1}$, and
 
 $$
 \frac{v_o}{v_i}=\frac{6.32\ \mathrm{k\Omega}}{658\ \Omega}=9.61 .
 $$
 
-With infinite loop gain the transresistance would be $R_F$ and the gain $7\ \mathrm{k\Omega}/658\ \Omega=10.6$; the loop gain of 9.3 costs about 9 %.
+With equal-$V_{BE}$ bias ($I_{C1}\text{–}I_{C4}=2.31$ mA), the same calculation gives $v_o/v_i=9.63$. With infinite loop gain the transresistance would be $-R_F$ and the gain $7\ \mathrm{k\Omega}/658\ \Omega=10.6$; the loop gain of 9.35 costs about 9 %.
 
-For the output impedance, the basic amplifier's output resistance per side is the follower's $(1.1\ \mathrm{k\Omega}+r_{\pi5})/(\beta+1)=17.9\ \Omega$ in parallel with the 7-kΩ loading, and the feedback divides it by $1+T$. Without $R_L$ (so that $T=9.51$),
+For the output impedance, the basic amplifier's output resistance per side is the follower's $(1.1\ \mathrm{k\Omega}+r_{\pi5})/(\beta+1)=18.0\ \Omega$ in parallel with the 7-kΩ loading ($17.95\ \Omega$), and the feedback divides it by $1+T$. Without $R_L$ (so that $T=9.51$),
 
 $$
-R_{\text{out}}=2\cdot\frac{17.9\ \Omega}{1+9.51}=3.41\ \Omega.
+R_{\text{out}}=2\cdot\frac{17.95\ \Omega}{1+9.51}=3.41\ \Omega.
 $$
 
-This is the differential output resistance.
+This is the differential output resistance (including $R_L=2\ \mathrm{k\Omega}$ in parallel gives $3.41\ \Omega\parallel2\ \mathrm{k\Omega}=3.41\ \Omega$, essentially unchanged; with equal-$V_{BE}$ bias, $R_{\text{out}}=3.35\ \Omega$ unloaded and $3.34\ \Omega$ with $R_L$).
 
 ### Step 6 — (c) SPICE comparison
 
@@ -131,9 +131,9 @@ $R_{\text{in}}=1/|i(V_p)|$ for a 1-V differential input; $R_{\text{out}}$ is fou
 | $I_{C7}=I_{C9}$ | 4.49 mA | 4.49 mA | 3.90 mA |
 | $I_{C10}=I_{C11}$ | 3.39 mA | 3.38 mA | 2.94 mA |
 | $I_{C1}$ to $I_{C4}$ | 2.25 mA | 2.24 mA | 1.93 mA |
-| $I_{C5}=I_{C6}$ | 3.64 mA | 3.62 mA | 3.10 mA |
+| $I_{C5}=I_{C6}$ | 3.63 mA | 3.62 mA | 3.10 mA |
 
-The bias matches the hand values when base currents are negligible. With $\beta=100$ every current is about 13–15 % lower, because the mirror's base currents (about 14.5 mA of collector current divided by $\beta$, i.e. 0.15 mA) are drawn from the 0.99-mA reference current. Including them by hand, $I_{10k}=I_{E8}(100/101+17.3/101)$, gives $I_{C8}=0.86$ mA, in agreement with the simulation.
+The bias matches the hand values when base currents are negligible. With $\beta=100$ every current is about 13–15 % lower, because the mirror's base currents (about 14.5 mA of total mirror collector current at $\beta=100$ divided by $\beta$, i.e. 0.15 mA) are drawn from the 0.99-mA reference current. Including them by hand, $I_{10\text{k}}=I_{E8}(100/101+17.3/101)$, gives $I_{C8}=0.86$ mA, in agreement with the simulation.
 
 | Small-signal quantity | Hand | ngspice ($\beta_F=100$) |
 |---|---|---|
@@ -141,4 +141,4 @@ The bias matches the hand values when base currents are negligible. With $\beta=
 | $R_{\text{in}}$ (differential) | 132 kΩ | 132 kΩ |
 | $R_{\text{out}}$ (differential) | 3.41 Ω | 3.85 Ω |
 
-Re-evaluating the hand formulas at the simulated bias currents gives exactly the simulated gain (9.52), output-stage loop gain 8.8 and $R_{\text{out}}=3.85\ \Omega$. The gain and input resistance hardly depend on the bias because they are set mainly by the 640-Ω and 7-kΩ resistors; the output resistance scales with $1/g_m$ of the followers and so rises at the lower simulated bias.
+Re-evaluating the hand formulas at the simulated bias currents gives exactly the simulated gain (9.52), output-stage loop gain 8.8 (8.9 without $R_L$), and $R_{\text{out}}=3.85\ \Omega$. The gain and input resistance hardly depend on the bias because they are set mainly by the 640-Ω and 7-kΩ resistors; the output resistance rises by about 13 % at the lower simulated bias from two comparable effects: the follower term $r_{\pi5}/(\beta+1)\approx 1/g_{m5}$ increases (raising $z_{oa}$ by about 7 % on top of the fixed $1.1\ \mathrm{k\Omega}/(\beta+1)=10.9\ \Omega$ contribution), and the output-stage loop gain $T$ drops from 9.51 to 8.93 due to lower $g_{m4}$ (raising $1/(1+T)$ by about 6 %).
