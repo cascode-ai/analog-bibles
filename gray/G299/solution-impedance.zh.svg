@@ -31,7 +31,7 @@
 <circle cx="169.68258049430614" cy="394.74314019066946" r="4" fill="white" stroke="#1565c0" stroke-width="2"/>
 <text x="179.68258049430614" y="416.74314019066946" fill="#1565c0" text-anchor="start" font-size="13">0.141 Ω @ 5 Hz</text>
 <circle cx="397.68258049430614" cy="237.71834436078666" r="4" fill="white" stroke="#1565c0" stroke-width="2"/>
-<text x="387.68258049430614" y="227.71834436078666" fill="#1565c0" text-anchor="end" font-size="13">9.9 Ω @ 500 Hz</text>
+<text x="387.68258049430614" y="227.71834436078666" fill="#1565c0" text-anchor="end" font-size="13">9.94 Ω @ 500 Hz</text>
 <circle cx="511.68258049430614" cy="165.31221387061987" r="4" fill="white" stroke="#1565c0" stroke-width="2"/>
 <text x="523.6825804943062" y="187.31221387061987" fill="#1565c0" text-anchor="start" font-size="13">70.7 Ω @ 5 kHz</text>
 <text x="95.7" y="385.5" fill="#475569" text-anchor="start" font-size="13">R1 = 0.1 Ω</text>

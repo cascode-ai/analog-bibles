@@ -19,7 +19,7 @@ $$
 \mathrm{INL}(C)=2^{N-1}\frac{\Delta C}{C}\ \ \mathrm{LSB}.
 $$
 
-The worst step is the MSB transition, where the largest capacitor (weight $2^{N-1}$) switches in and everything below it, of total weight $2^{N-1}-1$ LSB, switches out. Taking, as for a binary array, the largest capacitor high and the lower-weight elements low by the same relative accuracy,
+The worst step is the MSB transition, where the largest capacitor (weight $2^{N-1}$) switches in and everything below it switches out (the remaining $K-1$ binary-weighted capacitors carry weight $2^{N-1}-2^{M}$ LSB, and the terminating unit capacitor driven by the $M$-bit resistor string carries the remaining $2^{M}-1$ LSB, for a combined weight of $2^{N-1}-1$ LSB subject to the capacitor accuracy). Taking, as for a binary array, the largest capacitor biased high ($+\Delta C/C$) and the lower-weight capacitors biased low ($-\Delta C/C$) (leaving the total array capacitance unchanged at $2^{K}C$),
 
 $$
 \mathrm{DNL}(C)=\left(2^{N-1}+2^{N-1}-1\right)\frac{\Delta C}{C}=\left(2^{N}-1\right)\frac{\Delta C}{C}\ \ \mathrm{LSB}

@@ -1,6 +1,6 @@
 # Detailed solution - A279
 
-The op amp has two high-impedance nodes: the first-stage output (drains of M2 and M4, gate of M6) and the output. At each one, find the small-signal current the stage delivers with the node held at ac ground, then multiply by the resistance seen at the node. Take $v_{id}=v_{g2}-v_{g1}$ (+ input at M2, − input at M1), matched devices ($g_{m1}=g_{m2}$, $g_{m3}=g_{m4}$), all transistors saturated, and $g_{ds}=\lambda I_D$.
+At low frequency (dc), the compensation and load capacitors $C_c$ and $C_L$ act as open circuits, leaving two high-impedance nodes: the first-stage output (drains of M2 and M4, gate of M6) and the output. At each one, find the small-signal current the stage delivers with the node held at ac ground, then multiply by the resistance seen at the node. Take $v_{id}=v_{in}=v_{g2}-v_{g1}$ ($+$ input at M2, $-$ input at M1), matched pairs ($g_{m1}=g_{m2}$, $g_{m3}=g_{m4}$), all transistors saturated, and $g_{ds}\approx\lambda I_D$.
 
 ### Step 1 — Current delivered by the first stage
 
@@ -42,7 +42,7 @@ $$
 A_v=\frac{v_{out}}{v_{id}}=\frac{g_{m1}g_{m6}}{(g_{ds2}+g_{ds4})(g_{ds6}+g_{ds7})}.
 $$
 
-With $I_{D2}=I_{D4}=I_5/2$ and $I_{D6}=I_{D7}=I_6$, $g_{ds}=\lambda I_D$ gives the equivalent form
+With tail current $I_5 = I_{D5}$ giving $I_{D2}=I_{D4}=I_5/2$, second-stage bias current $I_6 = I_{D6}=I_{D7}$, and $g_{ds}\approx\lambda I_D$, we obtain the equivalent form
 
 $$
 A_v=\frac{2g_{m1}}{I_5(\lambda_2+\lambda_4)}\cdot\frac{g_{m6}}{I_6(\lambda_6+\lambda_7)} .

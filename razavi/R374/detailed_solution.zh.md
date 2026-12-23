@@ -14,9 +14,11 @@
 
 ### 第 2 步 — 输入参考噪声电压（输入端短路）
 
-G 接地时 $v_g = 0$，$R_F$（此时接地）与 $r_O$ 并联；两个噪声电流都流入这一并联组合：
+G 接地时 $v_g = 0$，$R_F$（此时接地）与 $r_O$ 并联。按第 1 步的方向取 $I_{n1}$ 从 out 流向地（同样取 $I_{nF} = V_{nF}/R_F$ 从 out 流向地，与图中 $V_{nF}$ 的诺顿等效一致），对输出节点列 KCL 得 $I_{n1} + I_{nF} + v_{n,out}/(R_F\parallel r_O) = 0$：
 
-$$v_{n,out} = (I_{n1} + I_{nF})\,(R_F\parallel r_O),$$
+$$v_{n,out} = -(I_{n1} + I_{nF})\,(R_F\parallel r_O).$$
+
+由于 $I_{n1}$ 与 $I_{nF}$ 不相关，
 
 $$\overline{V_{n,out}^2}\Big|_{\text{in shorted}} = 4kT\left(\gamma g_m + \frac{1}{R_F}\right)(R_F\parallel r_O)^2 .$$
 
@@ -30,7 +32,7 @@ A_v = \frac{v_{out}}{v_{in}} &= -\left(g_m - \frac{1}{R_F}\right)(R_F\parallel r
 \end{aligned}
 $$
 
-其中 $g_m - 1/R_F$ 是净跨导（transconductance）：$M_1$ 吸收 $g_mv_{in}$，而 $R_F$ 把 $v_{in}/R_F$ 前馈到输出端。除以 $A_v^2$ 后，$(R_F\parallel r_O)^2$ 被约去：
+其中 $g_m - 1/R_F$ 是净跨导（transconductance）：$M_1$ 吸收 $g_mv_{in}$，而 $R_F$ 把 $v_{in}/R_F$ 前馈到输出端。假设 $g_mR_F \neq 1$，除以 $A_v^2$ 后，$(R_F\parallel r_O)^2$ 被约去：
 
 $$\overline{V_{n,in}^2} = \frac{4kT\left(\gamma g_m + 1/R_F\right)(R_F\parallel r_O)^2}{(g_m - 1/R_F)^2(R_F\parallel r_O)^2} = \frac{4kT/R_F + 4kT\gamma g_m}{(g_m - 1/R_F)^2}.$$
 
@@ -47,6 +49,8 @@ v_{n,out} &= -\frac{g_mV_{nF} + I_{n1}}{g_m + 1/r_O},
 \end{aligned}
 $$
 
+由于 $V_{nF}$ 与 $I_{n1}$ 不相关，
+
 $$\overline{V_{n,out}^2}\Big|_{\text{in open}} = \frac{4kT\left(g_m^2R_F + \gamma g_m\right)}{(g_m + 1/r_O)^2}.$$
 
 **跨阻（transimpedance）。** 注入开路栅极的电流 $i_{in}$ 流过 $R_F$，因此 $v_g = v_{out} + i_{in}R_F$，对输出节点列 KCL 得
@@ -59,7 +63,7 @@ i_{in}(1 - g_mR_F) &= v_{out}\left(g_m + \frac{1}{r_O}\right)\\
 \end{aligned}
 $$
 
-两者相除，$(g_m + 1/r_O)^2$ 被约去：
+假设 $g_mR_F \neq 1$，两者相除，$(g_m + 1/r_O)^2$ 被约去：
 
 $$\overline{I_{n,in}^2} = \frac{4kT(g_m^2R_F + \gamma g_m)/(g_m + 1/r_O)^2}{(g_mR_F - 1)^2/(g_m + 1/r_O)^2} = \frac{4kTR_Fg_m^2 + 4kT\gamma g_m}{(g_mR_F - 1)^2}.$$
 

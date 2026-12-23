@@ -4,7 +4,7 @@
 
 ### Step 1 — Small-signal model
 
-Call the gate node X; it connects only to $C_1$ and $C_2$ (the gate draws no current, and the bias network is assumed not to load it). $M_1$ is $g_{m1}V_X$ from out to ground in parallel with $r_{O1}$, and $I_1$ is an open circuit. We use the best case $A = g_{m1}r_{O1} = 50$.
+Call the gate node X; it connects only to $C_1$ and $C_2$ (the gate draws no current, and the bias network is assumed not to load it). $M_1$ is $g_{m1}V_X$ from the output node to ground in parallel with $r_{O1}$, and $I_1$ is an open circuit. We use the best case $A = g_{m1}r_{O1} = 50$ (maximizing $A$ maximizes the loop gain $\beta A$ and thus the achievable closed-loop gain for a given error budget).
 
 <!-- diagram: diagram-01.cir -->
 
@@ -19,7 +19,7 @@ V_X &= \frac{C_1V_{in} + C_2V_{out}}{C_1 + C_2},
 \end{aligned}
 $$
 
-a capacitive division valid at any frequency, since only capacitors meet at X.
+a capacitive division valid at any signal frequency ($s \neq 0$, above the corner set by the unshown gate-bias network), since only capacitors meet at X.
 
 **Output node, low frequency.** The $C_2$ current is negligible next to $V_{out}/r_{O1}$ when $1/(\omega C_2) \gg r_{O1}$, so
 
@@ -63,21 +63,21 @@ $$
 
 At the limit, $\beta = 1/2.5 = 0.4$ and $\beta A = 20$, and the actual gain is
 
-$$\frac{V_{out}}{V_{in}} = -\frac{1.5}{1 + 2.5/50} = -\frac{1.5}{1.05} = -1.43 .$$
+$$\frac{V_{out}}{V_{in}} = -\frac{1.5}{1 + 2.5/50} = -\frac{1.5}{1.05} = -\frac{10}{7} \approx -1.43 .$$
 
-So the **maximum closed-loop gain is about 1.5 (nominal $C_1/C_2$), i.e. about 1.43 actual.**
+So the **maximum closed-loop gain magnitude is about 1.5 nominal ($C_1/C_2 = 1.5$, i.e. $-1.5$), or about 1.43 actual ($V_{out}/V_{in} \approx -1.43$).**
 
-*Exact error definition.* With $1 - |A_v|/(C_1/C_2) \le 0.05$:
+*Exact error definition.* With $1 - |A_v|/(C_1/C_2) = \dfrac{1}{1 + \beta A} \le 0.05$:
 
 $$
 \begin{aligned}
 \frac{1}{1 + (1 + C_1/C_2)/50} &\ge 0.95\\
-\frac{1 + C_1/C_2}{50} &\le \frac{1}{0.95} - 1 = 0.0526\\
-1 + \frac{C_1}{C_2} &\le 2.63, \qquad \frac{C_1}{C_2} \le 1.63,
+\frac{1 + C_1/C_2}{50} &\le \frac{1}{0.95} - 1 = \frac{1}{19} \approx 0.0526\\
+1 + \frac{C_1}{C_2} &\le \frac{50}{19} \approx 2.63, \qquad \frac{C_1}{C_2} \le \frac{31}{19} \approx 1.63,
 \end{aligned}
 $$
 
-with an actual gain of $0.95\times1.63 \approx 1.55$ and $\beta A = 50/2.63 = 19$.
+giving an exact actual gain of $V_{out}/V_{in} = -0.95 \times \dfrac{31}{19} = -\dfrac{31}{20} = -1.55$ (magnitude $1.55$) and $\beta A = \dfrac{50}{50/19} = 19$.
 
 ### Step 5 — Closed-loop output impedance at low frequency
 
@@ -93,7 +93,7 @@ $$Z_{out} = \frac{V_t}{I_t} = \frac{r_{O1}}{1 + \beta g_{m1}r_{O1}} = \frac{r_{O
 
 With $\beta A = 20$:
 
-$$Z_{out} = \frac{r_{O1}}{21}, \qquad\text{and since } r_{O1} = \frac{50}{g_{m1}}:\quad Z_{out} = \frac{50/21}{g_{m1}} \approx \frac{2.4}{g_{m1}}.$$
+$$Z_{out} = \frac{r_{O1}}{21}, \qquad\text{and since } r_{O1} = \frac{50}{g_{m1}}:\quad Z_{out} = \frac{50/21}{g_{m1}} \approx \frac{2.38}{g_{m1}} \approx \frac{2.4}{g_{m1}}.$$
 
 (With the exact error definition, $\beta A = 19$ and $Z_{out} = r_{O1}/20 = 2.5/g_{m1}$.)
 
@@ -101,9 +101,9 @@ $$Z_{out} = \frac{r_{O1}}{21}, \qquad\text{and since } r_{O1} = \frac{50}{g_{m1}
 
 $$\frac{V_{out}}{V_{in}} = -\frac{C_1/C_2}{1 + (1 + C_1/C_2)/(g_{m1}r_{O1})}, \qquad \beta = \frac{C_2}{C_1 + C_2}, \qquad \text{error} \approx \frac{1}{\beta g_{m1}r_{O1}}.$$
 
-With $g_{m1}r_{O1} = 50$ and an error below 5 %: $1 + C_1/C_2 \le 2.5$, so $C_1/C_2 \le 1.5$ and the **maximum closed-loop gain is ≈ 1.5 nominal (≈ −1.43 actual)**. (With the exact error definition: $C_1/C_2 \approx 1.63$, gain ≈ −1.55.)
+With $g_{m1}r_{O1} = 50$ and an error below 5 %: $1 + C_1/C_2 \le 2.5$, so $C_1/C_2 \le 1.5$ and the **maximum closed-loop gain is $-1.5$ nominal ($-10/7 \approx -1.43$ actual, magnitude $\approx 1.43$)**. (With the exact error definition: $C_1/C_2 = 31/19 \approx 1.63$, actual gain $-31/20 = -1.55$.)
 
-Low-frequency output impedance: $Z_{out} = \dfrac{r_{O1}}{1 + g_{m1}r_{O1}C_2/(C_1 + C_2)} = \dfrac{r_{O1}}{21} \approx \dfrac{2.4}{g_{m1}}$ (≈ $r_{O1}/20 = 2.5/g_{m1}$ with the exact convention).
+Low-frequency output impedance: $Z_{out} = \dfrac{r_{O1}}{1 + g_{m1}r_{O1}C_2/(C_1 + C_2)} = \dfrac{r_{O1}}{21} \approx \dfrac{2.38}{g_{m1}} \approx \dfrac{2.4}{g_{m1}}$ (or $r_{O1}/20 = 2.5/g_{m1}$ with the exact convention).
 
 **Common mistake.** Taking the feedback factor as $C_1/(C_1 + C_2)$. The fraction of the *output* fed back to X is $\beta = C_2/(C_1 + C_2)$.
 

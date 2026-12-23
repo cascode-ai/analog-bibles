@@ -1,5 +1,11 @@
-$R_z = \dfrac{C_c + C_{II}}{g_{mII}C_c} = \dfrac{35\ \mathrm p}{(500\ \mu)(30\ \mathrm p)} = 2.33$ kΩ。
+$R_z = \dfrac{C_c + C_{II}}{g_{mII}C_c} = \dfrac{35\ \mathrm{pF}}{(500\ \mu\mathrm S)(30\ \mathrm{pF})} = \dfrac{7}{3}\ \mathrm{k\Omega} \approx 2.33\ \mathrm{k\Omega}$（采用 $p_2 \approx -g_{mII}/C_{II}$；精确代数零极点对消给出 $R_{z,\mathrm{exact}} = \dfrac{1}{g_{mII}} + \dfrac{C_{II}}{C_c(g_{mII}+1/R_{II})} = 2.327\ \mathrm{k\Omega} \approx 2.33\ \mathrm{k\Omega}$）。各根位置（近似表达式；方括号内给出 $R_z = 7/3\ \mathrm{k\Omega}$ 下的宽间隔比值与三次分母方程的精确根，其中 $p_4$ 沿用 Allen & Holberg 的编号约定，将 $p_3$ 保留给图中略去的第一级电流镜极点）：
 
-- 零点：$z_1 = \dfrac{1}{C_c(1/g_{mII} - R_z)} = \dfrac{1}{30\ \mathrm p\,(2\ \mathrm k - 2.333\ \mathrm k)} = -100\times10^6$ rad/s，与 $p_2 \approx -g_{mII}/C_{II} = -100\times10^6$ rad/s 重合（精确极点为 −102 × 10⁶ rad/s：几乎完全对消）。
-- $p_1 \approx -1/(g_{mII}R_{II}R_IC_c) = -4.44\times10^3$ rad/s [精确值 −4.29 × 10³ rad/s]。
-- $p_4 \approx -1/(R_zC_I) = -1/(2.333\ \mathrm k \times 1\ \mathrm p) = -429\times10^6$ rad/s [精确值 −435 × 10⁶ rad/s]。
+- 零点与输出极点：$z_1 = \dfrac{1}{C_c(1/g_{mII} - R_z)} = \dfrac{1}{(30\ \mathrm{pF})(2\ \mathrm{k\Omega} - 7/3\ \mathrm{k\Omega})} = -100\times10^6\ \mathrm{rad/s}$，与 $p_2 \approx -g_{mII}/C_{II} = -100\times10^6\ \mathrm{rad/s}$ 重合 [精确极点为 $-102\times10^6\ \mathrm{rad/s}$，相差约 $2.0\%$：几乎完全对消；取 $R_{z,\mathrm{exact}} = 2.327\ \mathrm{k\Omega}$ 时，$z_1 = p_2 = -(g_{mII}+1/R_{II})/C_{II} = -102\times10^6\ \mathrm{rad/s}$ 严格对消]。
+- $p_1 \approx \dfrac{-1}{g_{mII}R_{II}R_IC_c} = -4.44\times10^3\ \mathrm{rad/s}$ [$-1/b = -4.29\times10^3\ \mathrm{rad/s}$；精确值 $-4.29\times10^3\ \mathrm{rad/s}$]。
+- $p_4 \approx \dfrac{-1}{R_zC_I} = \dfrac{-1}{(7/3\ \mathrm{k\Omega})(1\ \mathrm{pF})} = -429\times10^6\ \mathrm{rad/s}$；较完整的形式 $-(C_IC_{II} + C_cC_I + C_cC_{II})/(R_zC_IC_{II}C_c) = -529\times10^6\ \mathrm{rad/s}$ [$-c/d = -537\times10^6\ \mathrm{rad/s}$；精确值 $-435\times10^6\ \mathrm{rad/s}$，取 $R_{z,\mathrm{exact}}$ 时为 $-437\times10^6\ \mathrm{rad/s}$]。
+
+推导：对节点 $V_I$ 与 $V_{\mathrm{out}}$ 列 KCL 方程可得 $V_{\mathrm{out}}/V_{\mathrm{in}} = g_{mI}g_{mII}R_IR_{II}[1 - s\,C_c(1/g_{mII} - R_z)]/(1 + bs + cs^2 + ds^3)$，在 $R_z = 7/3\ \mathrm{k\Omega}$ 下分母系数为 $b = (C_{II}+C_c)R_{II} + (C_I+C_c)R_I + g_{mII}R_IR_{II}C_c + R_zC_c = 2.332\times10^{-4}\ \mathrm s$，$c = R_IR_{II}(C_IC_{II}+C_cC_I+C_cC_{II}) + R_zC_c(R_IC_I+R_{II}C_{II}) = 2.821\times10^{-12}\ \mathrm{s^2}$，$d = R_IR_{II}R_zC_IC_{II}C_c = 5.25\times10^{-21}\ \mathrm{s^3}$。令 $z_1 = p_2 \approx -g_{mII}/C_{II}$ 即得 $R_z = (C_c+C_{II})/(g_{mII}C_c)$。
+
+## 评分说明
+
++2：$R_z \approx 2.33\ \mathrm{k\Omega}$，左半平面零点接近 $-1.00\times10^8\ \mathrm{rad/s}$（采用精确代数对消时为 $-1.02\times10^8\ \mathrm{rad/s}$）并与 $p_2$ 对消，$p_1 \approx -4.3\times10^3$ 至 $-4.4\times10^3\ \mathrm{rad/s}$，$p_4 \approx -4.3\times10^8$ 至 $-4.4\times10^8\ \mathrm{rad/s}$（给出精确根、教材简化式 $-g_{mII}/C_{II}$ 与 $-1/(R_zC_I)$、精确对消解 $z_1 = p_2 = -(g_{mII}+1/R_{II})/C_{II}$，或对 $p_4$ 使用宽间隔比值 $-c/d = -5.37\times10^8\ \mathrm{rad/s}$／较完整电容形式 $-5.29\times10^8\ \mathrm{rad/s}$ 均可；将第三个极点记为 $p_3$ 而非 $p_4$ 同样正确）。+1：$R_z$ 与零点正确，但有一个极点错误或缺失。0：$R_z$ 正确，但有两个及以上根错误或缺失。−2（作为事实断言）：该情形下断言 $R_z = 1/g_{mII}$，将零点置于右半平面，或计算 $p_4$ 时用 $C_c$ 或 $C_{II}$ 代替 $C_I$。

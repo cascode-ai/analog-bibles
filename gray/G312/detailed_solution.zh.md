@@ -14,12 +14,13 @@ $$
 \lambda_p=\frac{0.04\ \mu\mathrm{m/V}}{0.72\ \mu\mathrm m}=0.0556\ \mathrm{V^{-1}}.
 $$
 
-### 第 2 步 — 偏置电流
+### 第 2 步 — 偏置电流与工作区验证
 
 $M_8$ 接成二极管，流过 200 μA 参考电流。$M_5$、$M_7$ 尺寸相同、$V_{GS}$ 相同，忽略电流镜中的沟道长度调制，它们也各流过 200 μA。
 
 - 尾电流 $I_{D5}=200$ μA 平分：$I_{D1}=I_{D2}=I_{D3}=I_{D4}=100$ μA。
 - 平衡时 $M_4$ 的漏极电压与二极管接法的 $M_3$ 的漏极电压相同，故 $V_{GS6}=V_{GS3}$。$M_6$（100/1）是 $M_3$（50/1）的两倍，因此 $I_{D6}=200$ μA。这与 $M_7$ 提供的 200 μA 一致，输出偏置自洽。
+- 有源区验证（取 $V_{i,\text{cm}}=0\ \mathrm V$、$V_o=0\ \mathrm V$）：由 $|V_{ov}|=\sqrt{2I_D/[k'(W/L_{\text{eff}})]}$ 得 $|V_{ov5}|=|V_{ov7}|=|V_{ov8}|=0.172\ \mathrm V$，$|V_{ov1}|=|V_{ov2}|=0.122\ \mathrm V$，$V_{ov3}=V_{ov4}=V_{ov6}=0.122\ \mathrm V$。由此 $V_{S1,2}=0+|V_{tp}|+|V_{ov1}|=+0.922\ \mathrm V$（$V_{SD5}=0.578\ \mathrm V>|V_{ov5}|$），$V_{D3}=V_{D4}=-1.5+V_{tn}+V_{ov3}=-0.778\ \mathrm V$（$V_{SD1,2}=1.70\ \mathrm V>|V_{ov1}|$ 且 $V_{DS3,4}=0.722\ \mathrm V>V_{ov3}$），$V_{DS6}=V_{SD7}=1.50\ \mathrm V$。八只放大与偏置晶体管 $M_1$–$M_8$ 均充分工作在有源区（饱和区）。
 
 ### 第 3 步 — 第一级增益
 
@@ -56,13 +57,21 @@ $$
 
 ### 第 5 步 — 单位增益带宽
 
-$M_9$ 栅极接 $V_{DD}$，工作在线性区（triode region），相当于电阻 $R_z$。取 $R_z=1/g_{m6}$ 可把 $C_c$ 引入的零点移到无穷远。此时响应由第一级输出处的密勒极点主导，在该极点以上
+由于 $M_9$ 与 $C_c$ 串联，其直流电流为零（$V_{DS9}=0$），而栅极接 $V_{DD}=+1.5\ \mathrm V$、源极在 $V_{D4}=-0.778\ \mathrm V$，因此 $V_{GS9}=2.28\ \mathrm V>V_{tn}=0.6\ \mathrm V$，可见 $M_9$ 深度工作在线性区（triode region），等效为线性电阻 $R_z$。$R_z$ 与 $C_c$ 串联时，传输零点位于
 $$
-a(j\omega)\approx\frac{g_{m1}}{j\omega C_c}.
+z_1=-\frac{1}{C_c(R_z-1/g_{m6})},
 $$
-令其幅值为 1：
+取 $R_z=1/g_{m6}$ 可把右半平面零点移到无穷远。此时响应由第一级输出处的密勒主极点主导：
 $$
-\omega_u=\frac{g_{m1}}{C_c}=\frac{1.642\ \mathrm{mA/V}}{5\ \mathrm{pF}}=3.28\times10^8\ \mathrm{rad/s},\qquad f_u=52.3\ \mathrm{MHz}.
+\omega_{p1}\approx\frac{1}{R_1(1+a_2)C_c}\approx 8.42\times10^3\ \mathrm{rad/s}\quad(1.34\ \mathrm{kHz}).
+$$
+在远高于 $\omega_{p1}$（且低于高频次极点）的频段内，从 + 端看有
+$$
+a(j\omega)\approx\frac{a_0}{j\omega/\omega_{p1}}\approx-\frac{g_{m1}}{j\omega C_c},\qquad |a(j\omega)|\approx\frac{g_{m1}}{\omega C_c}.
+$$
+令 $|a(j\omega_u)|=1$：
+$$
+\omega_u=\frac{g_{m1}}{C_c}=\frac{1.642\ \mathrm{mA/V}}{5\ \mathrm{pF}}=3.28\times10^8\ \mathrm{rad/s},\qquad f_u=\frac{\omega_u}{2\pi}=52.3\ \mathrm{MHz}.
 $$
 
 ### 第 6 步 — 压摆率
@@ -71,4 +80,4 @@ $$
 $$
 SR=\frac{I_{D5}}{C_c}=\frac{200\ \mu\mathrm A}{5\ \mathrm{pF}}=40\ \mathrm{V/\mu s}.
 $$
-输出级能支持这一速率。输出上升时需要 $M_7$ 提供 $C_c\,dV_o/dt=200$ μA，而它恰好提供 200 μA；输出下降时由 $M_6$ 吸收电流，它能吸收更大的电流。
+输出级能支持这一速率。输出上升时需要 $M_7$ 提供 $C_c\,dV_o/dt=200$ μA，而它恰好提供 200 μA（此时 $M_6$ 处于截止边界）；输出下降时需要 $M_6$ 吸收 $I_{D7}+I_{D5}=400$ μA，只需 $V_{GS6}$ 略微升高（约 $0.05\ \mathrm V$）即可轻松满足。

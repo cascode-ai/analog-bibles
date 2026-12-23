@@ -1,6 +1,6 @@
 # Detailed solution - G266
 
-$R_E$ senses the emitter current of $Q_2$ and $R_F$ returns a current to the base of $Q_1$: shunt–series feedback (a current amplifier). Use the $g$-parameters of the network $R_F$, $R_E$, with $g_{11f}$ and $g_{22f}$ loading the basic amplifier and $g_{12f}$, referred to the collector current, as $f$. The output impedance is limited by the base current of $Q_2$, which the loop does not sense.
+$R_E$ senses the emitter current of $Q_2$ and $R_F$ returns a current to the base of $Q_1$: shunt–series feedback (a current amplifier). Use the $g$-parameters of the network $R_F$, $R_E$, with $g_{11f}$ and $g_{22f}$ loading the basic amplifier and $g_{12f}$, referred to the collector current, as $f$. Because the loop senses the emitter current $i_{e2}=i_{c2}+i_{b2}$ rather than the collector current $i_{c2}$ alone, the output impedance at $Q_2$'s collector is bounded by the base-current path of $Q_2$ and cannot be obtained from the two-port shortcut $(1+T)z_{oa}$.
 
 ### Step 1 — Small-signal parameters
 
@@ -16,7 +16,7 @@ $$
 f=-\frac{R_E}{R_E+R_F}\cdot\frac1{\alpha_2}=-\frac{200}{5200}\cdot\frac{201}{200}=-0.0387,\qquad \frac1f=-25.9 .
 $$
 
-The sign is negative because the emitter current of $Q_2$ flowing down through $R_E$ draws current out of the input node; $1/\alpha_2$ refers the sensed emitter current to $i_o$.
+With the input node shorted ($v_{b1}=0$), a positive emitter current $i_{e2}=i_o/\alpha_2$ flowing down into $R_E\parallel R_F$ raises $v_{e2}>0$ and injects current into the input node through $R_F$. In the two-port $g$-parameter convention, $i_f=i_{1f}$ is defined leaving the input summing node into the feedback network ($i_i=i_s-i_f$), so $i_f=-v_{e2}/R_F<0$, making $g_{12f}$ and $f$ negative (pairing with $a<0$ to give negative feedback, $T=af>0$); the factor $1/\alpha_2$ refers the sensed emitter current to $i_o$.
 
 ### Step 3 — Basic amplifier
 
@@ -54,10 +54,18 @@ $$
 z_{oa}\approx r_{o2}\left[1+\frac{g_{m2}(192.3\ \Omega)\,r_{\pi2}}{r_{\pi2}+R_{L1}\parallel r_{o1}+192.3\ \Omega}\right]=366\ \mathrm{k\Omega}.
 $$
 
-The two-port result $(1+T)z_{oa}=49$ MΩ is not achievable. The loop holds the emitter current of $Q_2$ constant; then a collector voltage $v$ sends $v/r_{o2}$ through $r_{o2}$, the loop cancels it in the emitter by changing $g_{m2}v_{be2}(1+1/\beta)$, and only the part $v/[(\beta+1)r_{o2}]$ that flows as base current reaches the collector terminal. Hence $Z_{out}<(\beta+1)r_{o2}=20.1$ MΩ even for infinite loop gain. With $T\approx133$ an exact nodal solution gives
+The two-port result $(1+T)z_{oa}=49$ MΩ is not achievable. The loop senses and holds the emitter current $i_{e2}=i_{c2}+i_{b2}$ constant rather than $i_{c2}$ alone: a collector test voltage $v$ drives $v/r_{o2}$ through $r_{o2}$, the loop cancels it in the emitter by setting $i_{b2}+g_{m2}v_{be2}=(1+1/\beta)g_{m2}v_{be2}=-v/r_{o2}$, and the remaining net collector current $i_{c2}=-i_{b2}=v/[(\beta+1)r_{o2}]$ exits through the base of $Q_2$ and bypasses $R_E$. Hence $Z_{out}<(\beta+1)r_{o2}=20.1$ MΩ even for infinite loop gain.
+
+To obtain the exact finite-gain value, apply Blackman's formula with respect to $g_{m1}$. With $g_{m1}=0$, the emitter sees $R_e'=R_E\parallel(R_F+r_{\pi1})=196.2\ \Omega$, giving $Z_{out}(g_{m1}=0)=371.0\ \mathrm{k\Omega}$ and $T_{g_{m1}}(\text{out short})=130.8$. Crucially, opening $Q_2$'s collector ($i_{c2}=0$) does not break the feedback loop because $i_{b2}$ still flows into the emitter ($i_{e2}=i_{b2}$): $Q_2$'s base sees $R_{in2,\text{open}}=r_{\pi2}+R_e'=5.40\ \mathrm{k\Omega}$, $Q_1$'s collector sees $R_{L1}\parallel r_{o1}\parallel R_{in2,\text{open}}=3.39\ \mathrm{k\Omega}$, and the open-collector return ratio is
 
 $$
-Z_{out}\approx14.3\ \mathrm{M\Omega}.
+T_{g_{m1}}(\text{out open})=g_{m1}(R_{L1}\parallel r_{o1}\parallel R_{in2,\text{open}})\frac{R_e'}{R_{in2,\text{open}}}\frac{r_{\pi1}}{R_F+r_{\pi1}}=2.414 .
 $$
 
-Summary: $i_o/i_s\approx-25.7$, $T\approx133$, $Z_{in}\approx19.4\ \Omega$, $Z_{out}\approx14$ MΩ.
+Therefore (matching exact nodal analysis),
+
+$$
+Z_{out}=Z_{out}(g_{m1}=0)\,\frac{1+T_{g_{m1}}(\text{out short})}{1+T_{g_{m1}}(\text{out open})}=371.0\ \mathrm{k\Omega}\times\frac{1+130.8}{1+2.414}=14.3\ \mathrm{M\Omega}.
+$$
+
+Summary: $i_o/i_s\approx-25.7$, $T\approx133$, $Z_{in}\approx19.4\ \Omega$, $Z_{out}\approx14.3$ MΩ.

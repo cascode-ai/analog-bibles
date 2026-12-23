@@ -26,14 +26,14 @@ At $s=jx$ this is $\dfrac{(8-7x^2)+jx(14-x^2)}{8}$.
 - **Negative imaginary axis** (real part zero): $8-7x^2=0$ gives $x=\sqrt{8/7}=1.069$, i.e. 1.07 MHz, where $T=\dfrac{80}{j\sqrt{8/7}\,(14-8/7)}=-j5.82$.
 - **Negative real axis** (imaginary part zero): $14-x^2=0$ gives $x=\sqrt{14}=3.742$, i.e. $f_{180}=3.74$ MHz, where
 $$
-T=\frac{10\times8}{8-7\times14}=\frac{80}{-90}=-0.889 .
+T=\frac{10\times8}{8-7\times14}=\frac{80}{-90}=-\frac{8}{9}\approx -0.889 .
 $$
 
 ### Step 3 — Plot points
 
 Representative points, from the magnitude and phase formulas of Step 1:
 
-| $f$ (MHz) | $\lvert T\rvert$ | $\angle T$ |
+| $x$ (MHz) | $\lvert T\rvert$ | $\angle T$ |
 |---|---|---|
 | 0 | 10 | $0^\circ$ |
 | 0.5 | 8.61 | $-47.7^\circ$ |
@@ -57,4 +57,4 @@ The dashed branch in the first plot is the mirror image for negative frequencies
 
 The open-loop transfer function has no right-half-plane poles, so the closed loop is stable if and only if the Nyquist plot does not encircle $-1$. The only negative-real-axis crossing is at $-0.889$, to the right of $-1$, so there is no encirclement and **the feedback amplifier is stable**.
 
-It is only marginally stable. The gain margin is $1/0.889=1.125$, i.e. $20\log_{10}1.125=1.0$ dB. The unity-gain crossing, $|T|=1$, occurs at 3.54 MHz with phase $-176.3^\circ$, giving a phase margin of about $3.7^\circ$. The closed-loop response would therefore show a large peak near 3.5–3.7 MHz and strong ringing in its step response; a small increase of $f$ (by 12.5%) would make it oscillate.
+It is barely stable, with very small stability margins. The gain margin is $1/(8/9)=9/8=1.125$, i.e. $20\log_{10}(9/8)\approx 1.02\ \mathrm{dB}$ ($\approx 1.0\ \mathrm{dB}$). The unity-gain crossing, $|T|=1$, occurs at $3.54\ \mathrm{MHz}$ with phase $-176.3^\circ$, giving a phase margin of about $3.7^\circ$. The closed-loop response would therefore show a large peak near $3.5\text{–}3.7\ \mathrm{MHz}$ and strong ringing in its step response; a small increase of $f$ (by $12.5\%$) would make it oscillate.

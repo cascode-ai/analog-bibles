@@ -8,21 +8,21 @@ $$\frac{W}{L} = \frac{50}{0.5} = 100.$$
 
 $$
 \begin{aligned}
-g_m &= \sqrt{2\times(134\ \mu\mathrm{A/V^2})\times100\times(0.05\ \mathrm{mA})}\\
+g_m &= \sqrt{2\mu_nC_{ox}\left(\frac{W}{L}\right)_1I_{D1}} = \sqrt{2\times(134\ \mu\mathrm{A/V^2})\times100\times(0.05\ \mathrm{mA})}\\
 &= \sqrt{1.34\times10^{-6}\ \mathrm{A^2/V^2}}\\
 &= 1.158\times10^{-3}\ \mathrm{S} = 1.158\ \mathrm{mS}.
 \end{aligned}
 $$
 
-过驱动电压（overdrive voltage）为 $V_{ov} = 2I_D/g_m = 0.1\ \mathrm{mA}/1.158\ \mathrm{mS} = 86$ mV，因此只要漏极电压保持在约 86 mV 以上，$M_1$ 就处于饱和区（saturation region）。题目没有给出漏极电压，因此忽略 $g_m$ 中的因子 $1 + \lambda V_{DS}$。
+过驱动电压（overdrive voltage）为 $V_{ov} = 2I_D/g_m = 0.1\ \mathrm{mA}/1.158\ \mathrm{mS} = 86$ mV，因此只要漏极电压保持在约 86 mV 以上，$M_1$ 就处于饱和区（saturation region）。题目没有给出漏极电压，因此忽略 $g_m$ 与 $r_O$ 中的因子 $1 + \lambda V_{DS}$。
 
-$$r_O = \frac{1}{(0.1\ \mathrm{V^{-1}})\times(0.05\ \mathrm{mA})} = \frac{1}{5\times10^{-6}\ \mathrm{A/V}} = 200\ \mathrm{k\Omega}.$$
+$$r_O = \frac{1}{\lambda I_{D1}} = \frac{1}{(0.1\ \mathrm{V^{-1}})\times(0.05\ \mathrm{mA})} = \frac{1}{5\times10^{-6}\ \mathrm{A/V}} = 200\ \mathrm{k\Omega}.$$
 
 ### 第 2 步 — 噪声电流的流向
 
 栅极接交流地时，$g_mv_{gs} = 0$。噪声电流 $I_n$（$\overline{I_n^2} = 4kT\gamma g_m$）在漏极与地之间流动，与 $r_O$ 并联；$I_1$ 不承载交流电流，因此 $I_n$ 全部流过 $r_O$：
 
-$$V_{n,out} = I_nr_O \quad\Longrightarrow\quad \overline{V_{n,out}^2} = 4kT\gamma g_m\,r_O^2 .$$
+$$V_{n,out} = -I_nr_O \quad\Longrightarrow\quad \overline{V_{n,out}^2} = \overline{I_n^2}\,r_O^2 = 4kT\gamma g_m\,r_O^2 .$$
 
 $r_O$ **不是**额外的噪声源：它描述的是同一沟道的沟道长度调制（channel-length modulation），而该沟道的噪声已经由 $4kT\gamma g_m$ 表示。
 
@@ -61,7 +61,7 @@ $$V_{n,out,rms} = \sqrt{5.11\times10^{-13}\times5\times10^{7}}\ \mathrm{V} \appr
 
 这是在 50 MHz 带宽内的结果。（若取 $\gamma = 1$，约为 6.2 mV rms。）
 
-**常见错误。** 加上一个噪声源 $4kT/r_O$。输出电阻（output resistance）并不是一个独立的物理电阻，加上它的“噪声”会把沟道噪声计算两次。
+**常见错误。** 额外加上一个噪声源 $4kT/r_O$（或用 $4kTr_O$ 替代沟道噪声）。输出电阻（output resistance）并不是一个独立的物理电阻：加上它的“噪声”会把沟道噪声计算两次，而仅用 $4kTr_O$ 则完全漏掉了沟道噪声（会得到约 0.41 mV rms）。
 
 **常见错误。** 给出的是输入参考噪声（input-referred noise），即 $\approx 3.1\ \mathrm{nV/\sqrt{Hz}}$（在 50 MHz 内约 22 μV rms），而不是输出噪声；或者使用了一个并不存在的负载电阻。输出端唯一的电阻是 $r_O$。
 

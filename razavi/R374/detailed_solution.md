@@ -14,9 +14,11 @@ Two nodes matter: the gate G (input) and out.
 
 ### Step 2 — Input-referred noise voltage (input shorted)
 
-With G grounded, $v_g = 0$, and $R_F$ (now to ground) is in parallel with $r_O$; both noise currents flow into that combination:
+With G grounded, $v_g = 0$, and $R_F$ (now to ground) is in parallel with $r_O$. Taking $I_{n1}$ from out to ground as in Step 1 (and likewise $I_{nF} = V_{nF}/R_F$ from out to ground, matching the Norton equivalent of $V_{nF}$ in the diagram), KCL at out gives $I_{n1} + I_{nF} + v_{n,out}/(R_F\parallel r_O) = 0$:
 
-$$v_{n,out} = (I_{n1} + I_{nF})\,(R_F\parallel r_O),$$
+$$v_{n,out} = -(I_{n1} + I_{nF})\,(R_F\parallel r_O).$$
+
+Since $I_{n1}$ and $I_{nF}$ are uncorrelated,
 
 $$\overline{V_{n,out}^2}\Big|_{\text{in shorted}} = 4kT\left(\gamma g_m + \frac{1}{R_F}\right)(R_F\parallel r_O)^2 .$$
 
@@ -30,7 +32,7 @@ A_v = \frac{v_{out}}{v_{in}} &= -\left(g_m - \frac{1}{R_F}\right)(R_F\parallel r
 \end{aligned}
 $$
 
-($g_m - 1/R_F$ is the net transconductance: $M_1$ sinks $g_mv_{in}$ while $R_F$ feeds $v_{in}/R_F$ forward.) Dividing by $A_v^2$, $(R_F\parallel r_O)^2$ cancels:
+($g_m - 1/R_F$ is the net transconductance: $M_1$ sinks $g_mv_{in}$ while $R_F$ feeds $v_{in}/R_F$ forward.) Assuming $g_mR_F \neq 1$, dividing by $A_v^2$ cancels $(R_F\parallel r_O)^2$:
 
 $$\overline{V_{n,in}^2} = \frac{4kT\left(\gamma g_m + 1/R_F\right)(R_F\parallel r_O)^2}{(g_m - 1/R_F)^2(R_F\parallel r_O)^2} = \frac{4kT/R_F + 4kT\gamma g_m}{(g_m - 1/R_F)^2}.$$
 
@@ -47,6 +49,8 @@ v_{n,out} &= -\frac{g_mV_{nF} + I_{n1}}{g_m + 1/r_O},
 \end{aligned}
 $$
 
+Since $V_{nF}$ and $I_{n1}$ are uncorrelated,
+
 $$\overline{V_{n,out}^2}\Big|_{\text{in open}} = \frac{4kT\left(g_m^2R_F + \gamma g_m\right)}{(g_m + 1/r_O)^2}.$$
 
 **Transimpedance.** A current $i_{in}$ into the open gate flows through $R_F$, so $v_g = v_{out} + i_{in}R_F$, and KCL at the output gives
@@ -59,7 +63,7 @@ i_{in}(1 - g_mR_F) &= v_{out}\left(g_m + \frac{1}{r_O}\right)\\
 \end{aligned}
 $$
 
-Dividing, $(g_m + 1/r_O)^2$ cancels:
+Assuming $g_mR_F \neq 1$, dividing cancels $(g_m + 1/r_O)^2$:
 
 $$\overline{I_{n,in}^2} = \frac{4kT(g_m^2R_F + \gamma g_m)/(g_m + 1/r_O)^2}{(g_mR_F - 1)^2/(g_m + 1/r_O)^2} = \frac{4kTR_Fg_m^2 + 4kT\gamma g_m}{(g_mR_F - 1)^2}.$$
 

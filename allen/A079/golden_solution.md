@@ -2,12 +2,12 @@
 
 ## Reference answer
 
-$W_2 = W_1\left[2 + \dfrac{L_2C_{ox}(5 - V_S - V_T)}{CGDO\,(V_S + V_T)}\right]^{-1}$, with $V_S = 2$ V and $V_T \approx 1.02$ V: $W_2 \approx 0.127\,W_1$ for $L_2 = 0.8\ \mu$m ($\approx 0.107\,W_1$ for $L_2 = 1\ \mu$m). Use the minimum allowed $L_2$.
+$W_2 = W_1\left[2 + \dfrac{L_2C_{ox}(5 - V_S - V_T)}{CGDO\,(V_S + V_T)}\right]^{-1}$, with $V_S = 2$ V and $V_T \approx 1.023$ V: $W_2 \approx 0.127\,W_1$ for $L_2 = 0.8\ \mu$m ($\approx 0.107\,W_1$ for $L_2 = 1\ \mu$m). Use the minimum allowed $L_2$.
 
-- Let $V_X = V_S + V_T$ with $V_T(V_{SB} = 2\ \mathrm{V}) = 0.7 + 0.4(\sqrt{2.7} - \sqrt{0.7}) = 1.023$ V, so $V_X = 3.02$ V.
-- M1 turns off when $\phi_1$ reaches $V_X$, i.e. when $\bar\phi_1 = 5 - V_X = 1.98$ V. From then on, $\phi_1$ falls from $V_X$ to 0 and couples $-W_1\,CGDO\,V_X$ onto $C_1$ through M1's overlap capacitance (its channel charge has already returned to the source).
-- M2 is off until $\bar\phi_1 = V_X$ (its terminals are at 2 V). Between $\bar\phi_1 = 1.98$ V and $V_X$ it couples through both overlaps: $2W_2\,CGDO\,(2V_X - 5)$. Above $V_X$ it is on and draws channel charge and overlap charge from the node: $W_2(L_2C_{ox} + 2\,CGDO)(5 - V_X)$. Total delivered by M2: $W_2[2\,CGDO\,V_X + L_2C_{ox}(5 - V_X)]$, of opposite sign to M1's.
-- Cancellation: $W_2[2\,CGDO\,V_X + L_2C_{ox}(5 - V_X)] = W_1\,CGDO\,V_X$, giving the result above. Numbers for $L_2 = 0.8\ \mu$m: $CGDO\,V_X = 6.65\times10^{-10}$ F/m, $L_2C_{ox}(5 - V_X) = 3.91\times10^{-9}$ F/m, $W_2/W_1 = 6.65/(13.3 + 39.1) = 0.127$.
+- Let $V_X = V_S + V_T$ with $V_T(V_{SB} = 2\ \mathrm{V}) = 0.7 + 0.4(\sqrt{2.7} - \sqrt{0.7}) = 1.023$ V, so $V_X = 3.023$ V.
+- M1 turns off when $\phi_1$ reaches $V_X$, i.e. when $\bar\phi_1 = 5 - V_X = 1.977$ V ($\approx 1.98$ V). From then on, $\phi_1$ falls from $V_X$ to 0 and couples $\Delta Q_1 = -W_1\,CGDO\,V_X$ onto $C_1$ through M1's overlap capacitance (its channel charge has already returned to the 2-V source), lowering $v_{out}$.
+- M2 is off until $\bar\phi_1 = V_X$ (both its source and drain are at 2 V). Between $\bar\phi_1 = 5 - V_X$ and $V_X$ it couples positive charge $+2W_2\,CGDO\,(2V_X - 5)$ onto $C_1$ through both overlaps. Above $V_X$ it turns on: forming its n-channel draws electrons from the node while both overlaps keep coupling, injecting positive net charge $+W_2(L_2C_{ox} + 2\,CGDO)(5 - V_X)$ onto $C_1$. Total positive charge coupled onto $C_1$ by M2: $\Delta Q_2 = W_2[2\,CGDO\,V_X + L_2C_{ox}(5 - V_X)]$, raising $v_{out}$ (opposite in sign to $\Delta Q_1$).
+- Cancellation ($\Delta Q_1 + \Delta Q_2 = 0$): $W_2[2\,CGDO\,V_X + L_2C_{ox}(5 - V_X)] = W_1\,CGDO\,V_X$, giving the result above. Numbers for $L_2 = 0.8\ \mu$m (using unrounded intermediate values): $CGDO\,V_X = 6.65\times10^{-10}$ C/m ($\mathrm{F\cdot V/m}$), $L_2C_{ox}(5 - V_X) = 3.91\times10^{-9}$ C/m ($\mathrm{F\cdot V/m}$), $W_2/W_1 = 6.65/(13.3 + 39.1) = 0.127$.
 - The dummy is much smaller than the usual half-size dummy because, in the slow regime, M1's channel charge does not reach $C_1$; only its overlap feedthrough has to be cancelled, and M2's channel charge (from a small width) does most of the cancelling. The scheme works as derived because $V_X > 2.5$ V (M1 is off before M2 turns on).
 
 ## Grading notes

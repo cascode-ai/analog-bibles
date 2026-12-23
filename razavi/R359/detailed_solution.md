@@ -8,21 +8,21 @@ $$\frac{W}{L} = \frac{50}{0.5} = 100.$$
 
 $$
 \begin{aligned}
-g_m &= \sqrt{2\times(134\ \mu\mathrm{A/V^2})\times100\times(0.05\ \mathrm{mA})}\\
+g_m &= \sqrt{2\mu_nC_{ox}\left(\frac{W}{L}\right)_1I_{D1}} = \sqrt{2\times(134\ \mu\mathrm{A/V^2})\times100\times(0.05\ \mathrm{mA})}\\
 &= \sqrt{1.34\times10^{-6}\ \mathrm{A^2/V^2}}\\
 &= 1.158\times10^{-3}\ \mathrm{S} = 1.158\ \mathrm{mS}.
 \end{aligned}
 $$
 
-The overdrive is $V_{ov} = 2I_D/g_m = 0.1\ \mathrm{mA}/1.158\ \mathrm{mS} = 86$ mV, so $M_1$ is saturated if its drain stays above about 86 mV. The drain voltage is not given, so the factor $1 + \lambda V_{DS}$ in $g_m$ is ignored.
+The overdrive is $V_{ov} = 2I_D/g_m = 0.1\ \mathrm{mA}/1.158\ \mathrm{mS} = 86$ mV, so $M_1$ is saturated if its drain stays above about 86 mV. The drain voltage is not given, so the factor $1 + \lambda V_{DS}$ in $g_m$ and $r_O$ is ignored.
 
-$$r_O = \frac{1}{(0.1\ \mathrm{V^{-1}})\times(0.05\ \mathrm{mA})} = \frac{1}{5\times10^{-6}\ \mathrm{A/V}} = 200\ \mathrm{k\Omega}.$$
+$$r_O = \frac{1}{\lambda I_{D1}} = \frac{1}{(0.1\ \mathrm{V^{-1}})\times(0.05\ \mathrm{mA})} = \frac{1}{5\times10^{-6}\ \mathrm{A/V}} = 200\ \mathrm{k\Omega}.$$
 
 ### Step 2 — Where the noise current flows
 
 With the gate at ac ground, $g_mv_{gs} = 0$. The noise current $I_n$, $\overline{I_n^2} = 4kT\gamma g_m$, flows between drain and ground in parallel with $r_O$, and $I_1$ carries no ac current, so all of $I_n$ flows through $r_O$:
 
-$$V_{n,out} = I_nr_O \quad\Longrightarrow\quad \overline{V_{n,out}^2} = 4kT\gamma g_m\,r_O^2 .$$
+$$V_{n,out} = -I_nr_O \quad\Longrightarrow\quad \overline{V_{n,out}^2} = \overline{I_n^2}\,r_O^2 = 4kT\gamma g_m\,r_O^2 .$$
 
 $r_O$ is **not** an extra noise source: it models channel-length modulation of the same channel whose noise is already $4kT\gamma g_m$.
 
@@ -61,7 +61,7 @@ $$V_{n,out,rms} = \sqrt{5.11\times10^{-13}\times5\times10^{7}}\ \mathrm{V} \appr
 
 in a 50-MHz bandwidth. (With $\gamma = 1$ it would be about 6.2 mV rms.)
 
-**Common mistake.** Adding a noise source $4kT/r_O$. The output resistance is not a separate physical resistor, and adding its "noise" would count the channel noise twice.
+**Common mistake.** Adding a noise source $4kT/r_O$ (or replacing the channel noise with $4kTr_O$). The output resistance is not a separate physical resistor: adding its "noise" would count the channel noise twice, while using $4kTr_O$ alone omits the channel noise altogether (giving $\approx 0.41$ mV rms).
 
 **Common mistake.** Reporting the input-referred noise ($\approx 3.1\ \mathrm{nV/\sqrt{Hz}}$, about 22 μV rms in 50 MHz) instead of the output noise, or using a load resistor that does not exist; the only resistance at the output is $r_O$.
 

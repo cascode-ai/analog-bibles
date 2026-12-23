@@ -7,8 +7,8 @@
 第 $i$ 位对应 $2^{N-i-1}$ LSB，因此
 
 $$
-\text{charge DAC (bits }0\ldots K-1):\ 2^{N-1},\ \dots,\ 2^{N-K}=2^{M};\qquad
-\text{voltage DAC (bits }K\ldots N-1):\ 2^{N-K-1}=2^{M-1},\ \dots,\ 1 .
+\text{电荷定标 DAC（位 }0\ldots K-1\text{）}:\ 2^{N-1},\ \dots,\ 2^{N-K}=2^{M};\qquad
+\text{电压定标 DAC（位 }K\ldots N-1\text{）}:\ 2^{N-K-1}=2^{M-1},\ \dots,\ 1 .
 $$
 
 ### 第 2 步 — 电容阵列（MSB）的贡献
@@ -19,7 +19,7 @@ $$
 \mathrm{INL}(C)=2^{N-1}\frac{\Delta C}{C}\ \ \mathrm{LSB}.
 $$
 
-最坏台阶出现在 MSB 跳变处：最大电容（权重 $2^{N-1}$）接入，而它以下总权重为 $2^{N-1}-1$ LSB 的所有部分断开。按二进制阵列的方式，取最大电容偏大、较低权重的部分以相同相对精度偏小，
+最坏台阶出现在 MSB 跳变处：最大电容（权重 $2^{N-1}$）接入，而它以下的所有部分断开（其余 $K-1$ 个二进制加权电容的总权重为 $2^{N-1}-2^{M}$ LSB，由 $M$ 位电阻串驱动的端接单位电容承担其余 $2^{M}-1$ LSB，合计权重为 $2^{N-1}-1$ LSB，且均受电容精度影响）。按二进制阵列的方式，取最大电容偏大（$+\Delta C/C$）、较低权重电容以相同相对精度偏小（$-\Delta C/C$）（此时阵列总电容仍保持为 $2^{K}C$），可得
 
 $$
 \mathrm{DNL}(C)=\left(2^{N-1}+2^{N-1}-1\right)\frac{\Delta C}{C}=\left(2^{N}-1\right)\frac{\Delta C}{C}\ \ \mathrm{LSB}

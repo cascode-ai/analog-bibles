@@ -4,13 +4,13 @@
 
 ### Step 1 — Differential gain $A_{DM}$
 
-Matched devices give $g_{m1} = g_{m2}$, $g_{m3} = g_{m4}$, $r_{O1} = r_{O2}$, $r_{O3} = r_{O4}$; body effect is neglected. For $v_{g1} = +v_{id}/2$, $v_{g2} = -v_{id}/2$, P stays at ac ground; the mirror copies $M_1$'s current change $g_{m1}v_{id}/2$ into the output, and $M_2$ pulls $g_{m1}v_{id}/2$ less out of it, so
+Matched devices give $g_{m1} = g_{m2}$, $g_{m3} = g_{m4}$, $r_{O1} = r_{O2}$, $r_{O3} = r_{O4}$; body effect is neglected. Call the common-source (tail) node of $M_1$ and $M_2$ node P. Using the $G_m R_{out}$ method under $g_m r_O \gg 1$: with the output shorted to ac ground and $v_{g1} = +v_{id}/2$, $v_{g2} = -v_{id}/2$, node P stays essentially at ac ground; the mirror copies $M_1$'s current change $g_{m1}v_{id}/2$ into the output, and $M_2$ pulls $g_{m1}v_{id}/2$ less out of it, so
 
-$$i_{out} = \frac{g_{m1}v_{id}}{2} + \frac{g_{m1}v_{id}}{2} = g_{m1}v_{id}.$$
+$$i_{out} \approx \frac{g_{m1}v_{id}}{2} + \frac{g_{m1}v_{id}}{2} = g_{m1}v_{id} \implies G_m \approx g_{m1}.$$
 
-The output sees $r_{O2}\parallel r_{O4}$, so
+With both inputs grounded, the output sees $R_{out} \approx r_{O2}\parallel r_{O4}$, so
 
-$$A_{DM} = \frac{v_{out}}{v_{id}} = g_{m1}(r_{O2}\parallel r_{O4}).$$
+$$A_{DM} = \frac{v_{out}}{v_{id}} = G_m R_{out} \approx g_{m1}(r_{O2}\parallel r_{O4}).$$
 
 ### Step 2 — Common-mode input: the output follows the diode node
 
@@ -25,7 +25,7 @@ $M_4$, with its gate and drain moving together, then acts as a second diode, and
 
 ### Step 3 — Common-mode gain
 
-Neglecting $r_{O1}$ next to the degeneration, the current $i$ in the combined input device obeys
+Because node A has low impedance ($\approx 1/(2g_{m3})$), $|v_A| \ll |v_P|$ for typical $R_{SS}$, so $r_{O1}/2$ mainly adds $2/r_{O1}$ in parallel with $2g_{m1}$ in the degeneration loop. For $g_{m1}r_{O1} \gg 1$ and $1/g_{m3} \ll r_{O1}$, the current through $r_{O1}/2$ is negligible (even when $R_{SS} \gtrsim r_{O1}/2$), and the current $i$ in the combined input device obeys
 
 $$
 \begin{aligned}
@@ -60,18 +60,18 @@ $$
 \end{aligned}
 $$
 
-If $R_{SS}$ is a transistor's $r_O$, the CMRR is of order $(g_mr_O)^2$, e.g. about $10^3$–$10^4$ (60–80 dB). For example, with $g_{m1} = 1$ mS, $g_{m3} = 0.5$ mS, $r_{O1,2} = 50\ \mathrm{k}\Omega$, $r_{O3,4} = 25\ \mathrm{k}\Omega$ and $R_{SS} = 50\ \mathrm{k}\Omega$, the formula gives $101\times0.5\ \mathrm{mS}\times16.7\ \mathrm{k}\Omega \approx 840$; an exact nodal analysis keeping all $r_O$'s gives about 890.
+If $R_{SS}$ is a transistor's $r_O$, the CMRR is of order $(g_mr_O)^2$, e.g. about $10^3$–$10^4$ (60–80 dB). For example, with $g_{m1} = 1$ mS, $g_{m3} = 0.5$ mS, $r_{O1,2} = 50\ \mathrm{k}\Omega$, $r_{O3,4} = 25\ \mathrm{k}\Omega$ and $R_{SS} = 50\ \mathrm{k}\Omega$ (so $r_{O2}\parallel r_{O4} = 16.67\ \mathrm{k}\Omega$), the formula gives $101\times0.5\ \mathrm{mS}\times16.67\ \mathrm{k}\Omega \approx 842$; an exact nodal analysis keeping all $r_O$'s gives about 893.
 
 With an ideal tail ($R_{SS}\to\infty$) and perfect matching, $A_{CM} = 0$ and the CMRR is infinite; finite $R_{SS}$ (and, in practice, mismatch) limits it. In the feedback amplifier the op amp's input CM level follows $V_{in}$ (X tracks $V_{in}$), so a finite CMRR appears as an input-referred error of about $v_{in,CM}/\mathrm{CMRR}$; $C_1$, $C_2$ do not affect it.
 
 ### Result
 
-$$\mathrm{CMRR} = \frac{A_{DM}}{|A_{CM}|} \approx (1 + 2g_{m1,2}R_{SS})\,g_{m3,4}\,(r_{O1,2}\parallel r_{O3,4}) \approx 2g_{m1}g_{m3}R_{SS}\,(r_{O2}\parallel r_{O4}),$$
+$$\mathrm{CMRR} = \left|\frac{A_{DM}}{A_{CM}}\right| \approx (1 + 2g_{m1,2}R_{SS})\,g_{m3,4}\,(r_{O1,2}\parallel r_{O3,4}) \approx 2g_{m1}g_{m3}R_{SS}\,(r_{O2}\parallel r_{O4}),$$
 
-with $A_{DM} = g_{m1,2}(r_{O2}\parallel r_{O4})$ and $A_{CM} \approx -\dfrac{g_{m1,2}}{g_{m3,4}(1 + 2g_{m1,2}R_{SS})}$. It is infinite for an ideal tail source.
+with $A_{DM} \approx g_{m1,2}(r_{O2}\parallel r_{O4})$ and $A_{CM} \approx -\dfrac{g_{m1,2}}{g_{m3,4}(1 + 2g_{m1,2}R_{SS})}$. It is infinite for an ideal tail source ($R_{SS} \to \infty$).
 
 **Common mistake.** Claiming $A_{CM} = 0$ "by symmetry" with finite $R_{SS}$. Symmetry only makes the output follow the diode node; a CM input still changes the tail current through $R_{SS}$, so $v_A = v_{out} \neq 0$.
 
-**Common mistake.** Using the CM gain of a resistively loaded pair, $A_{CM} \approx -r_O/(2R_{SS})$. With an active mirror the output tracks the diode node, whose resistance is only about $1/(2g_{m3})$.
+**Common mistake.** Using the CM gain of a resistively loaded pair, $A_{CM} \approx -r_O/(2R_{SS})$. With an active mirror the output tracks the diode node, whose per-side resistance is only about $1/g_{m3}$ (or $1/(2g_{m3})$ for the parallel diode loads in the merged CM circuit), not $r_O$.
 
 **Common mistake.** Giving $A_{DM}$ alone as the CMRR, or attributing it to the feedback capacitors. It is set by $R_{SS}$ and the device parameters.
