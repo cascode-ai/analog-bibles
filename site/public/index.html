@@ -44,6 +44,7 @@
 <script defer src="/formulas.js"></script>
 <script defer src="/purify.js"></script>
 <script defer src="/motion.js"></script>
+<script defer src="/study-lists.js"></script>
 <script defer src="/app.js"></script>
 </head>
 <body>
@@ -96,6 +97,9 @@
     </div>
     <div class="group-title" data-i18n="difficulty">Difficulty</div>
     <div class="list" id="levels"></div>
+    <div class="group-title collections-title" data-i18n="collections">My lists</div>
+    <div class="list collections-list" id="collections"></div>
+    <button type="button" id="new-collection" class="btn collection-new" data-i18n="newCollection">New list</button>
     <label class="row reviewed-filter">
       <input type="checkbox" id="reviewed-only" disabled>
       <span data-i18n="reviewedOnly">Reviewed only</span>
@@ -131,6 +135,39 @@
 </div>
 <div class="zoom" id="zoom" hidden><img alt=""></div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="collection-dialog" class="collection-dialog" aria-labelledby="collection-dialog-title">
+  <form id="collection-form" method="dialog">
+    <div class="dialog-head">
+      <h2 id="collection-dialog-title" tabindex="-1"></h2>
+      <button type="button" id="collection-dialog-close" class="dialog-close" data-i18n-aria="closeDialog" aria-label="Close"><span aria-hidden="true">×</span></button>
+    </div>
+    <label class="dialog-label" for="collection-name" data-i18n="collectionName">List name</label>
+    <input id="collection-name" class="collection-name" type="text" maxlength="80" required autocomplete="off" data-i18n-ph="collectionNamePh" placeholder="e.g. Differential pairs">
+    <p id="collection-dialog-error" class="dialog-error" role="alert" hidden></p>
+    <div class="dialog-foot">
+      <button type="button" id="collection-delete" class="btn danger" data-i18n="collectionDelete" hidden>Delete list</button>
+      <span class="dialog-spacer"></span>
+      <button type="button" id="collection-cancel" class="btn" data-i18n="collectionCancel">Cancel</button>
+      <button type="submit" id="collection-save" class="btn primary" data-i18n="collectionSave">Save</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="collection-picker-dialog" class="collection-picker-dialog" aria-labelledby="collection-picker-title">
+  <form id="collection-picker-form" method="dialog">
+    <div class="dialog-head">
+      <h2 id="collection-picker-title" tabindex="-1" data-i18n="collectionPicker">Add to lists</h2>
+      <button type="button" id="collection-picker-close" class="dialog-close" data-i18n-aria="closeDialog" aria-label="Close"><span aria-hidden="true">×</span></button>
+    </div>
+    <p id="collection-picker-question" class="collection-picker-question"></p>
+    <div id="collection-picker-options" class="collection-picker-options"></div>
+    <button type="button" id="collection-picker-new" class="btn collection-new" data-i18n="collectionPickerNew">New list</button>
+    <div class="dialog-foot">
+      <span class="dialog-spacer"></span>
+      <button type="button" id="collection-picker-cancel" class="btn" data-i18n="collectionCancel">Cancel</button>
+      <button type="submit" id="collection-picker-save" class="btn primary" data-i18n="collectionSave">Save</button>
+    </div>
+  </form>
+</dialog>
 <dialog id="history-dialog" class="history-dialog" aria-labelledby="history-title">
   <div class="dialog-head">
     <h2 id="history-title"></h2>

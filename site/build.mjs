@@ -159,7 +159,7 @@ fs.writeFileSync(path.join(dist, files.searchZh.slice(1)), searchZh);
 // that path to the Worker for per-problem metadata, even without JavaScript.
 let html = fs.readFileSync(path.join(dist, "index.html"), "utf8");
 const hashedAssets = {};
-for (const name of ["app.js", "motion.js", "style.css", "formulas.js", "vendor/marked-12.0.2.min.js"]) {
+for (const name of ["app.js", "motion.js", "style.css", "formulas.js", "study-lists.js", "vendor/marked-12.0.2.min.js"]) {
   const data = fs.readFileSync(path.join(dist, name));
   const ext = path.extname(name).slice(1), base = path.basename(name).split(".")[0];
   const hashed = `/assets/${base}.${hash(data)}.${ext}`;
