@@ -67,6 +67,32 @@ const STRINGS = {
     labsOnly: "Interactive labs only",
     noLabs: "No interactive labs match these filters.",
     clearLabs: "Show all matching problems",
+    collections: "My lists",
+    favorites: "Favorites",
+    newCollection: "New list",
+    collectionName: "List name",
+    collectionNamePh: "e.g. Differential pairs",
+    collectionCreate: "Create list",
+    collectionRename: "Rename list",
+    collectionEdit: "Edit list",
+    collectionPicker: "Add to lists",
+    collectionPickerHint: "Choose the lists for this question.",
+    collectionPickerEmpty: "Create a list to organize questions.",
+    collectionPickerNew: "New list",
+    collectionSave: "Save",
+    collectionCancel: "Cancel",
+    collectionDelete: "Delete list",
+    collectionDeleteConfirm: (name) => `Delete “${name}”? Questions will stay in the library.`,
+    collectionDuplicate: "A list with this name already exists.",
+    collectionNameRequired: "Enter a list name.",
+    favoriteAdd: "Add to favorites",
+    favoriteRemove: "Remove from favorites",
+    favoriteAdded: "Added to favorites",
+    favoriteRemoved: "Removed from favorites",
+    collectionAdded: "Added to list",
+    collectionRemoved: "Removed from list",
+    noCollectionQuestions: "No questions in this list yet.",
+    closeDialog: "Close",
     question: "Question",
     answer: "Reference answer",
     grading: "Grading notes",
@@ -222,6 +248,32 @@ const STRINGS = {
     labsOnly: "仅看可在线仿真的题目",
     noLabs: "当前条件下暂无可在线仿真的题目。",
     clearLabs: "取消在线仿真筛选",
+    collections: "我的题单",
+    favorites: "收藏",
+    newCollection: "新建题单",
+    collectionName: "题单名称",
+    collectionNamePh: "例如：差分对复习",
+    collectionCreate: "创建题单",
+    collectionRename: "重命名题单",
+    collectionEdit: "编辑题单",
+    collectionPicker: "加入题单",
+    collectionPickerHint: "选择要加入的题单。",
+    collectionPickerEmpty: "先创建一个题单来整理题目。",
+    collectionPickerNew: "新建题单",
+    collectionSave: "保存",
+    collectionCancel: "取消",
+    collectionDelete: "删除题单",
+    collectionDeleteConfirm: (name) => `确定删除“${name}”？题目本身不会被删除。`,
+    collectionDuplicate: "已经有同名题单了。",
+    collectionNameRequired: "请输入题单名称。",
+    favoriteAdd: "加入收藏",
+    favoriteRemove: "取消收藏",
+    favoriteAdded: "已加入收藏",
+    favoriteRemoved: "已取消收藏",
+    collectionAdded: "已加入题单",
+    collectionRemoved: "已移出题单",
+    noCollectionQuestions: "这个题单还没有题目。",
+    closeDialog: "关闭",
     question: "题目",
     answer: "参考答案",
     grading: "评分说明",
@@ -370,6 +422,8 @@ const state = {
   reviewedOnly: params.get("reviewed") === "1",
   labsOnly: params.get("labs") === "1",
   level: LEVELS.includes(params.get("level")) ? params.get("level") : "all",
+  collection: params.get("collection") || "",
+  collections: window.ABStudyLists?.load?.() || { version: 1, favorites: [], lists: [] },
   search: "",
   // Browse opens one question at a time (question left, answer right); the
   // scrolling list of cards is the alternative, ?view=list.
@@ -919,12 +973,17 @@ function shuffle(list) {
 const chapterOf = (q) => `${q.book}:${q.ch}`;
 
 function matches(q, { scope = state.scope, level = state.level, chapter = state.chapter,
-  reviewedOnly = state.reviewedOnly, labsOnly = state.labsOnly } = {}) {
+  reviewedOnly = state.reviewedOnly, labsOnly = state.labsOnly, collection = state.collection } = {}) {
   if (scope !== "random" && scope !== "all" && q.book !== scope) return false;
   if (chapter && chapterOf(q) !== chapter) return false;
   if (reviewedOnly && q.reviewStatus !== "APPROVED") return false;
   if (labsOnly && !q.sim) return false;
   if (level !== "all" && q.level !== level) return false;
+  if (collection === "favorites" && !state.collections.favorites.includes(q.id)) return false;
+  if (collection && collection !== "favorites") {
+    const list = state.collections.lists.find((item) => item.id === collection);
+    if (!list || !list.questionIds.includes(q.id)) return false;
+  }
   return searchMatches(q);
 }
 
@@ -1012,6 +1071,7 @@ function searchMessage() {
   if (!state.cards.length && state.search && state.all.some(searchMatches)) return t("searchOutside");
   if (!state.cards.length && state.search) return t("noMatch");
   if (!state.cards.length && state.labsOnly) return t("noLabs");
+  if (!state.cards.length && state.collection) return t("noCollectionQuestions");
   if (!state.cards.length) return t(state.reviewedOnly ? "noReviewed" : "noMatch");
   const count = t("searchCount", num(state.cards.length));
   const includesParent = reference?.parents && state.cards.some(q => reference.parents.has(q));
@@ -1157,6 +1217,7 @@ function renderSide() {
       state.all.filter((q) => matches(q, { scope: b.key, chapter: b.key === state.scope ? state.chapter : "" })).length, "scope")).join("");
   $("levels").innerHTML = LEVELS.map((l) =>
     row(l, t(l), l === state.level, state.all.filter((q) => matches(q, { level: l })).length, "level")).join("");
+  renderCollections();
   $("labs-only").disabled = false;
   $("labs-only").checked = state.labsOnly;
   $("labs-count").textContent = num(state.cards.filter(q => q.sim).length);
@@ -1165,6 +1226,30 @@ function renderSide() {
   $("reviewed-count").textContent = num(state.cards.filter(q => q.reviewStatus === "APPROVED").length);
   renderChapterPicker();
   renderSearchResults();
+}
+
+function collectionCount(collection) {
+  return state.all.filter((q) => matches(q, { collection })).length;
+}
+
+function collectionIcon(add = false) {
+  return `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M4 10h10M4 14h10"/>${add ? '<path d="M18 14v6M15 17h6"/>' : ""}</svg>`;
+}
+
+function favoriteIcon(filled = false) {
+  return `<svg viewBox="0 0 24 24" width="16" height="16" fill="${filled ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.8 2.55 5.17 5.71.83-4.13 4.03.98 5.69L12 16.84l-5.11 2.68.98-5.69L3.74 9.8l5.71-.83L12 3.8Z"/></svg>`;
+}
+
+function renderCollections() {
+  const favoriteOn = state.collection === "favorites";
+  const favorite = `<button type="button" class="row collection-row${favoriteOn ? " on" : ""}" data-kind="collection" data-key="favorites">
+    <span class="collection-label"><span class="collection-icon" aria-hidden="true">★</span>${esc(t("favorites"))}</span><span class="n">${num(collectionCount("favorites"))}</span></button>`;
+  const lists = state.collections.lists.map((list) => `<div class="collection-row-wrap">
+    <button type="button" class="row collection-row${state.collection === list.id ? " on" : ""}" data-kind="collection" data-key="${esc(list.id)}">
+      <span class="collection-label"><span class="collection-icon" aria-hidden="true">${collectionIcon()}</span>${esc(list.name)}</span><span class="n">${num(collectionCount(list.id))}</span>
+    </button><button type="button" class="collection-edit" data-collection-edit="${esc(list.id)}" aria-label="${esc(t("collectionEdit"))}: ${esc(list.name)}">⋯</button>
+  </div>`).join("");
+  $("collections").innerHTML = favorite + lists;
 }
 
 // Reader headings and search results share a title. IDs distinguish variants.
@@ -1179,6 +1264,7 @@ function readerFilters() {
   if (state.level !== "all") search.set("level", state.level);
   if (state.reviewedOnly) search.set("reviewed", "1");
   if (state.labsOnly) search.set("labs", "1");
+  if (state.collection) search.set("collection", state.collection);
   if (!state.focus) search.set("view", "list");
   return search;
 }
@@ -1358,6 +1444,7 @@ async function openHistory(link, q) {
 
 function cardHead(q) {
   const historyUrl = `${repo}/commits/main/${encodeURIComponent(q.book)}/${encodeURIComponent(q.id)}/`;
+  const favorite = state.collections.favorites.includes(q.id);
   return `
     <div class="head">
       <h2 class="problem-title">${esc(problemTitle(q))}</h2>
@@ -1365,6 +1452,8 @@ function cardHead(q) {
       ${q.reviewStatus !== "APPROVED" ? `<span class="review-status">${t("unreviewed")}</span>` : ""}
       <span class="tag lv-${q.level}">${t(q.level)}</span>
       <a class="revision-history" href="${historyUrl}" target="_blank" rel="noopener"${q.history ? ' aria-haspopup="dialog" aria-controls="history-dialog"' : ""}>${t("revisionHistory")}</a>
+      <button type="button" class="collection-star${favorite ? " is-favorite" : ""}" data-toggle-favorite="${esc(q.id)}" aria-label="${esc(t(favorite ? "favoriteRemove" : "favoriteAdd"))}" title="${esc(t(favorite ? "favoriteRemove" : "favoriteAdd"))}" aria-pressed="${favorite}">${favoriteIcon(favorite)}</button>
+      <button type="button" class="collection-add" data-open-collection-picker="${esc(q.id)}" aria-label="${esc(t("collectionPicker"))}" title="${esc(t("collectionPicker"))}">${collectionIcon(true)}</button>
       ${exportMenu()}
     </div>`;
 }
@@ -2473,6 +2562,110 @@ function notify(text, error = false, duration = 2400) {
   toastTimer = setTimeout(() => { toast.hidden = true; }, duration);
 }
 
+let collectionEditId = null;
+let pickerQuestionId = null;
+
+function persistCollections(next, keepId = state.cards[state.index]?.id) {
+  state.collections = window.ABStudyLists.normalize(next);
+  window.ABStudyLists.save(state.collections);
+  if (state.collection && state.collection !== "favorites" && !state.collections.lists.some((list) => list.id === state.collection)) state.collection = "";
+  refilter(keepId);
+  render(Math.max(0, state.index));
+}
+
+function closeCollectionDialog() {
+  const dialog = $("collection-dialog");
+  if (dialog.open) dialog.close();
+  updateOverlayState();
+}
+
+function openCollectionDialog(listId = null, fromPicker = false) {
+  if (!fromPicker) pickerQuestionId = null;
+  collectionEditId = listId;
+  const list = listId ? state.collections.lists.find((item) => item.id === listId) : null;
+  $("collection-dialog-title").textContent = t(list ? "collectionRename" : "collectionCreate");
+  $("collection-name").value = list?.name || "";
+  $("collection-delete").hidden = !list;
+  $("collection-dialog-error").hidden = true;
+  $("collection-dialog").showModal();
+  updateOverlayState();
+  $("collection-name").focus({ preventScroll: true });
+}
+
+function renderCollectionPicker() {
+  const options = $("collection-picker-options");
+  const q = state.all.find((item) => item.id === pickerQuestionId);
+  $("collection-picker-question").textContent = q ? `${q.id} · ${problemTitle(q)}` : "";
+  if (!state.collections.lists.length) {
+    options.innerHTML = `<p class="collection-picker-empty">${esc(t("collectionPickerEmpty"))}</p>`;
+    $("collection-picker-save").disabled = true;
+    return;
+  }
+  $("collection-picker-save").disabled = false;
+  options.innerHTML = state.collections.lists.map((list) => `<label class="collection-option">
+    <input type="checkbox" data-picker-list="${esc(list.id)}"${window.ABStudyLists.hasMembership(state.collections, list.id, pickerQuestionId) ? " checked" : ""}>
+    <span>${esc(list.name)}</span>
+  </label>`).join("");
+}
+
+function openCollectionPicker(questionId) {
+  pickerQuestionId = questionId;
+  renderCollectionPicker();
+  $("collection-picker-dialog").showModal();
+  updateOverlayState();
+}
+
+function closeCollectionPicker() {
+  const dialog = $("collection-picker-dialog");
+  if (dialog.open) dialog.close();
+  pickerQuestionId = null;
+  updateOverlayState();
+}
+
+$("collection-dialog-close").addEventListener("click", closeCollectionDialog);
+$("collection-cancel").addEventListener("click", closeCollectionDialog);
+$("collection-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const name = $("collection-name").value;
+  const result = collectionEditId
+    ? window.ABStudyLists.rename(state.collections, collectionEditId, name)
+    : window.ABStudyLists.create(state.collections, name);
+  if (!result) {
+    const error = $("collection-dialog-error");
+    error.textContent = name.trim() ? t("collectionDuplicate") : t("collectionNameRequired");
+    error.hidden = false;
+    return;
+  }
+  persistCollections(result.data);
+  closeCollectionDialog();
+  if (pickerQuestionId) openCollectionPicker(pickerQuestionId);
+});
+$("collection-delete").addEventListener("click", () => {
+  const list = state.collections.lists.find((item) => item.id === collectionEditId);
+  if (!list || !window.confirm(t("collectionDeleteConfirm", list.name))) return;
+  persistCollections(window.ABStudyLists.remove(state.collections, collectionEditId));
+  closeCollectionDialog();
+});
+$("collection-picker-close").addEventListener("click", closeCollectionPicker);
+$("collection-picker-cancel").addEventListener("click", closeCollectionPicker);
+$("collection-picker-new").addEventListener("click", () => {
+  const questionId = pickerQuestionId;
+  closeCollectionPicker();
+  pickerQuestionId = questionId;
+  openCollectionDialog(null, true);
+});
+$("collection-picker-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (!pickerQuestionId) return closeCollectionPicker();
+  let next = state.collections;
+  for (const input of $("collection-picker-options").querySelectorAll("[data-picker-list]")) {
+    next = window.ABStudyLists.setMembership(next, input.dataset.pickerList, pickerQuestionId, input.checked);
+  }
+  persistCollections(next);
+  closeCollectionPicker();
+  notify(t("collectionAdded"));
+});
+
 async function copyText(text) {
   if (navigator.clipboard?.writeText) {
     await navigator.clipboard.writeText(text);
@@ -2752,6 +2945,25 @@ document.addEventListener("click", async (event) => {
     }
     return;
   }
+  if (target.dataset.toggleFavorite) {
+    const id = target.dataset.toggleFavorite;
+    const wasFavorite = state.collections.favorites.includes(id);
+    persistCollections(window.ABStudyLists.toggleFavorite(state.collections, id), id);
+    notify(t(wasFavorite ? "favoriteRemoved" : "favoriteAdded"));
+    return;
+  }
+  if (target.dataset.openCollectionPicker) {
+    openCollectionPicker(target.dataset.openCollectionPicker);
+    return;
+  }
+  if (target.dataset.collectionEdit) {
+    openCollectionDialog(target.dataset.collectionEdit);
+    return;
+  }
+  if (target.id === "new-collection") {
+    openCollectionDialog();
+    return;
+  }
   if (target.closest("[data-solution-hidden] :is(.solution-tabs, .solution-content, .export-menu)")) {
     event.preventDefault();
     return;
@@ -2844,6 +3056,12 @@ document.addEventListener("click", async (event) => {
     setFilter("labsOnly", false);
   } else if (target.classList.contains("row")) {
     const keep = state.cards[state.index]?.id;
+    if (target.dataset.kind === "collection") {
+      state.collection = target.dataset.key;
+      refilter(keep);
+      render(0);
+      return;
+    }
     if (target.dataset.kind === "scope" && target.dataset.key !== state.scope) state.chapter = "";
     state[target.dataset.kind] = target.dataset.key;
     refilter(keep);
@@ -3424,6 +3642,7 @@ let indexReleaseCommit;
     $("item").innerHTML = `<p class="empty">${t("indexFailed")}</p>`;
     return;
   }
+  if (state.collection !== "favorites" && state.collection && !state.collections.lists.some((list) => list.id === state.collection)) state.collection = "";
   const wanted = params.get("id");
   const linkedQuestion = state.all.find(q => q.id === wanted);
   if (wanted !== null && !linkedQuestion) {
@@ -3438,7 +3657,8 @@ let indexReleaseCommit;
   // A bookmarked question can lose approval. Keep the reviewed scope in that case.
   const excludedByReview = state.reviewedOnly && linkedQuestion?.reviewStatus !== "APPROVED";
   const excludedByLabs = state.labsOnly && !linkedQuestion?.sim;
-  if (wanted && !excludedByReview && !excludedByLabs && state.cards[state.index]?.id !== wanted) {
+  const excludedByCollection = Boolean(state.collection && linkedQuestion && !matches(linkedQuestion));
+  if (wanted && !excludedByReview && !excludedByLabs && !excludedByCollection && state.cards[state.index]?.id !== wanted) {
     // The linked question is outside the filters in the link: show it among all.
     state.level = "all";
     if (linkedQuestion && state.scope !== "all" && state.scope !== "random") state.scope = linkedQuestion.book;

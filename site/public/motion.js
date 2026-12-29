@@ -44,7 +44,10 @@ function pullNearest(x, y) {
   for (const button of scope.querySelectorAll(magnetTargets)) {
     if (button.disabled) continue;
     const r = button.getBoundingClientRect();
-    if (!r.width || r.top > y + 100 || r.bottom < y - 100) continue;
+    // Keep the attraction on the button's row. A large vertical tolerance
+    // makes controls in the question header accidentally move the toolbar.
+    const verticalGap = Math.max(r.top - y, 0, y - r.bottom);
+    if (!r.width || verticalGap > 28) continue;
     // Measure from the resting place, not from where a pull or a spring has it now.
     const [px = 0, py = 0] = getComputedStyle(button).translate.split(" ").map((part) => parseFloat(part) || 0);
     const left = r.left - px, top = r.top - py;
